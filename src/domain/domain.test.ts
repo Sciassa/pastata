@@ -1,0 +1,252 @@
+import { describe, expect, it } from 'vitest';
+import { makeRecipe } from '@/test/fixtures';
+import { scaleIngredients, formatQuantity, formatNumber } from './scaling';
+import { speedFromMinutes, ratingLabel } from './ratings';
+import { applyFilters, EMPTY_FILTERS, filtersToParams, paramsToFilters, searchScore } from './filters';
+import { drawRecipe, seeded } from './draw';
+import { aggregate, shoppingText } from './shopping';
+import { matchPantry } from './pantry';
+import { normalizeIngredient, dietFlags, shoppingCategory } from './ingredients';
+import { findDuplicates } from './dedup';
+import { reconcile } from './reconcile';
+import { canonicalUrl, slugify, shortHash } from './text';
+import { CATEGORIES, DIETS } from './schema';
+
+describe('porzioni', () => {
+  const r = makeRecipe();
+  it('scala linearmente grammi e arrotonda in modo da cucina', () => {
+    const s = scaleIngredients(r.ingredients, 2, 3);
+    expect(s[0]!.qty).toBe(270);
+    expect(s[1]!.qty).toBe(380); // 375 → 380
+  });
+  it('non tocca il q.b. e non scende sotto 1 spicchio', () => {
+    const s = scaleIngredients(r.ingredients, 2, 1);
+    expect(s[3]!.qty).toBeNull();
+    expect(s[2]!.qty).toBe(1);
+  });
+  it('le spezie in cucchiaini crescono meno che linearmente', () => {
+    const [x] = scaleIngredients(
+      [{ name: 'paprika', qty: 1, unit: 'cucchiaino', group: 'dispensa', essential: false, optional: false, pantry: true }],
+      2,
+      4,
+    );
+    expect(x!.qty).toBe(2); // 1.75 → 2 (al mezzo)
+    const [y] = scaleIngredients(
+      [{ name: 'paprika', qty: 1, unit: 'cucchiaino', group: 'dispensa', essential: false, optional: false, pantry: true }],
+      2,
+      3,
+    );
+    expect(y!.qty).toBe(1.5);
+  });
+  it('formatta frazioni e plurali', () => {
+    expect(formatNumber(1.5)).toBe('1 ½');
+    expect(formatNumber(0.25)).toBe('¼');
+    expect(formatQuantity(1.5, 'cucchiaio')).toBe('1 ½ cucchiai');
+    expect(formatQuantity(1, 'spicchio')).toBe('1 spicchio');
+    expect(formatQuantity(null, 'qb')).toBe('q.b.');
+    expect(formatQuantity(1200, 'g')).toBe('1 kg'.replace('1', '1,2'));
+    expect(formatQuantity(3, 'pz')).toBe('3');
+  });
+});
+
+describe('rating', () => {
+  it('velocità dai minuti, con i confini della metodologia', () => {
+    expect([10, 11, 15, 16, 20, 21, 30, 31].map(speedFromMinutes)).toEqual([5, 4, 4, 3, 3, 2, 2, 1]);
+  });
+  it('etichette leggibili', () => {
+    expect(ratingLabel('cost', 1)).toBe('Estremamente economica');
+    expect(ratingLabel('complexity', 4)).toBe('Richiede coordinazione');
+  });
+});
+
+describe('filtri e ricerca', () => {
+  const a = makeRecipe({ title: 'Spaghetti al limone', ratings: { cost: 1, speed: 4, complexity: 1 }, times: { prep: 2, cook: 10, total: 14 }, category: 'cremose' });
+  const b = makeRecipe({
+    title: 'Rigatoni salsiccia e zucca',
+    ratings: { cost: 3, speed: 2, complexity: 3 },
+    times: { prep: 10, cook: 15, total: 28 },
+    category: 'carne-salumi',
+    diets: ['senza-lattosio'],
+    ingredients: [
+      { name: 'rigatoni', qty: 180, unit: 'g', group: 'pasta', essential: true, optional: false, pantry: true },
+      { name: 'salsiccia', qty: 200, unit: 'g', group: 'condimento', essential: true, optional: false, pantry: false },
+      { name: 'zucca', qty: 300, unit: 'g', group: 'condimento', essential: true, optional: false, pantry: false },
+    ],
+  });
+  const list = [a, b];
+  it('ricerca per nome e per ingrediente', () => {
+    expect(applyFilters(list, { ...EMPTY_FILTERS, q: 'limone' }).map((r) => r.id)).toEqual([a.id]);
+    expect(applyFilters(list, { ...EMPTY_FILTERS, q: 'zucca' }).map((r) => r.id)).toEqual([b.id]);
+    expect(searchScore(a, 'zzz')).toBe(0);
+  });
+  it('filtri combinabili', () => {
+    expect(applyFilters(list, { ...EMPTY_FILTERS, costMax: 2 })).toEqual([a]);
+    expect(applyFilters(list, { ...EMPTY_FILTERS, speedMin: 4, complexityMax: 1 })).toEqual([a]);
+    expect(applyFilters(list, { ...EMPTY_FILTERS, timeMax: 20, categories: ['carne-salumi'] })).toEqual([]);
+    expect(applyFilters(list, { ...EMPTY_FILTERS, diets: ['vegetariana'] })).toEqual([a]);
+    expect(applyFilters(list, { ...EMPTY_FILTERS, ingredients: ['salsiccia'] })).toEqual([b]);
+  });
+  it('raccolte personali', () => {
+    const col = { favorite: new Set([b.id]), to_try: new Set<string>(), cooked: new Set([a.id]) };
+    expect(applyFilters(list, { ...EMPTY_FILTERS, collection: 'favorite' }, col)).toEqual([b]);
+    expect(applyFilters(list, { ...EMPTY_FILTERS, collection: 'not_cooked' }, col)).toEqual([b]);
+  });
+  it('ordinamento per tempo', () => {
+    expect(applyFilters([b, a], { ...EMPTY_FILTERS, sort: 'tempo' })).toEqual([a, b]);
+  });
+  it('URL condivisibili: andata e ritorno, valori invalidi scartati', () => {
+    const f = { ...EMPTY_FILTERS, q: 'pesto', costMax: 2, categories: ['mare' as const], diets: ['vegana' as const], sort: 'tempo' as const };
+    const back = paramsToFilters(filtersToParams(f), { categories: CATEGORIES, diets: DIETS });
+    expect(back).toEqual(f);
+    const bad = paramsToFilters(new URLSearchParams('costo=9&cat=boh&ordine=x'), { categories: CATEGORIES, diets: DIETS });
+    expect(bad.costMax).toBeNull();
+    expect(bad.categories).toEqual([]);
+    expect(bad.sort).toBe('numero');
+  });
+});
+
+describe('estrazione casuale', () => {
+  const pool = [makeRecipe(), makeRecipe(), makeRecipe()];
+  it('pool vuoto → nessun risultato', () => {
+    expect(drawRecipe([]).recipe).toBeNull();
+  });
+  it('evita le ripetizioni recenti quando esistono alternative', () => {
+    const rng = seeded(1);
+    for (let i = 0; i < 50; i++) {
+      const res = drawRecipe(pool, [pool[0]!.id, pool[1]!.id], rng);
+      expect(res.recipe!.id).toBe(pool[2]!.id);
+    }
+  });
+  it('con una sola ricetta la ripete', () => {
+    expect(drawRecipe([pool[0]!], [pool[0]!.id]).recipe!.id).toBe(pool[0]!.id);
+  });
+  it('distribuzione ragionevolmente uniforme', () => {
+    const rng = seeded(42);
+    const counts = new Map<string, number>();
+    for (let i = 0; i < 3000; i++) {
+      const id = drawRecipe(pool, [], rng).recipe!.id;
+      counts.set(id, (counts.get(id) ?? 0) + 1);
+    }
+    for (const c of counts.values()) expect(c).toBeGreaterThan(850);
+  });
+});
+
+describe('ingredienti', () => {
+  it('normalizza descrittori e sinonimi', () => {
+    expect(normalizeIngredient('Parmigiano Reggiano grattugiato')).toBe('parmigiano');
+    expect(normalizeIngredient("olio extravergine d'oliva")).toBe('olio extravergine di oliva');
+    expect(normalizeIngredient('Pomodorini ciliegini')).toBe('pomodorini');
+    expect(normalizeIngredient('Acciughe sott’olio')).toBe('acciughe');
+  });
+  it('categorie merceologiche', () => {
+    expect(shoppingCategory('rigatoni')).toBe('Pasta e cereali');
+    expect(shoppingCategory('zucchine')).toBe('Frutta e verdura');
+    expect(shoppingCategory('pecorino romano')).toBe('Latticini e uova');
+    expect(shoppingCategory('guanciale')).toBe('Carne e salumi');
+  });
+  it('preferenze alimentari senza falsi positivi', () => {
+    expect(dietFlags(['cipollotto', 'pepe di Sichuan macinato']).meat).toBe(false);
+    expect(dietFlags(['yogurt di soia', 'burro vegetale', 'latte di cocco']).animal).toBe(false);
+    expect(dietFlags(['burro']).dairy).toBe(true);
+    expect(dietFlags(['colatura di alici']).fish).toBe(true);
+  });
+});
+
+describe('lista della spesa', () => {
+  const a = makeRecipe();
+  const b = makeRecipe({
+    ingredients: [
+      { name: 'Pomodorini ciliegini', qty: 0.2, unit: 'kg', group: 'condimento', essential: true, optional: false, pantry: false },
+      { name: 'sale', qty: null, unit: 'qb', group: 'dispensa', essential: false, optional: false, pantry: true },
+      { name: 'basilico', qty: 4, unit: 'foglia', group: 'guarnizione', essential: false, optional: false, pantry: false },
+    ],
+  });
+  it('aggrega unità compatibili e converte kg → g', () => {
+    const items = aggregate([a, b], [{ recipeId: a.id, servings: 2 }, { recipeId: b.id, servings: 2 }]);
+    const pom = items.find((i) => i.key.startsWith('pomodorini'))!;
+    expect(pom.qty).toBe(450);
+    expect(pom.unit).toBe('g');
+    expect(pom.recipes).toHaveLength(2);
+    expect(items.filter((i) => i.key.startsWith('sale'))).toHaveLength(1);
+  });
+  it('ricalcola sulle porzioni e produce testo senza euro', () => {
+    const items = aggregate([a], [{ recipeId: a.id, servings: 4 }]);
+    expect(items.find((i) => i.key.startsWith('spaghetti'))!.qty).toBe(360);
+    const txt = shoppingText(items);
+    expect(txt).toContain('spaghetti — 360 g');
+    expect(txt).not.toMatch(/€|euro/i);
+  });
+});
+
+describe('cosa abbiamo in casa', () => {
+  const a = makeRecipe({ title: 'Pomodorini' });
+  const b = makeRecipe({
+    title: 'Zucca',
+    ingredients: [
+      { name: 'rigatoni', qty: 180, unit: 'g', group: 'pasta', essential: true, optional: false, pantry: true },
+      { name: 'zucca', qty: 300, unit: 'g', group: 'condimento', essential: true, optional: false, pantry: false },
+      { name: 'salsiccia', qty: 150, unit: 'g', group: 'condimento', essential: true, optional: false, pantry: false },
+    ],
+  });
+  it('privilegia le ricette senza ingredienti essenziali mancanti', () => {
+    const res = matchPantry([b, a], ['pomodorini', 'zucca']);
+    expect(res[0]!.recipe.id).toBe(a.id);
+    expect(res[0]!.missingEssential).toEqual([]);
+    expect(res[1]!.missingEssential).toEqual(['salsiccia']);
+  });
+  it('nessun ingrediente → nessun risultato', () => {
+    expect(matchPantry([a, b], [])).toEqual([]);
+  });
+});
+
+describe('deduplicazione', () => {
+  const base = { sauce: 'rosso', techniques: ['boil', 'saute'] };
+  const ing = (names: string[]) => names.map((name) => ({ name, essential: true, pantry: false }));
+  it('trova URL identici, stessa fonte e quasi-duplicati', () => {
+    const f = findDuplicates([
+      { id: 'a', title: 'Pasta alla Nerano', url: 'https://www.x.it/nerano/?utm_source=a', authorKey: 'x', ingredients: ing(['zucchine', 'provolone del monaco', 'basilico']), ...base },
+      { id: 'b', title: 'Spaghetti alla Nerano', url: 'https://x.it/nerano', authorKey: 'y', ingredients: ing(['zucchine', 'provolone del monaco', 'basilico']), ...base },
+      { id: 'c', title: 'Pasta e ceci', url: 'https://z.it/ceci', authorKey: 'x', ingredients: ing(['ceci', 'rosmarino']), ...base },
+    ]);
+    expect(f.some((d) => d.kind === 'exact-url' && d.b === 'b')).toBe(true);
+    expect(f.some((d) => d.kind === 'same-source' && d.b === 'c')).toBe(true);
+    expect(f.some((d) => d.kind === 'semantic' && d.a === 'a' && d.b === 'b')).toBe(true);
+  });
+  it('non segnala ricette diverse che condividono qualche ingrediente', () => {
+    const f = findDuplicates([
+      { id: 'a', title: 'Pasta al pomodoro e basilico', url: 'https://a.it/1', authorKey: 'a', ingredients: ing(['pomodori pelati', 'basilico', 'cipolla']), ...base },
+      { id: 'b', title: 'Pasta con tonno e capperi', url: 'https://b.it/2', authorKey: 'b', ingredients: ing(['tonno', 'capperi', 'pomodori pelati', 'olive']), ...base },
+    ]);
+    expect(f).toEqual([]);
+  });
+});
+
+describe('riconciliazione catalogo statico ↔ backend', () => {
+  const a = makeRecipe();
+  const b = makeRecipe();
+  it('tombstone, override, archivio, ricetta nuova, dati invalidi', () => {
+    const custom = makeRecipe({ id: 'nuova', number: 500, title: 'Nuova' });
+    const res = reconcile(
+      [a, b],
+      [
+        { id: a.id, status: 'deleted', origin: 'catalog', data: null, updated_at: '' },
+        { id: b.id, status: 'active', origin: 'catalog', data: { ...b, title: 'Modificata' }, updated_at: '' },
+        { id: 'nuova', status: 'active', origin: 'custom', data: custom, updated_at: '' },
+        { id: 'rotta', status: 'active', origin: 'custom', data: { title: 1 }, updated_at: '' },
+      ],
+    );
+    expect(res.recipes.map((r) => r.title)).toEqual(['Modificata', 'Nuova']);
+    expect(res.invalid).toEqual(['rotta']);
+    const arch = reconcile([a], [{ id: a.id, status: 'archived', origin: 'catalog', data: null, updated_at: '' }]);
+    expect(arch.recipes).toEqual([]);
+    expect(arch.archived[0]!.id).toBe(a.id);
+  });
+});
+
+describe('testo', () => {
+  it('slug, hash stabile e URL canonici', () => {
+    expect(slugify('Pasta "e" patate à la Seppia!')).toBe('pasta-e-patate-a-la-seppia');
+    expect(shortHash('abc')).toBe(shortHash('abc'));
+    expect(canonicalUrl('https://www.tiktok.com/@a/video/1?is_from_webapp=1&sender_device=pc')).toBe('https://tiktok.com/@a/video/1');
+  });
+});

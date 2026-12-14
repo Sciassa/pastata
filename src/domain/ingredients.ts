@@ -20,7 +20,7 @@ const DESCRIPTORS = [
 const SYNONYMS: Array<[RegExp, string]> = [
   [/^parmigiano( reggiano)?$|^grana( padano)?$|^parmesan$/, 'parmigiano'],
   [/^pecorino( romano| sardo| siciliano)?$/, 'pecorino'],
-  [/^(pomodorini|pomodori ciliegini|pomodori datterini|datterini|ciliegini|pomodorini ciliegia)$/, 'pomodorini'],
+  [/^(pomodorini|pomodori ciliegini|pomodori datterini|datterini|ciliegini|pomodorini ciliegia|pomodorini ciliegini|pomodorini datterini|pomodori ciliegia|pomodorini rossi|pomodorini gialli)$/, 'pomodorini'],
   [/^(passata|passata di pomodoro|salsa di pomodoro)$/, 'passata di pomodoro'],
   [/^(pomodori pelati|pelati|polpa di pomodoro|pomodori in scatola)$/, 'pomodori pelati'],
   [/^(concentrato di pomodoro|doppio concentrato|triplo concentrato)( di pomodoro)?$/, 'concentrato di pomodoro'],

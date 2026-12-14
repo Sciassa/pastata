@@ -1,0 +1,4028 @@
+[
+  {
+    "candidate_id": "B1-01",
+    "title_it": "Mezze maniche ricotta, limone ed erbe",
+    "title_original": "Pasta ricotta e limone",
+    "description_it": "Ricotta sciolta con l'acqua di cottura e il succo di limone, un olio appena profumato di aglio e peperoncino, scorza ed erbe fresche alla fine. Il condimento si prepara mentre cuoce la pasta.",
+    "source": {
+      "url": "https://ricette.giallozafferano.it/Pasta-ricotta-e-limone.html",
+      "platform": "website",
+      "domain": "ricette.giallozafferano.it",
+      "publication": "GialloZafferano",
+      "author": "Redazione GialloZafferano",
+      "author_key": "giallozafferano",
+      "verification": "search_indexed",
+      "verified_at": "2026-12-14",
+      "evidence": "Lettura diretta della pagina non possibile (dominio non raggiungibile dallo strumento di fetch della sessione); dati dai risultati di ricerca. Visti nei risultati: scheda 'Molto facile', preparazione 10 min, cottura 12 min, dosi per 4; ingredienti mezze maniche rigate 320 g, ricotta vaccina 250 g, 1 limone non trattato (scorza e succo), 1 spicchio d'aglio, 1 peperoncino fresco, maggiorana, origano, menta, olio, sale; sintesi del procedimento (soffritto di aglio e peperoncino, ricotta sciolta con acqua di cottura e succo di mezzo limone, scorza ed erbe a finire).",
+      "missing_info": "Quantità di erbe e olio non viste; testo dei passaggi visto solo in sintesi."
+    },
+    "cuisine": "italiana",
+    "category": "cremose",
+    "tags": [
+      "veloce",
+      "vegetariana",
+      "fresca"
+    ],
+    "pasta_shape": "mezze-maniche",
+    "pasta_alternatives": [
+      "penne",
+      "rigatoni"
+    ],
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "mezze maniche rigate",
+        "qty": 160,
+        "unit": "g",
+        "group": "pasta",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "ricotta vaccina",
+        "qty": 125,
+        "unit": "g",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "limone non trattato",
+        "qty": 1,
+        "unit": "pz",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false,
+        "note": "scorza intera e succo di mezzo frutto"
+      },
+      {
+        "name": "aglio",
+        "qty": 1,
+        "unit": "spicchio",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "peperoncino fresco",
+        "qty": 0.5,
+        "unit": "pz",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "maggiorana fresca",
+        "qty": 1,
+        "unit": "rametto",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "menta fresca",
+        "qty": 4,
+        "unit": "foglia",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "origano",
+        "qty": 1,
+        "unit": "pizzico",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "olio extravergine d'oliva",
+        "qty": 2,
+        "unit": "cucchiaio",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "sale",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "pepe nero",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      }
+    ],
+    "prep_min": 5,
+    "cook_min": 12,
+    "total_min": 20,
+    "cost_rating": 2,
+    "complexity_rating": 2,
+    "steps": [
+      {
+        "text": "Porta a bollore abbondante acqua in una pentola capiente e salala.",
+        "minutes": 8,
+        "timer_min": null,
+        "technique": "boil"
+      },
+      {
+        "text": "Cuoci le mezze maniche per il tempo indicato sulla confezione meno un minuto.",
+        "minutes": 11,
+        "timer_min": 11,
+        "technique": "boil"
+      },
+      {
+        "text": "Intanto scalda l'olio in padella a fuoco dolce con l'aglio schiacciato e il peperoncino a rondelle per 2 minuti, poi elimina l'aglio.",
+        "minutes": 2,
+        "timer_min": null,
+        "technique": "saute"
+      },
+      {
+        "text": "In una ciotola lavora la ricotta con un mestolo d'acqua di cottura, il succo di mezzo limone, sale e pepe fino a ottenere una crema liscia.",
+        "minutes": 2,
+        "timer_min": null,
+        "technique": "mix"
+      },
+      {
+        "text": "Scola la pasta tenendo da parte un po' d'acqua, versala nella padella con l'olio aromatico, aggiungi la crema di ricotta e mescola a fuoco spento, allungando con acqua se serve.",
+        "minutes": 1,
+        "timer_min": null,
+        "technique": "toss"
+      },
+      {
+        "text": "Completa con la scorza di limone grattugiata e le erbe tritate e servi subito.",
+        "minutes": 1,
+        "timer_min": null,
+        "technique": "zest"
+      }
+    ],
+    "substitutions": [
+      "Ricotta vaccina → ricotta di pecora per un gusto più deciso",
+      "Mezze maniche → penne rigate o rigatoni"
+    ],
+    "mistakes": [
+      "Non scaldare la ricotta sul fuoco: diventa granulosa",
+      "Grattugia solo la parte gialla della scorza: la parte bianca è amara"
+    ],
+    "food_safety": [],
+    "allergens": [
+      "glutine",
+      "latte"
+    ],
+    "equipment": [
+      "pentola",
+      "padella",
+      "ciotola",
+      "grattugia"
+    ],
+    "pairing": {
+      "wine": {
+        "style": "Bianco giovane aromatico (es. Vermentino ligure)",
+        "why": "L'acidità e le note agrumate seguono il limone e alleggeriscono la morbidezza della ricotta."
+      },
+      "beer": {
+        "style": "Blanche",
+        "why": "Le note di scorza d'arancia e coriandolo richiamano agrumi ed erbe senza coprire il latticino."
+      },
+      "soft": {
+        "style": "Acqua frizzante con foglie di menta",
+        "why": "La carbonica pulisce il palato dalla crema e la menta riprende le erbe del piatto."
+      }
+    },
+    "adapted": "Dosi dimezzate da 4 a 2; quantità di erbe e olio stimate; tempo totale stimato includendo l'ebollizione dell'acqua.",
+    "visual": {
+      "sauce": "crema",
+      "hero": [
+        "ricotta",
+        "lemon",
+        "herbs"
+      ]
+    }
+  },
+  {
+    "candidate_id": "B1-02",
+    "title_it": "Orecchiette con sarde, arancia, olive e mollica croccante",
+    "title_original": "Orecchiette con sarde, olive, arancia e crumble di pane",
+    "description_it": "Sarde fresche rosolate con aglio e insaporite con succo, scorza e spicchi d'arancia, olive leccine e finocchietto. La mollica tostata in padella aggiunge la parte croccante.",
+    "source": {
+      "url": "https://www.cucchiaio.it/ricetta/orecchiette-con-sarde-olive-arancia-e-crumble-di-pane/",
+      "platform": "website",
+      "domain": "cucchiaio.it",
+      "publication": "Il Cucchiaio d'Argento",
+      "author": "Redazione Il Cucchiaio d'Argento",
+      "author_key": "cucchiaio-d-argento",
+      "verification": "search_indexed",
+      "verified_at": "2026-12-14",
+      "evidence": "Visti nei risultati di ricerca: ingredienti per 4, cioè orecchiette fresche 500 g, sarde fresche 400 g, 2 arance non trattate, 2 cucchiai di olive leccine denocciolate, 1 ciuffo di finocchietto, 1 spicchio d'aglio, 50 g di mollica di pane pugliese, olio, sale. Procedimento in sintesi: mollica dorata in padella, sarde rosolate con aglio e olio, poi succo, scorza e spicchi d'arancia, olive e finocchietto per 4-5 minuti. Tempi indicati: 25 min di preparazione e 15 di cottura.",
+      "missing_info": "Pagina non letta direttamente; quantità d'olio non viste."
+    },
+    "cuisine": "italiana-regionale",
+    "region": "Sud Italia",
+    "category": "mare",
+    "tags": [
+      "croccante",
+      "invernale",
+      "senza-lattosio"
+    ],
+    "pasta_shape": "orecchiette",
+    "pasta_alternatives": [
+      "casarecce",
+      "strozzapreti"
+    ],
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "orecchiette secche",
+        "qty": 180,
+        "unit": "g",
+        "group": "pasta",
+        "essential": true,
+        "optional": false,
+        "pantry": false,
+        "note": "la fonte usa 500 g di orecchiette fresche per 4"
+      },
+      {
+        "name": "sarde fresche",
+        "qty": 200,
+        "unit": "g",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false,
+        "note": "meglio già aperte e spinate dal pescivendolo"
+      },
+      {
+        "name": "arancia non trattata",
+        "qty": 1,
+        "unit": "pz",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "olive leccine denocciolate",
+        "qty": 1,
+        "unit": "cucchiaio",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "finocchietto selvatico",
+        "qty": 1,
+        "unit": "ciuffo",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": false,
+        "note": "in alternativa le barbe di un finocchio"
+      },
+      {
+        "name": "aglio",
+        "qty": 1,
+        "unit": "spicchio",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "mollica di pane raffermo",
+        "qty": 30,
+        "unit": "g",
+        "group": "guarnizione",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "olio extravergine d'oliva",
+        "qty": 3,
+        "unit": "cucchiaio",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "sale",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      }
+    ],
+    "prep_min": 12,
+    "cook_min": 15,
+    "total_min": 32,
+    "cost_rating": 2,
+    "complexity_rating": 3,
+    "steps": [
+      {
+        "text": "Porta a bollore abbondante acqua in una pentola capiente e salala.",
+        "minutes": 8,
+        "timer_min": null,
+        "technique": "boil"
+      },
+      {
+        "text": "Sbriciola finemente la mollica e tostala in padella con un cucchiaio d'olio, mescolando, finché è dorata e croccante; tienila da parte.",
+        "minutes": 4,
+        "timer_min": null,
+        "technique": "toast"
+      },
+      {
+        "text": "Pulisci le sarde eliminando testa, interiora e lisca, sciacquale e asciugale; salta il passaggio se le hai comprate già aperte.",
+        "minutes": 8,
+        "timer_min": null,
+        "technique": "chop"
+      },
+      {
+        "text": "Grattugia metà della scorza dell'arancia, spremi metà del frutto e pela a vivo l'altra metà ricavando gli spicchi.",
+        "minutes": 3,
+        "timer_min": null,
+        "technique": "zest"
+      },
+      {
+        "text": "Cuoci le orecchiette per il tempo indicato sulla confezione.",
+        "minutes": 12,
+        "timer_min": 12,
+        "technique": "boil"
+      },
+      {
+        "text": "Nel frattempo rosola l'aglio in due cucchiai d'olio, adagia le sarde e cuocile 2 minuti; aggiungi succo, scorza e spicchi d'arancia, olive e finocchietto tritato, sala e lascia insaporire 4-5 minuti a fuoco dolce.",
+        "minutes": 7,
+        "timer_min": null,
+        "technique": "saute"
+      },
+      {
+        "text": "Scola le orecchiette al dente e saltale nel condimento con un goccio d'acqua di cottura per un minuto, muovendo la padella senza rompere troppo le sarde.",
+        "minutes": 1,
+        "timer_min": null,
+        "technique": "toss"
+      },
+      {
+        "text": "Servi cospargendo con la mollica croccante solo all'ultimo momento.",
+        "minutes": 1,
+        "timer_min": null,
+        "technique": "plate"
+      }
+    ],
+    "substitutions": [
+      "Orecchiette secche → 250 g di orecchiette fresche, come nella fonte (cuociono in pochi minuti)",
+      "Sarde → alici fresche",
+      "Finocchietto selvatico → barbe di finocchio fresco"
+    ],
+    "mistakes": [
+      "Mescolare troppo le sarde in padella le riduce in poltiglia",
+      "Unire la mollica in anticipo le fa perdere la croccantezza"
+    ],
+    "food_safety": [
+      "Usa pesce freschissimo, conservalo in frigorifero fino all'uso e cuocilo completamente"
+    ],
+    "allergens": [
+      "glutine",
+      "pesce"
+    ],
+    "equipment": [
+      "pentola",
+      "2 padelle",
+      "grattugia",
+      "coltello"
+    ],
+    "pairing": {
+      "wine": {
+        "style": "Rosato pugliese (es. Negroamaro rosato)",
+        "why": "Freschezza e un minimo di struttura reggono la grassezza delle sarde e il profumo dell'arancia."
+      },
+      "beer": {
+        "style": "Saison",
+        "why": "Secchezza e speziatura leggera sostengono il pesce azzurro e il finocchietto."
+      },
+      "soft": {
+        "style": "Spremuta d'arancia allungata con acqua frizzante",
+        "why": "Riprende l'agrume del piatto e la carbonica pulisce dal grasso del pesce."
+      }
+    },
+    "adapted": "Dosi scalate da 4 a 2; orecchiette fresche sostituite con secche per praticità; quantità d'olio e tempo totale stimati.",
+    "visual": {
+      "sauce": "olio",
+      "hero": [
+        "orange",
+        "olive",
+        "breadcrumb",
+        "fennel"
+      ]
+    }
+  },
+  {
+    "candidate_id": "B1-03",
+    "title_it": "Mezze maniche e patate con olio alle erbe e Fiore Sardo",
+    "title_original": "Mezze maniche con patate, erbe e olio",
+    "description_it": "Patate a cubetti cotte nella stessa acqua della pasta, poi condite con un olio crudo profumato di erbe fresche, scorza di limone e pepe pestato. Il pecorino sardo in scaglie completa il piatto.",
+    "source": {
+      "url": "https://www.salepepe.it/ricette/primi/pasta-secca/maccheroni-o-mezze-maniche/mezze-maniche-con-patate-ricetta/",
+      "platform": "website",
+      "domain": "salepepe.it",
+      "publication": "Sale&Pepe",
+      "author": "Redazione Sale&Pepe",
+      "author_key": "salepepe",
+      "verification": "search_indexed",
+      "verified_at": "2026-12-14",
+      "evidence": "Visti nei risultati di ricerca: per 4 persone 250 g di mezze maniche, 200 g di patate, 10 g di erba cipollina, 40 g di Fiore Sardo, 1 limone, maggiorana, timo, olio extravergine, sale, 5 grani di pepe nero; 20 min di preparazione e 15 di cottura. Procedimento in sintesi: olio insaporito per mezz'ora con erbe e scorza di mezzo limone, patate cotte con la pasta, pepe pestato, pecorino a scaglie.",
+      "missing_info": "Quantità di maggiorana, timo e olio non viste; nella fonte l'elenco ingredienti cita il Fiore Sardo e il procedimento parla di pecorino."
+    },
+    "cuisine": "italiana",
+    "category": "verdure",
+    "tags": [
+      "vegetariana",
+      "one-pot"
+    ],
+    "pasta_shape": "mezze-maniche",
+    "pasta_alternatives": [
+      "ditalini",
+      "rigatoni"
+    ],
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "mezze maniche",
+        "qty": 160,
+        "unit": "g",
+        "group": "pasta",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "patate a pasta gialla",
+        "qty": 150,
+        "unit": "g",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false,
+        "note": "a cubetti di circa 1 cm"
+      },
+      {
+        "name": "erba cipollina",
+        "qty": 5,
+        "unit": "g",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "maggiorana fresca",
+        "qty": 1,
+        "unit": "rametto",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "timo fresco",
+        "qty": 2,
+        "unit": "rametto",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "limone non trattato",
+        "qty": 0.5,
+        "unit": "pz",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": false,
+        "note": "solo la scorza"
+      },
+      {
+        "name": "Fiore Sardo",
+        "qty": 30,
+        "unit": "g",
+        "group": "guarnizione",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "olio extravergine d'oliva",
+        "qty": 3,
+        "unit": "cucchiaio",
+        "group": "dispensa",
+        "essential": true,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "pepe nero in grani",
+        "qty": 5,
+        "unit": "pz",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true,
+        "note": "pestati al mortaio"
+      },
+      {
+        "name": "sale",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      }
+    ],
+    "prep_min": 8,
+    "cook_min": 13,
+    "total_min": 24,
+    "cost_rating": 2,
+    "complexity_rating": 1,
+    "steps": [
+      {
+        "text": "Porta a bollore abbondante acqua in una pentola capiente e salala.",
+        "minutes": 8,
+        "timer_min": null,
+        "technique": "boil"
+      },
+      {
+        "text": "Trita erba cipollina, maggiorana e timo e mettili in una ciotola capiente con l'olio e la scorza grattugiata di mezzo limone; lascia insaporire mentre prepari il resto.",
+        "minutes": 4,
+        "timer_min": null,
+        "technique": "chop"
+      },
+      {
+        "text": "Pela le patate e tagliale a cubetti di circa 1 cm.",
+        "minutes": 4,
+        "timer_min": null,
+        "technique": "chop"
+      },
+      {
+        "text": "Cala patate e mezze maniche insieme nell'acqua bollente e cuoci per il tempo della pasta, fino a quando è al dente.",
+        "minutes": 12,
+        "timer_min": 12,
+        "technique": "boil"
+      },
+      {
+        "text": "Pesta i grani di pepe nel mortaio e riduci il Fiore Sardo in scaglie sottili con un pelapatate.",
+        "minutes": 2,
+        "timer_min": null,
+        "technique": "grate"
+      },
+      {
+        "text": "Scola pasta e patate con un goccio d'acqua di cottura, versale nella ciotola con l'olio alle erbe, aggiungi il pepe e mescola bene.",
+        "minutes": 1,
+        "timer_min": null,
+        "technique": "toss"
+      },
+      {
+        "text": "Completa con le scaglie di formaggio e servi.",
+        "minutes": 1,
+        "timer_min": null,
+        "technique": "plate"
+      }
+    ],
+    "substitutions": [
+      "Fiore Sardo → pecorino romano o caciocavallo",
+      "Erbe fresche → secche solo in emergenza, a metà dose"
+    ],
+    "mistakes": [
+      "Cubetti di patata troppo grandi non cuociono nel tempo della pasta",
+      "Non scaldare l'olio alle erbe: il profumo si sente proprio perché è crudo"
+    ],
+    "food_safety": [],
+    "allergens": [
+      "glutine",
+      "latte"
+    ],
+    "equipment": [
+      "pentola",
+      "ciotola",
+      "mortaio",
+      "pelapatate"
+    ],
+    "pairing": {
+      "wine": {
+        "style": "Vermentino di Sardegna",
+        "why": "Sapidità e note erbacee si legano al timo, alla maggiorana e al pecorino sardo."
+      },
+      "beer": {
+        "style": "Helles",
+        "why": "Corpo leggero e malto morbido accompagnano l'amido di pasta e patate senza coprire le erbe."
+      },
+      "soft": {
+        "style": "Tè freddo al limone non zuccherato",
+        "why": "La nota agrumata riprende la scorza di limone e rinfresca."
+      }
+    },
+    "adapted": "Dosi scalate da 4 a 2 con la pasta portata a 160 g; l'olio si insaporisce durante la cottura invece che per 30 minuti; tempo totale stimato.",
+    "visual": {
+      "sauce": "olio",
+      "hero": [
+        "potato",
+        "herbs",
+        "cheese",
+        "lemon"
+      ]
+    }
+  },
+  {
+    "candidate_id": "B1-04",
+    "title_it": "Spaghettoni mollicati con colatura di alici e prezzemolo",
+    "title_original": "Spaghettoni mollicati con colatura di alici",
+    "description_it": "La colatura di alici, sciolta a crudo nell'olio con aglio e peperoncino, dà tutta la sapidità. Il pane raffermo frullato con il prezzemolo e tostato diventa una copertura verde e croccante.",
+    "source": {
+      "url": "https://www.agrodolce.it/ricette/spaghettoni-mollicati-colatura-alici",
+      "platform": "website",
+      "domain": "agrodolce.it",
+      "publication": "Agrodolce",
+      "author": "Redazione Agrodolce",
+      "author_key": "agrodolce",
+      "verification": "search_indexed",
+      "verified_at": "2026-12-14",
+      "evidence": "Visti nei risultati di ricerca: per 4 persone 400 g di spaghettoni, 2 cucchiai di colatura, 200 g di pane raffermo, prezzemolo, 6 cucchiai d'olio, peperoncino, 1 spicchio d'aglio; preparazione 25 min, difficoltà bassa; procedimento in 6 passaggi (acqua della pasta non salata, condimento a crudo in ciotola, pane frullato con prezzemolo e tostato); variante con peperoni cruschi o pomodori secchi.",
+      "missing_info": "Quantità di prezzemolo non vista; la fonte è incoerente sull'olio (6 cucchiai in elenco, 5+1 nel procedimento)."
+    },
+    "cuisine": "italiana-regionale",
+    "region": "Campania",
+    "category": "croccanti",
+    "tags": [
+      "croccante",
+      "veloce",
+      "dispensa",
+      "piccante",
+      "senza-lattosio"
+    ],
+    "pasta_shape": "spaghettoni",
+    "pasta_alternatives": [
+      "spaghetti",
+      "linguine"
+    ],
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "spaghettoni",
+        "qty": 180,
+        "unit": "g",
+        "group": "pasta",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "colatura di alici",
+        "qty": 1,
+        "unit": "cucchiaio",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "pane raffermo",
+        "qty": 80,
+        "unit": "g",
+        "group": "guarnizione",
+        "essential": true,
+        "optional": false,
+        "pantry": false,
+        "note": "senza la crosta più dura"
+      },
+      {
+        "name": "prezzemolo",
+        "qty": 1,
+        "unit": "ciuffo",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "olio extravergine d'oliva",
+        "qty": 3,
+        "unit": "cucchiaio",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "aglio",
+        "qty": 1,
+        "unit": "spicchio",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "peperoncino",
+        "qty": 1,
+        "unit": "pz",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": false,
+        "note": "fresco o secco"
+      }
+    ],
+    "prep_min": 8,
+    "cook_min": 12,
+    "total_min": 21,
+    "cost_rating": 2,
+    "complexity_rating": 2,
+    "steps": [
+      {
+        "text": "Porta a bollore l'acqua per la pasta senza salarla: la colatura darà tutta la sapidità necessaria.",
+        "minutes": 8,
+        "timer_min": null,
+        "technique": "boil"
+      },
+      {
+        "text": "In una ciotola capiente unisci la colatura, 2 cucchiai d'olio, l'aglio schiacciato e il peperoncino tritato.",
+        "minutes": 2,
+        "timer_min": null,
+        "technique": "mix"
+      },
+      {
+        "text": "Frulla il pane raffermo con il prezzemolo fino a ottenere briciole verdi e fini.",
+        "minutes": 2,
+        "timer_min": null,
+        "technique": "blend"
+      },
+      {
+        "text": "Tosta le briciole in padella con il cucchiaio d'olio rimasto, mescolando spesso, finché sono dorate e croccanti.",
+        "minutes": 4,
+        "timer_min": null,
+        "technique": "toast"
+      },
+      {
+        "text": "Cuoci gli spaghettoni al dente.",
+        "minutes": 12,
+        "timer_min": 12,
+        "technique": "boil"
+      },
+      {
+        "text": "Scola tenendo un po' d'acqua, elimina l'aglio dal condimento e mescola rapidamente la pasta nella ciotola, aggiungendo poca acqua di cottura per legare.",
+        "minutes": 1,
+        "timer_min": null,
+        "technique": "toss"
+      },
+      {
+        "text": "Servi subito con abbondante mollica croccante sopra.",
+        "minutes": 1,
+        "timer_min": null,
+        "technique": "plate"
+      }
+    ],
+    "substitutions": [
+      "Colatura → 3-4 filetti di alici sott'olio sciolti in padella, salando leggermente l'acqua",
+      "Aggiungi peperoni cruschi sbriciolati o pomodori secchi tritati, variante proposta dalla fonte"
+    ],
+    "mistakes": [
+      "Salare l'acqua rende il piatto troppo sapido",
+      "Esagerare con la colatura copre tutto: per due persone ne basta circa un cucchiaio"
+    ],
+    "food_safety": [],
+    "allergens": [
+      "glutine",
+      "pesce"
+    ],
+    "equipment": [
+      "pentola",
+      "padella",
+      "frullatore",
+      "ciotola"
+    ],
+    "pairing": {
+      "wine": {
+        "style": "Falanghina",
+        "why": "Freschezza e sapidità bilanciano l'intensità salina della colatura."
+      },
+      "beer": {
+        "style": "Pilsner",
+        "why": "Amaro netto e carbonica asciugano la sapidità e accompagnano il tostato del pane."
+      },
+      "soft": {
+        "style": "Acqua tonica con una fetta di limone",
+        "why": "L'amaricante contrasta il sale e rinfresca dopo il peperoncino."
+      }
+    },
+    "adapted": "Dosi scalate da 4 a 2; quantità di prezzemolo stimata; olio uniformato a 3 cucchiai; tempo totale stimato includendo l'ebollizione.",
+    "visual": {
+      "sauce": "olio",
+      "hero": [
+        "anchovy",
+        "breadcrumb",
+        "parsley",
+        "chili"
+      ]
+    }
+  },
+  {
+    "candidate_id": "B1-05",
+    "title_it": "Trofie al pesto di pistacchi, robiola e mortadella croccante",
+    "title_original": "Pasta con mortadella e pistacchi",
+    "description_it": "Pesto di pistacchi reso cremoso da robiola e parmigiano, con striscioline di mortadella passate in padella finché i bordi diventano croccanti.",
+    "source": {
+      "url": "https://www.cookist.it/pasta-con-mortadella-e-pistacchi/",
+      "platform": "website",
+      "domain": "cookist.it",
+      "publication": "Cookist",
+      "author": "Redazione Cookist",
+      "author_key": "cookist",
+      "verification": "search_indexed",
+      "verified_at": "2026-12-14",
+      "evidence": "Visti nei risultati di ricerca: primo cremoso con trofie, pesto di pistacchi, robiola, parmigiano grattugiato e mortadella; 4 persone; 20 min di preparazione e 12 di cottura; pesto frullato, mortadella rosolata in padella, pasta saltata con il condimento; consigliati pistacchi di Bronte e Mortadella Bologna IGP.",
+      "missing_info": "Quantità non viste; composizione esatta del pesto (olio, eventuali altri ingredienti) non vista."
+    },
+    "cuisine": "italiana",
+    "category": "carne-salumi",
+    "tags": [
+      "veloce"
+    ],
+    "pasta_shape": "trofie",
+    "pasta_alternatives": [
+      "casarecce",
+      "fusilli"
+    ],
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "trofie",
+        "qty": 180,
+        "unit": "g",
+        "group": "pasta",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "pistacchi sgusciati non salati",
+        "qty": 50,
+        "unit": "g",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "robiola",
+        "qty": 60,
+        "unit": "g",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "Parmigiano Reggiano grattugiato",
+        "qty": 20,
+        "unit": "g",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "mortadella",
+        "qty": 80,
+        "unit": "g",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false,
+        "note": "in una fetta spessa, a listarelle"
+      },
+      {
+        "name": "olio extravergine d'oliva",
+        "qty": 3,
+        "unit": "cucchiaio",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "sale",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      }
+    ],
+    "prep_min": 10,
+    "cook_min": 12,
+    "total_min": 22,
+    "cost_rating": 3,
+    "complexity_rating": 3,
+    "steps": [
+      {
+        "text": "Porta a bollore abbondante acqua in una pentola capiente e salala.",
+        "minutes": 8,
+        "timer_min": null,
+        "technique": "boil"
+      },
+      {
+        "text": "Frulla i pistacchi con il parmigiano, l'olio e due cucchiai d'acqua fredda fino a ottenere un pesto granuloso; tieni da parte un cucchiaio di pistacchi tritati grossolanamente.",
+        "minutes": 3,
+        "timer_min": null,
+        "technique": "blend"
+      },
+      {
+        "text": "Taglia la mortadella a listarelle e rosolala in padella senza grassi finché è croccante ai bordi; tienine da parte metà.",
+        "minutes": 4,
+        "timer_min": null,
+        "technique": "crisp"
+      },
+      {
+        "text": "Cuoci le trofie per il tempo indicato.",
+        "minutes": 11,
+        "timer_min": 11,
+        "technique": "boil"
+      },
+      {
+        "text": "In una ciotola stempera la robiola con il pesto e un mestolino d'acqua di cottura fino a ottenere una crema.",
+        "minutes": 2,
+        "timer_min": null,
+        "technique": "mix"
+      },
+      {
+        "text": "Scola le trofie nella padella con la mortadella, aggiungi la crema a fuoco spento e mescola, allungando con acqua se serve.",
+        "minutes": 1,
+        "timer_min": null,
+        "technique": "toss"
+      },
+      {
+        "text": "Servi con la mortadella croccante tenuta da parte e la granella di pistacchi.",
+        "minutes": 1,
+        "timer_min": null,
+        "technique": "plate"
+      }
+    ],
+    "substitutions": [
+      "Robiola → stracchino o ricotta",
+      "Mortadella → speck"
+    ],
+    "mistakes": [
+      "Frullare a lungo scalda i pistacchi e il pesto diventa oleoso",
+      "Cuocere la crema sul fuoco fa separare la robiola"
+    ],
+    "food_safety": [],
+    "allergens": [
+      "glutine",
+      "latte",
+      "frutta-a-guscio"
+    ],
+    "equipment": [
+      "pentola",
+      "padella",
+      "frullatore",
+      "ciotola"
+    ],
+    "pairing": {
+      "wine": {
+        "style": "Lambrusco di Sorbara",
+        "why": "Acidità e bollicina sgrassano mortadella e formaggio cremoso."
+      },
+      "beer": {
+        "style": "Amber Ale",
+        "why": "Il malto tostato richiama la frutta secca del pesto."
+      },
+      "soft": {
+        "style": "Acqua frizzante con fettine di cetriolo",
+        "why": "Una freschezza vegetale che alleggerisce la crema."
+      }
+    },
+    "adapted": "Quantità non viste sulla fonte: dosi per 2 stimate in modo editoriale; tempo totale stimato.",
+    "visual": {
+      "sauce": "verde",
+      "hero": [
+        "pistachio",
+        "cured-meat",
+        "cheese"
+      ]
+    }
+  },
+  {
+    "candidate_id": "B1-06",
+    "title_it": "Rigatoni zucca, salsiccia e robiola",
+    "title_original": "Pasta zucca e salsiccia",
+    "description_it": "Salsiccia sbriciolata e zucca a cubetti cotte con la cipolla; parte della zucca si schiaccia e, con la robiola e l'acqua di cottura, diventa la crema che lega il piatto.",
+    "source": {
+      "url": "https://www.fattoincasadabenedetta.it/ricetta/pasta-zucca-e-salsiccia/",
+      "platform": "website",
+      "domain": "fattoincasadabenedetta.it",
+      "publication": "Fatto in casa da Benedetta",
+      "author": "Benedetta Rossi",
+      "author_key": "fattoincasadabenedetta",
+      "verification": "search_indexed",
+      "verified_at": "2026-12-14",
+      "evidence": "Visti nei risultati di ricerca: primo autunnale per 4 persone, circa 30 minuti; rigatoni, zucca, salsiccia, cipolla, robiola, pepe nero; procedimento: salsiccia sbriciolata rosolata con cipolla, zucca a cubetti cotta circa 10 minuti, parte schiacciata con la forchetta, robiola sciolta con acqua di cottura, rigatoni saltati in padella.",
+      "missing_info": "Quantità esatte non viste."
+    },
+    "cuisine": "italiana",
+    "category": "cremose",
+    "tags": [
+      "invernale"
+    ],
+    "pasta_shape": "rigatoni",
+    "pasta_alternatives": [
+      "mezze-maniche",
+      "penne"
+    ],
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "rigatoni",
+        "qty": 180,
+        "unit": "g",
+        "group": "pasta",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "zucca pulita",
+        "qty": 250,
+        "unit": "g",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false,
+        "note": "delica o mantovana"
+      },
+      {
+        "name": "salsiccia",
+        "qty": 150,
+        "unit": "g",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "cipolla",
+        "qty": 0.5,
+        "unit": "pz",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "robiola",
+        "qty": 60,
+        "unit": "g",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "olio extravergine d'oliva",
+        "qty": 1,
+        "unit": "cucchiaio",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "sale",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "pepe nero",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      }
+    ],
+    "prep_min": 8,
+    "cook_min": 20,
+    "total_min": 28,
+    "cost_rating": 2,
+    "complexity_rating": 2,
+    "steps": [
+      {
+        "text": "Porta a bollore abbondante acqua in una pentola capiente e salala.",
+        "minutes": 8,
+        "timer_min": null,
+        "technique": "boil"
+      },
+      {
+        "text": "Trita la cipolla, togli il budello alla salsiccia e sbriciolala; taglia la zucca a cubetti di 1-2 cm.",
+        "minutes": 6,
+        "timer_min": null,
+        "technique": "chop"
+      },
+      {
+        "text": "Rosola la salsiccia in padella con un filo d'olio e la cipolla per 4-5 minuti, finché perde il colore rosa.",
+        "minutes": 5,
+        "timer_min": null,
+        "technique": "saute"
+      },
+      {
+        "text": "Aggiungi la zucca e un mestolino d'acqua calda e cuoci coperto per circa 10 minuti, finché è morbida.",
+        "minutes": 10,
+        "timer_min": 10,
+        "technique": "simmer"
+      },
+      {
+        "text": "Nel frattempo cuoci i rigatoni al dente.",
+        "minutes": 12,
+        "timer_min": 12,
+        "technique": "boil"
+      },
+      {
+        "text": "Schiaccia con la forchetta parte della zucca in padella, unisci la robiola e un mestolo d'acqua di cottura e mescola fino a ottenere una crema.",
+        "minutes": 2,
+        "timer_min": null,
+        "technique": "mix"
+      },
+      {
+        "text": "Salta i rigatoni nel condimento per un minuto e completa con pepe nero macinato al momento.",
+        "minutes": 1,
+        "timer_min": null,
+        "technique": "toss"
+      }
+    ],
+    "substitutions": [
+      "Robiola → stracchino o formaggio spalmabile",
+      "Salsiccia → pancetta a dadini"
+    ],
+    "mistakes": [
+      "Zucca tagliata troppo grossa non si sfalda e non fa crema",
+      "Salare senza assaggiare: salsiccia e robiola sono già sapide"
+    ],
+    "food_safety": [
+      "Cuoci la salsiccia fino a quando non è più rosa all'interno"
+    ],
+    "allergens": [
+      "glutine",
+      "latte"
+    ],
+    "equipment": [
+      "pentola",
+      "padella con coperchio"
+    ],
+    "pairing": {
+      "wine": {
+        "style": "Rosso giovane e fruttato (es. Dolcetto)",
+        "why": "Tannino morbido e frutto rosso reggono il grasso della salsiccia senza coprire la dolcezza della zucca."
+      },
+      "beer": {
+        "style": "Märzen",
+        "why": "Il malto caramellato richiama la zucca e sostiene la salsiccia."
+      },
+      "soft": {
+        "style": "Succo di mela torbido allungato con acqua frizzante",
+        "why": "L'acidità fruttata contrasta dolcezza e grassezza."
+      }
+    },
+    "adapted": "Dosi scalate da 4 a 2 e stimate perché le quantità non erano visibili; tempo totale stimato.",
+    "visual": {
+      "sauce": "arancio",
+      "hero": [
+        "pumpkin",
+        "sausage",
+        "cheese"
+      ]
+    }
+  },
+  {
+    "candidate_id": "B1-07",
+    "title_it": "Spaghetti alla Nerano con provolone del Monaco",
+    "title_original": "Spaghetti alla nerano",
+    "description_it": "Zucchine fritte e poi riprese in padella con la pasta: il provolone del Monaco grattugiato si scioglie con l'acqua di cottura in una crema che avvolge tutto, con basilico fresco alla fine.",
+    "source": {
+      "url": "https://www.misya.info/ricetta/spaghetti-alla-nerano.htm",
+      "platform": "website",
+      "domain": "misya.info",
+      "publication": "Misya",
+      "author": "Flavia Imperatore (Misya)",
+      "author_key": "misya",
+      "verification": "search_indexed",
+      "verified_at": "2026-12-14",
+      "evidence": "Visti nei risultati di ricerca: 4 persone, circa 40 minuti; 350 g di spaghetti, 800 g di zucchine, 250 g di provolone del Monaco, aglio, olio, burro, basilico, sale, pepe; procedimento in 6 passaggi (zucchine fritte, poi in ciotola con burro, provolone grattugiato, aglio in padella, pasta e zucchine mantecate con il formaggio e l'acqua di cottura); suggerita caciotta morbida come alternativa.",
+      "missing_info": "Quantità di burro e di olio per friggere non viste."
+    },
+    "cuisine": "italiana-regionale",
+    "region": "Campania",
+    "category": "regionali-rivisitate",
+    "tags": [
+      "vegetariana",
+      "estiva"
+    ],
+    "pasta_shape": "spaghetti",
+    "pasta_alternatives": [
+      "linguine",
+      "spaghettoni"
+    ],
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "spaghetti",
+        "qty": 180,
+        "unit": "g",
+        "group": "pasta",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "zucchine",
+        "qty": 400,
+        "unit": "g",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "provolone del Monaco",
+        "qty": 110,
+        "unit": "g",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false,
+        "note": "o caciotta morbida"
+      },
+      {
+        "name": "burro",
+        "qty": 15,
+        "unit": "g",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "olio extravergine d'oliva per friggere",
+        "qty": 150,
+        "unit": "ml",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "aglio",
+        "qty": 1,
+        "unit": "spicchio",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "basilico",
+        "qty": 1,
+        "unit": "ciuffo",
+        "group": "guarnizione",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "sale",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "pepe nero",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      }
+    ],
+    "prep_min": 10,
+    "cook_min": 25,
+    "total_min": 35,
+    "cost_rating": 3,
+    "complexity_rating": 3,
+    "steps": [
+      {
+        "text": "Porta a bollore abbondante acqua in una pentola capiente e salala.",
+        "minutes": 8,
+        "timer_min": null,
+        "technique": "boil"
+      },
+      {
+        "text": "Taglia le zucchine a rondelle sottili e asciugale bene.",
+        "minutes": 5,
+        "timer_min": null,
+        "technique": "chop"
+      },
+      {
+        "text": "Friggi le zucchine in più riprese nell'olio caldo finché sono dorate, scolale su carta assorbente e mettile in una ciotola con il burro a fiocchetti e qualche foglia di basilico.",
+        "minutes": 12,
+        "timer_min": null,
+        "technique": "fry"
+      },
+      {
+        "text": "Grattugia il provolone con una grattugia a fori larghi.",
+        "minutes": 2,
+        "timer_min": null,
+        "technique": "grate"
+      },
+      {
+        "text": "Cuoci gli spaghetti un paio di minuti meno del tempo indicato.",
+        "minutes": 9,
+        "timer_min": 9,
+        "technique": "boil"
+      },
+      {
+        "text": "In una padella larga fai imbiondire l'aglio in un cucchiaio d'olio, toglilo, aggiungi le zucchine, la pasta scolata e un mestolo d'acqua di cottura.",
+        "minutes": 2,
+        "timer_min": null,
+        "technique": "toss"
+      },
+      {
+        "text": "A fuoco basso unisci il provolone poco alla volta, aggiungendo acqua di cottura e mescolando finché si forma una crema liscia.",
+        "minutes": 2,
+        "timer_min": null,
+        "technique": "emulsify"
+      },
+      {
+        "text": "Servi subito con basilico fresco e una macinata di pepe.",
+        "minutes": 1,
+        "timer_min": null,
+        "technique": "plate"
+      }
+    ],
+    "substitutions": [
+      "Provolone del Monaco → caciotta morbida, come suggerisce la fonte, oppure provolone dolce con un po' di parmigiano",
+      "Frittura → zucchine saltate in padella con più olio, versione più leggera ma meno fedele"
+    ],
+    "mistakes": [
+      "Friggere troppe zucchine insieme raffredda l'olio e le rende molli",
+      "Fuoco alto quando aggiungi il formaggio lo fa filare e raggrumare"
+    ],
+    "food_safety": [],
+    "allergens": [
+      "glutine",
+      "latte"
+    ],
+    "equipment": [
+      "pentola",
+      "padella larga",
+      "padella per friggere",
+      "grattugia",
+      "carta assorbente"
+    ],
+    "pairing": {
+      "wine": {
+        "style": "Bianco campano di medio corpo (es. Fiano di Avellino)",
+        "why": "Struttura e freschezza bilanciano la frittura e la grassezza del provolone."
+      },
+      "beer": {
+        "style": "Kölsch",
+        "why": "Beva secca e pulita che sgrassa il formaggio senza coprire il basilico."
+      },
+      "soft": {
+        "style": "Acqua frizzante con basilico e una scorza di limone",
+        "why": "Richiama il basilico e pulisce il palato dalla crema."
+      }
+    },
+    "adapted": "Dosi scalate da 4 a 2; olio per friggere e burro stimati; tempo totale ricalcolato per 2 porzioni.",
+    "visual": {
+      "sauce": "crema",
+      "hero": [
+        "zucchini",
+        "cheese",
+        "basil"
+      ]
+    }
+  },
+  {
+    "candidate_id": "B1-08",
+    "title_it": "Pasta, patate e provola risottata",
+    "title_original": "Pasta patate e provola",
+    "description_it": "Pasta corta cotta direttamente con le patate e il brodo, come un risotto, finché l'amido crea una crema densa. La provola affumicata si aggiunge a fuoco spento e fila.",
+    "source": {
+      "url": "https://ricettedellanonna.net/pasta-patate-e-provola-alla-napoletana",
+      "platform": "website",
+      "domain": "ricettedellanonna.net",
+      "publication": "Ricette della Nonna",
+      "author": "Redazione Ricette della Nonna",
+      "author_key": "ricettedellanonna",
+      "verification": "search_indexed",
+      "verified_at": "2026-12-14",
+      "evidence": "Visti nei risultati di ricerca: dosi per 4, cioè 300 g di pasta mista, 2 patate, 250 g di provola, 1 litro di brodo vegetale; cottura 40 minuti; cottura 'risottata' della pasta insieme alle patate che si sfaldano; provola affumicata aggiunta a fuoco spento; consigliati ditalini o mezzi ziti.",
+      "missing_info": "Soffritto e aromi non visti nell'estratto: cipolla, olio e parmigiano completati con giudizio editoriale."
+    },
+    "cuisine": "italiana-regionale",
+    "region": "Campania",
+    "category": "cremose",
+    "tags": [
+      "one-pot",
+      "invernale",
+      "vegetariana"
+    ],
+    "pasta_shape": "ditalini",
+    "pasta_alternatives": [
+      "mezze-maniche",
+      "ziti"
+    ],
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "ditalini o pasta mista corta",
+        "qty": 160,
+        "unit": "g",
+        "group": "pasta",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "patate",
+        "qty": 280,
+        "unit": "g",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "provola affumicata",
+        "qty": 120,
+        "unit": "g",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "brodo vegetale",
+        "qty": 600,
+        "unit": "ml",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "cipolla",
+        "qty": 0.5,
+        "unit": "pz",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": false,
+        "note": "aggiunta editoriale"
+      },
+      {
+        "name": "olio extravergine d'oliva",
+        "qty": 2,
+        "unit": "cucchiaio",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "Parmigiano Reggiano grattugiato",
+        "qty": 20,
+        "unit": "g",
+        "group": "condimento",
+        "essential": false,
+        "optional": true,
+        "pantry": false
+      },
+      {
+        "name": "sale",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "pepe nero",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      }
+    ],
+    "prep_min": 8,
+    "cook_min": 27,
+    "total_min": 35,
+    "cost_rating": 2,
+    "complexity_rating": 3,
+    "steps": [
+      {
+        "text": "Scalda il brodo vegetale e tienilo caldo.",
+        "minutes": 5,
+        "timer_min": null,
+        "technique": "boil"
+      },
+      {
+        "text": "Trita la cipolla, pela le patate e tagliale a cubetti; taglia la provola a dadini.",
+        "minutes": 6,
+        "timer_min": null,
+        "technique": "chop"
+      },
+      {
+        "text": "In una casseruola fai appassire la cipolla nell'olio, aggiungi le patate e lasciale insaporire 2 minuti.",
+        "minutes": 5,
+        "timer_min": null,
+        "technique": "saute"
+      },
+      {
+        "text": "Copri le patate con il brodo e cuoci 10 minuti, finché iniziano ad ammorbidirsi.",
+        "minutes": 10,
+        "timer_min": 10,
+        "technique": "simmer"
+      },
+      {
+        "text": "Unisci la pasta e cuocila nel tegame aggiungendo brodo caldo poco alla volta e mescolando spesso, come per un risotto, finché le patate si sfaldano e la pasta è al dente.",
+        "minutes": 12,
+        "timer_min": 12,
+        "technique": "simmer"
+      },
+      {
+        "text": "A fuoco spento aggiungi la provola, il parmigiano se lo usi e il pepe; mescola finché il formaggio fila e servi dopo un minuto di riposo.",
+        "minutes": 2,
+        "timer_min": null,
+        "technique": "mix"
+      }
+    ],
+    "substitutions": [
+      "Provola affumicata → scamorza",
+      "Brodo vegetale → acqua calda con una crosta di parmigiano"
+    ],
+    "mistakes": [
+      "Brodo freddo blocca la cottura: tienilo sempre caldo",
+      "Mettere la provola sul fuoco acceso la rende gommosa"
+    ],
+    "food_safety": [],
+    "allergens": [
+      "glutine",
+      "latte",
+      "sedano"
+    ],
+    "equipment": [
+      "casseruola",
+      "pentolino per il brodo"
+    ],
+    "pairing": {
+      "wine": {
+        "style": "Piedirosso",
+        "why": "Rosso campano leggero: il frutto e l'acidità tagliano la cremosità e reggono l'affumicato."
+      },
+      "beer": {
+        "style": "Stout secca",
+        "why": "Note tostate e corpo morbido accompagnano la provola affumicata."
+      },
+      "soft": {
+        "style": "Ginger ale secco",
+        "why": "La piccantezza dello zenzero rinfresca il palato dalla crema d'amido."
+      }
+    },
+    "adapted": "Dosi scalate da 4 a 2; cipolla, olio e parmigiano aggiunti con giudizio editoriale; tempi ricalcolati per 2 porzioni. Allergene sedano indicato per il brodo vegetale tipico.",
+    "visual": {
+      "sauce": "crema",
+      "hero": [
+        "potato",
+        "cheese"
+      ]
+    }
+  },
+  {
+    "candidate_id": "B1-09",
+    "title_it": "Orecchiette con cime di rapa, acciughe e pangrattato tostato",
+    "title_original": "Orecchiette alle cime di rapa",
+    "description_it": "Cime di rapa e orecchiette cotte nella stessa acqua, poi saltate in un olio con aglio, peperoncino e acciughe sciolte. Il pangrattato tostato a parte dà la croccantezza.",
+    "source": {
+      "url": "https://www.tavolartegusto.it/ricetta/orecchiette-alle-cime-di-rapa/",
+      "platform": "website",
+      "domain": "tavolartegusto.it",
+      "publication": "Tavolartegusto",
+      "author": "Redazione Tavolartegusto",
+      "author_key": "tavolartegusto",
+      "verification": "search_indexed",
+      "verified_at": "2026-12-14",
+      "evidence": "Visti nei risultati di ricerca: 4 porzioni, 20 min di preparazione e 20 di cottura; 320 g di orecchiette fresche, circa 1 kg di cime di rapa, 70 g d'olio, 6 filetti di acciughe sott'olio, 1 spicchio d'aglio, peperoncino, 50 g di pangrattato, sale; cime cotte 7-8 minuti prima della pasta e poi 3-5 minuti insieme; orecchiette secche 8-10 minuti; pangrattato tostato a parte; variante vegana.",
+      "missing_info": "Tempo di pulizia delle cime non indicato (stimato)."
+    },
+    "cuisine": "italiana-regionale",
+    "region": "Puglia",
+    "category": "regionali-rivisitate",
+    "tags": [
+      "croccante",
+      "invernale",
+      "piccante",
+      "senza-lattosio"
+    ],
+    "pasta_shape": "orecchiette",
+    "pasta_alternatives": [
+      "gnocchetti-sardi",
+      "casarecce"
+    ],
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "orecchiette",
+        "qty": 180,
+        "unit": "g",
+        "group": "pasta",
+        "essential": true,
+        "optional": false,
+        "pantry": false,
+        "note": "secche; o 170 g fresche"
+      },
+      {
+        "name": "cime di rapa",
+        "qty": 500,
+        "unit": "g",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false,
+        "note": "peso lordo"
+      },
+      {
+        "name": "acciughe sott'olio",
+        "qty": 3,
+        "unit": "pz",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false,
+        "note": "filetti"
+      },
+      {
+        "name": "aglio",
+        "qty": 1,
+        "unit": "spicchio",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "peperoncino",
+        "qty": 1,
+        "unit": "pz",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "pangrattato",
+        "qty": 25,
+        "unit": "g",
+        "group": "guarnizione",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "olio extravergine d'oliva",
+        "qty": 3,
+        "unit": "cucchiaio",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "sale",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      }
+    ],
+    "prep_min": 12,
+    "cook_min": 20,
+    "total_min": 35,
+    "cost_rating": 2,
+    "complexity_rating": 3,
+    "steps": [
+      {
+        "text": "Porta a bollore abbondante acqua in una pentola capiente e salala.",
+        "minutes": 8,
+        "timer_min": null,
+        "technique": "boil"
+      },
+      {
+        "text": "Pulisci le cime di rapa tenendo cimette e foglie tenere e lavale bene.",
+        "minutes": 10,
+        "timer_min": null,
+        "technique": "chop"
+      },
+      {
+        "text": "Tosta il pangrattato in padella con un cucchiaio d'olio, mescolando, finché è dorato; tienilo da parte.",
+        "minutes": 3,
+        "timer_min": null,
+        "technique": "toast"
+      },
+      {
+        "text": "Cuoci le cime nell'acqua bollente per 7-8 minuti.",
+        "minutes": 8,
+        "timer_min": 8,
+        "technique": "boil"
+      },
+      {
+        "text": "Aggiungi le orecchiette nella stessa acqua e cuocile per il tempo indicato (8-10 minuti se secche, 3-5 se fresche).",
+        "minutes": 10,
+        "timer_min": 10,
+        "technique": "boil"
+      },
+      {
+        "text": "Nel frattempo, in una padella larga, scalda l'olio rimasto con aglio e peperoncino e sciogli le acciughe a fuoco dolce.",
+        "minutes": 3,
+        "timer_min": null,
+        "technique": "saute"
+      },
+      {
+        "text": "Scola pasta e cime tenendo un po' d'acqua, versale nella padella e salta un minuto con qualche cucchiaio d'acqua di cottura.",
+        "minutes": 2,
+        "timer_min": null,
+        "technique": "toss"
+      },
+      {
+        "text": "Servi con il pangrattato croccante e un filo d'olio crudo.",
+        "minutes": 1,
+        "timer_min": null,
+        "technique": "plate"
+      }
+    ],
+    "substitutions": [
+      "Acciughe → omettile per una versione vegana, come propone la fonte",
+      "Cime di rapa → broccoli o friarielli"
+    ],
+    "mistakes": [
+      "Acciughe a fuoco vivo friggono e diventano amare",
+      "Cime cotte troppo perdono colore e diventano acquose"
+    ],
+    "food_safety": [],
+    "allergens": [
+      "glutine",
+      "pesce"
+    ],
+    "equipment": [
+      "pentola",
+      "2 padelle",
+      "colino"
+    ],
+    "pairing": {
+      "wine": {
+        "style": "Bianco pugliese fresco (es. Verdeca)",
+        "why": "Freschezza e sapidità contrastano l'amarognolo delle cime e il sale delle acciughe."
+      },
+      "beer": {
+        "style": "Golden Ale",
+        "why": "Malto morbido che attenua l'amaro vegetale."
+      },
+      "soft": {
+        "style": "Chinotto",
+        "why": "L'amaricante agrumato dialoga con l'amaro delle cime."
+      }
+    },
+    "adapted": "Dosi scalate da 4 a 2; orecchiette secche proposte come prima scelta (la fonte prevede le fresche e indica i tempi per le secche); tempo di pulizia stimato.",
+    "visual": {
+      "sauce": "olio",
+      "hero": [
+        "greens",
+        "anchovy",
+        "breadcrumb",
+        "chili"
+      ]
+    }
+  },
+  {
+    "candidate_id": "B1-10",
+    "title_it": "Spaghetti aglio, olio, peperoncino e gamberi",
+    "title_original": "Spaghetti rapidi aglio, olio e gamberi",
+    "description_it": "Gamberi sgusciati cotti un paio di minuti nell'olio con aglio a lamelle e peperoncino, poi la pasta saltata un minuto con il prezzemolo. Un piatto di mare essenziale e rapido.",
+    "source": {
+      "url": "https://www.gamberorosso.it/ricette/primi/spaghetti-rapidi-aglio-olio-e-gamberi/",
+      "platform": "website",
+      "domain": "gamberorosso.it",
+      "publication": "Gambero Rosso",
+      "author": "Annalisa Barbagli",
+      "author_key": "gamberorosso",
+      "verification": "search_indexed",
+      "verified_at": "2026-12-14",
+      "evidence": "Visti nei risultati di ricerca: 4 persone, facile, 18 min di preparazione e 10 di cottura; 350 g di spaghetti, 250 g di gamberi freschi, 3 cucchiai d'olio, 2 spicchi d'aglio, 1 peperoncino, prezzemolo tritato, sale; gamberi sciacquati e sgusciati, aglio affettato sottile nell'olio senza scurire, gamberi 1-2 minuti, spaghetti saltati un minuto.",
+      "missing_info": "Nessuna informazione rilevante mancante."
+    },
+    "cuisine": "italiana",
+    "category": "mare",
+    "tags": [
+      "veloce",
+      "piccante",
+      "senza-lattosio"
+    ],
+    "pasta_shape": "spaghetti",
+    "pasta_alternatives": [
+      "linguine",
+      "spaghettoni"
+    ],
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "spaghetti",
+        "qty": 180,
+        "unit": "g",
+        "group": "pasta",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "gamberi freschi",
+        "qty": 130,
+        "unit": "g",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false,
+        "note": "peso sgusciato; o code surgelate"
+      },
+      {
+        "name": "olio extravergine d'oliva",
+        "qty": 2,
+        "unit": "cucchiaio",
+        "group": "dispensa",
+        "essential": true,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "aglio",
+        "qty": 1,
+        "unit": "spicchio",
+        "group": "dispensa",
+        "essential": true,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "peperoncino",
+        "qty": 0.5,
+        "unit": "pz",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "prezzemolo",
+        "qty": 1,
+        "unit": "ciuffo",
+        "group": "guarnizione",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "sale",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      }
+    ],
+    "prep_min": 10,
+    "cook_min": 10,
+    "total_min": 20,
+    "cost_rating": 3,
+    "complexity_rating": 2,
+    "steps": [
+      {
+        "text": "Porta a bollore abbondante acqua in una pentola capiente e salala.",
+        "minutes": 8,
+        "timer_min": null,
+        "technique": "boil"
+      },
+      {
+        "text": "Sciacqua i gamberi, sgusciali ed elimina il filo scuro sul dorso; trita il prezzemolo e affetta l'aglio a lamelle sottili.",
+        "minutes": 7,
+        "timer_min": null,
+        "technique": "chop"
+      },
+      {
+        "text": "Cuoci gli spaghetti al dente.",
+        "minutes": 9,
+        "timer_min": 9,
+        "technique": "boil"
+      },
+      {
+        "text": "Tre minuti prima che la pasta sia pronta scalda l'olio in padella con aglio e peperoncino a fuoco dolce, senza far scurire l'aglio.",
+        "minutes": 2,
+        "timer_min": null,
+        "technique": "saute"
+      },
+      {
+        "text": "Aggiungi i gamberi, sala e cuocili 1-2 minuti, finché diventano rosati.",
+        "minutes": 2,
+        "timer_min": 2,
+        "technique": "saute"
+      },
+      {
+        "text": "Scola gli spaghetti nella padella, saltali un minuto con un goccio d'acqua di cottura e il prezzemolo, poi servi.",
+        "minutes": 1,
+        "timer_min": null,
+        "technique": "toss"
+      }
+    ],
+    "substitutions": [
+      "Gamberi freschi → code di gambero surgelate, scongelate in frigorifero e asciugate",
+      "Prezzemolo → scorza di limone grattugiata"
+    ],
+    "mistakes": [
+      "Gamberi cotti troppo diventano gommosi",
+      "Aglio scurito rende amaro il condimento"
+    ],
+    "food_safety": [
+      "Scongela i gamberi surgelati in frigorifero, cuocili subito e non ricongelarli"
+    ],
+    "allergens": [
+      "glutine",
+      "crostacei"
+    ],
+    "equipment": [
+      "pentola",
+      "padella"
+    ],
+    "pairing": {
+      "wine": {
+        "style": "Verdicchio dei Castelli di Jesi",
+        "why": "Acidità e nota ammandorlata accompagnano la dolcezza dei gamberi e reggono il peperoncino."
+      },
+      "beer": {
+        "style": "Weizen",
+        "why": "Morbidezza e amaro basso smorzano il piccante."
+      },
+      "soft": {
+        "style": "Limonata poco zuccherata",
+        "why": "L'acidità agrumata esalta i crostacei."
+      }
+    },
+    "adapted": "Dosi scalate da 4 a 2; tempo totale ricalcolato includendo l'ebollizione dell'acqua.",
+    "visual": {
+      "sauce": "olio",
+      "hero": [
+        "shrimp",
+        "garlic",
+        "chili",
+        "parsley"
+      ]
+    }
+  },
+  {
+    "candidate_id": "B1-11",
+    "title_it": "Spaghetti burro, acciughe e scorza di limone",
+    "title_original": "Pasta al burro, acciughe e limone",
+    "description_it": "Acciughe sciolte nel burro, mantecatura con l'acqua di cottura e scorza di limone grattugiata alla fine. Pochi ingredienti di dispensa e un risultato lucido e sapido.",
+    "source": {
+      "url": "https://www.soniaperonaci.it/pasta-al-burro-acciughe-e-limone/",
+      "platform": "website",
+      "domain": "soniaperonaci.it",
+      "publication": "Sonia Peronaci",
+      "author": "Sonia Peronaci",
+      "author_key": "soniaperonaci",
+      "verification": "search_indexed",
+      "verified_at": "2026-12-14",
+      "evidence": "Visti nei risultati di ricerca: per 4 persone spaghetti 320 g, burro 150 g, 8 filetti di acciughe sott'olio, scorza di 1 limone; succo non previsto (qualche goccia facoltativa a fine cottura); acciughe sciolte nel burro, scorza solo gialla aggiunta alla fine, acqua di cottura per mantecare; consigliata padella da 28-30 cm; circa 30 minuti in totale.",
+      "missing_info": "Nessuna informazione rilevante mancante."
+    },
+    "cuisine": "italiana",
+    "category": "salvacena",
+    "tags": [
+      "veloce",
+      "dispensa"
+    ],
+    "pasta_shape": "spaghetti",
+    "pasta_alternatives": [
+      "linguine",
+      "bucatini"
+    ],
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "spaghetti",
+        "qty": 160,
+        "unit": "g",
+        "group": "pasta",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "burro",
+        "qty": 70,
+        "unit": "g",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "acciughe sott'olio",
+        "qty": 4,
+        "unit": "pz",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false,
+        "note": "filetti"
+      },
+      {
+        "name": "limone non trattato",
+        "qty": 1,
+        "unit": "pz",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false,
+        "note": "solo la scorza"
+      },
+      {
+        "name": "succo di limone",
+        "qty": null,
+        "unit": "qb",
+        "group": "condimento",
+        "essential": false,
+        "optional": true,
+        "pantry": false,
+        "note": "poche gocce, se il piatto risulta troppo ricco"
+      },
+      {
+        "name": "sale",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      }
+    ],
+    "prep_min": 3,
+    "cook_min": 12,
+    "total_min": 20,
+    "cost_rating": 2,
+    "complexity_rating": 2,
+    "steps": [
+      {
+        "text": "Porta a bollore l'acqua e salala con moderazione: le acciughe sono già sapide.",
+        "minutes": 8,
+        "timer_min": null,
+        "technique": "salt-water"
+      },
+      {
+        "text": "Cuoci gli spaghetti al dente.",
+        "minutes": 10,
+        "timer_min": 10,
+        "technique": "boil"
+      },
+      {
+        "text": "Nel frattempo sciogli il burro a fuoco dolce in una padella larga, aggiungi le acciughe e schiacciale con un cucchiaio di legno finché si disfano.",
+        "minutes": 3,
+        "timer_min": null,
+        "technique": "saute"
+      },
+      {
+        "text": "Scola gli spaghetti tenendo da parte una tazza d'acqua di cottura e trasferiscili nella padella.",
+        "minutes": 1,
+        "timer_min": null,
+        "technique": "drain"
+      },
+      {
+        "text": "Manteca a fuoco medio aggiungendo acqua di cottura poco alla volta finché il burro diventa una salsa lucida e avvolgente.",
+        "minutes": 2,
+        "timer_min": null,
+        "technique": "emulsify"
+      },
+      {
+        "text": "Spegni, grattugia sopra la scorza di limone (solo la parte gialla) e, se serve, aggiungi qualche goccia di succo.",
+        "minutes": 1,
+        "timer_min": null,
+        "technique": "zest"
+      }
+    ],
+    "substitutions": [
+      "Spaghetti → linguine",
+      "Parte del burro → olio extravergine per un risultato più leggero"
+    ],
+    "mistakes": [
+      "Burro che sfrigola e imbrunisce cambia sapore: tieni il fuoco basso",
+      "La parte bianca della scorza rende il piatto amaro"
+    ],
+    "food_safety": [],
+    "allergens": [
+      "glutine",
+      "latte",
+      "pesce"
+    ],
+    "equipment": [
+      "pentola",
+      "padella larga",
+      "grattugia"
+    ],
+    "pairing": {
+      "wine": {
+        "style": "Metodo classico brut (es. Trento DOC)",
+        "why": "Bollicina e acidità tagliano il burro; la sapidità dell'acciuga chiede freschezza."
+      },
+      "beer": {
+        "style": "English Pale Ale",
+        "why": "Amaro lieve e corpo medio bilanciano burro e sale."
+      },
+      "soft": {
+        "style": "Acqua frizzante con una scorza di limone",
+        "why": "Riprende l'aroma del piatto e pulisce il palato dal burro."
+      }
+    },
+    "adapted": "Dosi dimezzate da 4 a 2 con il burro ridotto da 75 a 70 g; tempo totale realistico stimato in 20 minuti.",
+    "visual": {
+      "sauce": "giallo",
+      "hero": [
+        "butter",
+        "anchovy",
+        "lemon"
+      ]
+    }
+  },
+  {
+    "candidate_id": "B1-12",
+    "title_it": "Spaghetti aglio e olio con pomodori secchi e pangrattato dorato",
+    "title_original": "Spaghetti aglio, olio, pomodori secchi e prezzemolo",
+    "description_it": "La base aglio, olio e prezzemolo si arricchisce con pomodori secchi tritati e pangrattato rosolato in poco olio. Sapore concentrato e croccantezza con ingredienti di dispensa.",
+    "source": {
+      "url": "https://ricette.donnamoderna.com/spaghetti-aglio-olio-pomodori-secchi-e-prezzemolo",
+      "platform": "website",
+      "domain": "ricette.donnamoderna.com",
+      "publication": "Donna Moderna",
+      "author": "Redazione Donna Moderna Cucina",
+      "author_key": "donnamoderna",
+      "verification": "search_indexed",
+      "verified_at": "2026-12-14",
+      "evidence": "Visti nei risultati di ricerca: per 4 persone 320 g di spaghetti, 3 spicchi d'aglio, 2 pomodori secchi sott'olio, 1 mazzetto di prezzemolo, 4 cucchiai rasi di pangrattato, olio, sale; pangrattato rosolato in una padellina con olio finché dorato, asciugato su carta e mescolato ai pomodori tritati; pasta condita con l'olio all'aglio e il prezzemolo; ricetta datata 2014.",
+      "missing_info": "Quantità d'olio non vista."
+    },
+    "cuisine": "italiana",
+    "category": "croccanti",
+    "tags": [
+      "croccante",
+      "dispensa",
+      "veloce",
+      "vegana",
+      "senza-lattosio"
+    ],
+    "pasta_shape": "spaghetti",
+    "pasta_alternatives": [
+      "linguine",
+      "bucatini"
+    ],
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "spaghetti",
+        "qty": 160,
+        "unit": "g",
+        "group": "pasta",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "aglio",
+        "qty": 2,
+        "unit": "spicchio",
+        "group": "dispensa",
+        "essential": true,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "pomodori secchi sott'olio",
+        "qty": 2,
+        "unit": "pz",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "prezzemolo",
+        "qty": 1,
+        "unit": "ciuffo",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "pangrattato",
+        "qty": 2,
+        "unit": "cucchiaio",
+        "group": "guarnizione",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "olio extravergine d'oliva",
+        "qty": 4,
+        "unit": "cucchiaio",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "peperoncino",
+        "qty": null,
+        "unit": "qb",
+        "group": "condimento",
+        "essential": false,
+        "optional": true,
+        "pantry": false
+      },
+      {
+        "name": "sale",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      }
+    ],
+    "prep_min": 5,
+    "cook_min": 10,
+    "total_min": 18,
+    "cost_rating": 1,
+    "complexity_rating": 2,
+    "steps": [
+      {
+        "text": "Porta a bollore abbondante acqua in una pentola capiente e salala.",
+        "minutes": 8,
+        "timer_min": null,
+        "technique": "boil"
+      },
+      {
+        "text": "Trita finemente i pomodori secchi sgocciolati e il prezzemolo; affetta l'aglio.",
+        "minutes": 4,
+        "timer_min": null,
+        "technique": "chop"
+      },
+      {
+        "text": "In un padellino rosola il pangrattato con un cucchiaio d'olio, mescolando sempre, finché è dorato; trasferiscilo su carta assorbente e poi mescolalo ai pomodori tritati.",
+        "minutes": 3,
+        "timer_min": null,
+        "technique": "toast"
+      },
+      {
+        "text": "Cuoci gli spaghetti al dente.",
+        "minutes": 10,
+        "timer_min": 10,
+        "technique": "boil"
+      },
+      {
+        "text": "Negli ultimi minuti scalda l'olio rimasto con l'aglio a fuoco dolce finché è appena dorato.",
+        "minutes": 3,
+        "timer_min": null,
+        "technique": "saute"
+      },
+      {
+        "text": "Scola la pasta e saltala nell'olio all'aglio con il prezzemolo e un goccio d'acqua di cottura.",
+        "minutes": 1,
+        "timer_min": null,
+        "technique": "toss"
+      },
+      {
+        "text": "Servi cospargendo ogni piatto con il mix di pangrattato e pomodori secchi.",
+        "minutes": 1,
+        "timer_min": null,
+        "technique": "plate"
+      }
+    ],
+    "substitutions": [
+      "Usa l'olio dei pomodori secchi per tostare il pangrattato",
+      "Aggiungi peperoncino per una versione piccante"
+    ],
+    "mistakes": [
+      "Il pangrattato brucia in pochi secondi: mescola sempre e toglilo appena dorato",
+      "Il crumble unito troppo presto si inumidisce"
+    ],
+    "food_safety": [],
+    "allergens": [
+      "glutine"
+    ],
+    "equipment": [
+      "pentola",
+      "padella",
+      "padellino",
+      "carta assorbente"
+    ],
+    "pairing": {
+      "wine": {
+        "style": "Cerasuolo d'Abruzzo",
+        "why": "Frutto e freschezza reggono la concentrazione dei pomodori secchi e dell'aglio."
+      },
+      "beer": {
+        "style": "Vienna Lager",
+        "why": "Le note di crosta di pane richiamano il pangrattato tostato."
+      },
+      "soft": {
+        "style": "Acqua frizzante con una fetta d'arancia",
+        "why": "Una nota dolce-acidula che bilancia aglio e sapidità."
+      }
+    },
+    "adapted": "Dosi scalate da 4 a 2, mantenendo 2 pomodori secchi (la fonte ne usa 2 per 4) per dare più carattere; olio stimato; tempo totale stimato.",
+    "visual": {
+      "sauce": "olio",
+      "hero": [
+        "garlic",
+        "tomato",
+        "parsley",
+        "breadcrumb"
+      ]
+    }
+  },
+  {
+    "candidate_id": "B1-13",
+    "title_it": "Ditalini alla mattacchiona con guanciale, pecorino e basilico",
+    "title_original": "Pasta alla Mattacchiona",
+    "description_it": "Guanciale croccante sfumato con vino bianco, crema di pecorino fuori dal fuoco e basilico spezzato all'ultimo. Un primo laziale poco noto, vicino alla gricia ma con una nota fresca.",
+    "source": {
+      "url": "https://www.ilclubdellericette.it/ricetta/pasta-alla-mattacchiona",
+      "platform": "website",
+      "domain": "ilclubdellericette.it",
+      "publication": "Il Club delle Ricette",
+      "author": "Giorgio Loda",
+      "author_key": "ilclubdellericette",
+      "verification": "search_indexed",
+      "verified_at": "2026-12-14",
+      "evidence": "Visti nei risultati di ricerca: per 4 persone circa 360 g di ditalini rigati o cannolicchi, 160 g di guanciale, 70 g di pecorino, basilico fresco, uno spruzzo di vino bianco secco, 1 spicchio d'aglio, olio, pepe nero, sale grosso; ricetta firmata Giorgio Loda; difficoltà media, 10 min di preparazione e 15 di cottura; consigli: basilico a fuoco spento e tagliato all'ultimo, pecorino mantecato fuori dal fuoco, niente sale nel condimento; alternative di formato.",
+      "missing_info": "Nessuna informazione rilevante mancante."
+    },
+    "cuisine": "italiana-regionale",
+    "region": "Lazio",
+    "category": "carne-salumi",
+    "tags": [
+      "estiva"
+    ],
+    "pasta_shape": "ditalini",
+    "pasta_alternatives": [
+      "mezze-maniche",
+      "tortiglioni",
+      "spaghetti"
+    ],
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "ditalini rigati",
+        "qty": 180,
+        "unit": "g",
+        "group": "pasta",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "guanciale",
+        "qty": 80,
+        "unit": "g",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "pecorino romano grattugiato",
+        "qty": 35,
+        "unit": "g",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "basilico",
+        "qty": 1,
+        "unit": "ciuffo",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "vino bianco secco",
+        "qty": 30,
+        "unit": "ml",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "aglio",
+        "qty": 1,
+        "unit": "spicchio",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "olio extravergine d'oliva",
+        "qty": 1,
+        "unit": "cucchiaio",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "pepe nero",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "sale grosso",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true,
+        "note": "solo per l'acqua"
+      }
+    ],
+    "prep_min": 5,
+    "cook_min": 15,
+    "total_min": 23,
+    "cost_rating": 3,
+    "complexity_rating": 3,
+    "steps": [
+      {
+        "text": "Porta a bollore l'acqua e salala con sale grosso.",
+        "minutes": 8,
+        "timer_min": null,
+        "technique": "boil"
+      },
+      {
+        "text": "Taglia il guanciale a listarelle e rosolalo in padella con l'aglio e un filo d'olio a fuoco medio finché è croccante.",
+        "minutes": 6,
+        "timer_min": null,
+        "technique": "crisp"
+      },
+      {
+        "text": "Sfuma con il vino bianco, lascia evaporare, togli l'aglio e spegni.",
+        "minutes": 1,
+        "timer_min": null,
+        "technique": "simmer"
+      },
+      {
+        "text": "Cuoci i ditalini al dente.",
+        "minutes": 11,
+        "timer_min": 11,
+        "technique": "boil"
+      },
+      {
+        "text": "In una ciotola lavora il pecorino con poca acqua di cottura tiepida fino a ottenere una crema.",
+        "minutes": 2,
+        "timer_min": null,
+        "technique": "whisk"
+      },
+      {
+        "text": "Scola la pasta nella padella del guanciale e, a fuoco spento, unisci la crema di pecorino mescolando energicamente; allunga con acqua se serve.",
+        "minutes": 2,
+        "timer_min": null,
+        "technique": "emulsify"
+      },
+      {
+        "text": "Aggiungi il basilico spezzato a mano all'ultimo momento e completa con pepe nero.",
+        "minutes": 1,
+        "timer_min": null,
+        "technique": "plate"
+      }
+    ],
+    "substitutions": [
+      "Ditalini → mezze maniche, tortiglioni o spaghetti, come indica la fonte",
+      "Pecorino → metà pecorino e metà Parmigiano per un gusto più morbido"
+    ],
+    "mistakes": [
+      "Pecorino aggiunto sul fuoco acceso si raggruma",
+      "Basilico tagliato in anticipo si ossida e perde profumo"
+    ],
+    "food_safety": [],
+    "allergens": [
+      "glutine",
+      "latte",
+      "solfiti"
+    ],
+    "equipment": [
+      "pentola",
+      "padella",
+      "ciotola"
+    ],
+    "pairing": {
+      "wine": {
+        "style": "Cesanese del Piglio",
+        "why": "Rosso laziale fresco, con tannino leggero che pulisce il grasso del guanciale."
+      },
+      "beer": {
+        "style": "Red Ale",
+        "why": "Il malto tostato regge la sapidità di guanciale e pecorino."
+      },
+      "soft": {
+        "style": "Acqua frizzante con limone e foglie di basilico",
+        "why": "Riprende il basilico e alleggerisce il grasso."
+      }
+    },
+    "adapted": "Dosi dimezzate da 4 a 2; tempo totale stimato includendo l'ebollizione.",
+    "visual": {
+      "sauce": "crema",
+      "hero": [
+        "cured-meat",
+        "cheese",
+        "basil"
+      ]
+    }
+  },
+  {
+    "candidate_id": "B1-14",
+    "title_it": "Fusilli integrali con hummus agli agrumi",
+    "title_original": "Pasta con hummus di ceci agli agrumi",
+    "description_it": "Hummus di ceci profumato con scorza e succo di limone, lime e pompelmo, sciolto con l'acqua di cottura: un condimento a crudo, vegano, pronto in meno di venti minuti.",
+    "source": {
+      "url": "https://www.vegolosi.it/ricette-vegane/pesto-ceci-lime-menta/",
+      "platform": "website",
+      "domain": "vegolosi.it",
+      "publication": "Vegolosi",
+      "author": "Redazione Vegolosi",
+      "author_key": "vegolosi",
+      "verification": "search_indexed",
+      "verified_at": "2026-12-14",
+      "evidence": "Visti nei risultati di ricerca: 500 g di fusilli integrali, 350 g di hummus di ceci classico, 1 limone bio, 1 lime, 1 pompelmo bio; preparazione 5 min, cottura 10, totale 15, per 6 persone; scorze grattugiate e succo uniti all'hummus, ammorbidito con l'acqua di cottura; la stessa testata ha una ricetta base di hummus (ceci, tahina, limone, aglio, olio, sale).",
+      "missing_info": "Quantità esatte di scorza e succo usate viste solo in sintesi."
+    },
+    "cuisine": "fusion",
+    "category": "salvacena",
+    "tags": [
+      "vegana",
+      "veloce",
+      "fresca",
+      "senza-lattosio"
+    ],
+    "pasta_shape": "fusilli",
+    "pasta_alternatives": [
+      "casarecce",
+      "penne"
+    ],
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "fusilli integrali",
+        "qty": 170,
+        "unit": "g",
+        "group": "pasta",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "hummus di ceci",
+        "qty": 120,
+        "unit": "g",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "limone non trattato",
+        "qty": 0.5,
+        "unit": "pz",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false,
+        "note": "scorza e succo"
+      },
+      {
+        "name": "lime",
+        "qty": 0.5,
+        "unit": "pz",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": false,
+        "note": "scorza e succo"
+      },
+      {
+        "name": "pompelmo non trattato",
+        "qty": 0.5,
+        "unit": "pz",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": false,
+        "note": "scorza e un paio di cucchiai di succo"
+      },
+      {
+        "name": "olio extravergine d'oliva",
+        "qty": 1,
+        "unit": "cucchiaio",
+        "group": "dispensa",
+        "essential": false,
+        "optional": true,
+        "pantry": true
+      },
+      {
+        "name": "sale",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "pepe nero",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      }
+    ],
+    "prep_min": 5,
+    "cook_min": 10,
+    "total_min": 18,
+    "cost_rating": 2,
+    "complexity_rating": 1,
+    "steps": [
+      {
+        "text": "Porta a bollore abbondante acqua in una pentola capiente e salala.",
+        "minutes": 8,
+        "timer_min": null,
+        "technique": "boil"
+      },
+      {
+        "text": "Cuoci i fusilli integrali per il tempo indicato sulla confezione.",
+        "minutes": 10,
+        "timer_min": 10,
+        "technique": "boil"
+      },
+      {
+        "text": "Nel frattempo lava gli agrumi, grattugia la scorza e spremi il succo.",
+        "minutes": 3,
+        "timer_min": null,
+        "technique": "zest"
+      },
+      {
+        "text": "In una ciotola capiente mescola l'hummus con le scorze e il succo, aggiungendo il pompelmo poco alla volta e assaggiando.",
+        "minutes": 2,
+        "timer_min": null,
+        "technique": "mix"
+      },
+      {
+        "text": "Scola la pasta tenendo un po' d'acqua e condiscila con l'hummus, ammorbidendolo con l'acqua di cottura fino a renderlo cremoso.",
+        "minutes": 1,
+        "timer_min": null,
+        "technique": "toss"
+      },
+      {
+        "text": "Completa con un filo d'olio e pepe nero.",
+        "minutes": 1,
+        "timer_min": null,
+        "technique": "plate"
+      }
+    ],
+    "substitutions": [
+      "Hummus confezionato → fatto in casa con ceci cotti, tahina, limone, aglio e olio",
+      "Pompelmo → arancia per un profilo più dolce"
+    ],
+    "mistakes": [
+      "Troppo succo di pompelmo rende il piatto amaro",
+      "Senza acqua di cottura l'hummus resta colloso"
+    ],
+    "food_safety": [],
+    "allergens": [
+      "glutine",
+      "sesamo"
+    ],
+    "equipment": [
+      "pentola",
+      "ciotola",
+      "grattugia",
+      "spremiagrumi"
+    ],
+    "pairing": {
+      "wine": {
+        "style": "Sauvignon Blanc",
+        "why": "Acidità e note verdi e agrumate in sintonia con lime e pompelmo."
+      },
+      "beer": {
+        "style": "American Pale Ale",
+        "why": "I luppoli agrumati richiamano la scorza di pompelmo; corpo leggero adatto ai ceci."
+      },
+      "soft": {
+        "style": "Acqua frizzante con lime",
+        "why": "Rinforza la freschezza del condimento."
+      }
+    },
+    "adapted": "Dosi scalate da 6 a 2; ripartizione degli agrumi stimata; tempo totale ricalcolato includendo l'ebollizione.",
+    "visual": {
+      "sauce": "crema",
+      "hero": [
+        "legume",
+        "lemon",
+        "lime"
+      ]
+    }
+  },
+  {
+    "candidate_id": "B1-15",
+    "title_it": "Pasta e fagioli lampo con borlotti e rosmarino",
+    "title_original": "Pasta ai fagioli",
+    "description_it": "Borlotti già cotti insaporiti con cipolla e rosmarino, in parte frullati con concentrato di pomodoro: una pasta e fagioli vegana e cremosa, senza ammollo né lunghe cotture.",
+    "source": {
+      "url": "https://www.cucinabotanica.com/ricette/pasta-ai-fagioli/",
+      "platform": "website",
+      "domain": "cucinabotanica.com",
+      "publication": "Cucina Botanica",
+      "author": "Carlotta Perego",
+      "author_key": "cucinabotanica",
+      "verification": "search_indexed",
+      "verified_at": "2026-12-14",
+      "evidence": "Visti nei risultati di ricerca: tempo indicato 20 minuti; circa 300 g di borlotti già cotti, 150 g di pasta a scelta, 2 cucchiai di concentrato di pomodoro, mezza cipolla dorata, rosmarino, acqua calda, sale, olio, pepe, peperoncino; procedimento parziale (cipolla appassita con rosmarino, fagioli insaporiti, acqua calda e concentrato, parte frullata).",
+      "missing_info": "Cottura della pasta non vista nell'estratto; numero di porzioni non visto."
+    },
+    "cuisine": "italiana",
+    "category": "regionali-rivisitate",
+    "tags": [
+      "vegana",
+      "dispensa",
+      "invernale",
+      "one-pot",
+      "senza-lattosio"
+    ],
+    "pasta_shape": "ditalini",
+    "pasta_alternatives": [
+      "mezze-maniche",
+      "conchiglie"
+    ],
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "ditalini",
+        "qty": 150,
+        "unit": "g",
+        "group": "pasta",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "borlotti già cotti",
+        "qty": 300,
+        "unit": "g",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false,
+        "note": "circa un barattolo grande, scolati e sciacquati"
+      },
+      {
+        "name": "concentrato di pomodoro",
+        "qty": 2,
+        "unit": "cucchiaio",
+        "group": "dispensa",
+        "essential": true,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "cipolla dorata",
+        "qty": 0.5,
+        "unit": "pz",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "rosmarino",
+        "qty": 1,
+        "unit": "rametto",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "acqua calda",
+        "qty": 500,
+        "unit": "ml",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "olio extravergine d'oliva",
+        "qty": 2,
+        "unit": "cucchiaio",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "sale",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "pepe nero",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "peperoncino",
+        "qty": null,
+        "unit": "qb",
+        "group": "condimento",
+        "essential": false,
+        "optional": true,
+        "pantry": false
+      }
+    ],
+    "prep_min": 5,
+    "cook_min": 20,
+    "total_min": 25,
+    "cost_rating": 1,
+    "complexity_rating": 2,
+    "steps": [
+      {
+        "text": "Scalda circa mezzo litro d'acqua.",
+        "minutes": 3,
+        "timer_min": null,
+        "technique": "boil"
+      },
+      {
+        "text": "Trita la cipolla e falla appassire in una casseruola con l'olio e il rosmarino per 4-5 minuti.",
+        "minutes": 5,
+        "timer_min": null,
+        "technique": "saute"
+      },
+      {
+        "text": "Aggiungi i borlotti scolati e lasciali insaporire per 2 minuti.",
+        "minutes": 2,
+        "timer_min": null,
+        "technique": "saute"
+      },
+      {
+        "text": "Copri con l'acqua calda, unisci il concentrato e porta a bollore; togli il rosmarino e frulla circa metà dei fagioli con il frullatore a immersione.",
+        "minutes": 4,
+        "timer_min": null,
+        "technique": "blend"
+      },
+      {
+        "text": "Aggiungi la pasta e cuocila nella crema di fagioli mescolando spesso, unendo acqua calda se si asciuga troppo.",
+        "minutes": 10,
+        "timer_min": 10,
+        "technique": "simmer"
+      },
+      {
+        "text": "Regola di sale e completa con pepe, peperoncino a piacere e un filo d'olio crudo.",
+        "minutes": 1,
+        "timer_min": null,
+        "technique": "plate"
+      }
+    ],
+    "substitutions": [
+      "Borlotti → cannellini",
+      "Rosmarino → salvia"
+    ],
+    "mistakes": [
+      "La pasta assorbe molto liquido: tieni pronta acqua calda",
+      "Frullare tutti i fagioli toglie consistenza al piatto"
+    ],
+    "food_safety": [],
+    "allergens": [
+      "glutine"
+    ],
+    "equipment": [
+      "casseruola",
+      "frullatore a immersione",
+      "bollitore o pentolino"
+    ],
+    "pairing": {
+      "wine": {
+        "style": "Chianti giovane",
+        "why": "Acidità e tannino moderato bilanciano la cremosità dei legumi."
+      },
+      "beer": {
+        "style": "Dunkel",
+        "why": "Malto bruno e note di pane si accordano al gusto terroso dei fagioli."
+      },
+      "soft": {
+        "style": "Tè nero freddo non zuccherato",
+        "why": "Un tannino leggero che pulisce il palato dalla crema di legumi."
+      }
+    },
+    "adapted": "Cottura della pasta direttamente nella crema di fagioli ricostruita con giudizio editoriale (non vista nell'estratto); quantità d'acqua e tempo totale stimati; dosi considerate per 2 persone.",
+    "visual": {
+      "sauce": "marrone",
+      "hero": [
+        "legume",
+        "tomato",
+        "herbs"
+      ]
+    }
+  },
+  {
+    "candidate_id": "B1-16",
+    "title_it": "Spaghetti con friarielli e salsiccia croccante",
+    "title_original": "Spaghetti friarielli e salsiccia croccante",
+    "description_it": "Friarielli stufati con aglio, olio e peperoncino avvolgono gli spaghetti; la salsiccia al finocchietto, sbriciolata e tostata a parte, va sopra per dare croccantezza.",
+    "source": {
+      "url": "https://blog.cookaround.com/gaianna/spaghetti-friarielli-e-salsiccia/",
+      "platform": "website",
+      "domain": "blog.cookaround.com",
+      "publication": "Cookaround (blog Gaianna)",
+      "author": "Gaianna",
+      "author_key": "cookaround-gaianna",
+      "verification": "search_indexed",
+      "verified_at": "2026-12-14",
+      "evidence": "Visti nei risultati di ricerca: 250 g di spaghetti (senza glutine per l'autrice), 1 kg di friarielli, 1 spicchio d'aglio, peperoncino a piacere, olio extravergine, 2 salsicce fresche al finocchietto selvatico; salsiccia sbriciolata e tostata in padella a parte, friarielli saltati con aglio, olio e peperoncino, pasta mantecata con le verdure e salsiccia croccante sopra; variante con 200 g di provola affumicata a dadini.",
+      "missing_info": "Numero di porzioni e tempi non visti."
+    },
+    "cuisine": "italiana-regionale",
+    "region": "Campania",
+    "category": "carne-salumi",
+    "tags": [
+      "piccante",
+      "invernale",
+      "croccante",
+      "senza-lattosio"
+    ],
+    "pasta_shape": "spaghetti",
+    "pasta_alternatives": [
+      "orecchiette",
+      "fusilli"
+    ],
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "spaghetti",
+        "qty": 180,
+        "unit": "g",
+        "group": "pasta",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "friarielli",
+        "qty": 600,
+        "unit": "g",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false,
+        "note": "peso lordo; in alternativa cime di rapa"
+      },
+      {
+        "name": "salsiccia al finocchietto",
+        "qty": 2,
+        "unit": "pz",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false,
+        "note": "circa 180 g"
+      },
+      {
+        "name": "aglio",
+        "qty": 1,
+        "unit": "spicchio",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "peperoncino",
+        "qty": 1,
+        "unit": "pz",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "olio extravergine d'oliva",
+        "qty": 3,
+        "unit": "cucchiaio",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "sale",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      }
+    ],
+    "prep_min": 12,
+    "cook_min": 20,
+    "total_min": 35,
+    "cost_rating": 2,
+    "complexity_rating": 3,
+    "steps": [
+      {
+        "text": "Porta a bollore abbondante acqua in una pentola capiente e salala.",
+        "minutes": 8,
+        "timer_min": null,
+        "technique": "boil"
+      },
+      {
+        "text": "Pulisci i friarielli tenendo foglie tenere e cimette e lavali bene.",
+        "minutes": 10,
+        "timer_min": null,
+        "technique": "chop"
+      },
+      {
+        "text": "In una padella larga scalda l'olio con aglio e peperoncino, aggiungi i friarielli ancora umidi, copri e cuoci 10 minuti mescolando ogni tanto.",
+        "minutes": 10,
+        "timer_min": 10,
+        "technique": "saute"
+      },
+      {
+        "text": "Intanto togli il budello alle salsicce, sbriciolale e tostale in un'altra padella senza grassi finché sono dorate e croccanti.",
+        "minutes": 8,
+        "timer_min": null,
+        "technique": "crisp"
+      },
+      {
+        "text": "Cuoci gli spaghetti al dente.",
+        "minutes": 10,
+        "timer_min": 10,
+        "technique": "boil"
+      },
+      {
+        "text": "Scola la pasta nei friarielli con un mestolino d'acqua di cottura e salta per un minuto.",
+        "minutes": 1,
+        "timer_min": null,
+        "technique": "toss"
+      },
+      {
+        "text": "Servi con la salsiccia croccante distribuita sopra.",
+        "minutes": 1,
+        "timer_min": null,
+        "technique": "plate"
+      }
+    ],
+    "substitutions": [
+      "Friarielli → cime di rapa o broccoli",
+      "Aggiungi provola affumicata a dadini durante la mantecatura, come propone l'autrice (contiene latte)"
+    ],
+    "mistakes": [
+      "Mescolare spesso la salsiccia impedisce la crosticina",
+      "Friarielli asciugati del tutto bruciano: lascia l'acqua del lavaggio"
+    ],
+    "food_safety": [
+      "Cuoci la salsiccia fino a quando non è più rosa all'interno"
+    ],
+    "allergens": [
+      "glutine"
+    ],
+    "equipment": [
+      "pentola",
+      "2 padelle",
+      "coperchio"
+    ],
+    "pairing": {
+      "wine": {
+        "style": "Gragnano frizzante",
+        "why": "Rosso frizzante e fresco che sgrassa la salsiccia e accompagna l'amarognolo dei friarielli."
+      },
+      "beer": {
+        "style": "Amber Lager",
+        "why": "Malto morbido che smussa amaro e piccante."
+      },
+      "soft": {
+        "style": "Gassosa al limone",
+        "why": "Dolcezza leggera e acidità bilanciano piccante e amaro."
+      }
+    },
+    "adapted": "Dosi ricondotte a 2 persone a partire da 250 g di pasta, 1 kg di friarielli e 2 salsicce; tempi stimati; provola indicata solo come variante.",
+    "visual": {
+      "sauce": "olio",
+      "hero": [
+        "greens",
+        "sausage",
+        "chili",
+        "garlic"
+      ]
+    }
+  },
+  {
+    "candidate_id": "B1-17",
+    "title_it": "Spaghetti con carciofi e crema dei loro gambi",
+    "title_original": "Pasta con i carciofi",
+    "description_it": "Spicchi di carciofo stufati con lo scalogno e una crema ottenuta lessando e frullando i gambi: il sugo diventa cremoso senza panna né formaggio, con la menta a profumare.",
+    "source": {
+      "url": "https://www.lacucinaimperfetta.com/pasta-con-i-carciofi/",
+      "platform": "website",
+      "domain": "lacucinaimperfetta.com",
+      "publication": "La Cucina Imperfetta",
+      "author": "La Cucina Imperfetta",
+      "author_key": "lacucinaimperfetta",
+      "verification": "search_indexed",
+      "verified_at": "2026-12-14",
+      "evidence": "Visti nei risultati di ricerca: per 2 persone 4 carciofi medi, 160 g di spaghetti, 1 scalogno, 3 cucchiai d'olio, sale, menta, pepe; gambi puliti, lessati e frullati e poi uniti ai carciofi cotti per rendere il sugo cremoso; spaghetti integrali usati dall'autore; varianti con pancetta, con pomodoro e aglio, con salsiccia e vino bianco.",
+      "missing_info": "Tempi di cottura non visti."
+    },
+    "cuisine": "italiana",
+    "category": "verdure",
+    "tags": [
+      "vegana",
+      "invernale",
+      "senza-lattosio"
+    ],
+    "pasta_shape": "spaghetti",
+    "pasta_alternatives": [
+      "linguine",
+      "mezze-maniche"
+    ],
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "spaghetti",
+        "qty": 160,
+        "unit": "g",
+        "group": "pasta",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "carciofi medi",
+        "qty": 4,
+        "unit": "pz",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "scalogno",
+        "qty": 1,
+        "unit": "pz",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "menta fresca",
+        "qty": 6,
+        "unit": "foglia",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "limone",
+        "qty": 0.5,
+        "unit": "pz",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": false,
+        "note": "per l'acqua acidulata"
+      },
+      {
+        "name": "olio extravergine d'oliva",
+        "qty": 3,
+        "unit": "cucchiaio",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "sale",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "pepe nero",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      }
+    ],
+    "prep_min": 15,
+    "cook_min": 25,
+    "total_min": 40,
+    "cost_rating": 2,
+    "complexity_rating": 3,
+    "steps": [
+      {
+        "text": "Pulisci i carciofi eliminando foglie esterne dure e punte, taglia a metà, togli la barba e affettali a spicchi; pela i gambi e tagliali a pezzi. Tieni tutto in acqua e limone.",
+        "minutes": 12,
+        "timer_min": null,
+        "technique": "chop"
+      },
+      {
+        "text": "Metti sul fuoco l'acqua per la pasta e salala; lessa i gambi in un pentolino d'acqua salata per circa 10 minuti, finché sono teneri.",
+        "minutes": 10,
+        "timer_min": 10,
+        "technique": "boil"
+      },
+      {
+        "text": "Intanto trita lo scalogno, fallo appassire nell'olio, aggiungi gli spicchi di carciofo sgocciolati, sala e cuoci coperto 10-12 minuti con qualche cucchiaio d'acqua.",
+        "minutes": 12,
+        "timer_min": 12,
+        "technique": "simmer"
+      },
+      {
+        "text": "Frulla i gambi con un po' della loro acqua e qualche foglia di menta fino a ottenere una crema liscia.",
+        "minutes": 2,
+        "timer_min": null,
+        "technique": "blend"
+      },
+      {
+        "text": "Cuoci gli spaghetti al dente.",
+        "minutes": 10,
+        "timer_min": 10,
+        "technique": "boil"
+      },
+      {
+        "text": "Unisci la crema di gambi ai carciofi, aggiungi la pasta scolata con un goccio d'acqua di cottura e salta per un minuto.",
+        "minutes": 2,
+        "timer_min": null,
+        "technique": "toss"
+      },
+      {
+        "text": "Completa con pepe e menta fresca spezzettata.",
+        "minutes": 1,
+        "timer_min": null,
+        "technique": "plate"
+      }
+    ],
+    "substitutions": [
+      "Spaghetti → spaghetti integrali, come usa l'autore",
+      "Aggiungi pancetta rosolata o salsiccia sfumata con vino bianco, varianti indicate dalla fonte"
+    ],
+    "mistakes": [
+      "Carciofi lasciati all'aria anneriscono: usa acqua e limone",
+      "Gambi non pelati restano fibrosi anche frullati"
+    ],
+    "food_safety": [],
+    "allergens": [
+      "glutine"
+    ],
+    "equipment": [
+      "pentola",
+      "pentolino",
+      "padella con coperchio",
+      "frullatore a immersione"
+    ],
+    "pairing": {
+      "wine": {
+        "style": "Soave Classico",
+        "why": "I rossi tannici con il carciofo risultano metallici; un bianco fresco e senza legno regge la nota amarognola."
+      },
+      "beer": {
+        "style": "Kellerbier",
+        "why": "Corpo morbido che accompagna la dolcezza amarognola del carciofo."
+      },
+      "soft": {
+        "style": "Tè verde freddo alla menta",
+        "why": "La nota erbacea richiama la menta del piatto."
+      }
+    },
+    "adapted": "Acqua acidulata al limone e tempi di cottura di gambi e spicchi stimati con giudizio editoriale; tempo totale stimato includendo la pulizia dei carciofi.",
+    "visual": {
+      "sauce": "verde",
+      "hero": [
+        "artichoke",
+        "herbs"
+      ]
+    }
+  },
+  {
+    "candidate_id": "B1-18",
+    "title_it": "Spaghetti quadrati con cozze, pecorino e limone",
+    "title_original": "Spaghetto quadrato con cozze, pecorino e limone",
+    "description_it": "Cozze aperte con vino, aglio e rosmarino, sgusciate e rimesse nella pasta con il loro liquido filtrato. Pecorino e scorza di limone danno un contrasto sapido e fresco.",
+    "source": {
+      "url": "https://ricetta.it/spaghetto-quadrato-con-cozze-pecorino-e-limone",
+      "platform": "website",
+      "domain": "ricetta.it",
+      "publication": "Ricetta.it",
+      "author": "Redazione Ricetta.it",
+      "author_key": "ricetta-it",
+      "verification": "search_indexed",
+      "verified_at": "2026-12-14",
+      "evidence": "Visti nei risultati di ricerca: per 2 persone circa 200 g di spaghetti quadrati e 300 g di cozze, mezzo bicchiere di vino bianco, pecorino romano grattugiato, scorza di 1 limone, 1 spicchio d'aglio, rosmarino, sale, pepe; circa 20 minuti; cozze aperte con vino, aglio e rosmarino, sgusciate, liquido filtrato, cozze unite alla pasta quasi cotta e mantecate con il pecorino, scorza alla fine.",
+      "missing_info": "Quantità di pecorino non vista; tempo di pulizia delle cozze non incluso nella fonte."
+    },
+    "cuisine": "italiana",
+    "category": "mare",
+    "tags": [
+      "fresca"
+    ],
+    "pasta_shape": "spaghetti",
+    "pasta_alternatives": [
+      "linguine",
+      "spaghettoni"
+    ],
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "spaghetti quadrati (alla chitarra)",
+        "qty": 200,
+        "unit": "g",
+        "group": "pasta",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "cozze",
+        "qty": 300,
+        "unit": "g",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false,
+        "note": "peso con il guscio"
+      },
+      {
+        "name": "vino bianco secco",
+        "qty": 60,
+        "unit": "ml",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "pecorino romano grattugiato",
+        "qty": 30,
+        "unit": "g",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "limone non trattato",
+        "qty": 1,
+        "unit": "pz",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false,
+        "note": "solo la scorza"
+      },
+      {
+        "name": "aglio",
+        "qty": 1,
+        "unit": "spicchio",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "rosmarino",
+        "qty": 1,
+        "unit": "rametto",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "olio extravergine d'oliva",
+        "qty": 1,
+        "unit": "cucchiaio",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "sale",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "pepe nero",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      }
+    ],
+    "prep_min": 10,
+    "cook_min": 14,
+    "total_min": 26,
+    "cost_rating": 3,
+    "complexity_rating": 4,
+    "steps": [
+      {
+        "text": "Pulisci le cozze raschiando il guscio ed eliminando il bisso; sciacquale e scarta quelle aperte o rotte.",
+        "minutes": 8,
+        "timer_min": null,
+        "technique": "chop"
+      },
+      {
+        "text": "Metti sul fuoco l'acqua per la pasta e salala con moderazione.",
+        "minutes": 8,
+        "timer_min": null,
+        "technique": "boil"
+      },
+      {
+        "text": "In una padella con coperchio scalda un filo d'olio con aglio e rosmarino, aggiungi le cozze e il vino, copri e cuoci a fuoco vivo finché si aprono.",
+        "minutes": 4,
+        "timer_min": 4,
+        "technique": "simmer"
+      },
+      {
+        "text": "Sguscia le cozze, tenendone qualcuna intera per decorare, e filtra il liquido di cottura con un colino fine.",
+        "minutes": 3,
+        "timer_min": null,
+        "technique": "drain"
+      },
+      {
+        "text": "Cuoci gli spaghetti quadrati per 2 minuti meno del tempo indicato.",
+        "minutes": 9,
+        "timer_min": 9,
+        "technique": "boil"
+      },
+      {
+        "text": "Scola la pasta nella padella con il liquido filtrato delle cozze e termina la cottura a fuoco vivo per 2 minuti.",
+        "minutes": 2,
+        "timer_min": 2,
+        "technique": "simmer"
+      },
+      {
+        "text": "Spegni, unisci le cozze sgusciate e il pecorino e manteca con poca acqua di cottura; completa con scorza di limone grattugiata e pepe.",
+        "minutes": 2,
+        "timer_min": null,
+        "technique": "emulsify"
+      }
+    ],
+    "substitutions": [
+      "Cozze: portale a 500 g per un sugo più ricco",
+      "Pecorino → parmigiano per una sapidità più morbida"
+    ],
+    "mistakes": [
+      "Liquido delle cozze non filtrato porta sabbia nel piatto",
+      "Cozze sgusciate ricotte a lungo diventano gommose"
+    ],
+    "food_safety": [
+      "Usa cozze vive e ben chiuse prima della cottura e scarta quelle che restano chiuse dopo",
+      "Consuma il piatto subito senza conservare a lungo gli avanzi"
+    ],
+    "allergens": [
+      "glutine",
+      "latte",
+      "molluschi",
+      "solfiti"
+    ],
+    "equipment": [
+      "pentola",
+      "padella con coperchio",
+      "colino fine"
+    ],
+    "pairing": {
+      "wine": {
+        "style": "Greco di Tufo",
+        "why": "Sapidità minerale e acidità reggono iodio e pecorino."
+      },
+      "beer": {
+        "style": "Belgian Blonde",
+        "why": "Morbidezza e lieve speziatura accompagnano iodio e scorza di limone."
+      },
+      "soft": {
+        "style": "Acqua frizzante con rosmarino e scorza di limone",
+        "why": "Riprende gli aromi della cottura delle cozze."
+      }
+    },
+    "adapted": "Dosi già per 2 nella fonte; quantità di pecorino stimata; tempo di pulizia delle cozze aggiunto al totale.",
+    "visual": {
+      "sauce": "bianco",
+      "hero": [
+        "mussel",
+        "lemon",
+        "cheese"
+      ]
+    }
+  },
+  {
+    "candidate_id": "B1-19",
+    "title_it": "Spaghetti con asparagi, uova strapazzate al burro e ricotta",
+    "title_original": "Pasta con asparagi, uova strapazzate e ricotta",
+    "description_it": "Asparagi cotti con la pasta, uova strapazzate morbide nel burro e una cucchiaiata di ricotta fresca su ogni piatto: un primo da quindici minuti che sembra una colazione salata.",
+    "source": {
+      "url": "https://www.labna.it/pasta-con-asparagi-uova-strapazzate-e-ricotta.html",
+      "platform": "website",
+      "domain": "labna.it",
+      "publication": "Labna",
+      "author": "Labna",
+      "author_key": "labna",
+      "verification": "search_indexed",
+      "verified_at": "2026-12-14",
+      "evidence": "Visti nei risultati di ricerca: spaghetti circa 300 g, asparagi 400 g, ricotta fresca 200 g, 4 uova, 3 cucchiai di burro, parmigiano grattugiato, sale, pepe; pasta scolata al dente conservando un bicchiere d'acqua di cottura; uova strapazzate nel burro; ricotta servita sopra a quenelle; piatto indicato come pronto in circa 15 minuti.",
+      "missing_info": "Numero di porzioni non visto (dosi compatibili con 3-4 persone); taglio e cottura degli asparagi non visti."
+    },
+    "cuisine": "italiana",
+    "category": "verdure",
+    "tags": [
+      "vegetariana",
+      "veloce"
+    ],
+    "pasta_shape": "spaghetti",
+    "pasta_alternatives": [
+      "linguine",
+      "tagliatelle"
+    ],
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "spaghetti",
+        "qty": 160,
+        "unit": "g",
+        "group": "pasta",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "asparagi",
+        "qty": 250,
+        "unit": "g",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "uova",
+        "qty": 2,
+        "unit": "pz",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "ricotta fresca",
+        "qty": 100,
+        "unit": "g",
+        "group": "guarnizione",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "burro",
+        "qty": 20,
+        "unit": "g",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "Parmigiano Reggiano grattugiato",
+        "qty": 20,
+        "unit": "g",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "sale",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "pepe nero",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      }
+    ],
+    "prep_min": 6,
+    "cook_min": 12,
+    "total_min": 22,
+    "cost_rating": 2,
+    "complexity_rating": 2,
+    "steps": [
+      {
+        "text": "Porta a bollore abbondante acqua in una pentola capiente e salala.",
+        "minutes": 8,
+        "timer_min": null,
+        "technique": "boil"
+      },
+      {
+        "text": "Elimina la parte legnosa degli asparagi, taglia i gambi a rondelle e lascia intere le punte.",
+        "minutes": 4,
+        "timer_min": null,
+        "technique": "chop"
+      },
+      {
+        "text": "Cuoci gli spaghetti; a 4 minuti dalla fine aggiungi gli asparagi nella stessa acqua.",
+        "minutes": 10,
+        "timer_min": 10,
+        "technique": "boil"
+      },
+      {
+        "text": "Nel frattempo sciogli il burro in una padella larga, versa le uova sbattute con un pizzico di sale e strapazzale a fuoco dolce tenendole morbide.",
+        "minutes": 2,
+        "timer_min": null,
+        "technique": "whisk"
+      },
+      {
+        "text": "Scola pasta e asparagi conservando un bicchiere d'acqua di cottura, trasferiscili nella padella con le uova, aggiungi parmigiano e acqua quanto basta e mescola fuori dal fuoco.",
+        "minutes": 1,
+        "timer_min": null,
+        "technique": "toss"
+      },
+      {
+        "text": "Servi con una quenelle di ricotta su ogni piatto e una macinata di pepe.",
+        "minutes": 1,
+        "timer_min": null,
+        "technique": "plate"
+      }
+    ],
+    "substitutions": [
+      "Asparagi → zucchine o piselli",
+      "Ricotta vaccina → ricotta di pecora"
+    ],
+    "mistakes": [
+      "Uova cotte a fuoco alto diventano asciutte e gommose",
+      "La base dell'asparago è fibrosa e va eliminata"
+    ],
+    "food_safety": [
+      "Cuoci le uova fino a quando non sono più liquide"
+    ],
+    "allergens": [
+      "glutine",
+      "latte",
+      "uova"
+    ],
+    "equipment": [
+      "pentola",
+      "padella larga",
+      "frusta o forchetta"
+    ],
+    "pairing": {
+      "wine": {
+        "style": "Müller-Thurgau dell'Alto Adige",
+        "why": "Note aromatiche ed erbacee abbracciano l'asparago; l'acidità pulisce l'uovo."
+      },
+      "beer": {
+        "style": "Pils tedesca",
+        "why": "Amaro netto che sgrassa burro e uova."
+      },
+      "soft": {
+        "style": "Spremuta di pompelmo allungata con acqua",
+        "why": "Una nota amaricante e acida che rinfresca dopo il burro."
+      }
+    },
+    "adapted": "Dosi ricondotte a 2 persone in modo editoriale; asparagi cotti nell'acqua della pasta per semplicità (passaggio non visto nella fonte); tempo totale stimato.",
+    "visual": {
+      "sauce": "giallo",
+      "hero": [
+        "egg",
+        "ricotta",
+        "greens",
+        "butter"
+      ]
+    }
+  },
+  {
+    "candidate_id": "B1-20",
+    "title_it": "Spaghetti alla eoliana con tonno, pomodorini, capperi e olive",
+    "title_original": "Pasta alla eoliana con tonno",
+    "description_it": "Pomodorini saltati con aglio, poi capperi, olive nere e peperoncino; il tonno entra alla fine con il prezzemolo. Sapori di isola e un sugo pronto mentre cuoce la pasta.",
+    "source": {
+      "url": "https://www.buonissimo.it/lericette/pasta-alla-eoliana-279500",
+      "platform": "website",
+      "domain": "buonissimo.it",
+      "publication": "Buonissimo",
+      "author": "Redazione Buonissimo",
+      "author_key": "buonissimo",
+      "verification": "search_indexed",
+      "verified_at": "2026-12-14",
+      "evidence": "Visti nei risultati di ricerca: per 4 persone 400 g di spaghetti, 250 g di tonno, 15 pomodori ciliegini, peperoncino fresco, 1 spicchio d'aglio, 15 olive nere, capperi, 1 mazzetto di prezzemolo, olio, sale, pepe; 15 min di preparazione e 10 di cottura; pomodorini saltati con aglio e olio, poi capperi, olive e peperoncino, infine tonno a pezzetti e prezzemolo per circa 2 minuti.",
+      "missing_info": "Non è chiaro se il tonno sia fresco o sott'olio."
+    },
+    "cuisine": "italiana-regionale",
+    "region": "Sicilia",
+    "category": "pomodoro",
+    "tags": [
+      "veloce",
+      "estiva",
+      "piccante",
+      "senza-lattosio"
+    ],
+    "pasta_shape": "spaghetti",
+    "pasta_alternatives": [
+      "linguine",
+      "penne"
+    ],
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "spaghetti",
+        "qty": 180,
+        "unit": "g",
+        "group": "pasta",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "tonno sott'olio",
+        "qty": 120,
+        "unit": "g",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false,
+        "note": "peso sgocciolato"
+      },
+      {
+        "name": "pomodorini ciliegini",
+        "qty": 8,
+        "unit": "pz",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "olive nere",
+        "qty": 8,
+        "unit": "pz",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "capperi",
+        "qty": 1,
+        "unit": "cucchiaio",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false,
+        "note": "dissalati se sotto sale"
+      },
+      {
+        "name": "aglio",
+        "qty": 1,
+        "unit": "spicchio",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "peperoncino fresco",
+        "qty": 0.5,
+        "unit": "pz",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "prezzemolo",
+        "qty": 1,
+        "unit": "ciuffo",
+        "group": "guarnizione",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "olio extravergine d'oliva",
+        "qty": 2,
+        "unit": "cucchiaio",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "sale",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      }
+    ],
+    "prep_min": 6,
+    "cook_min": 10,
+    "total_min": 20,
+    "cost_rating": 2,
+    "complexity_rating": 2,
+    "steps": [
+      {
+        "text": "Porta a bollore abbondante acqua in una pentola capiente e salala.",
+        "minutes": 8,
+        "timer_min": null,
+        "technique": "boil"
+      },
+      {
+        "text": "Taglia i pomodorini a metà, trita aglio e prezzemolo e dissala i capperi se sono sotto sale.",
+        "minutes": 5,
+        "timer_min": null,
+        "technique": "chop"
+      },
+      {
+        "text": "Cuoci gli spaghetti al dente.",
+        "minutes": 10,
+        "timer_min": 10,
+        "technique": "boil"
+      },
+      {
+        "text": "In padella scalda l'olio con l'aglio, aggiungi i pomodorini e saltali 3-4 minuti.",
+        "minutes": 4,
+        "timer_min": null,
+        "technique": "saute"
+      },
+      {
+        "text": "Unisci capperi, olive e peperoncino, regola di sale e cuoci ancora un paio di minuti.",
+        "minutes": 2,
+        "timer_min": null,
+        "technique": "simmer"
+      },
+      {
+        "text": "Aggiungi il tonno a pezzetti e il prezzemolo e lascia insaporire 2 minuti.",
+        "minutes": 2,
+        "timer_min": null,
+        "technique": "simmer"
+      },
+      {
+        "text": "Scola la pasta e saltala nel condimento con un goccio d'acqua di cottura.",
+        "minutes": 1,
+        "timer_min": null,
+        "technique": "toss"
+      }
+    ],
+    "substitutions": [
+      "Tonno sott'olio → tonno fresco a cubetti scottato 1-2 minuti",
+      "Olive nere → olive verdi"
+    ],
+    "mistakes": [
+      "Capperi sotto sale non dissalati rendono il piatto troppo sapido",
+      "Il tonno cotto a lungo si asciuga"
+    ],
+    "food_safety": [],
+    "allergens": [
+      "glutine",
+      "pesce"
+    ],
+    "equipment": [
+      "pentola",
+      "padella"
+    ],
+    "pairing": {
+      "wine": {
+        "style": "Grillo",
+        "why": "Bianco siciliano sapido e agrumato che regge capperi, olive e tonno."
+      },
+      "beer": {
+        "style": "Italian Pils",
+        "why": "Amaro floreale e secchezza puliscono il grasso del tonno."
+      },
+      "soft": {
+        "style": "Gassosa",
+        "why": "Dolcezza leggera che bilancia sale e piccante."
+      }
+    },
+    "adapted": "Dosi scalate da 4 a 2; tonno interpretato come sott'olio sgocciolato; tempo totale stimato includendo l'ebollizione.",
+    "visual": {
+      "sauce": "rosso",
+      "hero": [
+        "tuna",
+        "cherry-tomato",
+        "caper",
+        "olive"
+      ]
+    }
+  }
+]

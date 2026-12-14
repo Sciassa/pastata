@@ -2288,5 +2288,2182 @@
     "soy"
    ]
   }
+ },
+ {
+  "candidate_id": "B4-11",
+  "title_it": "Fettuccine all'aglio in stile vietnamita-californiano",
+  "title_original": "Garlic Noodles",
+  "description_it": "Il classico delle cucine vietnamite di San Francisco: pasta lunga avvolta in burro all'aglio con salsa d'ostrica, zucchero di canna, soia e olio di sesamo. Dolce, sapida e molto aromatica.",
+  "source": {
+   "url": "https://www.hungryhuy.com/garlic-noodles-recipe/",
+   "platform": "website",
+   "domain": "hungryhuy.com",
+   "publication": "Hungry Huy",
+   "author": "Huy Vu",
+   "author_key": "hungry-huy",
+   "verification": "search_indexed",
+   "verified_at": "2026-12-14",
+   "evidence": "Snippet della pagina: 8 oz di fettuccine, spaghetti o capellini secchi (o 16 oz di pasta fresca), 3 1/3 Tbsp zucchero di canna chiaro, 3 1/3 Tbsp salsa d'ostrica, 3 1/3 tsp soia chiara, 1 1/4 tsp olio di sesamo; indicata anche per noodles all'uovo.",
+   "missing_info": "Dosi di burro e aglio e metodo non visibili negli snippet."
+  },
+  "cuisine": "fusion",
+  "region": "Vietnam / California",
+  "category": "fusion-asiatiche",
+  "tags": [
+   "veloce",
+   "dispensa"
+  ],
+  "pasta_shape": "fettuccine",
+  "pasta_alternatives": [
+   "spaghetti",
+   "linguine"
+  ],
+  "servings": 2,
+  "ingredients": [
+   {
+    "name": "fettuccine secche",
+    "qty": 180,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "burro",
+    "qty": 40,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "aglio",
+    "qty": 6,
+    "unit": "spicchio",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": true,
+    "note": "tritato finissimo"
+   },
+   {
+    "name": "salsa d'ostrica",
+    "qty": 2.5,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "zucchero di canna",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "essential": true,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "salsa di soia",
+    "qty": 2.5,
+    "unit": "cucchiaino",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio di sesamo tostato",
+    "qty": 1,
+    "unit": "cucchiaino",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "parmigiano grattugiato",
+    "qty": 20,
+    "unit": "g",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": true,
+    "pantry": true
+   },
+   {
+    "name": "cipollotto",
+    "qty": 1,
+    "unit": "pz",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   }
+  ],
+  "prep_min": 5,
+  "cook_min": 12,
+  "total_min": 18,
+  "cost_rating": 1,
+  "complexity_rating": 2,
+  "steps": [
+   {
+    "text": "Porta a bollore l'acqua e salala poco; mescola in una ciotolina salsa d'ostrica, zucchero, soia e olio di sesamo finché lo zucchero si scioglie.",
+    "minutes": 8,
+    "timer_min": null,
+    "technique": "whisk"
+   },
+   {
+    "text": "Cuoci le fettuccine al dente e conserva mezzo bicchiere di acqua di cottura.",
+    "minutes": 9,
+    "timer_min": 9,
+    "technique": "boil"
+   },
+   {
+    "text": "Negli ultimi minuti sciogli il burro in padella a fuoco medio-basso e cuoci l'aglio mescolando finché diventa dorato chiaro e profumato.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Versa la salsa nel burro e lascia sobbollire 30 secondi.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "simmer"
+   },
+   {
+    "text": "Unisci la pasta scolata con due cucchiai di acqua di cottura e salta finché ogni filo è lucido.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "Servi con cipollotto affettato e, se ti piace, una spolverata di parmigiano.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "substitutions": [
+   "Salsa d'ostrica → salsa hoisin diluita (più dolce)",
+   "Fettuccine → spaghetti o noodles all'uovo",
+   "Zucchero di canna → miele (1 cucchiaio e mezzo)"
+  ],
+  "mistakes": [
+   "Aglio bruciato: diventa amaro e rovina il burro, tieni il fuoco medio-basso",
+   "Salsa troppo cotta: lo zucchero caramella e la pasta si incolla"
+  ],
+  "food_safety": [],
+  "allergens": [
+   "glutine",
+   "latte",
+   "molluschi",
+   "soia",
+   "sesamo"
+  ],
+  "equipment": [
+   "pentola",
+   "padella"
+  ],
+  "pairing": {
+   "wine": {
+    "style": "Chenin Blanc secco o demi-sec",
+    "why": "Acidità e leggera dolcezza tengono testa al caramello della salsa e al burro."
+   },
+   "beer": {
+    "style": "Vienna lager",
+    "why": "Malto tostato in sintonia con lo zucchero di canna, finale asciutto per il burro."
+   },
+   "soft": {
+    "style": "Tè freddo al limone non zuccherato",
+    "why": "L'acidità del limone alleggerisce un piatto ricco di burro e aglio."
+   }
+  },
+  "adapted": "Dosi di salsa ridotte in proporzione a 180 g di pasta; burro e aglio stimati (non visibili nella fonte); parmigiano reso facoltativo come nella tradizione delle garlic noodles; tempo totale stimato.",
+  "visual": {
+   "sauce": "marrone",
+   "hero": [
+    "garlic",
+    "butter",
+    "soy"
+   ]
+  }
+ },
+ {
+  "candidate_id": "B4-12",
+  "title_it": "Spaghetti al doenjang, burro e funghi",
+  "title_original": "Doenjang Pasta (Korean Soybean Paste Spaghetti)",
+  "description_it": "La pasta di soia fermentata coreana sciolta nel burro all'aglio con funghi misti e vino bianco, mantecata con parmigiano: una crema sapida dal gusto profondo, pronta in un quarto d'ora.",
+  "source": {
+   "url": "https://www.beyondkimchee.com/doenjang-pasta/",
+   "platform": "website",
+   "domain": "beyondkimchee.com",
+   "publication": "Beyond Kimchee",
+   "author": "Beyond Kimchee",
+   "author_key": "beyond-kimchee",
+   "verification": "search_indexed",
+   "verified_at": "2026-12-14",
+   "evidence": "Snippet della pagina e della versione stampabile: spaghetti in salsa di burro e doenjang con funghi (shiitake, pleurotus, enoki, ma va bene qualunque fungo), vino bianco e parmigiano; aglio fatto insaporire nel burro, doenjang diluito con acqua, acqua di cottura per legare; descritta come pronta in 15 minuti.",
+   "missing_info": "Quantità non visibili; tempi della scheda contraddittori (preparazione 1h05 probabilmente errata)."
+  },
+  "cuisine": "coreana",
+  "category": "fusion-asiatiche",
+  "tags": [
+   "veloce",
+   "vegetariana",
+   "invernale"
+  ],
+  "pasta_shape": "spaghetti",
+  "pasta_alternatives": [
+   "linguine",
+   "tagliatelle"
+  ],
+  "servings": 2,
+  "ingredients": [
+   {
+    "name": "spaghetti",
+    "qty": 180,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "doenjang (pasta di soia coreana)",
+    "qty": 1.5,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "note": "nei negozi asiatici; in alternativa miso rosso"
+   },
+   {
+    "name": "funghi misti (shiitake, pleurotus, champignon)",
+    "qty": 200,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "burro",
+    "qty": 30,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "aglio",
+    "qty": 3,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "vino bianco secco",
+    "qty": 50,
+    "unit": "ml",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "parmigiano grattugiato",
+    "qty": 25,
+    "unit": "g",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "cipollotto",
+    "qty": 1,
+    "unit": "pz",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": true,
+    "pantry": false
+   },
+   {
+    "name": "pepe nero",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   }
+  ],
+  "prep_min": 5,
+  "cook_min": 13,
+  "total_min": 20,
+  "cost_rating": 2,
+  "complexity_rating": 2,
+  "steps": [
+   {
+    "text": "Porta a bollore l'acqua salata con moderazione; affetta i funghi e l'aglio, diluisci il doenjang con 3 cucchiai d'acqua calda.",
+    "minutes": 8,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "Cuoci gli spaghetti un minuto meno del tempo indicato e conserva un mestolo di acqua di cottura.",
+    "minutes": 9,
+    "timer_min": 9,
+    "technique": "boil"
+   },
+   {
+    "text": "Intanto sciogli metà burro a fuoco dolce e lascia insaporire l'aglio senza farlo colorare troppo.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Alza la fiamma, aggiungi i funghi e rosolali finché sono dorati, poi sfuma con il vino e fallo evaporare.",
+    "minutes": 5,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Unisci il doenjang diluito, la pasta e un po' di acqua di cottura; salta finché la salsa si lega.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "Fuori dal fuoco manteca con il burro rimasto e il parmigiano, completa con pepe e cipollotto.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "emulsify"
+   }
+  ],
+  "substitutions": [
+   "Doenjang → miso rosso (meno rustico)",
+   "Vino bianco → acqua di cottura con un goccio di aceto di riso",
+   "Parmigiano → pecorino per una nota più decisa"
+  ],
+  "mistakes": [
+   "Doenjang non diluito: resta a grumi nella pasta",
+   "Troppo sale nell'acqua: doenjang e parmigiano sono già molto sapidi"
+  ],
+  "food_safety": [],
+  "allergens": [
+   "glutine",
+   "latte",
+   "soia",
+   "solfiti"
+  ],
+  "equipment": [
+   "pentola",
+   "padella"
+  ],
+  "pairing": {
+   "wine": {
+    "style": "Bianco macerato leggero o orange wine",
+    "why": "La leggera tannicità e le note ossidative reggono la fermentazione del doenjang."
+   },
+   "beer": {
+    "style": "Dunkel",
+    "why": "Malti scuri e morbidi accompagnano funghi e soia fermentata."
+   },
+   "soft": {
+    "style": "Tè d'orzo tostato",
+    "why": "Note tostate senza zucchero, in tono con l'umami del piatto."
+   }
+  },
+  "adapted": "Quantità stimate per 2 persone; funghi asiatici sostituibili con champignon e pleurotus; tempo totale stimato includendo l'ebollizione.",
+  "visual": {
+   "sauce": "marrone",
+   "hero": [
+    "mushroom",
+    "butter",
+    "miso",
+    "cheese"
+   ]
+  }
+ },
+ {
+  "candidate_id": "B4-13",
+  "title_it": "Spaghetti Napolitan, la pasta al ketchup dei caffè giapponesi",
+  "title_original": "Japanese Spaghetti Napolitan",
+  "description_it": "Piatto yoshoku nato in Giappone: spaghetti saltati con pancetta, cipolla, peperone verde e funghi in un sugo di ketchup ridotto e burro. Dolce, sapido e nostalgico.",
+  "source": {
+   "url": "https://norecipes.com/japanese-spaghetti-napolitan/",
+   "platform": "website",
+   "domain": "norecipes.com",
+   "publication": "No Recipes",
+   "author": "Marc Matsumoto",
+   "author_key": "norecipes",
+   "verification": "search_indexed",
+   "verified_at": "2026-12-14",
+   "evidence": "Snippet della pagina e della versione stampabile: piatto giapponese di spaghetti con salume, peperone verde e ketchup; 2/3 cup ketchup, 70 g peperone verde dolce, cipolla, funghi e bacon nella didascalia della foto.",
+   "missing_info": "Dosi di pasta, bacon e funghi, porzioni e tempi non visibili."
+  },
+  "cuisine": "giapponese",
+  "category": "fusion-asiatiche",
+  "tags": [
+   "veloce",
+   "dispensa"
+  ],
+  "pasta_shape": "spaghetti",
+  "pasta_alternatives": [
+   "spaghettoni"
+  ],
+  "servings": 2,
+  "ingredients": [
+   {
+    "name": "spaghetti (spessi, 1,8-2 mm)",
+    "qty": 180,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "ketchup",
+    "qty": 120,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": true,
+    "note": "circa 8 cucchiai"
+   },
+   {
+    "name": "peperone verde (o friggitelli)",
+    "qty": 70,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "pancetta affumicata o bacon",
+    "qty": 60,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "cipolla",
+    "qty": 0.5,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "champignon",
+    "qty": 80,
+    "unit": "g",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "burro",
+    "qty": 15,
+    "unit": "g",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "olio di semi",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "parmigiano grattugiato",
+    "qty": null,
+    "unit": "qb",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": true,
+    "pantry": true
+   },
+   {
+    "name": "tabasco",
+    "qty": null,
+    "unit": "qb",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": true,
+    "pantry": false
+   },
+   {
+    "name": "sale e pepe",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   }
+  ],
+  "prep_min": 6,
+  "cook_min": 13,
+  "total_min": 20,
+  "cost_rating": 1,
+  "complexity_rating": 2,
+  "steps": [
+   {
+    "text": "Metti l'acqua sul fuoco; affetta la cipolla, taglia il peperone a listarelle, i funghi a fettine e la pancetta a bastoncini.",
+    "minutes": 6,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "Cuoci gli spaghetti in acqua salata fino a cottura piena (la tradizione li vuole morbidi), conservando un po' di acqua.",
+    "minutes": 11,
+    "timer_min": 11,
+    "technique": "boil"
+   },
+   {
+    "text": "In padella con l'olio rosola la pancetta, poi aggiungi cipolla, funghi e peperone e saltali finché sono teneri ma ancora vivaci.",
+    "minutes": 5,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Sposta le verdure ai lati, versa il ketchup al centro e lascialo ridurre un paio di minuti finché scurisce e profuma, come un concentrato.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "simmer"
+   },
+   {
+    "text": "Unisci gli spaghetti, il burro e 2-3 cucchiai di acqua di cottura e salta a fuoco vivo finché il sugo aderisce. Regola di sale e pepe.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "Servi con parmigiano e qualche goccia di tabasco a piacere.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "substitutions": [
+   "Pancetta → würstel a rondelle o prosciutto cotto",
+   "Peperone verde → friggitelli",
+   "Champignon → omettibili"
+  ],
+  "mistakes": [
+   "Ketchup aggiunto direttamente alla pasta senza ridurlo: resta acidulo e acquoso",
+   "Verdure stracotte: il peperone deve restare croccante"
+  ],
+  "food_safety": [],
+  "allergens": [
+   "glutine",
+   "latte"
+  ],
+  "equipment": [
+   "pentola",
+   "padella larga"
+  ],
+  "pairing": {
+   "wine": {
+    "style": "Rosato fruttato (es. Cerasuolo d'Abruzzo)",
+    "why": "Frutto e acidità bilanciano la dolcezza del ketchup e reggono la pancetta."
+   },
+   "beer": {
+    "style": "Lager giapponese",
+    "why": "Il classico abbinamento da kissaten: leggera, sgrassa il burro e non copre nulla."
+   },
+   "soft": {
+    "style": "Ginger ale secco",
+    "why": "Il piccante dello zenzero contrasta la nota dolce del sugo."
+   }
+  },
+  "adapted": "Dosi di pasta, pancetta e funghi stimate per 2; ketchup ridotto da 2/3 cup a circa 120 g; tecnica di riduzione del ketchup descritta secondo la prassi del piatto; tempo totale stimato.",
+  "visual": {
+   "sauce": "rosso",
+   "hero": [
+    "tomato",
+    "bell-pepper",
+    "cured-meat",
+    "onion"
+   ]
+  }
+ },
+ {
+  "candidate_id": "B4-14",
+  "title_it": "Fusilli vegani cremosi al limone e asparagi con crema di tofu",
+  "title_original": "Vegan Lemon Asparagus Pasta",
+  "description_it": "Asparagi saltati e una salsa liscia di tofu frullato con limone, aglio e lievito alimentare: cremosa e fresca, senza anacardi né panna.",
+  "source": {
+   "url": "https://www.veganricha.com/vegan-lemon-asparagus-pasta/",
+   "platform": "website",
+   "domain": "veganricha.com",
+   "publication": "Vegan Richa",
+   "author": "Richa Hingle",
+   "author_key": "vegan-richa",
+   "verification": "search_indexed",
+   "verified_at": "2026-12-14",
+   "evidence": "Visti negli indici di ricerca l'URL della ricetta e diverse pagine commenti; snippet che indica il tofu frullato come base della salsa cremosa.",
+   "missing_info": "Lista ingredienti, dosi e tempi non visibili: la ricetta è ricostruita editorialmente sulla base del titolo e dell'uso del tofu."
+  },
+  "cuisine": "internazionale",
+  "category": "verdure",
+  "tags": [
+   "vegana",
+   "fresca",
+   "senza-lattosio"
+  ],
+  "pasta_shape": "fusilli",
+  "pasta_alternatives": [
+   "penne",
+   "casarecce"
+  ],
+  "servings": 2,
+  "ingredients": [
+   {
+    "name": "fusilli",
+    "qty": 170,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "asparagi",
+    "qty": 250,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "tofu morbido o setoso",
+    "qty": 150,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "limone non trattato",
+    "qty": 1,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "note": "scorza e 2 cucchiai di succo"
+   },
+   {
+    "name": "lievito alimentare in scaglie",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "aglio",
+    "qty": 2,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "bevanda di soia non zuccherata",
+    "qty": 80,
+    "unit": "ml",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "peperoncino in fiocchi",
+    "qty": null,
+    "unit": "qb",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": true,
+    "pantry": true
+   },
+   {
+    "name": "prezzemolo o basilico",
+    "qty": 1,
+    "unit": "ciuffo",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": true,
+    "pantry": false
+   },
+   {
+    "name": "sale e pepe",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   }
+  ],
+  "prep_min": 8,
+  "cook_min": 14,
+  "total_min": 24,
+  "cost_rating": 2,
+  "complexity_rating": 3,
+  "steps": [
+   {
+    "text": "Porta a bollore l'acqua salata; elimina la parte legnosa degli asparagi e tagliali a tocchetti, tenendo da parte le punte.",
+    "minutes": 8,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "Frulla tofu, un aglio, succo di limone, lievito alimentare, bevanda di soia, un cucchiaio d'olio, sale e pepe fino a una crema liscia.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "blend"
+   },
+   {
+    "text": "Cuoci i fusilli al dente e conserva una tazza di acqua di cottura.",
+    "minutes": 11,
+    "timer_min": 11,
+    "technique": "boil"
+   },
+   {
+    "text": "Nel frattempo salta gli asparagi in padella con l'olio rimasto e l'altro aglio a fettine finché sono teneri ma croccanti; aggiungi le punte nell'ultimo minuto.",
+    "minutes": 5,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Abbassa il fuoco, versa la crema di tofu, unisci la pasta e mescola allungando con l'acqua di cottura fino a una salsa vellutata.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "emulsify"
+   },
+   {
+    "text": "Spegni, aggiungi la scorza di limone grattugiata e servi con erbe fresche e peperoncino.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "zest"
+   }
+  ],
+  "substitutions": [
+   "Asparagi → zucchine o piselli fuori stagione",
+   "Tofu setoso → tofu classico con più bevanda vegetale",
+   "Lievito alimentare → omettibile (salsa meno sapida)"
+  ],
+  "mistakes": [
+   "Far bollire la crema di tofu: diventa granulosa",
+   "Scorza di limone cotta: perde il profumo, va aggiunta alla fine"
+  ],
+  "food_safety": [],
+  "allergens": [
+   "glutine",
+   "soia"
+  ],
+  "equipment": [
+   "pentola",
+   "padella",
+   "frullatore a immersione"
+  ],
+  "pairing": {
+   "wine": {
+    "style": "Sauvignon Blanc del Friuli",
+    "why": "Le note vegetali richiamano l'asparago e l'acidità sostiene il limone."
+   },
+   "beer": {
+    "style": "Saison",
+    "why": "Secca e speziata, rinfresca e accompagna il verde degli asparagi."
+   },
+   "soft": {
+    "style": "Acqua frizzante con menta e cetriolo",
+    "why": "Freschezza erbacea che non entra in conflitto con l'acidità del limone."
+   }
+  },
+  "adapted": "Ricetta ricostruita editorialmente: dalla fonte sono certi solo il binomio limone-asparagi e la crema di tofu frullato; dosi, tempi e passaggi sono stime per 2 persone.",
+  "visual": {
+   "sauce": "crema",
+   "hero": [
+    "lemon",
+    "greens",
+    "garlic"
+   ]
+  }
+ },
+ {
+  "candidate_id": "B4-15",
+  "title_it": "Fettuccine vegane con alfredo leggera di cavolfiore",
+  "title_original": "Skinny Cauliflower Alfredo",
+  "description_it": "Cavolfiore lessato con cipolla e aglio e frullato con lievito alimentare e bevanda vegetale: una salsa bianca vellutata e leggera che avvolge le fettuccine.",
+  "source": {
+   "url": "https://avirtualvegan.com/skinny-cauliflower-alfredo/",
+   "platform": "website",
+   "domain": "avirtualvegan.com",
+   "publication": "A Virtual Vegan",
+   "author": "Melanie McDonald",
+   "author_key": "a-virtual-vegan",
+   "verification": "search_indexed",
+   "verified_at": "2026-12-14",
+   "evidence": "Snippet della pagina: alfredo di cavolfiore veloce, cremosa e povera di grassi; base di ½ cavolfiore medio (350 g, cimette e gambi, anche surgelato) con cipolla e aglio.",
+   "missing_info": "Dosi dei liquidi e dei condimenti, porzioni e tempi non visibili."
+  },
+  "cuisine": "americana",
+  "category": "cremose",
+  "tags": [
+   "vegana",
+   "senza-lattosio",
+   "invernale",
+   "dispensa"
+  ],
+  "pasta_shape": "fettuccine",
+  "pasta_alternatives": [
+   "tagliatelle",
+   "penne"
+  ],
+  "servings": 2,
+  "ingredients": [
+   {
+    "name": "fettuccine secche",
+    "qty": 180,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "cavolfiore",
+    "qty": 350,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "note": "cimette e gambi a pezzi, va bene anche surgelato"
+   },
+   {
+    "name": "cipolla",
+    "qty": 0.5,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "aglio",
+    "qty": 2,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "lievito alimentare in scaglie",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "bevanda di soia non zuccherata",
+    "qty": 150,
+    "unit": "ml",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "succo di limone",
+    "qty": 1,
+    "unit": "cucchiaino",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "noce moscata",
+    "qty": 1,
+    "unit": "pizzico",
+    "group": "dispensa",
+    "essential": false,
+    "optional": true,
+    "pantry": true
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "prezzemolo tritato",
+    "qty": null,
+    "unit": "qb",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": true,
+    "pantry": false
+   },
+   {
+    "name": "sale e pepe nero",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   }
+  ],
+  "prep_min": 7,
+  "cook_min": 20,
+  "total_min": 28,
+  "cost_rating": 1,
+  "complexity_rating": 3,
+  "steps": [
+   {
+    "text": "Metti sul fuoco l'acqua per la pasta e un pentolino d'acqua salata per il cavolfiore; taglia cavolfiore, cipolla e aglio a pezzi.",
+    "minutes": 7,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "Lessa cavolfiore, cipolla e aglio finché il cavolfiore si schiaccia con una forchetta.",
+    "minutes": 12,
+    "timer_min": 12,
+    "technique": "simmer"
+   },
+   {
+    "text": "Scolali e frullali con lievito alimentare, bevanda vegetale, limone, olio, noce moscata, sale e pepe fino a una crema liscissima.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "blend"
+   },
+   {
+    "text": "Cuoci le fettuccine al dente nella pentola grande e conserva un po' di acqua di cottura.",
+    "minutes": 9,
+    "timer_min": 9,
+    "technique": "boil"
+   },
+   {
+    "text": "Scalda la crema in padella, unisci la pasta e mescola allungando con acqua di cottura finché la salsa vela le fettuccine.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "Servi con pepe macinato al momento e prezzemolo.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "substitutions": [
+   "Bevanda di soia → bevanda d'avena o acqua di cottura del cavolfiore",
+   "Lievito alimentare → parmigiano se non serve vegana",
+   "Cavolfiore fresco → surgelato, senza scongelarlo"
+  ],
+  "mistakes": [
+   "Cavolfiore poco cotto: la crema resta granulosa",
+   "Salsa troppo densa: si asciuga sulla pasta, tienila più fluida del previsto"
+  ],
+  "food_safety": [],
+  "allergens": [
+   "glutine",
+   "soia"
+  ],
+  "equipment": [
+   "pentola",
+   "pentolino",
+   "frullatore",
+   "padella"
+  ],
+  "pairing": {
+   "wine": {
+    "style": "Pinot Bianco",
+    "why": "Delicato e morbido, non sovrasta la dolcezza del cavolfiore e ne accompagna la cremosità."
+   },
+   "beer": {
+    "style": "Blanche",
+    "why": "Note agrumate e speziate leggere ravvivano una salsa dal gusto gentile."
+   },
+   "soft": {
+    "style": "Acqua frizzante con scorza di limone",
+    "why": "Le bollicine e l'agrume alleggeriscono la consistenza vellutata."
+   }
+  },
+  "adapted": "Liquidi, condimenti e dosi di pasta stimati per 2 persone; tempo totale stimato con le due pentole in parallelo.",
+  "visual": {
+   "sauce": "bianco",
+   "hero": [
+    "cauliflower",
+    "garlic",
+    "black-pepper"
+   ]
+  }
+ },
+ {
+  "candidate_id": "B4-16",
+  "title_it": "Espagueti verde, spaghetti messicani alla crema di peperoni verdi arrostiti",
+  "title_original": "Espagueti Verde (Green Spaghetti with Poblano Cream Sauce)",
+  "description_it": "Peperoni verdi arrostiti sulla fiamma e frullati con panna acida, formaggio fresco spalmabile e coriandolo: una crema verde chiaro, affumicata e delicata, tipica delle feste messicane.",
+  "source": {
+   "url": "https://muybuenoblog.com/espagueti-verde/",
+   "platform": "website",
+   "domain": "muybuenoblog.com",
+   "publication": "Muy Bueno",
+   "author": "Yvette Marquez-Sharpnack",
+   "author_key": "muy-bueno",
+   "verification": "search_indexed",
+   "verified_at": "2026-12-14",
+   "evidence": "Visti negli indici di ricerca titolo e URL (incluse pagine commenti) della ricetta 'Espagueti Verde (Green Spaghetti with Poblano Cream Sauce)'.",
+   "missing_info": "Lista ingredienti e dosi non visibili per questa fonte: ricetta ricostruita editorialmente secondo la preparazione tradizionale (poblano arrostiti, crema, formaggio cremoso, coriandolo)."
+  },
+  "cuisine": "messicana",
+  "category": "pesto-salse-verdi",
+  "tags": [
+   "vegetariana"
+  ],
+  "pasta_shape": "spaghetti",
+  "pasta_alternatives": [
+   "linguine",
+   "fettuccine"
+  ],
+  "servings": 2,
+  "ingredients": [
+   {
+    "name": "spaghetti",
+    "qty": 180,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "peperoni poblano",
+    "qty": 2,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "note": "rari in Italia: in alternativa 1 peperone verde + 3 friggitelli + un pezzetto di peperoncino verde"
+   },
+   {
+    "name": "panna acida",
+    "qty": 100,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "formaggio fresco spalmabile",
+    "qty": 50,
+    "unit": "g",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "coriandolo fresco",
+    "qty": 1,
+    "unit": "ciuffo",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "cipolla bianca",
+    "qty": 0.25,
+    "unit": "pz",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "aglio",
+    "qty": 1,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "latte",
+    "qty": 60,
+    "unit": "ml",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "burro",
+    "qty": 10,
+    "unit": "g",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "feta delicata o ricotta salata sbriciolata",
+    "qty": 30,
+    "unit": "g",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": true,
+    "pantry": false,
+    "note": "al posto del queso fresco"
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   }
+  ],
+  "prep_min": 15,
+  "cook_min": 15,
+  "total_min": 32,
+  "cost_rating": 2,
+  "complexity_rating": 3,
+  "steps": [
+   {
+    "text": "Arrostisci i peperoni direttamente sulla fiamma del fornello (o sotto il grill), girandoli finché la pelle è nera su tutti i lati.",
+    "minutes": 8,
+    "timer_min": null,
+    "technique": "roast"
+   },
+   {
+    "text": "Chiudili in un sacchetto o in una ciotola coperta per 5 minuti; intanto metti l'acqua della pasta sul fuoco.",
+    "minutes": 5,
+    "timer_min": 5,
+    "technique": "rest"
+   },
+   {
+    "text": "Spella i peperoni, elimina semi e piccioli e frullali con panna acida, formaggio spalmabile, cipolla, aglio, coriandolo, latte e un pizzico di sale fino a una crema liscia.",
+    "minutes": 4,
+    "timer_min": null,
+    "technique": "blend"
+   },
+   {
+    "text": "Cuoci gli spaghetti al dente in acqua salata e conserva un po' di acqua di cottura.",
+    "minutes": 10,
+    "timer_min": 10,
+    "technique": "boil"
+   },
+   {
+    "text": "In padella sciogli il burro, versa la salsa e scaldala a fuoco basso senza farla bollire.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "simmer"
+   },
+   {
+    "text": "Unisci la pasta e mescola, allungando con acqua di cottura; servi con formaggio sbriciolato e coriandolo.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "substitutions": [
+   "Poblano → peperone verde + friggitelli + poco peperoncino verde",
+   "Panna acida → yogurt greco intero",
+   "Coriandolo → prezzemolo con scorza di lime"
+  ],
+  "mistakes": [
+   "Peperoni non abbastanza bruciati: la pelle non si stacca e la salsa perde l'affumicato",
+   "Salsa portata a bollore: la panna acida si separa"
+  ],
+  "food_safety": [
+   "Arrostendo sulla fiamma libera usa pinze lunghe e non lasciare i peperoni incustoditi"
+  ],
+  "allergens": [
+   "glutine",
+   "latte"
+  ],
+  "equipment": [
+   "pentola",
+   "padella",
+   "frullatore",
+   "pinze"
+  ],
+  "pairing": {
+   "wine": {
+    "style": "Verdicchio dei Castelli di Jesi",
+    "why": "Acidità e nota ammandorlata bilanciano la crema e richiamano l'affumicato del peperone."
+   },
+   "beer": {
+    "style": "Mexican lager con lime",
+    "why": "Leggera e agrumata, rinfresca una salsa ricca di latticini."
+   },
+   "soft": {
+    "style": "Agua fresca di cetriolo e lime",
+    "why": "Verde, acidula e dissetante, si accorda con coriandolo e peperoni."
+   }
+  },
+  "adapted": "Ricetta ricostruita editorialmente sulla base del titolo della fonte e della preparazione tradizionale; dosi per 2 persone stimate; sostituti indicati per poblano, crema messicana e queso fresco.",
+  "visual": {
+   "sauce": "verde",
+   "hero": [
+    "bell-pepper",
+    "cream",
+    "herbs"
+   ]
+  }
+ },
+ {
+  "candidate_id": "B4-17",
+  "title_it": "Spaghetti mediterranei all'olio con carciofini, olive e feta",
+  "title_original": "Simple Mediterranean Olive Oil Pasta",
+  "description_it": "Spaghetti sottili conditi a crudo con olio all'aglio, pomodorini, cipollotto, prezzemolo, carciofini marinati, olive e feta, con scorza di limone a profumare.",
+  "source": {
+   "url": "https://www.themediterraneandish.com/mediterranean-olive-oil-pasta/",
+   "platform": "website",
+   "domain": "themediterraneandish.com",
+   "publication": "The Mediterranean Dish",
+   "author": "Suzy Karadsheh",
+   "author_key": "the-mediterranean-dish",
+   "verification": "search_indexed",
+   "verified_at": "2026-12-14",
+   "evidence": "Snippet della scheda: 1 lb spaghetti sottili, ½ cup olio extravergine, 4 spicchi d'aglio schiacciati, 1 cup prezzemolo, 12 oz pomodorini, 3 cipollotti, 1 tsp pepe nero, 6 oz carciofini marinati, ¼ cup olive snocciolate; finitura con feta, basilico, scorza di limone e peperoncino; 5 min preparazione + 9 cottura, 6 porzioni.",
+   "missing_info": "Quantità di feta non indicata negli snippet."
+  },
+  "cuisine": "greca",
+  "category": "verdure",
+  "tags": [
+   "veloce",
+   "vegetariana",
+   "estiva",
+   "fresca"
+  ],
+  "pasta_shape": "spaghetti",
+  "pasta_alternatives": [
+   "linguine",
+   "spaghettoni"
+  ],
+  "servings": 2,
+  "ingredients": [
+   {
+    "name": "spaghetti sottili",
+    "qty": 180,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "qty": 45,
+    "unit": "ml",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "aglio",
+    "qty": 2,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "pomodorini",
+    "qty": 150,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "carciofini sott'olio",
+    "qty": 70,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": true,
+    "note": "sgocciolati e a spicchi"
+   },
+   {
+    "name": "olive nere o Kalamata",
+    "qty": 8,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "feta",
+    "qty": 50,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "prezzemolo",
+    "qty": 1,
+    "unit": "ciuffo",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "cipollotto",
+    "qty": 1,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "limone non trattato (scorza)",
+    "qty": 0.5,
+    "unit": "pz",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "basilico",
+    "qty": 4,
+    "unit": "foglia",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": true,
+    "pantry": false
+   },
+   {
+    "name": "peperoncino in fiocchi",
+    "qty": null,
+    "unit": "qb",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": true,
+    "pantry": true
+   },
+   {
+    "name": "sale e pepe nero",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   }
+  ],
+  "prep_min": 6,
+  "cook_min": 10,
+  "total_min": 17,
+  "cost_rating": 2,
+  "complexity_rating": 1,
+  "steps": [
+   {
+    "text": "Porta a bollore l'acqua salata; dimezza i pomodorini, trita prezzemolo e cipollotto, taglia carciofini e olive.",
+    "minutes": 8,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "Cuoci gli spaghetti al dente.",
+    "minutes": 8,
+    "timer_min": 8,
+    "technique": "boil"
+   },
+   {
+    "text": "Negli ultimi minuti scalda dolcemente l'olio con l'aglio schiacciato in una padella grande, senza farlo colorare.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Scola la pasta e versala nella padella con un goccio d'acqua di cottura; aggiungi pomodorini, cipollotto, prezzemolo, sale e pepe e mescola appena per intiepidire i pomodori.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "Fuori dal fuoco unisci carciofini, olive, feta sbriciolata, basilico, scorza di limone e peperoncino, e servi.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "substitutions": [
+   "Feta → caprino fresco",
+   "Carciofini → peperoni grigliati sott'olio",
+   "Olive Kalamata → olive taggiasche"
+  ],
+  "mistakes": [
+   "Aglio fritto troppo: diventa amaro e copre il resto",
+   "Cuocere a lungo i pomodorini: il piatto deve restare fresco"
+  ],
+  "food_safety": [],
+  "allergens": [
+   "glutine",
+   "latte"
+  ],
+  "equipment": [
+   "pentola",
+   "padella larga"
+  ],
+  "pairing": {
+   "wine": {
+    "style": "Assyrtiko di Santorini o Vermentino",
+    "why": "Sapidità e acidità marcate valorizzano olive, feta e limone."
+   },
+   "beer": {
+    "style": "Pilsner ceca",
+    "why": "Amaro erbaceo e corpo leggero accompagnano carciofi e olio."
+   },
+   "soft": {
+    "style": "Acqua frizzante con origano e limone",
+    "why": "Richiama i profumi mediterranei e pulisce dall'olio."
+   }
+  },
+  "adapted": "Dosi scalate da 6 a 2 persone (olio ridotto in proporzione); quantità di feta stimata; tempo totale calcolato includendo l'ebollizione dell'acqua.",
+  "visual": {
+   "sauce": "olio",
+   "hero": [
+    "artichoke",
+    "olive",
+    "cheese",
+    "cherry-tomato"
+   ]
+  }
+ },
+ {
+  "candidate_id": "B4-18",
+  "title_it": "Spaghetti allo yogurt all'aglio con pinoli e menta",
+  "title_original": "Pasta in Yogurt Sauce",
+  "description_it": "La versione levantina di una pasta in bianco: yogurt greco all'aglio mescolato alla pasta calda, pinoli tostati nell'olio, menta e prezzemolo. Pochi minuti, gusto fresco e acidulo.",
+  "source": {
+   "url": "https://feelgoodfoodie.net/recipe/pasta-yogurt-sauce/",
+   "platform": "website",
+   "domain": "feelgoodfoodie.net",
+   "publication": "Feel Good Foodie",
+   "author": "Yumna Jawad",
+   "author_key": "feelgoodfoodie",
+   "verification": "search_indexed",
+   "verified_at": "2026-12-14",
+   "evidence": "Snippet della pagina e della versione stampabile: 4 porzioni, circa 8 oz spaghetti, 1 cup yogurt greco, 2 cucchiai pinoli, 2 spicchi d'aglio, 1 cucchiaio menta, 2 cucchiai olio e 2 cucchiai prezzemolo divisi, ½ tsp sale; ½ cup acqua di cottura; 5 + 15 minuti; consigliato yogurt intero.",
+   "missing_info": "Nessuna mancanza rilevante; metodo dettagliato solo in parte."
+  },
+  "cuisine": "mediorientale",
+  "region": "Libano",
+  "category": "formaggi",
+  "tags": [
+   "veloce",
+   "vegetariana",
+   "fresca",
+   "estiva"
+  ],
+  "pasta_shape": "spaghetti",
+  "pasta_alternatives": [
+   "linguine",
+   "fusilli"
+  ],
+  "servings": 2,
+  "ingredients": [
+   {
+    "name": "spaghetti",
+    "qty": 170,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "yogurt greco intero",
+    "qty": 170,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "note": "a temperatura ambiente"
+   },
+   {
+    "name": "aglio",
+    "qty": 2,
+    "unit": "spicchio",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": true,
+    "note": "grattugiato o pestato con il sale"
+   },
+   {
+    "name": "pinoli",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "menta fresca",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "prezzemolo",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "paprika o peperoncino di Aleppo",
+    "qty": null,
+    "unit": "qb",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": true,
+    "pantry": true
+   }
+  ],
+  "prep_min": 5,
+  "cook_min": 11,
+  "total_min": 18,
+  "cost_rating": 2,
+  "complexity_rating": 2,
+  "steps": [
+   {
+    "text": "Porta a bollore l'acqua salata; tira fuori lo yogurt dal frigo e trita menta e prezzemolo.",
+    "minutes": 8,
+    "timer_min": null,
+    "technique": "salt-water"
+   },
+   {
+    "text": "In una ciotola capiente mescola yogurt, aglio, un pizzico di sale e metà delle erbe.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "mix"
+   },
+   {
+    "text": "Cuoci gli spaghetti al dente; conserva mezzo bicchiere di acqua di cottura.",
+    "minutes": 9,
+    "timer_min": 9,
+    "technique": "boil"
+   },
+   {
+    "text": "In un padellino tosta i pinoli nell'olio a fuoco medio finché sono dorati, mescolando di continuo.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "toast"
+   },
+   {
+    "text": "Stempera lo yogurt con 3-4 cucchiai di acqua di cottura, poi aggiungi la pasta scolata e mescola fuori dal fuoco fino a una salsa liscia.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "emulsify"
+   },
+   {
+    "text": "Impiatta e versa sopra pinoli e olio caldo, le erbe rimaste e un pizzico di paprika.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "substitutions": [
+   "Pinoli → mandorle a lamelle o noci tritate",
+   "Menta → solo prezzemolo",
+   "Yogurt greco → yogurt intero colato"
+  ],
+  "mistakes": [
+   "Mescolare yogurt e pasta sul fuoco: lo yogurt impazzisce",
+   "Yogurt freddo di frigo: raffredda la pasta e resta a grumi"
+  ],
+  "food_safety": [],
+  "allergens": [
+   "glutine",
+   "latte",
+   "frutta-a-guscio"
+  ],
+  "equipment": [
+   "pentola",
+   "ciotola capiente",
+   "padellino"
+  ],
+  "pairing": {
+   "wine": {
+    "style": "Bianco secco libanese o Fiano",
+    "why": "Struttura e note di frutta secca si legano ai pinoli e reggono l'acidità dello yogurt."
+   },
+   "beer": {
+    "style": "Weissbier",
+    "why": "Morbida e leggermente acidula, accompagna i latticini senza contrasti."
+   },
+   "soft": {
+    "style": "Ayran (yogurt salato diluito)",
+    "why": "Abbinamento tradizionale che rinfresca e richiama la salsa."
+   }
+  },
+  "adapted": "Dosi dimezzate da 4 a 2 persone e leggermente aumentate (pasta 170 g invece di ~113 g); tempo totale calcolato includendo l'ebollizione. Pinoli indicati come frutta a guscio per prudenza.",
+  "visual": {
+   "sauce": "bianco",
+   "hero": [
+    "garlic",
+    "herbs",
+    "nut"
+   ]
+  }
+ },
+ {
+  "candidate_id": "B4-19",
+  "title_it": "Conchiglie alla turca con carne speziata, yogurt all'aglio e burro al peperoncino",
+  "title_original": "Turkish Pasta",
+  "description_it": "Una \"manti pigra\": conchiglie con macinato cotto con pomodoro, cumino e paprika, coperte di yogurt all'aglio e irrorate di burro caldo al peperoncino turco.",
+  "source": {
+   "url": "https://www.giverecipe.com/turkish-pasta/",
+   "platform": "website",
+   "domain": "giverecipe.com",
+   "publication": "Give Recipe",
+   "author": "Give Recipe",
+   "author_key": "giverecipe",
+   "verification": "search_indexed",
+   "verified_at": "2026-12-14",
+   "evidence": "Snippet della pagina e della versione stampabile: 4 porzioni, 300 g pasta a conchiglia, 1 cucchiaio olio, 1 cipolla grande, 2 spicchi d'aglio, 2 cucchiai concentrato di pomodoro, 450 g manzo macinato, ½ tsp pepe, 1 tsp cumino, 2 tsp paprika, 2 tsp origano, 1 tsp pul biber, 2 pomodori frullati, 200 g yogurt all'aglio, burro speziato; consiglio di unire concentrato di pomodoro e di peperone.",
+   "missing_info": "Dosi del burro speziato e del sale non visibili; tempi non visti."
+  },
+  "cuisine": "turca",
+  "category": "carne-salumi",
+  "tags": [
+   "piccante",
+   "invernale"
+  ],
+  "pasta_shape": "conchiglie",
+  "pasta_alternatives": [
+   "orecchiette",
+   "farfalle"
+  ],
+  "servings": 2,
+  "ingredients": [
+   {
+    "name": "conchiglie",
+    "qty": 160,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "carne macinata di manzo",
+    "qty": 200,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "yogurt greco intero",
+    "qty": 150,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "aglio",
+    "qty": 2,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "essential": true,
+    "optional": false,
+    "pantry": true,
+    "note": "1 per il sugo, 1 grattugiato nello yogurt"
+   },
+   {
+    "name": "cipolla",
+    "qty": 0.5,
+    "unit": "pz",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "concentrato di pomodoro",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "pomodoro maturo o polpa",
+    "qty": 150,
+    "unit": "g",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "cumino in polvere",
+    "qty": 0.5,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "paprika dolce",
+    "qty": 1.5,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "note": "1 nel sugo, 1/2 nel burro"
+   },
+   {
+    "name": "origano secco",
+    "qty": 1,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "pul biber (peperoncino di Aleppo)",
+    "qty": 1,
+    "unit": "cucchiaino",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "note": "in alternativa peperoncino in fiocchi + paprika"
+   },
+   {
+    "name": "burro",
+    "qty": 25,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "menta secca",
+    "qty": null,
+    "unit": "qb",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": true,
+    "pantry": false
+   },
+   {
+    "name": "sale e pepe",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   }
+  ],
+  "prep_min": 7,
+  "cook_min": 20,
+  "total_min": 28,
+  "cost_rating": 2,
+  "complexity_rating": 3,
+  "steps": [
+   {
+    "text": "Metti l'acqua sul fuoco; trita cipolla e uno spicchio d'aglio, grattugia l'altro nello yogurt con un pizzico di sale e lascialo a temperatura ambiente.",
+    "minutes": 6,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "In padella con l'olio appassisci la cipolla, aggiungi l'aglio e il macinato e rosolalo sgranandolo bene.",
+    "minutes": 6,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Unisci concentrato, cumino, 1 cucchiaino di paprika, origano, metà del pul biber, sale e pepe; tosta un minuto, poi aggiungi il pomodoro e lascia sobbollire finché il sugo è denso.",
+    "minutes": 10,
+    "timer_min": 10,
+    "technique": "simmer"
+   },
+   {
+    "text": "Cuoci le conchiglie al dente in acqua salata.",
+    "minutes": 11,
+    "timer_min": 11,
+    "technique": "boil"
+   },
+   {
+    "text": "In un pentolino sciogli il burro e, a fuoco spento, aggiungi la paprika e il pul biber rimasti: deve sfrigolare e colorarsi di rosso senza bruciare.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "fry"
+   },
+   {
+    "text": "Distribuisci la pasta nei piatti, copri con lo yogurt all'aglio, poi con la carne e infine con il burro al peperoncino e una presa di menta secca.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "substitutions": [
+   "Manzo → agnello o macinato di tacchino",
+   "Pul biber → peperoncino in fiocchi con paprika dolce",
+   "Conchiglie → orecchiette"
+  ],
+  "mistakes": [
+   "Paprika nel burro troppo caldo: brucia e diventa amara",
+   "Yogurt freddo direttamente dal frigo: raffredda tutto il piatto"
+  ],
+  "food_safety": [],
+  "allergens": [
+   "glutine",
+   "latte"
+  ],
+  "equipment": [
+   "pentola",
+   "padella",
+   "pentolino"
+  ],
+  "pairing": {
+   "wine": {
+    "style": "Rosso morbido e speziato (es. Primitivo giovane)",
+    "why": "Frutto maturo e tannini morbidi reggono carne e spezie, mentre lo yogurt smussa l'alcol."
+   },
+   "beer": {
+    "style": "Amber ale",
+    "why": "Il malto caramellato si sposa con paprika e burro rosolato."
+   },
+   "soft": {
+    "style": "Ayran con menta",
+    "why": "Bevanda tradizionale turca a base di yogurt, rinfresca dopo il peperoncino."
+   }
+  },
+  "adapted": "Dosi scalate da 4 a 2 persone e arrotondate; quantità di burro speziato stimate; tempo totale stimato includendo l'ebollizione.",
+  "visual": {
+   "sauce": "rosso",
+   "hero": [
+    "beef",
+    "cream",
+    "chili",
+    "butter"
+   ]
+  }
+ },
+ {
+  "candidate_id": "B4-20",
+  "title_it": "Spaghetti greci al burro nocciola con formaggi secchi",
+  "title_original": "Spaghetti with Brown Butter",
+  "description_it": "Un classico delle case greche: burro portato a nocciola versato sugli spaghetti con kefalotyri e mizithra secca grattugiati, cipollotto ed erbe. Tre ingredienti principali, molto gusto.",
+  "source": {
+   "url": "https://kalofagas.ca/2022/06/14/spaghetti-with-brown-butter",
+   "platform": "website",
+   "domain": "kalofagas.ca",
+   "publication": "Kalofagas",
+   "author": "Peter Minaki",
+   "author_key": "kalofagas",
+   "verification": "search_indexed",
+   "verified_at": "2026-12-14",
+   "evidence": "Snippet della pagina: 4-6 porzioni, circa 2 cup di burro (in eccesso, da conservare), 200 g spaghetti secchi, cipollotto o erba cipollina, prezzemolo, ~½ cup ciascuno di kefalotyri (o Romano) e mizithra secca grattugiati, pepe nero; burro tolto dal fuoco appena nocciola, mestolo d'acqua di cottura, formaggio, erbe e burro uniti fuori dal fuoco.",
+   "missing_info": "Tempi non indicati negli snippet."
+  },
+  "cuisine": "greca",
+  "category": "formaggi",
+  "tags": [
+   "veloce",
+   "vegetariana",
+   "dispensa"
+  ],
+  "pasta_shape": "spaghetti",
+  "pasta_alternatives": [
+   "bucatini",
+   "linguine"
+  ],
+  "servings": 2,
+  "ingredients": [
+   {
+    "name": "spaghetti",
+    "qty": 180,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "burro",
+    "qty": 50,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "kefalotyri o pecorino grattugiato",
+    "qty": 30,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "mizithra secca o ricotta salata grattugiata",
+    "qty": 30,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "cipollotto o erba cipollina",
+    "qty": 1,
+    "unit": "ciuffo",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "prezzemolo",
+    "qty": 1,
+    "unit": "ciuffo",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "pepe nero",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   }
+  ],
+  "prep_min": 4,
+  "cook_min": 10,
+  "total_min": 15,
+  "cost_rating": 2,
+  "complexity_rating": 2,
+  "steps": [
+   {
+    "text": "Porta a bollore l'acqua salata; grattugia i formaggi e trita cipollotto e prezzemolo.",
+    "minutes": 8,
+    "timer_min": null,
+    "technique": "grate"
+   },
+   {
+    "text": "Cuoci gli spaghetti al dente e conserva un mestolo di acqua di cottura.",
+    "minutes": 9,
+    "timer_min": 9,
+    "technique": "boil"
+   },
+   {
+    "text": "Nel frattempo scalda il burro in un pentolino chiaro a fuoco medio, mescolando, finché schiuma e diventa color nocciola con profumo tostato; toglilo subito dal fuoco.",
+    "minutes": 4,
+    "timer_min": null,
+    "technique": "crisp"
+   },
+   {
+    "text": "Scola la pasta in una ciotola calda, aggiungi un po' di acqua di cottura e il kefalotyri e mescola.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "Versa il burro nocciola, unisci le erbe e mescola delicatamente fuori dal fuoco.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "emulsify"
+   },
+   {
+    "text": "Servi con la mizithra grattugiata abbondante sopra e pepe nero.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "substitutions": [
+   "Kefalotyri → pecorino romano",
+   "Mizithra secca → ricotta salata",
+   "Spaghetti → bucatini"
+  ],
+  "mistakes": [
+   "Lasciare il burro sul fuoco dopo il colore nocciola: in pochi secondi brucia",
+   "Formaggio aggiunto in padella sul fuoco: fila e si raggruma"
+  ],
+  "food_safety": [],
+  "allergens": [
+   "glutine",
+   "latte"
+  ],
+  "equipment": [
+   "pentola",
+   "pentolino",
+   "ciotola"
+  ],
+  "pairing": {
+   "wine": {
+    "style": "Malagousia o bianco aromatico greco",
+    "why": "Profumo e freschezza bilanciano la grassezza del burro nocciola."
+   },
+   "beer": {
+    "style": "Bock chiara",
+    "why": "Il malto tostato richiama il burro nocciola e il corpo regge la sapidità dei formaggi."
+   },
+   "soft": {
+    "style": "Acqua frizzante con limone",
+    "why": "Acidità e bollicine sgrassano burro e formaggi stagionati."
+   }
+  },
+  "adapted": "Burro ridotto alla quantità necessaria per 2 (la fonte ne prepara in eccesso); pasta aumentata a 180 g per due porzioni piene; formaggi greci con alternative italiane; tempo totale stimato.",
+  "visual": {
+   "sauce": "olio",
+   "hero": [
+    "butter",
+    "cheese",
+    "black-pepper"
+   ]
+  }
  }
 ]
