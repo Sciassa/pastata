@@ -1,0 +1,48 @@
+{
+ "candidates": 35,
+ "accepted": 35,
+ "rejected": [],
+ "issues": [
+  {
+   "candidate": "B2-02",
+   "level": "fixed",
+   "message": "allergene \"uova\" aggiunto da ingrediente"
+  },
+  {
+   "candidate": "B2-11",
+   "level": "warning",
+   "message": "nessun passaggio esplicito di cottura della pasta"
+  },
+  {
+   "candidate": "B3-09",
+   "level": "warning",
+   "message": "nessun passaggio esplicito di cottura della pasta"
+  },
+  {
+   "candidate": "B4-01",
+   "level": "fixed",
+   "message": "allergene \"solfiti\" aggiunto da ingrediente"
+  },
+  {
+   "candidate": "B4-07",
+   "level": "fixed",
+   "message": "allergene \"solfiti\" aggiunto da ingrediente"
+  },
+  {
+   "candidate": "B4-08",
+   "level": "fixed",
+   "message": "allergene \"solfiti\" aggiunto da ingrediente"
+  },
+  {
+   "candidate": "B4-09",
+   "level": "fixed",
+   "message": "allergene \"solfiti\" aggiunto da ingrediente"
+  }
+ ],
+ "findings": [],
+ "files": [
+  "batch-2.json",
+  "batch-3.json",
+  "batch-4.json"
+ ]
+}

@@ -1,0 +1,35 @@
+# dependencies & builds
+node_modules/
+dist/
+dev-dist/
+coverage/
+.vite/
+*.tsbuildinfo
+
+# test output
+test-results/
+playwright-report/
+blob-report/
+
+# PRIVATE — personal photos and data never go into the (public) repository
+private/
+*.jpeg
+*.jpg
+!public/**/*.jpg
+
+# env & secrets
+.env
+.env.*
+!.env.example
+!.env.e2e
+*.pem
+*.key
+supabase/.temp/
+supabase/.branches/
+
+# misc
+.DS_Store
+*.log
+.idea/
+.vscode/*
+!.vscode/extensions.json

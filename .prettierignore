@@ -1,0 +1,7 @@
+dist
+node_modules
+data/raw
+data/recipes.json
+.claude
+docs/qa
+*.md

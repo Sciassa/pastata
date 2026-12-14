@@ -1,0 +1,2292 @@
+[
+ {
+  "candidate_id": "B4-01",
+  "title_it": "Spaghetti burro e miso con tonno e cavolo cappuccio",
+  "title_original": "Miso Butter Pasta with Tuna and Cabbage",
+  "description_it": "Pasta in stile wafu giapponese: tonno sott'olio e cavolo saltati con aglio, legati da burro, miso e un filo di soia. Sapidità profonda con ingredienti da supermercato.",
+  "source": {
+   "url": "https://www.justonecookbook.com/miso-butter-pasta-with-tuna-cabbage/",
+   "platform": "website",
+   "domain": "justonecookbook.com",
+   "publication": "Just One Cookbook",
+   "author": "Namiko Hirasawa Chen",
+   "author_key": "justonecookbook",
+   "verification": "search_indexed",
+   "verified_at": "2026-12-14",
+   "evidence": "Pagina non apribile (dominio bloccato dalla rete della sessione); visti titolo, URL canonico e snippet di ricerca: burro 1 Tbsp, miso 1 Tbsp, soia 2 tsp, mirin 2 tsp, 1/4 cup acqua di cottura, mezza scatoletta di tonno in olio, 2 spicchi d'aglio a fettine, cavolo cappuccio, pepe nero.",
+   "missing_info": "Dosi di pasta e cavolo e numero di porzioni non visti direttamente sulla pagina; tempi non visti."
+  },
+  "cuisine": "giapponese",
+  "category": "fusion-asiatiche",
+  "tags": [
+   "veloce",
+   "dispensa",
+   "invernale"
+  ],
+  "pasta_shape": "spaghetti",
+  "pasta_alternatives": [
+   "linguine",
+   "spaghettoni"
+  ],
+  "servings": 2,
+  "ingredients": [
+   {
+    "name": "spaghetti",
+    "qty": 180,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "tonno sott'olio",
+    "qty": 1,
+    "unit": "scatola",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": true,
+    "note": "circa 80 g sgocciolato, meglio all'olio d'oliva"
+   },
+   {
+    "name": "cavolo cappuccio",
+    "qty": 150,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "note": "3-4 foglie a listarelle"
+   },
+   {
+    "name": "miso (bianco o chiaro)",
+    "qty": 1.5,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "burro",
+    "qty": 20,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "salsa di soia",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "mirin",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": false,
+    "optional": true,
+    "pantry": false,
+    "note": "in alternativa 1 cucchiaio di vino bianco + 1/2 cucchiaino di zucchero"
+   },
+   {
+    "name": "aglio",
+    "qty": 2,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "note": "a fettine sottili"
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "pepe nero",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "alga nori a striscioline",
+    "qty": null,
+    "unit": "qb",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": true,
+    "pantry": false
+   }
+  ],
+  "prep_min": 5,
+  "cook_min": 11,
+  "total_min": 20,
+  "cost_rating": 2,
+  "complexity_rating": 2,
+  "steps": [
+   {
+    "text": "Porta a bollore l'acqua, salala con moderazione perché miso e soia sono già sapidi.",
+    "minutes": 8,
+    "timer_min": null,
+    "technique": "salt-water"
+   },
+   {
+    "text": "Taglia il cavolo a listarelle sottili e l'aglio a fettine; in una ciotolina stempera il miso con soia e mirin.",
+    "minutes": 4,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "Cuoci gli spaghetti un minuto meno di quanto indicato sulla confezione.",
+    "minutes": 9,
+    "timer_min": 9,
+    "technique": "boil"
+   },
+   {
+    "text": "Nel frattempo scalda l'olio in padella, fai dorare appena l'aglio, poi aggiungi il cavolo e saltalo a fuoco vivace finché appassisce ma resta croccante.",
+    "minutes": 4,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Unisci il tonno sgocciolato sbriciolandolo e preleva un mestolo di acqua di cottura prima di scolare.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "reserve-water"
+   },
+   {
+    "text": "Trasferisci la pasta in padella con il burro, il miso stemperato e 3-4 cucchiai di acqua di cottura; salta finché la salsa diventa lucida e avvolgente.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "emulsify"
+   },
+   {
+    "text": "Completa con pepe nero e, se ti piace, nori a striscioline.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "substitutions": [
+   "Mirin → vino bianco secco con un pizzico di zucchero",
+   "Cavolo cappuccio → verza",
+   "Miso → 1 cucchiaio di salsa di soia in più (risultato meno rotondo)"
+  ],
+  "mistakes": [
+   "Non far bollire il miso a lungo: perde aroma e diventa granuloso",
+   "Non salare troppo l'acqua: miso, soia e tonno bastano"
+  ],
+  "food_safety": [],
+  "allergens": [
+   "glutine",
+   "pesce",
+   "latte",
+   "soia"
+  ],
+  "equipment": [
+   "pentola",
+   "padella"
+  ],
+  "pairing": {
+   "wine": {
+    "style": "Bianco secco di media struttura (es. Soave Classico)",
+    "why": "La sua morbidezza accompagna il burro, mentre la freschezza bilancia la sapidità del miso."
+   },
+   "beer": {
+    "style": "Lager giapponese secca",
+    "why": "Corpo leggero e finale asciutto che ripulisce il palato dal grasso del tonno e del burro."
+   },
+   "soft": {
+    "style": "Tè verde sencha freddo",
+    "why": "Le note vegetali e leggermente amaricanti contrastano l'umami del miso."
+   }
+  },
+  "adapted": "Dosi della pasta e del cavolo stimate per 2 persone; quantità di miso, burro e soia aumentate in proporzione rispetto agli snippet (pensati per porzioni più piccole); tempo totale stimato includendo l'ebollizione dell'acqua.",
+  "visual": {
+   "sauce": "crema",
+   "hero": [
+    "miso",
+    "tuna",
+    "butter",
+    "greens"
+   ]
+  }
+ },
+ {
+  "candidate_id": "B4-02",
+  "title_it": "Spaghetti alla thai \"kee mao\" con manzo e basilico",
+  "title_original": "Spaghetti Pad Kee Mao (Drunken Spaghetti)",
+  "description_it": "Versione thai degli spaghetti saltati: macinato, aglio e peperoncino in wok con salsa d'ostrica, salsa di pesce e soia, poi una montagna di basilico fuori dal fuoco.",
+  "source": {
+   "url": "https://hot-thai-kitchen.com/spaghetti-pad-kee-mao/",
+   "platform": "website",
+   "domain": "hot-thai-kitchen.com",
+   "publication": "Hot Thai Kitchen",
+   "author": "Pailin Chongchitnant",
+   "author_key": "hot-thai-kitchen",
+   "verification": "search_indexed",
+   "verified_at": "2026-12-14",
+   "evidence": "Pagina non apribile dalla sessione; snippet della pagina e della versione stampabile: dose per 1 persona, 80 g spaghetti, 100 g manzo macinato, 2-3 spicchi d'aglio, 1 peperoncino rosso, 2 tsp salsa d'ostrica, 2 tsp salsa di pesce, 1 tsp soia, 3/4 tsp soia scura, 1 tsp zucchero, pepe bianco, broccolo cinese, 1 cup di basilico aggiunto a fuoco spento.",
+   "missing_info": "Tempi non visti; sequenza dei passaggi ricostruita dagli snippet."
+  },
+  "cuisine": "thai",
+  "category": "fusion-asiatiche",
+  "tags": [
+   "piccante",
+   "veloce"
+  ],
+  "pasta_shape": "spaghetti",
+  "pasta_alternatives": [
+   "linguine",
+   "noodles"
+  ],
+  "servings": 2,
+  "ingredients": [
+   {
+    "name": "spaghetti",
+    "qty": 160,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "carne macinata di manzo (o maiale)",
+    "qty": 200,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "basilico (thai o genovese)",
+    "qty": 2,
+    "unit": "manciata",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "aglio",
+    "qty": 5,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "essential": true,
+    "optional": false,
+    "pantry": true,
+    "note": "pestato con il peperoncino"
+   },
+   {
+    "name": "peperoncino rosso fresco",
+    "qty": 2,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "salsa d'ostrica",
+    "qty": 4,
+    "unit": "cucchiaino",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "salsa di pesce (fish sauce)",
+    "qty": 4,
+    "unit": "cucchiaino",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "salsa di soia",
+    "qty": 2,
+    "unit": "cucchiaino",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "salsa di soia scura",
+    "qty": 1.5,
+    "unit": "cucchiaino",
+    "group": "condimento",
+    "essential": false,
+    "optional": true,
+    "pantry": false,
+    "note": "serve soprattutto per il colore"
+   },
+   {
+    "name": "zucchero",
+    "qty": 2,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "cime di rapa o broccoletti",
+    "qty": 150,
+    "unit": "g",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false,
+    "note": "al posto del broccolo cinese (gai lan)"
+   },
+   {
+    "name": "olio di semi",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "pepe bianco",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   }
+  ],
+  "prep_min": 8,
+  "cook_min": 12,
+  "total_min": 22,
+  "cost_rating": 2,
+  "complexity_rating": 2,
+  "steps": [
+   {
+    "text": "Metti l'acqua sul fuoco e salala poco: le salse del condimento sono molto sapide.",
+    "minutes": 8,
+    "timer_min": null,
+    "technique": "salt-water"
+   },
+   {
+    "text": "Pesta aglio e peperoncino in un mortaio (o tritali finemente); taglia le cime di rapa a pezzi, separando gambi e foglie; mescola le salse con lo zucchero.",
+    "minutes": 5,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "Cuoci gli spaghetti 2 minuti meno del tempo indicato, poi scolali conservando un po' d'acqua.",
+    "minutes": 8,
+    "timer_min": 8,
+    "technique": "boil"
+   },
+   {
+    "text": "In wok o padella larga molto calda soffriggi aglio e peperoncino nell'olio per 20 secondi, poi aggiungi la carne e rosolala sgranandola finché perde il colore rosa.",
+    "minutes": 4,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Unisci i gambi delle verdure, poi le foglie, e salta un minuto.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Aggiungi spaghetti e salse e salta a fuoco alto finché il liquido è assorbito e la pasta è lucida; se serve, un goccio d'acqua di cottura.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "Spegni, unisci il basilico, mescola finché appassisce e servi con pepe bianco.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "substitutions": [
+   "Basilico thai → basilico genovese con qualche foglia di menta",
+   "Manzo → macinato di maiale, pollo a dadini o gamberi",
+   "Broccolo cinese → cime di rapa, broccoletti o fagiolini"
+  ],
+  "mistakes": [
+   "Wok non abbastanza caldo: la carne bolle invece di rosolare",
+   "Basilico aggiunto troppo presto: annerisce e perde profumo"
+  ],
+  "food_safety": [],
+  "allergens": [
+   "glutine",
+   "pesce",
+   "molluschi",
+   "soia"
+  ],
+  "equipment": [
+   "pentola",
+   "wok o padella larga",
+   "mortaio (facoltativo)"
+  ],
+  "pairing": {
+   "wine": {
+    "style": "Riesling secco o off-dry",
+    "why": "L'acidità alta e un filo di residuo zuccherino calmano il peperoncino e reggono la salsa di pesce."
+   },
+   "beer": {
+    "style": "Lager thai o pilsner chiara",
+    "why": "Bollicina e temperatura bassa rinfrescano dopo il piccante; il corpo leggero non copre il basilico."
+   },
+   "soft": {
+    "style": "Acqua frizzante con lime e zucchero di canna",
+    "why": "Acidità e dolcezza leggera spengono il calore del peperoncino."
+   }
+  },
+  "adapted": "Dosi raddoppiate dalla porzione singola della fonte e arrotondate; broccolo cinese sostituito con cime di rapa per reperibilità; tempo totale stimato includendo l'ebollizione.",
+  "visual": {
+   "sauce": "marrone",
+   "hero": [
+    "beef",
+    "basil",
+    "chili",
+    "garlic"
+   ]
+  }
+ },
+ {
+  "candidate_id": "B4-03",
+  "title_it": "Spaghetti alla filippina con ragù dolce e würstel",
+  "title_original": "Filipino-style Spaghetti",
+  "description_it": "Il piatto delle feste filippine: un sugo di carne veloce, dolce e rotondo grazie al ketchup di banana, con würstel a rondelle e formaggio grattugiato sopra.",
+  "source": {
+   "url": "https://www.kawalingpinoy.com/filipino-style-spaghetti/",
+   "platform": "website",
+   "domain": "kawalingpinoy.com",
+   "publication": "Kawaling Pinoy",
+   "author": "Lalaine Manalo",
+   "author_key": "kawalingpinoy",
+   "verification": "search_indexed",
+   "verified_at": "2026-12-14",
+   "evidence": "Pagina non apribile dalla sessione; snippet di ricerca e pagine commenti: 1 lb spaghetti, 1 cucchiaio d'olio, 4 hot dog filippini a fette oblique, manzo macinato rosolato e sgrassato, tomato sauce, concentrato, ketchup di banana, brodo di manzo e zucchero.",
+   "missing_info": "Quantità di carne, sughi e formaggio non visibili; tempi non visti."
+  },
+  "cuisine": "filippina",
+  "category": "carne-salumi",
+  "tags": [
+   "dispensa"
+  ],
+  "pasta_shape": "spaghetti",
+  "pasta_alternatives": [
+   "spaghettoni",
+   "bucatini"
+  ],
+  "servings": 2,
+  "ingredients": [
+   {
+    "name": "spaghetti",
+    "qty": 180,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "carne macinata di manzo",
+    "qty": 150,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "würstel",
+    "qty": 2,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "note": "a rondelle oblique"
+   },
+   {
+    "name": "ketchup di banana",
+    "qty": 3,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "note": "nei negozi asiatici; in alternativa ketchup classico + 1 cucchiaino di zucchero"
+   },
+   {
+    "name": "passata di pomodoro",
+    "qty": 200,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "concentrato di pomodoro",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "brodo di carne",
+    "qty": 100,
+    "unit": "ml",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "cipolla",
+    "qty": 0.5,
+    "unit": "pz",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "aglio",
+    "qty": 2,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "zucchero",
+    "qty": 1,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "formaggio a pasta semidura grattugiato (cheddar o emmental)",
+    "qty": 40,
+    "unit": "g",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio di semi",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "sale e pepe",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   }
+  ],
+  "prep_min": 7,
+  "cook_min": 28,
+  "total_min": 35,
+  "cost_rating": 2,
+  "complexity_rating": 2,
+  "steps": [
+   {
+    "text": "Trita cipolla e aglio e taglia i würstel a rondelle oblique.",
+    "minutes": 5,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "In una casseruola con l'olio rosola i würstel un paio di minuti, toglili e nello stesso fondo appassisci cipolla e aglio.",
+    "minutes": 5,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Aggiungi la carne, sgranala e rosolala bene; elimina l'eventuale grasso in eccesso.",
+    "minutes": 5,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Unisci passata, concentrato, ketchup di banana, brodo e zucchero; rimetti i würstel e lascia sobbollire a fuoco medio-basso finché il sugo si addensa. Regola di sale e pepe.",
+    "minutes": 15,
+    "timer_min": 15,
+    "technique": "simmer"
+   },
+   {
+    "text": "Intanto porta a bollore l'acqua salata e cuoci gli spaghetti al dente.",
+    "minutes": 10,
+    "timer_min": 10,
+    "technique": "boil"
+   },
+   {
+    "text": "Scola, condisci la pasta con il sugo e servi con il formaggio grattugiato sopra.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "substitutions": [
+   "Ketchup di banana → ketchup di pomodoro + 1 cucchiaino di zucchero",
+   "Manzo → macinato misto manzo-maiale",
+   "Würstel → salsiccia a rondelle o prosciutto cotto a dadini"
+  ],
+  "mistakes": [
+   "Sugo troppo liquido: lascialo ridurre finché vela il cucchiaio",
+   "Non scaldare il formaggio a parte: va messo sulla pasta calda così fonde da solo"
+  ],
+  "food_safety": [],
+  "allergens": [
+   "glutine",
+   "latte",
+   "sedano",
+   "senape"
+  ],
+  "equipment": [
+   "pentola",
+   "casseruola"
+  ],
+  "pairing": {
+   "wine": {
+    "style": "Rosso giovane fruttato (es. Lambrusco secco)",
+    "why": "Bollicina e acidità sgrassano la carne; il frutto regge la nota dolce del sugo."
+   },
+   "beer": {
+    "style": "Amber lager",
+    "why": "Le note di caramello dialogano con la dolcezza del ketchup senza appesantire."
+   },
+   "soft": {
+    "style": "Calamansi o limonata poco zuccherata",
+    "why": "L'acidità agrumata bilancia un sugo volutamente dolce."
+   }
+  },
+  "adapted": "Dosi scalate da circa 1 lb di pasta (piatto da buffet) a 2 persone e stimate dove non visibili; ketchup di banana indicato con alternativa reperibile; tempo totale stimato. Allergeni sedano/senape indicati per brodo e würstel industriali: verificare etichette.",
+  "visual": {
+   "sauce": "rosso",
+   "hero": [
+    "tomato",
+    "beef",
+    "sausage",
+    "cheese"
+   ]
+  }
+ },
+ {
+  "candidate_id": "B4-04",
+  "title_it": "Penne masala all'indiana con verdure",
+  "title_original": "Masala Pasta Recipe (Indian Style Pasta)",
+  "description_it": "Penne in un sugo di cipolla e pomodoro speziato con garam masala, zenzero e peperoncino, ricco di verdure e profumato di coriandolo.",
+  "source": {
+   "url": "https://www.indianhealthyrecipes.com/masala-pasta/",
+   "platform": "website",
+   "domain": "indianhealthyrecipes.com",
+   "publication": "Swasthi's Recipes",
+   "author": "Swasthi Shreekanth",
+   "author_key": "swasthis-recipes",
+   "verification": "search_indexed",
+   "verified_at": "2026-12-14",
+   "evidence": "Pagina non apribile dalla sessione; snippet di pagina e versione stampabile: 1½ cup (120 g) penne, 1 cipolla grande, 3/4-1 cup pomodori, aglio, zenzero, peperoncino in polvere, garam masala (~1/2 tsp), kasuri methi, verdure facoltative (carote, piselli, peperone, mais), panna o formaggio facoltativi, coriandolo; 30 minuti, 2-3 porzioni.",
+   "missing_info": "Dosi esatte di spezie e olio non tutte visibili."
+  },
+  "cuisine": "indiana",
+  "category": "speziate",
+  "tags": [
+   "vegetariana",
+   "piccante"
+  ],
+  "pasta_shape": "penne",
+  "pasta_alternatives": [
+   "fusilli",
+   "maccheroni"
+  ],
+  "servings": 2,
+  "ingredients": [
+   {
+    "name": "penne",
+    "qty": 160,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "cipolla",
+    "qty": 1,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": true,
+    "note": "tritata fine"
+   },
+   {
+    "name": "pomodori maturi (o polpa)",
+    "qty": 200,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "garam masala",
+    "qty": 0.75,
+    "unit": "cucchiaino",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "peperoncino in polvere",
+    "qty": 0.5,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "zenzero fresco",
+    "qty": 1,
+    "unit": "cm",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "aglio",
+    "qty": 2,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "verdure miste (carota, piselli, peperone)",
+    "qty": 150,
+    "unit": "g",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false,
+    "note": "anche surgelate"
+   },
+   {
+    "name": "foglie di fieno greco secche (kasuri methi)",
+    "qty": 1,
+    "unit": "cucchiaino",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": true,
+    "pantry": false,
+    "note": "nei negozi etnici"
+   },
+   {
+    "name": "coriandolo fresco",
+    "qty": 1,
+    "unit": "ciuffo",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "panna fresca",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": true,
+    "pantry": false
+   },
+   {
+    "name": "olio di semi o burro",
+    "qty": 1.5,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   }
+  ],
+  "prep_min": 8,
+  "cook_min": 20,
+  "total_min": 28,
+  "cost_rating": 1,
+  "complexity_rating": 2,
+  "steps": [
+   {
+    "text": "Metti a bollire l'acqua salata; trita cipolla, aglio e zenzero e taglia le verdure a dadini piccoli.",
+    "minutes": 8,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "In padella scalda l'olio e rosola la cipolla finché diventa dorata, poi aggiungi aglio e zenzero per un minuto.",
+    "minutes": 6,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Unisci i pomodori, il peperoncino e un pizzico di sale; cuoci finché il pomodoro si sfalda e l'olio si separa ai bordi.",
+    "minutes": 5,
+    "timer_min": null,
+    "technique": "simmer"
+   },
+   {
+    "text": "Aggiungi le verdure con 3-4 cucchiai d'acqua, copri e cuoci finché sono tenere ma ancora sode.",
+    "minutes": 5,
+    "timer_min": 5,
+    "technique": "simmer"
+   },
+   {
+    "text": "Cuoci le penne al dente e conserva una tazzina di acqua di cottura.",
+    "minutes": 11,
+    "timer_min": 11,
+    "technique": "boil"
+   },
+   {
+    "text": "Spolvera il garam masala e il kasuri methi sbriciolato nel sugo, unisci la pasta e salta, allungando con acqua di cottura se asciutta.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "Fuori dal fuoco aggiungi, se vuoi, la panna; servi con coriandolo tritato.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "substitutions": [
+   "Coriandolo → prezzemolo con scorza di lime",
+   "Panna → yogurt intero aggiunto a fuoco spento",
+   "Garam masala → curry in polvere delicato (gusto diverso)"
+  ],
+  "mistakes": [
+   "Cipolla poco rosolata: il sugo risulta crudo e acquoso",
+   "Garam masala aggiunto troppo presto: le note aromatiche si perdono"
+  ],
+  "food_safety": [],
+  "allergens": [
+   "glutine",
+   "latte"
+  ],
+  "equipment": [
+   "pentola",
+   "padella con coperchio"
+  ],
+  "pairing": {
+   "wine": {
+    "style": "Gewürztraminer secco",
+    "why": "Il profilo aromatico speziato si sposa con il garam masala e la morbidezza attenua il peperoncino."
+   },
+   "beer": {
+    "style": "India Pale Lager leggera",
+    "why": "Amaro contenuto e carbonazione vivace puliscono il palato dalle spezie senza amplificare il piccante."
+   },
+   "soft": {
+    "style": "Lassi salato al cumino",
+    "why": "I latticini e il sale leniscono il calore e richiamano i sapori indiani."
+   }
+  },
+  "adapted": "Pasta portata da 120 g (2-3 porzioni piccole) a 160 g per 2; dosi di spezie e olio stimate; panna e kasuri methi facoltativi; tempo totale stimato includendo l'ebollizione.",
+  "visual": {
+   "sauce": "arancio",
+   "hero": [
+    "tomato",
+    "onion",
+    "pea",
+    "carrot"
+   ]
+  }
+ },
+ {
+  "candidate_id": "B4-05",
+  "title_it": "Spaghetti vegani alla vodka con gochujang e yogurt",
+  "title_original": "30 Minute Creamy Gochujang Vodka Pasta",
+  "description_it": "Una \"vodka\" coreana e vegana: concentrato di pomodoro e gochujang tostati, sfumati con vodka e resi cremosi da yogurt vegetale, senza anacardi da ammollare.",
+  "source": {
+   "url": "https://thekoreanvegan.com/30-minute-creamy-gochujang-vodka-pasta/",
+   "platform": "website",
+   "domain": "thekoreanvegan.com",
+   "publication": "The Korean Vegan",
+   "author": "Joanne Lee Molinaro",
+   "author_key": "the-korean-vegan",
+   "verification": "search_indexed",
+   "verified_at": "2026-12-14",
+   "evidence": "Snippet di ricerca della pagina: olio extravergine per scalogni e aglio, concentrato di pomodoro, gochujang, vodka, peperoncino in fiocchi, yogurt vegetale al posto degli anacardi, noci di burro vegetale finali, spaghetti (o rigatoni, fusilli, linguine), parmigiano vegano facoltativo; 30 minuti.",
+   "missing_info": "Quantità non visibili negli snippet."
+  },
+  "cuisine": "coreana",
+  "category": "fusion-asiatiche",
+  "tags": [
+   "vegana",
+   "piccante",
+   "senza-lattosio"
+  ],
+  "pasta_shape": "spaghetti",
+  "pasta_alternatives": [
+   "rigatoni",
+   "fusilli"
+  ],
+  "servings": 2,
+  "ingredients": [
+   {
+    "name": "spaghetti",
+    "qty": 180,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "gochujang",
+    "qty": 1.5,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "note": "pasta di peperoncino coreana, nei negozi asiatici"
+   },
+   {
+    "name": "concentrato di pomodoro",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "yogurt di soia bianco non zuccherato",
+    "qty": 120,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "vodka",
+    "qty": 30,
+    "unit": "ml",
+    "group": "condimento",
+    "essential": false,
+    "optional": true,
+    "pantry": false
+   },
+   {
+    "name": "scalogno",
+    "qty": 1,
+    "unit": "pz",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "aglio",
+    "qty": 2,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "burro vegetale",
+    "qty": 15,
+    "unit": "g",
+    "group": "condimento",
+    "essential": false,
+    "optional": true,
+    "pantry": false
+   },
+   {
+    "name": "peperoncino in fiocchi",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "essential": false,
+    "optional": true,
+    "pantry": true
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   }
+  ],
+  "prep_min": 5,
+  "cook_min": 15,
+  "total_min": 25,
+  "cost_rating": 2,
+  "complexity_rating": 3,
+  "steps": [
+   {
+    "text": "Porta a bollore l'acqua salata; trita finemente scalogno e aglio. Tira fuori lo yogurt dal frigo perché perda il freddo.",
+    "minutes": 8,
+    "timer_min": null,
+    "technique": "salt-water"
+   },
+   {
+    "text": "Cuoci gli spaghetti al dente e conserva un mestolo abbondante di acqua di cottura.",
+    "minutes": 10,
+    "timer_min": 10,
+    "technique": "boil"
+   },
+   {
+    "text": "Nel frattempo in padella con l'olio appassisci scalogno e aglio a fuoco medio senza colorarli.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Aggiungi concentrato e gochujang e tostali mescolando finché scuriscono leggermente e profumano.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toast"
+   },
+   {
+    "text": "Sfuma con la vodka e lascia evaporare l'alcol, poi allunga con 3-4 cucchiai di acqua di cottura.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "simmer"
+   },
+   {
+    "text": "Abbassa al minimo, stempera lo yogurt con un cucchiaio di salsa calda e incorporalo; unisci la pasta e il burro vegetale e manteca, aggiungendo acqua se serve.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "emulsify"
+   },
+   {
+    "text": "Servi subito con peperoncino in fiocchi a piacere.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "substitutions": [
+   "Vodka → un goccio di aceto di riso diluito (manca la nota alcolica)",
+   "Yogurt di soia → yogurt greco intero se non serve vegana",
+   "Gochujang → 1 cucchiaio di miso + peperoncino in polvere (meno fermentato)"
+  ],
+  "mistakes": [
+   "Yogurt freddo versato in salsa bollente: si separa e diventa granuloso",
+   "Gochujang bruciato: diventa amaro, tostalo a fuoco medio"
+  ],
+  "food_safety": [],
+  "allergens": [
+   "glutine",
+   "soia"
+  ],
+  "equipment": [
+   "pentola",
+   "padella"
+  ],
+  "pairing": {
+   "wine": {
+    "style": "Rosato del Salento",
+    "why": "Frutto pieno e leggera tannicità reggono il concentrato tostato e il piccante del gochujang."
+   },
+   "beer": {
+    "style": "Hazy pale ale poco amara",
+    "why": "Le note fruttate di luppolo accompagnano la dolcezza del gochujang e la cremosità."
+   },
+   "soft": {
+    "style": "Tè d'orzo freddo (boricha)",
+    "why": "Il gusto tostato e non zuccherato richiama la tostatura della salsa e rinfresca."
+   }
+  },
+  "adapted": "Quantità stimate per 2 persone (non visibili nella fonte); tempo totale stimato includendo l'ebollizione; vodka resa facoltativa.",
+  "visual": {
+   "sauce": "arancio",
+   "hero": [
+    "tomato",
+    "chili",
+    "garlic"
+   ]
+  }
+ },
+ {
+  "candidate_id": "B4-06",
+  "title_it": "Spaghetti al kimchi con pancetta, funghi e mozzarella",
+  "title_original": "Kimchi Spaghetti with Bacon",
+  "description_it": "Kimchi saltato con pancetta affumicata, cipolla e funghi, legato da burro, gochujang e soia; mozzarella filante, sesamo e cipollotto per finire.",
+  "source": {
+   "url": "https://mykoreankitchen.com/kimchi-spaghetti-with-bacon/",
+   "platform": "website",
+   "domain": "mykoreankitchen.com",
+   "publication": "My Korean Kitchen",
+   "author": "Sue Pressey",
+   "author_key": "my-korean-kitchen",
+   "verification": "search_indexed",
+   "verified_at": "2026-12-14",
+   "evidence": "Snippet di ricerca della ricetta: dose per 6, ~500 g spaghetti, 160 g kimchi, 80 g cipolla, 400 g bacon, 120 g champignon, 40 g burro, 2 cucchiai soia, 2 cucchiai gochujang, sale; guarnizione mozzarella, sesamo tostato, cipollotto; tempo totale 30 minuti.",
+   "missing_info": "Sequenza dei passaggi non visibile."
+  },
+  "cuisine": "coreana",
+  "category": "fusion-asiatiche",
+  "tags": [
+   "piccante",
+   "invernale"
+  ],
+  "pasta_shape": "spaghetti",
+  "pasta_alternatives": [
+   "linguine",
+   "bucatini"
+  ],
+  "servings": 2,
+  "ingredients": [
+   {
+    "name": "spaghetti",
+    "qty": 170,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "kimchi di cavolo",
+    "qty": 100,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "note": "ben maturo, tagliuzzato, più 1 cucchiaio del suo liquido"
+   },
+   {
+    "name": "pancetta affumicata a listarelle",
+    "qty": 100,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "champignon",
+    "qty": 80,
+    "unit": "g",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "cipolla",
+    "qty": 0.5,
+    "unit": "pz",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "gochujang",
+    "qty": 2,
+    "unit": "cucchiaino",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "salsa di soia",
+    "qty": 2,
+    "unit": "cucchiaino",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "burro",
+    "qty": 15,
+    "unit": "g",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "mozzarella",
+    "qty": 60,
+    "unit": "g",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false,
+    "note": "ben sgocciolata, a dadini"
+   },
+   {
+    "name": "semi di sesamo tostati",
+    "qty": 1,
+    "unit": "cucchiaino",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": true,
+    "pantry": false
+   },
+   {
+    "name": "cipollotto",
+    "qty": 1,
+    "unit": "pz",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   }
+  ],
+  "prep_min": 8,
+  "cook_min": 15,
+  "total_min": 25,
+  "cost_rating": 3,
+  "complexity_rating": 2,
+  "steps": [
+   {
+    "text": "Metti l'acqua sul fuoco; affetta cipolla e funghi, tagliuzza il kimchi e il cipollotto.",
+    "minutes": 8,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "In padella rosola la pancetta senza grassi aggiunti finché è croccante; eliminane parte del grasso se abbondante.",
+    "minutes": 4,
+    "timer_min": null,
+    "technique": "crisp"
+   },
+   {
+    "text": "Cuoci gli spaghetti al dente in acqua poco salata e conserva un po' di acqua di cottura.",
+    "minutes": 10,
+    "timer_min": 10,
+    "technique": "boil"
+   },
+   {
+    "text": "Nel grasso della pancetta salta cipolla e funghi, poi aggiungi il kimchi con il burro e fallo caramellare leggermente.",
+    "minutes": 5,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Unisci gochujang, soia e il liquido del kimchi, mescola, poi aggiungi la pasta con qualche cucchiaio di acqua di cottura e salta finché è ben condita.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "Spegni, distribuisci la mozzarella perché fonda col calore e servi con sesamo e cipollotto.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "substitutions": [
+   "Pancetta → bacon o guanciale",
+   "Mozzarella → provola affumicata",
+   "Kimchi tradizionale → kimchi vegano per evitare pesce e crostacei"
+  ],
+  "mistakes": [
+   "Kimchi troppo giovane: poco acido, il piatto risulta piatto",
+   "Mozzarella acquosa: sgocciolala bene o il sugo si diluisce"
+  ],
+  "food_safety": [],
+  "allergens": [
+   "glutine",
+   "latte",
+   "soia",
+   "sesamo",
+   "pesce",
+   "crostacei"
+  ],
+  "equipment": [
+   "pentola",
+   "padella"
+  ],
+  "pairing": {
+   "wine": {
+    "style": "Lambrusco di Sorbara secco",
+    "why": "Acidità tagliente e bollicina reggono la fermentazione del kimchi e puliscono dal grasso della pancetta."
+   },
+   "beer": {
+    "style": "Gose o birra acidula leggera",
+    "why": "La nota sapida e acida dialoga con il kimchi senza sovrastarlo."
+   },
+   "soft": {
+    "style": "Acqua frizzante con succo di pera",
+    "why": "La dolcezza della pera addolcisce il piccante, le bollicine sgrassano."
+   }
+  },
+  "adapted": "Dosi scalate da 6 a 2 persone; pancetta ridotta rispetto alla proporzione originale per un piatto meno grasso; allergeni pesce/crostacei indicati perché il kimchi tradizionale li contiene (verificare l'etichetta).",
+  "visual": {
+   "sauce": "arancio",
+   "hero": [
+    "cured-meat",
+    "mushroom",
+    "chili",
+    "cheese"
+   ]
+  }
+ },
+ {
+  "candidate_id": "B4-07",
+  "title_it": "Spaghetti cremosi vegani al miso e funghi, in una pentola",
+  "title_original": "Creamy Miso Mushroom Pasta (Vegan)",
+  "description_it": "Funghi caramellati con porro e aglio, poi la pasta cuoce nella stessa pentola: miso, lievito alimentare e un goccio di aceto di riso danno una crema nocciolata e umami.",
+  "source": {
+   "url": "https://www.okonomikitchen.com/creamy-miso-mushroom-pasta/",
+   "platform": "website",
+   "domain": "okonomikitchen.com",
+   "publication": "Okonomi Kitchen",
+   "author": "Lisa Kitahara",
+   "author_key": "okonomi-kitchen",
+   "verification": "search_indexed",
+   "verified_at": "2026-12-14",
+   "evidence": "Snippet di pagina e scheda Yummly: ricetta one-pot vegana con 8 ingredienti di dispensa, porro giapponese o cipollotti, aglio, funghi fatti caramellare, miso, lievito alimentare, aceto di riso; 25 minuti, 2 porzioni.",
+   "missing_info": "Quantità e liquido di cottura non visibili."
+  },
+  "cuisine": "giapponese",
+  "category": "fusion-asiatiche",
+  "tags": [
+   "vegana",
+   "one-pot",
+   "senza-lattosio",
+   "invernale"
+  ],
+  "pasta_shape": "spaghetti",
+  "pasta_alternatives": [
+   "linguine",
+   "fusilli"
+  ],
+  "servings": 2,
+  "ingredients": [
+   {
+    "name": "spaghetti",
+    "qty": 180,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "note": "spezzati a metà per stare nella pentola"
+   },
+   {
+    "name": "funghi misti (champignon, pleurotus)",
+    "qty": 250,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "miso bianco",
+    "qty": 1.5,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "lievito alimentare in scaglie",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "porro",
+    "qty": 1,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false,
+    "note": "solo la parte bianca e verde chiaro; oppure 3 cipollotti"
+   },
+   {
+    "name": "aglio",
+    "qty": 2,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "bevanda di soia non zuccherata",
+    "qty": 150,
+    "unit": "ml",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "acqua calda",
+    "qty": 400,
+    "unit": "ml",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "aceto di riso",
+    "qty": 1,
+    "unit": "cucchiaino",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false,
+    "note": "o aceto di mele"
+   },
+   {
+    "name": "olio di semi o extravergine",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "cipollotto per guarnire",
+    "qty": 1,
+    "unit": "pz",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": true,
+    "pantry": false
+   },
+   {
+    "name": "pepe nero",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   }
+  ],
+  "prep_min": 7,
+  "cook_min": 18,
+  "total_min": 25,
+  "cost_rating": 2,
+  "complexity_rating": 3,
+  "steps": [
+   {
+    "text": "Affetta il porro e i funghi, trita l'aglio; stempera il miso nella bevanda di soia con il lievito alimentare.",
+    "minutes": 6,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "In una pentola larga scalda l'olio e rosola i funghi a fuoco vivace senza mescolare troppo, finché si riducono e prendono colore.",
+    "minutes": 6,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Aggiungi porro e aglio e cuoci finché il porro è morbido.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Versa l'acqua calda, porta a bollore, aggiungi gli spaghetti e cuocili mescolando spesso, unendo poca acqua se si asciuga troppo presto.",
+    "minutes": 10,
+    "timer_min": 10,
+    "technique": "boil"
+   },
+   {
+    "text": "Quando la pasta è quasi pronta e resta poco liquido, versa il mix di miso e bevanda vegetale e manteca a fuoco basso finché la salsa diventa cremosa.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "emulsify"
+   },
+   {
+    "text": "Spegni, aggiungi l'aceto di riso e il pepe, assaggia e servi con cipollotto affettato.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "substitutions": [
+   "Porro → cipollotti o cipolla dorata",
+   "Bevanda di soia → bevanda d'avena non zuccherata",
+   "Aceto di riso → succo di limone"
+  ],
+  "mistakes": [
+   "Funghi ammassati in pentola: rilasciano acqua e non caramellano",
+   "Miso aggiunto all'inizio: bolle a lungo e perde aroma"
+  ],
+  "food_safety": [],
+  "allergens": [
+   "glutine",
+   "soia"
+  ],
+  "equipment": [
+   "pentola larga o casseruola bassa"
+  ],
+  "pairing": {
+   "wine": {
+    "style": "Chardonnay non barricato dell'Alto Adige",
+    "why": "Struttura morbida e note di nocciola richiamano la crema di miso e lievito alimentare."
+   },
+   "beer": {
+    "style": "Brown ale",
+    "why": "Le note tostate e di frutta secca si legano ai funghi caramellati."
+   },
+   "soft": {
+    "style": "Tè hojicha caldo",
+    "why": "Il tè verde tostato ha sentori di nocciola che sostengono l'umami del miso."
+   }
+  },
+  "adapted": "Quantità, uso di bevanda vegetale e volumi d'acqua ricostruiti editorialmente (non visibili nella fonte); tempo totale stimato.",
+  "visual": {
+   "sauce": "crema",
+   "hero": [
+    "mushroom",
+    "miso",
+    "leek"
+   ]
+  }
+ },
+ {
+  "candidate_id": "B4-08",
+  "title_it": "Spaghetti saltati con maiale croccante e olio di peperoncino",
+  "title_original": "Spicy Crispy Pork Noodles (Made with Spaghetti!)",
+  "description_it": "Spaghetti saltati in wok con maiale macinato reso croccante, olio di peperoncino croccante tipo Lao Gan Ma, arachidi, cipollotto e verdura a foglia.",
+  "source": {
+   "url": "https://thewoksoflife.com/spicy-crispy-pork-noodles/",
+   "platform": "website",
+   "domain": "thewoksoflife.com",
+   "publication": "The Woks of Life",
+   "author": "Kaitlin Leung",
+   "author_key": "the-woks-of-life",
+   "verification": "search_indexed",
+   "verified_at": "2026-12-14",
+   "evidence": "Snippet della pagina e della scheda su Yummly: spaghetti secchi al posto dei noodles lo mein, salsa Lao Gan Ma, vino Shaoxing, zucchero, pepe bianco, salsa di soia, olio di sesamo, arachidi, cipollotti, verdura a foglia (pak choi nelle foto); 4 porzioni, 45 minuti totali secondo l'aggregatore.",
+   "missing_info": "Dosi esatte non visibili."
+  },
+  "cuisine": "cinese",
+  "category": "fusion-asiatiche",
+  "tags": [
+   "piccante",
+   "croccante"
+  ],
+  "pasta_shape": "spaghetti",
+  "pasta_alternatives": [
+   "linguine",
+   "noodles"
+  ],
+  "servings": 2,
+  "ingredients": [
+   {
+    "name": "spaghetti",
+    "qty": 180,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "carne macinata di maiale",
+    "qty": 150,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio di peperoncino croccante (tipo Lao Gan Ma)",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "note": "nei negozi asiatici"
+   },
+   {
+    "name": "salsa di soia",
+    "qty": 1.5,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "vino Shaoxing",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false,
+    "note": "o sherry secco / marsala secco"
+   },
+   {
+    "name": "zucchero",
+    "qty": 1,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "olio di sesamo tostato",
+    "qty": 1,
+    "unit": "cucchiaino",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "pak choi (o spinaci)",
+    "qty": 150,
+    "unit": "g",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "arachidi tostate",
+    "qty": 30,
+    "unit": "g",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false,
+    "note": "tritate grossolanamente"
+   },
+   {
+    "name": "cipollotti",
+    "qty": 2,
+    "unit": "pz",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio di semi",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "pepe bianco",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   }
+  ],
+  "prep_min": 8,
+  "cook_min": 17,
+  "total_min": 25,
+  "cost_rating": 2,
+  "complexity_rating": 2,
+  "steps": [
+   {
+    "text": "Metti l'acqua sul fuoco; mescola in una ciotola soia, vino Shaoxing, zucchero, olio di sesamo e pepe bianco. Taglia il pak choi e affetta i cipollotti.",
+    "minutes": 8,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "Cuoci gli spaghetti un minuto meno del previsto, scolali e passali con un filo d'olio perché non si attacchino.",
+    "minutes": 9,
+    "timer_min": 9,
+    "technique": "boil"
+   },
+   {
+    "text": "In wok ben caldo con l'olio schiaccia il macinato in uno strato e lascialo rosolare senza toccarlo finché fa la crosticina, poi sgranalo e continua finché è croccante.",
+    "minutes": 6,
+    "timer_min": null,
+    "technique": "crisp"
+   },
+   {
+    "text": "Aggiungi l'olio di peperoncino croccante e fallo sfrigolare 30 secondi con la carne.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "fry"
+   },
+   {
+    "text": "Unisci gli spaghetti e la salsa, salta a fuoco alto, poi aggiungi il pak choi e i cipollotti e salta finché la verdura appassisce.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "Servi coperto di arachidi tritate.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "substitutions": [
+   "Maiale → macinato di pollo o tofu sbriciolato e ben rosolato",
+   "Vino Shaoxing → sherry secco",
+   "Pak choi → spinaci novelli o bietine"
+  ],
+  "mistakes": [
+   "Mescolare subito la carne: non diventa croccante",
+   "Spaghetti scotti: nel wok si spezzano e diventano colla"
+  ],
+  "food_safety": [],
+  "allergens": [
+   "glutine",
+   "soia",
+   "arachidi",
+   "sesamo"
+  ],
+  "equipment": [
+   "pentola",
+   "wok o padella in ferro"
+  ],
+  "pairing": {
+   "wine": {
+    "style": "Rosso leggero e servito fresco (es. Grignolino)",
+    "why": "Tannino lieve e acidità sostengono il maiale senza esasperare il peperoncino."
+   },
+   "beer": {
+    "style": "Helles",
+    "why": "Maltata e morbida, smorza l'olio piccante e accompagna la croccantezza."
+   },
+   "soft": {
+    "style": "Tè al gelsomino freddo",
+    "why": "Il floreale delicato rinfresca tra un boccone piccante e l'altro."
+   }
+  },
+  "adapted": "Dosi stimate per 2 persone (fonte per 4, quantità non visibili); tempo ricalcolato per mezza dose includendo l'ebollizione; sostituzioni per il vino Shaoxing indicate.",
+  "visual": {
+   "sauce": "olio",
+   "hero": [
+    "chili",
+    "peanut",
+    "greens",
+    "onion"
+   ]
+  }
+ },
+ {
+  "candidate_id": "B4-09",
+  "title_it": "Noodles freddi al sesamo con olio di peperoncino",
+  "title_original": "Real Deal Sesame Noodles",
+  "description_it": "Noodles di grano conditi con una salsa densa di pasta di sesamo, soia, aceto nero, olio di peperoncino e pepe di Sichuan. Si serve tiepido o freddo, pronto in un quarto d'ora.",
+  "source": {
+   "url": "https://omnivorescookbook.com/sesame-noodles/",
+   "platform": "website",
+   "domain": "omnivorescookbook.com",
+   "publication": "Omnivore's Cookbook",
+   "author": "Maggie Zhu",
+   "author_key": "omnivores-cookbook",
+   "verification": "search_indexed",
+   "verified_at": "2026-12-14",
+   "evidence": "Snippet di pagina e scheda Whisk: 1/4 cup pasta di sesamo cinese diluita con 2-4 cucchiai d'acqua calda, 9 oz noodles di grano secchi, soia chiara, aceto di Chinkiang, sciroppo d'acero, olio di peperoncino, olio di sesamo, zenzero, aglio, pepe di Sichuan; circa 10 minuti di preparazione e 10 di cottura.",
+   "missing_info": "Dosi di condimenti secondari e numero di porzioni non visti."
+  },
+  "cuisine": "cinese",
+  "category": "fusion-asiatiche",
+  "tags": [
+   "veloce",
+   "vegana",
+   "piccante",
+   "estiva",
+   "senza-lattosio"
+  ],
+  "pasta_shape": "noodles",
+  "pasta_alternatives": [
+   "spaghetti",
+   "linguine"
+  ],
+  "servings": 2,
+  "ingredients": [
+   {
+    "name": "noodles di grano secchi",
+    "qty": 180,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "pasta di sesamo (o tahina)",
+    "qty": 3,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "salsa di soia",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "aceto nero di Chinkiang",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false,
+    "note": "o aceto di riso con qualche goccia di aceto balsamico"
+   },
+   {
+    "name": "olio di peperoncino",
+    "qty": 1.5,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sciroppo d'acero o zucchero",
+    "qty": 1,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "olio di sesamo tostato",
+    "qty": 1,
+    "unit": "cucchiaino",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "zenzero fresco grattugiato",
+    "qty": 1,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "aglio grattugiato",
+    "qty": 1,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "pepe di Sichuan macinato",
+    "qty": 0.25,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "essential": false,
+    "optional": true,
+    "pantry": false
+   },
+   {
+    "name": "acqua calda",
+    "qty": 3,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "cetriolo a julienne e cipollotto",
+    "qty": null,
+    "unit": "qb",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": true,
+    "pantry": false
+   }
+  ],
+  "prep_min": 6,
+  "cook_min": 9,
+  "total_min": 15,
+  "cost_rating": 2,
+  "complexity_rating": 2,
+  "steps": [
+   {
+    "text": "Porta a bollore l'acqua (senza sale: la salsa è già sapida).",
+    "minutes": 8,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "In una ciotola stempera la pasta di sesamo con l'acqua calda un cucchiaio alla volta finché è fluida come yogurt.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "whisk"
+   },
+   {
+    "text": "Aggiungi soia, aceto, sciroppo d'acero, olio di sesamo, zenzero, aglio e pepe di Sichuan e mescola fino a una salsa liscia.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "mix"
+   },
+   {
+    "text": "Cuoci i noodles secondo la confezione.",
+    "minutes": 4,
+    "timer_min": 4,
+    "technique": "boil"
+   },
+   {
+    "text": "Scolali e sciacquali brevemente sotto acqua fredda se li vuoi freddi; sgocciolali bene.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "drain"
+   },
+   {
+    "text": "Condisci i noodles con la salsa, completa con olio di peperoncino, cetriolo e cipollotto e mescola al tavolo.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "substitutions": [
+   "Pasta di sesamo cinese → tahina con 1/2 cucchiaino di olio di sesamo tostato in più",
+   "Noodles → spaghetti o linguine",
+   "Aceto di Chinkiang → aceto di riso + poco balsamico"
+  ],
+  "mistakes": [
+   "Salsa troppo densa: si aggruma sui noodles, diluiscila bene prima",
+   "Noodles non sgocciolati: l'acqua annacqua la salsa"
+  ],
+  "food_safety": [],
+  "allergens": [
+   "glutine",
+   "sesamo",
+   "soia"
+  ],
+  "equipment": [
+   "pentola",
+   "ciotola",
+   "frusta o forchetta"
+  ],
+  "pairing": {
+   "wine": {
+    "style": "Grüner Veltliner",
+    "why": "La nota pepata richiama il pepe di Sichuan e l'acidità alleggerisce la crema di sesamo."
+   },
+   "beer": {
+    "style": "Witbier",
+    "why": "Coriandolo e scorza d'arancia rinfrescano e bilanciano l'olio piccante."
+   },
+   "soft": {
+    "style": "Tè oolong freddo",
+    "why": "Leggermente tostato, accompagna il sesamo e pulisce il palato."
+   }
+  },
+  "adapted": "Dosi stimate per 2 persone in base agli snippet (fonte con circa 250 g di noodles); tahina indicata come alternativa reperibile; tempo totale stimato includendo l'ebollizione.",
+  "visual": {
+   "sauce": "marrone",
+   "hero": [
+    "sesame",
+    "chili",
+    "soy"
+   ]
+  }
+ },
+ {
+  "candidate_id": "B4-10",
+  "title_it": "Noodles all'olio di cipollotto in stile Shanghai",
+  "title_original": "Scallion Oil Noodles (葱油拌面)",
+  "description_it": "Cipollotti fritti lentamente nell'olio fino a diventare bruni e croccanti; l'olio aromatico si mescola con soia chiara, soia scura e zucchero e veste i noodles. Pochissimi ingredienti, molto gusto.",
+  "source": {
+   "url": "https://redhousespice.com/spring-onion-oil-noodles/",
+   "platform": "website",
+   "domain": "redhousespice.com",
+   "publication": "Red House Spice",
+   "author": "Wei Guo",
+   "author_key": "red-house-spice",
+   "verification": "search_indexed",
+   "verified_at": "2026-12-14",
+   "evidence": "Snippet della scheda ricetta: 6 cipollotti, 1/4 cup olio neutro, 2 cucchiai di soia chiara; gusto principale da cipollotto e soia; un commento discute la quantità d'olio.",
+   "missing_info": "Dosi di soia scura, zucchero e noodles non visibili."
+  },
+  "cuisine": "cinese",
+  "category": "fusion-asiatiche",
+  "tags": [
+   "veloce",
+   "vegana",
+   "dispensa",
+   "senza-lattosio"
+  ],
+  "pasta_shape": "noodles",
+  "pasta_alternatives": [
+   "spaghetti",
+   "linguine"
+  ],
+  "servings": 2,
+  "ingredients": [
+   {
+    "name": "noodles di grano sottili",
+    "qty": 180,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "cipollotti",
+    "qty": 6,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio di semi",
+    "qty": 60,
+    "unit": "ml",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "salsa di soia chiara",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "salsa di soia scura",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": false,
+    "optional": true,
+    "pantry": false,
+    "note": "per colore e nota caramellata"
+   },
+   {
+    "name": "zucchero",
+    "qty": 1,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   }
+  ],
+  "prep_min": 5,
+  "cook_min": 12,
+  "total_min": 16,
+  "cost_rating": 1,
+  "complexity_rating": 2,
+  "steps": [
+   {
+    "text": "Metti l'acqua sul fuoco. Taglia i cipollotti in tronchetti di 5 cm, separando le parti bianche da quelle verdi e asciugandoli bene.",
+    "minutes": 4,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "In un pentolino scalda l'olio a fuoco medio-basso e friggi prima i bianchi, poi i verdi, mescolando, finché sono bruni e croccanti senza bruciare.",
+    "minutes": 8,
+    "timer_min": 8,
+    "technique": "fry"
+   },
+   {
+    "text": "Togli i cipollotti con una schiumarola; nell'olio ancora caldo ma a fuoco spento versa soia chiara, soia scura e zucchero: sfrigolerà e si addenserà leggermente.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "mix"
+   },
+   {
+    "text": "Nel frattempo cuoci i noodles secondo la confezione.",
+    "minutes": 4,
+    "timer_min": 4,
+    "technique": "boil"
+   },
+   {
+    "text": "Scola i noodles conservando un goccio d'acqua, condiscili con l'olio alla soia e mescola bene.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "Servi con i cipollotti croccanti sopra.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "substitutions": [
+   "Noodles → spaghetti sottili (spaghettini)",
+   "Soia scura → 1/2 cucchiaio di soia normale in più + 1/2 cucchiaino di zucchero",
+   "Olio di semi → olio di arachidi (attenzione agli allergici)"
+  ],
+  "mistakes": [
+   "Fuoco troppo alto: i cipollotti bruciano e l'olio diventa amaro",
+   "Cipollotti bagnati: schizzano e non diventano croccanti"
+  ],
+  "food_safety": [
+   "Versa le salse nell'olio caldo a fuoco spento e tenendoti a distanza: sfrigolano con forza"
+  ],
+  "allergens": [
+   "glutine",
+   "soia"
+  ],
+  "equipment": [
+   "pentola",
+   "pentolino",
+   "schiumarola"
+  ],
+  "pairing": {
+   "wine": {
+    "style": "Bianco aromatico secco (es. Müller Thurgau)",
+    "why": "La freschezza erbacea richiama il cipollotto e alleggerisce l'olio."
+   },
+   "beer": {
+    "style": "Kölsch",
+    "why": "Pulita e leggermente fruttata, non copre la delicatezza del piatto e sgrassa."
+   },
+   "soft": {
+    "style": "Acqua calda con zenzero e limone",
+    "why": "Il pizzicore dello zenzero pulisce il palato dall'olio aromatico."
+   }
+  },
+  "adapted": "Soia scura e zucchero inseriti sulla base del metodo tradizionale shanghainese (non visti nella fonte); dosi di noodles stimate per 2; tempo totale stimato.",
+  "visual": {
+   "sauce": "marrone",
+   "hero": [
+    "onion",
+    "soy"
+   ]
+  }
+ }
+]

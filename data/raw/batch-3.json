@@ -1,0 +1,2806 @@
+[
+  {
+    "candidate_id": "B3-01",
+    "title_it": "Pasta lampo al pesto di pomodori secchi, mandorle e ricotta",
+    "title_original": "PASTA LAMPO",
+    "description_it": "Un pesto crudo frullato in pochi minuti con pomodori secchi sott'olio, mandorle, pecorino e basilico, reso morbido dalla ricotta. Si prepara mentre cuoce la pasta.",
+    "source": {
+      "url": "https://www.tiktok.com/@denise_maestri/video/7425645755668466976",
+      "platform": "tiktok",
+      "domain": "tiktok.com",
+      "publication": "TikTok - Denise Maestri (Ghe Pensi Mi)",
+      "author": "@denise_maestri",
+      "author_key": "denise-maestri",
+      "verification": "search_indexed",
+      "verified_at": "2026-12-14",
+      "evidence": "Pagina TikTok non raggiungibile dall'ambiente di ricerca (host bloccato). L'ID del video codifica la data di pubblicazione 14/10/2024; nei risultati di ricerca un post 'PASTA LAMPO #ghepensimi' di @denise_maestri datato 14/10/2024 (circa 90 mila like) riporta per 2 persone: 180 g pasta, 8-10 pomodori secchi sott'olio, 30 g mandorle, 40 g pecorino stagionato, 1 mazzetto di basilico, 120 g ricotta vaccina, olio. La stessa lista compare sul profilo Threads della creator datata 14/10.",
+      "missing_info": "Video non visto: abbinamento ID-ricetta dedotto dalla data codificata nell'ID e dagli snippet indicizzati, non certo al 100% (la creator ha pubblicato altre 'PASTA LAMPO': una con zucchine e ricotta, una con mezze maniche e colatura, e uno snippet confuso cita una calamarata con salsiccia e pomodori secchi). Procedimento, formato di pasta e tempi non visibili."
+    },
+    "cuisine": "italiana",
+    "category": "pesto-salse-verdi",
+    "tags": [
+      "veloce",
+      "vegetariana",
+      "dispensa",
+      "gia-cucinata"
+    ],
+    "pasta_shape": "fusilli",
+    "pasta_alternatives": [
+      "casarecce",
+      "mezze-maniche",
+      "trofie"
+    ],
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "fusilli",
+        "qty": 180,
+        "unit": "g",
+        "group": "pasta",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "pomodori secchi sott'olio",
+        "qty": 9,
+        "unit": "pz",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false,
+        "note": "sgocciolati, tenere un cucchiaio del loro olio"
+      },
+      {
+        "name": "mandorle pelate",
+        "qty": 30,
+        "unit": "g",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "pecorino stagionato",
+        "qty": 40,
+        "unit": "g",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false,
+        "note": "grattugiato"
+      },
+      {
+        "name": "basilico fresco",
+        "qty": 1,
+        "unit": "ciuffo",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "ricotta vaccina",
+        "qty": 120,
+        "unit": "g",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "olio extravergine d'oliva",
+        "qty": 2,
+        "unit": "cucchiaio",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "sale",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      }
+    ],
+    "prep_min": 5,
+    "cook_min": 11,
+    "total_min": 18,
+    "cost_rating": 2,
+    "complexity_rating": 2,
+    "steps": [
+      {
+        "text": "Metti sul fuoco una pentola d'acqua e salala quando bolle.",
+        "minutes": 8,
+        "timer_min": null,
+        "technique": "boil"
+      },
+      {
+        "text": "Intanto tosta le mandorle in un padellino asciutto per 2-3 minuti, finché profumano, e lasciale intiepidire.",
+        "minutes": 3,
+        "timer_min": 3,
+        "technique": "toast"
+      },
+      {
+        "text": "Cuoci i fusilli nell'acqua bollente per il tempo indicato sulla confezione.",
+        "minutes": 11,
+        "timer_min": 11,
+        "technique": "boil"
+      },
+      {
+        "text": "Nel bicchiere del frullatore metti pomodori secchi sgocciolati, mandorle, pecorino, basilico e l'olio; frulla a scatti fino a ottenere un pesto granuloso.",
+        "minutes": 3,
+        "timer_min": null,
+        "technique": "blend"
+      },
+      {
+        "text": "Aggiungi la ricotta e un mestolino di acqua di cottura, poi frulla ancora pochi secondi per rendere la salsa cremosa.",
+        "minutes": 1,
+        "timer_min": null,
+        "technique": "blend"
+      },
+      {
+        "text": "Scola la pasta tenendo da parte un po' d'acqua, condiscila fuori dal fuoco con il pesto e allunga con l'acqua di cottura se serve.",
+        "minutes": 2,
+        "timer_min": null,
+        "technique": "toss"
+      },
+      {
+        "text": "Servi con qualche foglia di basilico e un filo d'olio crudo.",
+        "minutes": 1,
+        "timer_min": null,
+        "technique": "plate"
+      }
+    ],
+    "substitutions": [
+      "Mandorle → pinoli o anacardi per un gusto più morbido",
+      "Ricotta vaccina → ricotta di pecora o stracchino",
+      "Pecorino → Parmigiano se si preferisce meno sapidità"
+    ],
+    "mistakes": [
+      "Non salare troppo l'acqua: pomodori secchi e pecorino sono già molto sapidi",
+      "Non frullare a lungo: il basilico scalda e scurisce"
+    ],
+    "food_safety": [],
+    "allergens": [
+      "glutine",
+      "latte",
+      "frutta-a-guscio"
+    ],
+    "equipment": [
+      "pentola",
+      "padellino",
+      "frullatore a immersione"
+    ],
+    "pairing": {
+      "wine": {
+        "style": "Rosato secco del Sud (es. Cerasuolo d'Abruzzo)",
+        "why": "la freschezza e la leggera tannicità reggono la dolcezza concentrata dei pomodori secchi e la sapidità del pecorino"
+      },
+      "beer": {
+        "style": "Blanche",
+        "why": "le note agrumate e la carbonica sgrassano la ricotta e puliscono la bocca dalla frutta secca"
+      },
+      "soft": {
+        "style": "Acqua frizzante con una fetta d'arancia",
+        "why": "l'agrume richiama il pomodoro secco e la bollicina alleggerisce la crema"
+      }
+    },
+    "adapted": "Dosi della caption per 2 persone come da snippet; pomodori secchi 8-10 resi come 9 pezzi; formato di pasta scelto editorialmente (non indicato negli snippet visti); procedimento ricostruito editorialmente (pesto frullato a crudo) perché il video non è stato visto; tempi stimati includendo l'ebollizione. Già cucinata da Pietro e Seppia secondo il committente.",
+    "visual": {
+      "sauce": "arancio",
+      "hero": [
+        "tomato",
+        "nut",
+        "ricotta",
+        "basil"
+      ]
+    }
+  },
+  {
+    "candidate_id": "B3-02",
+    "title_it": "Mezze maniche al tonno, capperi e pomodorini",
+    "title_original": "Tuna Pasta",
+    "description_it": "Sugo rapido di tonno sott'olio, capperi e pomodorini con una punta di peperoncino, finito con prezzemolo. Un classico da dispensa nella versione di un creator italo-australiano.",
+    "source": {
+      "url": "https://www.vincenzosplate.com/tuna-pasta-recipe/",
+      "platform": "website",
+      "domain": "vincenzosplate.com",
+      "publication": "Vincenzo's Plate",
+      "author": "Vincenzo Prosperi",
+      "author_key": "vincenzos-plate",
+      "verification": "search_indexed",
+      "verified_at": "2026-12-14",
+      "evidence": "Pagina non apribile (host bloccato); dai risultati di ricerca: sugo con tonno, capperi, pomodorini e peperoncino, pasta corta consigliata, preparazione 5 min, cottura 15 min, 2 porzioni; una scheda indicizzata elenca 350 g tonno, 500 g mezze maniche o rigatoni, 60 g capperi, 1 spicchio d'aglio, 10-12 pomodorini, olio, sale, prezzemolo.",
+      "missing_info": "Quantità di peperoncino non indicata; scheda con 500 g di pasta incoerente con le 2 porzioni dichiarate; passaggi completi non visti."
+    },
+    "cuisine": "italiana",
+    "category": "mare",
+    "tags": [
+      "veloce",
+      "dispensa",
+      "piccante",
+      "senza-lattosio"
+    ],
+    "pasta_shape": "mezze-maniche",
+    "pasta_alternatives": [
+      "rigatoni",
+      "fusilli",
+      "penne"
+    ],
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "mezze maniche",
+        "qty": 180,
+        "unit": "g",
+        "group": "pasta",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "tonno sott'olio d'oliva",
+        "qty": 160,
+        "unit": "g",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false,
+        "note": "sgocciolato"
+      },
+      {
+        "name": "capperi",
+        "qty": 1,
+        "unit": "cucchiaio",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false,
+        "note": "dissalati se sotto sale"
+      },
+      {
+        "name": "pomodorini",
+        "qty": 200,
+        "unit": "g",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "aglio",
+        "qty": 1,
+        "unit": "spicchio",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "peperoncino",
+        "qty": 1,
+        "unit": "pizzico",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "prezzemolo",
+        "qty": 1,
+        "unit": "ciuffo",
+        "group": "guarnizione",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "olio extravergine d'oliva",
+        "qty": 2,
+        "unit": "cucchiaio",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "sale",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      }
+    ],
+    "prep_min": 5,
+    "cook_min": 15,
+    "total_min": 22,
+    "cost_rating": 2,
+    "complexity_rating": 2,
+    "steps": [
+      {
+        "text": "Porta a bollore l'acqua per la pasta e salala con moderazione.",
+        "minutes": 8,
+        "timer_min": null,
+        "technique": "boil"
+      },
+      {
+        "text": "Taglia a metà i pomodorini, schiaccia l'aglio e trita il prezzemolo.",
+        "minutes": 4,
+        "timer_min": null,
+        "technique": "chop"
+      },
+      {
+        "text": "In padella scalda l'olio con aglio e peperoncino per un minuto, poi aggiungi i pomodorini e cuocili 6-7 minuti finché si ammorbidiscono.",
+        "minutes": 8,
+        "timer_min": 7,
+        "technique": "saute"
+      },
+      {
+        "text": "Cuoci le mezze maniche per il tempo indicato sulla confezione.",
+        "minutes": 12,
+        "timer_min": 12,
+        "technique": "boil"
+      },
+      {
+        "text": "Togli l'aglio, unisci capperi e tonno sgocciolato al sugo e scalda per 2 minuti senza sbriciolarlo troppo.",
+        "minutes": 2,
+        "timer_min": 2,
+        "technique": "simmer"
+      },
+      {
+        "text": "Scola la pasta al dente nella padella con un mestolino d'acqua di cottura e salta un minuto a fuoco vivo.",
+        "minutes": 2,
+        "timer_min": null,
+        "technique": "toss"
+      },
+      {
+        "text": "Completa con prezzemolo e un filo d'olio crudo.",
+        "minutes": 1,
+        "timer_min": null,
+        "technique": "plate"
+      }
+    ],
+    "substitutions": [
+      "Mezze maniche → fusilli o penne",
+      "Pomodorini freschi → 200 g di pelati spezzettati in inverno"
+    ],
+    "mistakes": [
+      "Non cuocere a lungo il tonno: diventa asciutto e stopposo",
+      "Assaggia prima di salare: capperi e tonno portano già sale"
+    ],
+    "food_safety": [],
+    "allergens": [
+      "glutine",
+      "pesce"
+    ],
+    "equipment": [
+      "pentola",
+      "padella"
+    ],
+    "pairing": {
+      "wine": {
+        "style": "Bianco giovane e sapido (es. Verdicchio dei Castelli di Jesi)",
+        "why": "l'acidità bilancia l'olio del tonno e la sapidità richiama i capperi"
+      },
+      "beer": {
+        "style": "Pilsner",
+        "why": "amaro pulito e carbonica sgrassano il tonno sott'olio"
+      },
+      "soft": {
+        "style": "Tè freddo al limone non zuccherato",
+        "why": "l'agrume rinfresca e accompagna il pomodoro"
+      }
+    },
+    "adapted": "Dosi scalate a 2 persone su giudizio editoriale (la scheda indicizzata riporta quantità da 4-6); peperoncino e prezzemolo dosati editorialmente; passaggi riscritti e ricostruiti dagli elementi visti nei risultati; tempo totale stimato includendo l'ebollizione.",
+    "visual": {
+      "sauce": "rosso",
+      "hero": [
+        "tuna",
+        "caper",
+        "cherry-tomato",
+        "parsley"
+      ]
+    }
+  },
+  {
+    "candidate_id": "B3-03",
+    "title_it": "Spaghetti alla checca con pomodoro crudo e mozzarella",
+    "title_original": "Pasta alla Checca | Fresh, Raw Sauce Summer Pasta Recipe",
+    "description_it": "Pasta calda condita con un sugo completamente crudo di pomodori a cubetti, mozzarella, basilico e olio lasciati insaporire mentre l'acqua bolle. Piatto estivo romano.",
+    "source": {
+      "url": "https://pastagrammar.com/blogs/recipes/pasta-alla-checca-fresh-raw-sauce-summer-pasta-recipe",
+      "platform": "website",
+      "domain": "pastagrammar.com",
+      "publication": "Pasta Grammar",
+      "author": "Eva e Harper (Pasta Grammar)",
+      "author_key": "pasta-grammar",
+      "verification": "search_indexed",
+      "verified_at": "2026-12-14",
+      "evidence": "Pagina non apribile (host bloccato); risultati di ricerca: titolo 'Pasta alla Checca | Fresh, Raw Sauce Summer Pasta Recipe', snippet che indica sugo completamente crudo da mescolare mentre si cuoce la pasta, 3-4 porzioni, 20 minuti; le pagine del sito riportano dosi in grammi e un link al video del canale.",
+      "missing_info": "Lista ingredienti con grammature non visibile negli snippet; dosi ricostruite su giudizio editoriale."
+    },
+    "cuisine": "italiana-regionale",
+    "region": "Lazio",
+    "category": "pomodoro",
+    "tags": [
+      "estiva",
+      "fresca",
+      "vegetariana",
+      "veloce"
+    ],
+    "pasta_shape": "spaghetti",
+    "pasta_alternatives": [
+      "fusilli",
+      "linguine"
+    ],
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "spaghetti",
+        "qty": 180,
+        "unit": "g",
+        "group": "pasta",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "pomodori maturi (cuore di bue o ramati)",
+        "qty": 300,
+        "unit": "g",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false,
+        "note": "a cubetti"
+      },
+      {
+        "name": "mozzarella",
+        "qty": 125,
+        "unit": "g",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false,
+        "note": "a cubetti, ben sgocciolata"
+      },
+      {
+        "name": "basilico fresco",
+        "qty": 8,
+        "unit": "foglia",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "aglio",
+        "qty": 1,
+        "unit": "spicchio",
+        "group": "condimento",
+        "essential": false,
+        "optional": true,
+        "pantry": true,
+        "note": "in camicia, solo per profumare"
+      },
+      {
+        "name": "olio extravergine d'oliva",
+        "qty": 3,
+        "unit": "cucchiaio",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "sale",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "pepe nero",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      }
+    ],
+    "prep_min": 10,
+    "cook_min": 10,
+    "total_min": 20,
+    "cost_rating": 2,
+    "complexity_rating": 1,
+    "steps": [
+      {
+        "text": "Metti a bollire l'acqua per la pasta.",
+        "minutes": 8,
+        "timer_min": null,
+        "technique": "boil"
+      },
+      {
+        "text": "Taglia i pomodori a cubetti eliminando parte dei semi e raccoglili in una ciotola capiente con sale, olio, basilico spezzato e lo spicchio d'aglio schiacciato.",
+        "minutes": 6,
+        "timer_min": null,
+        "technique": "chop"
+      },
+      {
+        "text": "Lascia marinare il condimento a temperatura ambiente mentre l'acqua arriva a bollore e la pasta cuoce.",
+        "minutes": 15,
+        "timer_min": null,
+        "technique": "marinate"
+      },
+      {
+        "text": "Taglia la mozzarella a cubetti e lasciala sgocciolare in un colino.",
+        "minutes": 2,
+        "timer_min": null,
+        "technique": "chop"
+      },
+      {
+        "text": "Sala l'acqua e cuoci gli spaghetti al dente.",
+        "minutes": 10,
+        "timer_min": 10,
+        "technique": "boil"
+      },
+      {
+        "text": "Togli l'aglio, scola la pasta e versala ben calda nella ciotola; unisci la mozzarella e mescola energicamente perché si ammorbidisca appena.",
+        "minutes": 2,
+        "timer_min": null,
+        "technique": "toss"
+      },
+      {
+        "text": "Completa con pepe e altro basilico e servi subito.",
+        "minutes": 1,
+        "timer_min": null,
+        "technique": "plate"
+      }
+    ],
+    "substitutions": [
+      "Mozzarella → caciotta romana o feta per una versione più sapida",
+      "Spaghetti → fusilli, più comodi se la si mangia tiepida"
+    ],
+    "mistakes": [
+      "Usare pomodori acquosi o poco maturi rende il piatto slavato",
+      "Non sciacquare né raffreddare la pasta: il calore deve scaldare il condimento"
+    ],
+    "food_safety": [],
+    "allergens": [
+      "glutine",
+      "latte"
+    ],
+    "equipment": [
+      "pentola",
+      "ciotola capiente",
+      "colino"
+    ],
+    "pairing": {
+      "wine": {
+        "style": "Rosato leggero e fresco (es. Chiaretto di Bardolino)",
+        "why": "acidità e frutto rosso accompagnano il pomodoro crudo senza coprire il basilico"
+      },
+      "beer": {
+        "style": "Lager chiara poco amara",
+        "why": "corpo leggero e servizio fresco seguono un piatto estivo e delicato"
+      },
+      "soft": {
+        "style": "Acqua frizzante con basilico e cetriolo",
+        "why": "richiama le note verdi e mantiene il palato fresco"
+      }
+    },
+    "adapted": "Dosi stimate per 2 persone su giudizio editoriale (la fonte è per 3-4 e le grammature non erano visibili); aglio indicato come facoltativo; passaggi riscritti; tempo totale stimato.",
+    "visual": {
+      "sauce": "rosso",
+      "hero": [
+        "tomato",
+        "cheese",
+        "basil"
+      ]
+    }
+  },
+  {
+    "candidate_id": "B3-04",
+    "title_it": "Pasta e patate alla napoletana con provola affumicata",
+    "title_original": "PASTA E PATATE (alla Napoletana) CON PROVOLA AFFUMICATA - Ricetta di Chef Max Mariola",
+    "description_it": "Pasta mista cotta direttamente nel fondo di patate, soffritto e crosta di parmigiano fino a diventare cremosa, chiusa con provola affumicata che fila. Piatto povero, avvolgente e invernale.",
+    "source": {
+      "url": "https://www.youtube.com/watch?v=WYMPo3Lb03I",
+      "platform": "youtube",
+      "domain": "youtube.com",
+      "publication": "YouTube - Chef Max Mariola",
+      "author": "Max Mariola",
+      "author_key": "max-mariola",
+      "verification": "search_indexed",
+      "verified_at": "2026-12-14",
+      "evidence": "Video non apribile (host bloccato); nei risultati di ricerca compare il video YouTube con titolo 'PASTA E PATATE (alla Napoletana) CON PROVOLA AFFUMICATA - Ricetta di Chef Max Mariola' a questo URL.",
+      "missing_info": "Ingredienti, dosi, tempi e procedimento del video non visti: ricetta ricostruita sulla preparazione napoletana tradizionale indicata dal titolo."
+    },
+    "cuisine": "italiana-regionale",
+    "region": "Campania",
+    "category": "regionali-rivisitate",
+    "tags": [
+      "one-pot",
+      "invernale",
+      "dispensa"
+    ],
+    "pasta_shape": "maccheroni",
+    "pasta_alternatives": [
+      "mezze-maniche",
+      "ditalini"
+    ],
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "pasta mista corta",
+        "qty": 180,
+        "unit": "g",
+        "group": "pasta",
+        "essential": true,
+        "optional": false,
+        "pantry": false,
+        "note": "o mezze maniche spezzate"
+      },
+      {
+        "name": "patate a pasta gialla",
+        "qty": 350,
+        "unit": "g",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false,
+        "note": "a cubetti piccoli"
+      },
+      {
+        "name": "cipolla",
+        "qty": 0.5,
+        "unit": "pz",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "sedano",
+        "qty": 0.5,
+        "unit": "pz",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": false,
+        "note": "una costa piccola"
+      },
+      {
+        "name": "carota",
+        "qty": 0.5,
+        "unit": "pz",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "concentrato di pomodoro",
+        "qty": 1,
+        "unit": "cucchiaino",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "crosta di parmigiano",
+        "qty": 1,
+        "unit": "pz",
+        "group": "condimento",
+        "essential": false,
+        "optional": true,
+        "pantry": false,
+        "note": "ben raschiata"
+      },
+      {
+        "name": "provola affumicata",
+        "qty": 100,
+        "unit": "g",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false,
+        "note": "a dadini"
+      },
+      {
+        "name": "parmigiano grattugiato",
+        "qty": 20,
+        "unit": "g",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "acqua calda o brodo vegetale",
+        "qty": 700,
+        "unit": "ml",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "olio extravergine d'oliva",
+        "qty": 2,
+        "unit": "cucchiaio",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "sale",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "pepe nero",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      }
+    ],
+    "prep_min": 10,
+    "cook_min": 30,
+    "total_min": 40,
+    "cost_rating": 2,
+    "complexity_rating": 3,
+    "steps": [
+      {
+        "text": "Scalda l'acqua o il brodo in un pentolino e tienilo caldo.",
+        "minutes": 3,
+        "timer_min": null,
+        "technique": "boil"
+      },
+      {
+        "text": "Trita finemente cipolla, sedano e carota e pela le patate tagliandole a cubetti di circa 1 cm.",
+        "minutes": 8,
+        "timer_min": null,
+        "technique": "chop"
+      },
+      {
+        "text": "In una casseruola fai appassire il trito nell'olio per 4-5 minuti a fuoco medio, poi aggiungi il concentrato e le patate e falle insaporire 2 minuti.",
+        "minutes": 7,
+        "timer_min": 5,
+        "technique": "saute"
+      },
+      {
+        "text": "Copri a filo con acqua calda, unisci la crosta di parmigiano e cuoci 12 minuti, finché le patate iniziano a sfaldarsi.",
+        "minutes": 12,
+        "timer_min": 12,
+        "technique": "simmer"
+      },
+      {
+        "text": "Versa la pasta e cuocila nella casseruola come un risotto, aggiungendo acqua calda poca alla volta e mescolando spesso perché non attacchi.",
+        "minutes": 12,
+        "timer_min": 12,
+        "technique": "simmer"
+      },
+      {
+        "text": "A fine cottura togli la crosta, spegni e manteca con parmigiano e provola, coprendo un minuto perché fili.",
+        "minutes": 2,
+        "timer_min": 1,
+        "technique": "emulsify"
+      },
+      {
+        "text": "Lascia riposare 2 minuti, regola di sale e pepe e servi.",
+        "minutes": 2,
+        "timer_min": 2,
+        "technique": "rest"
+      }
+    ],
+    "substitutions": [
+      "Provola affumicata → scamorza affumicata",
+      "Pasta mista → mezze maniche spezzate o ditalini"
+    ],
+    "mistakes": [
+      "Aggiungere troppa acqua insieme: la pasta deve risultare cremosa, non in brodo",
+      "Non smettere di mescolare nell'ultima fase: l'amido delle patate attacca facilmente"
+    ],
+    "food_safety": [],
+    "allergens": [
+      "glutine",
+      "latte",
+      "sedano"
+    ],
+    "equipment": [
+      "casseruola",
+      "pentolino",
+      "mestolo"
+    ],
+    "pairing": {
+      "wine": {
+        "style": "Rosso giovane e morbido (es. Aglianico rosato o Piedirosso)",
+        "why": "il frutto e la buona acidità alleggeriscono l'amido delle patate e reggono l'affumicato della provola"
+      },
+      "beer": {
+        "style": "Rauchbier o Scotch ale",
+        "why": "l'affumicato della birra dialoga con quello della provola e il corpo regge un piatto denso"
+      },
+      "soft": {
+        "style": "Acqua frizzante molto gasata con limone",
+        "why": "la carbonica e l'acidità puliscono la cremosità amidacea"
+      }
+    },
+    "adapted": "Video non visto: ingredienti, dosi per 2 persone, tempi e passaggi ricostruiti editorialmente sulla ricetta napoletana tradizionale suggerita dal titolo; tempo totale stimato.",
+    "visual": {
+      "sauce": "crema",
+      "hero": [
+        "potato",
+        "cheese",
+        "onion"
+      ]
+    }
+  },
+  {
+    "candidate_id": "B3-05",
+    "title_it": "Rigatoni alla zozzona con salsiccia, guanciale e tuorlo",
+    "title_original": "Pasta alla ZOZZONA (con le uova del pollaio) - La ricetta di Giorgione",
+    "description_it": "Incrocio romano tra carbonara e amatriciana: guanciale e salsiccia rosolati, sugo di pomodoro breve e una crema di tuorli e pecorino aggiunta a fuoco spento.",
+    "source": {
+      "url": "https://www.youtube.com/watch?v=lW2u_38oCzc",
+      "platform": "youtube",
+      "domain": "youtube.com",
+      "publication": "YouTube - Giorgione Orto e Cucina",
+      "author": "Giorgio Barchiesi (Giorgione)",
+      "author_key": "giorgione",
+      "verification": "search_indexed",
+      "verified_at": "2026-12-14",
+      "evidence": "Video non apribile (host bloccato); nei risultati di ricerca compare il video YouTube 'Pasta alla ZOZZONA (con le uova del pollaio) - La ricetta di Giorgione' a questo URL, insieme a un secondo video sulla stessa ricetta.",
+      "missing_info": "Ingredienti, dosi e passaggi del video non visti: ricostruiti sulla zozzona romana nota (guanciale, salsiccia, pomodoro, tuorli, pecorino, pepe)."
+    },
+    "cuisine": "italiana-regionale",
+    "region": "Lazio",
+    "category": "carne-salumi",
+    "tags": [
+      "invernale"
+    ],
+    "pasta_shape": "rigatoni",
+    "pasta_alternatives": [
+      "mezze-maniche",
+      "tortiglioni"
+    ],
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "rigatoni",
+        "qty": 180,
+        "unit": "g",
+        "group": "pasta",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "guanciale",
+        "qty": 50,
+        "unit": "g",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false,
+        "note": "a listarelle"
+      },
+      {
+        "name": "salsiccia di maiale",
+        "qty": 120,
+        "unit": "g",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false,
+        "note": "senza budello, sbriciolata"
+      },
+      {
+        "name": "passata o pelati",
+        "qty": 200,
+        "unit": "g",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "tuorli d'uovo",
+        "qty": 2,
+        "unit": "pz",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false,
+        "note": "freschissimi"
+      },
+      {
+        "name": "pecorino romano",
+        "qty": 40,
+        "unit": "g",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false,
+        "note": "grattugiato"
+      },
+      {
+        "name": "vino bianco secco",
+        "qty": 30,
+        "unit": "ml",
+        "group": "condimento",
+        "essential": false,
+        "optional": true,
+        "pantry": false
+      },
+      {
+        "name": "pepe nero",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "sale",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      }
+    ],
+    "prep_min": 8,
+    "cook_min": 22,
+    "total_min": 30,
+    "cost_rating": 3,
+    "complexity_rating": 4,
+    "steps": [
+      {
+        "text": "Metti a bollire l'acqua per la pasta e salala poco: guanciale e pecorino sono sapidi.",
+        "minutes": 8,
+        "timer_min": null,
+        "technique": "boil"
+      },
+      {
+        "text": "In una padella fredda metti il guanciale e fallo sciogliere a fuoco medio per 5 minuti, poi aggiungi la salsiccia sbriciolata e rosolala 5 minuti.",
+        "minutes": 10,
+        "timer_min": 10,
+        "technique": "crisp"
+      },
+      {
+        "text": "Sfuma con il vino, unisci il pomodoro e cuoci a fuoco dolce 10 minuti.",
+        "minutes": 10,
+        "timer_min": 10,
+        "technique": "simmer"
+      },
+      {
+        "text": "Cuoci i rigatoni per 2 minuti meno del tempo indicato.",
+        "minutes": 11,
+        "timer_min": 11,
+        "technique": "boil"
+      },
+      {
+        "text": "In una ciotola sbatti i tuorli con quasi tutto il pecorino e abbondante pepe, diluendo con un cucchiaio di acqua di cottura tiepida.",
+        "minutes": 2,
+        "timer_min": null,
+        "technique": "whisk"
+      },
+      {
+        "text": "Scola la pasta nel sugo e salta un minuto a fuoco vivo con un po' d'acqua di cottura.",
+        "minutes": 1,
+        "timer_min": null,
+        "technique": "toss"
+      },
+      {
+        "text": "Spegni, lascia intiepidire 30 secondi e unisci la crema di tuorli mescolando velocemente; servi con il pecorino rimasto.",
+        "minutes": 1,
+        "timer_min": null,
+        "technique": "emulsify"
+      }
+    ],
+    "substitutions": [
+      "Guanciale → pancetta tesa",
+      "Rigatoni → mezze maniche"
+    ],
+    "mistakes": [
+      "Aggiungere i tuorli a fuoco acceso li fa rapprendere a frittata",
+      "Il sugo deve essere ristretto: se troppo liquido la crema d'uovo non si lega"
+    ],
+    "food_safety": [
+      "I tuorli restano poco cotti: usare uova freschissime e conservate in frigorifero"
+    ],
+    "allergens": [
+      "glutine",
+      "uova",
+      "latte",
+      "solfiti"
+    ],
+    "equipment": [
+      "pentola",
+      "padella",
+      "ciotola",
+      "frusta"
+    ],
+    "pairing": {
+      "wine": {
+        "style": "Rosso di medio corpo e buona acidità (es. Cesanese del Piglio)",
+        "why": "l'acidità taglia il grasso di guanciale e salsiccia e i tannini morbidi reggono la parte carnosa"
+      },
+      "beer": {
+        "style": "Amber ale",
+        "why": "le note di caramello accompagnano il rosolato della carne e l'amaro pulisce il tuorlo"
+      },
+      "soft": {
+        "style": "Chinotto",
+        "why": "l'amaricante agrumato sgrassa e regge la sapidità del pecorino"
+      }
+    },
+    "adapted": "Video non visto: ingredienti, dosi per 2 persone e procedimento ricostruiti editorialmente sulla zozzona romana tradizionale; vino facoltativo aggiunto editorialmente; tempo totale stimato.",
+    "visual": {
+      "sauce": "arancio",
+      "hero": [
+        "sausage",
+        "cured-meat",
+        "egg",
+        "tomato"
+      ]
+    }
+  },
+  {
+    "candidate_id": "B3-06",
+    "title_it": "Rigatoni alla vodka piccanti con gochujang e guanciale",
+    "title_original": "The Best Spicy Vodka Pasta",
+    "description_it": "Salsa alla vodka rinforzata da guanciale croccante, peperoncini freschi e un cucchiaio di gochujang, la pasta coreana di peperoncino fermentato, che aggiunge note dolci, sapide e piccanti.",
+    "source": {
+      "url": "https://www.joshuaweissman.com/recipes/the-perfect-spicy-vodka-pasta-recipe",
+      "platform": "website",
+      "domain": "joshuaweissman.com",
+      "publication": "Joshua Weissman",
+      "author": "Joshua Weissman",
+      "author_key": "joshua-weissman",
+      "verification": "search_indexed",
+      "verified_at": "2026-12-14",
+      "evidence": "Pagina non apribile (host bloccato); snippet della pagina: gochujang come ingrediente chiave, preparazione 15 min e cottura 15 min, 4 porzioni; inizio della lista ingredienti visibile: 60 ml olio extravergine, 114 g guanciale, 2 peperoncini rossi Fresno, 5 spicchi d'aglio.",
+      "missing_info": "Resto della lista ingredienti (base della salsa, formaggio, formato di pasta) e procedimento non visibili negli snippet."
+    },
+    "cuisine": "fusion",
+    "category": "speziate",
+    "tags": [
+      "piccante"
+    ],
+    "pasta_shape": "rigatoni",
+    "pasta_alternatives": [
+      "mezze-maniche",
+      "penne"
+    ],
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "rigatoni",
+        "qty": 180,
+        "unit": "g",
+        "group": "pasta",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "guanciale",
+        "qty": 60,
+        "unit": "g",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false,
+        "note": "a cubetti"
+      },
+      {
+        "name": "peperoncino rosso fresco",
+        "qty": 1,
+        "unit": "pz",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false,
+        "note": "a rondelle"
+      },
+      {
+        "name": "aglio",
+        "qty": 2,
+        "unit": "spicchio",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "scalogno",
+        "qty": 1,
+        "unit": "pz",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "concentrato di pomodoro",
+        "qty": 2,
+        "unit": "cucchiaio",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "gochujang",
+        "qty": 1,
+        "unit": "cucchiaio",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false,
+        "note": "si trova nei supermercati ben forniti e nei negozi asiatici"
+      },
+      {
+        "name": "vodka",
+        "qty": 40,
+        "unit": "ml",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "panna fresca",
+        "qty": 80,
+        "unit": "ml",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "parmigiano grattugiato",
+        "qty": 30,
+        "unit": "g",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "olio extravergine d'oliva",
+        "qty": 1,
+        "unit": "cucchiaio",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "sale",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      }
+    ],
+    "prep_min": 8,
+    "cook_min": 20,
+    "total_min": 28,
+    "cost_rating": 3,
+    "complexity_rating": 3,
+    "steps": [
+      {
+        "text": "Porta a bollore l'acqua per la pasta e salala.",
+        "minutes": 8,
+        "timer_min": null,
+        "technique": "boil"
+      },
+      {
+        "text": "Trita scalogno e aglio, affetta il peperoncino e taglia il guanciale a cubetti.",
+        "minutes": 5,
+        "timer_min": null,
+        "technique": "chop"
+      },
+      {
+        "text": "Rosola il guanciale in padella con un filo d'olio per 5-6 minuti finché è croccante, poi toglilo lasciando il grasso.",
+        "minutes": 6,
+        "timer_min": 6,
+        "technique": "crisp"
+      },
+      {
+        "text": "Nel grasso fai appassire scalogno, aglio e peperoncino per 2 minuti, poi aggiungi concentrato e gochujang e tostali 2 minuti mescolando finché scuriscono.",
+        "minutes": 4,
+        "timer_min": 4,
+        "technique": "saute"
+      },
+      {
+        "text": "Sfuma con la vodka e lascia evaporare 1-2 minuti, poi versa la panna e cuoci a fuoco basso finché la salsa è liscia e rosata.",
+        "minutes": 4,
+        "timer_min": 3,
+        "technique": "simmer"
+      },
+      {
+        "text": "Cuoci i rigatoni al dente seguendo i tempi della confezione.",
+        "minutes": 12,
+        "timer_min": 12,
+        "technique": "boil"
+      },
+      {
+        "text": "Scola la pasta nella salsa con un mestolino d'acqua di cottura, aggiungi parmigiano e guanciale e manteca fino a ottenere una crema lucida.",
+        "minutes": 2,
+        "timer_min": null,
+        "technique": "emulsify"
+      }
+    ],
+    "substitutions": [
+      "Gochujang → 1 cucchiaino di nduja per restare in ambito italiano",
+      "Guanciale → pancetta",
+      "Panna → mascarpone, diluito con acqua di cottura"
+    ],
+    "mistakes": [
+      "Non bruciare concentrato e gochujang: contengono zuccheri e diventano amari",
+      "Fai evaporare bene la vodka prima della panna, altrimenti resta una nota alcolica"
+    ],
+    "food_safety": [],
+    "allergens": [
+      "glutine",
+      "latte",
+      "soia"
+    ],
+    "equipment": [
+      "pentola",
+      "padella"
+    ],
+    "pairing": {
+      "wine": {
+        "style": "Rosso fruttato poco tannico (es. Lambrusco secco)",
+        "why": "la bollicina e il frutto sgrassano panna e guanciale e smorzano il piccante"
+      },
+      "beer": {
+        "style": "IPA moderna non troppo amara",
+        "why": "gli aromi tropicali accompagnano la dolcezza del gochujang e la carbonica regge la panna"
+      },
+      "soft": {
+        "style": "Ginger ale secco",
+        "why": "lo zenzero dialoga con le note fermentate e la dolcezza calma il piccante"
+      }
+    },
+    "adapted": "Dosi scalate da 4 a 2 persone; dalla fonte sono stati visti solo olio, guanciale, peperoncini Fresno e aglio: scalogno, concentrato, vodka, panna, parmigiano e formato di pasta sono completati editorialmente secondo la classica salsa alla vodka; peperoncini Fresno sostituiti da peperoncino rosso fresco reperibile in Italia; tempo totale stimato.",
+    "visual": {
+      "sauce": "rosa",
+      "hero": [
+        "cured-meat",
+        "chili",
+        "tomato",
+        "cream"
+      ]
+    }
+  },
+  {
+    "candidate_id": "B3-07",
+    "title_it": "Spaghetti con gamberi, peperoncino e pomodorini",
+    "title_original": "Spaghetti with prawns, chilli and cherry tomatoes",
+    "description_it": "Gamberi saltati in olio all'aglio con peperoncino fresco e pomodorini appena scottati, legati con acqua di cottura e prezzemolo. Pronto in circa venti minuti.",
+    "source": {
+      "url": "https://www.andy-cooks.com/blogs/recipes/spaghetti-with-prawns-chilli-and-cherry-tomatoes",
+      "platform": "website",
+      "domain": "andy-cooks.com",
+      "publication": "Andy Cooks",
+      "author": "Andy Hearnden",
+      "author_key": "andy-cooks",
+      "verification": "search_indexed",
+      "verified_at": "2026-12-14",
+      "evidence": "Pagina non apribile (host bloccato); snippet: pasta aglio e olio con gamberi, peperoncino, pomodorini e prezzemolo, pronta in 15 minuti, pensata per una persona; una stampa indicizzata con lo stesso titolo (getrecipekit) elenca 200 g spaghetti, 2 cucchiai olio evo, 2 spicchi d'aglio, mezzo peperoncino rosso lungo, 12 gamberi surgelati sgusciati, 10 pomodorini, 1/4 di tazza di prezzemolo.",
+      "missing_info": "Corrispondenza della stampa con la pagina originale non verificata; passaggi completi non visti."
+    },
+    "cuisine": "italiana",
+    "category": "mare",
+    "tags": [
+      "veloce",
+      "piccante",
+      "senza-lattosio"
+    ],
+    "pasta_shape": "spaghetti",
+    "pasta_alternatives": [
+      "linguine",
+      "spaghettoni"
+    ],
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "spaghetti",
+        "qty": 180,
+        "unit": "g",
+        "group": "pasta",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "gamberi sgusciati (anche surgelati)",
+        "qty": 16,
+        "unit": "pz",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false,
+        "note": "scongelati e asciugati"
+      },
+      {
+        "name": "pomodorini",
+        "qty": 16,
+        "unit": "pz",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false,
+        "note": "tagliati a metà"
+      },
+      {
+        "name": "aglio",
+        "qty": 2,
+        "unit": "spicchio",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": true,
+        "note": "a fettine"
+      },
+      {
+        "name": "peperoncino rosso fresco",
+        "qty": 1,
+        "unit": "pz",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": false,
+        "note": "lungo, a rondelle"
+      },
+      {
+        "name": "prezzemolo",
+        "qty": 1,
+        "unit": "ciuffo",
+        "group": "guarnizione",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "olio extravergine d'oliva",
+        "qty": 3,
+        "unit": "cucchiaio",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "sale",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      }
+    ],
+    "prep_min": 5,
+    "cook_min": 14,
+    "total_min": 20,
+    "cost_rating": 3,
+    "complexity_rating": 2,
+    "steps": [
+      {
+        "text": "Porta a bollore l'acqua per la pasta e salala.",
+        "minutes": 8,
+        "timer_min": null,
+        "technique": "boil"
+      },
+      {
+        "text": "Affetta aglio e peperoncino, dimezza i pomodorini e trita il prezzemolo; asciuga bene i gamberi.",
+        "minutes": 4,
+        "timer_min": null,
+        "technique": "chop"
+      },
+      {
+        "text": "Cuoci gli spaghetti per un minuto meno del tempo indicato.",
+        "minutes": 10,
+        "timer_min": 10,
+        "technique": "boil"
+      },
+      {
+        "text": "A metà cottura della pasta scalda l'olio in padella con aglio e peperoncino a fuoco medio finché l'aglio è appena dorato.",
+        "minutes": 2,
+        "timer_min": 2,
+        "technique": "saute"
+      },
+      {
+        "text": "Alza la fiamma, aggiungi i gamberi e cuocili 1 minuto per lato, poi unisci i pomodorini e lasciali ammorbidire 2 minuti.",
+        "minutes": 4,
+        "timer_min": 4,
+        "technique": "saute"
+      },
+      {
+        "text": "Trasferisci gli spaghetti nella padella con un mestolo d'acqua di cottura e salta un minuto finché il fondo si lega.",
+        "minutes": 2,
+        "timer_min": null,
+        "technique": "emulsify"
+      },
+      {
+        "text": "Completa con prezzemolo e un filo d'olio crudo e servi subito.",
+        "minutes": 1,
+        "timer_min": null,
+        "technique": "plate"
+      }
+    ],
+    "substitutions": [
+      "Gamberi → mazzancolle fresche per un piatto più ricco",
+      "Peperoncino fresco → un pizzico di peperoncino secco"
+    ],
+    "mistakes": [
+      "Cuocere troppo i gamberi li rende gommosi",
+      "Se non li asciughi rilasciano acqua e lessano invece di rosolare"
+    ],
+    "food_safety": [
+      "Scongela i gamberi in frigorifero, non a temperatura ambiente"
+    ],
+    "allergens": [
+      "glutine",
+      "crostacei"
+    ],
+    "equipment": [
+      "pentola",
+      "padella"
+    ],
+    "pairing": {
+      "wine": {
+        "style": "Bianco aromatico e fresco (es. Vermentino di Gallura)",
+        "why": "le note agrumate esaltano la dolcezza dei gamberi e l'acidità bilancia l'olio"
+      },
+      "beer": {
+        "style": "Witbier",
+        "why": "coriandolo e scorza d'arancia accompagnano crostacei e peperoncino"
+      },
+      "soft": {
+        "style": "Limonata poco zuccherata",
+        "why": "l'acidità del limone richiama l'abbinamento classico con il pesce"
+      }
+    },
+    "adapted": "Dosi convertite da 1 a 2 persone su giudizio editoriale (la fonte usa 200 g di pasta per una persona, qui 180 g per due con più gamberi e pomodorini); passaggi riscritti; tempo totale stimato includendo l'ebollizione.",
+    "visual": {
+      "sauce": "olio",
+      "hero": [
+        "shrimp",
+        "chili",
+        "cherry-tomato",
+        "parsley"
+      ]
+    }
+  },
+  {
+    "candidate_id": "B3-08",
+    "title_it": "Pasta alla zuppa di cipolle con gruviera e porro croccante",
+    "title_original": "French Onion Pasta a la Jean-Pierre",
+    "description_it": "La zuppa di cipolle francese diventa un condimento: cipolle e scalogni caramellati, vino, brodo e una crema al gruviera, con porro fritto croccante sopra. Lunga ma quasi tutta in attesa.",
+    "source": {
+      "url": "https://chefjeanpierre.com/?p=25802",
+      "platform": "website",
+      "domain": "chefjeanpierre.com",
+      "publication": "Chef Jean-Pierre",
+      "author": "Jean-Pierre Brehier",
+      "author_key": "chef-jean-pierre",
+      "verification": "search_indexed",
+      "verified_at": "2026-12-14",
+      "evidence": "Pagina non apribile (host bloccato); risultati di ricerca: post 'Creamy French Onion Pasta Recipe with Crispy Leeks and Gruyere' (questo URL breve) e versione di stampa con 2 cucchiai di aceto balsamico invecchiato, 2 cucchiai di porto o sherry facoltativi, 12 oz di brodo di pollo e 12 oz di brodo di manzo; base di cipolle caramellate, scalogni, vino bianco, salsa cremosa al gruviera, porri croccanti fritti a 130-145 °C, finitura con prezzemolo, pepe e Parmigiano Reggiano.",
+      "missing_info": "URL breve WordPress (?p=) perché il permalink canonico non è comparso nei risultati; quantità di cipolle, burro, pasta, gruviera e panna e numero di porzioni non visti."
+    },
+    "cuisine": "francese",
+    "category": "gourmet-accessibili",
+    "tags": [
+      "invernale"
+    ],
+    "pasta_shape": "mezze-maniche",
+    "pasta_alternatives": [
+      "rigatoni",
+      "fusilli"
+    ],
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "mezze maniche",
+        "qty": 180,
+        "unit": "g",
+        "group": "pasta",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "cipolle dorate",
+        "qty": 2,
+        "unit": "pz",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false,
+        "note": "grandi, affettate sottili"
+      },
+      {
+        "name": "scalogno",
+        "qty": 1,
+        "unit": "pz",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "burro",
+        "qty": 25,
+        "unit": "g",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "vino bianco secco",
+        "qty": 60,
+        "unit": "ml",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "aceto balsamico",
+        "qty": 1,
+        "unit": "cucchiaio",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "brodo di carne",
+        "qty": 300,
+        "unit": "ml",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false,
+        "note": "manzo e pollo, anche da dado"
+      },
+      {
+        "name": "panna fresca",
+        "qty": 60,
+        "unit": "ml",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "groviera (Gruyère)",
+        "qty": 60,
+        "unit": "g",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false,
+        "note": "grattugiato"
+      },
+      {
+        "name": "Parmigiano Reggiano",
+        "qty": 15,
+        "unit": "g",
+        "group": "guarnizione",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "porro",
+        "qty": 0.5,
+        "unit": "pz",
+        "group": "condimento",
+        "essential": false,
+        "optional": true,
+        "pantry": false,
+        "note": "solo la parte bianca, a julienne"
+      },
+      {
+        "name": "olio di semi per friggere",
+        "qty": 150,
+        "unit": "ml",
+        "group": "condimento",
+        "essential": false,
+        "optional": true,
+        "pantry": true
+      },
+      {
+        "name": "prezzemolo",
+        "qty": 1,
+        "unit": "ciuffo",
+        "group": "guarnizione",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "sale",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "pepe nero",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      }
+    ],
+    "prep_min": 10,
+    "cook_min": 35,
+    "total_min": 45,
+    "cost_rating": 3,
+    "complexity_rating": 4,
+    "steps": [
+      {
+        "text": "Affetta sottilmente cipolle e scalogno e mettili in una casseruola larga con il burro e un pizzico di sale a fuoco medio-basso.",
+        "minutes": 5,
+        "timer_min": null,
+        "technique": "chop"
+      },
+      {
+        "text": "Caramella le cipolle per circa 25 minuti mescolando ogni tanto e aggiungendo un goccio d'acqua se attaccano, finché sono ambrate e dolci.",
+        "minutes": 25,
+        "timer_min": 25,
+        "technique": "saute"
+      },
+      {
+        "text": "Nel frattempo friggi il porro a julienne in poco olio a fuoco medio-basso finché è dorato e croccante, poi scolalo su carta.",
+        "minutes": 6,
+        "timer_min": 6,
+        "technique": "fry"
+      },
+      {
+        "text": "Metti l'acqua per la pasta sul fuoco e salala quando bolle.",
+        "minutes": 8,
+        "timer_min": null,
+        "technique": "boil"
+      },
+      {
+        "text": "Sfuma le cipolle con vino e balsamico, poi aggiungi il brodo e lascia ridurre della metà a fuoco vivace.",
+        "minutes": 8,
+        "timer_min": 8,
+        "technique": "simmer"
+      },
+      {
+        "text": "Cuoci la pasta per un minuto meno del tempo indicato.",
+        "minutes": 11,
+        "timer_min": 11,
+        "technique": "boil"
+      },
+      {
+        "text": "Aggiungi la panna al fondo di cipolle, scola la pasta nella casseruola e, a fuoco basso, incorpora il gruviera poco alla volta con un goccio d'acqua di cottura fino a ottenere una salsa liscia.",
+        "minutes": 3,
+        "timer_min": null,
+        "technique": "emulsify"
+      },
+      {
+        "text": "Servi con porro croccante, Parmigiano, prezzemolo e pepe macinato al momento.",
+        "minutes": 1,
+        "timer_min": null,
+        "technique": "plate"
+      }
+    ],
+    "substitutions": [
+      "Gruviera → Emmental o fontina",
+      "Brodo di carne → brodo vegetale per una versione vegetariana (il gruviera tradizionale contiene caglio animale)",
+      "Porro fritto → crostini di pane tostati"
+    ],
+    "mistakes": [
+      "Alzare la fiamma per caramellare prima le cipolle le brucia: servono tempo e fuoco dolce",
+      "Il formaggio va aggiunto a fuoco basso, altrimenti fila e si separa"
+    ],
+    "food_safety": [],
+    "allergens": [
+      "glutine",
+      "latte",
+      "solfiti",
+      "sedano"
+    ],
+    "equipment": [
+      "casseruola larga",
+      "pentola",
+      "pentolino per friggere",
+      "schiumarola"
+    ],
+    "pairing": {
+      "wine": {
+        "style": "Bianco strutturato (es. Chardonnay dell'Alto Adige)",
+        "why": "il corpo regge la crema al gruviera e l'acidità bilancia la dolcezza delle cipolle caramellate"
+      },
+      "beer": {
+        "style": "Bière de garde o ambrata belga",
+        "why": "le note maltate richiamano la caramellizzazione e la carbonica sgrassa il formaggio"
+      },
+      "soft": {
+        "style": "Sidro di mele analcolico secco",
+        "why": "la mela acidula accompagna cipolla e formaggio e pulisce il palato"
+      }
+    },
+    "adapted": "Dosi stimate per 2 persone su giudizio editoriale (quantità di cipolle, pasta, burro, panna e gruviera non visibili; brodi scalati dalla stampa); porto omesso; formato di pasta scelto editorialmente; temperatura di frittura dei porri convertita in indicazione domestica; tempo totale stimato in 45 minuti per la caramellizzazione.",
+    "visual": {
+      "sauce": "marrone",
+      "hero": [
+        "onion",
+        "cheese",
+        "leek",
+        "butter"
+      ]
+    }
+  },
+  {
+    "candidate_id": "B3-09",
+    "title_it": "Spaghetti all'assassina",
+    "title_original": "Spaghetti all'Assassina | Food Wishes",
+    "description_it": "Specialità barese: gli spaghetti crudi cuociono in padella di ferro bagnati poco alla volta con brodo di pomodoro, finché si abbrustoliscono e diventano croccanti in superficie. Piccanti e affumicati.",
+    "source": {
+      "url": "https://www.youtube.com/watch?v=GRteIZM05Sg",
+      "platform": "youtube",
+      "domain": "youtube.com",
+      "publication": "YouTube - Food Wishes",
+      "author": "Chef John (John Mitzewich)",
+      "author_key": "food-wishes",
+      "verification": "search_indexed",
+      "verified_at": "2026-12-14",
+      "evidence": "Video non apribile (host bloccato); nei risultati di ricerca un mirror del video 'Spaghetti all'Assassina | Food Wishes' con ID GRteIZM05Sg, pubblicato il 31/01/2023, la cui descrizione rimanda alla ricetta scritta di Chef John su Allrecipes.",
+      "missing_info": "Ingredienti e dosi del video non visti: ricetta ricostruita sulla tecnica barese tradizionale."
+    },
+    "cuisine": "italiana-regionale",
+    "region": "Puglia",
+    "category": "croccanti",
+    "tags": [
+      "piccante",
+      "croccante",
+      "dispensa",
+      "vegana",
+      "senza-lattosio"
+    ],
+    "pasta_shape": "spaghetti",
+    "pasta_alternatives": [
+      "spaghettoni",
+      "linguine"
+    ],
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "spaghetti",
+        "qty": 180,
+        "unit": "g",
+        "group": "pasta",
+        "essential": true,
+        "optional": false,
+        "pantry": false,
+        "note": "non troppo sottili"
+      },
+      {
+        "name": "passata di pomodoro",
+        "qty": 250,
+        "unit": "g",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "concentrato di pomodoro",
+        "qty": 1,
+        "unit": "cucchiaio",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "acqua",
+        "qty": 600,
+        "unit": "ml",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "aglio",
+        "qty": 2,
+        "unit": "spicchio",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "peperoncino secco",
+        "qty": 2,
+        "unit": "pz",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "olio extravergine d'oliva",
+        "qty": 4,
+        "unit": "cucchiaio",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "sale",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "zucchero",
+        "qty": 1,
+        "unit": "pizzico",
+        "group": "dispensa",
+        "essential": false,
+        "optional": true,
+        "pantry": true
+      }
+    ],
+    "prep_min": 5,
+    "cook_min": 25,
+    "total_min": 30,
+    "cost_rating": 1,
+    "complexity_rating": 4,
+    "steps": [
+      {
+        "text": "Prepara il brodo: in un pentolino scalda acqua, metà della passata, il concentrato e sale, e tienilo caldo a fuoco basso.",
+        "minutes": 4,
+        "timer_min": null,
+        "technique": "simmer"
+      },
+      {
+        "text": "In una padella larga di ferro o antiaderente scalda l'olio con aglio schiacciato e peperoncino per un minuto, poi aggiungi la passata rimasta e cuocila 2 minuti.",
+        "minutes": 3,
+        "timer_min": 3,
+        "technique": "saute"
+      },
+      {
+        "text": "Disponi gli spaghetti crudi in un solo strato nella padella e lasciali friggere nel sugo finché iniziano ad attaccarsi e colorirsi sotto.",
+        "minutes": 3,
+        "timer_min": 3,
+        "technique": "fry"
+      },
+      {
+        "text": "Girali con una pinza, poi bagnali con un mestolo di brodo caldo e lascialo asciugare completamente prima di aggiungerne altro.",
+        "minutes": 5,
+        "timer_min": null,
+        "technique": "simmer"
+      },
+      {
+        "text": "Continua per circa 15-18 minuti alternando brodo e fasi asciutte, lasciando che gli spaghetti si abbrustoliscano e anneriscano in alcuni punti.",
+        "minutes": 17,
+        "timer_min": 17,
+        "technique": "crisp"
+      },
+      {
+        "text": "Quando sono al dente e ben bruciacchiati, togli l'aglio e servili subito, senza formaggio.",
+        "minutes": 1,
+        "timer_min": null,
+        "technique": "plate"
+      }
+    ],
+    "substitutions": [
+      "Padella di ferro → antiaderente spessa, con una crosticina meno marcata",
+      "Peperoncino secco → peperoncino fresco"
+    ],
+    "mistakes": [
+      "Mescolare continuamente impedisce la formazione della crosta",
+      "Aggiungere troppo brodo per volta lessa la pasta invece di tostarla"
+    ],
+    "food_safety": [],
+    "allergens": [
+      "glutine"
+    ],
+    "equipment": [
+      "padella larga di ferro",
+      "pentolino",
+      "pinza da cucina",
+      "mestolo"
+    ],
+    "pairing": {
+      "wine": {
+        "style": "Rosso pugliese fruttato (es. Primitivo giovane non troppo alcolico)",
+        "why": "frutto maturo e morbidezza accompagnano le note tostate e smorzano il peperoncino"
+      },
+      "beer": {
+        "style": "Lager scura (Dunkel)",
+        "why": "le note di pane tostato riprendono la crosta bruciacchiata e il corpo leggero non appesantisce"
+      },
+      "soft": {
+        "style": "Aranciata amara",
+        "why": "l'amaricante pulisce il palato dal piccante e dall'olio"
+      }
+    },
+    "adapted": "Video non visto: ingredienti, dosi per 2 persone e passaggi ricostruiti editorialmente sulla tecnica barese; tempo totale stimato includendo la preparazione del brodo.",
+    "visual": {
+      "sauce": "rosso",
+      "hero": [
+        "tomato",
+        "chili",
+        "garlic"
+      ]
+    }
+  },
+  {
+    "candidate_id": "B3-10",
+    "title_it": "Pasta cremosa ricotta e limone",
+    "title_original": "Lemon Ricotta Pasta",
+    "description_it": "Ricotta lavorata con scorza e succo di limone, parmigiano e acqua di cottura fino a diventare una salsa liscia, senza cottura. Fresca e pronta in un quarto d'ora.",
+    "source": {
+      "url": "https://www.billyparisi.com/lemon-ricotta-pasta/",
+      "platform": "website",
+      "domain": "billyparisi.com",
+      "publication": "Chef Billy Parisi",
+      "author": "Billy Parisi",
+      "author_key": "billy-parisi",
+      "verification": "search_indexed",
+      "verified_at": "2026-12-14",
+      "evidence": "Pagina non apribile (host bloccato); nei risultati di ricerca è comparso solo il titolo 'lemon ricotta pasta' con questo URL sul sito dello chef e youtuber Billy Parisi.",
+      "missing_info": "Ingredienti, dosi, tempi e procedimento non visti: ricetta interamente ricostruita sullo schema classico ricotta-limone-parmigiano."
+    },
+    "cuisine": "italiana",
+    "category": "cremose",
+    "tags": [
+      "veloce",
+      "vegetariana",
+      "fresca",
+      "estiva"
+    ],
+    "pasta_shape": "paccheri",
+    "pasta_alternatives": [
+      "mezze-maniche",
+      "rigatoni"
+    ],
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "paccheri",
+        "qty": 180,
+        "unit": "g",
+        "group": "pasta",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "ricotta vaccina",
+        "qty": 200,
+        "unit": "g",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "limone non trattato",
+        "qty": 1,
+        "unit": "pz",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false,
+        "note": "scorza e metà del succo"
+      },
+      {
+        "name": "parmigiano grattugiato",
+        "qty": 30,
+        "unit": "g",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "basilico o menta",
+        "qty": 6,
+        "unit": "foglia",
+        "group": "guarnizione",
+        "essential": false,
+        "optional": true,
+        "pantry": false
+      },
+      {
+        "name": "olio extravergine d'oliva",
+        "qty": 1,
+        "unit": "cucchiaio",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "pepe nero",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "sale",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      }
+    ],
+    "prep_min": 5,
+    "cook_min": 12,
+    "total_min": 18,
+    "cost_rating": 2,
+    "complexity_rating": 2,
+    "steps": [
+      {
+        "text": "Porta a bollore l'acqua e salala.",
+        "minutes": 8,
+        "timer_min": null,
+        "technique": "boil"
+      },
+      {
+        "text": "Cuoci i paccheri per il tempo indicato sulla confezione, mescolando all'inizio perché non si attacchino.",
+        "minutes": 13,
+        "timer_min": 13,
+        "technique": "boil"
+      },
+      {
+        "text": "In una ciotola capiente lavora la ricotta con scorza grattugiata, succo di mezzo limone, parmigiano, olio e molto pepe.",
+        "minutes": 3,
+        "timer_min": null,
+        "technique": "mix"
+      },
+      {
+        "text": "Poco prima di scolare, stempera la ricotta con 2-3 cucchiai di acqua di cottura fino a renderla fluida e lucida.",
+        "minutes": 1,
+        "timer_min": null,
+        "technique": "emulsify"
+      },
+      {
+        "text": "Scola la pasta e girala nella ciotola con la crema, aggiungendo altra acqua se serve.",
+        "minutes": 2,
+        "timer_min": null,
+        "technique": "toss"
+      },
+      {
+        "text": "Finisci con altra scorza di limone ed erbe spezzettate.",
+        "minutes": 1,
+        "timer_min": null,
+        "technique": "plate"
+      }
+    ],
+    "substitutions": [
+      "Ricotta vaccina → ricotta di pecora per un gusto più deciso",
+      "Parmigiano → pecorino"
+    ],
+    "mistakes": [
+      "Non mettere la ricotta in padella sul fuoco: diventa granulosa",
+      "Grattugia solo la parte gialla della buccia: il bianco è amaro"
+    ],
+    "food_safety": [],
+    "allergens": [
+      "glutine",
+      "latte"
+    ],
+    "equipment": [
+      "pentola",
+      "ciotola",
+      "grattugia"
+    ],
+    "pairing": {
+      "wine": {
+        "style": "Bianco minerale e agrumato (es. Soave Classico)",
+        "why": "l'acidità segue il limone e la mineralità alleggerisce la ricotta"
+      },
+      "beer": {
+        "style": "Kölsch",
+        "why": "corpo leggero e finale pulito non coprono il sapore delicato del latticino"
+      },
+      "soft": {
+        "style": "Acqua tonica con scorza di limone",
+        "why": "l'amaro leggero bilancia la cremosità e richiama l'agrume"
+      }
+    },
+    "adapted": "Pagina non vista: ingredienti, dosi per 2 persone, formato di pasta e passaggi ricostruiti editorialmente sul classico schema ricotta e limone; tempo totale stimato.",
+    "visual": {
+      "sauce": "crema",
+      "hero": [
+        "ricotta",
+        "lemon",
+        "cheese"
+      ]
+    }
+  },
+  {
+    "candidate_id": "B3-11",
+    "title_it": "Linguine one-pan con pomodorini, cipolla e basilico",
+    "title_original": "One Pan Pasta",
+    "description_it": "Pasta cruda, pomodorini, cipolla, aglio e basilico cotti insieme in padella con acqua o brodo: l'amido lega tutto in una salsa leggera senza scolare nulla.",
+    "source": {
+      "url": "https://feelgoodfoodie.net/recipe/one-pan-pasta/",
+      "platform": "website",
+      "domain": "feelgoodfoodie.net",
+      "publication": "Feelgoodfoodie",
+      "author": "Yumna Jawad",
+      "author_key": "feelgoodfoodie",
+      "verification": "search_indexed",
+      "verified_at": "2026-12-14",
+      "evidence": "Pagina non apribile (host bloccato); nei risultati di ricerca è comparso il titolo 'One Pan Pasta' con questo URL (variante con parametro dei commenti) sul sito della creator Instagram/TikTok Yumna Jawad.",
+      "missing_info": "Ingredienti, dosi, tempi e procedimento non visti: ricetta ricostruita sullo schema noto della one-pan pasta con pomodorini."
+    },
+    "cuisine": "internazionale",
+    "category": "pomodoro",
+    "tags": [
+      "one-pot",
+      "veloce",
+      "vegetariana",
+      "estiva"
+    ],
+    "pasta_shape": "linguine",
+    "pasta_alternatives": [
+      "spaghetti",
+      "bucatini"
+    ],
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "linguine",
+        "qty": 180,
+        "unit": "g",
+        "group": "pasta",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "pomodorini",
+        "qty": 250,
+        "unit": "g",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false,
+        "note": "tagliati a metà"
+      },
+      {
+        "name": "cipolla",
+        "qty": 0.5,
+        "unit": "pz",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false,
+        "note": "affettata sottile"
+      },
+      {
+        "name": "aglio",
+        "qty": 2,
+        "unit": "spicchio",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": true,
+        "note": "a fettine"
+      },
+      {
+        "name": "basilico fresco",
+        "qty": 1,
+        "unit": "ciuffo",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "peperoncino in fiocchi",
+        "qty": 1,
+        "unit": "pizzico",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "acqua o brodo vegetale",
+        "qty": 500,
+        "unit": "ml",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "olio extravergine d'oliva",
+        "qty": 2,
+        "unit": "cucchiaio",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "parmigiano grattugiato",
+        "qty": 25,
+        "unit": "g",
+        "group": "guarnizione",
+        "essential": false,
+        "optional": true,
+        "pantry": false
+      },
+      {
+        "name": "sale",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      }
+    ],
+    "prep_min": 5,
+    "cook_min": 14,
+    "total_min": 20,
+    "cost_rating": 1,
+    "complexity_rating": 1,
+    "steps": [
+      {
+        "text": "Scalda l'acqua o il brodo in un bollitore o pentolino.",
+        "minutes": 4,
+        "timer_min": null,
+        "technique": "boil"
+      },
+      {
+        "text": "In una padella larga e dai bordi alti disponi le linguine crude con pomodorini, cipolla, aglio, metà del basilico, peperoncino, olio e un pizzico di sale.",
+        "minutes": 3,
+        "timer_min": null,
+        "technique": "mix"
+      },
+      {
+        "text": "Versa il liquido caldo fino a coprire appena la pasta e porta a bollore vivace.",
+        "minutes": 2,
+        "timer_min": null,
+        "technique": "boil"
+      },
+      {
+        "text": "Cuoci scoperto per circa 11-12 minuti girando spesso con una pinza, finché la pasta è al dente e il liquido si è ridotto a una salsa lucida.",
+        "minutes": 12,
+        "timer_min": 12,
+        "technique": "simmer"
+      },
+      {
+        "text": "Se il liquido finisce prima, aggiungi qualche cucchiaio d'acqua calda; se ne resta troppo, alza la fiamma nell'ultimo minuto.",
+        "minutes": 1,
+        "timer_min": null,
+        "technique": "simmer"
+      },
+      {
+        "text": "Completa con il basilico rimasto, un filo d'olio e parmigiano a piacere.",
+        "minutes": 1,
+        "timer_min": null,
+        "technique": "plate"
+      }
+    ],
+    "substitutions": [
+      "Linguine → spaghetti",
+      "Brodo vegetale → acqua con un cucchiaino di concentrato di pomodoro",
+      "Parmigiano → omettilo per una versione vegana"
+    ],
+    "mistakes": [
+      "Non lasciare la pasta ferma all'inizio: le linguine si incollano",
+      "Troppo liquido iniziale dà una pasta slegata e brodosa"
+    ],
+    "food_safety": [],
+    "allergens": [
+      "glutine",
+      "latte"
+    ],
+    "equipment": [
+      "padella larga dai bordi alti",
+      "pinza da cucina"
+    ],
+    "pairing": {
+      "wine": {
+        "style": "Rosato fresco (es. Salento rosato)",
+        "why": "frutto e acidità accompagnano il pomodoro cotto rapidamente senza appesantire"
+      },
+      "beer": {
+        "style": "Pale ale inglese",
+        "why": "malto morbido e luppolo erbaceo richiamano basilico e cipolla"
+      },
+      "soft": {
+        "style": "Acqua frizzante con lime",
+        "why": "la nota agrumata rinfresca un piatto semplice e delicato"
+      }
+    },
+    "adapted": "Pagina non vista: ingredienti, dosi per 2 persone e passaggi ricostruiti editorialmente sullo schema della one-pan pasta; parmigiano indicato come facoltativo (allergene latte solo se usato); tempo totale stimato.",
+    "visual": {
+      "sauce": "rosso",
+      "hero": [
+        "cherry-tomato",
+        "basil",
+        "onion"
+      ]
+    }
+  },
+  {
+    "candidate_id": "B3-12",
+    "title_it": "Spaghetti piccanti al limone con pangrattato croccante",
+    "title_original": "Spicy Lemon Pasta with Crispy Breadcrumbs",
+    "description_it": "Spaghetti con un condimento a base di olio, limone e pasta di peperoncino calabrese, completati da pangrattato tostato che dà croccantezza. Economici e veloci.",
+    "source": {
+      "url": "https://giadzy.com/blogs/recipes/spicy-lemon-pasta-with-crispy-breadcrumbs",
+      "platform": "website",
+      "domain": "giadzy.com",
+      "publication": "Giadzy",
+      "author": "Giada De Laurentiis",
+      "author_key": "giada-de-laurentiis",
+      "verification": "search_indexed",
+      "verified_at": "2026-12-14",
+      "evidence": "Pagina non apribile (host bloccato); dai risultati di ricerca: titolo 'Spicy Lemon Pasta with Crispy Breadcrumbs' sul sito della chef televisiva e video creator Giada De Laurentiis, con snippet che cita pasta di peperoncino calabrese e pangrattato tostato croccante.",
+      "missing_info": "Lista completa ingredienti, dosi, formato di pasta e procedimento non visti."
+    },
+    "cuisine": "italiana",
+    "category": "croccanti",
+    "tags": [
+      "piccante",
+      "croccante",
+      "veloce",
+      "dispensa"
+    ],
+    "pasta_shape": "spaghetti",
+    "pasta_alternatives": [
+      "linguine",
+      "bucatini"
+    ],
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "spaghetti",
+        "qty": 180,
+        "unit": "g",
+        "group": "pasta",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "pangrattato",
+        "qty": 40,
+        "unit": "g",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "crema di peperoncino calabrese",
+        "qty": 1,
+        "unit": "cucchiaio",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false,
+        "note": "o 1 cucchiaino di peperoncino secco tritato"
+      },
+      {
+        "name": "limone non trattato",
+        "qty": 1,
+        "unit": "pz",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false,
+        "note": "scorza e succo"
+      },
+      {
+        "name": "aglio",
+        "qty": 1,
+        "unit": "spicchio",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "parmigiano grattugiato",
+        "qty": 25,
+        "unit": "g",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "prezzemolo",
+        "qty": 1,
+        "unit": "ciuffo",
+        "group": "guarnizione",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "olio extravergine d'oliva",
+        "qty": 4,
+        "unit": "cucchiaio",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "sale",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      }
+    ],
+    "prep_min": 5,
+    "cook_min": 12,
+    "total_min": 20,
+    "cost_rating": 1,
+    "complexity_rating": 2,
+    "steps": [
+      {
+        "text": "Porta a bollore l'acqua per la pasta e salala.",
+        "minutes": 8,
+        "timer_min": null,
+        "technique": "boil"
+      },
+      {
+        "text": "Tosta il pangrattato in padella con un cucchiaio d'olio e un pizzico di sale per 3-4 minuti, mescolando finché è dorato; mettilo da parte con metà della scorza di limone.",
+        "minutes": 4,
+        "timer_min": 4,
+        "technique": "toast"
+      },
+      {
+        "text": "Cuoci gli spaghetti per un minuto meno del tempo indicato.",
+        "minutes": 10,
+        "timer_min": 10,
+        "technique": "boil"
+      },
+      {
+        "text": "Nella stessa padella scalda l'olio rimasto con l'aglio schiacciato e la crema di peperoncino per un minuto a fuoco basso.",
+        "minutes": 1,
+        "timer_min": 1,
+        "technique": "saute"
+      },
+      {
+        "text": "Togli l'aglio, aggiungi il succo di limone e un mestolo di acqua di cottura, poi trasferisci gli spaghetti e salta 1-2 minuti finché il condimento si lega.",
+        "minutes": 2,
+        "timer_min": 2,
+        "technique": "emulsify"
+      },
+      {
+        "text": "Fuori dal fuoco unisci parmigiano, scorza rimasta e prezzemolo; servi coprendo con il pangrattato croccante.",
+        "minutes": 1,
+        "timer_min": null,
+        "technique": "plate"
+      }
+    ],
+    "substitutions": [
+      "Crema di peperoncino calabrese → nduja sciolta nell'olio",
+      "Parmigiano → omettilo per una versione senza lattosio, aumentando il pangrattato"
+    ],
+    "mistakes": [
+      "Mettere il pangrattato sulla pasta troppo presto lo rende molle",
+      "Il succo di limone a fuoco alto diventa amaro: aggiungilo con l'acqua di cottura"
+    ],
+    "food_safety": [],
+    "allergens": [
+      "glutine",
+      "latte"
+    ],
+    "equipment": [
+      "pentola",
+      "padella"
+    ],
+    "pairing": {
+      "wine": {
+        "style": "Bianco di buona acidità (es. Greco di Tufo)",
+        "why": "acidità e sapidità sostengono limone e peperoncino senza amplificare il piccante"
+      },
+      "beer": {
+        "style": "Saison",
+        "why": "la secchezza e le note speziate accompagnano piccante e agrume"
+      },
+      "soft": {
+        "style": "Acqua frizzante con cetriolo",
+        "why": "freschezza neutra che calma il peperoncino"
+      }
+    },
+    "adapted": "Pagina non vista: dosi per 2 persone, formato di pasta, quantità di peperoncino e passaggi ricostruiti editorialmente a partire dagli elementi citati nello snippet (pasta di peperoncino calabrese, limone, pangrattato tostato); tempo totale stimato.",
+    "visual": {
+      "sauce": "olio",
+      "hero": [
+        "lemon",
+        "chili",
+        "breadcrumb"
+      ]
+    }
+  },
+  {
+    "candidate_id": "B3-13",
+    "title_it": "Pasta primavera con zucchine, piselli e pomodorini",
+    "title_original": "Jacques Pépin Makes Pasta Primavera",
+    "description_it": "Verdure di stagione saltate velocemente e mescolate alla pasta con olio, aglio e parmigiano: colori vivi, consistenze ancora croccanti, nessuna panna.",
+    "source": {
+      "url": "https://pbs.org/video/jacques-pepin-makes-pasta-primavera-nw9hfi/",
+      "platform": "website",
+      "domain": "pbs.org",
+      "publication": "PBS - American Masters (video)",
+      "author": "Jacques Pépin",
+      "author_key": "jacques-pepin",
+      "verification": "search_indexed",
+      "verified_at": "2026-12-14",
+      "evidence": "Pagina video non apribile (host bloccato); nei risultati di ricerca è comparso il video PBS 'Jacques Pépin makes pasta primavera' a questo URL (e una variante su pbs.org/wnet/americanmasters).",
+      "missing_info": "Video non visto: ingredienti, dosi e procedimento di Pépin non noti; ricetta ricostruita sullo schema della pasta primavera."
+    },
+    "cuisine": "internazionale",
+    "category": "verdure",
+    "tags": [
+      "vegetariana",
+      "fresca",
+      "veloce"
+    ],
+    "pasta_shape": "farfalle",
+    "pasta_alternatives": [
+      "penne",
+      "fusilli"
+    ],
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "farfalle",
+        "qty": 180,
+        "unit": "g",
+        "group": "pasta",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "zucchina",
+        "qty": 1,
+        "unit": "pz",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false,
+        "note": "a dadini"
+      },
+      {
+        "name": "piselli surgelati",
+        "qty": 100,
+        "unit": "g",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "pomodorini",
+        "qty": 120,
+        "unit": "g",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": false,
+        "note": "tagliati in quattro"
+      },
+      {
+        "name": "cipollotto",
+        "qty": 1,
+        "unit": "pz",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "aglio",
+        "qty": 1,
+        "unit": "spicchio",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "parmigiano grattugiato",
+        "qty": 30,
+        "unit": "g",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "basilico o prezzemolo",
+        "qty": 1,
+        "unit": "ciuffo",
+        "group": "guarnizione",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "olio extravergine d'oliva",
+        "qty": 3,
+        "unit": "cucchiaio",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "sale",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "pepe nero",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      }
+    ],
+    "prep_min": 8,
+    "cook_min": 12,
+    "total_min": 22,
+    "cost_rating": 2,
+    "complexity_rating": 2,
+    "steps": [
+      {
+        "text": "Porta a bollore l'acqua per la pasta e salala.",
+        "minutes": 8,
+        "timer_min": null,
+        "technique": "boil"
+      },
+      {
+        "text": "Taglia la zucchina a dadini, affetta il cipollotto, trita l'aglio e taglia i pomodorini.",
+        "minutes": 6,
+        "timer_min": null,
+        "technique": "chop"
+      },
+      {
+        "text": "Cuoci le farfalle; negli ultimi 2 minuti aggiungi i piselli nella stessa pentola.",
+        "minutes": 12,
+        "timer_min": 12,
+        "technique": "boil"
+      },
+      {
+        "text": "Intanto salta in padella con l'olio cipollotto, aglio e zucchina a fiamma vivace per 4-5 minuti, finché la zucchina è dorata ma ancora soda.",
+        "minutes": 5,
+        "timer_min": 5,
+        "technique": "saute"
+      },
+      {
+        "text": "Aggiungi i pomodorini e cuoci un minuto solo, perché restino interi.",
+        "minutes": 1,
+        "timer_min": 1,
+        "technique": "saute"
+      },
+      {
+        "text": "Scola pasta e piselli nella padella con un mestolino d'acqua di cottura e il parmigiano, mescolando finché il condimento vela la pasta.",
+        "minutes": 2,
+        "timer_min": null,
+        "technique": "toss"
+      },
+      {
+        "text": "Completa con erbe fresche, pepe e un filo d'olio crudo.",
+        "minutes": 1,
+        "timer_min": null,
+        "technique": "plate"
+      }
+    ],
+    "substitutions": [
+      "Zucchina e piselli → asparagi e fave in primavera, peperoni in estate",
+      "Parmigiano → pecorino"
+    ],
+    "mistakes": [
+      "Cuocere le verdure a fuoco basso le fa diventare acquose e spente",
+      "Non sovraccaricare la padella: le verdure devono rosolare, non stufare"
+    ],
+    "food_safety": [],
+    "allergens": [
+      "glutine",
+      "latte"
+    ],
+    "equipment": [
+      "pentola",
+      "padella"
+    ],
+    "pairing": {
+      "wine": {
+        "style": "Sauvignon Blanc del Friuli",
+        "why": "le note vegetali richiamano piselli e zucchine e l'acidità ravviva il parmigiano"
+      },
+      "beer": {
+        "style": "Helles",
+        "why": "morbida e poco amara, accompagna verdure dolci senza sovrastarle"
+      },
+      "soft": {
+        "style": "Acqua frizzante con menta",
+        "why": "l'aroma verde fresco sottolinea il carattere primaverile"
+      }
+    },
+    "adapted": "Video non visto: ingredienti, dosi per 2 persone e passaggi ricostruiti editorialmente sullo schema della pasta primavera; scelta delle verdure editoriale; tempo totale stimato.",
+    "visual": {
+      "sauce": "verde",
+      "hero": [
+        "zucchini",
+        "pea",
+        "cherry-tomato",
+        "cheese"
+      ]
+    }
+  }
+]
