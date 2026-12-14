@@ -4024,5 +4024,1718 @@
         "olive"
       ]
     }
+  },
+  {
+    "candidate_id": "B1-21",
+    "title_it": "Spaghetti con piselli, pomodoro ed erbe",
+    "title_original": "Spaghetti ai piselli e pomodoro",
+    "description_it": "Un sugo di passata, piselli anche surgelati ed erbe secche cotto dieci minuti: la versione asciutta e più economica della pasta e piselli.",
+    "source": {
+      "url": "https://www.mangiarebene.com/ricette/pasta/spaghetti-ai-piselli-e-pomodoro-6284276c-fb52-4ae9-8fb6-b32feefb43db",
+      "platform": "website",
+      "domain": "mangiarebene.com",
+      "publication": "Mangiare Bene",
+      "author": "Redazione Mangiare Bene",
+      "author_key": "mangiarebene",
+      "verification": "search_indexed",
+      "verified_at": "2026-12-14",
+      "evidence": "Visti nei risultati di ricerca: per 2 persone 200 g di spaghetti, 200 ml di passata di pomodoro, 100 g di piselli (anche surgelati), 2 cucchiai d'olio, 1 cucchiaio di erbe miste (origano, timo, salvia), parmigiano, sale e pepe; sugo cotto 10 minuti e usato per condire gli spaghetti scolati al dente; ricetta inserita nella sezione di pasta veloce entro 15 minuti.",
+      "missing_info": "Nessuna informazione rilevante mancante."
+    },
+    "cuisine": "italiana",
+    "category": "pomodoro",
+    "tags": [
+      "vegetariana",
+      "dispensa",
+      "veloce"
+    ],
+    "pasta_shape": "spaghetti",
+    "pasta_alternatives": [
+      "farfalle",
+      "penne"
+    ],
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "spaghetti",
+        "qty": 200,
+        "unit": "g",
+        "group": "pasta",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "passata di pomodoro",
+        "qty": 200,
+        "unit": "ml",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "piselli",
+        "qty": 100,
+        "unit": "g",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false,
+        "note": "anche surgelati"
+      },
+      {
+        "name": "erbe secche miste (origano, timo, salvia)",
+        "qty": 1,
+        "unit": "cucchiaio",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "olio extravergine d'oliva",
+        "qty": 2,
+        "unit": "cucchiaio",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "Parmigiano Reggiano grattugiato",
+        "qty": 20,
+        "unit": "g",
+        "group": "guarnizione",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "sale",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "pepe nero",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      }
+    ],
+    "prep_min": 2,
+    "cook_min": 12,
+    "total_min": 20,
+    "cost_rating": 1,
+    "complexity_rating": 1,
+    "steps": [
+      {
+        "text": "Porta a bollore abbondante acqua in una pentola capiente e salala.",
+        "minutes": 8,
+        "timer_min": null,
+        "technique": "boil"
+      },
+      {
+        "text": "In una padella scalda l'olio, aggiungi passata, erbe e piselli, sala e cuoci 10 minuti a fuoco medio.",
+        "minutes": 10,
+        "timer_min": 10,
+        "technique": "simmer"
+      },
+      {
+        "text": "Nel frattempo cuoci gli spaghetti al dente.",
+        "minutes": 10,
+        "timer_min": 10,
+        "technique": "boil"
+      },
+      {
+        "text": "Scola gli spaghetti e saltali un minuto nel sugo, allungando con un po' d'acqua di cottura se serve.",
+        "minutes": 1,
+        "timer_min": null,
+        "technique": "toss"
+      },
+      {
+        "text": "Servi con parmigiano grattugiato e pepe.",
+        "minutes": 1,
+        "timer_min": null,
+        "technique": "plate"
+      }
+    ],
+    "substitutions": [
+      "Erbe secche → basilico o menta freschi a fine cottura",
+      "Aggiungi mezza cipolla tritata in soffritto per un sugo più dolce"
+    ],
+    "mistakes": [
+      "I piselli surgelati non vanno scongelati prima: entrano direttamente nel sugo",
+      "Un sugo troppo ristretto asciuga la pasta: allunga con acqua di cottura"
+    ],
+    "food_safety": [],
+    "allergens": [
+      "glutine",
+      "latte"
+    ],
+    "equipment": [
+      "pentola",
+      "padella"
+    ],
+    "pairing": {
+      "wine": {
+        "style": "Bardolino Chiaretto",
+        "why": "Freschezza e frutto rosso accompagnano la dolcezza di piselli e pomodoro."
+      },
+      "beer": {
+        "style": "Lager chiara",
+        "why": "Una birra semplice per un piatto semplice; la carbonica pulisce l'acidità del pomodoro."
+      },
+      "soft": {
+        "style": "Acqua frizzante con foglie di basilico",
+        "why": "Profumo erbaceo che si lega al sugo."
+      }
+    },
+    "adapted": "Dosi già per 2 nella fonte; tempo totale ricalcolato includendo l'ebollizione dell'acqua.",
+    "visual": {
+      "sauce": "rosso",
+      "hero": [
+        "tomato",
+        "pea",
+        "herbs"
+      ]
+    }
+  },
+  {
+    "candidate_id": "B1-22",
+    "title_it": "Pasta e cavolfiore risottata con pecorino",
+    "title_original": "Pasta e cavolfiore",
+    "description_it": "Cavolfiore stufato con aglio e peperoncino, schiacciato con la forchetta e usato come base in cui cuocere la pasta: l'amido fa il resto e la crema si forma senza panna.",
+    "source": {
+      "url": "https://www.dissapore.com/ricette/pasta-e-cavolfiore/",
+      "platform": "website",
+      "domain": "dissapore.com",
+      "publication": "Dissapore",
+      "author": "Redazione Dissapore",
+      "author_key": "dissapore",
+      "verification": "search_indexed",
+      "verified_at": "2026-12-14",
+      "evidence": "Lettura diretta della pagina non possibile (dominio non raggiungibile dallo strumento di fetch della sessione); dati dai risultati di ricerca. Visti nei risultati: per 4 persone 1 cavolfiore bianco, 400 g di pasta, 2 spicchi d'aglio, 5 cucchiai d'olio, pepe nero, sale, 1 pizzico di peperoncino secco, pecorino romano grattugiato; pasta cotta a risotto nel cavolfiore schiacciato con almeno due mestoli d'acqua bollente; 20 minuti di preparazione, facile; varianti con timo, maggiorana o prezzemolo.",
+      "missing_info": "Tempo di cottura del cavolfiore e quantità di pecorino non visti."
+    },
+    "cuisine": "italiana-regionale",
+    "region": "Campania",
+    "category": "verdure",
+    "tags": [
+      "one-pot",
+      "invernale"
+    ],
+    "pasta_shape": "mezze-maniche",
+    "pasta_alternatives": [
+      "ditalini",
+      "penne"
+    ],
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "mezze maniche o pasta mista",
+        "qty": 180,
+        "unit": "g",
+        "group": "pasta",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "cavolfiore",
+        "qty": 500,
+        "unit": "g",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false,
+        "note": "circa mezzo cavolfiore medio, in cimette"
+      },
+      {
+        "name": "aglio",
+        "qty": 1,
+        "unit": "spicchio",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "olio extravergine d'oliva",
+        "qty": 3,
+        "unit": "cucchiaio",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "peperoncino secco",
+        "qty": 1,
+        "unit": "pizzico",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "pecorino romano grattugiato",
+        "qty": 30,
+        "unit": "g",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "acqua bollente",
+        "qty": 500,
+        "unit": "ml",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "sale",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "pepe nero",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      }
+    ],
+    "prep_min": 8,
+    "cook_min": 26,
+    "total_min": 35,
+    "cost_rating": 1,
+    "complexity_rating": 3,
+    "steps": [
+      {
+        "text": "Porta a bollore un pentolino d'acqua da usare durante la cottura.",
+        "minutes": 5,
+        "timer_min": null,
+        "technique": "boil"
+      },
+      {
+        "text": "Dividi il cavolfiore in cimette piccole e taglia a pezzetti anche la parte tenera del torsolo.",
+        "minutes": 5,
+        "timer_min": null,
+        "technique": "chop"
+      },
+      {
+        "text": "In una casseruola rosola l'aglio nell'olio con il peperoncino, aggiungi il cavolfiore, sala e copri con un paio di mestoli d'acqua bollente; cuoci coperto finché è morbido.",
+        "minutes": 12,
+        "timer_min": 12,
+        "technique": "simmer"
+      },
+      {
+        "text": "Togli l'aglio e schiaccia il cavolfiore con la forchetta fino a ottenere una crema grossolana.",
+        "minutes": 2,
+        "timer_min": null,
+        "technique": "mix"
+      },
+      {
+        "text": "Aggiungi la pasta e almeno due mestoli d'acqua bollente e cuocila nella crema mescolando spesso, unendo altra acqua quando serve.",
+        "minutes": 12,
+        "timer_min": 12,
+        "technique": "simmer"
+      },
+      {
+        "text": "Fuori dal fuoco manteca con il pecorino e molto pepe, poi lascia riposare un minuto prima di servire.",
+        "minutes": 2,
+        "timer_min": null,
+        "technique": "emulsify"
+      }
+    ],
+    "substitutions": [
+      "Pecorino → Parmigiano",
+      "Aggiungi timo o maggiorana in cottura, o prezzemolo alla fine, come suggerisce la fonte"
+    ],
+    "mistakes": [
+      "La pasta cotta nella crema si attacca: mescola spesso",
+      "Troppa acqua insieme rende il piatto brodoso invece che cremoso"
+    ],
+    "food_safety": [],
+    "allergens": [
+      "glutine",
+      "latte"
+    ],
+    "equipment": [
+      "casseruola con coperchio",
+      "pentolino"
+    ],
+    "pairing": {
+      "wine": {
+        "style": "Asprinio di Aversa",
+        "why": "Acidità tagliente che contrasta la cremosità e la sapidità del pecorino."
+      },
+      "beer": {
+        "style": "Dubbel",
+        "why": "Malto morbido e leggere note speziate valorizzano la dolcezza del cavolfiore."
+      },
+      "soft": {
+        "style": "Acqua frizzante con succo di melagrana",
+        "why": "Acidità e lieve tannino puliscono il palato dalla crema."
+      }
+    },
+    "adapted": "Dosi scalate da 4 a 2; tempi di cottura e quantità di pecorino stimati.",
+    "visual": {
+      "sauce": "crema",
+      "hero": [
+        "cauliflower",
+        "cheese",
+        "chili",
+        "garlic"
+      ]
+    }
+  },
+  {
+    "candidate_id": "B1-23",
+    "title_it": "Pasta e ceci al rosmarino in una sola pentola",
+    "title_original": "pasta e ceci con rosmarino",
+    "description_it": "Ceci già cotti insaporiti con aglio e rosmarino, in parte schiacciati, e pasta corta cotta nella stessa pentola: una minestra asciutta e cremosa con ingredienti da dispensa.",
+    "source": {
+      "url": "https://blog.giallozafferano.it/vaipinacucina/pasta-e-ceci-con-rosmarino/",
+      "platform": "website",
+      "domain": "blog.giallozafferano.it",
+      "publication": "Vai Pina Cucina (blog su GialloZafferano)",
+      "author": "Vai Pina Cucina",
+      "author_key": "vaipinacucina",
+      "verification": "search_indexed",
+      "verified_at": "2026-12-14",
+      "evidence": "Pagina non letta (fetch bloccato). Visti nei risultati di ricerca: primo facile e veloce cotto in una sola pentola con risultato cremoso; circa 10 minuti di preparazione e 45 di cottura; 300 g di ceci (precotti o secchi), 150 g di pasta corta, 1 rametto di rosmarino, 1 spicchio d'aglio, olio, sale.",
+      "missing_info": "Porzioni e passaggi non visti; i 45 minuti di cottura si riferiscono probabilmente alla versione con ceci secchi."
+    },
+    "cuisine": "italiana",
+    "category": "salvacena",
+    "tags": [
+      "one-pot",
+      "vegana",
+      "dispensa",
+      "invernale",
+      "senza-lattosio"
+    ],
+    "pasta_shape": "ditalini",
+    "pasta_alternatives": [
+      "mezze-maniche",
+      "conchiglie"
+    ],
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "ditalini o pasta corta",
+        "qty": 150,
+        "unit": "g",
+        "group": "pasta",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "ceci già cotti",
+        "qty": 300,
+        "unit": "g",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false,
+        "note": "scolati e sciacquati"
+      },
+      {
+        "name": "rosmarino",
+        "qty": 1,
+        "unit": "rametto",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "aglio",
+        "qty": 1,
+        "unit": "spicchio",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "olio extravergine d'oliva",
+        "qty": 3,
+        "unit": "cucchiaio",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "acqua calda",
+        "qty": 600,
+        "unit": "ml",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "sale",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "pepe nero",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      }
+    ],
+    "prep_min": 5,
+    "cook_min": 25,
+    "total_min": 30,
+    "cost_rating": 1,
+    "complexity_rating": 2,
+    "steps": [
+      {
+        "text": "Scalda circa 600 ml d'acqua in un bollitore o in un pentolino.",
+        "minutes": 4,
+        "timer_min": null,
+        "technique": "boil"
+      },
+      {
+        "text": "In una casseruola rosola l'aglio schiacciato e il rosmarino in 2 cucchiai d'olio per 2 minuti a fuoco dolce.",
+        "minutes": 2,
+        "timer_min": null,
+        "technique": "saute"
+      },
+      {
+        "text": "Aggiungi i ceci, lasciali insaporire 2 minuti, poi copri con l'acqua calda e cuoci 8 minuti.",
+        "minutes": 10,
+        "timer_min": 8,
+        "technique": "simmer"
+      },
+      {
+        "text": "Togli aglio e rosmarino e schiaccia o frulla circa un terzo dei ceci per rendere il fondo cremoso.",
+        "minutes": 2,
+        "timer_min": null,
+        "technique": "blend"
+      },
+      {
+        "text": "Unisci la pasta e cuocila nella stessa pentola mescolando spesso e aggiungendo acqua calda se serve.",
+        "minutes": 11,
+        "timer_min": 11,
+        "technique": "simmer"
+      },
+      {
+        "text": "Regola di sale, completa con pepe e un filo d'olio crudo e lascia riposare un minuto prima di servire.",
+        "minutes": 1,
+        "timer_min": null,
+        "technique": "rest"
+      }
+    ],
+    "substitutions": [
+      "Ceci già cotti → ceci secchi ammollati e lessati, come prevede anche la fonte, con tempi molto più lunghi",
+      "Aggiungi un cucchiaino di concentrato di pomodoro per una versione rossa"
+    ],
+    "mistakes": [
+      "Rosmarino bruciato rende amaro il fondo: fuoco dolce",
+      "Lasciata riposare troppo, la pasta assorbe tutto il liquido"
+    ],
+    "food_safety": [],
+    "allergens": [
+      "glutine"
+    ],
+    "equipment": [
+      "casseruola",
+      "bollitore o pentolino",
+      "frullatore a immersione"
+    ],
+    "pairing": {
+      "wine": {
+        "style": "Grignolino",
+        "why": "Rosso leggero e fresco con tannino delicato che non appesantisce i legumi."
+      },
+      "beer": {
+        "style": "Brown Ale",
+        "why": "Note di nocciola e pane tostato accompagnano il gusto dei ceci."
+      },
+      "soft": {
+        "style": "Acqua frizzante con scorza d'arancia",
+        "why": "Una nota agrumata che alleggerisce la cremosità."
+      }
+    },
+    "adapted": "Versione con ceci già cotti; procedimento, quantità d'acqua e porzioni ricostruiti con giudizio editoriale; tempo totale stimato per la versione con ceci cotti.",
+    "visual": {
+      "sauce": "crema",
+      "hero": [
+        "legume",
+        "herbs",
+        "garlic"
+      ]
+    }
+  },
+  {
+    "candidate_id": "B1-24",
+    "title_it": "Spaghetti all'assassina in padella di ferro",
+    "title_original": "Con solo 2 euro fai gli spaghetti all'assassina, pronti in appena 10 minuti",
+    "description_it": "Gli spaghetti cuociono crudi in padella, bagnati poco alla volta con un brodo di pomodoro, finché sul fondo si forma una crosticina piccante e leggermente bruciata. È il piatto barese che ribalta le regole della pasta.",
+    "source": {
+      "url": "https://www.ricettasprint.it/con-solo-2-euro-fai-gli-spaghetti-allassassina-pronti-in-appena-10-minuti/",
+      "platform": "website",
+      "domain": "ricettasprint.it",
+      "publication": "RicettaSprint",
+      "author": "Redazione RicettaSprint",
+      "author_key": "ricettasprint",
+      "verification": "search_indexed",
+      "verified_at": "2026-12-14",
+      "evidence": "Visti nei risultati di ricerca: titolo con promessa di 10 minuti; ingredienti 500 g di spaghetti, 400 ml di passata, 1 cucchiaio di concentrato, 2 spicchi d'aglio, 2 peperoncini rossi, olio extravergine; consiglio di usare una padella di ferro invece che in acciaio o antiaderente.",
+      "missing_info": "Procedimento non visto in dettaglio; porzioni non viste (500 g corrispondono a 4-5 persone); i 10 minuti del titolo non sono realistici."
+    },
+    "cuisine": "italiana-regionale",
+    "region": "Puglia",
+    "category": "regionali-rivisitate",
+    "tags": [
+      "piccante",
+      "croccante",
+      "one-pot",
+      "vegana",
+      "dispensa",
+      "senza-lattosio"
+    ],
+    "pasta_shape": "spaghetti",
+    "pasta_alternatives": [
+      "spaghettoni"
+    ],
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "spaghetti",
+        "qty": 180,
+        "unit": "g",
+        "group": "pasta",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "passata di pomodoro",
+        "qty": 200,
+        "unit": "ml",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "concentrato di pomodoro",
+        "qty": 1,
+        "unit": "cucchiaino",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "aglio",
+        "qty": 1,
+        "unit": "spicchio",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "peperoncino rosso",
+        "qty": 1,
+        "unit": "pz",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "olio extravergine d'oliva",
+        "qty": 4,
+        "unit": "cucchiaio",
+        "group": "dispensa",
+        "essential": true,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "acqua",
+        "qty": 400,
+        "unit": "ml",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true,
+        "note": "per il brodo di pomodoro"
+      },
+      {
+        "name": "sale",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      }
+    ],
+    "prep_min": 5,
+    "cook_min": 20,
+    "total_min": 25,
+    "cost_rating": 1,
+    "complexity_rating": 3,
+    "steps": [
+      {
+        "text": "Prepara il brodo di pomodoro: in un pentolino porta a bollore 400 ml d'acqua con metà della passata, il concentrato e un pizzico di sale, e tienilo caldo.",
+        "minutes": 5,
+        "timer_min": null,
+        "technique": "simmer"
+      },
+      {
+        "text": "In una padella di ferro larga scalda l'olio con l'aglio e il peperoncino spezzettato per un minuto, poi aggiungi il resto della passata e fallo restringere 2-3 minuti.",
+        "minutes": 3,
+        "timer_min": null,
+        "technique": "saute"
+      },
+      {
+        "text": "Adagia gli spaghetti crudi in un solo strato e lasciali sfrigolare senza toccarli finché il sugo inizia ad attaccarsi al fondo.",
+        "minutes": 3,
+        "timer_min": null,
+        "technique": "fry"
+      },
+      {
+        "text": "Girali e bagnali con un mestolo di brodo caldo; continua per 12-14 minuti, aggiungendo brodo solo quando il precedente è assorbito e lasciando sempre abbrustolire prima di girare.",
+        "minutes": 14,
+        "timer_min": 14,
+        "technique": "simmer"
+      },
+      {
+        "text": "Negli ultimi minuti alza la fiamma, smetti di aggiungere brodo e lascia formare la crosticina scura e croccante, staccandola con una spatola.",
+        "minutes": 2,
+        "timer_min": null,
+        "technique": "crisp"
+      },
+      {
+        "text": "Servi subito, con la parte bruciacchiata in vista.",
+        "minutes": 1,
+        "timer_min": null,
+        "technique": "plate"
+      }
+    ],
+    "substitutions": [
+      "Padella di ferro → padella antiaderente pesante, con crosticina meno marcata",
+      "Peperoncino fresco → secco"
+    ],
+    "mistakes": [
+      "Mescolare di continuo impedisce la formazione della crosticina",
+      "Troppo brodo in una volta lessa la pasta invece di arrostirla"
+    ],
+    "food_safety": [],
+    "allergens": [
+      "glutine"
+    ],
+    "equipment": [
+      "padella di ferro larga",
+      "pentolino",
+      "spatola",
+      "mestolo"
+    ],
+    "pairing": {
+      "wine": {
+        "style": "Negroamaro rosso",
+        "why": "Frutto maturo e morbidezza smorzano il piccante e reggono le note tostate."
+      },
+      "beer": {
+        "style": "Scotch Ale",
+        "why": "La dolcezza maltata attenua il peperoncino e richiama il caramellato della crosta."
+      },
+      "soft": {
+        "style": "Latte di mandorla freddo poco zuccherato",
+        "why": "Dolcezza e leggera grassezza calmano il piccante."
+      }
+    },
+    "adapted": "Dosi ricondotte a 2 persone; procedimento ricostruito sulla tecnica tradizionale barese perché non visto in dettaglio; tempo totale realistico di 25 minuti invece dei 10 del titolo.",
+    "visual": {
+      "sauce": "rosso",
+      "hero": [
+        "tomato",
+        "chili",
+        "garlic"
+      ]
+    }
+  },
+  {
+    "candidate_id": "B1-25",
+    "title_it": "Casarecce alla caprese con pomodori marinati e fiordilatte",
+    "title_original": "Pasta alla Caprese",
+    "description_it": "Pomodori a cubetti conditi con olio, sale, pepe e prezzemolo e lasciati marinare in frigo, poi uniti alla pasta con fiordilatte, basilico e parmigiano. Buona tiepida o fredda.",
+    "source": {
+      "url": "https://www.hovogliadidolce.it/pasta-alla-caprese/",
+      "platform": "website",
+      "domain": "hovogliadidolce.it",
+      "publication": "Ho Voglia di Dolce",
+      "author": "Ho Voglia di Dolce",
+      "author_key": "hovogliadidolce",
+      "verification": "search_indexed",
+      "verified_at": "2026-12-14",
+      "evidence": "Visti nei risultati di ricerca: condimento con pomodori, fiordilatte, basilico e parmigiano, pasta formato casarecce; pomodori conditi con sale, pepe, olio e prezzemolo e messi in frigo per almeno 10 minuti; indicazione che il piatto si può conservare in frigo e mangiare freddo.",
+      "missing_info": "Quantità e numero di porzioni non visti."
+    },
+    "cuisine": "italiana-regionale",
+    "region": "Campania",
+    "category": "pomodoro",
+    "tags": [
+      "vegetariana",
+      "estiva",
+      "fresca"
+    ],
+    "pasta_shape": "casarecce",
+    "pasta_alternatives": [
+      "fusilli",
+      "penne"
+    ],
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "casarecce",
+        "qty": 180,
+        "unit": "g",
+        "group": "pasta",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "pomodori maturi",
+        "qty": 300,
+        "unit": "g",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "fiordilatte",
+        "qty": 125,
+        "unit": "g",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "basilico",
+        "qty": 1,
+        "unit": "ciuffo",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "prezzemolo",
+        "qty": 1,
+        "unit": "rametto",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "Parmigiano Reggiano grattugiato",
+        "qty": 20,
+        "unit": "g",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "olio extravergine d'oliva",
+        "qty": 3,
+        "unit": "cucchiaio",
+        "group": "dispensa",
+        "essential": true,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "sale",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "pepe nero",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      }
+    ],
+    "prep_min": 8,
+    "cook_min": 11,
+    "total_min": 20,
+    "cost_rating": 2,
+    "complexity_rating": 1,
+    "steps": [
+      {
+        "text": "Porta a bollore abbondante acqua in una pentola capiente e salala.",
+        "minutes": 8,
+        "timer_min": null,
+        "technique": "boil"
+      },
+      {
+        "text": "Taglia i pomodori a cubetti e condiscili in una ciotola capiente con olio, sale, pepe e prezzemolo tritato; mettili in frigorifero per almeno 10 minuti.",
+        "minutes": 10,
+        "timer_min": 10,
+        "technique": "marinate"
+      },
+      {
+        "text": "Taglia il fiordilatte a cubetti e lascialo scolare in un colino.",
+        "minutes": 2,
+        "timer_min": null,
+        "technique": "chop"
+      },
+      {
+        "text": "Cuoci le casarecce al dente.",
+        "minutes": 11,
+        "timer_min": 11,
+        "technique": "boil"
+      },
+      {
+        "text": "Scola la pasta, versala nella ciotola dei pomodori e unisci fiordilatte, basilico spezzettato e parmigiano; mescola.",
+        "minutes": 1,
+        "timer_min": null,
+        "technique": "toss"
+      },
+      {
+        "text": "Servi subito tiepida oppure lascia raffreddare e conserva in frigo per mangiarla fredda.",
+        "minutes": 1,
+        "timer_min": null,
+        "technique": "plate"
+      }
+    ],
+    "substitutions": [
+      "Fiordilatte → mozzarella di bufala ben scolata",
+      "Casarecce → fusilli o penne"
+    ],
+    "mistakes": [
+      "Il fiordilatte non scolato rilascia acqua e annacqua il condimento",
+      "Pomodori poco maturi rendono il piatto acido e insipido"
+    ],
+    "food_safety": [
+      "Se la servi fredda, conservala in frigorifero e consumala entro un giorno"
+    ],
+    "allergens": [
+      "glutine",
+      "latte"
+    ],
+    "equipment": [
+      "pentola",
+      "ciotola capiente",
+      "colino"
+    ],
+    "pairing": {
+      "wine": {
+        "style": "Bianco campano fresco (es. Lacryma Christi del Vesuvio bianco)",
+        "why": "Freschezza e sapidità accompagnano pomodoro crudo e latticino."
+      },
+      "beer": {
+        "style": "American Wheat",
+        "why": "Leggerezza e acidità delicata che non coprono il pomodoro fresco."
+      },
+      "soft": {
+        "style": "Tè freddo alla pesca non zuccherato",
+        "why": "Note fruttate morbide accanto all'acidità del pomodoro."
+      }
+    },
+    "adapted": "Quantità e porzioni non viste: dosi per 2 stimate in modo editoriale; tempo totale stimato.",
+    "visual": {
+      "sauce": "rosso",
+      "hero": [
+        "tomato",
+        "cheese",
+        "basil"
+      ]
+    }
+  },
+  {
+    "candidate_id": "B1-26",
+    "title_it": "Pasta alla Norma con melanzane fritte e ricotta salata",
+    "title_original": "Pasta alla norma.",
+    "description_it": "Sugo di passata cotto un quarto d'ora, melanzane fritte unite in padella con la pasta e ricotta salata grattugiata sopra. È l'unico grande classico di questo gruppo, nella versione di una food writer campana.",
+    "source": {
+      "url": "https://chiaramaci.com/pasta-alla-norma-2/",
+      "platform": "website",
+      "domain": "chiaramaci.com",
+      "publication": "Chiara Maci",
+      "author": "Chiara Maci",
+      "author_key": "chiaramaci",
+      "verification": "search_indexed",
+      "verified_at": "2026-12-14",
+      "evidence": "Visti nei risultati di ricerca: melanzane fritte e passata di pomodoro, ricotta salata a finire; sugo pronto in circa 15 minuti; melanzane aggiunte in padella con la pasta.",
+      "missing_info": "Quantità, formato di pasta e porzioni non visti; aglio e basilico non confermati."
+    },
+    "cuisine": "italiana-regionale",
+    "region": "Sicilia",
+    "category": "pomodoro",
+    "tags": [
+      "vegetariana",
+      "estiva"
+    ],
+    "pasta_shape": "rigatoni",
+    "pasta_alternatives": [
+      "maccheroni",
+      "spaghetti"
+    ],
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "rigatoni",
+        "qty": 180,
+        "unit": "g",
+        "group": "pasta",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "melanzana",
+        "qty": 1,
+        "unit": "pz",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false,
+        "note": "circa 300 g"
+      },
+      {
+        "name": "passata di pomodoro",
+        "qty": 250,
+        "unit": "ml",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "ricotta salata",
+        "qty": 40,
+        "unit": "g",
+        "group": "guarnizione",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "aglio",
+        "qty": 1,
+        "unit": "spicchio",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "basilico",
+        "qty": 1,
+        "unit": "ciuffo",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "olio per friggere",
+        "qty": 200,
+        "unit": "ml",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true,
+        "note": "di semi di arachide o extravergine"
+      },
+      {
+        "name": "olio extravergine d'oliva",
+        "qty": 1,
+        "unit": "cucchiaio",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "sale",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      }
+    ],
+    "prep_min": 10,
+    "cook_min": 25,
+    "total_min": 35,
+    "cost_rating": 2,
+    "complexity_rating": 3,
+    "steps": [
+      {
+        "text": "Taglia la melanzana a cubetti e salali leggermente.",
+        "minutes": 5,
+        "timer_min": null,
+        "technique": "chop"
+      },
+      {
+        "text": "Porta a bollore abbondante acqua in una pentola capiente e salala.",
+        "minutes": 8,
+        "timer_min": null,
+        "technique": "boil"
+      },
+      {
+        "text": "Prepara il sugo: rosola l'aglio in un cucchiaio d'olio, aggiungi la passata, sala e cuoci 15 minuti con qualche foglia di basilico.",
+        "minutes": 15,
+        "timer_min": 15,
+        "technique": "simmer"
+      },
+      {
+        "text": "Nel frattempo asciuga i cubetti di melanzana e friggili in due riprese nell'olio ben caldo finché sono dorati; scolali su carta assorbente.",
+        "minutes": 10,
+        "timer_min": null,
+        "technique": "fry"
+      },
+      {
+        "text": "Cuoci la pasta al dente.",
+        "minutes": 12,
+        "timer_min": 12,
+        "technique": "boil"
+      },
+      {
+        "text": "Scola la pasta nel sugo, aggiungi le melanzane fritte e salta per un minuto.",
+        "minutes": 1,
+        "timer_min": null,
+        "technique": "toss"
+      },
+      {
+        "text": "Servi con abbondante ricotta salata grattugiata e basilico fresco.",
+        "minutes": 1,
+        "timer_min": null,
+        "technique": "plate"
+      }
+    ],
+    "substitutions": [
+      "Melanzane fritte → al forno a 220 °C con un filo d'olio, per una versione più leggera",
+      "Ricotta salata → pecorino dolce"
+    ],
+    "mistakes": [
+      "Olio non abbastanza caldo fa assorbire troppo grasso alle melanzane",
+      "Melanzane aggiunte al sugo troppo presto diventano molli"
+    ],
+    "food_safety": [
+      "Non lasciare l'olio caldo incustodito e non versarci acqua"
+    ],
+    "allergens": [
+      "glutine",
+      "latte"
+    ],
+    "equipment": [
+      "pentola",
+      "padella",
+      "padella per friggere",
+      "carta assorbente",
+      "grattugia"
+    ],
+    "pairing": {
+      "wine": {
+        "style": "Nero d'Avola giovane",
+        "why": "Frutto e morbidezza accolgono pomodoro e frittura; l'acidità sostiene la ricotta salata."
+      },
+      "beer": {
+        "style": "English Bitter",
+        "why": "Amaro moderato che pulisce l'olio della frittura."
+      },
+      "soft": {
+        "style": "Acqua frizzante con limone",
+        "why": "Sgrassa e rinfresca dopo la frittura."
+      }
+    },
+    "adapted": "Dosi per 2 stimate in modo editoriale; aglio e basilico nel sugo aggiunti secondo la tradizione; tempo totale stimato.",
+    "visual": {
+      "sauce": "rosso",
+      "hero": [
+        "eggplant",
+        "tomato",
+        "ricotta",
+        "basil"
+      ]
+    }
+  },
+  {
+    "candidate_id": "B1-27",
+    "title_it": "Spaghetti con topinambur, aglio e acciughe",
+    "title_original": "Spaghetti aglio, acciughe & topinambour",
+    "description_it": "Fettine di topinambur rosolate finché diventano tenere e dorate, con aglio e acciughe sciolte nell'olio: un sapore tra il carciofo e la nocciola, per l'inverno.",
+    "source": {
+      "url": "https://www.cavolettodibruxelles.it/2005/11/spaghetti-aglio-acciughe-topinambour",
+      "platform": "website",
+      "domain": "cavolettodibruxelles.it",
+      "publication": "Il Cavoletto di Bruxelles",
+      "author": "Sigrid Verbert",
+      "author_key": "cavolettodibruxelles",
+      "verification": "search_indexed",
+      "verified_at": "2026-12-14",
+      "evidence": "Pagina non letta (fetch bloccato) e nessun estratto del contenuto nei risultati: visti solo titolo e URL del post in un elenco di risultati di ricerca. Il titolo indica gli ingredienti principali: spaghetti, aglio, acciughe, topinambur. Post del novembre 2005.",
+      "missing_info": "Ingredienti secondari, quantità, tempi e procedimento non visti."
+    },
+    "cuisine": "italiana",
+    "category": "verdure",
+    "tags": [
+      "invernale",
+      "senza-lattosio"
+    ],
+    "pasta_shape": "spaghetti",
+    "pasta_alternatives": [
+      "linguine",
+      "spaghettoni"
+    ],
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "spaghetti",
+        "qty": 180,
+        "unit": "g",
+        "group": "pasta",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "topinambur",
+        "qty": 250,
+        "unit": "g",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "acciughe sott'olio",
+        "qty": 4,
+        "unit": "pz",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false,
+        "note": "filetti"
+      },
+      {
+        "name": "aglio",
+        "qty": 2,
+        "unit": "spicchio",
+        "group": "dispensa",
+        "essential": true,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "olio extravergine d'oliva",
+        "qty": 4,
+        "unit": "cucchiaio",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "prezzemolo",
+        "qty": 1,
+        "unit": "ciuffo",
+        "group": "guarnizione",
+        "essential": false,
+        "optional": true,
+        "pantry": false
+      },
+      {
+        "name": "sale",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "pepe nero",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      }
+    ],
+    "prep_min": 8,
+    "cook_min": 15,
+    "total_min": 25,
+    "cost_rating": 2,
+    "complexity_rating": 2,
+    "steps": [
+      {
+        "text": "Porta a bollore abbondante acqua in una pentola capiente e salala.",
+        "minutes": 8,
+        "timer_min": null,
+        "technique": "boil"
+      },
+      {
+        "text": "Spazzola bene i topinambur sotto l'acqua (o pelali) e tagliali a fettine di 2-3 mm.",
+        "minutes": 6,
+        "timer_min": null,
+        "technique": "chop"
+      },
+      {
+        "text": "Rosola le fettine in padella con 3 cucchiai d'olio a fuoco medio per 8-10 minuti, girandole, finché sono tenere e dorate ai bordi; sala poco.",
+        "minutes": 10,
+        "timer_min": 10,
+        "technique": "saute"
+      },
+      {
+        "text": "Intanto cuoci gli spaghetti al dente.",
+        "minutes": 10,
+        "timer_min": 10,
+        "technique": "boil"
+      },
+      {
+        "text": "Sposta i topinambur ai lati, metti al centro della padella l'olio rimasto con l'aglio affettato e le acciughe e scioglile a fuoco dolce.",
+        "minutes": 2,
+        "timer_min": null,
+        "technique": "saute"
+      },
+      {
+        "text": "Scola la pasta nella padella con un mestolino d'acqua di cottura e salta un minuto; completa con pepe e, se ti piace, prezzemolo tritato.",
+        "minutes": 1,
+        "timer_min": null,
+        "technique": "toss"
+      }
+    ],
+    "substitutions": [
+      "Topinambur → patate novelle o carciofi",
+      "Acciughe → capperi dissalati per una versione vegana"
+    ],
+    "mistakes": [
+      "Fette troppo spesse restano crude al centro",
+      "I topinambur tagliati anneriscono: cuocili subito o tienili in acqua e limone"
+    ],
+    "food_safety": [],
+    "allergens": [
+      "glutine",
+      "pesce"
+    ],
+    "equipment": [
+      "pentola",
+      "padella larga"
+    ],
+    "pairing": {
+      "wine": {
+        "style": "Riesling secco",
+        "why": "Acidità e note minerali sostengono la dolcezza nocciolata del topinambur e il sale dell'acciuga."
+      },
+      "beer": {
+        "style": "Altbier",
+        "why": "Il malto tostato richiama il sapore di nocciola del topinambur."
+      },
+      "soft": {
+        "style": "Acqua frizzante con scorza di limone",
+        "why": "Alleggerisce l'olio e la sapidità."
+      }
+    },
+    "adapted": "Visti solo titolo e URL: ingredienti principali ricavati dal titolo; dosi, prezzemolo facoltativo e procedimento ricostruiti interamente con giudizio editoriale.",
+    "visual": {
+      "sauce": "olio",
+      "hero": [
+        "anchovy",
+        "garlic",
+        "herbs"
+      ]
+    }
+  },
+  {
+    "candidate_id": "B1-28",
+    "title_it": "Spaghetti alla poverella con uova fritte e pecorino",
+    "title_original": "ricetta spaghetti alla poverella",
+    "description_it": "Spaghetti saltati nell'olio in cui si sono fritte le uova, con pecorino e molto pepe; l'uovo al tegamino va sopra e il tuorlo diventa la salsa. Un piatto povero del Sud con ingredienti di dispensa.",
+    "source": {
+      "url": "https://blog.giallozafferano.it/renatabriano/ricetta-spaghetti-alla-poverella/",
+      "platform": "website",
+      "domain": "blog.giallozafferano.it",
+      "publication": "Blog di Renata Briano su GialloZafferano",
+      "author": "Renata Briano",
+      "author_key": "renatabriano",
+      "verification": "search_indexed",
+      "verified_at": "2026-12-14",
+      "evidence": "Pagina non letta (fetch bloccato) e nessun estratto del contenuto nei risultati: visti solo titolo e URL del post in un elenco di risultati di ricerca. Il titolo identifica il piatto tradizionale (spaghetti con uova fritte).",
+      "missing_info": "Ingredienti, quantità, tempi e procedimento della fonte non visti; autore dedotto dal nome del blog."
+    },
+    "cuisine": "italiana-regionale",
+    "region": "Campania",
+    "category": "salvacena",
+    "tags": [
+      "dispensa",
+      "veloce",
+      "vegetariana"
+    ],
+    "pasta_shape": "spaghetti",
+    "pasta_alternatives": [
+      "spaghettoni",
+      "linguine"
+    ],
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "spaghetti",
+        "qty": 180,
+        "unit": "g",
+        "group": "pasta",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "uova freschissime",
+        "qty": 2,
+        "unit": "pz",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "pecorino romano grattugiato",
+        "qty": 30,
+        "unit": "g",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "olio extravergine d'oliva",
+        "qty": 3,
+        "unit": "cucchiaio",
+        "group": "dispensa",
+        "essential": true,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "pepe nero",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "essential": true,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "sale",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      }
+    ],
+    "prep_min": 2,
+    "cook_min": 12,
+    "total_min": 18,
+    "cost_rating": 1,
+    "complexity_rating": 2,
+    "steps": [
+      {
+        "text": "Porta a bollore abbondante acqua in una pentola capiente e salala.",
+        "minutes": 8,
+        "timer_min": null,
+        "technique": "boil"
+      },
+      {
+        "text": "Cuoci gli spaghetti al dente.",
+        "minutes": 10,
+        "timer_min": 10,
+        "technique": "boil"
+      },
+      {
+        "text": "Quattro minuti prima che la pasta sia pronta scalda l'olio in una padella ampia e friggi le uova all'occhio di bue finché l'albume è cotto e croccante ai bordi ma il tuorlo resta morbido; sala.",
+        "minutes": 4,
+        "timer_min": null,
+        "technique": "fry"
+      },
+      {
+        "text": "Togli le uova e tienile da parte; scola gli spaghetti nella stessa padella con un goccio d'acqua di cottura e saltali con metà del pecorino.",
+        "minutes": 1,
+        "timer_min": null,
+        "technique": "toss"
+      },
+      {
+        "text": "Impiatta, adagia un uovo su ogni porzione, completa con il pecorino rimasto e molto pepe; rompi il tuorlo e mescola a tavola.",
+        "minutes": 1,
+        "timer_min": null,
+        "technique": "plate"
+      }
+    ],
+    "substitutions": [
+      "Pecorino → Parmigiano",
+      "Aggiungi pangrattato tostato per una nota croccante"
+    ],
+    "mistakes": [
+      "Un uovo cotto troppo perde il tuorlo cremoso che fa da salsa",
+      "Olio poco caldo non rende croccante l'albume"
+    ],
+    "food_safety": [
+      "Il tuorlo resta poco cotto: usa uova freschissime e conservate in frigorifero; sconsigliato in gravidanza, a bambini piccoli e persone fragili"
+    ],
+    "allergens": [
+      "glutine",
+      "uova",
+      "latte"
+    ],
+    "equipment": [
+      "pentola",
+      "padella ampia"
+    ],
+    "pairing": {
+      "wine": {
+        "style": "Grechetto",
+        "why": "Corpo medio e finale amarognolo bilanciano la grassezza del tuorlo."
+      },
+      "beer": {
+        "style": "Dortmunder Export",
+        "why": "Corpo pieno e amaro moderato sostengono uovo e pecorino."
+      },
+      "soft": {
+        "style": "Acqua frizzante con limone",
+        "why": "Pulisce il palato dal tuorlo e dal formaggio."
+      }
+    },
+    "adapted": "Visto solo il titolo: ricetta ricostruita sulla versione tradizionale del piatto con giudizio editoriale; dosi e tempi stimati.",
+    "visual": {
+      "sauce": "giallo",
+      "hero": [
+        "egg",
+        "cheese",
+        "black-pepper"
+      ]
+    }
+  },
+  {
+    "candidate_id": "B1-29",
+    "title_it": "Spaghetti con peperoni cruschi, aglio e mollica fritta",
+    "title_original": "pasta con peperone crusco",
+    "description_it": "Peperoni secchi lucani fritti per pochi secondi finché si gonfiano e scrocchiano, sbriciolati sulla pasta saltata nel loro olio rosso; la mollica tostata aggiunge altra croccantezza.",
+    "source": {
+      "url": "https://blog.giallozafferano.it/cuordiricetta/pasta-con-peperone-crusco/",
+      "platform": "website",
+      "domain": "blog.giallozafferano.it",
+      "publication": "Cuor di Ricetta (blog su GialloZafferano)",
+      "author": "Cuor di Ricetta",
+      "author_key": "cuordiricetta",
+      "verification": "search_indexed",
+      "verified_at": "2026-12-14",
+      "evidence": "Pagina non letta (fetch bloccato) e nessun estratto del contenuto nei risultati: visti solo titolo e URL del post in un elenco di risultati di ricerca. Il titolo identifica il piatto tradizionale lucano con peperoni cruschi.",
+      "missing_info": "Ingredienti, quantità, formato di pasta, tempi e procedimento della fonte non visti."
+    },
+    "cuisine": "italiana-regionale",
+    "region": "Basilicata",
+    "category": "croccanti",
+    "tags": [
+      "croccante",
+      "dispensa",
+      "vegana",
+      "senza-lattosio"
+    ],
+    "pasta_shape": "spaghetti",
+    "pasta_alternatives": [
+      "fusilli",
+      "linguine"
+    ],
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "spaghetti",
+        "qty": 180,
+        "unit": "g",
+        "group": "pasta",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "peperoni cruschi",
+        "qty": 4,
+        "unit": "pz",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "aglio",
+        "qty": 1,
+        "unit": "spicchio",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "mollica di pane raffermo",
+        "qty": 40,
+        "unit": "g",
+        "group": "guarnizione",
+        "essential": false,
+        "optional": true,
+        "pantry": false,
+        "note": "aggiunta tradizionale, non confermata dalla fonte"
+      },
+      {
+        "name": "olio extravergine d'oliva",
+        "qty": 5,
+        "unit": "cucchiaio",
+        "group": "dispensa",
+        "essential": true,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "sale",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      }
+    ],
+    "prep_min": 6,
+    "cook_min": 10,
+    "total_min": 20,
+    "cost_rating": 2,
+    "complexity_rating": 2,
+    "steps": [
+      {
+        "text": "Porta a bollore abbondante acqua in una pentola capiente e salala.",
+        "minutes": 8,
+        "timer_min": null,
+        "technique": "boil"
+      },
+      {
+        "text": "Elimina picciolo e semi dai peperoni cruschi e spezzali in grandi pezzi.",
+        "minutes": 3,
+        "timer_min": null,
+        "technique": "chop"
+      },
+      {
+        "text": "Tosta la mollica sbriciolata in padella con un cucchiaio d'olio finché è dorata e mettila da parte.",
+        "minutes": 3,
+        "timer_min": null,
+        "technique": "toast"
+      },
+      {
+        "text": "Cuoci gli spaghetti al dente.",
+        "minutes": 10,
+        "timer_min": 10,
+        "technique": "boil"
+      },
+      {
+        "text": "Scalda il resto dell'olio con l'aglio schiacciato; immergi i peperoni per pochi secondi, finché si gonfiano e diventano croccanti, e scolali su carta. Togli l'aglio e tieni l'olio.",
+        "minutes": 2,
+        "timer_min": null,
+        "technique": "fry"
+      },
+      {
+        "text": "Scola gli spaghetti e saltali nell'olio rosso dei peperoni con un goccio d'acqua di cottura.",
+        "minutes": 1,
+        "timer_min": null,
+        "technique": "toss"
+      },
+      {
+        "text": "Servi con i peperoni sbriciolati sopra e la mollica tostata.",
+        "minutes": 1,
+        "timer_min": null,
+        "technique": "plate"
+      }
+    ],
+    "substitutions": [
+      "Peperoni cruschi → peperoni secchi dolci con un pizzico di paprika dolce nell'olio a fuoco spento (meno croccanti)",
+      "Aggiungi pecorino o cacioricotta grattugiati per una versione più ricca"
+    ],
+    "mistakes": [
+      "Lasciati nell'olio più di qualche secondo, i cruschi bruciano e diventano amari",
+      "Olio troppo caldo scurisce l'aglio"
+    ],
+    "food_safety": [],
+    "allergens": [
+      "glutine"
+    ],
+    "equipment": [
+      "pentola",
+      "2 padelle",
+      "carta assorbente"
+    ],
+    "pairing": {
+      "wine": {
+        "style": "Aglianico del Vulture giovane",
+        "why": "Frutto e tannino vivace reggono il gusto dolce e tostato del peperone essiccato."
+      },
+      "beer": {
+        "style": "Rauchbier",
+        "why": "Le leggere note affumicate richiamano il peperone crusco."
+      },
+      "soft": {
+        "style": "Acqua frizzante con una fetta d'arancia",
+        "why": "Una nota fresca e dolce accanto al tostato."
+      }
+    },
+    "adapted": "Visto solo il titolo: ricetta ricostruita sulla versione tradizionale lucana con giudizio editoriale; mollica indicata come facoltativa; dosi e tempi stimati.",
+    "visual": {
+      "sauce": "olio",
+      "hero": [
+        "bell-pepper",
+        "breadcrumb",
+        "garlic"
+      ]
+    }
   }
 ]

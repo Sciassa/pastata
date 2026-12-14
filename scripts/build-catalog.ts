@@ -92,6 +92,7 @@ type Raw = z.infer<typeof RawRecipe>;
 
 interface Curation {
   exclude: Array<{ candidate_id: string; reason: string }>;
+  titleOnly?: string[];
   notes?: Record<string, string>;
 }
 
@@ -116,7 +117,7 @@ const ALLERGEN_RULES: Array<[RegExp, (typeof ALLERGENS)[number]]> = [
   [/\b(?:vino|aceto|mirin|sake)\b/, 'solfiti'],
 ];
 
-function mapRaw(r: Raw, issues: Issue[]): Omit<Recipe, 'id' | 'slug' | 'number'> {
+function mapRaw(r: Raw, issues: Issue[], titleOnly: boolean): Omit<Recipe, 'id' | 'slug' | 'number'> {
   const fix = (message: string) => issues.push({ candidate: r.candidate_id, level: 'fixed', message });
   const warn = (message: string) => issues.push({ candidate: r.candidate_id, level: 'warning', message });
 
@@ -211,6 +212,7 @@ function mapRaw(r: Raw, issues: Issue[]): Omit<Recipe, 'id' | 'slug' | 'number'>
       author: r.source.author,
       authorKey: slugify(r.source.author_key, 60),
       verification: r.source.verification,
+      contentBasis: titleOnly ? 'title' : r.source.verification === 'fetched' ? 'page' : 'snippet',
       verifiedAt: r.source.verified_at,
       evidence: r.source.evidence,
       ...(r.source.missing_info ? { missingInfo: r.source.missing_info } : {}),
@@ -275,7 +277,7 @@ function build(): void {
         rejected.push({ candidate: raw.candidate_id, file, reason: 'fonte non accessibile' });
         continue;
       }
-      const rec = mapRaw(raw, issues);
+      const rec = mapRaw(raw, issues, (curation.titleOnly ?? []).includes(raw.candidate_id));
       const id = `${slugify(rec.title, 48)}-${shortHash(rec.source.url, 4)}`;
       accepted.push({ raw, rec, id });
     }
@@ -318,9 +320,9 @@ function build(): void {
   writeFileSync(join(DATA, 'recipes.json'), JSON.stringify(catalog, null, 1) + '\n');
   writeFileSync(join(DATA, 'numbering.json'), JSON.stringify(numbering, null, 1) + '\n');
 
-  const header = ['number', 'id', 'title', 'url', 'platform', 'domain', 'publication', 'author', 'author_key', 'verification', 'verified_at', 'evidence', 'missing_info', 'estimated'];
+  const header = ['number', 'id', 'title', 'url', 'platform', 'domain', 'publication', 'author', 'author_key', 'verification', 'content_basis', 'verified_at', 'evidence', 'missing_info', 'estimated'];
   const rows = recipes.map((r) =>
-    [r.number, r.id, r.title, r.source.url, r.source.platform, r.source.domain, r.source.publication, r.source.author, r.source.authorKey, r.source.verification, r.source.verifiedAt, r.source.evidence, r.source.missingInfo ?? '', r.editorial.estimated].map(csvCell).join(','),
+    [r.number, r.id, r.title, r.source.url, r.source.platform, r.source.domain, r.source.publication, r.source.author, r.source.authorKey, r.source.verification, r.source.contentBasis, r.source.verifiedAt, r.source.evidence, r.source.missingInfo ?? '', r.editorial.estimated].map(csvCell).join(','),
   );
   writeFileSync(join(DATA, 'sources.csv'), [header.join(','), ...rows].join('\n') + '\n');
 

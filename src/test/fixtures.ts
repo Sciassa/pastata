@@ -45,6 +45,7 @@ export function makeRecipe(over: Partial<Recipe> = {}): Recipe {
       author: 'Autore',
       authorKey: 'autore',
       verification: 'fetched',
+      contentBasis: 'page',
       verifiedAt: '2026-12-14',
       evidence: 'test',
     },

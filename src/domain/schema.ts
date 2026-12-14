@@ -93,6 +93,8 @@ export const SourceSchema = z.object({
   author: text(120),
   authorKey: z.string().regex(/^[a-z0-9-]+$/),
   verification: z.enum(['fetched', 'search_indexed', 'not_accessible', 'owner']),
+  /** Su cosa si basa il contenuto: pagina letta, estratti con ingredienti, solo titolo (ricostruzione editoriale). */
+  contentBasis: z.enum(['page', 'snippet', 'title', 'owner']),
   verifiedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   evidence: z.string().max(800),
   missingInfo: z.string().max(600).optional(),

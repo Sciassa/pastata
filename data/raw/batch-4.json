@@ -3178,7 +3178,7 @@
   "servings": 2,
   "ingredients": [
    {
-    "name": "fettuccine secche",
+    "name": "fettuccine secche di semola (senza uova)",
     "qty": 180,
     "unit": "g",
     "group": "pasta",
@@ -4463,6 +4463,2148 @@
     "butter",
     "cheese",
     "black-pepper"
+   ]
+  }
+ },
+ {
+  "candidate_id": "B4-21",
+  "title_it": "Orzo greco cremoso con spinaci, feta, aneto e limone",
+  "title_original": "Orzo with Spinach and Feta (Warm Dish or Cold Salad)",
+  "description_it": "Orzo tostato e cotto nel brodo come un risotto rapido, poi mantecato con spinaci novelli, feta, aneto e limone. Si mangia caldo o a temperatura ambiente.",
+  "source": {
+   "url": "https://thegreekfoodie.com/orzo-with-spinach-and-feta/",
+   "platform": "website",
+   "domain": "thegreekfoodie.com",
+   "publication": "The Greek Foodie",
+   "author": "The Greek Foodie",
+   "author_key": "the-greek-foodie",
+   "verification": "search_indexed",
+   "verified_at": "2026-12-14",
+   "evidence": "Snippet della scheda: 5 min preparazione, 20 min cottura, 3 porzioni, cucina greca; 2 cucchiai olio extravergine, 4 cipollotti, 2 spicchi d'aglio, 3 oz spinaci novelli; la pagina cita aneto, limone e feta a blocco, servito con spicchi di limone.",
+   "missing_info": "Dosi di orzo, brodo, feta, aneto e limone non visibili (lista troncata)."
+  },
+  "cuisine": "greca",
+  "category": "verdure",
+  "tags": [
+   "vegetariana",
+   "fresca",
+   "one-pot"
+  ],
+  "pasta_shape": "orzo",
+  "pasta_alternatives": [
+   "ditalini"
+  ],
+  "servings": 2,
+  "ingredients": [
+   {
+    "name": "orzo (pasta a forma di riso)",
+    "qty": 160,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "spinaci novelli",
+    "qty": 80,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "feta",
+    "qty": 80,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "aneto fresco",
+    "qty": 1,
+    "unit": "ciuffo",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "limone non trattato",
+    "qty": 0.5,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false,
+    "note": "scorza e succo"
+   },
+   {
+    "name": "cipollotti",
+    "qty": 3,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "aglio",
+    "qty": 1,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "brodo vegetale caldo",
+    "qty": 450,
+    "unit": "ml",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "qty": 1.5,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "pepe nero",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   }
+  ],
+  "prep_min": 5,
+  "cook_min": 18,
+  "total_min": 24,
+  "cost_rating": 2,
+  "complexity_rating": 2,
+  "steps": [
+   {
+    "text": "Scalda il brodo; affetta i cipollotti, trita aglio e aneto.",
+    "minutes": 5,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "In una casseruola appassisci i cipollotti nell'olio, aggiungi l'aglio e poi l'orzo, tostandolo un paio di minuti finché profuma.",
+    "minutes": 4,
+    "timer_min": null,
+    "technique": "toast"
+   },
+   {
+    "text": "Versa il brodo poco alla volta e cuoci mescolando spesso come un risotto, finché l'orzo è al dente e cremoso.",
+    "minutes": 11,
+    "timer_min": 11,
+    "technique": "simmer"
+   },
+   {
+    "text": "Spegni, aggiungi gli spinaci e mescola finché appassiscono con il calore.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "mix"
+   },
+   {
+    "text": "Unisci metà della feta sbriciolata, l'aneto, scorza e succo di limone e pepe; manteca.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "emulsify"
+   },
+   {
+    "text": "Servi con la feta rimasta sopra e uno spicchio di limone.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "substitutions": [
+   "Aneto → menta e prezzemolo",
+   "Brodo vegetale → acqua salata con un filo d'olio in più",
+   "Spinaci novelli → bietina tagliata fine"
+  ],
+  "mistakes": [
+   "Orzo lasciato senza mescolare: si attacca al fondo",
+   "Salare prima di aggiungere la feta: rischi di eccedere"
+  ],
+  "food_safety": [],
+  "allergens": [
+   "glutine",
+   "latte",
+   "sedano"
+  ],
+  "equipment": [
+   "casseruola",
+   "pentolino per il brodo"
+  ],
+  "pairing": {
+   "wine": {
+    "style": "Moschofilero o Gavi",
+    "why": "Profumato e teso, accompagna aneto e limone e taglia la sapidità della feta."
+   },
+   "beer": {
+    "style": "Lager greca chiara o Helles",
+    "why": "Leggera e pulita, lascia spazio alle erbe."
+   },
+   "soft": {
+    "style": "Limonata alla menta poco zuccherata",
+    "why": "Rinforza le note fresche del piatto."
+   }
+  },
+  "adapted": "Dosi scalate da 3 a 2 porzioni e stimate per orzo, brodo, feta e aneto (non visibili); tempo totale stimato. Allergene sedano indicato per il brodo industriale.",
+  "visual": {
+   "sauce": "crema",
+   "hero": [
+    "greens",
+    "cheese",
+    "lemon",
+    "herbs"
+   ]
+  }
+ },
+ {
+  "candidate_id": "B4-22",
+  "title_it": "Spaghetti ai gamberi alla portoghese con burro, limone e prezzemolo",
+  "title_original": "15-Minute Shrimp Spaghetti",
+  "description_it": "Gamberi rosolati rapidamente con burro e aglio, poi saltati con gli spaghetti, succo di limone, prezzemolo e un velo di formaggio grattugiato. Una cena di mare veloce anche con gamberi surgelati.",
+  "source": {
+   "url": "https://www.foodfromportugal.com/recipes/spaghetti-shrimps-seafood-delights/",
+   "platform": "website",
+   "domain": "foodfromportugal.com",
+   "publication": "Food From Portugal",
+   "author": "Food From Portugal",
+   "author_key": "food-from-portugal",
+   "verification": "search_indexed",
+   "verified_at": "2026-12-14",
+   "evidence": "Snippet della scheda: 4 porzioni, 350 g gamberi sgusciati, 200 g spaghetti, ½ cucchiaio burro, 1 cucchiaino aglio in polvere, prezzemolo, succo di limone, parmigiano grattugiato; scheda con 10 min preparazione e 35 cottura (50 totali) nonostante il titolo da 15 minuti.",
+   "missing_info": "Passaggi dettagliati non visibili; tempi della scheda incoerenti col titolo."
+  },
+  "cuisine": "internazionale",
+  "region": "Portogallo",
+  "category": "mare",
+  "tags": [
+   "veloce"
+  ],
+  "pasta_shape": "spaghetti",
+  "pasta_alternatives": [
+   "linguine"
+  ],
+  "servings": 2,
+  "ingredients": [
+   {
+    "name": "spaghetti",
+    "qty": 170,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "gamberi sgusciati (anche surgelati)",
+    "qty": 220,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "burro",
+    "qty": 15,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "aglio",
+    "qty": 2,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "note": "o 1 cucchiaino di aglio in polvere come nella fonte"
+   },
+   {
+    "name": "succo di limone",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "prezzemolo",
+    "qty": 1,
+    "unit": "ciuffo",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "parmigiano grattugiato",
+    "qty": 20,
+    "unit": "g",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": true,
+    "pantry": true
+   },
+   {
+    "name": "peperoncino",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "essential": false,
+    "optional": true,
+    "pantry": true
+   },
+   {
+    "name": "sale e pepe",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   }
+  ],
+  "prep_min": 5,
+  "cook_min": 13,
+  "total_min": 20,
+  "cost_rating": 3,
+  "complexity_rating": 2,
+  "steps": [
+   {
+    "text": "Porta a bollore l'acqua salata; asciuga bene i gamberi (se surgelati, scongelali prima in frigo o sotto acqua fredda) e trita prezzemolo e aglio.",
+    "minutes": 8,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "Cuoci gli spaghetti al dente, conservando un mestolo di acqua di cottura.",
+    "minutes": 9,
+    "timer_min": 9,
+    "technique": "boil"
+   },
+   {
+    "text": "A 3 minuti dalla fine scalda olio e burro in padella, aggiungi l'aglio e subito dopo i gamberi; rosolali a fuoco vivo un minuto per lato, salando e pepando.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Unisci gli spaghetti con un po' di acqua di cottura e il succo di limone; salta finché il fondo diventa una salsina lucida.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "Spegni, aggiungi prezzemolo e, se ti piace, il formaggio; servi subito.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "substitutions": [
+   "Gamberi → mazzancolle o calamari ad anelli",
+   "Parmigiano → omesso, secondo la regola italiana del pesce",
+   "Succo di limone → vino bianco sfumato più scorza di limone"
+  ],
+  "mistakes": [
+   "Gamberi bagnati in padella: bollono e diventano gommosi",
+   "Cuocere troppo i gamberi: bastano 2 minuti in tutto"
+  ],
+  "food_safety": [
+   "Scongela i gamberi in frigorifero o sotto acqua fredda corrente, mai a temperatura ambiente"
+  ],
+  "allergens": [
+   "glutine",
+   "crostacei",
+   "latte"
+  ],
+  "equipment": [
+   "pentola",
+   "padella"
+  ],
+  "pairing": {
+   "wine": {
+    "style": "Vinho Verde",
+    "why": "Acidità vivace e leggera frizzantezza accompagnano gamberi e limone."
+   },
+   "beer": {
+    "style": "Pilsner",
+    "why": "Pulita e luppolata, sgrassa il burro senza coprire il sapore dolce dei gamberi."
+   },
+   "soft": {
+    "style": "Acqua frizzante con limone e foglie di prezzemolo",
+    "why": "Riprende gli aromi del piatto e rinfresca."
+   }
+  },
+  "adapted": "Dosi scalate da 4 a 2 persone con pasta aumentata a 170 g; aglio fresco proposto in alternativa all'aglio in polvere; tempo totale ricalcolato in modo realistico (la scheda della fonte indica 50 minuti).",
+  "visual": {
+   "sauce": "olio",
+   "hero": [
+    "shrimp",
+    "lemon",
+    "parsley",
+    "butter"
+   ]
+  }
+ },
+ {
+  "candidate_id": "B4-23",
+  "title_it": "Rigatoni cremosi al gochujang con burro e parmigiano",
+  "title_original": "Creamy Gochujang Pasta",
+  "description_it": "Aglio e peperoncino fresco ammorbiditi nel burro, gochujang e gochugaru tostati, poi panna e parmigiano: una crema rosso-arancio piccante e rotonda.",
+  "source": {
+   "url": "https://www.chilipeppermadness.com/recipes/gochujang-pasta/",
+   "platform": "website",
+   "domain": "chilipeppermadness.com",
+   "publication": "Chili Pepper Madness",
+   "author": "Mike Hultquist",
+   "author_key": "chili-pepper-madness",
+   "verification": "search_indexed",
+   "verified_at": "2026-12-14",
+   "evidence": "Snippet della pagina e della versione stampabile: 16 oz pasta, 3 cucchiai burro (o olio), 1-2 peperoncini freschi facoltativi, 5-6 spicchi d'aglio, 3 cucchiai gochujang, 1 tsp gochugaru, 1 cup panna, parmigiano e acqua di cottura; alternative più leggere con latte o latte di cocco.",
+   "missing_info": "Quantità di parmigiano e tempi non visibili; formato di pasta non specificato negli snippet."
+  },
+  "cuisine": "fusion",
+  "category": "cremose",
+  "tags": [
+   "piccante",
+   "veloce",
+   "vegetariana"
+  ],
+  "pasta_shape": "rigatoni",
+  "pasta_alternatives": [
+   "spaghetti",
+   "mezze-maniche"
+  ],
+  "servings": 2,
+  "ingredients": [
+   {
+    "name": "rigatoni",
+    "qty": 180,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "gochujang",
+    "qty": 1.5,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "gochugaru (peperoncino coreano in fiocchi)",
+    "qty": 0.5,
+    "unit": "cucchiaino",
+    "group": "condimento",
+    "essential": false,
+    "optional": true,
+    "pantry": false,
+    "note": "o paprika affumicata con un pizzico di peperoncino"
+   },
+   {
+    "name": "panna fresca",
+    "qty": 120,
+    "unit": "ml",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "burro",
+    "qty": 20,
+    "unit": "g",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "aglio",
+    "qty": 3,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "peperoncino fresco",
+    "qty": 1,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": false,
+    "optional": true,
+    "pantry": false
+   },
+   {
+    "name": "parmigiano grattugiato",
+    "qty": 30,
+    "unit": "g",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "cipollotto",
+    "qty": 1,
+    "unit": "pz",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": true,
+    "pantry": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   }
+  ],
+  "prep_min": 5,
+  "cook_min": 13,
+  "total_min": 20,
+  "cost_rating": 2,
+  "complexity_rating": 2,
+  "steps": [
+   {
+    "text": "Porta a bollore l'acqua salata; trita aglio e peperoncino.",
+    "minutes": 8,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "Cuoci i rigatoni al dente e conserva un mestolo di acqua di cottura.",
+    "minutes": 12,
+    "timer_min": 12,
+    "technique": "boil"
+   },
+   {
+    "text": "Nel frattempo sciogli il burro a fuoco medio e ammorbidisci aglio e peperoncino senza farli dorare.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Aggiungi gochujang e gochugaru e mescola un minuto, finché la pasta di peperoncino si scioglie nel burro.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "toast"
+   },
+   {
+    "text": "Versa la panna, porta a leggero bollore e lascia addensare un paio di minuti.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "simmer"
+   },
+   {
+    "text": "Unisci la pasta, il parmigiano e qualche cucchiaio di acqua di cottura; manteca finché la crema avvolge i rigatoni. Servi con cipollotto.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "emulsify"
+   }
+  ],
+  "substitutions": [
+   "Panna → latte intero (salsa più leggera) o latte di cocco",
+   "Gochugaru → paprika affumicata + peperoncino",
+   "Burro → olio extravergine"
+  ],
+  "mistakes": [
+   "Troppo gochujang: copre tutto ed è salato, meglio aggiungerne alla fine",
+   "Parmigiano sul fuoco alto: forma grumi"
+  ],
+  "food_safety": [],
+  "allergens": [
+   "glutine",
+   "latte",
+   "soia"
+  ],
+  "equipment": [
+   "pentola",
+   "padella"
+  ],
+  "pairing": {
+   "wine": {
+    "style": "Gewürztraminer o Riesling con un filo di residuo zuccherino",
+    "why": "La morbidezza zuccherina attenua il piccante, l'acidità taglia la panna."
+   },
+   "beer": {
+    "style": "Milk stout o porter morbida",
+    "why": "Note tostate e corpo cremoso smorzano il fuoco del gochujang."
+   },
+   "soft": {
+    "style": "Latte di riso freddo o lassi",
+    "why": "Le bevande lattee calmano il piccante meglio dell'acqua."
+   }
+  },
+  "adapted": "Dosi scalate da 16 oz di pasta (4 porzioni) a 180 g; formato rigatoni scelto editorialmente; parmigiano e tempi stimati.",
+  "visual": {
+   "sauce": "arancio",
+   "hero": [
+    "chili",
+    "cream",
+    "garlic",
+    "cheese"
+   ]
+  }
+ },
+ {
+  "candidate_id": "B4-24",
+  "title_it": "Spaghetti con bolognese vegana di lenticchie rosse e noci",
+  "title_original": "10-Ingredient Vegan Red Lentil Bolognese",
+  "description_it": "Un ragù vegetale veloce: lenticchie rosse e noci tritate cotte con soffritto, concentrato, pomodoro e un filo di balsamico. Corposo e proteico, pronto in meno di tre quarti d'ora.",
+  "source": {
+   "url": "https://rainbowplantlife.com/10-ingredient-vegan-red-lentil-bolognese/",
+   "platform": "website",
+   "domain": "rainbowplantlife.com",
+   "publication": "Rainbow Plant Life",
+   "author": "Nisha Vora",
+   "author_key": "rainbow-plant-life",
+   "verification": "search_indexed",
+   "verified_at": "2026-12-14",
+   "evidence": "Snippet della pagina: lenticchie rosse e noci come base 'carnosa', concentrato di pomodoro in tubetto, pomodori frantumati in scatola, brodo vegetale, aceto balsamico, vino rosso facoltativo, cipolla, aglio, erbe, olio; 10 min di preparazione, pronta in meno di un'ora; ammollo delle lenticchie di 30 minuti; pomodori aggiunti dopo 20 minuti di sobbollitura.",
+   "missing_info": "Quantità e numero di porzioni non visibili."
+  },
+  "cuisine": "internazionale",
+  "category": "pomodoro",
+  "tags": [
+   "vegana",
+   "senza-lattosio",
+   "invernale",
+   "dispensa"
+  ],
+  "pasta_shape": "spaghetti",
+  "pasta_alternatives": [
+   "rigatoni",
+   "tagliatelle"
+  ],
+  "servings": 2,
+  "ingredients": [
+   {
+    "name": "spaghetti",
+    "qty": 180,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "lenticchie rosse decorticate",
+    "qty": 60,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": true,
+    "note": "sciacquate"
+   },
+   {
+    "name": "gherigli di noce",
+    "qty": 30,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "note": "tritati fini"
+   },
+   {
+    "name": "pomodori pelati o polpa",
+    "qty": 200,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "concentrato di pomodoro",
+    "qty": 1.5,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "brodo vegetale",
+    "qty": 350,
+    "unit": "ml",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "cipolla",
+    "qty": 0.5,
+    "unit": "pz",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "aglio",
+    "qty": 2,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "origano e timo secchi",
+    "qty": 0.5,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "aceto balsamico",
+    "qty": 1,
+    "unit": "cucchiaino",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "vino rosso",
+    "qty": 50,
+    "unit": "ml",
+    "group": "condimento",
+    "essential": false,
+    "optional": true,
+    "pantry": false
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "sale e pepe",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   }
+  ],
+  "prep_min": 8,
+  "cook_min": 32,
+  "total_min": 40,
+  "cost_rating": 2,
+  "complexity_rating": 2,
+  "steps": [
+   {
+    "text": "Sciacqua le lenticchie finché l'acqua è limpida; trita finemente cipolla, aglio e noci.",
+    "minutes": 6,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "In una casseruola rosola la cipolla nell'olio finché è morbida e dorata, poi aggiungi aglio ed erbe secche.",
+    "minutes": 6,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Unisci il concentrato e tostalo un minuto; sfuma con il vino rosso, se lo usi, e fallo evaporare.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toast"
+   },
+   {
+    "text": "Aggiungi lenticchie, noci e brodo, porta a bollore e fai sobbollire vivacemente mescolando di tanto in tanto.",
+    "minutes": 12,
+    "timer_min": 12,
+    "technique": "simmer"
+   },
+   {
+    "text": "Unisci i pomodori schiacciati e continua finché le lenticchie sono sfatte e il ragù è denso; metti intanto l'acqua della pasta sul fuoco.",
+    "minutes": 10,
+    "timer_min": 10,
+    "technique": "simmer"
+   },
+   {
+    "text": "Cuoci gli spaghetti al dente in acqua salata, conservando un po' di acqua di cottura.",
+    "minutes": 10,
+    "timer_min": 10,
+    "technique": "boil"
+   },
+   {
+    "text": "Completa il ragù con balsamico, sale e pepe, unisci la pasta con un goccio d'acqua di cottura e mescola bene.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "substitutions": [
+   "Lenticchie rosse → lenticchie verdi (5-10 minuti in più di cottura)",
+   "Noci → nocciole o semi di girasole per chi è allergico alle noci",
+   "Vino rosso → altro brodo"
+  ],
+  "mistakes": [
+   "Fuoco troppo basso: le lenticchie restano dure",
+   "Ragù troppo asciutto: le lenticchie assorbono molto, aggiungi brodo se serve"
+  ],
+  "food_safety": [],
+  "allergens": [
+   "glutine",
+   "frutta-a-guscio",
+   "sedano",
+   "solfiti"
+  ],
+  "equipment": [
+   "casseruola",
+   "pentola"
+  ],
+  "pairing": {
+   "wine": {
+    "style": "Sangiovese giovane",
+    "why": "Acidità e tannino moderato reggono pomodoro e lenticchie come con un ragù classico."
+   },
+   "beer": {
+    "style": "Red ale",
+    "why": "Le note caramellate e terrose accompagnano noci e concentrato tostato."
+   },
+   "soft": {
+    "style": "Chinotto",
+    "why": "L'amaro agrumato bilancia la dolcezza del pomodoro cotto."
+   }
+  },
+  "adapted": "Ammollo di 30 minuti delle lenticchie sostituito da un risciacquo e da una cottura un po' più lunga per stare intorno ai 40 minuti; dosi stimate per 2 persone; ordine dei passaggi ricostruito dagli snippet.",
+  "visual": {
+   "sauce": "rosso",
+   "hero": [
+    "legume",
+    "walnut",
+    "tomato"
+   ]
+  }
+ },
+ {
+  "candidate_id": "B4-25",
+  "title_it": "Penne vegane in salsa rosa di pomodoro e anacardi",
+  "title_original": "Creamy Vegan Pink Pasta (30 Minutes!)",
+  "description_it": "Sugo di pomodoro con cipolla, aglio e basilico reso rosa e vellutato da una crema di anacardi e lievito alimentare. La \"pasta alla rosa\" senza latticini.",
+  "source": {
+   "url": "https://minimalistbaker.com/creamy-vegan-pink-pasta-30-minutes/",
+   "platform": "website",
+   "domain": "minimalistbaker.com",
+   "publication": "Minimalist Baker",
+   "author": "Dana Shultz",
+   "author_key": "minimalist-baker",
+   "verification": "search_indexed",
+   "verified_at": "2026-12-14",
+   "evidence": "Snippet della pagina: 10 ingredienti, 10 min preparazione + 20 cottura; anacardi, lievito alimentare, concentrato di pomodoro, olio d'oliva, sale, penne, aglio, cipolla, basilico, pomodori frantumati; sugo di pomodoro con crema di anacardi.",
+   "missing_info": "Quantità e porzioni non visibili."
+  },
+  "cuisine": "americana",
+  "category": "cremose",
+  "tags": [
+   "vegana",
+   "senza-lattosio"
+  ],
+  "pasta_shape": "penne",
+  "pasta_alternatives": [
+   "rigatoni",
+   "fusilli"
+  ],
+  "servings": 2,
+  "ingredients": [
+   {
+    "name": "penne",
+    "qty": 180,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "anacardi crudi",
+    "qty": 40,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "pomodori frantumati o passata",
+    "qty": 250,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "concentrato di pomodoro",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "lievito alimentare in scaglie",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "cipolla",
+    "qty": 0.5,
+    "unit": "pz",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "aglio",
+    "qty": 2,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "basilico fresco",
+    "qty": 1,
+    "unit": "ciuffo",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "qty": 1.5,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   }
+  ],
+  "prep_min": 10,
+  "cook_min": 20,
+  "total_min": 30,
+  "cost_rating": 2,
+  "complexity_rating": 3,
+  "steps": [
+   {
+    "text": "Copri gli anacardi con acqua bollente e lasciali in ammollo; metti sul fuoco l'acqua per la pasta e trita cipolla e aglio.",
+    "minutes": 10,
+    "timer_min": 10,
+    "technique": "rest"
+   },
+   {
+    "text": "In una casseruola rosola la cipolla nell'olio finché è morbida, aggiungi l'aglio e il concentrato e tosta un minuto.",
+    "minutes": 6,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Unisci i pomodori e qualche foglia di basilico, sala e lascia sobbollire finché il sugo si addensa.",
+    "minutes": 10,
+    "timer_min": 10,
+    "technique": "simmer"
+   },
+   {
+    "text": "Cuoci le penne al dente e conserva un po' di acqua di cottura.",
+    "minutes": 11,
+    "timer_min": 11,
+    "technique": "boil"
+   },
+   {
+    "text": "Scola gli anacardi e frullali con il lievito alimentare e 100 ml d'acqua fino a una crema liscia; versala nel sugo e frulla tutto insieme se lo vuoi più vellutato.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "blend"
+   },
+   {
+    "text": "Unisci la pasta alla salsa con un goccio di acqua di cottura e servi con basilico fresco.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "substitutions": [
+   "Anacardi → 100 g di tofu setoso per una versione senza frutta a guscio",
+   "Lievito alimentare → omettibile",
+   "Pomodori frantumati → passata"
+  ],
+  "mistakes": [
+   "Anacardi non ammollati e frullatore poco potente: la crema resta granulosa",
+   "Crema aggiunta e fatta bollire a lungo: si addensa troppo"
+  ],
+  "food_safety": [],
+  "allergens": [
+   "glutine",
+   "frutta-a-guscio"
+  ],
+  "equipment": [
+   "pentola",
+   "casseruola",
+   "frullatore"
+  ],
+  "pairing": {
+   "wine": {
+    "style": "Rosato di Bardolino (Chiaretto)",
+    "why": "Frutto delicato e acidità per pomodoro e crema, senza appesantire."
+   },
+   "beer": {
+    "style": "Pale ale inglese",
+    "why": "Malto morbido e amaro contenuto seguono la dolcezza del sugo rosa."
+   },
+   "soft": {
+    "style": "Acqua tonica con basilico",
+    "why": "L'amaro del chinino contrasta la cremosità, il basilico richiama il piatto."
+   }
+  },
+  "adapted": "Quantità stimate per 2 persone; ammollo rapido in acqua bollente indicato per stare nei 30 minuti; tempo totale come indicato dalla fonte.",
+  "visual": {
+   "sauce": "rosa",
+   "hero": [
+    "tomato",
+    "nut",
+    "basil"
+   ]
+  }
+ },
+ {
+  "candidate_id": "B4-26",
+  "title_it": "Penne in salsa bianca all'indiana con verdure e peperoncino",
+  "title_original": "White Sauce Pasta Recipe",
+  "description_it": "Lo street food delle caffetterie indiane: penne con verdure croccanti in una besciamella veloce all'aglio, profumata di origano e peperoncino in fiocchi, chiusa con formaggio grattugiato.",
+  "source": {
+   "url": "https://hebbarskitchen.com/creamy-white-sauce-pasta-recipe/",
+   "platform": "website",
+   "domain": "hebbarskitchen.com",
+   "publication": "Hebbars Kitchen",
+   "author": "Archana Hebbar",
+   "author_key": "hebbars-kitchen",
+   "verification": "search_indexed",
+   "verified_at": "2026-12-14",
+   "evidence": "Snippet della pagina: penne lessate in 6 cup d'acqua con 1 tsp sale, salsa bianca con farina (maida), latte e spezie, formaggio grattugiato prima di servire; 2 porzioni, 10 min preparazione, 30 cottura.",
+   "missing_info": "Lista completa e dosi non visibili: verdure e spezie ricostruite secondo lo stile indiano della ricetta."
+  },
+  "cuisine": "indiana",
+  "category": "cremose",
+  "tags": [
+   "vegetariana",
+   "piccante"
+  ],
+  "pasta_shape": "penne",
+  "pasta_alternatives": [
+   "fusilli",
+   "maccheroni"
+  ],
+  "servings": 2,
+  "ingredients": [
+   {
+    "name": "penne",
+    "qty": 160,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "latte intero",
+    "qty": 300,
+    "unit": "ml",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "farina 00",
+    "qty": 1.5,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "essential": true,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "burro",
+    "qty": 25,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "verdure miste (peperone, carota, mais, broccolo)",
+    "qty": 150,
+    "unit": "g",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "aglio",
+    "qty": 2,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "peperoncino in fiocchi",
+    "qty": 0.5,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "origano secco o erbe miste",
+    "qty": 0.5,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "formaggio grattugiato (cheddar, mozzarella o grana)",
+    "qty": 30,
+    "unit": "g",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "pepe nero e sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   }
+  ],
+  "prep_min": 8,
+  "cook_min": 20,
+  "total_min": 28,
+  "cost_rating": 1,
+  "complexity_rating": 3,
+  "steps": [
+   {
+    "text": "Porta a bollore l'acqua salata; taglia le verdure a dadini piccoli e trita l'aglio.",
+    "minutes": 8,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "Cuoci le penne al dente, scolale e tieni da parte un po' di acqua di cottura.",
+    "minutes": 11,
+    "timer_min": 11,
+    "technique": "boil"
+   },
+   {
+    "text": "In una padella con metà del burro salta aglio e verdure a fuoco vivo per qualche minuto: devono restare croccanti. Toglile.",
+    "minutes": 4,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Nella stessa padella sciogli il burro rimasto, aggiungi la farina e cuocila un minuto mescolando senza farla scurire.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toast"
+   },
+   {
+    "text": "Versa il latte a filo sbattendo con la frusta e cuoci finché la salsa vela il cucchiaio; condisci con sale, pepe, peperoncino e origano.",
+    "minutes": 4,
+    "timer_min": null,
+    "technique": "whisk"
+   },
+   {
+    "text": "Rimetti le verdure, unisci le penne e il formaggio e mescola, allungando con acqua di cottura se diventa troppo densa.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "substitutions": [
+   "Cheddar → mozzarella o grana",
+   "Verdure → piselli e mais surgelati",
+   "Latte vaccino → bevanda vegetale non zuccherata con burro vegetale"
+  ],
+  "mistakes": [
+   "Latte versato tutto insieme: si formano grumi, aggiungilo a filo",
+   "Salsa troppo densa a fine cottura: la pasta la assorbe, tienila più fluida"
+  ],
+  "food_safety": [],
+  "allergens": [
+   "glutine",
+   "latte"
+  ],
+  "equipment": [
+   "pentola",
+   "padella",
+   "frusta"
+  ],
+  "pairing": {
+   "wine": {
+    "style": "Chardonnay leggermente fruttato",
+    "why": "La rotondità si accorda con la besciamella e la freschezza sostiene il peperoncino."
+   },
+   "beer": {
+    "style": "Lager indiana",
+    "why": "Leggera e frizzante, pulisce il palato dalla salsa al latte."
+   },
+   "soft": {
+    "style": "Nimbu pani (limonata salata indiana)",
+    "why": "Sale e limone ravvivano un piatto cremoso e speziato."
+   }
+  },
+  "adapted": "Verdure, spezie e dosi ricostruite in base allo stile della ricetta (snippet parziali); tempo totale accorciato a circa 28 minuti grazie alle preparazioni in parallelo.",
+  "visual": {
+   "sauce": "bianco",
+   "hero": [
+    "cream",
+    "bell-pepper",
+    "corn",
+    "chili"
+   ]
+  }
+ },
+ {
+  "candidate_id": "B4-27",
+  "title_it": "Spaghetti alla malese con ragù al curry e foglie di curry",
+  "title_original": "Spaghetti with Meat Sauce (Malaysian Taste)",
+  "description_it": "La bolognese come la si fa in Malesia: macinato e pomodoro speziati con pasta di curry e foglie di curry fritte nell'olio. Profumata, leggermente piccante e diversa da ogni ragù italiano.",
+  "source": {
+   "url": "https://www.huangkitchen.com/spaghetti-with-meat-sauce-malaysian-taste/",
+   "platform": "website",
+   "domain": "huangkitchen.com",
+   "publication": "Huang Kitchen",
+   "author": "Huang Kitchen",
+   "author_key": "huang-kitchen",
+   "verification": "search_indexed",
+   "verified_at": "2026-12-14",
+   "evidence": "Visti negli indici di ricerca titolo e URL; snippet che descrive una bolognese in stile malese speziata con pasta di curry e foglie di curry fresche.",
+   "missing_info": "Lista ingredienti, dosi e tempi non visibili: ricetta ricostruita editorialmente."
+  },
+  "cuisine": "fusion",
+  "region": "Malesia",
+  "category": "speziate",
+  "tags": [
+   "piccante",
+   "invernale"
+  ],
+  "pasta_shape": "spaghetti",
+  "pasta_alternatives": [
+   "spaghettoni",
+   "penne"
+  ],
+  "servings": 2,
+  "ingredients": [
+   {
+    "name": "spaghetti",
+    "qty": 180,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "carne macinata di manzo o pollo",
+    "qty": 200,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "pasta di curry (o curry in polvere per carne)",
+    "qty": 1.5,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "note": "se in polvere, stemperala con 2 cucchiai d'acqua"
+   },
+   {
+    "name": "foglie di curry fresche",
+    "qty": 1,
+    "unit": "rametto",
+    "group": "condimento",
+    "essential": false,
+    "optional": true,
+    "pantry": false,
+    "note": "nei negozi indiani; anche surgelate"
+   },
+   {
+    "name": "passata di pomodoro",
+    "qty": 250,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "cipolla",
+    "qty": 1,
+    "unit": "pz",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "aglio",
+    "qty": 2,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "zucchero",
+    "qty": 1,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "olio di semi",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   }
+  ],
+  "prep_min": 7,
+  "cook_min": 23,
+  "total_min": 30,
+  "cost_rating": 2,
+  "complexity_rating": 2,
+  "steps": [
+   {
+    "text": "Trita cipolla e aglio; stacca le foglie di curry dal rametto.",
+    "minutes": 5,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "Scalda l'olio in casseruola e friggi le foglie di curry pochi secondi finché crepitano, poi aggiungi cipolla e aglio e rosolali finché dorati.",
+    "minutes": 6,
+    "timer_min": null,
+    "technique": "fry"
+   },
+   {
+    "text": "Unisci la pasta di curry e cuocila mescolando finché l'olio si colora e profuma.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toast"
+   },
+   {
+    "text": "Aggiungi il macinato e rosolalo sgranandolo, poi versa la passata, lo zucchero, un pizzico di sale e un po' d'acqua; sobbolli finché il sugo è denso.",
+    "minutes": 15,
+    "timer_min": 15,
+    "technique": "simmer"
+   },
+   {
+    "text": "Nel frattempo cuoci gli spaghetti al dente in acqua salata.",
+    "minutes": 10,
+    "timer_min": 10,
+    "technique": "boil"
+   },
+   {
+    "text": "Scola e condisci la pasta con il ragù, mescolando bene in casseruola.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "substitutions": [
+   "Foglie di curry → omettibili, oppure una foglia di alloro per una nota aromatica diversa",
+   "Pasta di curry → curry in polvere + 1/2 cucchiaino di peperoncino",
+   "Manzo → pollo macinato"
+  ],
+  "mistakes": [
+   "Curry non tostato nell'olio: il sugo sa di spezia cruda",
+   "Foglie di curry nell'olio troppo caldo: anneriscono subito"
+  ],
+  "food_safety": [
+   "Le foglie di curry schizzano nell'olio caldo: asciugale bene e tieniti a distanza"
+  ],
+  "allergens": [
+   "glutine"
+  ],
+  "equipment": [
+   "pentola",
+   "casseruola"
+  ],
+  "pairing": {
+   "wine": {
+    "style": "Rosso fruttato poco tannico (es. Schiava)",
+    "why": "Frutto e leggerezza non si scontrano con le spezie del curry."
+   },
+   "beer": {
+    "style": "Tiger-style lager asiatica",
+    "why": "Fresca e neutra, attenua il piccante e accompagna la carne."
+   },
+   "soft": {
+    "style": "Tè freddo al limone e lemongrass",
+    "why": "Note agrumate in sintonia con i profumi del Sud-est asiatico."
+   }
+  },
+  "adapted": "Ricetta ricostruita editorialmente: dalla fonte sono certi titolo, stile malese, pasta di curry e foglie di curry; dosi, ingredienti secondari e tempi stimati per 2 persone. Allergeni da verificare sull'etichetta della pasta di curry.",
+  "visual": {
+   "sauce": "rosso",
+   "hero": [
+    "beef",
+    "tomato",
+    "chili",
+    "onion"
+   ]
+  }
+ },
+ {
+  "candidate_id": "B4-28",
+  "title_it": "Macarrones con chorizo alla spagnola",
+  "title_original": "Macarrones con Chorizo (Spanish Pasta with Chorizo)",
+  "description_it": "Il piatto di casa delle famiglie spagnole: maccheroni in un sugo di pomodoro con chorizo rosolato, cipolla e paprika affumicata, con formaggio grattugiato sopra.",
+  "source": {
+   "url": "https://tarasmulticulturaltable.com/macarrones-con-chorizo-spanish-pasta-with-chorizo/",
+   "platform": "website",
+   "domain": "tarasmulticulturaltable.com",
+   "publication": "Tara's Multicultural Table",
+   "author": "Tara's Multicultural Table",
+   "author_key": "taras-multicultural-table",
+   "verification": "search_indexed",
+   "verified_at": "2026-12-14",
+   "evidence": "Visti negli indici di ricerca titolo e URL della ricetta 'Macarrones con Chorizo (Spanish Pasta with Chorizo)'.",
+   "missing_info": "Lista ingredienti, dosi e tempi non visibili: ricetta ricostruita editorialmente secondo la preparazione casalinga spagnola."
+  },
+  "cuisine": "spagnola",
+  "category": "carne-salumi",
+  "tags": [
+   "dispensa",
+   "invernale"
+  ],
+  "pasta_shape": "maccheroni",
+  "pasta_alternatives": [
+   "penne",
+   "mezze-maniche"
+  ],
+  "servings": 2,
+  "ingredients": [
+   {
+    "name": "maccheroni",
+    "qty": 180,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "chorizo spagnolo stagionato",
+    "qty": 80,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "note": "a dadini o mezze rondelle"
+   },
+   {
+    "name": "passata di pomodoro (o tomate frito)",
+    "qty": 250,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "cipolla",
+    "qty": 0.5,
+    "unit": "pz",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "aglio",
+    "qty": 1,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "paprika dolce affumicata",
+    "qty": 0.5,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "zucchero",
+    "qty": 1,
+    "unit": "pizzico",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "formaggio grattugiato (manchego o grana)",
+    "qty": 30,
+    "unit": "g",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "origano secco",
+    "qty": 1,
+    "unit": "pizzico",
+    "group": "dispensa",
+    "essential": false,
+    "optional": true,
+    "pantry": true
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   }
+  ],
+  "prep_min": 5,
+  "cook_min": 20,
+  "total_min": 25,
+  "cost_rating": 2,
+  "complexity_rating": 2,
+  "steps": [
+   {
+    "text": "Metti l'acqua sul fuoco; trita cipolla e aglio e taglia il chorizo.",
+    "minutes": 5,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "In padella con poco olio rosola il chorizo finché rilascia il grasso rosso e diventa croccante ai bordi.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "crisp"
+   },
+   {
+    "text": "Aggiungi cipolla e aglio e cuocili nel grasso del chorizo finché sono morbidi; spolvera con la paprika.",
+    "minutes": 5,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Versa la passata con lo zucchero e un pizzico di sale e lascia sobbollire finché il sugo si addensa.",
+    "minutes": 10,
+    "timer_min": 10,
+    "technique": "simmer"
+   },
+   {
+    "text": "Cuoci i maccheroni al dente in acqua salata.",
+    "minutes": 11,
+    "timer_min": 11,
+    "technique": "boil"
+   },
+   {
+    "text": "Scola, unisci la pasta al sugo con un goccio di acqua di cottura e servi con formaggio grattugiato e origano.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "substitutions": [
+   "Chorizo → salsiccia calabrese o 'nduja in piccola quantità",
+   "Manchego → pecorino o grana",
+   "Passata → tomate frito spagnolo (più dolce, ometti lo zucchero)"
+  ],
+  "mistakes": [
+   "Aggiungere olio in abbondanza: il chorizo rilascia già molto grasso",
+   "Paprika bruciata: diventa amara, aggiungila a fuoco medio"
+  ],
+  "food_safety": [],
+  "allergens": [
+   "glutine",
+   "latte"
+  ],
+  "equipment": [
+   "pentola",
+   "padella"
+  ],
+  "pairing": {
+   "wine": {
+    "style": "Rioja Crianza",
+    "why": "Tannini morbidi e note speziate si accordano con chorizo e paprika affumicata."
+   },
+   "beer": {
+    "style": "Lager spagnola",
+    "why": "Leggera e fresca, bilancia il grasso piccante del chorizo."
+   },
+   "soft": {
+    "style": "Gazzosa al limone",
+    "why": "Dolcezza leggera e acidità sgrassano il sugo."
+   }
+  },
+  "adapted": "Ricetta ricostruita editorialmente sulla base del titolo della fonte e della versione casalinga tradizionale (sul fornello, senza gratinatura); dosi e tempi stimati per 2 persone. Verificare l'etichetta del chorizo per eventuali allergeni.",
+  "visual": {
+   "sauce": "rosso",
+   "hero": [
+    "sausage",
+    "tomato",
+    "onion",
+    "cheese"
+   ]
+  }
+ },
+ {
+  "candidate_id": "B4-29",
+  "title_it": "Spaghetti wafu ai gamberi, pomodorini, sake e soia",
+  "title_original": "Wafu Pasta with Spaghetti and Prawns",
+  "description_it": "Pasta in stile giapponese: gamberi e pomodorini saltati con aglio, sfumati con sake e insaporiti con salsa di soia e un fiocco di burro. Umami marino in venti minuti.",
+  "source": {
+   "url": "https://www.bitemybun.com/wafu-pasta-recipe/",
+   "platform": "website",
+   "domain": "bitemybun.com",
+   "publication": "Bite My Bun",
+   "author": "Bite My Bun",
+   "author_key": "bite-my-bun",
+   "verification": "search_indexed",
+   "verified_at": "2026-12-14",
+   "evidence": "Visti negli indici di ricerca titolo e URL della ricetta di wafu pasta con spaghetti e gamberi; snippet che indica salsa di soia, sake e pomodori come base del sapore.",
+   "missing_info": "Dosi, ingredienti secondari e tempi non visibili: ricetta completata editorialmente."
+  },
+  "cuisine": "giapponese",
+  "category": "mare",
+  "tags": [
+   "veloce"
+  ],
+  "pasta_shape": "spaghetti",
+  "pasta_alternatives": [
+   "linguine"
+  ],
+  "servings": 2,
+  "ingredients": [
+   {
+    "name": "spaghetti",
+    "qty": 170,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "gamberi sgusciati",
+    "qty": 200,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "pomodorini",
+    "qty": 150,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sake",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "note": "o vino bianco secco"
+   },
+   {
+    "name": "salsa di soia",
+    "qty": 1.5,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "burro",
+    "qty": 15,
+    "unit": "g",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "aglio",
+    "qty": 2,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "peperoncino",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "essential": false,
+    "optional": true,
+    "pantry": true
+   },
+   {
+    "name": "cipollotto o alga nori a striscioline",
+    "qty": null,
+    "unit": "qb",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": true,
+    "pantry": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   }
+  ],
+  "prep_min": 6,
+  "cook_min": 13,
+  "total_min": 20,
+  "cost_rating": 3,
+  "complexity_rating": 2,
+  "steps": [
+   {
+    "text": "Porta a bollore l'acqua e salala poco; dimezza i pomodorini, affetta l'aglio e asciuga i gamberi.",
+    "minutes": 8,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "Cuoci gli spaghetti un minuto meno del tempo indicato e conserva un mestolo di acqua di cottura.",
+    "minutes": 9,
+    "timer_min": 9,
+    "technique": "boil"
+   },
+   {
+    "text": "In padella scalda olio, aglio e peperoncino, poi rosola i gamberi a fuoco vivo un minuto per lato e toglili.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Nello stesso fondo salta i pomodorini finché iniziano ad appassire, sfuma con il sake e lascia evaporare l'alcol.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "simmer"
+   },
+   {
+    "text": "Aggiungi la soia, la pasta, i gamberi e qualche cucchiaio di acqua di cottura; salta con il burro finché il sugo è lucido.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "emulsify"
+   },
+   {
+    "text": "Servi con cipollotto o nori sopra.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "substitutions": [
+   "Sake → vino bianco secco",
+   "Gamberi → calamari o vongole sgusciate",
+   "Burro → olio extravergine per una versione più leggera"
+  ],
+  "mistakes": [
+   "Troppa soia: copre il gambero, aggiungila poco a poco",
+   "Gamberi cotti troppo a lungo: diventano gommosi"
+  ],
+  "food_safety": [
+   "Se usi gamberi surgelati, scongelali in frigorifero o sotto acqua fredda"
+  ],
+  "allergens": [
+   "glutine",
+   "crostacei",
+   "soia",
+   "latte"
+  ],
+  "equipment": [
+   "pentola",
+   "padella"
+  ],
+  "pairing": {
+   "wine": {
+    "style": "Sake junmai freddo o Pinot Grigio",
+    "why": "Il sake riprende la sfumatura del sugo; il bianco aggiunge freschezza ai crostacei."
+   },
+   "beer": {
+    "style": "Rice lager",
+    "why": "Secca e leggera, non copre la dolcezza dei gamberi."
+   },
+   "soft": {
+    "style": "Acqua frizzante con yuzu o limone",
+    "why": "L'agrume esalta il mare e bilancia la sapidità della soia."
+   }
+  },
+  "adapted": "Ricetta completata editorialmente: dalla fonte sono certi gamberi, spaghetti, soia, sake e pomodori; dosi, burro, aglio e tempi stimati per 2 persone.",
+  "visual": {
+   "sauce": "olio",
+   "hero": [
+    "shrimp",
+    "cherry-tomato",
+    "soy",
+    "garlic"
+   ]
+  }
+ },
+ {
+  "candidate_id": "B4-30",
+  "title_it": "Orzo con feta croccante in padella, pomodorini ed erbe",
+  "title_original": "Fried Feta Pasta (Orzo) with Herb Salad",
+  "description_it": "Un panetto di feta dorato in padella fino a fare la crosticina, adagiato su orzo con pomodorini appassiti e un'insalatina di origano fresco, aneto e basilico al limone.",
+  "source": {
+   "url": "https://www.foodbymaria.com/feta-pasta",
+   "platform": "website",
+   "domain": "foodbymaria.com",
+   "publication": "Food by Maria",
+   "author": "Food by Maria",
+   "author_key": "food-by-maria",
+   "verification": "search_indexed",
+   "verified_at": "2026-12-14",
+   "evidence": "Visti negli indici di ricerca titolo e URL 'Fried Feta Pasta (Orzo) with Herb Salad'; snippet che cita pomodorini ed erbe fresche come origano, aneto e basilico.",
+   "missing_info": "Dosi, tecnica esatta per la feta e tempi non visibili: ricetta completata editorialmente."
+  },
+  "cuisine": "greca",
+  "category": "croccanti",
+  "tags": [
+   "vegetariana",
+   "croccante",
+   "estiva",
+   "fresca"
+  ],
+  "pasta_shape": "orzo",
+  "pasta_alternatives": [
+   "ditalini",
+   "conchiglie"
+  ],
+  "servings": 2,
+  "ingredients": [
+   {
+    "name": "orzo (pasta a forma di riso)",
+    "qty": 160,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "feta a panetto",
+    "qty": 150,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "note": "ben asciugata, tagliata in 2 fette spesse"
+   },
+   {
+    "name": "farina 00",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "note": "per infarinare la feta"
+   },
+   {
+    "name": "pomodorini",
+    "qty": 200,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "erbe fresche (origano, aneto, basilico)",
+    "qty": 1,
+    "unit": "manciata",
+    "group": "guarnizione",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "limone non trattato",
+    "qty": 0.5,
+    "unit": "pz",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "aglio",
+    "qty": 1,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "qty": 3,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   },
+   {
+    "name": "miele",
+    "qty": 1,
+    "unit": "cucchiaino",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": true,
+    "pantry": true
+   },
+   {
+    "name": "sale e pepe",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true
+   }
+  ],
+  "prep_min": 7,
+  "cook_min": 15,
+  "total_min": 23,
+  "cost_rating": 2,
+  "complexity_rating": 3,
+  "steps": [
+   {
+    "text": "Porta a bollore l'acqua salata; dimezza i pomodorini, affetta l'aglio e sfoglia le erbe.",
+    "minutes": 8,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "Cuoci l'orzo al dente, scolalo e condiscilo con un filo d'olio.",
+    "minutes": 9,
+    "timer_min": 9,
+    "technique": "boil"
+   },
+   {
+    "text": "In padella con un cucchiaio d'olio salta aglio e pomodorini a fuoco vivo finché si ammorbidiscono e rilasciano il succo; unisci l'orzo e mescola.",
+    "minutes": 5,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Asciuga bene la feta, infarinala leggermente e dorala in un'altra padella antiaderente con un cucchiaio d'olio, un paio di minuti per lato, girandola con delicatezza.",
+    "minutes": 4,
+    "timer_min": null,
+    "technique": "fry"
+   },
+   {
+    "text": "Condisci le erbe con succo di limone, un filo d'olio e un pizzico di sale.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "mix"
+   },
+   {
+    "text": "Dividi l'orzo nei piatti, appoggia sopra la feta croccante, un filo di miele se ti piace, e completa con l'insalatina di erbe e pepe.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "substitutions": [
+   "Orzo → ditalini o conchigliette",
+   "Origano fresco → origano secco nell'orzo e solo basilico e aneto freschi",
+   "Farina → pangrattato fine per una crosta più croccante"
+  ],
+  "mistakes": [
+   "Feta umida: si sfalda e non fa la crosta",
+   "Girare la feta troppo presto: si attacca e si rompe"
+  ],
+  "food_safety": [],
+  "allergens": [
+   "glutine",
+   "latte"
+  ],
+  "equipment": [
+   "pentola",
+   "2 padelle (una antiaderente)",
+   "spatola"
+  ],
+  "pairing": {
+   "wine": {
+    "style": "Rosato greco o Cerasuolo d'Abruzzo",
+    "why": "Frutto e acidità contrastano la sapidità della feta fritta e accompagnano i pomodorini."
+   },
+   "beer": {
+    "style": "Lager chiara mediterranea",
+    "why": "La bollicina sgrassa la frittura e lascia emergere le erbe."
+   },
+   "soft": {
+    "style": "Acqua frizzante con cetriolo e aneto",
+    "why": "Fresca ed erbacea, richiama l'insalatina e alleggerisce il formaggio."
+   }
+  },
+  "adapted": "Ricetta completata editorialmente: dalla fonte sono certi orzo, feta fritta, pomodorini ed erbe (origano, aneto, basilico); dosi, infarinatura, miele facoltativo e tempi stimati per 2 persone.",
+  "visual": {
+   "sauce": "olio",
+   "hero": [
+    "cheese",
+    "cherry-tomato",
+    "herbs",
+    "lemon"
    ]
   }
  }

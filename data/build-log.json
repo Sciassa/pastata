@@ -1,8 +1,24 @@
 {
- "candidates": 35,
- "accepted": 35,
- "rejected": [],
+ "candidates": 84,
+ "accepted": 82,
+ "rejected": [
+  {
+   "candidate": "B3-09",
+   "file": "batch-3.json",
+   "reason": "curatela: stesso piatto di B1-24 (spaghetti all'assassina); tenuta la versione con contenuto verificabile negli estratti"
+  },
+  {
+   "candidate": "B4-18",
+   "file": "-",
+   "reason": "same-source con linguine-one-pan-con-pomodorini-cipolla-e-yleo (feelgoodfoodie)"
+  }
+ ],
  "issues": [
+  {
+   "candidate": "B1-24",
+   "level": "warning",
+   "message": "nessun passaggio esplicito di cottura della pasta"
+  },
   {
    "candidate": "B2-02",
    "level": "fixed",
@@ -10,11 +26,6 @@
   },
   {
    "candidate": "B2-11",
-   "level": "warning",
-   "message": "nessun passaggio esplicito di cottura della pasta"
-  },
-  {
-   "candidate": "B3-09",
    "level": "warning",
    "message": "nessun passaggio esplicito di cottura della pasta"
   },
@@ -37,10 +48,50 @@
    "candidate": "B4-09",
    "level": "fixed",
    "message": "allergene \"solfiti\" aggiunto da ingrediente"
+  },
+  {
+   "candidate": "B4-11",
+   "level": "fixed",
+   "message": "allergene \"uova\" aggiunto da ingrediente"
+  },
+  {
+   "candidate": "B4-15",
+   "level": "fixed",
+   "message": "allergene \"uova\" aggiunto da ingrediente"
+  },
+  {
+   "candidate": "B4-15",
+   "level": "warning",
+   "message": "tag \"vegana\" dichiarato ma ingredienti animali presenti: tag rimosso"
+  },
+  {
+   "candidate": "B4-21",
+   "level": "warning",
+   "message": "nessun passaggio esplicito di cottura della pasta"
+  },
+  {
+   "candidate": "B4-29",
+   "level": "fixed",
+   "message": "allergene \"solfiti\" aggiunto da ingrediente"
   }
  ],
- "findings": [],
+ "findings": [
+  {
+   "kind": "same-source",
+   "a": "linguine-one-pan-con-pomodorini-cipolla-e-yleo",
+   "b": "spaghetti-allo-yogurt-all-aglio-con-pinoli-e-kgfy",
+   "detail": "feelgoodfoodie"
+  },
+  {
+   "kind": "semantic",
+   "a": "spaghetti-alla-eoliana-con-tonno-pomodorini-dfxc",
+   "b": "mezze-maniche-al-tonno-capperi-e-pomodorini-r3xa",
+   "score": 0.64,
+   "detail": "ingredienti 0.67 · titolo 0.38 · tecniche 0.83"
+  }
+ ],
  "files": [
+  "batch-1.json",
   "batch-2.json",
   "batch-3.json",
   "batch-4.json"

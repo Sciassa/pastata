@@ -113,7 +113,7 @@ const MEAT = /\b(?:guanciale|pancetta|salsiccia|prosciutto|speck|mortadella|nduj
 const FISH = /\b(?:acciug|alici|tonno|salmone|gamber|cozze|vongole|calamar|seppi|polpo|baccala|sgombro|sarde|bottarga|ricci|pesce|totani|scampi|mazzancolle|surimi|colatura|fish sauce|salsa di pesce|nam pla|dashi|katsuobushi|worcestershire|ostric|granchio|aragosta|astice)/;
 const ANIMAL = /\b(?:parmigiano|pecorino|grana|mozzarella|burrata|ricotta|stracciatella|provola|scamorza|fontina|gorgonzola|taleggio|feta|mascarpone|formaggio|cheddar|burro(?! (?:di arachidi|di cacao|vegetale|di anacardi|di mandorle))|panna(?! (?:vegetale|di soia|di avena|di cocco))|latte(?! (?:di cocco|di soia|di avena|di mandorl|di riso|vegetale))|yogurt(?! (?:di soia|vegetale|di cocco))|uov|tuorl|miele|philadelphia|stracchino|caciocavallo|emmental|halloumi|crescenza|robiola|asiago|brie|ghee)/;
 const DAIRY = /\b(?:parmigiano|pecorino|grana|mozzarella|burrata|ricotta|stracciatella|provola|scamorza|fontina|gorgonzola|taleggio|feta|mascarpone|formaggio|cheddar|burro(?! (?:di arachidi|di cacao|vegetale|di anacardi|di mandorle))|panna(?! (?:vegetale|di soia|di avena|di cocco))|latte(?! (?:di cocco|di soia|di avena|di mandorl|di riso|vegetale))|yogurt(?! (?:di soia|vegetale|di cocco))|philadelphia|stracchino|caciocavallo|emmental|halloumi|crescenza|robiola|asiago|brie|ghee)/;
-const EGG_PASTA = /\b(?:tagliatelle|pappardelle|fettuccine|tagliolini|all uovo|lasagne)\b/;
+const EGG_PASTA = /^(?!.*(?:senza uova|di semola)).*\b(?:tagliatelle|pappardelle|fettuccine|tagliolini|all uovo|lasagne)\b/;
 
 export interface DietFlags {
   meat: boolean;
