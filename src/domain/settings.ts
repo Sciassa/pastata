@@ -40,14 +40,27 @@ export function readDedication(v: unknown): Dedication {
 }
 
 /**
- * Testo di partenza della pagina "La nostra storia". Solo fatti dati da Pietro nel brief: niente date,
- * ricette o ricordi inventati. Il proprietario lo riscrive dal pannello.
+ * Testo di partenza della pagina "La nostra storia", scritto da Pietro (milestone 03). Il primo paragrafo è il titolo
+ * della pagina, l'ultimo la chiusa. Il proprietario lo riscrive dal pannello: un testo salvato non viene mai toccato.
  */
 export const DEFAULT_STORY = [
+  'Tutto è iniziato con una pasta.',
+  'A casa della zia di Seppia, tra una padella e una ricetta trovata online, nasce la prima pastata.',
+  'Crema di peperoni, speck croccante e burrata.',
+  'Da quella sera, cercare una nuova ricetta, provarla e mangiarla insieme è diventato il nostro piccolo rituale.',
+  'PASTATA?! nasce per raccogliere tutto questo: le paste da provare, quelle da rifare e i ricordi di quelle già fatte.',
+  'Il resto è ancora da cucinare.',
+].join('\n\n');
+
+/** Il testo di partenza precedente (milestone 02): se è salvato identico, vale come "non personalizzato". */
+const LEGACY_DEFAULT_STORY = [
   'Le pastate sono nate a cena, a casa della zia di Seppia.',
   'Da lì è diventata un’abitudine: una sera, una padella, una pasta sfiziosa e veloce, spesso vista sui social.',
   'Finora ne abbiamo fatte tre o quattro, tutte riuscite. Le ricette precise non le abbiamo segnate: si aggiungono al diario quando tornano in mente.',
 ].join('\n\n');
+
+/** Gli ingredienti della prima pastata, come li ha raccontati Pietro. Solo questi: il procedimento non è noto. */
+export const FIRST_PASTATA_INGREDIENTS = ['Crema di peperoni', 'Speck croccante', 'Burrata'] as const;
 
 export interface Story {
   text: string;
@@ -55,7 +68,16 @@ export interface Story {
 
 export function readStory(v: unknown): Story {
   const text = str(obj(v)?.text, 2000);
-  return { text: text ?? DEFAULT_STORY };
+  return { text: text && text.trim() !== LEGACY_DEFAULT_STORY ? text : DEFAULT_STORY };
+}
+
+/** Divide il testo in titolo (primo paragrafo), corpo e chiusa (ultimo paragrafo, se ce ne sono almeno tre). */
+export function storyParts(text: string) {
+  const ps = text.split(/\n{2,}/).map((p) => p.trim()).filter(Boolean);
+  const headline = ps[0] ?? '';
+  const rest = ps.slice(1);
+  const closing = rest.length >= 2 ? rest[rest.length - 1]! : null;
+  return { headline, body: closing ? rest.slice(0, -1) : rest, closing };
 }
 
 const DEFAULT_LABELS = { ...CATEGORY_LABELS };
