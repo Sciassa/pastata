@@ -1,5 +1,5 @@
 {
- "version": 1180195440,
+ "version": 1664558291,
  "generatedAt": "2026-12-15",
  "recipes": [
   {
@@ -25561,6 +25561,245 @@
    },
    "editorial": {
     "adapted": "Dosi scalate da 4 a 2; burro, sale e pepe ricostruiti come ingredienti mancanti dei sei indicati; quantità e tecnica di stufatura stimate con giudizio editoriale; tempi stimati includendo l'ebollizione.",
+    "estimated": true
+   },
+   "availability": {
+    "level": "A",
+    "adaptedLevel": "A",
+    "special": []
+   },
+   "status": "active"
+  },
+  {
+   "id": "rigatoni-con-crema-di-peperoni-robiola-e-speck-vmp4",
+   "slug": "rigatoni-con-crema-di-peperoni-robiola-e-speck-vmp4",
+   "number": 109,
+   "title": "Rigatoni con crema di peperoni, robiola e speck croccante",
+   "originalTitle": "Spaghetti con crema di peperoni e robiola e speck croccante",
+   "description": "Gli stessi tre ingredienti della prima pastata: peperoni rossi stufati e frullati con la robiola, una crema arancio che si lega con l'acqua di cottura, e sopra lo speck fatto croccante in padella senza grassi.",
+   "category": "cremose",
+   "tags": [
+    "pastata-001",
+    "cremosa",
+    "croccante"
+   ],
+   "diets": [],
+   "cuisine": "italiana",
+   "pasta": {
+    "shape": "rigatoni",
+    "alternatives": [
+     "mezze-maniche",
+     "spaghetti",
+     "penne"
+    ]
+   },
+   "servings": 2,
+   "ingredients": [
+    {
+     "name": "rigatoni",
+     "qty": 200,
+     "unit": "g",
+     "group": "pasta",
+     "essential": true,
+     "optional": false,
+     "pantry": false
+    },
+    {
+     "name": "peperoni rossi",
+     "qty": 2,
+     "unit": "pz",
+     "group": "condimento",
+     "essential": true,
+     "optional": false,
+     "pantry": false,
+     "note": "circa 400 g in tutto, carnosi"
+    },
+    {
+     "name": "robiola",
+     "qty": 100,
+     "unit": "g",
+     "group": "condimento",
+     "essential": true,
+     "optional": false,
+     "pantry": false
+    },
+    {
+     "name": "speck a fette",
+     "qty": 80,
+     "unit": "g",
+     "group": "condimento",
+     "essential": true,
+     "optional": false,
+     "pantry": false
+    },
+    {
+     "name": "basilico",
+     "qty": 6,
+     "unit": "foglia",
+     "group": "condimento",
+     "essential": false,
+     "optional": false,
+     "pantry": false,
+     "note": "più qualche foglia per servire"
+    },
+    {
+     "name": "olio extravergine d'oliva",
+     "qty": 2,
+     "unit": "cucchiaio",
+     "group": "dispensa",
+     "essential": false,
+     "optional": false,
+     "pantry": true
+    },
+    {
+     "name": "aglio",
+     "qty": 1,
+     "unit": "spicchio",
+     "group": "dispensa",
+     "essential": false,
+     "optional": true,
+     "pantry": true
+    },
+    {
+     "name": "sale",
+     "qty": null,
+     "unit": "qb",
+     "group": "dispensa",
+     "essential": false,
+     "optional": false,
+     "pantry": true
+    },
+    {
+     "name": "pepe nero",
+     "qty": null,
+     "unit": "qb",
+     "group": "dispensa",
+     "essential": false,
+     "optional": false,
+     "pantry": true
+    }
+   ],
+   "times": {
+    "prep": 8,
+    "cook": 17,
+    "total": 25
+   },
+   "ratings": {
+    "cost": 3,
+    "speed": 4,
+    "complexity": 2
+   },
+   "steps": [
+    {
+     "text": "Metti sul fuoco una pentola d'acqua per la pasta. Lava i peperoni, togli picciolo, semi e filamenti bianchi e tagliali a listarelle di un centimetro.",
+     "minutes": 6,
+     "timerMin": null,
+     "technique": "chop"
+    },
+    {
+     "text": "In una padella larga scalda l'olio con lo spicchio d'aglio schiacciato, se lo usi. Aggiungi i peperoni e un pizzico di sale e falli andare 5 minuti a fuoco medio, mescolando.",
+     "minutes": 5,
+     "timerMin": 5,
+     "technique": "saute"
+    },
+    {
+     "text": "Togli l'aglio, versa 4 cucchiai d'acqua, copri e stufa i peperoni 10–12 minuti, finché si schiacciano con il cucchiaio. Devono essere morbidissimi, se no la crema resta granulosa.",
+     "minutes": 12,
+     "timerMin": 12,
+     "technique": "simmer"
+    },
+    {
+     "text": "Intanto taglia lo speck a listarelle e mettilo in una padella antiaderente fredda, senza grassi. Accendi a fuoco medio e giralo spesso per 5–6 minuti, finché è asciutto e croccante. Mettilo su carta da cucina: finisce di indurirsi raffreddando.",
+     "minutes": 6,
+     "timerMin": 6,
+     "technique": "crisp"
+    },
+    {
+     "text": "Quando l'acqua bolle salala, con mano leggera perché speck e robiola sono già sapidi, e cuoci i rigatoni un minuto meno del tempo in confezione.",
+     "minutes": 12,
+     "timerMin": 11,
+     "technique": "boil"
+    },
+    {
+     "text": "Frulla i peperoni con la robiola, il basilico e 3–4 cucchiai di acqua di cottura fino a una crema liscia. Assaggia e regola di sale e pepe.",
+     "minutes": 2,
+     "timerMin": null,
+     "technique": "blend"
+    },
+    {
+     "text": "Tieni da parte un bicchiere d'acqua di cottura e scola la pasta. Rimetti la crema nella padella a fuoco basso, aggiungi i rigatoni e mescola un minuto, allungando con l'acqua finché la crema vela la pasta. Non farla bollire: la robiola si separa.",
+     "minutes": 2,
+     "timerMin": null,
+     "technique": "toss"
+    },
+    {
+     "text": "Servi subito con lo speck croccante sopra, all'ultimo momento perché non si ammorbidisca, qualche foglia di basilico e un filo d'olio a crudo.",
+     "minutes": 1,
+     "timerMin": null,
+     "technique": "plate"
+    }
+   ],
+   "substitutions": [
+    "Robiola: stracchino o un formaggio fresco spalmabile, nella stessa quantità.",
+    "Speck: pancetta affumicata a listarelle, fatta croccante allo stesso modo.",
+    "Peperoni gialli al posto dei rossi: crema più dolce e più chiara.",
+    "Senza carne: niente speck, e sopra pangrattato tostato in padella con un filo d'olio o mandorle a lamelle tostate."
+   ],
+   "mistakes": [
+    "Peperoni frullati poco cotti: la crema resta granulosa e sa di crudo.",
+    "Crema fatta bollire con la robiola: si separa e diventa grumosa. Scalda solo quanto basta a legarla alla pasta.",
+    "Speck in padella già calda e con l'olio: brucia fuori e resta gommoso dentro. Padella fredda, fuoco medio, niente grassi.",
+    "Crema troppo densa: si recupera con acqua di cottura, un cucchiaio alla volta. Se è troppo liquida, qualche secondo in più in padella mescolando."
+   ],
+   "foodSafety": [],
+   "allergens": [
+    "glutine",
+    "latte"
+   ],
+   "equipment": [
+    "pentola",
+    "due padelle, una antiaderente",
+    "frullatore o frullatore a immersione"
+   ],
+   "pairing": {
+    "wine": {
+     "style": "Rosato secco, per esempio un Cerasuolo d'Abruzzo",
+     "why": "Ha frutto e freschezza per la dolcezza dei peperoni e abbastanza corpo per il grasso della robiola e l'affumicato dello speck."
+    },
+    "beer": {
+     "style": "Lager ambrata o Märzen",
+     "why": "Le note di malto tostato richiamano lo speck affumicato e la carbonazione pulisce la crema."
+    },
+    "soft": {
+     "style": "Chinotto ben freddo",
+     "why": "L'amaro agrumato bilancia la dolcezza dei peperoni e la sapidità dello speck."
+    }
+   },
+   "source": {
+    "url": "https://altacucina.co/recipes/spaghetti-crema-peperoni-robiola-speck-croccante",
+    "platform": "website",
+    "domain": "altacucina.co",
+    "publication": "Al.ta Cucina",
+    "author": "Al.ta Cucina",
+    "authorKey": "altacucina",
+    "verification": "search_indexed",
+    "contentBasis": "snippet",
+    "verifiedAt": "2026-12-15",
+    "evidence": "Pagina non leggibile direttamente (dominio bloccato dalla rete della sessione); URL e titolo confermati dai risultati di ricerca. Visti negli estratti: speck 100 g tagliato a listarelle e cotto in padella senza altri grassi finché croccante; peperoni frullati con la robiola e il basilico fino a una crema liscia; pasta mantecata nella crema con un po' di acqua di cottura; finitura con speck croccante, basilico e un filo d'olio. Altre schede dello stesso sito con lo stesso schema: mezze maniche alla crema di peperoni e speck croccante, spaghetti con crema di peperoni gialli e speck croccante.",
+    "missingInfo": "Non visti: dose dei peperoni, della robiola e della pasta, porzioni, tempi, se i peperoni vengono cotti prima di frullarli e come. Non è dimostrato che sia la ricetta usata alla prima pastata."
+   },
+   "visual": {
+    "kind": "illustration",
+    "sauce": "arancio",
+    "hero": [
+     "bell-pepper",
+     "cured-meat",
+     "cheese",
+     "basil"
+    ]
+   },
+   "editorial": {
+    "adapted": "Ricetta di PASTATA?! ispirata alla prima pastata, di cui conosciamo solo gli ingredienti principali: non sappiamo quale ricetta sia stata usata quella sera. Riferimento: la scheda di Al.ta Cucina con gli stessi ingredienti, letta solo dagli estratti di ricerca. Adattamenti: rigatoni al posto degli spaghetti, come nella foto della prima pastata; peperoni stufati in padella invece che cotti a parte (versione senza friggitrice ad aria né forno); dosi per due e speck ridotto a 80 g sono stime editoriali.",
     "estimated": true
    },
    "availability": {

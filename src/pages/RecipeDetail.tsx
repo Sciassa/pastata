@@ -122,6 +122,13 @@ function Detail({ recipe: r, all }: { recipe: Recipe; all: Recipe[] }) {
           <h1 className="t-h1 recipe-hero__title">{r.title}</h1>
           {archived && <p className="pill">Archiviata</p>}
           <p className="recipe-hero__desc">{r.description}</p>
+          {r.tags.includes('pastata-001') && (
+            <p className="t-small">
+              <Link to="/la-nostra-storia" className="link-more">
+                Ispirata alla Pastata #001 · la nostra storia
+              </Link>
+            </p>
+          )}
           <ul className="meta-list t-small" aria-label="In breve">
             <li>{PASTA_LABEL[r.pasta.shape]}</li>
             <li>{CUISINE_LABEL[r.cuisine] ?? r.cuisine}</li>

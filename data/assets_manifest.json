@@ -2529,6 +2529,30 @@
    "license": "progetto",
    "attribution_required": false,
    "licenseVerified": true
+  },
+  {
+   "recipe": "rigatoni-con-crema-di-peperoni-robiola-e-speck-vmp4",
+   "number": 109,
+   "kind": "illustration",
+   "generator": "src/visual/plate.ts",
+   "style": "illustrazione vettoriale flat, vista dall'alto",
+   "replaceableWithPhoto": true,
+   "seed": "rigatoni-con-crema-di-peperoni-robiola-e-speck-vmp4",
+   "inputs": {
+    "shape": "rigatoni",
+    "sauce": "arancio",
+    "hero": [
+     "bell-pepper",
+     "cured-meat",
+     "cheese",
+     "basil"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
   }
  ],
  "brand": [

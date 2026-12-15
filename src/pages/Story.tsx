@@ -34,6 +34,8 @@ export default function StoryPage() {
   const sorted = useMemo(() => [...entries].sort((a, b) => a.number - b.number), [entries]);
   const first = sorted.find((e) => e.number === 1);
   const firstPhoto = first?.photos[0];
+  // La ricetta replicabile della #001 (M04): trovata per tag, così resta collegata anche se il pannello la modifica.
+  const firstRecipe = useMemo(() => recipes.find((r) => r.tags.includes('pastata-001')), [recipes]);
 
   return (
     <article className="page story">
@@ -84,6 +86,13 @@ export default function StoryPage() {
                 </li>
               ))}
             </ul>
+            {firstRecipe && (
+              <p className="first__recipe">
+                <Link to={`/ricette/${firstRecipe.slug}`} className="link-more">
+                  Rifarla: la nostra versione con la ricetta <ArrowRight size={16} aria-hidden="true" />
+                </Link>
+              </p>
+            )}
             {member ? (
               first ? (
                 <>

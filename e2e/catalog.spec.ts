@@ -132,3 +132,13 @@ test('storia: dal banner della home a /la-nostra-storia, senza foto privata per 
   await page.getByRole('link', { name: 'Vai al diario' }).click();
   await expect(page).toHaveURL(/\/diario$/);
 });
+
+test('storia ↔ ricetta della #001 (crema di peperoni, robiola, speck)', async ({ page }) => {
+  await fresh(page);
+  await page.goto('/la-nostra-storia');
+  await page.getByRole('link', { name: /Rifarla: la nostra versione/ }).click();
+  await expect(page.getByRole('heading', { level: 1, name: /crema di peperoni, robiola e speck croccante/ })).toBeVisible();
+  await expect(page.getByText('Spesa semplice')).toBeVisible();
+  await page.getByRole('link', { name: /Ispirata alla Pastata #001/ }).click();
+  await expect(page).toHaveURL(/\/la-nostra-storia$/);
+});

@@ -1,6 +1,6 @@
 {
- "candidates": 110,
- "accepted": 108,
+ "candidates": 111,
+ "accepted": 109,
  "map": {
   "B1-01": "mezze-maniche-ricotta-limone-ed-erbe-ju5g",
   "B1-02": "orecchiette-con-sarde-arancia-olive-e-mollica-j919",
@@ -109,7 +109,8 @@
   "B5-23": "fettuccine-alfredo-come-all-origine-solo-burro-8wx5",
   "B5-24": "calamarata-napoletana-con-calamari-e-pomodorini-tgo6",
   "B5-25": "harak-osbao-pasta-e-lenticchie-siriana-con-09gi",
-  "B5-26": "tagliatelle-alla-fondue-di-porri-panna-ed-erba-juxx"
+  "B5-26": "tagliatelle-alla-fondue-di-porri-panna-ed-erba-juxx",
+  "M4-001": "rigatoni-con-crema-di-peperoni-robiola-e-speck-vmp4"
  },
  "rejected": [
   {
@@ -203,6 +204,16 @@
    "candidate": "B5-25",
    "level": "fixed",
    "message": "allergene \"uova\" aggiunto da ingrediente"
+  },
+  {
+   "candidate": "M4-001",
+   "level": "fixed",
+   "message": "allergene \"glutine\" aggiunto (pasta di grano)"
+  },
+  {
+   "candidate": "M4-001",
+   "level": "fixed",
+   "message": "allergene \"latte\" aggiunto da ingrediente"
   }
  ],
  "findings": [
@@ -225,6 +236,7 @@
   "batch-2.json",
   "batch-3.json",
   "batch-4.json",
-  "batch-5.json"
+  "batch-5.json",
+  "batch-6.json"
  ]
 }
