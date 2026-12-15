@@ -127,3 +127,14 @@ test('pannello: nuova ricetta guidata dal link della fonte', async ({ page }) =>
   await expect(page.getByRole('heading', { level: 1, name: 'Spaghetti di collaudo' })).toBeVisible();
   await expect(page.getByText('Ricetta aggiunta dal proprietario.')).toBeVisible();
 });
+
+test('pannello: un backup della demo non si importa nella versione vera', async ({ page }) => {
+  await fresh(page, '/admin?tab=dati');
+  await loginAs(page, 'owner@example.com', 'owner');
+  await page.locator('input[type=file]').setInputFiles({
+    name: 'pastata-backup-demo.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify({ format: 'pastata-backup', origin: 'demo', recipeRows: [{ id: 'x', status: 'deleted', origin: 'catalog', data: null }] })),
+  });
+  await expect(page.getByText('Questo è un backup della versione demo')).toBeVisible();
+});

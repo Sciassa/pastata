@@ -14,6 +14,8 @@
   --c-red-press: #c40711;
   --c-red-ink: #ffffff;
   --c-red-soft: #fde9e9;
+  /* Rosso per il TESTO: #E50914 su fondo caldo fa 4,45:1, sotto AA. Questo fa 5,2:1. Riempimenti e marchio restano #E50914. */
+  --c-red-text: #d00610;
   --c-pasta: #f4c45b;
   --c-pasta-soft: #fdf3dc;
   --c-grain: var(--c-pasta);
@@ -91,6 +93,7 @@
   --c-red-press: #ff5a62;
   --c-red-ink: #160606;
   --c-red-soft: #3a1416;
+  --c-red-text: #ff5a62;
   --c-pasta-soft: #3a2f17;
   --c-ok: #8fc46e;
   --c-scrim: rgb(0 0 0 / 0.6);
@@ -112,6 +115,8 @@
     --c-red-press: #ff5a62;
     --c-red-ink: #160606;
     --c-red-soft: #3a1416;
+    --c-red-text: #ff5a62;
+  --c-red-text: #ff5a62;
     --c-pasta-soft: #3a2f17;
     --c-ok: #8fc46e;
     --c-scrim: rgb(0 0 0 / 0.6);

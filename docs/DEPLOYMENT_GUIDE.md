@@ -17,6 +17,10 @@ Tempo stimato: circa 60–90 minuti la prima volta. Costo: 0 €, escluso il dom
 
 ---
 
+> **Versione demo.** Per far provare il sito senza account c'è anche la demo su GitHub Pages, separata da tutto
+> questo: vedi `docs/DEMO_GUIDE.md` (sezione "Per Pietro"). Non usa Supabase, Google né Cloudflare.
+> Prima della versione vera, ripassa `docs/LIVE_RELEASE_CHECKLIST.md`.
+
 ## 0. Prerequisiti locali
 
 - Node.js ≥ 20.19 (consigliato 22), npm, git.
@@ -53,6 +57,8 @@ Il catalogo funziona; diario e login mostrano "backend non configurato".
    1. `supabase/migrations/20261214000001_init.sql`
    2. `supabase/migrations/20261214000002_storage.sql`
    3. `supabase/migrations/20261215000001_diary_unknown_recipe.sql`
+   4. `supabase/migrations/20261216000001_story_and_created_by.sql` (pagina "La nostra storia", autore delle voci non modificabile)
+   5. `supabase/migrations/20261216000002_claim_invite_confirmed_email.sql` (gli inviti si accettano solo con email confermata dal server)
 
    In alternativa, con la Supabase CLI: `supabase link` e poi `supabase db push`. Le migrazioni sono idempotenti: rieseguirle non duplica nulla.
 3. **Bucket.** La seconda migrazione crea il bucket privato `diary-photos`. Verifica in *Storage* che sia segnato come **Private**.
@@ -70,6 +76,9 @@ Il catalogo funziona; diario e login mostrano "backend non configurato".
    - *Authorized JavaScript origins*: `https://<progetto>.pages.dev` (e più avanti il dominio definitivo), `http://localhost:5173` per lo sviluppo.
    - *Authorized redirect URIs*: **`https://<ref-progetto>.supabase.co/auth/v1/callback`**. È l'indirizzo di Supabase, non quello del sito: lo trovi in Supabase → *Authentication → Providers → Google*.
 4. In Supabase → *Authentication → Providers → Google*: abilita e incolla **Client ID** e **Client Secret**. Il secret resta solo lì.
+   Nella stessa pagina **disattiva il provider Email** (registrazione con email e password): PASTATA?! usa solo Google.
+   Se resta attivo, tieni almeno **Confirm email** acceso. Il database accetta un invito solo se l'email è confermata
+   dal server (migrazione `20261216000002`), ma meno porte aperte è meglio.
 5. Supabase → *Authentication → URL Configuration*:
    - **Site URL**: `https://<progetto>.pages.dev`
    - **Redirect URLs**: `https://<progetto>.pages.dev/auth/callback**` e `http://localhost:5173/auth/callback**`. Il `**` serve perché l'app aggiunge `?next=…` per tornare alla pagina di partenza.

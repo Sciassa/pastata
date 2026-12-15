@@ -1,116 +1,121 @@
 # Design system — PASTATA?!
 
-Fonte di verità del codice: `src/styles/tokens.css`. Questo documento spiega il perché.
+Fonte di verità del codice: `src/styles/tokens.css` (token), `src/styles/base.css` (tipografia), `src/styles/app.css`
+(componenti). Questo documento spiega il perché. Versione: **restyle 2 "Sporty editorial"**, 16.12.2026.
+La prima identità (Nothing / dot-matrix, "Etichetta") è stata sostituita del tutto: non esiste un tema alternativo.
 
 ## 1. Direzione
 
-Due direzioni preliminari sono state confrontate.
-
-**A — "Etichetta"** (scelta). Il mondo di riferimento è il pacco di pasta italiano contemporaneo e la scheda tecnica
-di prodotto: titoli condensati in nero pieno, una griglia rigorosa, numerazione editoriale, una riga di specifiche
-(costo, velocità, complessità) come i valori nutrizionali sul retro della confezione. Il linguaggio dot-matrix
-(eredità Nothing) è usato solo dove "parla la macchina": numero della ricetta, wordmark, mascotte, estrazione, timer.
-Fondo Semola, inchiostro Nero Seppia, Pomodoro solo per l'azione principale e per il "?!".
-
-**B — "Terminale".** Fondo OLED nero, tutto in monospace, dot-matrix ovunque, accenti rossi. Più vicina a Nothing OS,
-ma: (1) rischio concreto di sembrare una copia di Nothing; (2) è uno dei look più frequenti nelle interfacce generate
-(nero + un solo accento acceso); (3) il monospace in corpo lungo rende faticosi i procedimenti in cucina.
-
-A vince perché nasce dal soggetto (pasta, packaging, ricettario) e non dal riferimento. B sopravvive come **tema scuro**:
-stessi componenti, superfici nere, stesso uso parsimonioso del rosso.
+**Sporty editorial × cucina italiana × marchio illustrato minimale.** Riferimenti: impaginati sportivi (italico pesante,
+fasce di colore che attraversano la pagina, numeri come maglie), packaging alimentare italiano, illustrazione piatta a
+tratto spesso. Rosso e bianco dominano; il nero è per il testo; il giallo pasta è l'unico accento caldo.
 
 Principi:
-1. **Le illustrazioni del cibo sono il colore.** L'interfaccia è monocroma; il colore arriva dal piatto.
-2. **Il dot-matrix è una voce, non una texture.** Solo numeri, wordmark, mascotte, estrazione, timer.
-3. **Una griglia, molte composizioni.** La home non ripete lo stesso blocco: ogni sezione ha una forma diversa.
-4. **Struttura = informazione.** Numeri solo dove c'è una sequenza vera (numero ricetta, passaggi).
+1. **Un gesto per pagina.** La fascia rossa ("swoosh") compare dove c'è la scena principale: hero, estrazione, regalo,
+   storia. Non diventa una decorazione ripetuta.
+2. **Le mascotte sono il marchio, non l'arredo.** Seppia e scimmietta stanno nell'header (testa), nella scena della home,
+   nell'estrazione, negli stati vuoti e nel regalo. Non in ogni card.
+3. **Titoli italici, testo dritto.** L'italico 800 è la voce del marchio; i procedimenti restano in tondo, leggibili.
+4. **I piatti sono il colore.** Le card sono superfici bianche; il colore arriva dall'illustrazione del piatto.
 5. **In cucina vince la leggibilità.** Corpo grande, contrasto alto, tocchi ampi.
+
+Scartato: il tema "Nothing" (dot-matrix, scatole nere dominanti, titoli enormi), per richiesta esplicita.
 
 ## 2. Colore
 
 | Token | Chiaro | Scuro | Uso |
 |---|---|---|---|
-| `--c-bg` | `#F4F2ED` Semola | `#0D0D0C` | fondo pagina |
-| `--c-surface` | `#FBFAF7` | `#171716` | sheet, dialog, campi |
-| `--c-well` | `#EAE7E0` | `#222220` | chip, aree secondarie |
-| `--c-ink` | `#111111` Nero Seppia | `#F4F2ED` | testo, linee forti, bottoni pieni |
-| `--c-ink-2` | `#4A4946` | `#BDBAB2` | testo secondario (≥ 7:1) |
-| `--c-ink-3` | `#6B6A66` | `#8F8D87` | metadati (≥ 4.5:1) |
-| `--c-line` | `#D9D6CE` | `#2E2D2B` | filetti |
-| `--c-steel` | `#A3A3A3` Acciaio | `#5A5955` | punti spenti del dot-matrix, decorazione |
-| `--c-red` | `#D71920` Pomodoro | `#FF4438` | azione primaria, "?!", errori |
-| `--c-grain` | `#E5C36D` Grano | `#E5C36D` | evidenziazioni (timer attivo, selezione), mai testo su fondo chiaro |
+| `--c-bg` | `#F9F6F1` bianco caldo | `#141312` | fondo pagina |
+| `--c-surface` | `#FFFFFF` | `#1E1C1A` | card, sheet, campi |
+| `--c-well` | `#F2EDE6` | `#262321` | chip, aree secondarie |
+| `--c-ink` | `#161616` | `#F9F6F1` | testo |
+| `--c-ink-2` | `#46423E` | `#CFC8BF` | testo secondario |
+| `--c-ink-3` | `#6B665F` | `#A39B91` | metadati |
+| `--c-line` / `--c-line-2` | `#E7E0D6` / `#D6CDC1` | `#34302C` / `#48423C` | filetti, bordi di campi |
+| `--c-red` | `#E50914` | `#FF3B45` | riempimenti: bottone primario, swoosh, marchio, stelle |
+| `--c-red-text` | `#D00610` | `#FF5A62` | **testo** rosso (kicker, numeri, link attivi) |
+| `--c-red-soft` | `#FDE9E9` | `#3A1416` | fondi di evidenza |
+| `--c-pasta` | `#F4C45B` | `#F4C45B` | accento caldo: banner demo, selezione, timer |
+| `--c-pasta-soft` | `#FDF3DC` | `#3A2F17` | dedica, fondi caldi |
 
-Contrasti verificati: ink su bg 17.6:1; ink-2 su bg 8.4:1; ink-3 su bg 4.9:1; bianco su red 5.0:1; ink su grain 11:1.
-Il rosso non si usa per decorare: un solo elemento rosso per schermata, salvo errori.
+Contrasti misurati (WCAG): ink su bg 16,8:1 · ink-2 su bg 9,2:1 · ink-3 su bg 5,3:1 · bianco su red 4,8:1 (testo bottoni
+≥ 14 px bold) · red-text su bg 5,2:1 · ink su pasta 11,1:1 · red-text scuro su bg scuro 6,1:1.
+Perché `--c-red-text`: `#E50914` sul bianco caldo fa 4,45:1, appena sotto AA per il testo piccolo. Il rosso del marchio resta
+`#E50914` ovunque sia un riempimento o un grafico.
 
 ## 3. Tipografia
 
-- **Archivo** (variabile, assi `wght` 100–900 e `wdth` 62–125, OFL). Titoli condensati (`wdth` 62–75) come sulle
-  confezioni; testo a larghezza normale.
-- **IBM Plex Mono** (400/500, OFL) solo per dati: minuti, quantità, numeri, timer.
-- **Dot-matrix proprietario** (`src/brand/dotfont.ts`, griglia 5×7, disegnato per PASTATA?!), reso in SVG.
+- **Archivo** variabile (OFL), self-hosted, ridotta agli assi usati (wght 400–800, wdth 62–100), tondo e italico.
+- Nessun monospace: i dati usano Archivo con cifre tabellari (`font-variant-numeric: tabular-nums`).
+- Wordmark **PASTATA?!**: tracciato SVG da Archivo Black Italic, kerning stretto (`scripts/generate-wordmark.py`).
 
-| Ruolo | Dimensione | Peso / larghezza | Interlinea |
+| Ruolo | Dimensione | Stile | Interlinea |
 |---|---|---|---|
-| display | clamp(2.6rem, 10vw, 5.5rem) | 800 / 68 | 0.92 |
-| h1 | clamp(2rem, 6vw, 3.25rem) | 780 / 72 | 0.98 |
-| h2 | clamp(1.375rem, 3vw, 1.75rem) | 720 / 82 | 1.1 |
-| h3 | 1.125rem | 650 / 92 | 1.25 |
-| body | 1rem (17px su mobile) | 420 / 100 | 1.5 |
-| small | 0.875rem | 450 / 100 | 1.45 |
-| data | 0.8125rem Plex Mono | 400 | 1.3 |
-| cook | clamp(1.5rem, 5.5vw, 2.25rem) | 560 / 96 | 1.3 |
+| display | clamp(2.25rem, 8vw, 3.75rem) | italico 800 | 0.98 |
+| h1 | clamp(1.75rem, 5.2vw, 2.5rem) | italico 800 | 1.02 |
+| h2 | clamp(1.3rem, 3vw, 1.625rem) | italico 800 | 1.1 |
+| h3 | 1.125rem | tondo 700 | 1.25 |
+| body | 1.0625rem (1rem su desktop) | tondo 420 | 1.5 |
+| small | 0.875rem | tondo 450 | 1.45 |
+| kicker | 0.75rem maiuscolo, spaziatura .18em | 750, trattino rosso 22×3 a sinistra | 1.2 |
+| cook | clamp(1.5rem, 5.5vw, 2.25rem) | tondo 560 | 1.3 |
 
-Maiuscolo: solo wordmark e titoli display delle ricette. Etichette e bottoni in sentence case.
+I titoli delle ricette sono h1, non display: il restyle ha tolto i titoli enormi.
 
-## 4. Spazio, griglia, bordi
+## 4. Spazio, griglia, forme
 
-- Scala 4 px: 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 96 (`--s-1`…`--s-9`).
-- Griglia: mobile 4 colonne, margini 16; tablet (≥ 600) 8 colonne, margini 24; desktop (≥ 900) 12 colonne, max 1240, gutter 24.
-- Breakpoint: `600px`, `900px`, `1200px`.
-- Bordi: filetti 1 px `--c-line`; 1.5 px `--c-ink` per strutture forti. Raggi: 0 per blocchi editoriali e schede;
-  999 px solo per chip e interruttori; 16 px solo per gli angoli superiori dei bottom sheet. Niente card arrotondate ovunque.
-- Ombre: nessuna nei contenuti. Solo sheet/dialog: `0 -1px 0 var(--c-line), 0 -24px 48px rgb(0 0 0 / .12)`.
+- Scala 4 px: 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 96 (`--s-1`…`--s-9`). Margini 16 / 24 / 32 px.
+- Contenuto max 1240 px. Breakpoint usati: 380, 420, 600, 720, 900, 1024, 1200.
+- Raggi: 6 (campi piccoli) · 10 · 14 (illustrazioni) · 20 (card, sezioni) · pill (bottoni, chip).
+- Ombre: solo `--c-card-shadow`, leggerissima, sulle card. Nessun glassmorphism, nessun gradiente.
+- Header: testa della seppia + wordmark rosso; su mobile ricerca e menu; da 1024 px nav orizzontale + ricerca.
+- Bottom nav mobile: Home, Ricette, Estrai, Diario, Lista. Le altre pagine stanno nel menu.
 
-## 5. Interazione e movimento
+## 5. Movimento
 
 | Token | Valore | Uso |
 |---|---|---|
 | `--ease-out` | cubic-bezier(0.23, 1, 0.32, 1) | entrate, feedback |
 | `--ease-in-out` | cubic-bezier(0.77, 0, 0.175, 1) | spostamenti |
 | `--ease-drawer` | cubic-bezier(0.32, 0.72, 0, 1) | bottom sheet |
-| `--dur-press` | 120 ms | pressione bottoni (scale .97) |
-| `--dur-ui` | 200 ms | stati, toggle |
-| `--dur-sheet` | 340 ms | sheet, dialog |
+| `--dur-press` / `--dur-ui` / `--dur-sheet` | 120 / 200 / 340 ms | pressione, stati, sheet |
 
-Regole (da Emil Kowalski / Impeccable): niente animazioni su azioni ripetute da tastiera, niente entrate a cascata delle
-sezioni, una sola sequenza orchestrata (l'estrazione, ≤ 1.4 s). `prefers-reduced-motion`: tutto diventa dissolvenza
-istantanea o nulla; l'estrazione mostra subito il risultato.
+Una sola sequenza orchestrata: l'estrazione (le mascotte saltellano mentre il numero gira, la seppia esulta alla fine,
+≤ 1,4 s). Regalo: entrata solo con `transform` (non nasconde il contenuto più grande, LCP intatto).
+`prefers-reduced-motion`: niente salti, risultato immediato.
 
-Focus: anello 2 px `--c-ink` con offset 2 px (scuro: semola). Mai rimosso. Target tattili ≥ 44×44 px, gap ≥ 8 px.
+Focus: contorno 3 px rosso con offset. Target tattili ≥ 44×44 px.
 
-## 6. Iconografia
+## 6. Marchio e mascotte
 
-Lucide (stroke 1.75) per azioni generiche. Icone proprietarie dot-matrix: mascotte, "?!". Pittogrammi delle tecniche
-(bollire, saltare, mantecare, frullare, tostare…) disegnati su griglia per la guida visiva dei passaggi.
+Generati da script, SVG puri senza riferimenti esterni (`npm run brand:mascots`, `scripts/generate-brand-assets.mts`):
 
-## 7. Componenti
+- **Seppia** = Seppia: mantello a cupola con bandana a pois e fiocco, pinne ondulate, quattro braccia e due tentacoli
+  arricciati. È una seppia, non un polpo.
+- **Scimmietta** = Pietro: rossa, maschera chiara sul muso, in piedi.
+- Varianti: `seppia`, `seppia-cheer`, `scimmia`, `scimmia-cheer`, `cucinano` (insieme sulla padella), `head` (header,
+  favicon, icona PWA). Niente figure umane, niente personaggi commerciali, niente emoji.
+- Icona PWA: fondo bianco caldo, fascia rossa, testa della seppia; versione maskable con zona sicura.
 
-Wordmark · Mascotte (idle, blink, loading, empty, sleep) · DotNumber · Stelle con etichetta · RecipeVisual (illustrazione
-procedurale) · TechniqueGlyph · RecipeCard (tre varianti: riga, etichetta, poster) · FilterSheet · Chip · Stepper porzioni ·
-Bottom nav · Top bar · Sheet · Dialog di conferma · Toast · Skeleton · EmptyState · ErrorState · Timer.
+## 7. Illustrazioni dei piatti
 
-## 8. Stati
+`src/visual/plate.ts`: per ogni ricetta un SVG 400×400 deterministico, vista dall'alto. Fondo caldo, fascia rossa o
+gialla, piatto / ciotola / padella, condimento del colore giusto, il formato di pasta reale (lunga a nido, corta sparsa)
+e fino a quattro ingredienti protagonisti. Seme = id ricetta: stabile e diverso per ogni piatto (test: 108 su 108
+distinti, nessun riferimento esterno, < 90 KB ciascuno). Sono **illustrazioni**, dichiarate ovunque: nella didascalia
+("Illustrazione PASTATA?!, non una foto del piatto"), nell'alt e in `data/assets_manifest.json`.
 
-- **Skeleton**: blocchi `--c-well` senza shimmer (rispetto del movimento ridotto), stessa geometria del contenuto.
-- **Vuoto**: mascotte in variante "empty", una frase che dice cosa fare, un'azione.
-- **Errore**: cosa è successo + come risolvere, mai scuse. Backend non raggiungibile: banner sottile, il catalogo resta usabile.
-- **Offline**: indicatore discreto in top bar; funzioni che richiedono rete disabilitate con spiegazione.
+## 8. Componenti
 
-## 9. Illustrazioni delle ricette
+Wordmark · Mascot · RecipeNumber ("N°047") · BigNumber · Swoosh (hero, banner) · Stelle con etichetta · RecipeVisual ·
+CategoryIcon (13 pittogrammi propri) · TechniqueGlyph · RecipeCard · FilterSheet · Chip · Stepper porzioni · Bottom nav ·
+Top bar · Sheet · Dialog · Toast · Skeleton · EmptyState · ErrorState · Timer · Timeline (storia) · Persona (demo) ·
+DemoBanner.
 
-Ogni ricetta ha un'illustrazione SVG deterministica (`src/components/RecipeVisual.tsx`): su un campo a punti, il
-formato di pasta reale disegnato geometricamente, tinto con il colore del condimento, e fino a quattro glifi degli
-ingredienti protagonisti. Il seme è l'id della ricetta: la composizione è stabile e diversa per ogni piatto.
-Sono illustrazioni, non foto, e sono dichiarate come tali nel manifest degli asset.
+## 9. Stati
+
+- **Skeleton**: blocchi `--c-well` senza shimmer, stessa geometria del contenuto.
+- **Vuoto**: una mascotte, una frase che dice cosa fare, un'azione.
+- **Errore**: cosa è successo e cosa fare. Backend irraggiungibile: banner sottile, il ricettario resta usabile.
+- **Offline**: indicatore in top bar; le funzioni che richiedono rete lo dicono.
+- **Demo**: striscia gialla fissa in alto "Modalità demo — dati salvati su questo dispositivo".

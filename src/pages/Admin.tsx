@@ -424,6 +424,8 @@ function DataTab() {
       download(`pastata-backup-${stamp()}.json`, {
         format: 'pastata-backup',
         version: 1,
+        // La versione vera rifiuta i backup della demo: i dati di prova non passano mai in produzione.
+        origin: __DEMO__ ? 'demo' : 'live',
         exportedAt: new Date().toISOString(),
         note: 'Le foto non sono incluse: si scaricano dalla pagina di ogni pastata o dal pannello Supabase (Storage › diary-photos).',
         recipeRows: rows,
@@ -445,8 +447,12 @@ function DataTab() {
     if (!file) return;
     setBusy(true);
     try {
-      const data = JSON.parse(await file.text()) as { format?: string; recipeRows?: Array<{ id: string; status: 'active' | 'archived' | 'deleted'; origin: 'catalog' | 'custom'; data: unknown }>; settings?: Record<string, unknown> };
+      const data = JSON.parse(await file.text()) as { format?: string; origin?: string; recipeRows?: Array<{ id: string; status: 'active' | 'archived' | 'deleted'; origin: 'catalog' | 'custom'; data: unknown }>; settings?: Record<string, unknown> };
       if (data.format !== 'pastata-backup') throw new Error('formato');
+      if (!__DEMO__ && data.origin === 'demo') {
+        toast.show('Questo è un backup della versione demo: nella versione vera non si importa.', { tone: 'error' });
+        return;
+      }
       let n = 0;
       for (const row of data.recipeRows ?? []) {
         if (row.data && !RecipeSchema.safeParse({ ...(row.data as object), id: row.id }).success) continue;

@@ -33,7 +33,26 @@ function staticShell(base: string): Plugin {
   const [, , w, h] = vb.split(' ').map(Number) as [number, number, number, number];
   const svg = `<svg class="wordmark" viewBox="${vb}" height="20" width="${Math.round((20 * w) / h)}" aria-hidden="true"><path d="${d}" fill="currentColor"/></svg>`;
   const shell = `<div id="root"><div class="shell"><header class="topbar"><div class="topbar__inner"><a class="topbar__brand" href="${base}" aria-label="PASTATA?! — home"><span class="topbar__mascot" aria-hidden="true"></span>${svg}</a></div></header></div></div>`;
-  return { name: 'pastata-static-shell', transformIndexHtml: (html) => html.replace('<div id="root"></div>', shell) };
+  return {
+    name: 'pastata-static-shell',
+    transformIndexHtml: {
+      order: 'post',
+      handler(html, ctx) {
+        let out = html.replace('<div id="root"></div>', shell);
+        // Le mascotte sono <img> create da React: senza preload il browser le scopre solo dopo il JavaScript.
+        // La scena della home è il contenuto più grande (LCP); la testa sta nell'intestazione di ogni pagina.
+        const assets = Object.keys(ctx.bundle ?? {});
+        const links = ['cucinano', 'head']
+          .map((n) => assets.find((f) => new RegExp(`^assets/${n}-[\\w-]+\\.svg$`).test(f)))
+          .filter(Boolean)
+          .map((f, i) => `<link rel="preload" as="image" type="image/svg+xml" href="${base}${f}"${i === 0 ? ' fetchpriority="high"' : ''} />`);
+        if (links.length) out = out.replace('</head>', `    ${links.join('\n    ')}\n  </head>`);
+        const head = assets.find((f) => /^assets\/head-[\w-]+\.svg$/.test(f));
+        if (head) out = out.replace('<span class="topbar__mascot" aria-hidden="true"></span>', `<img class="mascot topbar__mascot" src="${base}${head}" width="40" height="40" alt="" />`);
+        return out;
+      },
+    },
+  };
 }
 
 /**

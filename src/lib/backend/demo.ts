@@ -22,6 +22,9 @@ import {
   type SettingKey,
 } from './types';
 
+// La CSP vieta eval: Zod non prova nemmeno a compilare i validatori con new Function.
+z.config({ jitless: true });
+
 export const DEMO_DB_NAME = 'pastata-demo';
 const DB_VERSION = 1;
 /** Versione del documento salvato. Se cambia la forma dei dati, aggiungere un passo in MIGRATIONS. */

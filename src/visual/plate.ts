@@ -395,12 +395,26 @@ function escapeXml(s: string) {
   return s.replace(/[<>&"']/g, (ch) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;', "'": '&apos;' })[ch]!);
 }
 
+/**
+ * Codifica minima per un data URI SVG: solo i caratteri che lo romperebbero (% # < > e virgolette doppie → singole).
+ * encodeURIComponent gonfia ogni spazio, virgola e barra: così il risultato pesa circa un terzo in meno.
+ */
+export function compactSvgUri(svg: string): string {
+  return svg
+    .replace(/\s+/g, ' ')
+    .replace(/"/g, "'")
+    .replace(/%/g, '%25')
+    .replace(/#/g, '%23')
+    .replace(/</g, '%3C')
+    .replace(/>/g, '%3E');
+}
+
 const cache = new Map<string, string>();
 export function recipeVisualDataUri(input: VisualInput): string {
   const key = `${input.id}|${input.shape}|${input.sauce}|${input.hero.join(',')}`;
   let uri = cache.get(key);
   if (!uri) {
-    uri = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(plateSvg(input));
+    uri = 'data:image/svg+xml;charset=utf-8,' + compactSvgUri(plateSvg(input));
     if (cache.size > 300) cache.clear();
     cache.set(key, uri);
   }

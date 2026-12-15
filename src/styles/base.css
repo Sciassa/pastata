@@ -159,7 +159,7 @@ ol[role='list'] {
   flex: none;
 }
 .kicker--red {
-  color: var(--c-red);
+  color: var(--c-red-text);
 }
 .t-muted {
   color: var(--c-ink-2);

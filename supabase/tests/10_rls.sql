@@ -39,8 +39,19 @@ insert into auth.users values
   ('00000000-0000-0000-0000-00000000000b', 'pietro@example.com'),
   ('00000000-0000-0000-0000-00000000000c', 'estraneo@example.com'),
   ('00000000-0000-0000-0000-00000000000d', 'collab@example.com');
+update auth.users set email_confirmed_at = now();
+-- Un impostore registrato con email e password usando l'indirizzo di un invitato, senza confermarla.
+insert into auth.users values ('00000000-0000-0000-0000-0000000000ee', 'nuovo-invitato@example.com', null);
+insert into public.invites (email, role) values ('nuovo-invitato@example.com', 'owner');
 -- Bootstrap documentato: l'owner si nomina SOLO dal SQL editor, con un invito esplicito.
 insert into public.invites (email, role) values ('seppia@example.com', 'owner');
+
+-- 0. Email non confermata: user_metadata.email_verified (modificabile dall'utente) non basta per accettare un invito
+select pg_temp.as_user('00000000-0000-0000-0000-0000000000ee', 'nuovo-invitato@example.com');
+select pg_temp.expect_rows($q$ select 1 where public.claim_invite() is null $q$, 1, 'impostore con email non confermata: nessun ruolo');
+select pg_temp.expect_rows($q$ select * from public.diary_entries $q$, 0, 'impostore: diario invisibile');
+reset role;
+select pg_temp.expect_rows($q$ select 1 from public.invites where email = 'nuovo-invitato@example.com' and accepted_at is null $q$, 1, 'l''invito resta libero per la persona vera');
 
 -- 1. Un estraneo autenticato non diventa membro e non può auto-assegnarsi ruoli
 select pg_temp.as_user('00000000-0000-0000-0000-00000000000c', 'estraneo@example.com');
@@ -131,6 +142,17 @@ select pg_temp.as_user('00000000-0000-0000-0000-00000000000b', 'pietro@example.c
 select pg_temp.expect_rows($q$ select * from public.diary_entries $q$, 0, 'pietro rimosso: diario invisibile');
 select pg_temp.expect_rows($q$ select 1 where public.claim_invite() is null $q$, 1, 'pietro rimosso: l''invito usato non si riutilizza');
 reset role;
+
+-- 8. Cancellare un account (azione di sistema, senza identità utente) non blocca e non cancella il diario:
+--    created_by diventa null (migrazione 20261216000001). Prima falliva per il vincolo NOT NULL.
+select set_config('request.jwt.claims', '', true);
+create temp table t_before as
+  select (select count(*) from public.diary_entries where created_by = '00000000-0000-0000-0000-00000000000b') as entries,
+         (select count(*) from public.diary_ratings where created_by = '00000000-0000-0000-0000-00000000000b') as ratings;
+select pg_temp.expect_rows($q$ select 1 from t_before where entries > 0 $q$, 1, 'pietro ha scritto nel diario');
+delete from auth.users where id = '00000000-0000-0000-0000-00000000000b';
+select pg_temp.expect_rows($q$ select 1 from public.diary_entries e, t_before t where e.created_by is null having count(*) = max(t.entries) $q$, 1, 'account cancellato: le sue voci restano, senza autore');
+select pg_temp.expect_rows($q$ select 1 from public.diary_ratings r, t_before t where r.created_by is null having count(*) = max(t.ratings) $q$, 1, 'account cancellato: i suoi voti restano, senza autore');
 
 rollback;
 \echo 'TUTTI I TEST RLS SUPERATI'

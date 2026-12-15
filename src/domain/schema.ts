@@ -12,6 +12,9 @@ import {
   CUISINES,
 } from './constants';
 
+// La CSP vieta eval: Zod non prova nemmeno a compilare i validatori con new Function.
+z.config({ jitless: true });
+
 export * from './constants';
 
 const rating = z.number().int().min(1).max(5);
