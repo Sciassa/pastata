@@ -3,6 +3,24 @@ import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 import { fileURLToPath, URL } from 'node:url';
+import { readFileSync } from 'node:fs';
+
+/** Header del blocco "/*" di public/_headers: `vite preview` li applica, così i test girano con la stessa CSP. */
+function previewHeaders(): Record<string, string> {
+  const out: Record<string, string> = {};
+  let inRoot = false;
+  for (const line of readFileSync(new URL('./public/_headers', import.meta.url), 'utf8').split('\n')) {
+    if (/^\S/.test(line)) inRoot = line.trim() === '/*';
+    else if (inRoot && line.includes(':')) {
+      const i = line.indexOf(':');
+      out[line.slice(0, i).trim()] = line.slice(i + 1).trim();
+    }
+  }
+  // In locale (http) niente upgrade a https né HSTS.
+  if (out['Content-Security-Policy']) out['Content-Security-Policy'] = out['Content-Security-Policy'].replace(/;\s*upgrade-insecure-requests/, '');
+  delete out['Strict-Transport-Security'];
+  return out;
+}
 
 export default defineConfig(({ mode, command }) => {
   const env = loadEnv(mode, process.cwd(), 'VITE_');
@@ -18,6 +36,7 @@ export default defineConfig(({ mode, command }) => {
         '@data': fileURLToPath(new URL('./data', import.meta.url)),
       },
     },
+    preview: { headers: previewHeaders() },
     build: { target: 'es2022', sourcemap: false, chunkSizeWarningLimit: 700 },
     plugins: [
       react(),

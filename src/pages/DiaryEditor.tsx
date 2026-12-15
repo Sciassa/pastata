@@ -1,0 +1,407 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
+import { Camera, ImagePlus, RotateCcw, X } from 'lucide-react';
+import { useCatalog } from '@/state/catalog';
+import { useAuth } from '@/state/auth';
+import { useToast } from '@/state/toast';
+import { useDiary } from '@/state/diary';
+import { MembersOnly } from '@/components/Gate';
+import { PrivatePhoto } from '@/components/PrivatePhoto';
+import { TagInput } from '@/components/Filters';
+import { Loading, EmptyState } from '@/components/States';
+import { pad3 } from '@/components/Brand';
+import { usePageTitle } from '@/lib/usePageTitle';
+import { prepareImage, formatBytes, ImageError, ACCEPTED, type PreparedImage } from '@/lib/image';
+import { BackendError, type DiaryEntry, type DiaryEntryInput, type DiaryRating } from '@/lib/backend';
+
+type Precision = DiaryEntry['datePrecision'];
+
+interface QueuedPhoto {
+  key: string;
+  name: string;
+  state: 'preparing' | 'ready' | 'uploading' | 'done' | 'error';
+  progress: number;
+  prepared?: PreparedImage;
+  error?: string;
+}
+
+export default function DiaryEditor() {
+  const { id } = useParams();
+  usePageTitle(id ? 'Modifica pastata' : 'Nuova pastata', { noindex: true });
+  return (
+    <div className="page wrap page--narrow">
+      <MembersOnly>
+        <Editor id={id} />
+      </MembersOnly>
+    </div>
+  );
+}
+
+function Editor({ id }: { id?: string }) {
+  const { status, entries } = useDiary();
+  if (status !== 'ready') return <Loading />;
+  const existing = id ? entries.find((e) => e.id === id) : undefined;
+  if (id && !existing) return <EmptyState title="Pastata non trovata" action={<Link to="/diario" className="btn btn--ink">Diario</Link>} />;
+  return <Form existing={existing} key={existing?.id ?? 'new'} />;
+}
+
+function dateValue(e?: DiaryEntry): string {
+  if (!e?.cookedOn) return '';
+  if (e.datePrecision === 'month') return e.cookedOn.slice(0, 7);
+  if (e.datePrecision === 'year') return e.cookedOn.slice(0, 4);
+  return e.cookedOn;
+}
+
+function toCookedOn(value: string, p: Precision): string | null {
+  if (p === 'unknown' || !value) return null;
+  if (p === 'year') return /^\d{4}$/.test(value) ? `${value}-01-01` : null;
+  if (p === 'month') return /^\d{4}-\d{2}$/.test(value) ? `${value}-01` : null;
+  return /^\d{4}-\d{2}-\d{2}$/.test(value) ? value : null;
+}
+
+function Form({ existing }: { existing?: DiaryEntry }) {
+  const { recipes, byId } = useCatalog();
+  const { backend } = useAuth();
+  const { entries, upsertLocal } = useDiary();
+  const toast = useToast();
+  const navigate = useNavigate();
+  const [params] = useSearchParams();
+
+  const [number, setNumber] = useState<number>(existing?.number ?? 0);
+  const [mode, setMode] = useState<'recipe' | 'custom' | 'none'>(existing ? (existing.recipeId ? 'recipe' : existing.customTitle ? 'custom' : 'none') : 'recipe');
+  const [recipeId, setRecipeId] = useState<string>(existing?.recipeId ?? params.get('ricetta') ?? '');
+  const [recipeQuery, setRecipeQuery] = useState('');
+  const [customTitle, setCustomTitle] = useState(existing?.customTitle ?? '');
+  const [precision, setPrecision] = useState<Precision>(existing?.datePrecision ?? 'day');
+  const [date, setDate] = useState(existing ? dateValue(existing) : new Date().toISOString().slice(0, 10));
+  const [participants, setParticipants] = useState<string[]>(existing?.participants ?? []);
+  const [scores, setScores] = useState<Record<string, number | ''>>(() => Object.fromEntries((existing?.ratings ?? []).map((r) => [r.participant, r.score])));
+  const [wouldRedo, setWouldRedo] = useState<DiaryEntry['wouldRedo']>(existing?.wouldRedo ?? null);
+  const [changes, setChanges] = useState(existing?.changes ?? '');
+  const [notes, setNotes] = useState(existing?.notes ?? '');
+  const [queue, setQueue] = useState<QueuedPhoto[]>([]);
+  const [saving, setSaving] = useState(false);
+  const [savedId, setSavedId] = useState<string | null>(existing?.id ?? null);
+  const fileRef = useRef<HTMLInputElement>(null);
+  const camRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (!existing && backend) backend.nextDiaryNumber().then(setNumber).catch(() => setNumber(entries.reduce((m, e) => Math.max(m, e.number), 0) + 1));
+  }, [existing, backend, entries]);
+
+  useEffect(() => () => queue.forEach((q) => q.prepared && URL.revokeObjectURL(q.prepared.previewUrl)), []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const recipeMatches = useMemo(() => {
+    const q = recipeQuery.trim().toLowerCase();
+    if (!q) return [];
+    return recipes.filter((r) => r.title.toLowerCase().includes(q) || String(r.number) === q).slice(0, 8);
+  }, [recipeQuery, recipes]);
+
+  const usedNumber = entries.some((e) => e.number === number && e.id !== existing?.id);
+
+  const addFiles = async (files: FileList | null) => {
+    if (!files) return;
+    const list = [...files].slice(0, 10);
+    for (const file of list) {
+      const key = `${file.name}-${file.size}-${Math.random().toString(36).slice(2, 6)}`;
+      setQueue((q) => [...q, { key, name: file.name, state: 'preparing', progress: 0 }]);
+      try {
+        const prepared = await prepareImage(file);
+        setQueue((q) => q.map((x) => (x.key === key ? { ...x, state: 'ready', prepared } : x)));
+      } catch (e) {
+        setQueue((q) => q.map((x) => (x.key === key ? { ...x, state: 'error', error: e instanceof ImageError ? e.message : 'Foto non leggibile.' } : x)));
+      }
+    }
+  };
+
+  const uploadOne = async (entryId: string, q: QueuedPhoto): Promise<boolean> => {
+    if (!q.prepared || !backend) return false;
+    setQueue((l) => l.map((x) => (x.key === q.key ? { ...x, state: 'uploading', progress: 0, error: undefined } : x)));
+    try {
+      const photo = await backend.uploadPhoto(entryId, q.prepared.blob, { width: q.prepared.width, height: q.prepared.height, ext: q.prepared.ext }, (p) =>
+        setQueue((l) => l.map((x) => (x.key === q.key ? { ...x, progress: p } : x))),
+      );
+      setQueue((l) => l.map((x) => (x.key === q.key ? { ...x, state: 'done', progress: 1 } : x)));
+      const cur = entriesRef.current.find((e) => e.id === entryId);
+      if (cur) upsertLocal({ ...cur, photos: [...cur.photos, photo] });
+      return true;
+    } catch (e) {
+      const msg =
+        e instanceof BackendError && e.code === 'quota'
+          ? 'Spazio gratuito esaurito: elimina qualche foto o controlla la quota nel pannello Supabase.'
+          : 'Caricamento non riuscito. Riprova.';
+      setQueue((l) => l.map((x) => (x.key === q.key ? { ...x, state: 'error', error: msg } : x)));
+      return false;
+    }
+  };
+  const entriesRef = useRef(entries);
+  entriesRef.current = entries;
+
+  const save = async (ev: React.FormEvent) => {
+    ev.preventDefault();
+    if (!backend || saving) return;
+    if (usedNumber) {
+      toast.show(`Il numero ${number} è già usato.`, { tone: 'error' });
+      return;
+    }
+    setSaving(true);
+    try {
+      let entryId = savedId;
+      const input: DiaryEntryInput = {
+        id: entryId ?? undefined,
+        number,
+        recipeId: mode === 'recipe' && recipeId ? recipeId : null,
+        customTitle: mode === 'custom' && customTitle.trim() ? customTitle.trim().slice(0, 120) : null,
+        cookedOn: toCookedOn(date, precision),
+        datePrecision: toCookedOn(date, precision) ? precision : 'unknown',
+        participants,
+        notes: notes.trim() || null,
+        changes: changes.trim() || null,
+        wouldRedo,
+      };
+      const saved = await backend.saveDiaryEntry(input);
+      entryId = saved.id;
+      setSavedId(saved.id);
+      const ratings: DiaryRating[] = participants.flatMap((p) => (typeof scores[p] === 'number' ? [{ participant: p, score: scores[p] as number }] : []));
+      await backend.setRatings(saved.id, ratings);
+      upsertLocal({ ...saved, ratings, photos: existing?.photos ?? saved.photos });
+      entriesRef.current = [...entriesRef.current.filter((e) => e.id !== saved.id), { ...saved, ratings, photos: existing?.photos ?? saved.photos }];
+      let ok = true;
+      for (const q of queue.filter((x) => x.state === 'ready' || x.state === 'error')) if (q.prepared) ok = (await uploadOne(saved.id, q)) && ok;
+      if (ok) {
+        toast.show(existing ? 'Modifiche salvate.' : `Pastata #${pad3(number)} salvata.`);
+        navigate(`/diario/${saved.id}`, { replace: true });
+      } else {
+        toast.show('Voce salvata, ma alcune foto non sono state caricate: riprova da qui.', { tone: 'error' });
+      }
+    } catch (e) {
+      toast.show(e instanceof BackendError && e.code === 'invalid' ? 'Dati non validi: controlla il numero e i campi.' : 'Salvataggio non riuscito: controlla la connessione.', { tone: 'error' });
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const selected = recipeId ? byId.get(recipeId) : undefined;
+
+  return (
+    <form className="form diary-form" onSubmit={(e) => void save(e)}>
+      <header className="page-head">
+        <h1 className="t-h1">{existing ? `Pastata #${pad3(existing.number)}` : 'Nuova pastata'}</h1>
+        <p className="t-muted">Scrivete solo quello che ricordate: tutto tranne il numero è facoltativo.</p>
+      </header>
+
+      <div className="field field--inline">
+        <label htmlFor="d-num">Numero</label>
+        <input id="d-num" className="input input--short t-data" type="number" min={1} max={9999} value={number || ''} onChange={(e) => setNumber(Number(e.target.value))} required aria-invalid={usedNumber} />
+        {usedNumber && <p className="field__error">Già usato da un'altra pastata.</p>}
+      </div>
+
+      <fieldset className="field">
+        <legend>Cosa avete cucinato</legend>
+        <div className="seg-row" role="radiogroup">
+          {(
+            [
+              ['recipe', 'Dal ricettario'],
+              ['custom', 'Altra ricetta'],
+              ['none', 'Non ricordo'],
+            ] as const
+          ).map(([k, l]) => (
+            <button key={k} type="button" role="radio" aria-checked={mode === k} className={`seg ${mode === k ? 'is-on' : ''}`} onClick={() => setMode(k)}>
+              {l}
+            </button>
+          ))}
+        </div>
+        {mode === 'recipe' &&
+          (selected ? (
+            <p className="picked">
+              <span className="t-data">{pad3(selected.number)}</span> {selected.title}
+              <button type="button" className="link-btn" onClick={() => setRecipeId('')}>
+                Cambia
+              </button>
+            </p>
+          ) : (
+            <div className="combo">
+              <label htmlFor="d-recipe" className="sr-only">
+                Cerca la ricetta
+              </label>
+              <input id="d-recipe" className="input" value={recipeQuery} onChange={(e) => setRecipeQuery(e.target.value)} placeholder="Cerca per nome o numero" autoComplete="off" />
+              {recipeMatches.length > 0 && (
+                <ul className="suggest">
+                  {recipeMatches.map((r) => (
+                    <li key={r.id}>
+                      <button type="button" className="suggest__item" onClick={() => { setRecipeId(r.id); setRecipeQuery(''); }}>
+                        <span className="t-data">{pad3(r.number)}</span> {r.title}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          ))}
+        {mode === 'custom' && (
+          <>
+            <label htmlFor="d-title" className="sr-only">
+              Nome della ricetta
+            </label>
+            <input id="d-title" className="input" value={customTitle} onChange={(e) => setCustomTitle(e.target.value)} maxLength={120} placeholder="Come la chiamate voi" />
+          </>
+        )}
+      </fieldset>
+
+      <fieldset className="field">
+        <legend>Quando</legend>
+        <div className="seg-row" role="radiogroup" aria-label="Precisione della data">
+          {(
+            [
+              ['day', 'Giorno'],
+              ['month', 'Mese'],
+              ['year', 'Anno'],
+              ['unknown', 'Non so'],
+            ] as const
+          ).map(([k, l]) => (
+            <button
+              key={k}
+              type="button"
+              role="radio"
+              aria-checked={precision === k}
+              className={`seg ${precision === k ? 'is-on' : ''}`}
+              onClick={() => {
+                setPrecision(k);
+                if (k === 'month') setDate((d) => d.slice(0, 7));
+                if (k === 'year') setDate((d) => d.slice(0, 4));
+              }}
+            >
+              {l}
+            </button>
+          ))}
+        </div>
+        {precision !== 'unknown' && (
+          <input
+            aria-label="Data"
+            className="input input--short"
+            type={precision === 'day' ? 'date' : precision === 'month' ? 'month' : 'number'}
+            min={precision === 'year' ? 2000 : undefined}
+            max={precision === 'year' ? 2100 : undefined}
+            value={date}
+            onChange={(e) => setDate(e.target.value)}
+          />
+        )}
+      </fieldset>
+
+      <div className="field">
+        <TagInput id="d-people" label="Chi c'era" values={participants} onChange={(p) => setParticipants(p.slice(0, 12))} suggestions={[]} placeholder="Nome e invio" />
+      </div>
+
+      {participants.length > 0 && (
+        <fieldset className="field">
+          <legend>Voti, ognuno il suo (1–10)</legend>
+          <ul className="score-inputs">
+            {participants.map((p) => (
+              <li key={p}>
+                <label htmlFor={`s-${p}`}>{p}</label>
+                <select id={`s-${p}`} className="input input--short" value={scores[p] ?? ''} onChange={(e) => setScores((s) => ({ ...s, [p]: e.target.value ? Number(e.target.value) : '' }))}>
+                  <option value="">—</option>
+                  {Array.from({ length: 10 }, (_, i) => i + 1).map((n) => (
+                    <option key={n} value={n}>
+                      {n}
+                    </option>
+                  ))}
+                </select>
+              </li>
+            ))}
+          </ul>
+        </fieldset>
+      )}
+
+      <fieldset className="field">
+        <legend>Da rifare?</legend>
+        <div className="seg-row" role="radiogroup">
+          {(
+            [
+              ['si', 'Sì'],
+              ['forse', 'Forse'],
+              ['no', 'No'],
+            ] as const
+          ).map(([k, l]) => (
+            <button key={k} type="button" role="radio" aria-checked={wouldRedo === k} className={`seg ${wouldRedo === k ? 'is-on' : ''}`} onClick={() => setWouldRedo(wouldRedo === k ? null : k)}>
+              {l}
+            </button>
+          ))}
+        </div>
+      </fieldset>
+
+      <div className="field">
+        <label htmlFor="d-changes">Cosa avete cambiato rispetto alla ricetta</label>
+        <textarea id="d-changes" className="input" rows={3} maxLength={2000} value={changes} onChange={(e) => setChanges(e.target.value)} />
+      </div>
+      <div className="field">
+        <label htmlFor="d-notes">Note</label>
+        <textarea id="d-notes" className="input" rows={4} maxLength={4000} value={notes} onChange={(e) => setNotes(e.target.value)} />
+      </div>
+
+      <fieldset className="field">
+        <legend>Foto</legend>
+        {existing && existing.photos.length > 0 && (
+          <div className="thumbs">
+            {existing.photos.map((p) => (
+              <PrivatePhoto key={p.id} photo={p} alt="" className="thumb" sizes="120px" />
+            ))}
+          </div>
+        )}
+        <div className="row-actions">
+          <button type="button" className="btn btn--ghost" onClick={() => fileRef.current?.click()}>
+            <ImagePlus size={18} aria-hidden="true" /> Dalla galleria
+          </button>
+          <button type="button" className="btn btn--ghost" onClick={() => camRef.current?.click()}>
+            <Camera size={18} aria-hidden="true" /> Scatta
+          </button>
+        </div>
+        <input ref={fileRef} type="file" accept={ACCEPTED.join(',')} multiple hidden onChange={(e) => { void addFiles(e.target.files); e.target.value = ''; }} />
+        <input ref={camRef} type="file" accept="image/*" capture="environment" hidden onChange={(e) => { void addFiles(e.target.files); e.target.value = ''; }} />
+        <p className="t-small t-faint">Le foto vengono ridotte e ripulite dai metadati (posizione GPS compresa) prima di partire, e restano in uno spazio privato.</p>
+        {queue.length > 0 && (
+          <ul className="upload-list">
+            {queue.map((q) => (
+              <li key={q.key} className={`upload upload--${q.state}`}>
+                {q.prepared ? <img src={q.prepared.previewUrl} alt="" width={64} height={64} className="upload__preview" /> : <span className="upload__preview sk" />}
+                <span className="upload__info">
+                  <span className="t-small">
+                    {q.state === 'preparing' && 'Preparo…'}
+                    {q.state === 'ready' && `Pronta · ${formatBytes(q.prepared!.blob.size)}`}
+                    {q.state === 'uploading' && `Carico… ${Math.round(q.progress * 100)}%`}
+                    {q.state === 'done' && 'Caricata'}
+                    {q.state === 'error' && <span className="field__error">{q.error}</span>}
+                  </span>
+                  {(q.state === 'uploading' || q.state === 'done') && (
+                    <span className="bar" role="progressbar" aria-valuenow={Math.round(q.progress * 100)} aria-valuemin={0} aria-valuemax={100} aria-label={`Caricamento ${q.name}`}>
+                      <span style={{ width: `${q.progress * 100}%` }} />
+                    </span>
+                  )}
+                </span>
+                {q.state === 'error' && q.prepared && savedId && (
+                  <button type="button" className="icon-btn icon-btn--sm" aria-label="Riprova caricamento" onClick={() => void uploadOne(savedId, q)}>
+                    <RotateCcw size={16} aria-hidden="true" />
+                  </button>
+                )}
+                {q.state !== 'uploading' && q.state !== 'done' && (
+                  <button type="button" className="icon-btn icon-btn--sm" aria-label="Togli foto" onClick={() => setQueue((l) => l.filter((x) => x.key !== q.key))}>
+                    <X size={16} aria-hidden="true" />
+                  </button>
+                )}
+              </li>
+            ))}
+          </ul>
+        )}
+      </fieldset>
+
+      <div className="form__actions">
+        <Link to={existing ? `/diario/${existing.id}` : '/diario'} className="btn btn--ghost">
+          Annulla
+        </Link>
+        <button type="submit" className="btn btn--primary" disabled={saving || !number || queue.some((q) => q.state === 'preparing')}>
+          {saving ? 'Salvo…' : 'Salva'}
+        </button>
+      </div>
+    </form>
+  );
+}

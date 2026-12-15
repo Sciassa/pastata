@@ -1,0 +1,65 @@
+import { Link } from 'react-router';
+import { Heart } from 'lucide-react';
+import type { Recipe } from '@/domain/schema';
+import { PASTA_LABEL } from '@/domain/labels';
+import { RecipeVisual } from './RecipeVisual';
+import { RecipeNumber } from './Brand';
+import { Stars } from './Rating';
+import { ratingSentence } from '@/domain/ratings';
+import { useCollections } from '@/state/collections';
+
+export function Minutes({ m }: { m: number }) {
+  return (
+    <span className="minutes t-data" aria-label={`${m} minuti in tutto`}>
+      {m}′
+    </span>
+  );
+}
+
+export function RecipeCard({ recipe, variant = 'label', eager = false }: { recipe: Recipe; variant?: 'label' | 'row'; eager?: boolean }) {
+  const { has, toggle } = useCollections();
+  const fav = has('favorite', recipe.id);
+  const veg = recipe.diets.includes('vegana') ? 'Vegana' : recipe.diets.includes('vegetariana') ? 'Vegetariana' : null;
+  return (
+    <article className={`card card--${variant}`}>
+      <div className="card__visual">
+        <RecipeVisual recipe={recipe} eager={eager} decorative />
+        <button
+          type="button"
+          className={`card__fav ${fav ? 'is-on' : ''}`}
+          aria-pressed={fav}
+          aria-label={fav ? `Togli ${recipe.title} dai preferiti` : `Aggiungi ${recipe.title} ai preferiti`}
+          onClick={() => void toggle('favorite', recipe.id)}
+        >
+          <Heart size={18} strokeWidth={1.75} fill={fav ? 'currentColor' : 'none'} aria-hidden="true" />
+        </button>
+      </div>
+      <div className="card__body">
+        <div className="card__meta">
+          <RecipeNumber n={recipe.number} height={11} />
+          <Minutes m={recipe.times.total} />
+        </div>
+        <h3 className="card__title">
+          <Link to={`/ricette/${recipe.slug}`} className="card__link">
+            {recipe.title}
+          </Link>
+        </h3>
+        <p className="card__sub t-small t-faint">
+          {PASTA_LABEL[recipe.pasta.shape]}
+          {veg ? ` · ${veg}` : ''}
+          {recipe.diets.includes('piccante') ? ' · Piccante' : ''}
+        </p>
+        <div className="card__spec">
+          <span>
+            <span className="card__spec-name">Costo</span>
+            <Stars value={recipe.ratings.cost} label={ratingSentence('cost', recipe.ratings.cost)} />
+          </span>
+          <span>
+            <span className="card__spec-name">Difficoltà</span>
+            <Stars value={recipe.ratings.complexity} label={ratingSentence('complexity', recipe.ratings.complexity)} />
+          </span>
+        </div>
+      </div>
+    </article>
+  );
+}

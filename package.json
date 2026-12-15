@@ -21,7 +21,7 @@
     "catalog:build": "tsx scripts/build-catalog.ts",
     "catalog:check": "tsx scripts/build-catalog.ts --check",
     "catalog:report": "tsx scripts/data-quality-report.ts",
-    "brand:assets": "tsx scripts/generate-brand-assets.ts",
+    "brand:assets": "tsx scripts/generate-brand-assets.mts",
     "print:postcard": "tsx scripts/generate-print.ts",
     "import:pastata-001": "tsx scripts/import-private-photo.ts"
   },

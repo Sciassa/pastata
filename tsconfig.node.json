@@ -16,8 +16,7 @@
     "noUnusedParameters": true,
     "noUncheckedIndexedAccess": true,
     "types": ["node"],
-    "baseUrl": ".",
-    "paths": { "@/*": ["src/*"], "@data/*": ["data/*"] }
+    "paths": { "@/*": ["./src/*"], "@data/*": ["./data/*"] }
   },
   "include": ["vite.config.ts", "vitest.config.ts", "playwright.config.ts", "scripts", "e2e"]
 }

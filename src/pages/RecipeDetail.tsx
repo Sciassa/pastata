@@ -1,0 +1,363 @@
+import { useMemo } from 'react';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
+import { Bookmark, Check, ChefHat, ExternalLink, Heart, Minus, Pencil, Plus, Share2, ShoppingBasket } from 'lucide-react';
+import { useCatalog } from '@/state/catalog';
+import { useCollections } from '@/state/collections';
+import { useAuth } from '@/state/auth';
+import { useToast } from '@/state/toast';
+import { addToShopping } from '@/state/shopping';
+import { CATEGORY_LABELS, type Ingredient, type Recipe } from '@/domain/schema';
+import { scaleIngredients, formatQuantity } from '@/domain/scaling';
+import { ALLERGEN_LABEL, BASIS_LABEL, CUISINE_LABEL, DIET_LABEL, PASTA_LABEL, PLATFORM_LABEL, TECHNIQUE_LABEL } from '@/domain/labels';
+import { RecipeVisual } from '@/components/RecipeVisual';
+import { RecipeNumber } from '@/components/Brand';
+import { RatingRow } from '@/components/Rating';
+import { RecipeCard } from '@/components/RecipeCard';
+import { TechniqueGlyph } from '@/components/TechniqueGlyph';
+import { EmptyState, Loading } from '@/components/States';
+import { usePageTitle } from '@/lib/usePageTitle';
+
+const GROUPS: Array<[Ingredient['group'], string]> = [
+  ['pasta', 'Pasta'],
+  ['condimento', 'Condimento'],
+  ['guarnizione', 'Per finire'],
+  ['dispensa', 'Dalla dispensa'],
+];
+
+function related(all: Recipe[], r: Recipe): Recipe[] {
+  const hero = new Set(r.visual.hero);
+  return all
+    .filter((x) => x.id !== r.id)
+    .map((x) => ({
+      x,
+      s: (x.category === r.category ? 2 : 0) + x.visual.hero.filter((h) => hero.has(h)).length + (x.cuisine === r.cuisine ? 0.5 : 0) + (x.pasta.shape === r.pasta.shape ? 0.5 : 0),
+    }))
+    .filter((o) => o.s > 0)
+    .sort((a, b) => b.s - a.s || a.x.number - b.x.number)
+    .slice(0, 4)
+    .map((o) => o.x);
+}
+
+export function shareRecipe(r: Recipe, toast: ReturnType<typeof useToast>) {
+  const url = `${location.origin}/ricette/${r.slug}`;
+  const data = { title: `${r.title} — PASTATA?!`, text: `Pastata n. ${r.number}: ${r.title}`, url };
+  if (navigator.share) {
+    navigator.share(data).catch(() => {});
+    return;
+  }
+  navigator.clipboard
+    ?.writeText(url)
+    .then(() => toast.show('Link copiato.'))
+    .catch(() => toast.show('Copia non riuscita: il link è nella barra degli indirizzi.', { tone: 'error' }));
+}
+
+export default function RecipeDetail() {
+  const { slug = '' } = useParams();
+  const { bySlug, recipes, ready } = useCatalog();
+  const recipe = bySlug.get(slug);
+  usePageTitle(recipe?.title ?? (ready ? 'Ricetta non trovata' : undefined));
+
+  if (!ready) return <Loading label="Apro la ricetta" />;
+  if (!recipe)
+    return (
+      <div className="page wrap">
+        <EmptyState
+          title="Questa ricetta non c'è"
+          action={
+            <Link to="/ricette" className="btn btn--ink">
+              Torna alle ricette
+            </Link>
+          }
+        >
+          <p>Forse è stata archiviata o il link è sbagliato.</p>
+        </EmptyState>
+      </div>
+    );
+  return <Detail recipe={recipe} all={recipes} />;
+}
+
+function Detail({ recipe: r, all }: { recipe: Recipe; all: Recipe[] }) {
+  const [params, setParams] = useSearchParams();
+  const navigate = useNavigate();
+  const toast = useToast();
+  const { has, toggle } = useCollections();
+  const { can } = useAuth();
+  const servings = Math.min(12, Math.max(1, Number(params.get('porzioni')) || r.servings));
+  const setServings = (n: number) => {
+    const p = new URLSearchParams(params);
+    if (n === r.servings) p.delete('porzioni');
+    else p.set('porzioni', String(n));
+    setParams(p, { replace: true, preventScrollReset: true });
+  };
+  const ings = useMemo(() => scaleIngredients(r.ingredients, r.servings, servings), [r, servings]);
+  const rel = useMemo(() => related(all, r), [all, r]);
+  const fav = has('favorite', r.id);
+  const toTry = has('to_try', r.id);
+  const cooked = has('cooked', r.id);
+  const archived = r.status === 'archived';
+
+  const markCooked = async () => {
+    await toggle('cooked', r.id);
+    if (!cooked) {
+      if (toTry) void toggle('to_try', r.id);
+      toast.show('Segnata come cucinata.', can('diary') ? { action: { label: 'Al diario', run: () => navigate(`/diario/nuova?ricetta=${r.id}`) } } : {});
+    }
+  };
+
+  return (
+    <article className="page recipe">
+      <header className="recipe-hero wrap">
+        <div className="recipe-hero__visual">
+          <RecipeVisual recipe={r} size={44} eager />
+          <span className="recipe-hero__caption t-small t-faint">Illustrazione PASTATA?!, non una foto del piatto</span>
+        </div>
+        <div className="recipe-hero__body">
+          <p className="recipe-hero__kicker">
+            <RecipeNumber n={r.number} height={14} />
+            <span className="t-data t-muted">{CATEGORY_LABELS[r.category]}</span>
+          </p>
+          <h1 className="t-display recipe-hero__title">{r.title}</h1>
+          {archived && <p className="pill">Archiviata</p>}
+          <p className="recipe-hero__desc">{r.description}</p>
+          <ul className="meta-list t-small" aria-label="In breve">
+            <li>{PASTA_LABEL[r.pasta.shape]}</li>
+            <li>{CUISINE_LABEL[r.cuisine] ?? r.cuisine}</li>
+            {r.diets.map((d) => (
+              <li key={d}>{DIET_LABEL[d]}</li>
+            ))}
+          </ul>
+          <dl className="spec">
+            <RatingRow kind="cost" value={r.ratings.cost} />
+            <RatingRow kind="speed" value={r.ratings.speed} extra={`${r.times.total} min`} />
+            <RatingRow kind="complexity" value={r.ratings.complexity} />
+          </dl>
+          <dl className="times t-small">
+            <div>
+              <dt>Preparazione</dt>
+              <dd className="t-data">{r.times.prep} min</dd>
+            </div>
+            <div>
+              <dt>Cottura</dt>
+              <dd className="t-data">{r.times.cook} min</dd>
+            </div>
+            <div>
+              <dt>In tutto</dt>
+              <dd className="t-data">{r.times.total} min</dd>
+            </div>
+          </dl>
+          <p className="t-small t-faint times__note">Il totale tiene conto delle cose che si fanno in parallelo mentre l'acqua bolle.</p>
+        </div>
+      </header>
+
+      <div className="action-bar wrap" role="group" aria-label="Azioni sulla ricetta">
+        <Link to={`/ricette/${r.slug}/cucina${servings !== r.servings ? `?porzioni=${servings}` : ''}`} className="btn btn--primary action-bar__main">
+          <ChefHat size={18} strokeWidth={1.75} aria-hidden="true" /> Cucina adesso
+        </Link>
+        <button type="button" className={`tool ${fav ? 'is-on' : ''}`} aria-pressed={fav} onClick={() => void toggle('favorite', r.id)}>
+          <Heart size={18} strokeWidth={1.75} fill={fav ? 'currentColor' : 'none'} aria-hidden="true" />
+          <span>Preferita</span>
+        </button>
+        <button type="button" className={`tool ${toTry ? 'is-on' : ''}`} aria-pressed={toTry} onClick={() => void toggle('to_try', r.id)}>
+          <Bookmark size={18} strokeWidth={1.75} fill={toTry ? 'currentColor' : 'none'} aria-hidden="true" />
+          <span>Da provare</span>
+        </button>
+        <button type="button" className={`tool ${cooked ? 'is-on' : ''}`} aria-pressed={cooked} onClick={() => void markCooked()}>
+          <Check size={18} strokeWidth={1.75} aria-hidden="true" />
+          <span>Cucinata</span>
+        </button>
+        <button
+          type="button"
+          className="tool"
+          onClick={() => {
+            addToShopping(r.id, servings);
+            toast.show(`Ingredienti per ${servings} aggiunti alla spesa.`, { action: { label: 'Apri', run: () => navigate('/spesa') } });
+          }}
+        >
+          <ShoppingBasket size={18} strokeWidth={1.75} aria-hidden="true" />
+          <span>Spesa</span>
+        </button>
+        <button type="button" className="tool" onClick={() => shareRecipe(r, toast)}>
+          <Share2 size={18} strokeWidth={1.75} aria-hidden="true" />
+          <span>Condividi</span>
+        </button>
+        {can('editRecipes') && (
+          <Link to={`/admin/ricette/${r.id}`} className="tool">
+            <Pencil size={18} strokeWidth={1.75} aria-hidden="true" />
+            <span>Modifica</span>
+          </Link>
+        )}
+      </div>
+
+      <div className="recipe-body wrap">
+        <section className="recipe-ings" aria-labelledby="h-ing">
+          <div className="section-head">
+            <h2 id="h-ing" className="t-h2">
+              Ingredienti
+            </h2>
+            <div className="stepper" role="group" aria-label="Porzioni">
+              <button type="button" className="icon-btn" aria-label="Una porzione in meno" disabled={servings <= 1} onClick={() => setServings(servings - 1)}>
+                <Minus size={18} aria-hidden="true" />
+              </button>
+              <output className="stepper__value" aria-live="polite">
+                <span className="t-data">{servings}</span> {servings === 1 ? 'persona' : 'persone'}
+              </output>
+              <button type="button" className="icon-btn" aria-label="Una porzione in più" disabled={servings >= 12} onClick={() => setServings(servings + 1)}>
+                <Plus size={18} aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+          {servings !== r.servings && (
+            <p className="t-small t-faint">Quantità ricalcolate da {r.servings}. Sale, pepe e “q.b.” restano a occhio; le spezie crescono un po' meno.</p>
+          )}
+          {GROUPS.map(([g, label]) => {
+            const list = ings.filter((i) => i.group === g);
+            if (!list.length) return null;
+            return (
+              <div key={g} className="ing-group">
+                <h3 className="ing-group__title">{label}</h3>
+                <ul className="ing-list">
+                  {list.map((i, k) => (
+                    <li key={k} className={`ing ${i.optional ? 'ing--optional' : ''}`}>
+                      <span className="ing__qty t-data">{formatQuantity(i.qty, i.unit)}</span>
+                      <span className="ing__name">
+                        {i.name}
+                        {i.optional && <span className="ing__tag"> facoltativo</span>}
+                        {i.note && <span className="ing__note t-small t-faint">{i.note}</span>}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            );
+          })}
+          {r.pasta.alternatives.length > 0 && (
+            <p className="t-small t-muted">
+              Al posto di {PASTA_LABEL[r.pasta.shape].toLowerCase()}: {r.pasta.alternatives.map((a) => PASTA_LABEL[a].toLowerCase()).join(', ')}.
+            </p>
+          )}
+          {r.equipment.length > 0 && (
+            <div className="ing-group">
+              <h3 className="ing-group__title">Attrezzatura</h3>
+              <p className="t-small">{r.equipment.join(' · ')}</p>
+            </div>
+          )}
+        </section>
+
+        <section className="recipe-steps" aria-labelledby="h-steps">
+          <h2 id="h-steps" className="t-h2">
+            Procedimento
+          </h2>
+          <ol className="steps">
+            {r.steps.map((s, i) => (
+              <li key={i} className="step">
+                <div className="step__glyph" title={TECHNIQUE_LABEL[s.technique]}>
+                  <TechniqueGlyph technique={s.technique} size={40} />
+                  <span className="step__n t-data">{String(i + 1).padStart(2, '0')}</span>
+                </div>
+                <div className="step__body">
+                  <p className="step__technique t-small t-faint">
+                    {TECHNIQUE_LABEL[s.technique]}
+                    {s.minutes ? <span className="t-data"> · {s.minutes} min</span> : null}
+                  </p>
+                  <p className="step__text">{s.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+      </div>
+
+      <section className="band wrap" aria-labelledby="h-pair">
+        <h2 id="h-pair" className="t-h2">
+          Da bere
+        </h2>
+        <div className="pairings">
+          {(
+            [
+              ['Vino', r.pairing.wine],
+              ['Birra', r.pairing.beer],
+              ['Senza alcol', r.pairing.soft],
+            ] as const
+          ).map(([k, p]) => (
+            <div key={k} className="pairing">
+              <p className="pairing__kind t-data t-faint">{k}</p>
+              <p className="pairing__style">{p.style}</p>
+              <p className="pairing__why t-small t-muted">{p.why}</p>
+            </div>
+          ))}
+        </div>
+        <p className="t-small t-faint">Suggerimenti di stile, non di marca. Un bicchiere accompagna, non sostituisce l'acqua.</p>
+      </section>
+
+      <section className="band wrap notes-grid" aria-label="Consigli">
+        {r.substitutions.length > 0 && (
+          <div>
+            <h2 className="t-h3">Sostituzioni</h2>
+            <ul className="bullets">
+              {r.substitutions.map((t, i) => (
+                <li key={i}>{t}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+        {r.mistakes.length > 0 && (
+          <div>
+            <h2 className="t-h3">Errori da evitare</h2>
+            <ul className="bullets">
+              {r.mistakes.map((t, i) => (
+                <li key={i}>{t}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+        <div>
+          <h2 className="t-h3">Allergeni indicativi</h2>
+          <p>{r.allergens.length ? r.allergens.map((a) => ALLERGEN_LABEL[a] ?? a).join(', ') : 'Nessuno dei principali, salvo tracce.'}</p>
+          <p className="t-small t-faint">Indicazione editoriale: controlla sempre le etichette dei prodotti che usi.</p>
+          {r.foodSafety.length > 0 && (
+            <ul className="bullets t-small">
+              {r.foodSafety.map((t, i) => (
+                <li key={i}>{t}</li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </section>
+
+      <section className="band wrap source" aria-labelledby="h-src">
+        <h2 id="h-src" className="t-h3">
+          Fonte
+        </h2>
+        <p>
+          Ispirata a <strong>{r.originalTitle ?? r.title}</strong> di {r.source.author}
+          {r.source.publication !== r.source.author ? ` (${r.source.publication})` : ''}, {PLATFORM_LABEL[r.source.platform]}.
+        </p>
+        <p>
+          <a href={r.source.url} target="_blank" rel="noopener noreferrer nofollow" className="link-ext">
+            Vai alla ricetta originale <ExternalLink size={14} aria-hidden="true" />
+            <span className="t-small t-faint"> {r.source.domain}</span>
+          </a>
+        </p>
+        <p className={`t-small ${r.source.contentBasis === 'title' ? 'basis-warn' : 't-muted'}`}>{BASIS_LABEL[r.source.contentBasis]}.</p>
+        {r.editorial.adapted && <p className="t-small t-muted">Adattamento: {r.editorial.adapted}</p>}
+        <p className="t-small t-faint">
+          Testo riscritto da PASTATA?!; dosi per {r.servings} persone{r.editorial.estimated ? ', tempi e quantità in parte stimati' : ''}. Fonte controllata il{' '}
+          <span className="t-data">{r.source.verifiedAt.split('-').reverse().join('.')}</span>.
+        </p>
+      </section>
+
+      {rel.length > 0 && (
+        <section className="band wrap" aria-labelledby="h-rel">
+          <h2 id="h-rel" className="t-h2">
+            Della stessa famiglia
+          </h2>
+          <div className="grid-cards">
+            {rel.map((x) => (
+              <RecipeCard key={x.id} recipe={x} />
+            ))}
+          </div>
+        </section>
+      )}
+    </article>
+  );
+}

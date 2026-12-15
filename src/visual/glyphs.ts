@@ -2,7 +2,7 @@
  * Ingredienti protagonisti in pixel art (6×6), disegnati per PASTATA?!.
  * Ogni glifo: righe di caratteri; i caratteri sono chiavi della palette `P` qui sotto; '.' trasparente.
  */
-import type { HeroGlyph } from '@/domain/schema';
+import type { HeroGlyph } from '../domain/schema';
 
 export const P: Record<string, string> = {
   r: '#D8352A', // rosso pomodoro

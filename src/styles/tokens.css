@@ -1,0 +1,95 @@
+:root {
+  color-scheme: light;
+  --c-bg: #f4f2ed;
+  --c-surface: #fbfaf7;
+  --c-well: #eae7e0;
+  --c-ink: #111111;
+  --c-ink-2: #4a4946;
+  --c-ink-3: #6b6a66;
+  --c-line: #d9d6ce;
+  --c-steel: #a3a3a3;
+  --c-red: #d71920;
+  --c-red-ink: #ffffff;
+  --c-grain: #e5c36d;
+  --c-on-grain: #111111;
+  --c-ok: #2f6b2a;
+  --c-scrim: rgb(17 17 17 / 0.42);
+
+  --f-sans: 'Archivo', 'Helvetica Neue', Arial, system-ui, sans-serif;
+  --f-mono: 'Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  --t-display: clamp(2.6rem, 10vw, 5.5rem);
+  --t-h1: clamp(2rem, 6vw, 3.25rem);
+  --t-h2: clamp(1.375rem, 3vw, 1.75rem);
+  --t-h3: 1.125rem;
+  --t-body: 1.0625rem;
+  --t-small: 0.875rem;
+  --t-data: 0.8125rem;
+  --t-cook: clamp(1.5rem, 5.5vw, 2.25rem);
+
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+  --s-9: 96px;
+
+  --margin: 16px;
+  --maxw: 1240px;
+  --radius-sheet: 16px;
+  --tap: 44px;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --dur-press: 120ms;
+  --dur-ui: 200ms;
+  --dur-sheet: 340ms;
+
+  --nav-h: 64px;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-t: env(safe-area-inset-top, 0px);
+}
+
+@media (min-width: 600px) {
+  :root { --margin: 24px; --t-body: 1.0625rem; }
+}
+@media (min-width: 900px) {
+  :root { --margin: 32px; --t-body: 1rem; }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --c-bg: #0d0d0c;
+  --c-surface: #171716;
+  --c-well: #222220;
+  --c-ink: #f4f2ed;
+  --c-ink-2: #bdbab2;
+  --c-ink-3: #8f8d87;
+  --c-line: #2e2d2b;
+  --c-steel: #5a5955;
+  --c-red: #ff4438;
+  --c-red-ink: #111111;
+  --c-ok: #8fc46e;
+  --c-scrim: rgb(0 0 0 / 0.6);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --c-bg: #0d0d0c;
+    --c-surface: #171716;
+    --c-well: #222220;
+    --c-ink: #f4f2ed;
+    --c-ink-2: #bdbab2;
+    --c-ink-3: #8f8d87;
+    --c-line: #2e2d2b;
+    --c-steel: #5a5955;
+    --c-red: #ff4438;
+    --c-red-ink: #111111;
+    --c-ok: #8fc46e;
+    --c-scrim: rgb(0 0 0 / 0.6);
+  }
+}

@@ -8,7 +8,6 @@ import { shoppingCategory } from './ingredients';
  * - q.b.: invariato.
  */
 const NON_SCALING: Unit[] = ['qb', 'pizzico'];
-const COUNTABLE: Unit[] = ['pz', 'spicchio', 'foglia', 'rametto', 'fetta', 'ciuffo', 'manciata', 'scatola', 'vasetto', 'bicchiere', 'cm'];
 
 function roundKitchen(v: number, unit: Unit): number {
   if (unit === 'g' || unit === 'ml') {
