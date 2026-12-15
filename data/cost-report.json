@@ -9,7 +9,7 @@
  "recipes": {
   "B1-01": {
    "id": "mezze-maniche-ricotta-limone-ed-erbe-ju5g",
-   "eur_for_2": 2.12,
+   "eur_for_2": 2.16,
    "first_shopping_eur": 5.9,
    "stars": 1,
    "stars_from_price_list": 1,
@@ -29,7 +29,7 @@
   },
   "B1-03": {
    "id": "mezze-maniche-e-patate-con-olio-alle-erbe-e-2gyj",
-   "eur_for_2": 2.23,
+   "eur_for_2": 2.27,
    "first_shopping_eur": 12,
    "stars": 1,
    "stars_from_price_list": 1,
@@ -79,7 +79,7 @@
   },
   "B1-08": {
    "id": "pasta-patate-e-provola-risottata-43o0",
-   "eur_for_2": 3.5,
+   "eur_for_2": 3.59,
    "first_shopping_eur": 8.8,
    "stars": 2,
    "stars_from_price_list": 2,
@@ -109,7 +109,7 @@
   },
   "B1-11": {
    "id": "spaghetti-burro-acciughe-e-scorza-di-limone-n0t2",
-   "eur_for_2": 2.45,
+   "eur_for_2": 2.5,
    "first_shopping_eur": 8,
    "stars": 1,
    "stars_from_price_list": 1,
@@ -119,7 +119,7 @@
   },
   "B1-12": {
    "id": "spaghetti-aglio-e-olio-con-pomodori-secchi-e-1ro8",
-   "eur_for_2": 1.62,
+   "eur_for_2": 1.66,
    "first_shopping_eur": 6.6,
    "stars": 1,
    "stars_from_price_list": 1,
@@ -139,7 +139,7 @@
   },
   "B1-14": {
    "id": "fusilli-integrali-con-hummus-agli-agrumi-fph8",
-   "eur_for_2": 1.81,
+   "eur_for_2": 1.84,
    "first_shopping_eur": 7.8,
    "stars": 1,
    "stars_from_price_list": 1,
@@ -169,7 +169,7 @@
   },
   "B1-17": {
    "id": "spaghetti-con-carciofi-e-crema-dei-loro-gambi-br7k",
-   "eur_for_2": 5.62,
+   "eur_for_2": 5.66,
    "first_shopping_eur": 8.2,
    "stars": 3,
    "stars_from_price_list": 3,
@@ -189,7 +189,7 @@
   },
   "B1-19": {
    "id": "spaghetti-con-asparagi-uova-strapazzate-al-6jjv",
-   "eur_for_2": 4.3,
+   "eur_for_2": 4.35,
    "first_shopping_eur": 15.8,
    "stars": 2,
    "stars_from_price_list": 2,
@@ -279,18 +279,18 @@
   },
   "B1-28": {
    "id": "spaghetti-alla-poverella-con-uova-fritte-e-0uj7",
-   "eur_for_2": 2.01,
-   "first_shopping_eur": 7,
-   "stars": 1,
-   "stars_from_price_list": 1,
+   "eur_for_2": 3.09,
+   "first_shopping_eur": 7.6,
+   "stars": 2,
+   "stars_from_price_list": 2,
    "previous_stars": 1,
    "unpriced": [],
    "basis": "stima"
   },
   "B1-29": {
    "id": "spaghetti-con-peperoni-cruschi-aglio-e-mollica-35lm",
-   "eur_for_2": 3.36,
-   "first_shopping_eur": 5.6,
+   "eur_for_2": 3.66,
+   "first_shopping_eur": 7,
    "stars": 2,
    "stars_from_price_list": 2,
    "previous_stars": 2,
@@ -349,7 +349,7 @@
   },
   "B2-06": {
    "id": "conchiglie-al-tonno-con-pomodorini-e-capperi-mi3s",
-   "eur_for_2": 3.92,
+   "eur_for_2": 3.96,
    "first_shopping_eur": 2.3,
    "stars": 2,
    "stars_from_price_list": 2,
@@ -359,7 +359,7 @@
   },
   "B2-07": {
    "id": "fusilli-al-cavolfiore-arrosto-capperi-e-b0p6",
-   "eur_for_2": 3.51,
+   "eur_for_2": 3.53,
    "first_shopping_eur": 4.9,
    "stars": 2,
    "stars_from_price_list": 2,
@@ -369,7 +369,7 @@
   },
   "B2-08": {
    "id": "rigatoni-con-salsa-verde-di-cavolo-nero-piselli-k2oz",
-   "eur_for_2": 3.01,
+   "eur_for_2": 3.03,
    "first_shopping_eur": 10,
    "stars": 2,
    "stars_from_price_list": 2,
@@ -389,8 +389,8 @@
   },
   "B2-10": {
    "id": "rigatoni-all-harissa-e-mascarpone-con-basilico-vth3",
-   "eur_for_2": 2.42,
-   "first_shopping_eur": 7.6,
+   "eur_for_2": 2.33,
+   "first_shopping_eur": 13.3,
    "stars": 1,
    "stars_from_price_list": 1,
    "previous_stars": 2,
@@ -399,8 +399,8 @@
   },
   "B2-11": {
    "id": "orecchiette-in-un-unica-pentola-con-salsiccia-fhlz",
-   "eur_for_2": 6.15,
-   "first_shopping_eur": 14.7,
+   "eur_for_2": 7.75,
+   "first_shopping_eur": 19,
    "stars": 3,
    "stars_from_price_list": 3,
    "previous_stars": 2,
@@ -409,8 +409,8 @@
   },
   "B2-12": {
    "id": "spaghetti-con-acciughe-aglio-limone-e-grgm",
-   "eur_for_2": 3.21,
-   "first_shopping_eur": 5,
+   "eur_for_2": 3.17,
+   "first_shopping_eur": 4.1,
    "stars": 2,
    "stars_from_price_list": 2,
    "previous_stars": 1,
@@ -427,42 +427,12 @@
    "unpriced": [],
    "basis": "stima"
   },
-  "B3-02": {
-   "id": "mezze-maniche-al-tonno-capperi-e-pomodorini-r3xa",
-   "eur_for_2": 4.91,
-   "first_shopping_eur": 9.2,
-   "stars": 2,
-   "stars_from_price_list": 2,
-   "previous_stars": 2,
-   "unpriced": [],
-   "basis": "stima"
-  },
-  "B3-03": {
-   "id": "spaghetti-alla-checca-con-pomodoro-crudo-e-6oed",
-   "eur_for_2": 3.02,
-   "first_shopping_eur": 4.7,
-   "stars": 2,
-   "stars_from_price_list": 2,
-   "previous_stars": 2,
-   "unpriced": [],
-   "basis": "stima"
-  },
-  "B3-04": {
-   "id": "pasta-e-patate-alla-napoletana-con-provola-w8bj",
-   "eur_for_2": 3.66,
-   "first_shopping_eur": 14.4,
-   "stars": 2,
-   "stars_from_price_list": 2,
-   "previous_stars": 2,
-   "unpriced": [],
-   "basis": "stima"
-  },
   "B3-05": {
    "id": "rigatoni-alla-zozzona-con-salsiccia-guanciale-e-2ye3",
-   "eur_for_2": 4.65,
-   "first_shopping_eur": 15.6,
-   "stars": 2,
-   "stars_from_price_list": 2,
+   "eur_for_2": 5.55,
+   "first_shopping_eur": 16.9,
+   "stars": 3,
+   "stars_from_price_list": 3,
    "previous_stars": 3,
    "unpriced": [],
    "basis": "stima"
@@ -497,20 +467,10 @@
    "unpriced": [],
    "basis": "stima"
   },
-  "B3-10": {
-   "id": "pasta-cremosa-ricotta-e-limone-ibru",
-   "eur_for_2": 3.02,
-   "first_shopping_eur": 8.5,
-   "stars": 2,
-   "stars_from_price_list": 2,
-   "previous_stars": 2,
-   "unpriced": [],
-   "basis": "stima"
-  },
   "B3-11": {
    "id": "linguine-one-pan-con-pomodorini-cipolla-e-yleo",
-   "eur_for_2": 3.15,
-   "first_shopping_eur": 5.9,
+   "eur_for_2": 3.43,
+   "first_shopping_eur": 7,
    "stars": 2,
    "stars_from_price_list": 2,
    "previous_stars": 1,
@@ -519,8 +479,8 @@
   },
   "B3-12": {
    "id": "spaghetti-piccanti-al-limone-con-pangrattato-e8ix",
-   "eur_for_2": 2.57,
-   "first_shopping_eur": 12.2,
+   "eur_for_2": 2.5,
+   "first_shopping_eur": 11.3,
    "stars": 1,
    "stars_from_price_list": 1,
    "previous_stars": 1,
@@ -529,12 +489,14 @@
   },
   "B3-13": {
    "id": "pasta-primavera-con-zucchine-piselli-e-zmx5",
-   "eur_for_2": 3.47,
-   "first_shopping_eur": 13.1,
+   "eur_for_2": 3.37,
+   "first_shopping_eur": 14.4,
    "stars": 2,
    "stars_from_price_list": 2,
    "previous_stars": 2,
-   "unpriced": [],
+   "unpriced": [
+    "mais in scatola"
+   ],
    "basis": "stima"
   },
   "B4-01": {
@@ -549,7 +511,7 @@
   },
   "B4-02": {
    "id": "spaghetti-alla-thai-kee-mao-con-manzo-e-basilico-5b6s",
-   "eur_for_2": 6.27,
+   "eur_for_2": 6.31,
    "first_shopping_eur": 16.6,
    "stars": 3,
    "stars_from_price_list": 3,
@@ -569,7 +531,7 @@
   },
   "B4-04": {
    "id": "penne-masala-all-indiana-con-verdure-qgco",
-   "eur_for_2": 2.57,
+   "eur_for_2": 2.61,
    "first_shopping_eur": 6.5,
    "stars": 1,
    "stars_from_price_list": 1,
@@ -589,7 +551,7 @@
   },
   "B4-06": {
    "id": "spaghetti-al-kimchi-con-pancetta-funghi-e-kcwa",
-   "eur_for_2": 3.98,
+   "eur_for_2": 4.01,
    "first_shopping_eur": 16.6,
    "stars": 2,
    "stars_from_price_list": 2,
@@ -647,16 +609,6 @@
    "unpriced": [],
    "basis": "stima"
   },
-  "B4-12": {
-   "id": "spaghetti-al-doenjang-burro-e-funghi-1tr9",
-   "eur_for_2": 4.34,
-   "first_shopping_eur": 8.5,
-   "stars": 2,
-   "stars_from_price_list": 2,
-   "previous_stars": 2,
-   "unpriced": [],
-   "basis": "stima"
-  },
   "B4-13": {
    "id": "spaghetti-napolitan-la-pasta-al-ketchup-dei-aj8i",
    "eur_for_2": 2.92,
@@ -669,12 +621,14 @@
   },
   "B4-14": {
    "id": "fusilli-vegani-cremosi-al-limone-e-asparagi-con-zbgj",
-   "eur_for_2": 5.69,
+   "eur_for_2": 5.78,
    "first_shopping_eur": 16.4,
    "stars": 3,
    "stars_from_price_list": 3,
    "previous_stars": 2,
-   "unpriced": [],
+   "unpriced": [
+    "senape"
+   ],
    "basis": "stima"
   },
   "B4-15": {
@@ -689,8 +643,8 @@
   },
   "B4-16": {
    "id": "espagueti-verde-spaghetti-messicani-alla-crema-yylw",
-   "eur_for_2": 4.48,
-   "first_shopping_eur": 7.4,
+   "eur_for_2": 4.99,
+   "first_shopping_eur": 10.3,
    "stars": 2,
    "stars_from_price_list": 2,
    "previous_stars": 2,
@@ -719,7 +673,7 @@
   },
   "B4-19": {
    "id": "conchiglie-alla-turca-con-carne-speziata-yogurt-orc3",
-   "eur_for_2": 5.39,
+   "eur_for_2": 5.44,
    "first_shopping_eur": 10.8,
    "stars": 3,
    "stars_from_price_list": 3,
@@ -739,7 +693,7 @@
   },
   "B4-21": {
    "id": "orzo-greco-cremoso-con-spinaci-feta-aneto-e-ox6y",
-   "eur_for_2": 3.94,
+   "eur_for_2": 4.27,
    "first_shopping_eur": 8.9,
    "stars": 2,
    "stars_from_price_list": 2,
@@ -749,21 +703,11 @@
   },
   "B4-22": {
    "id": "spaghetti-ai-gamberi-alla-portoghese-con-burro-tq6h",
-   "eur_for_2": 5.5,
+   "eur_for_2": 5.52,
    "first_shopping_eur": 7.9,
    "stars": 3,
    "stars_from_price_list": 3,
    "previous_stars": 3,
-   "unpriced": [],
-   "basis": "stima"
-  },
-  "B4-23": {
-   "id": "rigatoni-cremosi-al-gochujang-con-burro-e-s2s8",
-   "eur_for_2": 3.05,
-   "first_shopping_eur": 6.7,
-   "stars": 2,
-   "stars_from_price_list": 2,
-   "previous_stars": 2,
    "unpriced": [],
    "basis": "stima"
   },
@@ -789,7 +733,7 @@
   },
   "B4-26": {
    "id": "penne-in-salsa-bianca-all-indiana-con-verdure-e-o5bf",
-   "eur_for_2": 2.63,
+   "eur_for_2": 2.68,
    "first_shopping_eur": 3,
    "stars": 1,
    "stars_from_price_list": 1,
@@ -799,18 +743,18 @@
   },
   "B4-27": {
    "id": "spaghetti-alla-malese-con-ragu-al-curry-e-4yzh",
-   "eur_for_2": 4.34,
-   "first_shopping_eur": 10.7,
-   "stars": 2,
-   "stars_from_price_list": 2,
+   "eur_for_2": 6.32,
+   "first_shopping_eur": 13.6,
+   "stars": 3,
+   "stars_from_price_list": 3,
    "previous_stars": 2,
    "unpriced": [],
    "basis": "stima"
   },
   "B4-28": {
    "id": "macarrones-con-chorizo-alla-spagnola-og2a",
-   "eur_for_2": 3.9,
-   "first_shopping_eur": 6.7,
+   "eur_for_2": 3.66,
+   "first_shopping_eur": 4.9,
    "stars": 2,
    "stars_from_price_list": 2,
    "previous_stars": 2,
@@ -819,7 +763,7 @@
   },
   "B4-29": {
    "id": "spaghetti-wafu-ai-gamberi-pomodorini-sake-e-soia-qb33",
-   "eur_for_2": 5.59,
+   "eur_for_2": 6.3,
    "first_shopping_eur": 13.7,
    "stars": 3,
    "stars_from_price_list": 3,
@@ -829,10 +773,10 @@
   },
   "B4-30": {
    "id": "orzo-con-feta-croccante-in-padella-pomodorini-yaox",
-   "eur_for_2": 4.8,
-   "first_shopping_eur": 8.4,
-   "stars": 2,
-   "stars_from_price_list": 2,
+   "eur_for_2": 5.87,
+   "first_shopping_eur": 12.4,
+   "stars": 3,
+   "stars_from_price_list": 3,
    "previous_stars": 2,
    "unpriced": [],
    "basis": "stima"
@@ -859,7 +803,7 @@
   },
   "B5-03": {
    "id": "pappardelle-al-gorgonzola-con-pere-al-rosmarino-fceq",
-   "eur_for_2": 3.22,
+   "eur_for_2": 3.31,
    "first_shopping_eur": 9.8,
    "stars": 2,
    "stars_from_price_list": 2,
@@ -1069,7 +1013,7 @@
   },
   "B5-24": {
    "id": "calamarata-napoletana-con-calamari-e-pomodorini-tgo6",
-   "eur_for_2": 6.23,
+   "eur_for_2": 6.27,
    "first_shopping_eur": 10.3,
    "stars": 3,
    "stars_from_price_list": 3,

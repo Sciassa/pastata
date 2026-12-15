@@ -642,11 +642,12 @@
    "seed": "spaghetti-alla-poverella-con-uova-fritte-e-0uj7",
    "inputs": {
     "shape": "spaghetti",
-    "sauce": "giallo",
+    "sauce": "olio",
     "hero": [
-     "egg",
-     "cheese",
-     "black-pepper"
+     "anchovy",
+     "walnut",
+     "breadcrumb",
+     "parsley"
     ]
    },
    "origin": "originale (generata)",
@@ -983,76 +984,6 @@
    "licenseVerified": true
   },
   {
-   "recipe": "mezze-maniche-al-tonno-capperi-e-pomodorini-r3xa",
-   "number": 43,
-   "kind": "illustration",
-   "generator": "src/visual/plate.ts",
-   "style": "illustrazione vettoriale flat, vista dall'alto",
-   "replaceableWithPhoto": true,
-   "seed": "mezze-maniche-al-tonno-capperi-e-pomodorini-r3xa",
-   "inputs": {
-    "shape": "mezze-maniche",
-    "sauce": "rosso",
-    "hero": [
-     "tuna",
-     "caper",
-     "cherry-tomato",
-     "parsley"
-    ]
-   },
-   "origin": "originale (generata)",
-   "author": "PASTATA?!",
-   "license": "progetto",
-   "attribution_required": false,
-   "licenseVerified": true
-  },
-  {
-   "recipe": "spaghetti-alla-checca-con-pomodoro-crudo-e-6oed",
-   "number": 44,
-   "kind": "illustration",
-   "generator": "src/visual/plate.ts",
-   "style": "illustrazione vettoriale flat, vista dall'alto",
-   "replaceableWithPhoto": true,
-   "seed": "spaghetti-alla-checca-con-pomodoro-crudo-e-6oed",
-   "inputs": {
-    "shape": "spaghetti",
-    "sauce": "rosso",
-    "hero": [
-     "tomato",
-     "cheese",
-     "basil"
-    ]
-   },
-   "origin": "originale (generata)",
-   "author": "PASTATA?!",
-   "license": "progetto",
-   "attribution_required": false,
-   "licenseVerified": true
-  },
-  {
-   "recipe": "pasta-e-patate-alla-napoletana-con-provola-w8bj",
-   "number": 45,
-   "kind": "illustration",
-   "generator": "src/visual/plate.ts",
-   "style": "illustrazione vettoriale flat, vista dall'alto",
-   "replaceableWithPhoto": true,
-   "seed": "pasta-e-patate-alla-napoletana-con-provola-w8bj",
-   "inputs": {
-    "shape": "maccheroni",
-    "sauce": "crema",
-    "hero": [
-     "potato",
-     "cheese",
-     "onion"
-    ]
-   },
-   "origin": "originale (generata)",
-   "author": "PASTATA?!",
-   "license": "progetto",
-   "attribution_required": false,
-   "licenseVerified": true
-  },
-  {
    "recipe": "rigatoni-alla-zozzona-con-salsiccia-guanciale-e-2ye3",
    "number": 46,
    "kind": "illustration",
@@ -1149,29 +1080,6 @@
    "licenseVerified": true
   },
   {
-   "recipe": "pasta-cremosa-ricotta-e-limone-ibru",
-   "number": 50,
-   "kind": "illustration",
-   "generator": "src/visual/plate.ts",
-   "style": "illustrazione vettoriale flat, vista dall'alto",
-   "replaceableWithPhoto": true,
-   "seed": "pasta-cremosa-ricotta-e-limone-ibru",
-   "inputs": {
-    "shape": "paccheri",
-    "sauce": "crema",
-    "hero": [
-     "ricotta",
-     "lemon",
-     "cheese"
-    ]
-   },
-   "origin": "originale (generata)",
-   "author": "PASTATA?!",
-   "license": "progetto",
-   "attribution_required": false,
-   "licenseVerified": true
-  },
-  {
    "recipe": "linguine-one-pan-con-pomodorini-cipolla-e-yleo",
    "number": 51,
    "kind": "illustration",
@@ -1203,7 +1111,7 @@
    "replaceableWithPhoto": true,
    "seed": "spaghetti-piccanti-al-limone-con-pangrattato-e8ix",
    "inputs": {
-    "shape": "spaghetti",
+    "shape": "casarecce",
     "sauce": "olio",
     "hero": [
      "lemon",
@@ -1500,30 +1408,6 @@
    "licenseVerified": true
   },
   {
-   "recipe": "spaghetti-al-doenjang-burro-e-funghi-1tr9",
-   "number": 65,
-   "kind": "illustration",
-   "generator": "src/visual/plate.ts",
-   "style": "illustrazione vettoriale flat, vista dall'alto",
-   "replaceableWithPhoto": true,
-   "seed": "spaghetti-al-doenjang-burro-e-funghi-1tr9",
-   "inputs": {
-    "shape": "spaghetti",
-    "sauce": "marrone",
-    "hero": [
-     "mushroom",
-     "butter",
-     "miso",
-     "cheese"
-    ]
-   },
-   "origin": "originale (generata)",
-   "author": "PASTATA?!",
-   "license": "progetto",
-   "attribution_required": false,
-   "licenseVerified": true
-  },
-  {
    "recipe": "spaghetti-napolitan-la-pasta-al-ketchup-dei-aj8i",
    "number": 66,
    "kind": "illustration",
@@ -1736,30 +1620,6 @@
    "licenseVerified": true
   },
   {
-   "recipe": "rigatoni-cremosi-al-gochujang-con-burro-e-s2s8",
-   "number": 75,
-   "kind": "illustration",
-   "generator": "src/visual/plate.ts",
-   "style": "illustrazione vettoriale flat, vista dall'alto",
-   "replaceableWithPhoto": true,
-   "seed": "rigatoni-cremosi-al-gochujang-con-burro-e-s2s8",
-   "inputs": {
-    "shape": "rigatoni",
-    "sauce": "arancio",
-    "hero": [
-     "chili",
-     "cream",
-     "garlic",
-     "cheese"
-    ]
-   },
-   "origin": "originale (generata)",
-   "author": "PASTATA?!",
-   "license": "progetto",
-   "attribution_required": false,
-   "licenseVerified": true
-  },
-  {
    "recipe": "spaghetti-con-bolognese-vegana-di-lenticchie-fhj6",
    "number": 76,
    "kind": "illustration",
@@ -1862,7 +1722,7 @@
    "replaceableWithPhoto": true,
    "seed": "macarrones-con-chorizo-alla-spagnola-og2a",
    "inputs": {
-    "shape": "maccheroni",
+    "shape": "penne",
     "sauce": "rosso",
     "hero": [
      "sausage",

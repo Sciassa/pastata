@@ -158,6 +158,8 @@ interface ReviewPatch {
   category?: Raw['category'];
   visual?: Raw['visual'];
   adapted_append?: string;
+  /** Varianti aggiunte in coda alle sostituzioni (es. ricetta accorpata). */
+  substitutions_append?: string[];
   pasta_shape?: Raw['pasta_shape'];
   pasta_alternatives?: Raw['pasta_alternatives'];
   /** Nuova evidenza della fonte (sostituisce la precedente, che resta nel log di build). */
@@ -208,6 +210,7 @@ function applyReview(raw: Raw, patch: ReviewPatch | undefined, issues: Issue[]):
     r.source.evidence = patch.source_evidence.trim() + (prevNote ? ' ' + prevNote : '');
   }
   if (patch.source_verified_at) r.source.verified_at = patch.source_verified_at;
+  if (patch.substitutions_append) r.substitutions = [...(r.substitutions ?? []), ...patch.substitutions_append];
   if (patch.adapted_append) r.adapted = `${r.adapted.trim()} ${patch.adapted_append.trim()}`.trim();
   const changed = Object.keys(patch).filter((k) => k !== 'note');
   if (changed.length) fix(`${changed.join(', ')}${patch.note ? ' — ' + patch.note : ''}`);

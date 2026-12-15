@@ -1,6 +1,6 @@
 {
  "candidates": 111,
- "accepted": 109,
+ "accepted": 103,
  "map": {
   "B1-01": "mezze-maniche-ricotta-limone-ed-erbe-ju5g",
   "B1-02": "orecchiette-con-sarde-arancia-olive-e-mollica-j919",
@@ -44,14 +44,10 @@
   "B2-11": "orecchiette-in-un-unica-pentola-con-salsiccia-fhlz",
   "B2-12": "spaghetti-con-acciughe-aglio-limone-e-grgm",
   "B3-01": "pasta-lampo-al-pesto-di-pomodori-secchi-qxax",
-  "B3-02": "mezze-maniche-al-tonno-capperi-e-pomodorini-r3xa",
-  "B3-03": "spaghetti-alla-checca-con-pomodoro-crudo-e-6oed",
-  "B3-04": "pasta-e-patate-alla-napoletana-con-provola-w8bj",
   "B3-05": "rigatoni-alla-zozzona-con-salsiccia-guanciale-e-2ye3",
   "B3-06": "rigatoni-alla-vodka-piccanti-con-gochujang-e-tqfe",
   "B3-07": "spaghetti-con-gamberi-peperoncino-e-pomodorini-xhnx",
   "B3-08": "pasta-alla-zuppa-di-cipolle-con-gruviera-e-elv0",
-  "B3-10": "pasta-cremosa-ricotta-e-limone-ibru",
   "B3-11": "linguine-one-pan-con-pomodorini-cipolla-e-yleo",
   "B3-12": "spaghetti-piccanti-al-limone-con-pangrattato-e8ix",
   "B3-13": "pasta-primavera-con-zucchine-piselli-e-zmx5",
@@ -66,7 +62,6 @@
   "B4-09": "noodles-freddi-al-sesamo-con-olio-di-peperoncino-z0hq",
   "B4-10": "noodles-all-olio-di-cipollotto-in-stile-shanghai-6nqk",
   "B4-11": "fettuccine-all-aglio-in-stile-vietnamita-rq2b",
-  "B4-12": "spaghetti-al-doenjang-burro-e-funghi-1tr9",
   "B4-13": "spaghetti-napolitan-la-pasta-al-ketchup-dei-aj8i",
   "B4-14": "fusilli-vegani-cremosi-al-limone-e-asparagi-con-zbgj",
   "B4-15": "fettuccine-vegane-con-alfredo-leggera-di-qwdd",
@@ -76,7 +71,6 @@
   "B4-20": "spaghetti-greci-al-burro-nocciola-con-formaggi-i0j4",
   "B4-21": "orzo-greco-cremoso-con-spinaci-feta-aneto-e-ox6y",
   "B4-22": "spaghetti-ai-gamberi-alla-portoghese-con-burro-tq6h",
-  "B4-23": "rigatoni-cremosi-al-gochujang-con-burro-e-s2s8",
   "B4-24": "spaghetti-con-bolognese-vegana-di-lenticchie-fhj6",
   "B4-25": "penne-vegane-in-salsa-rosa-di-pomodoro-e-rcve",
   "B4-26": "penne-in-salsa-bianca-all-indiana-con-verdure-e-o5bf",
@@ -114,9 +108,39 @@
  },
  "rejected": [
   {
+   "candidate": "B3-02",
+   "file": "batch-3.json",
+   "reason": "curatela: accorpata (M04): tonno, capperi e pomodorini: la eoliana differisce solo per le olive; variante nelle sostituzioni"
+  },
+  {
+   "candidate": "B3-03",
+   "file": "batch-3.json",
+   "reason": "curatela: accorpata (M04): checca e caprese: pomodoro crudo e latticino fresco sulla pasta; variante alla checca nelle sostituzioni"
+  },
+  {
+   "candidate": "B3-04",
+   "file": "batch-3.json",
+   "reason": "curatela: accorpata (M04): stessa pasta e patate con provola; la fonte di Max Mariola è verificata solo dal titolo"
+  },
+  {
    "candidate": "B3-09",
    "file": "batch-3.json",
    "reason": "curatela: stesso piatto di B1-24 (spaghetti all'assassina); tenuta la versione con contenuto verificabile negli estratti"
+  },
+  {
+   "candidate": "B3-10",
+   "file": "batch-3.json",
+   "reason": "curatela: accorpata (M04): stessa idea di ricotta e limone; tenuta la versione GialloZafferano, variante di Billy Parisi nelle sostituzioni"
+  },
+  {
+   "candidate": "B4-12",
+   "file": "batch-4.json",
+   "reason": "curatela: accorpata (M04): miso o doenjang con funghi: stessa struttura, variante al doenjang nelle sostituzioni"
+  },
+  {
+   "candidate": "B4-23",
+   "file": "batch-4.json",
+   "reason": "curatela: accorpata (M04): gochujang cremoso: la versione di #47 copre il profilo, la variante senza vodka è nelle sostituzioni"
   },
   {
    "candidate": "B4-18",
@@ -127,98 +151,163 @@
  "issues": [
   {
    "candidate": "B1-01",
-   "level": "warning",
-   "message": "tempo totale 20 min sotto il minimo realistico 22 (acqua 10 + pasta 11 + 1)"
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, total_min, prep_min, cook_min, active_min, ingredients_qty, steps, adapted_append, substitutions_append — Pasta da 160 a 180 g (piatto unico); ricotta invariata, con l'acqua di cottura basta. Tempo 20→22 (acqua 10 + pasta 11 + 1). Aggiunto il passaggio di taglio: maggiorana, menta e origano ora sono citati nei passaggi."
   },
   {
-   "candidate": "B1-01",
-   "level": "warning",
-   "message": "ingrediente non citato nei passaggi: \"maggiorana fresca\""
+   "candidate": "B1-02",
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, steps, pairing — Tempo 32 confermato (pulizia sarde, mollica e arancia mentre l'acqua scalda); bollore a 10 minuti. Birra: Saison sostituita da Blanche, più reperibile e legata all'arancia."
   },
   {
-   "candidate": "B1-01",
-   "level": "warning",
-   "message": "ingrediente non citato nei passaggi: \"menta fresca\""
-  },
-  {
-   "candidate": "B1-01",
-   "level": "warning",
-   "message": "ingrediente non citato nei passaggi: \"origano\""
+   "candidate": "B1-03",
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, ingredients_qty, steps, adapted_append — Pasta 160→180 g: è un piatto asciutto, non una minestra, anche con le patate. Patate invariate. Tempo 24 confermato. Complessità 1→2: tagli e cottura combinata, operazioni normali."
   },
   {
    "candidate": "B1-04",
-   "level": "warning",
-   "message": "tempo totale 21 min sotto il minimo realistico 23 (acqua 10 + pasta 12 + 1)"
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, total_min, prep_min, cook_min, active_min, steps — Tempo 21→24 (acqua 10 + pasta 12 + mantecatura e impiattamento); pane frullato e tostato mentre l'acqua scalda."
+  },
+  {
+   "candidate": "B1-05",
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, steps, mistakes — Passaggio del pesto riordinato (i pistacchi per la granella si tengono da parte prima di frullare). Tempo 22 confermato. Complessità 3→2: il frullatore non basta per il 3 e la robiola a fuoco spento non è un'emulsione delicata."
+  },
+  {
+   "candidate": "B1-06",
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, steps — Nessuna modifica sostanziale: dosi e tempo 28 realistici; bollore a 10 minuti."
+  },
+  {
+   "candidate": "B1-07",
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, steps, mistakes, pairing — Mantecatura del provolone spostata a fuoco spento (prima era a fuoco basso), con recupero della crema nei passaggi e negli errori. Complessità 3→4: frittura in più riprese ed emulsione sensibile alla temperatura. Tempo 35 confermato. Birra: Kölsch (poco reperibile) sostituita da Helles."
+  },
+  {
+   "candidate": "B1-08",
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, ingredients_qty, steps, mistakes, adapted_append, substitutions_append — Pasta lasciata a 160 g: è una pasta e patate quasi minestra, con 280 g di patate e 120 g di provola, già molto ricca. Brodo 600→750 ml: con patate coperte e cottura risottata 600 ml non bastavano. Tempo 35 confermato."
+  },
+  {
+   "candidate": "B1-09",
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, total_min, prep_min, cook_min, active_min, steps, adapted_append — Sequenza di cottura riorganizzata per le orecchiette secche (12-13 min): prima le cime 3 minuti, poi la pasta, così le verdure non stracuociono (prima: cime 8 min + pasta 10). Tempo 35→30: pulizia delle cime mentre l'acqua scalda, pangrattato e acciughe mentre cuoce la pasta. Complessità 3→2."
+  },
+  {
+   "candidate": "B1-10",
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, steps, food_safety — Nessuna modifica sostanziale: tempo 20 coerente (acqua 10 + pasta 9 + 1). Aggiunta in sicurezza alimentare la cottura completa dei gamberi."
   },
   {
    "candidate": "B1-11",
-   "level": "warning",
-   "message": "tempo totale 20 min sotto il minimo realistico 21 (acqua 10 + pasta 10 + 1)"
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, total_min, prep_min, cook_min, active_min, ingredients_qty, steps, mistakes, adapted_append — Pasta 160→180 g con lo stesso condimento (70 g di burro bastano). Tempo 20→22 (acqua 10 + pasta 10 + mantecatura 2). Aggiunto il recupero della salsa negli errori."
   },
   {
    "candidate": "B1-12",
-   "level": "warning",
-   "message": "tempo totale 18 min sotto il minimo realistico 21 (acqua 10 + pasta 10 + 1)"
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, total_min, prep_min, cook_min, active_min, ingredients_qty, steps, adapted_append — Pasta 160→180 g; condimento invariato (i pomodori secchi sono un accento). Tempo 18→22 (acqua 10 + pasta 10 + 2)."
+  },
+  {
+   "candidate": "B1-13",
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, steps, mistakes — Guanciale da padella fredda per renderlo davvero croccante; acqua per la crema di pecorino prelevata prima di scolare. Tempo 23 confermato. Complessità 3 confermata (crema preparata in ciotola)."
   },
   {
    "candidate": "B1-14",
-   "level": "warning",
-   "message": "tempo totale 18 min sotto il minimo realistico 21 (acqua 10 + pasta 10 + 1)"
-  },
-  {
-   "candidate": "B1-14",
-   "level": "warning",
-   "message": "ingrediente non citato nei passaggi: \"limone non trattato\""
-  },
-  {
-   "candidate": "B1-14",
-   "level": "warning",
-   "message": "ingrediente non citato nei passaggi: \"lime\""
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, description_it, total_min, prep_min, cook_min, active_min, ingredients_qty, steps, adapted_append — Pasta 170→180 g; hummus invariato. Tempo 18→21 (acqua 10 + pasta 10 + 1); descrizione corretta di conseguenza (non più 'meno di venti minuti'). Limone e lime ora citati nei passaggi."
   },
   {
    "candidate": "B1-15",
-   "level": "warning",
-   "message": "ingrediente non citato nei passaggi: \"ditalini\""
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, ingredients_qty, steps, mistakes, adapted_append — Pasta lasciata a 150 g: minestra asciutta con 300 g di borlotti. Acqua 500→600 ml, con una parte tenuta da parte per regolare la densità. Ditalini ora citati nei passaggi. Tempo 25 confermato."
+  },
+  {
+   "candidate": "B1-16",
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, total_min, prep_min, cook_min, active_min, steps — Tempo 35→28: friarielli e salsiccia cuociono in parallelo mentre l'acqua bolle e la pasta cuoce (pulizia 12 + friarielli 12 + 2 di finitura). Sale ai friarielli e acqua di cottura tenuta da parte esplicitati."
+  },
+  {
+   "candidate": "B1-17",
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, total_min, prep_min, cook_min, active_min, ingredients_qty, steps, adapted_append — Pasta 160→180 g (la fonte è già per 2, ma come piatto unico serve di più; 4 carciofi bastano). Passaggi riordinati: l'acqua va sul fuoco prima di pulire i carciofi. Tempo 40→35 (pulizia 15 + carciofi 12 + finitura), velocità invariata."
+  },
+  {
+   "candidate": "B1-18",
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, steps, food_safety — Passaggi riordinati (acqua sul fuoco prima di pulire le cozze), scarto delle cozze aperte/chiuse esplicitato nei passaggi. Complessità 4→3: molte fasi ma nessuna tecnica delicata. Cozze lasciate a 300 g come nella fonte (per 2): la sostituzione suggerisce 500 g per un sugo più ricco. Tempo 26 confermato."
+  },
+  {
+   "candidate": "B1-19",
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, description_it, ingredients_qty, steps, food_safety, adapted_append — Pasta 160→180 g; condimento invariato. Tempo 22 confermato. Descrizione corretta: non è un primo 'da quindici minuti'. Uova strapazzate tolte dal fuoco ancora morbide ma rapprese."
   },
   {
    "candidate": "B1-20",
-   "level": "warning",
-   "message": "tempo totale 20 min sotto il minimo realistico 21 (acqua 10 + pasta 10 + 1)"
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, total_min, prep_min, cook_min, active_min, steps, substitutions_append — Tempo 20→21 (acqua 10 + pasta 10 + 1). Possibile duplicato di #35 (conchiglie con tonno, pomodorini e capperi croccanti) e di #43 (mezze maniche al tonno, capperi e pomodorini, segnalato anche dalla pipeline): stessa base tonno-pomodorini-capperi, qui con olive e prezzemolo."
   },
   {
    "candidate": "B1-21",
-   "level": "warning",
-   "message": "tempo totale 20 min sotto il minimo realistico 21 (acqua 10 + pasta 10 + 1)"
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, total_min, prep_min, cook_min, active_min, steps — Tempo 20→21 (acqua 10 + pasta 10 + 1). Nient'altro da cambiare."
   },
   {
    "candidate": "B1-22",
-   "level": "warning",
-   "message": "ingrediente non citato nei passaggi: \"mezze maniche o pasta mista\""
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, ingredients_qty, steps, mistakes, pairing, adapted_append — Acqua 500→750 ml: tra cavolfiore e cottura risottata di 180 g di pasta 500 ml non bastavano. Pasta ora citata nei passaggi. Tempo 35 confermato. Abbinamenti: Asprinio (poco reperibile) → Pecorino d'Abruzzo, Dubbel → Weiss."
+  },
+  {
+   "candidate": "B1-23",
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, ingredients_qty, steps, mistakes, adapted_append — Pasta lasciata a 150 g: minestra asciutta con 300 g di ceci. Acqua 600→750 ml, con una parte tenuta da parte per regolare la densità. Tempo 30 confermato."
   },
   {
    "candidate": "B1-24",
-   "level": "warning",
-   "message": "nessun passaggio esplicito di cottura della pasta"
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, steps, mistakes, pairing — Passaggio di cottura della pasta reso esplicito (avviso risolto). Complessità 3→4: cottura in padella di ferro con crosticina da governare per 15 minuti. Tempo 25 confermato. Birra: Scotch Ale (ricercata) → Doppio malto ambrata."
   },
   {
    "candidate": "B1-25",
-   "level": "warning",
-   "message": "tempo totale 20 min sotto il minimo realistico 22 (acqua 10 + pasta 11 + 1)"
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, total_min, prep_min, cook_min, active_min, steps, pairing, substitutions_append — Tempo 20→22 (acqua 10 + pasta 11 + 1); la marinatura dei pomodori avviene mentre l'acqua scalda. Birra: American Wheat (poco reperibile) → Weiss."
   },
   {
    "candidate": "B1-26",
-   "level": "warning",
-   "message": "ingrediente non citato nei passaggi: \"rigatoni\""
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, description_it, steps, pairing — Passaggi riordinati (acqua sul fuoco per prima), rigatoni ora citati nei passaggi. Tempo 35 confermato (sugo e frittura in parallelo). Descrizione ripulita da un riferimento interno ('di questo gruppo'). Birra: English Bitter → Pils."
+  },
+  {
+   "candidate": "B1-27",
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, source_evidence, steps, mistakes, pairing, adapted_append, source_verified_at — Procedimento riordinato secondo l'estratto della fonte: aglio e acciughe sciolte nell'olio, poi topinambur a fettine sottili cotti dolcemente circa 10 minuti in quel fondo (prima si rosolavano da soli e le acciughe arrivavano dopo). Prezzemolo e pepe dichiarati come aggiunte editoriali. Tempo 25 confermato. Birra: Altbier (ricercata) → Amber Ale. Evidenza della fonte aggiornata."
   },
   {
    "candidate": "B1-28",
-   "level": "warning",
-   "message": "tempo totale 18 min sotto il minimo realistico 21 (acqua 10 + pasta 10 + 1)"
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, title_it, description_it, source_evidence, tags, visual, total_min, prep_min, cook_min, active_min, ingredients_qty, ingredients_remove, ingredients_add, steps, mistakes, substitutions, food_safety, pairing, adapted_append, source_verified_at — RISCRITTA: la fonte (Renata Briano, vista in estratti) non è la poverella con uova fritte ma spaghetti con acciughe, noci tritate, pangrattato tostato e prezzemolo. Tolti uova, pecorino e pepe; aggiunti acciughe, noci, pangrattato, prezzemolo e aglio (aglio editoriale, dichiarato). Spaghetti 180→200 g. Nuovi titolo, descrizione, passaggi, errori, sostituzioni, abbinamenti; tag 'vegetariana' tolto (ci sono le acciughe) e visual aggiornato (prima mostrava uovo e formaggio) — se il visual non va toccato, eliminare quella chiave. Tempo 22 (acqua 10 + pasta 10 + 2)."
+  },
+  {
+   "candidate": "B1-28",
+   "level": "fixed",
+   "message": "allergene \"pesce\" aggiunto da ingrediente"
   },
   {
    "candidate": "B1-29",
-   "level": "warning",
-   "message": "tempo totale 20 min sotto il minimo realistico 21 (acqua 10 + pasta 10 + 1)"
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, source_evidence, total_min, prep_min, cook_min, active_min, ingredients_remove, ingredients_add, steps, pairing, adapted_append, source_verified_at, title_it — Tempo 20→22 (acqua 10 + pasta 10 + 2). Complessità 2→3: la frittura lampo dei cruschi è il punto critico del piatto. Dagli estratti della fonte: mollica/pangrattato fritto confermato (non più facoltativo) e saltato con la pasta, prezzemolo aggiunto come guarnizione facoltativa, aglio dichiarato editoriale. Birra: Rauchbier (ricercata) → Lager ambrata. Dubbio: il titolo cita l'aglio, che la fonte non conferma; non l'ho cambiato."
+  },
+  {
+   "candidate": "B2-01",
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why — Nessuna modifica: dosi, passaggi e tempo 25 già coerenti."
+  },
+  {
+   "candidate": "B2-02",
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why — Nessuna modifica: tempo 20 coerente (acqua 10 + fettuccine 9 + 1)."
   },
   {
    "candidate": "B2-02",
@@ -226,89 +315,119 @@
    "message": "allergene \"uova\" aggiunto da ingrediente"
   },
   {
+   "candidate": "B2-03",
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why — Complessità 1→2: il concentrato va tostato senza bruciarlo e la salsa regolata con l'acqua di cottura. Tempo 20 coerente."
+  },
+  {
+   "candidate": "B2-04",
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, steps — Pasta lasciata a 160 g: piatto brodoso con 240 g di ceci e molte erbe. Tempo 30 confermato."
+  },
+  {
    "candidate": "B2-05",
-   "level": "warning",
-   "message": "tempo totale 18 min sotto il minimo realistico 21 (acqua 10 + pasta 10 + 1)"
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, total_min, prep_min, cook_min, active_min, steps, pairing — Tempo 18→22 (acqua 10 + pasta 10 + 2 di mantecatura lunga). Birra: Kölsch (poco reperibile) → Blanche."
   },
   {
    "candidate": "B2-06",
-   "level": "warning",
-   "message": "tempo totale 18 min sotto il minimo realistico 21 (acqua 10 + pasta 10 + 1)"
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, total_min, prep_min, cook_min, active_min, ingredients_qty, steps, pairing, adapted_append — Pasta 160→180 g; condimento invariato. Cottura della pasta separata dal bollore e portata a 12 minuti (tempo tipico delle conchiglie rigate): totale 18→24. Complessità 1→2 (capperi fritti e pomodorini in padella). Vino: Grillo → Frascati per non ripetere il trio di #20. Possibile duplicato di #20 (spaghetti alla eoliana) e di #43 (mezze maniche al tonno, capperi e pomodorini): stessa base tonno-pomodorini-capperi."
+  },
+  {
+   "candidate": "B2-07",
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, total_min, prep_min, cook_min, active_min, ingredients_qty, steps, pairing, adapted_append — Pasta 170→180 g; condimento invariato. Tempo 35→38: si aggiunge il preriscaldamento del forno (circa 10 minuti) prima dei 25 di cottura del cavolfiore; acqua della pasta in un passaggio a parte. Analcolico: kombucha → ginger beer, più facile da trovare."
+  },
+  {
+   "candidate": "B2-08",
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, ingredients_qty, steps, mistakes, adapted_append — Pasta 170→180 g (piatto unico per 2; condimento sufficiente, invariato). Procedimento riordinato: il cavolo nero cuoce nella stessa acqua della pasta ma viene ripescato dopo 5 minuti e frullato mentre i rigatoni finiscono di cuocere, così la pasta non aspetta scolata; scorza di limone ora usata nei passaggi. Tempi invariati (25 min: acqua 10 + pasta 12 + condimento 2 + 1). Complessità 3→2. Aggiunto rimedio per salsa densa/liquida."
+  },
+  {
+   "candidate": "B2-09",
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, total_min, prep_min, cook_min, steps, mistakes, food_safety — Tempi ricontati per 2 persone 35→30 min (prep 8, cook 22): l'acqua scalda mentre si frigge la pasta e i ceci sobbollono, la pasta fresca cuoce 2-3 minuti; i 35 minuti della fonte erano per 4. Passaggi riscritti con i tempi coerenti, sale dell'acqua e rimedio per fondo troppo asciutto o brodoso. Complessità 3 confermata."
   },
   {
    "candidate": "B2-10",
-   "level": "warning",
-   "message": "tempo totale 20 min sotto il minimo realistico 22 (acqua 10 + pasta 11 + 1)"
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, description_it, total_min, prep_min, cook_min, ingredients_qty, ingredients_remove, ingredients_add, equipment, steps, mistakes, food_safety, pairing, source_evidence, source_verified_at, adapted_append — Nuovi estratti della fonte (delicious. magazine): dosi per 2 della fonte (rigatoni 180→200 g, mascarpone 80→100 g, harissa 1,5→1 cucchiaio), aglio e olio tolti (non nella fonte), parmigiano e limone non più facoltativi, pepe aggiunto; metodo a bagnomaria sulla pentola della pasta come nella fonte. Tempo 20→23 min (acqua 10 + pasta 11 + 2; risolto l'avviso). Complessità 2→1: il bagnomaria elimina il rischio che il mascarpone si separi. Analcolico: lassi/ayran → tè freddo alla menta; birra Hefeweizen → Weiss."
   },
   {
    "candidate": "B2-11",
-   "level": "warning",
-   "message": "nessun passaggio esplicito di cottura della pasta"
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, description_it, total_min, prep_min, cook_min, ingredients_qty, ingredients_remove, ingredients_add, equipment, steps, food_safety, mistakes, substitutions, source_evidence, source_verified_at, adapted_append — Nuovi estratti della fonte (Half Baked Harvest): niente cottura risottata nel brodo (brodo tolto): la pasta si lessa e scola prima, poi salsiccia, asparagi e aglio nella stessa pentola; aggiunte olive verdi e salsa frullata di basilico ed erba cipollina con olio (olio 1→4 cucchiai, basilico 1→2 manciate). Orecchiette mantenute (titolo; la fonte usa pasta corta generica), 170→200 g. Tempi 30→35 min (prep 8, cook 27): con una sola pentola le fasi sono in sequenza (acqua 10 + pasta 13 + salsiccia 6 + asparagi 4 + 2). Complessità 2 confermata."
   },
   {
    "candidate": "B2-12",
-   "level": "warning",
-   "message": "tempo totale 18 min sotto il minimo realistico 20 (acqua 10 + pasta 9 + 1)"
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, total_min, prep_min, cook_min, ingredients_qty, ingredients_remove, ingredients_add, steps, mistakes, pairing, source_author, source_evidence, source_verified_at, adapted_append — Nuovi estratti della fonte (The Daily Meal, autore Famished Family): dosi allineate per 2 (spaghetti 180→200 g invece dei ~225 g della fonte, olio 4→3 cucchiai: 2 per il sugo come nella fonte + 1 per il pangrattato, peperoncino da pizzico facoltativo a mezzo cucchiaino); pangrattato 40→30 g, più della fonte (2 cucchiai) perché è la parte croccante del titolo; prezzemolo, non visto, ora facoltativo. Tempo 18→21 min (risolto l'avviso). Birra Gose → Blanche. Complessità 2. Simile a #11 e #52, non duplicato."
   },
   {
    "candidate": "B3-01",
-   "level": "warning",
-   "message": "tempo totale 18 min sotto il minimo realistico 22 (acqua 10 + pasta 11 + 1)"
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, total_min, prep_min, cook_min, steps, mistakes — Tempo totale 18→23 min (acqua 10 + fusilli 11 + 2; risolto l'avviso), prep 5, cook 13; minuti dell'acqua 8→10. Dosi della caption invariate. Complessità 2 confermata. Aggiunto rimedio per pesto troppo denso o liquido."
   },
   {
    "candidate": "B3-02",
-   "level": "warning",
-   "message": "tempo totale 22 min sotto il minimo realistico 23 (acqua 10 + pasta 12 + 1)"
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, total_min, prep_min, cook_min, steps, mistakes — Tempo totale 22→24 min (acqua 10 + mezze maniche 12 + 2; risolto l'avviso), cook 15→14 coerente; minuti dell'acqua 8→10. Complessità 2 confermata. Possibile duplicato di #35 (Conchiglie al tonno con pomodorini e capperi croccanti): stessi ingredienti principali, cambia la tecnica dei capperi; vicina anche a #20 (eoliana)."
   },
   {
    "candidate": "B3-03",
-   "level": "warning",
-   "message": "tempo totale 20 min sotto il minimo realistico 21 (acqua 10 + pasta 10 + 1)"
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, description_it, total_min, prep_min, cook_min, ingredients_qty, ingredients_rename, ingredients_remove, ingredients_add, steps, substitutions, pairing, source_evidence, source_verified_at, adapted_append — Nuovi estratti della fonte (Pasta Grammar): formaggio 'mozzarella o caciotta fresca' (la fonte usa caciotta, mozzarella come alternativa; il titolo resta), 125→150 g; spaghetti 180→200 g; aggiunti origano secco e parmigiano facoltativo; basilico, non visto nella fonte, reso facoltativo (aglio già facoltativo). Tempo 20→22 min (risolto l'avviso). Vino: Frascati Superiore per non ripetere il trio di #21. Complessità 1. Probabile accorpamento in #25 (caprese): correzioni essenziali."
+  },
+  {
+   "candidate": "B3-04",
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, steps, mistakes, pairing, source_evidence — Tempi invariati (40 min, ricontati: soffritto, patate 12, pasta 12 in casseruola, riposo). Indicato quando salare. Abbinamenti: 'Aglianico rosato o Piedirosso' era incoerente con 'rosso' → rosato campano secco; Rauchbier/Scotch ale poco reperibili → Amber Ale. Complessità 3 confermata. Aggiunto rimedio per consistenza. Possibile duplicato di #8 (Pasta, patate e provola risottata): stesso piatto, qui con soffritto, concentrato e crosta di parmigiano. Fonte ancora solo titolo (nuova ricerca senza estratti utili): ricetta resta ricostruzione napoletana tradizionale. Pasta lasciata a 180 g: con 350 g di patate è un piatto molto sostanzioso."
   },
   {
    "candidate": "B3-05",
-   "level": "warning",
-   "message": "ingrediente non citato nei passaggi: \"passata o pelati\""
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, description_it, ingredients_qty, ingredients_remove, ingredients_add, equipment, steps, food_safety, mistakes, source_url, source_publication, source_evidence, source_verified_at, adapted_append, title_it — Fonte passata alla scheda di Gambero Rosso con la ricetta di Giorgione (il video non dava estratti utili). Ingredienti allineati: aggiunti cipolla, olio e peperoncino; 'passata o pelati' → pelati schiacciati (250 g); salsiccia resa facoltativa (100 g) e guanciale 50→80 g perché resta la carne principale; vino non più facoltativo (40 ml); rigatoni 180→200 g; tuorli mantecati direttamente in padella fuori dal fuoco come nella fonte (via la ciotola). Ingredienti ricostruiti in ordine (rimossi e riaggiunti). Sicurezza: uova pastorizzate come scelta prudente. Tempi 30 min invariati. Complessità 4 confermata. Il titolo cita ancora la salsiccia, ora facoltativa: titolo non toccato."
+  },
+  {
+   "candidate": "B3-06",
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, steps, food_safety, mistakes, substitutions_append — Tempi invariati (28 min) e complessità 3 confermata. Aggiunta avvertenza sulla vodka vicino alla fiamma, acqua 10 min e rimedio per salsa densa o liquida. Simile a #58 (versione vegana con gochujang e yogurt) e a #75 (rigatoni cremosi al gochujang), ma non duplicato."
   },
   {
    "candidate": "B3-07",
-   "level": "warning",
-   "message": "tempo totale 20 min sotto il minimo realistico 21 (acqua 10 + pasta 10 + 1)"
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, total_min, prep_min, cook_min, steps, food_safety — Tempo totale 20→22 min (acqua 10 + spaghetti 10 + 2; risolto l'avviso), cook 14→12 coerente; acqua 10 min. Aggiunta indicazione di cottura completa dei gamberi. Complessità 2 confermata. Simile a #10 (aglio, olio, peperoncino e gamberi), qui con pomodorini: non duplicato."
   },
   {
    "candidate": "B3-08",
-   "level": "warning",
-   "message": "ingrediente non citato nei passaggi: \"mezze maniche\""
-  },
-  {
-   "candidate": "B3-08",
-   "level": "warning",
-   "message": "ingrediente non citato nei passaggi: \"groviera (Gruyère)\""
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, ingredients_rename, steps, food_safety, mistakes, pairing — Avvisi risolti: passaggi ora citano le mezze maniche e il formaggio; ingrediente rinominato 'gruviera (Gruyère)' per coerenza con il titolo. Tempi invariati (45 min, la caramellizzazione domina). Complessità 4→3: più fasi in parallelo ma nessuna emulsione davvero fragile grazie alla panna. Abbinamenti: Bière de garde → ambrata belga, sidro analcolico → succo di mela torbido con acqua frizzante (più reperibili). Aggiunte avvertenza sulla frittura e rimedio per salsa."
   },
   {
    "candidate": "B3-10",
-   "level": "warning",
-   "message": "tempo totale 18 min sotto il minimo realistico 24 (acqua 10 + pasta 13 + 1)"
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, description_it, total_min, prep_min, cook_min, pasta_shape, pasta_alternatives, ingredients_qty, ingredients_rename, ingredients_remove, ingredients_add, steps, mistakes, substitutions, pairing, source_evidence, source_verified_at, adapted_append — Nuovi estratti della fonte (Billy Parisi): formato paccheri → spaghetti come nella fonte (pasta_shape aggiornato), 200 g; parmigiano 30→20 g più pecorino 20 g; basilico (non menta) e pistacchi a finire; ricotta sgocciolata. Tempo 18→21 min (acqua 10 + spaghetti 9 + 2; risolto l'avviso). Complessità 2→1. Birra Kölsch → Pils. Possibile duplicato di #1 (probabile accorpamento): correzioni essenziali."
   },
   {
-   "candidate": "B3-10",
-   "level": "warning",
-   "message": "ingrediente non citato nei passaggi: \"basilico o menta\""
+   "candidate": "B3-11",
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, description_it, total_min, prep_min, cook_min, ingredients_qty, ingredients_rename, ingredients_remove, ingredients_add, steps, substitutions, source_evidence, source_verified_at, adapted_append — Nuovi estratti della fonte (Feel Good Foodie): aggiunti spinaci baby (60 g, a fine cottura); liquido solo acqua ('acqua o brodo vegetale' → 'acqua calda', il brodo non è nella fonte), 500→550 ml per la pasta portata da 180 a 200 g; parmigiano resta facoltativo e dichiarato non visto. Linguine mantenute (la fonte ammette pasta lunga). Tempo 20→22 min (prep 5 + 2 per il bollore + 12 + 1, liquido scaldato in parallelo). Complessità 1 confermata."
   },
   {
    "candidate": "B3-12",
-   "level": "warning",
-   "message": "tempo totale 20 min sotto il minimo realistico 21 (acqua 10 + pasta 10 + 1)"
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, total_min, prep_min, cook_min, ingredients_qty, ingredients_remove, steps, mistakes, substitutions, source_evidence, source_verified_at, adapted_append, title_it, pasta_shape, pasta_alternatives — Nuovi estratti della fonte (Giadzy): tolti aglio e prezzemolo (non nella lista della fonte); dosi scalate da 6 a 2 (spaghetti 180→200 g, crema di peperoncino 1→0,5 cucchiaio, parmigiano 25→40 g; pangrattato 40 g e 1 limone già in linea). Spaghetti mantenuti per il titolo (la fonte usa caserecce: indicate come alternativa). Tempo 20→22 min (risolto l'avviso). Complessità 2. Simile a #41 e #12, non duplicato."
   },
   {
    "candidate": "B3-13",
-   "level": "warning",
-   "message": "tempo totale 22 min sotto il minimo realistico 23 (acqua 10 + pasta 12 + 1)"
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, title_it, description_it, total_min, prep_min, cook_min, ingredients_qty, ingredients_rename, ingredients_remove, ingredients_add, equipment, steps, mistakes, substitutions, pairing, source_evidence, source_verified_at, adapted_append — Nuovi estratti della fonte (scheda PBS, ricetta di Ed Giobbi fatta da Jacques Pépin): tolti i piselli (non visti), pomodorini → pomodoro maturo a dadini, cipollotto → cipolla dolce, erbe → erba cipollina; aggiunti mais, jalapeño (facoltativo, o peperoncino verde) e olive; olio 3→4 cucchiai; verdure al microonde come nella fonte (padella come alternativa nelle sostituzioni). Farfalle 180→200 g (la fonte le ammette). TITOLO cambiato perché piselli e pomodorini non ci sono più: 'Pasta primavera con zucchine, mais e pomodoro' (da confermare). Tempo 22→24 min (risolto l'avviso). Complessità 2. Vino: Pecorino."
   },
   {
-   "candidate": "B3-13",
-   "level": "warning",
-   "message": "ingrediente non citato nei passaggi: \"basilico o prezzemolo\""
+   "candidate": "B4-01",
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, total_min, steps — Tempo totale 20→22 min (acqua 10 + spaghetti 9 + 2 di mantecatura + impiattamento; era al limite minimo), cook 11 coerente; acqua 10 min. Complessità 2 confermata."
   },
   {
    "candidate": "B4-01",
@@ -316,14 +435,34 @@
    "message": "allergene \"solfiti\" aggiunto da ingrediente"
   },
   {
+   "candidate": "B4-02",
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, ingredients_qty, steps, food_safety, adapted_append — Pasta 160→180 g (piatto unico per 2; salse invariate, sufficienti). Tempi 22 min confermati (acqua 10 + spaghetti 8 + salto 2 + 1). Passaggio del wok esplicitato come parallelo alla cottura della pasta; aggiunta indicazione di cottura completa del macinato. Complessità 2 confermata."
+  },
+  {
+   "candidate": "B4-03",
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, food_safety, mistakes, pairing — Tempi 35 min confermati. Aggiunta cottura completa del macinato e rimedio per sugo denso. Analcolico: calamansi poco reperibile → acqua frizzante con lime. Complessità 2 confermata."
+  },
+  {
    "candidate": "B4-04",
-   "level": "warning",
-   "message": "ingrediente non citato nei passaggi: \"foglie di fieno greco secche (kasuri methi)\""
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, ingredients_qty, steps, pairing, adapted_append — Pasta 160→180 g (piatto unico per 2; sugo e verdure sufficienti, invariati). Foglie di fieno greco citate nel passaggio (risolto l'avviso). Tempi 28 min confermati. Birra: India Pale Lager poco reperibile → lager chiara poco amara; lassi chiarito come si fa in casa. Complessità 2 confermata."
+  },
+  {
+   "candidate": "B4-05",
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, food_safety, steps, mistakes, pairing — Tempi 25 min confermati. Aggiunta avvertenza sulla vodka vicino alla fiamma e rimedio per salsa densa o separata. Analcolico: tè d'orzo coreano poco reperibile → ginger beer. Complessità 3 confermata (yogurt vegetale sensibile al calore). Simile a #47 (vodka e gochujang con guanciale) e #75, non duplicato."
   },
   {
    "candidate": "B4-06",
-   "level": "warning",
-   "message": "ingrediente non citato nei passaggi: \"champignon\""
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, ingredients_qty, steps, food_safety, pairing, adapted_append — Pasta 170→180 g (condimento sufficiente, invariato). Champignon citati nel passaggio (risolto l'avviso). Tempi 25 min confermati. Birra: Gose poco reperibile → Weiss. Aggiunta nota sui funghi coltivati. Complessità 2 confermata."
+  },
+  {
+   "candidate": "B4-07",
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, total_min, prep_min, cook_min, ingredients_qty, steps, food_safety, mistakes, pairing, adapted_append, substitutions_append — Acqua di cottura 400→500 ml: per 180 g di spaghetti in una pentola servono circa 2,5-3 volte il peso della pasta (più 150 ml di bevanda a fine cottura). Tempi 25→28 min (prep 6, cook 22): funghi 6 + porro 3 + bollore 2 + pasta 11 + mantecatura 2 + 1, in sequenza nella stessa pentola; acqua scaldata nel bollitore. Complessità 3→2. Aggiunta nota sui funghi coltivati e rimedio per liquido. Analcolico: hojicha → tè verde freddo."
   },
   {
    "candidate": "B4-07",
@@ -333,7 +472,17 @@
   {
    "candidate": "B4-08",
    "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, steps, food_safety — Tempi 25 min confermati. Conservata l'acqua di cottura per correggere il salto in wok; aggiunta cottura completa del macinato. Complessità 2 confermata."
+  },
+  {
+   "candidate": "B4-08",
+   "level": "fixed",
    "message": "allergene \"solfiti\" aggiunto da ingrediente"
+  },
+  {
+   "candidate": "B4-09",
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, total_min, prep_min, cook_min, steps, pairing — Tempo totale 15→16 min (acqua 10 + noodles 4 + risciacquo e condimento 2), cook 9→6 coerente con la sola cottura; acqua 10 min. Complessità 2→1. Analcolico: oolong poco reperibile → acqua frizzante con lime e cetriolo."
   },
   {
    "candidate": "B4-09",
@@ -341,29 +490,44 @@
    "message": "allergene \"solfiti\" aggiunto da ingrediente"
   },
   {
+   "candidate": "B4-10",
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, steps, pairing — Tempi 16 min confermati (acqua 10 + noodles 4 + 2; i cipollotti friggono mentre l'acqua scalda). Birra: Kölsch → Helles, più reperibile. Complessità 2 confermata."
+  },
+  {
+   "candidate": "B4-11",
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, total_min, prep_min, cook_min, steps, pairing — Tempo totale 18→21 min (acqua 10 + fettuccine 9 + 2; risolto l'avviso), prep 5, cook 11. Vino: Chenin Blanc poco reperibile → Riesling secco. Complessità 2 confermata. Allergene uova aggiunto dalla pipeline per le fettuccine: prudente (molte secche sono all'uovo)."
+  },
+  {
    "candidate": "B4-11",
    "level": "fixed",
    "message": "allergene \"uova\" aggiunto da ingrediente"
   },
   {
-   "candidate": "B4-11",
-   "level": "warning",
-   "message": "tempo totale 18 min sotto il minimo realistico 20 (acqua 10 + pasta 9 + 1)"
+   "candidate": "B4-12",
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, total_min, steps, food_safety, pairing — Tempo totale 20→22 min (acqua 10 + spaghetti 9 + salto e mantecatura 3; era al limite minimo); acqua 10 min. Abbinamenti: orange wine e tè d'orzo coreano poco reperibili → rosso leggero altoatesino e chinotto. Aggiunta nota sui funghi coltivati. Complessità 2 confermata."
   },
   {
    "candidate": "B4-13",
-   "level": "warning",
-   "message": "tempo totale 20 min sotto il minimo realistico 22 (acqua 10 + pasta 11 + 1)"
-  },
-  {
-   "candidate": "B4-13",
-   "level": "warning",
-   "message": "ingrediente non citato nei passaggi: \"champignon\""
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, total_min, prep_min, cook_min, steps, food_safety — Tempo totale 20→24 min (acqua 10 + spaghetti 11 + salto 2 + 1; risolto l'avviso), cook 13→14; champignon citati nel passaggio (risolto l'avviso). Aggiunta nota sui funghi coltivati. Complessità 2 confermata."
   },
   {
    "candidate": "B4-14",
-   "level": "warning",
-   "message": "ingrediente non citato nei passaggi: \"prezzemolo o basilico\""
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, description_it, ingredients_qty, ingredients_rename, ingredients_remove, ingredients_add, steps, mistakes, substitutions, pairing, source_evidence, source_verified_at, adapted_append — Nuovi estratti della fonte (Vegan Richa): crema con cipolla e senape in polvere come nella fonte (senape anche in crema), bevanda di soia 80→120 ml, aglio 2→1 spicchio solo con gli asparagi (nella crema non è visto), erba finale basilico ('prezzemolo o basilico' → 'basilico', risolto l'avviso), formaggio vegetale grattugiato facoltativo. Tofu lasciato a 150 g (la fonte ne usa ~200 g per 4: qui più crema per 200 g di pasta). Fusilli mantenuti per il titolo (la fonte usa fettuccine: indicate come alternativa), 170→200 g. Tempi 24 min confermati. Complessità 3→2."
+  },
+  {
+   "candidate": "B4-14",
+   "level": "fixed",
+   "message": "allergene \"senape\" aggiunto da ingrediente"
+  },
+  {
+   "candidate": "B4-15",
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, ingredients_rename, steps, pairing — Ingrediente pasta rinominato 'fettuccine secche di semola' (la dicitura '(senza uova)' faceva scattare la regola 'uov' e la pipeline toglieva il tag vegano: risolto); il passaggio ricorda di controllare l'etichetta. DUBBIO: la regola allergeni aggiunge comunque 'uova' per la parola 'fettuccine'. Tempi 28 min confermati. Complessità 3→2."
   },
   {
    "candidate": "B4-15",
@@ -371,19 +535,14 @@
    "message": "allergene \"uova\" aggiunto da ingrediente"
   },
   {
-   "candidate": "B4-15",
-   "level": "warning",
-   "message": "tag \"vegana\" dichiarato ma ingredienti animali presenti: tag rimosso"
-  },
-  {
    "candidate": "B4-16",
-   "level": "warning",
-   "message": "ingrediente non citato nei passaggi: \"feta delicata o ricotta salata sbriciolata\""
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, description_it, total_min, prep_min, cook_min, ingredients_qty, ingredients_remove, ingredients_add, steps, mistakes, substitutions, source_evidence, source_verified_at, adapted_append — Nuovi estratti della fonte (Muy Bueno): tolto il formaggio spalmabile (non nella fonte); aggiunto mezzo dado da brodo nella salsa (vegetale, per mantenere il piatto vegetariano; la fonte usa quello di pollo, indicato nelle sostituzioni); formaggio finale 'parmigiano o cotija' al posto di feta/ricotta salata (risolto l'avviso); spaghetti spezzati in tre, 180→200 g; dosi verso la proporzione della fonte senza copiarla (panna acida 100→150 g, latte 60→100 ml, cipolla 0,25→0,5 e aglio 1→2 divisi tra salsa e fondo, burro 10→15 g). Acqua messa sul fuoco subito: totale 32→30 min. Complessità 3 confermata."
   },
   {
    "candidate": "B4-17",
-   "level": "warning",
-   "message": "tempo totale 17 min sotto il minimo realistico 19 (acqua 10 + pasta 8 + 1)"
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, total_min, prep_min, cook_min, steps, pairing — Tempo totale 17→20 min (acqua 10 + spaghetti sottili 8 + 2; risolto l'avviso), cook 10 coerente; acqua 10 min. Vino: Assyrtiko poco reperibile → Vermentino di Sardegna; birra 'Pilsner ceca' → Pils. Complessità 1 confermata."
   },
   {
    "candidate": "B4-18",
@@ -391,34 +550,69 @@
    "message": "tempo totale 18 min sotto il minimo realistico 20 (acqua 10 + pasta 9 + 1)"
   },
   {
+   "candidate": "B4-19",
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, ingredients_qty, food_safety, adapted_append — Pasta 160→180 g (piatto unico per 2; sugo con 200 g di carne sufficiente, invariato). Tempi 28 min confermati. Aggiunta cottura completa del macinato. Complessità 3 confermata."
+  },
+  {
    "candidate": "B4-20",
-   "level": "warning",
-   "message": "tempo totale 15 min sotto il minimo realistico 20 (acqua 10 + pasta 9 + 1)"
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, total_min, prep_min, cook_min, steps, pairing — Tempo totale 15→21 min (acqua 10 + spaghetti 9 + 2; risolto l'avviso), prep 4, cook 11; acqua 10 min. Vino: Malagousia poco reperibile → Fiano di Avellino. Complessità 2 confermata."
   },
   {
    "candidate": "B4-21",
-   "level": "warning",
-   "message": "nessun passaggio esplicito di cottura della pasta"
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, prep_min, cook_min, total_min, active_min, ingredients_qty, ingredients_add, steps, mistakes, pairing, adapted_append — Orzo da 160 a 180 g (piatto unico) con brodo da 450 a 550 ml perché è cotto come un risotto; limone intero (metà a spicchi per servire, come nella fonte); aggiunto sale q.b. da usare solo alla fine; passaggio di cottura reso esplicito; tempi ricalcolati (24→25); vino più reperibile."
   },
   {
    "candidate": "B4-22",
-   "level": "warning",
-   "message": "ingrediente non citato nei passaggi: \"parmigiano grattugiato\""
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, prep_min, cook_min, total_min, ingredients_qty, steps, food_safety, substitutions — Spaghetti da 170 a 180 g; tempi 20→22 (acqua 10 + pasta 9 + mantecatura); parmigiano e peperoncino citati nei passaggi; sicurezza sulla cottura dei gamberi. Simile a #10 e #48 (gamberi e spaghetti) ma con burro e limone: non duplicato."
   },
   {
    "candidate": "B4-23",
-   "level": "warning",
-   "message": "tempo totale 20 min sotto il minimo realistico 23 (acqua 10 + pasta 12 + 1)"
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, prep_min, cook_min, total_min, ingredients_rename, steps, mistakes, pairing — Tempi 20→24 (acqua 10 + rigatoni 12 + mantecatura 2); parmigiano a fuoco basso; gochujang rinominato per far emergere la soia come allergene; birra e analcolico più sensati con il piccante (via stout e lassi)."
   },
   {
    "candidate": "B4-24",
-   "level": "warning",
-   "message": "ingrediente non citato nei passaggi: \"gherigli di noce\""
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, steps, mistakes — Organizzazione rivista: l'acqua della pasta va sul fuoco quando le lenticchie iniziano a sobbollire (prima finiva oltre i 40 minuti dichiarati); noci, origano e timo citati nei passaggi; recupero del ragù asciutto con acqua di cottura. Tempi invariati (40)."
   },
   {
-   "candidate": "B4-24",
-   "level": "warning",
-   "message": "ingrediente non citato nei passaggi: \"origano e timo secchi\""
+   "candidate": "B4-25",
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, steps, mistakes — Complessità 3→2 (frullare una crema di anacardi non è una tecnica delicata); tolta la frullatura del sugo bollente (rischio schizzi), la crema si unisce al sugo a fiamma bassa; salatura dell'acqua esplicita. Tempi invariati (30, come la fonte)."
+  },
+  {
+   "candidate": "B4-26",
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, prep_min, cook_min, total_min, ingredients_qty, steps, pairing — Penne da 160 a 180 g (latte e verdure sufficienti); salsa preparata mentre cuoce la pasta invece che dopo averla scolata; formaggio fuori dal fuoco; tempi 28→25 (acqua 10 + pasta 11 + 2, salsa in parallelo: il totale precedente sommava fasi parallele); birra più reperibile."
+  },
+  {
+   "candidate": "B4-27",
+   "level": "fixed",
+   "message": "revisione M04: source_evidence, complexity_rating, complexity_why, prep_min, cook_min, total_min, ingredients_rename, ingredients_qty, ingredients_remove, ingredients_add, steps, substitutions, mistakes, food_safety, adapted_append, source_verified_at — Allineata ai nuovi estratti della fonte: soffritto nel burro (non olio di semi), aggiunti funghi, sedano e carota, pomodori freschi con passata facoltativa, curry malese per carne in polvere stemperato in acqua, brodo granulare facoltativo, tolto lo zucchero (non visto). Più verdure da tagliare: tempi 30→38. Acqua della pasta messa sul fuoco all'inizio; cottura completa del macinato."
+  },
+  {
+   "candidate": "B4-27",
+   "level": "fixed",
+   "message": "allergene \"latte\" aggiunto da ingrediente"
+  },
+  {
+   "candidate": "B4-27",
+   "level": "fixed",
+   "message": "allergene \"sedano\" aggiunto da ingrediente"
+  },
+  {
+   "candidate": "B4-28",
+   "level": "fixed",
+   "message": "revisione M04: source_evidence, complexity_rating, complexity_why, prep_min, cook_min, total_min, active_min, ingredients_rename, ingredients_qty, ingredients_remove, equipment, steps, substitutions, mistakes, adapted_append, source_verified_at, pasta_shape, pasta_alternatives — Allineata ai nuovi estratti: rimessa la gratinatura in forno con manchego (metodo della fonte, il tempo regge: 25→35); chorizo rosolato e tolto, cipolla e sugo cotti nel suo grasso; tolti aglio, paprika, zucchero e origano (non visti); manchego al posto del grana; penne come nella fonte, maccheroni come variante (formato del catalogo invariato)."
+  },
+  {
+   "candidate": "B4-29",
+   "level": "fixed",
+   "message": "revisione M04: source_evidence, complexity_rating, complexity_why, prep_min, cook_min, total_min, ingredients_qty, ingredients_rename, steps, substitutions, food_safety, pairing, adapted_append, source_verified_at — Allineata ai nuovi estratti: shichimi togarashi come peperoncino (fiocchi di peperoncino in alternativa), pomodorini 150→300 g, soia 1,5→2 cucchiai, aglio 2→1 spicchio come nella fonte; olio e cipollotto/nori dichiarati come aggiunte. Spaghetti da 170 a 180 g; tempi 20→22 (acqua 10 + pasta 9 + mantecatura); sicurezza sulla cottura dei gamberi; vino e birra più reperibili."
   },
   {
    "candidate": "B4-29",
@@ -426,19 +620,29 @@
    "message": "allergene \"solfiti\" aggiunto da ingrediente"
   },
   {
+   "candidate": "B4-30",
+   "level": "fixed",
+   "message": "revisione M04: source_evidence, complexity_rating, complexity_why, prep_min, cook_min, total_min, active_min, ingredients_qty, ingredients_remove, ingredients_add, equipment, steps, substitutions, mistakes, food_safety, adapted_append, source_verified_at — Allineata ai nuovi estratti: feta impanata (farina, uovo, panko con aglio in polvere) e fritta in padella con olio di semi (fonte: olio di avocado); pomodorini crudi nell'insalata di orzo; orzo 160→200 g, pomodorini 150 g (circa 10), limone intero; tolti miele e aglio fresco (non visti). Tempi 23→26 per la panatura. Possibile accostamento a #73 (orzo e feta) ma preparazione diversa: non duplicato."
+  },
+  {
+   "candidate": "B4-30",
+   "level": "fixed",
+   "message": "allergene \"uova\" aggiunto da ingrediente"
+  },
+  {
    "candidate": "B5-01",
-   "level": "warning",
-   "message": "ingrediente non citato nei passaggi: \"mezze maniche o maccheroni\""
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, steps — Pasta lasciata a 160 g perché il piatto contiene 200 g di patate (fonte: patate e pasta in rapporto 2:1); formato citato nel passaggio di cottura; recupero della salsa. Tempi invariati (35, cipolle stufate 20 minuti in parallelo)."
   },
   {
    "candidate": "B5-02",
-   "level": "warning",
-   "message": "ingrediente non citato nei passaggi: \"quark o ricotta vaccina ben asciutta\""
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, steps, pairing — Quark/ricotta ed erbe citati con il loro nome nei passaggi; vino ungherese (Furmint) sostituito con uno stile reperibile in Italia. Tempi invariati (20 = acqua 10 + pasta 7 + finitura)."
   },
   {
-   "candidate": "B5-02",
-   "level": "warning",
-   "message": "ingrediente non citato nei passaggi: \"aneto o erba cipollina\""
+   "candidate": "B5-03",
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, ingredients_qty, steps — Pappardelle da 160 a 180 g (gorgonzola sufficiente); salsa fuori dal bollore; recupero della crema. Tempi invariati (20 = acqua 10 + pasta 8 + finitura). L'allergene uova deriva dalle pappardelle secche, di norma all'uovo: corretto."
   },
   {
    "candidate": "B5-03",
@@ -447,13 +651,23 @@
   },
   {
    "candidate": "B5-04",
-   "level": "warning",
-   "message": "tempo totale 20 min sotto il minimo realistico 21 (acqua 10 + pasta 10 + 1)"
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, prep_min, cook_min, total_min, steps — Complessità 3→2 (salsa al frullatore, nessuna tecnica delicata); tempi 20→23 (acqua 10 + spaghetti 10 + condimento; il soffritto da far intiepidire e frullare occupa i primi 12 minuti)."
+  },
+  {
+   "candidate": "B5-05",
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why — Complessità 3→2: pesto crudo al mixer o al mortaio, nessuna cottura del condimento. Tempi invariati (25 = acqua 10 + busiate secche 14 + 1)."
   },
   {
    "candidate": "B5-06",
-   "level": "warning",
-   "message": "tempo totale 18 min sotto il minimo realistico 21 (acqua 10 + pasta 10 + 1)"
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, prep_min, cook_min, total_min, steps — Tempi 18→22 (acqua 10 + spaghetti 10 + condimento; salsa preparata mentre l'acqua scalda); recupero della salsa troppo densa."
+  },
+  {
+   "candidate": "B5-07",
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, pairing — Complessità 3→2: tutto in una padella in sequenza, nessuna tecnica delicata; analcolico più reperibile. Tempi invariati (30). L'allergene uova deriva dalle tagliatelle secche, di norma all'uovo: corretto."
   },
   {
    "candidate": "B5-07",
@@ -462,43 +676,98 @@
   },
   {
    "candidate": "B5-08",
-   "level": "warning",
-   "message": "ingrediente non citato nei passaggi: \"feta o primo sale\""
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, steps, pairing — Formaggio citato con il suo nome nel passaggio finale; complessità 3→2; birra e analcolico più reperibili (karkadè = agua de jamaica). Tempi invariati (25)."
+  },
+  {
+   "candidate": "B5-09",
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, prep_min, cook_min, total_min, steps — Tempi 22→23 (acqua 10 + 4 in acqua + 7 nel vino + mantecatura); riduzione del vino avviata quando l'acqua sta per bollire; recupero del fondo troppo liquido o asciutto."
   },
   {
    "candidate": "B5-10",
-   "level": "warning",
-   "message": "ingrediente non citato nei passaggi: \"campanelle (o radiatori)\""
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, steps — Formato citato nel passaggio di cottura; recupero dell'emulsione. Tempi invariati (30: zucca, pinoli e burro nocciola si fanno in sequenza nella stessa padella mentre l'acqua scalda e la pasta cuoce)."
+  },
+  {
+   "candidate": "B5-11",
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, steps — Complessità 3→2 (copertura croccante fatta prima e sugo semplice, nessuna coordinazione delicata); la pasta va calata quando il sugo è a metà, così pasta e sugo finiscono insieme. Tempi invariati (30)."
+  },
+  {
+   "candidate": "B5-12",
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, food_safety — Aggiunta nota di sicurezza sul finocchietto selvatico raccolto (ombrellifere tossiche simili). Dosi, passaggi e tempi (35) già coerenti."
+  },
+  {
+   "candidate": "B5-13",
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, prep_min, cook_min, total_min, steps, pairing — Tempi 22→23 (acqua 10 + maccheroni 11 + saltatura e impiattamento); analcolico reperibile al posto del kvas; recupero se troppo asciutto."
   },
   {
    "candidate": "B5-14",
-   "level": "warning",
-   "message": "tempo totale 18 min sotto il minimo realistico 22 (acqua 10 + pasta 11 + 1)"
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, prep_min, cook_min, total_min, steps — Tempi 18→22 (acqua 10 + fusilli 11 + 1); tolto il sale ai pomodorini all'inizio, in contraddizione con l'errore segnalato: si assaggia alla fine."
   },
   {
    "candidate": "B5-15",
-   "level": "warning",
-   "message": "tempo totale 18 min sotto il minimo realistico 21 (acqua 10 + pasta 10 + 1)"
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, prep_min, cook_min, total_min, steps, food_safety, pairing — Tempi 18→22 (acqua 10 + ditali 10 + mantecatura); sicurezza: uova pastorizzate come scelta prudente (la freschezza non basta); birra più reperibile."
+  },
+  {
+   "candidate": "B5-16",
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, mistakes — Ricetta coerente (tempi 25 = acqua 10 + penne 11 + salsa in parallelo); aggiunto solo il recupero della salsa troppo densa."
+  },
+  {
+   "candidate": "B5-17",
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, prep_min, cook_min, total_min, active_min, steps, adapted_append — Pasta lasciata a 160 g: con 3 uova, pancetta e scamorza è un piatto molto ricco e la padella da 20-22 cm non ne contiene di più. Tempi 35→40: prima mancavano i 10 minuti dell'acqua (10 + 9 + 3 + cottura 15 + riposo 2). Pancetta e scamorza preparate mentre l'acqua scalda."
   },
   {
    "candidate": "B5-18",
-   "level": "warning",
-   "message": "tempo totale 16 min sotto il minimo realistico 18 (acqua 10 + pasta 7 + 1)"
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, prep_min, cook_min, total_min, steps — Tempi 16→19 (acqua 10 + tagliatelle 7 + finitura); piselli cotti mentre l'acqua scalda."
   },
   {
    "candidate": "B5-19",
    "level": "fixed",
-   "message": "allergene \"uova\" aggiunto da ingrediente"
+   "message": "revisione M04: complexity_rating, complexity_why, mistakes — Complessità 3→2; recupero della salsa. Tempi invariati (25). Dubbio non risolvibile qui: la regola allergeni della pipeline segna 'uova' per qualunque nome con 'fettuccine', anche 'di semola' (ricetta vegana): va corretta in scripts/build-catalog.ts."
+  },
+  {
+   "candidate": "B5-20",
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, prep_min, cook_min, total_min, active_min, pairing — Fusilli lasciati a 160 g: con 120 g di cannellini e molte verdure è un piatto unico (legumi). Tempi 25→35: va incluso il riposo di 10 minuti indicato nel passaggio (acqua 10 + pasta 11 + raffreddamento 2 + condimento 2 + riposo 10). Vino reperibile al posto del Torrontés."
   },
   {
    "candidate": "B5-21",
-   "level": "warning",
-   "message": "tempo totale 15 min sotto il minimo realistico 18 (acqua 10 + pasta 7 + 1)"
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, prep_min, cook_min, total_min, steps — Tempi 15→19 (acqua 10 + tagliatelle secche 7 + mantecatura); recupero della salsa."
+  },
+  {
+   "candidate": "B5-22",
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, steps — Tempi già coerenti (35: ragù 33 minuti con pasta in parallelo); aggiunta l'acqua di cottura per legare e la cottura completa del macinato nel passaggio."
+  },
+  {
+   "candidate": "B5-23",
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, prep_min, cook_min, total_min, steps — Tempi 14→17 (acqua 10 + fettuccine fresche 3 + mantecatura 3 + servizio); recupero della crema che si rapprende. Pasta fresca 220 g ≈ 160 g di secca: dose corretta per 2."
+  },
+  {
+   "candidate": "B5-24",
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, ingredients_qty, steps, mistakes, food_safety, adapted_append — Pasta da 160 a 180 g (calamari e pomodorini bastano). I calamari erano cotti 2 minuti e poi altri 12 nel sugo (cottura intermedia che li rende gommosi, in contraddizione con l'errore segnalato): ora si scottano, si tolgono e tornano in padella solo per l'ultimo minuto. Tempi invariati (30)."
   },
   {
    "candidate": "B5-25",
    "level": "fixed",
-   "message": "allergene \"uova\" aggiunto da ingrediente"
+   "message": "revisione M04: complexity_rating, complexity_why, steps — Pasta lasciata a 150 g: è uno stufato di pasta e lenticchie (240 g sgocciolate) con pane fritto, piatto unico con legumi. Pasta cotta mentre le cipolle friggono, per stare nei 35 minuti. Dubbio non risolvibile qui: la pipeline segna 'uova' per 'fettuccine di semola' (ricetta vegana), va corretta la regola in scripts/build-catalog.ts."
+  },
+  {
+   "candidate": "B5-26",
+   "level": "fixed",
+   "message": "revisione M04: complexity_rating, complexity_why, pairing — Birra reperibile al posto della bière de garde. Tempi (26), dosi e passaggi già coerenti."
   },
   {
    "candidate": "M4-001",
@@ -517,13 +786,6 @@
    "a": "linguine-one-pan-con-pomodorini-cipolla-e-yleo",
    "b": "spaghetti-allo-yogurt-all-aglio-con-pinoli-e-kgfy",
    "detail": "feelgoodfoodie"
-  },
-  {
-   "kind": "semantic",
-   "a": "spaghetti-alla-eoliana-con-tonno-pomodorini-dfxc",
-   "b": "mezze-maniche-al-tonno-capperi-e-pomodorini-r3xa",
-   "score": 0.64,
-   "detail": "ingredienti 0.67 · titolo 0.38 · tecniche 0.83"
   }
  ],
  "files": [
