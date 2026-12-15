@@ -46,21 +46,27 @@ export function readDedication(v: unknown): Dedication {
 export const DEFAULT_STORY = [
   'Tutto è iniziato con una pasta.',
   'A casa della zia di Seppia, tra una padella e una ricetta trovata online, nasce la prima pastata.',
-  'Crema di peperoni, speck croccante e burrata.',
+  'Crema di peperoni, speck croccante e robiola.',
   'Da quella sera, cercare una nuova ricetta, provarla e mangiarla insieme è diventato il nostro piccolo rituale.',
   'PASTATA?! nasce per raccogliere tutto questo: le paste da provare, quelle da rifare e i ricordi di quelle già fatte.',
   'Il resto è ancora da cucinare.',
 ].join('\n\n');
 
-/** Il testo di partenza precedente (milestone 02): se è salvato identico, vale come "non personalizzato". */
-const LEGACY_DEFAULT_STORY = [
-  'Le pastate sono nate a cena, a casa della zia di Seppia.',
-  'Da lì è diventata un’abitudine: una sera, una padella, una pasta sfiziosa e veloce, spesso vista sui social.',
-  'Finora ne abbiamo fatte tre o quattro, tutte riuscite. Le ricette precise non le abbiamo segnate: si aggiungono al diario quando tornano in mente.',
-].join('\n\n');
+/**
+ * Testi di partenza precedenti: se uno è salvato identico vale come "non personalizzato" e mostra quello attuale.
+ * Milestone 02, e milestone 03 prima della correzione di Pietro (era robiola, non burrata).
+ */
+const LEGACY_DEFAULT_STORIES = new Set([
+  [
+    'Le pastate sono nate a cena, a casa della zia di Seppia.',
+    'Da lì è diventata un’abitudine: una sera, una padella, una pasta sfiziosa e veloce, spesso vista sui social.',
+    'Finora ne abbiamo fatte tre o quattro, tutte riuscite. Le ricette precise non le abbiamo segnate: si aggiungono al diario quando tornano in mente.',
+  ].join('\n\n'),
+  DEFAULT_STORY.replace('speck croccante e robiola.', 'speck croccante e burrata.'),
+]);
 
 /** Gli ingredienti della prima pastata, come li ha raccontati Pietro. Solo questi: il procedimento non è noto. */
-export const FIRST_PASTATA_INGREDIENTS = ['Crema di peperoni', 'Speck croccante', 'Burrata'] as const;
+export const FIRST_PASTATA_INGREDIENTS = ['Crema di peperoni', 'Speck croccante', 'Robiola'] as const;
 
 export interface Story {
   text: string;
@@ -68,7 +74,7 @@ export interface Story {
 
 export function readStory(v: unknown): Story {
   const text = str(obj(v)?.text, 2000);
-  return { text: text && text.trim() !== LEGACY_DEFAULT_STORY ? text : DEFAULT_STORY };
+  return { text: text && !LEGACY_DEFAULT_STORIES.has(text.trim()) ? text : DEFAULT_STORY };
 }
 
 /** Divide il testo in titolo (primo paragrafo), corpo e chiusa (ultimo paragrafo, se ce ne sono almeno tre). */

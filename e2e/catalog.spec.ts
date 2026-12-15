@@ -123,7 +123,7 @@ test('storia: dal banner della home a /la-nostra-storia, senza foto privata per 
   await expect(page.getByRole('heading', { name: 'La nostra storia', level: 1 })).toBeVisible();
   await expect(page.getByText('Tutto è iniziato con una pasta.')).toBeVisible();
   await expect(page.getByText('Il resto è ancora da cucinare.')).toBeVisible();
-  for (const ing of ['Crema di peperoni', 'Speck croccante', 'Burrata']) {
+  for (const ing of ['Crema di peperoni', 'Speck croccante', 'Robiola']) {
     await expect(page.locator('.trio').getByText(ing)).toBeVisible();
   }
   await expect(page.getByText('Illustrazione, non la foto vera')).toBeVisible();

@@ -72,7 +72,7 @@ export type MascotName =
   | 'prima-pastata'
   | 'ingrediente-peperone'
   | 'ingrediente-speck'
-  | 'ingrediente-burrata';
+  | 'ingrediente-robiola';
 
 const FILES = import.meta.glob<string>('../assets/mascots/*.svg', { eager: true, query: '?url', import: 'default' });
 type Entry = { src: string; w: number; h: number; label: string };

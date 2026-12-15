@@ -4,7 +4,7 @@ import { ArrowRight, Plus } from 'lucide-react';
 import { useCatalog } from '@/state/catalog';
 import { useAuth } from '@/state/auth';
 import { useDiary, formatDiaryDate } from '@/state/diary';
-import { readDedication, readStory, storyParts, FIRST_PASTATA_INGREDIENTS } from '@/domain/settings';
+import { readStory, storyParts, FIRST_PASTATA_INGREDIENTS } from '@/domain/settings';
 import { Mascot, pad3, type MascotName } from '@/components/Brand';
 import { PrivatePhoto } from '@/components/PrivatePhoto';
 import { SignInButton } from '@/components/Gate';
@@ -15,7 +15,7 @@ import { entryTitle } from './Diary';
 const INGREDIENT_ART: Record<(typeof FIRST_PASTATA_INGREDIENTS)[number], MascotName> = {
   'Crema di peperoni': 'ingrediente-peperone',
   'Speck croccante': 'ingrediente-speck',
-  Burrata: 'ingrediente-burrata',
+  Robiola: 'ingrediente-robiola',
 };
 
 /**
@@ -29,7 +29,6 @@ export default function StoryPage() {
   const { status } = useAuth();
   const { entries } = useDiary();
   const story = storyParts(readStory(settings.story).text);
-  const ded = readDedication(settings.dedication);
   const byId = useMemo(() => new Map(recipes.map((r) => [r.id, r])), [recipes]);
   const member = status === 'member';
   const sorted = useMemo(() => [...entries].sort((a, b) => a.number - b.number), [entries]);
@@ -69,7 +68,7 @@ export default function StoryPage() {
               </>
             ) : (
               <>
-                <img className="first__art" src={primaPastataUrl} alt="Illustrazione della prima pastata: crema di peperoni, speck croccante e burrata" width={320} height={200} loading="lazy" decoding="async" />
+                <img className="first__art" src={primaPastataUrl} alt="Illustrazione della prima pastata: crema di peperoni, speck croccante e robiola" width={320} height={200} loading="lazy" decoding="async" />
                 <figcaption className="first__tag">Illustrazione, non la foto vera</figcaption>
               </>
             )}
@@ -159,20 +158,6 @@ export default function StoryPage() {
         </div>
       </section>
 
-      <section className="wrap story-block" aria-labelledby="ded-title">
-        <div className="story-dedication">
-          <Mascot name="scimmia" size={104} className="story-dedication__mascot" />
-          <div>
-            <h2 id="ded-title" className="kicker">Una riga di Pietro</h2>
-            <div className="story-dedication__text">
-              {ded.text.replace('{n}', String(recipes.length)).split('\n').map((l, i) => (
-                <p key={i}>{l}</p>
-              ))}
-            </div>
-            {ded.signature ? <p className="t-small t-muted">— {ded.signature}</p> : null}
-          </div>
-        </div>
-      </section>
     </article>
   );
 }
