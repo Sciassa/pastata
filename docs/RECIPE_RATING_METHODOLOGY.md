@@ -27,21 +27,29 @@ attività simultanee una volta sola. Non si usa la promessa del titolo di un vid
 
 | Stelle | Etichetta | Tempo totale |
 | --- | --- | --- |
-| 5 | Lampo | fino a 10 minuti |
-| 4 | Rapida | 11–15 minuti |
-| 3 | Svelta | 16–20 minuti |
-| 2 | Con calma | 21–30 minuti |
-| 1 | Da domenica | oltre 30 minuti |
+| 5 | Lampo | fino a 20 minuti |
+| 4 | Rapida | 21–25 minuti |
+| 3 | Svelta | 26–30 minuti |
+| 2 | Con calma | 31–40 minuti |
+| 1 | Da domenica | oltre 40 minuti |
+
+Scala adottata nella milestone 04 (prima: 10/15/20/30). La velocità non si salva mai a mano: catalogo, editor del
+pannello e riconciliazione delle righe salvate (ricette personali, override, backup demo) la ricalcolano sempre da
+`times.total`, quindi i dati salvati con la scala precedente si allineano da soli.
 
 ## Complessità — 1 = più semplice
 
 | Stelle | Etichetta | Criterio |
 | --- | --- | --- |
-| 1 | Elementare | Una preparazione, nessuna tecnica delicata, timing tollerante. |
-| 2 | Facile | Due preparazioni semplici in parallelo (pasta + sugo in padella). |
-| 3 | Intermedia | Una tecnica che richiede attenzione: mantecatura con amido, frullare una crema, tostature. |
-| 4 | Richiede coordinazione | Più preparazioni sincronizzate, emulsioni sensibili (cacio e pepe, carbonara), frutti di mare da pulire. |
-| 5 | La più impegnativa | Molte fasi, impasti o cotture multiple; resta comunque fattibile in una cucina di casa. |
+| 1 | Elementare | Pochissime operazioni, nessuna tecnica delicata, alta tolleranza agli errori. |
+| 2 | Semplice | Normali operazioni di taglio, rosolatura, cottura in padella o frullatura. |
+| 3 | Richiede attenzione | Più lavorazioni da coordinare oppure una tecnica che chiede attenzione. |
+| 4 | Tecnica delicata | Frittura impegnativa, emulsione sensibile alla temperatura (cacio e pepe, carbonara), tecniche delicate o molte preparazioni simultanee. |
+| 5 | Elaborata | Numerose fasi e tecniche impegnative per una cucina di casa. |
+
+La complessità misura solo la difficoltà tecnica e organizzativa: non il costo, non il tempo, non la reperibilità.
+Un frullatore non vale automaticamente 3 stelle; pochi ingredienti non valgono automaticamente 1 (una cacio e pepe è
+più difficile di una pasta con dieci ingredienti).
 
 Fattori considerati: numero di preparazioni, tecniche, numero di strumenti, sensibilità al timing,
 difficoltà della mantecatura, gestione simultanea delle attività.

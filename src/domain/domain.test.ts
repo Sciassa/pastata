@@ -52,11 +52,11 @@ describe('porzioni', () => {
 
 describe('rating', () => {
   it('velocità dai minuti, con i confini della metodologia', () => {
-    expect([10, 11, 15, 16, 20, 21, 30, 31].map(speedFromMinutes)).toEqual([5, 4, 4, 3, 3, 2, 2, 1]);
+    expect([10, 20, 21, 25, 26, 30, 31, 40, 41, 60].map(speedFromMinutes)).toEqual([5, 5, 4, 4, 3, 3, 2, 2, 1, 1]);
   });
   it('etichette leggibili', () => {
     expect(ratingLabel('cost', 1)).toBe('Estremamente economica');
-    expect(ratingLabel('complexity', 4)).toBe('Richiede coordinazione');
+    expect(ratingLabel('complexity', 4)).toBe('Tecnica delicata');
   });
 });
 
@@ -241,6 +241,12 @@ describe('riconciliazione catalogo statico ↔ backend', () => {
     const arch = reconcile([a], [{ id: a.id, status: 'archived', origin: 'catalog', data: null, updated_at: '' }]);
     expect(arch.recipes).toEqual([]);
     expect(arch.archived[0]!.id).toBe(a.id);
+  });
+  it('ricalcola la velocità delle righe salvate con la scala precedente', () => {
+    const old = makeRecipe({ id: 'vecchia', number: 501 });
+    const saved = { ...old, times: { ...old.times, total: 18 }, ratings: { ...old.ratings, speed: 3 } };
+    const res = reconcile([], [{ id: 'vecchia', status: 'active', origin: 'custom', data: saved, updated_at: '' }]);
+    expect(res.recipes[0]!.ratings.speed).toBe(5);
   });
 });
 

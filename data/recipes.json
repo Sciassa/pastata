@@ -1,5 +1,5 @@
 {
- "version": 1401264086,
+ "version": 1519393921,
  "generatedAt": "2026-12-15",
  "recipes": [
   {
@@ -137,7 +137,7 @@
    },
    "ratings": {
     "cost": 2,
-    "speed": 3,
+    "speed": 5,
     "complexity": 2
    },
    "steps": [
@@ -358,7 +358,7 @@
    },
    "ratings": {
     "cost": 2,
-    "speed": 1,
+    "speed": 2,
     "complexity": 3
    },
    "steps": [
@@ -604,7 +604,7 @@
    },
    "ratings": {
     "cost": 2,
-    "speed": 2,
+    "speed": 4,
     "complexity": 1
    },
    "steps": [
@@ -815,7 +815,7 @@
    },
    "ratings": {
     "cost": 2,
-    "speed": 2,
+    "speed": 4,
     "complexity": 2
    },
    "steps": [
@@ -1018,7 +1018,7 @@
    },
    "ratings": {
     "cost": 3,
-    "speed": 2,
+    "speed": 4,
     "complexity": 3
    },
    "steps": [
@@ -1230,7 +1230,7 @@
    },
    "ratings": {
     "cost": 2,
-    "speed": 2,
+    "speed": 3,
     "complexity": 2
    },
    "steps": [
@@ -1454,7 +1454,7 @@
    },
    "ratings": {
     "cost": 3,
-    "speed": 1,
+    "speed": 2,
     "complexity": 3
    },
    "steps": [
@@ -1686,7 +1686,7 @@
    },
    "ratings": {
     "cost": 2,
-    "speed": 1,
+    "speed": 2,
     "complexity": 3
    },
    "steps": [
@@ -1897,7 +1897,7 @@
    },
    "ratings": {
     "cost": 2,
-    "speed": 1,
+    "speed": 2,
     "complexity": 3
    },
    "steps": [
@@ -2109,7 +2109,7 @@
    },
    "ratings": {
     "cost": 3,
-    "speed": 3,
+    "speed": 5,
     "complexity": 2
    },
    "steps": [
@@ -2302,7 +2302,7 @@
    },
    "ratings": {
     "cost": 2,
-    "speed": 3,
+    "speed": 5,
     "complexity": 2
    },
    "steps": [
@@ -2514,7 +2514,7 @@
    },
    "ratings": {
     "cost": 1,
-    "speed": 3,
+    "speed": 5,
     "complexity": 2
    },
    "steps": [
@@ -2736,7 +2736,7 @@
    },
    "ratings": {
     "cost": 3,
-    "speed": 2,
+    "speed": 4,
     "complexity": 3
    },
    "steps": [
@@ -2955,7 +2955,7 @@
    },
    "ratings": {
     "cost": 2,
-    "speed": 3,
+    "speed": 5,
     "complexity": 1
    },
    "steps": [
@@ -3186,7 +3186,7 @@
    },
    "ratings": {
     "cost": 1,
-    "speed": 2,
+    "speed": 4,
     "complexity": 2
    },
    "steps": [
@@ -3386,7 +3386,7 @@
    },
    "ratings": {
     "cost": 2,
-    "speed": 1,
+    "speed": 2,
     "complexity": 3
    },
    "steps": [
@@ -3603,7 +3603,7 @@
    },
    "ratings": {
     "cost": 2,
-    "speed": 1,
+    "speed": 2,
     "complexity": 3
    },
    "steps": [
@@ -3833,7 +3833,7 @@
    },
    "ratings": {
     "cost": 3,
-    "speed": 2,
+    "speed": 3,
     "complexity": 4
    },
    "steps": [
@@ -4050,7 +4050,7 @@
    },
    "ratings": {
     "cost": 2,
-    "speed": 2,
+    "speed": 4,
     "complexity": 2
    },
    "steps": [
@@ -4283,7 +4283,7 @@
    },
    "ratings": {
     "cost": 2,
-    "speed": 3,
+    "speed": 5,
     "complexity": 2
    },
    "steps": [
@@ -4497,7 +4497,7 @@
    },
    "ratings": {
     "cost": 1,
-    "speed": 3,
+    "speed": 5,
     "complexity": 1
    },
    "steps": [
@@ -4709,7 +4709,7 @@
    },
    "ratings": {
     "cost": 1,
-    "speed": 1,
+    "speed": 2,
     "complexity": 3
    },
    "steps": [
@@ -4920,7 +4920,7 @@
    },
    "ratings": {
     "cost": 1,
-    "speed": 2,
+    "speed": 3,
     "complexity": 2
    },
    "steps": [
@@ -5131,7 +5131,7 @@
    },
    "ratings": {
     "cost": 1,
-    "speed": 2,
+    "speed": 4,
     "complexity": 3
    },
    "steps": [
@@ -5348,7 +5348,7 @@
    },
    "ratings": {
     "cost": 2,
-    "speed": 3,
+    "speed": 5,
     "complexity": 1
    },
    "steps": [
@@ -5568,7 +5568,7 @@
    },
    "ratings": {
     "cost": 2,
-    "speed": 1,
+    "speed": 2,
     "complexity": 3
    },
    "steps": [
@@ -5786,7 +5786,7 @@
    },
    "ratings": {
     "cost": 2,
-    "speed": 2,
+    "speed": 4,
     "complexity": 2
    },
    "steps": [
@@ -5975,7 +5975,7 @@
    },
    "ratings": {
     "cost": 1,
-    "speed": 3,
+    "speed": 5,
     "complexity": 2
    },
    "steps": [
@@ -6164,7 +6164,7 @@
    },
    "ratings": {
     "cost": 2,
-    "speed": 3,
+    "speed": 5,
     "complexity": 2
    },
    "steps": [
@@ -6378,7 +6378,7 @@
    },
    "ratings": {
     "cost": 2,
-    "speed": 2,
+    "speed": 4,
     "complexity": 2
    },
    "steps": [
@@ -6627,7 +6627,7 @@
    },
    "ratings": {
     "cost": 3,
-    "speed": 3,
+    "speed": 5,
     "complexity": 2
    },
    "steps": [
@@ -6858,7 +6858,7 @@
    },
    "ratings": {
     "cost": 1,
-    "speed": 3,
+    "speed": 5,
     "complexity": 1
    },
    "steps": [
@@ -7093,7 +7093,7 @@
    },
    "ratings": {
     "cost": 2,
-    "speed": 2,
+    "speed": 3,
     "complexity": 2
    },
    "steps": [
@@ -7327,7 +7327,7 @@
    },
    "ratings": {
     "cost": 2,
-    "speed": 3,
+    "speed": 5,
     "complexity": 1
    },
    "steps": [
@@ -7530,7 +7530,7 @@
    },
    "ratings": {
     "cost": 2,
-    "speed": 3,
+    "speed": 5,
     "complexity": 1
    },
    "steps": [
@@ -7768,7 +7768,7 @@
    },
    "ratings": {
     "cost": 1,
-    "speed": 1,
+    "speed": 2,
     "complexity": 2
    },
    "steps": [
@@ -8007,7 +8007,7 @@
    },
    "ratings": {
     "cost": 2,
-    "speed": 2,
+    "speed": 4,
     "complexity": 3
    },
    "steps": [
@@ -8240,7 +8240,7 @@
    },
    "ratings": {
     "cost": 1,
-    "speed": 1,
+    "speed": 2,
     "complexity": 3
    },
    "steps": [
@@ -8464,7 +8464,7 @@
    },
    "ratings": {
     "cost": 2,
-    "speed": 3,
+    "speed": 5,
     "complexity": 2
    },
    "steps": [
@@ -8692,7 +8692,7 @@
    },
    "ratings": {
     "cost": 2,
-    "speed": 2,
+    "speed": 3,
     "complexity": 2
    },
    "steps": [
@@ -8915,7 +8915,7 @@
    },
    "ratings": {
     "cost": 1,
-    "speed": 3,
+    "speed": 5,
     "complexity": 2
    },
    "steps": [
@@ -9126,7 +9126,7 @@
    },
    "ratings": {
     "cost": 2,
-    "speed": 3,
+    "speed": 5,
     "complexity": 2
    },
    "steps": [
@@ -9355,7 +9355,7 @@
    },
    "ratings": {
     "cost": 2,
-    "speed": 2,
+    "speed": 4,
     "complexity": 2
    },
    "steps": [
@@ -9573,7 +9573,7 @@
    },
    "ratings": {
     "cost": 2,
-    "speed": 3,
+    "speed": 5,
     "complexity": 1
    },
    "steps": [
@@ -9838,7 +9838,7 @@
    },
    "ratings": {
     "cost": 2,
-    "speed": 1,
+    "speed": 2,
     "complexity": 3
    },
    "steps": [
@@ -10062,7 +10062,7 @@
    },
    "ratings": {
     "cost": 3,
-    "speed": 2,
+    "speed": 3,
     "complexity": 4
    },
    "steps": [
@@ -10316,7 +10316,7 @@
    },
    "ratings": {
     "cost": 3,
-    "speed": 2,
+    "speed": 3,
     "complexity": 3
    },
    "steps": [
@@ -10535,7 +10535,7 @@
    },
    "ratings": {
     "cost": 3,
-    "speed": 3,
+    "speed": 5,
     "complexity": 2
    },
    "steps": [
@@ -11039,7 +11039,7 @@
    },
    "ratings": {
     "cost": 2,
-    "speed": 3,
+    "speed": 5,
     "complexity": 2
    },
    "steps": [
@@ -11269,7 +11269,7 @@
    },
    "ratings": {
     "cost": 1,
-    "speed": 3,
+    "speed": 5,
     "complexity": 1
    },
    "steps": [
@@ -11489,7 +11489,7 @@
    },
    "ratings": {
     "cost": 1,
-    "speed": 3,
+    "speed": 5,
     "complexity": 2
    },
    "steps": [
@@ -11724,7 +11724,7 @@
    },
    "ratings": {
     "cost": 2,
-    "speed": 2,
+    "speed": 4,
     "complexity": 2
    },
    "steps": [
@@ -11977,7 +11977,7 @@
    },
    "ratings": {
     "cost": 2,
-    "speed": 3,
+    "speed": 5,
     "complexity": 2
    },
    "steps": [
@@ -12250,7 +12250,7 @@
    },
    "ratings": {
     "cost": 2,
-    "speed": 2,
+    "speed": 4,
     "complexity": 2
    },
    "steps": [
@@ -12510,7 +12510,7 @@
    },
    "ratings": {
     "cost": 2,
-    "speed": 1,
+    "speed": 2,
     "complexity": 2
    },
    "steps": [
@@ -12766,7 +12766,7 @@
    },
    "ratings": {
     "cost": 1,
-    "speed": 2,
+    "speed": 3,
     "complexity": 2
    },
    "steps": [
@@ -13008,7 +13008,7 @@
    },
    "ratings": {
     "cost": 2,
-    "speed": 2,
+    "speed": 4,
     "complexity": 3
    },
    "steps": [
@@ -13257,7 +13257,7 @@
    },
    "ratings": {
     "cost": 3,
-    "speed": 2,
+    "speed": 4,
     "complexity": 2
    },
    "steps": [
@@ -13510,7 +13510,7 @@
    },
    "ratings": {
     "cost": 2,
-    "speed": 2,
+    "speed": 4,
     "complexity": 3
    },
    "steps": [
@@ -13755,7 +13755,7 @@
    },
    "ratings": {
     "cost": 2,
-    "speed": 2,
+    "speed": 4,
     "complexity": 2
    },
    "steps": [
@@ -14006,7 +14006,7 @@
    },
    "ratings": {
     "cost": 2,
-    "speed": 4,
+    "speed": 5,
     "complexity": 2
    },
    "steps": [
@@ -14201,7 +14201,7 @@
    },
    "ratings": {
     "cost": 1,
-    "speed": 3,
+    "speed": 5,
     "complexity": 2
    },
    "steps": [
@@ -14429,7 +14429,7 @@
    },
    "ratings": {
     "cost": 1,
-    "speed": 3,
+    "speed": 5,
     "complexity": 2
    },
    "steps": [
@@ -14659,7 +14659,7 @@
    },
    "ratings": {
     "cost": 2,
-    "speed": 3,
+    "speed": 5,
     "complexity": 2
    },
    "steps": [
@@ -14893,7 +14893,7 @@
    },
    "ratings": {
     "cost": 1,
-    "speed": 3,
+    "speed": 5,
     "complexity": 2
    },
    "steps": [
@@ -15131,7 +15131,7 @@
    },
    "ratings": {
     "cost": 2,
-    "speed": 2,
+    "speed": 4,
     "complexity": 3
    },
    "steps": [
@@ -15368,7 +15368,7 @@
    },
    "ratings": {
     "cost": 1,
-    "speed": 2,
+    "speed": 3,
     "complexity": 3
    },
    "steps": [
@@ -15604,7 +15604,7 @@
    },
    "ratings": {
     "cost": 2,
-    "speed": 1,
+    "speed": 2,
     "complexity": 3
    },
    "steps": [
@@ -15863,7 +15863,7 @@
    },
    "ratings": {
     "cost": 2,
-    "speed": 3,
+    "speed": 5,
     "complexity": 1
    },
    "steps": [
@@ -16129,7 +16129,7 @@
    },
    "ratings": {
     "cost": 2,
-    "speed": 2,
+    "speed": 3,
     "complexity": 3
    },
    "steps": [
@@ -16338,7 +16338,7 @@
    },
    "ratings": {
     "cost": 2,
-    "speed": 4,
+    "speed": 5,
     "complexity": 2
    },
    "steps": [
@@ -16564,7 +16564,7 @@
    },
    "ratings": {
     "cost": 2,
-    "speed": 2,
+    "speed": 4,
     "complexity": 2
    },
    "steps": [
@@ -16791,7 +16791,7 @@
    },
    "ratings": {
     "cost": 3,
-    "speed": 3,
+    "speed": 5,
     "complexity": 2
    },
    "steps": [
@@ -17015,7 +17015,7 @@
    },
    "ratings": {
     "cost": 2,
-    "speed": 3,
+    "speed": 5,
     "complexity": 2
    },
    "steps": [
@@ -17273,7 +17273,7 @@
    },
    "ratings": {
     "cost": 2,
-    "speed": 1,
+    "speed": 2,
     "complexity": 2
    },
    "steps": [
@@ -17505,7 +17505,7 @@
    },
    "ratings": {
     "cost": 2,
-    "speed": 2,
+    "speed": 3,
     "complexity": 3
    },
    "steps": [
@@ -17729,7 +17729,7 @@
    },
    "ratings": {
     "cost": 1,
-    "speed": 2,
+    "speed": 3,
     "complexity": 3
    },
    "steps": [
@@ -17958,7 +17958,7 @@
    },
    "ratings": {
     "cost": 2,
-    "speed": 2,
+    "speed": 3,
     "complexity": 2
    },
    "steps": [
@@ -18192,7 +18192,7 @@
    },
    "ratings": {
     "cost": 2,
-    "speed": 2,
+    "speed": 4,
     "complexity": 2
    },
    "steps": [
@@ -18426,7 +18426,7 @@
    },
    "ratings": {
     "cost": 3,
-    "speed": 3,
+    "speed": 5,
     "complexity": 2
    },
    "steps": [
@@ -18660,7 +18660,7 @@
    },
    "ratings": {
     "cost": 2,
-    "speed": 2,
+    "speed": 4,
     "complexity": 3
    },
    "steps": [
@@ -18892,7 +18892,7 @@
    },
    "ratings": {
     "cost": 2,
-    "speed": 1,
+    "speed": 2,
     "complexity": 2
    },
    "steps": [
@@ -19092,7 +19092,7 @@
    },
    "ratings": {
     "cost": 2,
-    "speed": 3,
+    "speed": 5,
     "complexity": 2
    },
    "steps": [
@@ -19302,7 +19302,7 @@
    },
    "ratings": {
     "cost": 2,
-    "speed": 3,
+    "speed": 5,
     "complexity": 2
    },
    "steps": [
@@ -19531,7 +19531,7 @@
    },
    "ratings": {
     "cost": 2,
-    "speed": 3,
+    "speed": 5,
     "complexity": 3
    },
    "steps": [
@@ -19751,7 +19751,7 @@
    },
    "ratings": {
     "cost": 2,
-    "speed": 2,
+    "speed": 4,
     "complexity": 3
    },
    "steps": [
@@ -19980,7 +19980,7 @@
    },
    "ratings": {
     "cost": 3,
-    "speed": 3,
+    "speed": 5,
     "complexity": 2
    },
    "steps": [
@@ -20220,7 +20220,7 @@
    },
    "ratings": {
     "cost": 2,
-    "speed": 2,
+    "speed": 3,
     "complexity": 3
    },
    "steps": [
@@ -20470,7 +20470,7 @@
    },
    "ratings": {
     "cost": 2,
-    "speed": 2,
+    "speed": 4,
     "complexity": 3
    },
    "steps": [
@@ -20678,7 +20678,7 @@
    },
    "ratings": {
     "cost": 2,
-    "speed": 2,
+    "speed": 4,
     "complexity": 3
    },
    "steps": [
@@ -20890,7 +20890,7 @@
    },
    "ratings": {
     "cost": 3,
-    "speed": 2,
+    "speed": 3,
     "complexity": 3
    },
    "steps": [
@@ -21141,7 +21141,7 @@
    },
    "ratings": {
     "cost": 1,
-    "speed": 2,
+    "speed": 3,
     "complexity": 3
    },
    "steps": [
@@ -21396,7 +21396,7 @@
    },
    "ratings": {
     "cost": 2,
-    "speed": 1,
+    "speed": 2,
     "complexity": 3
    },
    "steps": [
@@ -21636,7 +21636,7 @@
    },
    "ratings": {
     "cost": 2,
-    "speed": 2,
+    "speed": 4,
     "complexity": 2
    },
    "steps": [
@@ -21856,7 +21856,7 @@
    },
    "ratings": {
     "cost": 2,
-    "speed": 3,
+    "speed": 5,
     "complexity": 2
    },
    "steps": [
@@ -22075,7 +22075,7 @@
    },
    "ratings": {
     "cost": 1,
-    "speed": 3,
+    "speed": 5,
     "complexity": 4
    },
    "steps": [
@@ -22325,7 +22325,7 @@
    },
    "ratings": {
     "cost": 2,
-    "speed": 2,
+    "speed": 4,
     "complexity": 2
    },
    "steps": [
@@ -22531,7 +22531,7 @@
    },
    "ratings": {
     "cost": 2,
-    "speed": 1,
+    "speed": 2,
     "complexity": 3
    },
    "steps": [
@@ -22766,7 +22766,7 @@
    },
    "ratings": {
     "cost": 3,
-    "speed": 3,
+    "speed": 5,
     "complexity": 2
    },
    "steps": [
@@ -22997,7 +22997,7 @@
    },
    "ratings": {
     "cost": 2,
-    "speed": 2,
+    "speed": 4,
     "complexity": 3
    },
    "steps": [
@@ -23281,7 +23281,7 @@
    },
    "ratings": {
     "cost": 1,
-    "speed": 2,
+    "speed": 4,
     "complexity": 2
    },
    "steps": [
@@ -23479,7 +23479,7 @@
    },
    "ratings": {
     "cost": 2,
-    "speed": 4,
+    "speed": 5,
     "complexity": 2
    },
    "steps": [
@@ -23703,7 +23703,7 @@
    },
    "ratings": {
     "cost": 2,
-    "speed": 1,
+    "speed": 2,
     "complexity": 2
    },
    "steps": [
@@ -23876,7 +23876,7 @@
    },
    "ratings": {
     "cost": 3,
-    "speed": 4,
+    "speed": 5,
     "complexity": 4
    },
    "steps": [
@@ -24087,7 +24087,7 @@
    },
    "ratings": {
     "cost": 3,
-    "speed": 2,
+    "speed": 3,
     "complexity": 3
    },
    "steps": [
@@ -24333,7 +24333,7 @@
    },
    "ratings": {
     "cost": 2,
-    "speed": 1,
+    "speed": 2,
     "complexity": 3
    },
    "steps": [
@@ -24541,7 +24541,7 @@
    },
    "ratings": {
     "cost": 2,
-    "speed": 2,
+    "speed": 3,
     "complexity": 2
    },
    "steps": [
