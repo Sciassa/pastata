@@ -1,6 +1,36 @@
 # Stato del lavoro
 
-Aggiornato: 15.12.2026. Branch: `claude/stoic-edison-67l0pd`.
+Aggiornato: 16.12.2026. Branch di lavoro: `restyle-demo` (milestone 02 "Visual rebirth"). Il branch predefinito
+`claude/stoic-edison-67l0pd` contiene la milestone 01 e **non** le correzioni di sicurezza del 16.12: il merge spetta a Pietro.
+
+## Milestone 02 — Visual rebirth (16.12.2026)
+
+- **Nuova identità** "Sporty editorial": rosso `#E50914`, bianco caldo, nero per il testo, giallo pasta; Archivo
+  italico; wordmark nuovo; mascotte seppia (Seppia) e scimmietta (Pietro), da script. Il tema Nothing è stato tolto.
+  Dettagli: `DESIGN_SYSTEM.md`.
+- **Tutte le pagine ridisegnate**, nessuna funzione tolta. Home come nei mockup (mobile e desktop).
+- **108 illustrazioni dei piatti** nuove (`src/visual/plate.ts`), tutte diverse, dichiarate come illustrazioni.
+- **Pagina `/la-nostra-storia`**: testo modificabile dal pannello, tappe prese solo dal diario reale, foto #001 solo ai
+  membri, dedica.
+- **Versione demo** tutta nel browser (IndexedDB), persone di prova, esportazione, importazione, azzeramento; build per
+  GitHub Pages sotto `/pastata/` con router a hash, PWA e CSP proprie. Guida: `DEMO_GUIDE.md`.
+- **Workflow** `deploy-demo.yml` e `ci.yml`; controllo automatico dei build (`scripts/check-build.mjs`).
+- **Sicurezza:** 5 problemi trovati e chiusi con test, tra cui uno serio sugli inviti (`LIVE_RELEASE_CHECKLIST.md` §A).
+- **Materiali stampabili** ridisegnati.
+- **QA visiva:** 2 giri, 43 screenshot in `docs/qa/restyle/`, confronto con i mockup (`DESIGN_QA_RESTYLE.md`).
+
+Test del 16.12: tsc e lint puliti · unit 32/32 · E2E live 64/64 · E2E demo 18/18 (build demo vera sotto `/pastata/`) ·
+RLS tutti superati · `npm run build` e `npm run build:demo` con `check-build` ok · workflow GitHub: install, test e
+build demo passati, deploy fermo perché GitHub Pages non è ancora attivo (passo manuale, `DEMO_GUIDE.md`).
+
+Aperto dopo la milestone 02:
+- GitHub Pages da attivare a mano (Settings → Pages → GitHub Actions; ambiente `github-pages` aperto a `restyle-demo`).
+- Lighthouse performance 83–89 (prima 88–91): sotto l'obiettivo di 90, cause e misure in `DESIGN_QA_RESTYLE.md`.
+- Tutto ciò che richiede Supabase e Google veri: `LIVE_RELEASE_CHECKLIST.md` §B.
+
+---
+
+Storico della milestone 01 (15.12.2026):
 
 ## Completato
 
@@ -68,7 +98,8 @@ La prima misura della scheda ricetta è fallita per un errore di tracciamento di
 ## Prossimo comando
 
 ```bash
-npm ci && npm run build && npx vite preview
+npm ci && npm run dev:demo
 ```
 
-Poi seguire `docs/DEPLOYMENT_GUIDE.md` dal §1.
+Per pubblicare la demo: `docs/DEMO_GUIDE.md`, sezione "Per Pietro". Per la versione vera: `docs/LIVE_RELEASE_CHECKLIST.md`,
+poi `docs/DEPLOYMENT_GUIDE.md` dal §1.

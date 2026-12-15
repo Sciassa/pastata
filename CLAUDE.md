@@ -11,6 +11,8 @@ Il nome è sempre e solo **PASTATA?!**.
 
 ## Comandi
 - `npm run dev` · `npm run build` · `npm test` · `npm run test:e2e` · `npm run test:db` (Postgres locale)
+- Demo nel browser (GitHub Pages, IndexedDB): `npm run dev:demo` · `npm run build:demo` · `npm run preview:demo` · `npm run test:e2e:demo`.
+  `__DEMO__` è sostituito al build: nel build live il codice demo non c'è. Mai variabili Supabase nella demo.
 - `npm run catalog:build` rigenera `data/recipes.json` da `data/raw/*.json`; `npm run catalog:report` il report qualità.
 
 ## Dove sta cosa
@@ -18,4 +20,5 @@ Il nome è sempre e solo **PASTATA?!**.
 - Design system: `docs/DESIGN_SYSTEM.md` · Prodotto: `PRODUCT.md`
 - Dati: `data/` (catalogo statico versionato), schema in `src/domain/schema.ts`
 - Backend: `supabase/migrations/`, test RLS in `supabase/tests/`
-- Deploy e consegna: `docs/DEPLOYMENT_GUIDE.md`, `docs/OWNER_HANDOVER.md`
+- Deploy e consegna: `docs/DEPLOYMENT_GUIDE.md`, `docs/OWNER_HANDOVER.md`, prima del live `docs/LIVE_RELEASE_CHECKLIST.md`
+- Demo: `docs/DEMO_GUIDE.md` · QA visiva: `docs/DESIGN_QA_RESTYLE.md`, screenshot in `docs/qa/restyle/`

@@ -9,7 +9,7 @@
 
 | Priorità | Funzione | Stato | Verifica | Dove |
 | --- | --- | --- | --- | --- |
-| P0 | Brand: wordmark dot-matrix, mascotte seppia, icone | fatto | screenshot, manifest E2E | `src/brand/`, `brand/`, `public/icons/` |
+| P0 | Brand "Sporty editorial": wordmark, mascotte seppia e scimmietta, swoosh, icone (restyle 16.12) | fatto | screenshot `docs/qa/restyle/`, manifest E2E | `src/components/Brand.tsx`, `brand/`, `public/icons/` |
 | P0 | Home editoriale (consigliata, estrai, diario, sezioni, conteggio reale) | fatto | ✓ E2E | `src/pages/Home.tsx` |
 | P0 | ≥ 100 ricette da ≥ 100 fonti verificate | 108 ricette, 108 fonti, 100 domini; verifica dai risultati di ricerca, non pagina letta (vedi DATA_QUALITY_REPORT) | report automatico | `data/` |
 | P0 | Visual per ogni ricetta (illustrazione originale dichiarata) | fatto | report: 0 senza visual | `src/visual/`, `RecipeVisual.tsx` |
@@ -38,4 +38,9 @@
 | P1 | Materiali stampabili (cartolina f/r, fascetta, certificato, QR rigenerabile) | fatto | PDF e PNG generati e controllati | `scripts/generate-print.mts`, `print/` |
 | P2 | Easter egg Smash Bros (solo testo, discreto) | fatto | manuale | `Gift.tsx` (3 tocchi sulla seppia) |
 | P2 | Statistiche avanzate, Pastata Wrapped | ✗ | — | — |
+| P1 | Pagina "La nostra storia" (testo modificabile, tappe solo dal diario reale, foto #001 solo ai membri) | fatto | ✓ E2E | `Story.tsx` |
+| P0 | Versione demo nel browser (IndexedDB, persone di prova, export/import/azzeramento, offline) | fatto | ✓ E2E demo (18 test sulla build GitHub Pages) | `lib/backend/demo.ts`, `Demo.tsx`, `DEMO_GUIDE.md` |
+| P0 | Pubblicazione demo su GitHub Pages | workflow pronto | build passato su GitHub; **deploy fermo: Pages da attivare a mano** | `.github/workflows/deploy-demo.yml` |
+| P0 | Controllo automatico dei build (niente foto, segreti, codice demo nel live, Supabase nella demo) | fatto | eseguito a ogni `build` | `scripts/check-build.mjs` |
+| P1 | CI su pull request (lint, unit, build live e demo) | fatto | — | `.github/workflows/ci.yml` |
 | P2 | Capacitor | ✗ (codice predisposto: SPA statica, nessuna API solo-browser obbligatoria) | — | — |

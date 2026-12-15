@@ -47,6 +47,14 @@ for (const [tag, w, h] of [['m', 390, 844], ['d', 1440, 900]]) {
   await p.goto(BASE + '#/demo');
   await p.getByRole('button', { name: 'Prova come Seppia' }).click();
   await p.waitForTimeout(300);
+  // una pastata di prova, senza foto, perché diario e Hall of Fame non siano vuoti
+  await p.goto(BASE + '#/diario/nuova');
+  await p.getByRole('radio', { name: 'Altra ricetta' }).click();
+  await p.getByLabel('Nome della ricetta').fill('Pastata di prova (demo)');
+  await p.getByRole('radio', { name: 'Non so' }).click();
+  await p.getByRole('button', { name: 'Salva' }).click();
+  await p.waitForURL(/#\/diario\/[^/]+$/);
+  await p.waitForTimeout(4500); // i toast spariscono prima delle foto
   for (const [name, path] of PAGES) {
     await p.goto(BASE + '#' + path);
     await p.waitForLoadState('networkidle');
