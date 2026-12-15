@@ -6,6 +6,7 @@ import { useDiary } from '@/state/diary';
 import { readDedication, readProfile } from '@/domain/settings';
 import { Wordmark, Mascot, BigNumber } from '@/components/Brand';
 import { SignInButton } from '@/components/Gate';
+import { Swoosh } from '@/components/Swoosh';
 import { usePageTitle } from '@/lib/usePageTitle';
 
 /**
@@ -32,8 +33,9 @@ export default function Gift() {
 
   return (
     <div className="gift">
+      <Swoosh className="gift__swoosh" />
       <div className="gift__inner">
-        <p className="gift__edition t-data">EDIZIONE 001 — 22.12.2026</p>
+        <p className="gift__edition kicker">Edizione 001 — 22.12.2026</p>
         <h1 className="gift__mark">
           <Wordmark height={64} className="gift__wordmark" />
           <span className="gift__owner">DI {owner.toUpperCase()}.</span>
@@ -52,9 +54,12 @@ export default function Gift() {
 
         <FirstPastata status={status} />
 
-        <button type="button" className="gift__mascot" aria-label="La seppia" onClick={() => setTaps((t) => t + 1)}>
-          <Mascot pose={taps % 2 ? 'blink' : 'idle'} size={72} />
-        </button>
+        <div className="gift__duo">
+          <button type="button" className="gift__mascot" aria-label="La seppia" onClick={() => setTaps((t) => t + 1)}>
+            <Mascot who="seppia" pose={taps % 2 ? 'cheer' : 'idle'} size={120} />
+          </button>
+          <Mascot who="scimmia" pose={taps >= 3 ? 'idle' : 'cheer'} size={104} className="gift__monkey" />
+        </div>
         <p className="gift__egg t-data" aria-live="polite">
           {taps >= 3 ? 'Smash Bros: Seppia imbattuto, due ore di fila.' : ''}
         </p>
@@ -77,7 +82,7 @@ function FirstPastata({ status }: { status: ReturnType<typeof useAuth>['status']
     return (
       <div className="gift__first gift__first--locked">
         <p className="t-small t-muted">La foto della Pastata #001 è nel diario privato.</p>
-        <SignInButton next="/regalo" className="btn btn--ghost" />
+        <SignInButton next="/regalo" className="btn btn--outline" />
       </div>
     );
   return null;

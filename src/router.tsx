@@ -28,6 +28,7 @@ const routes: RouteObject[] = [
       { path: 'admin', lazy: lazy(() => import('./pages/Admin')) },
       { path: 'admin/ricette/nuova', lazy: lazy(() => import('./pages/RecipeEditor')) },
       { path: 'admin/ricette/:id', lazy: lazy(() => import('./pages/RecipeEditor')) },
+      { path: 'la-nostra-storia', lazy: lazy(() => import('./pages/Story')) },
       { path: 'regalo', lazy: lazy(() => import('./pages/Gift')) },
       { path: 'profilo', lazy: lazy(() => import('./pages/Profile')) },
       { path: 'auth/callback', lazy: lazy(() => import('./pages/AuthCallback')) },

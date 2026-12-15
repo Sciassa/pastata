@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router';
-import { RotateCcw, SlidersHorizontal } from 'lucide-react';
+import { Dices, RotateCcw, SlidersHorizontal } from 'lucide-react';
 import { useCatalog } from '@/state/catalog';
 import { useCollections } from '@/state/collections';
 import { createStore, useStore } from '@/state/storage';
@@ -9,6 +9,7 @@ import { drawRecipe, reelSequence } from '@/domain/draw';
 import { ingredientVocabulary } from '@/domain/pantry';
 import type { Recipe } from '@/domain/schema';
 import { BigNumber, Mascot, pad3 } from '@/components/Brand';
+import { Swoosh } from '@/components/Swoosh';
 import { RecipeVisual } from '@/components/RecipeVisual';
 import { RatingRow } from '@/components/Rating';
 import { FilterFields } from '@/components/Filters';
@@ -96,9 +97,14 @@ export default function Draw() {
 
       <div className="draw__layout">
         <section className="draw__machine" aria-labelledby="draw-status">
-          <div className={`display ${phase}`} aria-hidden="true">
-            <BigNumber text={display ? pad3(display) : '???'} className="display__digits" size="xl" />
-            <Mascot pose={phase === 'rolling' ? 'blink' : phase === 'done' ? 'idle' : 'sleep'} size={64} className="display__mascot" />
+          <div className={`stage ${phase}`} aria-hidden="true">
+            <Swoosh className="stage__swoosh" />
+            <Mascot who="seppia" pose={phase === 'done' ? 'cheer' : 'idle'} size={150} className="stage__seppia" />
+            <div className="stage__num">
+              <span className="stage__label">{phase === 'done' ? 'Esce il numero' : phase === 'rolling' ? 'Si gira…' : 'Il sacchetto è pronto'}</span>
+              <BigNumber text={display ? pad3(display) : '???'} className="stage__digits" size="xl" />
+            </div>
+            <Mascot who="scimmia" pose={phase === 'done' ? 'cheer' : 'idle'} size={136} className="stage__scimmia" />
           </div>
           <p id="draw-status" className="sr-only" aria-live="polite">
             {phase === 'rolling' ? 'Estrazione in corso' : result ? `Estratta la numero ${result.number}: ${result.title}` : ''}
@@ -116,10 +122,12 @@ export default function Draw() {
           <button type="button" className="btn btn--primary btn--xl draw__go" onClick={draw} disabled={!ready || phase === 'rolling'}>
             {phase === 'done' ? (
               <>
-                <RotateCcw size={20} aria-hidden="true" /> Estrai di nuovo
+                <RotateCcw size={22} aria-hidden="true" /> Estrai di nuovo
               </>
             ) : (
-              'Estrai'
+              <>
+                <Dices size={24} strokeWidth={1.8} aria-hidden="true" /> Estrai una pastata
+              </>
             )}
           </button>
           <p className="t-small t-faint draw__note">
@@ -148,10 +156,10 @@ export default function Draw() {
                   <RatingRow kind="complexity" value={result.ratings.complexity} />
                 </dl>
                 <div className="row-actions">
-                  <Link to={`/ricette/${result.slug}`} className="btn btn--ink">
+                  <Link to={`/ricette/${result.slug}`} className="btn btn--primary">
                     Apri la ricetta
                   </Link>
-                  <Link to={`/ricette/${result.slug}/cucina`} className="btn btn--ghost">
+                  <Link to={`/ricette/${result.slug}/cucina`} className="btn btn--outline">
                     Cucina adesso
                   </Link>
                 </div>
@@ -159,7 +167,7 @@ export default function Draw() {
             </article>
           ) : (
             <div className="draw__placeholder t-muted">
-              <p>Il risultato appare qui.</p>
+              <p>La pastata estratta appare qui, con la sua scheda.</p>
             </div>
           )}
         </section>

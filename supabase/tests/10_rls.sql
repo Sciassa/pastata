@@ -61,6 +61,8 @@ insert into public.invites (email, role, invited_by) values ('pietro@example.com
 insert into public.invites (email, role, invited_by) values ('collab@example.com', 'collaborator', auth.uid());
 insert into public.diary_entries (number, participants) values (1, '{}'); -- ricetta ignota: ammesso
 insert into public.recipes (id, origin, status, data, updated_by) values ('ricetta-nuova', 'custom', 'active', '{"title":"x"}', auth.uid());
+insert into public.site_settings (key, value) values ('story', '{"text":"storia"}');
+select pg_temp.expect_fail($q$ insert into public.site_settings (key, value) values ('segreto', '{}') $q$, 'seppia: chiave impostazione sconosciuta');
 select pg_temp.expect_fail($q$ delete from public.members where user_id = auth.uid() $q$, 'seppia: non può rimuovere l''ultimo owner');
 select pg_temp.expect_fail($q$ update public.members set role = 'member' where user_id = auth.uid() $q$, 'seppia: non può retrocedere l''ultimo owner');
 reset role;
@@ -79,6 +81,10 @@ select pg_temp.expect_fail($q$ insert into public.recipes (id, origin, data, upd
 select pg_temp.expect_rows($q$ update public.diary_entries set notes = 'hack' where number = 1 returning 1 $q$, 0, 'pietro: non modifica la voce di un altro');
 select pg_temp.expect_rows($q$ delete from public.diary_entries where number = 1 returning 1 $q$, 0, 'pietro: non elimina la voce di un altro');
 select pg_temp.expect_fail($q$ insert into public.site_settings (key, value) values ('dedication', '{}') $q$, 'pietro: impostazioni riservate all''owner');
+select pg_temp.expect_rows($q$ select * from public.site_settings where key = 'story' $q$, 1, 'pietro: legge la storia (membro)');
+select pg_temp.expect_rows($q$ update public.site_settings set value = '{"text":"hack"}' where key = 'story' returning 1 $q$, 0, 'pietro: non modifica la storia');
+select pg_temp.expect_fail($q$ update public.diary_entries set created_by = '00000000-0000-0000-0000-00000000000a' where number = 2 $q$, 'pietro: non riassegna created_by della sua voce');
+select pg_temp.expect_fail($q$ update public.diary_ratings set created_by = '00000000-0000-0000-0000-00000000000a' where participant = 'Pietro' $q$, 'pietro: non riassegna created_by del suo voto');
 insert into public.collections (recipe_id, kind) values ('ricetta-nuova', 'favorite');
 select pg_temp.expect_fail($q$ insert into public.collections (user_id, recipe_id, kind) values ('00000000-0000-0000-0000-00000000000a', 'r', 'favorite') $q$, 'pietro: non scrive raccolte di altri');
 -- Storage: path obbligatorio e voce esistente
@@ -102,6 +108,7 @@ select pg_temp.expect_fail($q$ select * from public.members $q$, 'anon: membri')
 select pg_temp.expect_fail($q$ select * from storage.objects $q$, 'anon: storage privato');
 select pg_temp.expect_fail($q$ insert into public.recipes (id, origin) values ('a', 'custom') $q$, 'anon: scrittura ricette');
 select pg_temp.expect_fail($q$ select public.claim_invite() $q$, 'anon: claim_invite');
+select pg_temp.expect_rows($q$ select * from public.site_settings where key in ('story', 'dedication') $q$, 0, 'anon: storia e dedica invisibili');
 reset role;
 
 -- 6. Collaboratore: modifica ricette, non elimina (tombstone riservato all'owner), non gestisce accessi
@@ -112,6 +119,8 @@ select pg_temp.expect_fail($q$ insert into public.recipes (id, origin, status, u
 select pg_temp.expect_fail($q$ insert into public.recipes (id, origin, status, data, updated_by) values ('spoof', 'custom', 'active', '{}', '00000000-0000-0000-0000-00000000000a') $q$, 'collab: non firma a nome di altri');
 select pg_temp.expect_rows($q$ update public.diary_entries set notes = 'corretto' where number = 2 returning 1 $q$, 1, 'collab: corregge voci del diario');
 select pg_temp.expect_rows($q$ delete from public.members where user_id <> auth.uid() returning 1 $q$, 0, 'collab: non rimuove membri');
+select pg_temp.expect_fail($q$ update public.diary_entries set created_by = auth.uid() where number = 2 $q$, 'collab: non si appropria di una voce altrui');
+select pg_temp.expect_fail($q$ insert into public.site_settings (key, value) values ('story', '{}') on conflict (key) do update set value = excluded.value $q$, 'collab: storia riservata all''owner');
 reset role;
 
 -- 7. Seppia rimuove Pietro: Pietro perde subito l'accesso

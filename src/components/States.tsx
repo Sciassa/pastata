@@ -4,7 +4,7 @@ import { Mascot } from './Brand';
 export function EmptyState({ title, children, action, pose = 'empty' }: { title: string; children?: ReactNode; action?: ReactNode; pose?: 'empty' | 'sleep' | 'idle' }) {
   return (
     <div className="state">
-      <Mascot pose={pose} size={96} className="state__mascot" />
+      <Mascot who={pose === 'sleep' ? 'scimmia' : 'seppia'} pose={pose === 'idle' ? 'cheer' : 'idle'} size={112} className="state__mascot" />
       <h2 className="t-h3">{title}</h2>
       {children ? <div className="state__text t-muted prose">{children}</div> : null}
       {action ? <div className="state__action">{action}</div> : null}
@@ -25,7 +25,7 @@ export function ErrorState({ title, children, action }: { title: string; childre
 export function Loading({ label = 'Caricamento' }: { label?: string }) {
   return (
     <div className="loading" role="status">
-      <Mascot pose="idle" size={72} animated className="loading__mascot" />
+      <Mascot pose="mark" size={72} animated className="loading__mascot" />
       <span className="t-small t-faint">{label}…</span>
     </div>
   );

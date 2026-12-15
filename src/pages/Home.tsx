@@ -99,7 +99,7 @@ export default function HomePage() {
         <header className="block-head">
           <h2 id="cat-title" className="kicker">Esplora per categoria</h2>
           <Link to="/ricette" className="link-more">
-            Vedi tutte <ArrowRight size={16} strokeWidth={2.2} aria-hidden="true" />
+            Tutte le {recipes.length} <ArrowRight size={16} strokeWidth={2.2} aria-hidden="true" />
           </Link>
         </header>
         <ul className="cat-tiles" role="list">

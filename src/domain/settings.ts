@@ -39,6 +39,25 @@ export function readDedication(v: unknown): Dedication {
   return signature !== undefined ? { text, signature } : { text };
 }
 
+/**
+ * Testo di partenza della pagina "La nostra storia". Solo fatti dati da Pietro nel brief: niente date,
+ * ricette o ricordi inventati. Il proprietario lo riscrive dal pannello.
+ */
+export const DEFAULT_STORY = [
+  'Le pastate sono nate a cena, a casa della zia di Seppia.',
+  'Da lì è diventata un’abitudine: una sera, una padella, una pasta sfiziosa e veloce, spesso vista sui social.',
+  'Finora ne abbiamo fatte tre o quattro, tutte riuscite. Le ricette precise non le abbiamo segnate: si aggiungono al diario quando tornano in mente.',
+].join('\n\n');
+
+export interface Story {
+  text: string;
+}
+
+export function readStory(v: unknown): Story {
+  const text = str(obj(v)?.text, 2000);
+  return { text: text ?? DEFAULT_STORY };
+}
+
 const DEFAULT_LABELS = { ...CATEGORY_LABELS };
 
 /** Applica le etichette personalizzate delle categorie (o ripristina quelle predefinite). */

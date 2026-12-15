@@ -36,7 +36,7 @@ export default function Profile() {
           Su questo ricettario
         </h2>
         <p className="t-small t-muted">
-          Ogni ricetta rimanda alla sua fonte originale; testi riscritti, illustrazioni a punti originali. I voti a stelle sono valutazioni editoriali, non recensioni. Caratteri: Archivo e IBM Plex Mono (SIL Open Font License).
+          Ogni ricetta rimanda alla sua fonte originale; testi riscritti, illustrazioni originali dei piatti (disegni, non foto). Le stelle sono valutazioni editoriali, non recensioni. Carattere: Archivo (SIL Open Font License). Mascotte e marchio originali.
         </p>
         <p className="t-small">
           <Link to="/regalo">Pagina del regalo</Link>

@@ -4,7 +4,7 @@
  * Riproduce le regole di accesso principali delle policy RLS per poter testare l'interfaccia.
  */
 import type { RecipeRow } from '@/domain/reconcile';
-import { BackendError, type Backend, type DiaryEntry, type Invite, type Member, type Role, type SessionUser } from './types';
+import { BackendError, PRIVATE_SETTINGS, type Backend, type DiaryEntry, type Invite, type Member, type Role, type SessionUser, type SettingKey } from './types';
 
 interface Db {
   user: SessionUser | null;
@@ -99,7 +99,7 @@ export function createMemoryBackend(): Backend {
       save();
     },
     async getSettings() {
-      return isMember() ? db.settings : Object.fromEntries(Object.entries(db.settings).filter(([k]) => k !== 'dedication'));
+      return isMember() ? db.settings : Object.fromEntries(Object.entries(db.settings).filter(([k]) => !PRIVATE_SETTINGS.includes(k as SettingKey)));
     },
     async setSetting(key, value) {
       need(isOwner());

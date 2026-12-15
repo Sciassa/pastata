@@ -69,7 +69,7 @@ function Entry() {
         <p className="entry__number" aria-label={`Pastata numero ${e.number}`}>
           <BigNumber text={`#${pad3(e.number)}`} size="md" />
         </p>
-        <h1 className="t-display">{title}</h1>
+        <h1 className="t-h1">{title}</h1>
         <p className="t-muted">{formatDiaryDate(e)}</p>
         {recipe && (
           <p>

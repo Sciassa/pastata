@@ -115,9 +115,9 @@ function Detail({ recipe: r, all }: { recipe: Recipe; all: Recipe[] }) {
         <div className="recipe-hero__body">
           <p className="recipe-hero__kicker">
             <RecipeNumber n={r.number} height={14} />
-            <span className="t-data t-muted">{CATEGORY_LABELS[r.category]}</span>
+            <span className="kicker">{CATEGORY_LABELS[r.category]}</span>
           </p>
-          <h1 className="t-display recipe-hero__title">{r.title}</h1>
+          <h1 className="t-h1 recipe-hero__title">{r.title}</h1>
           {archived && <p className="pill">Archiviata</p>}
           <p className="recipe-hero__desc">{r.description}</p>
           <ul className="meta-list t-small" aria-label="In breve">

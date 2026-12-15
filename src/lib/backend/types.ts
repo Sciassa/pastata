@@ -64,7 +64,9 @@ export interface Invite {
   acceptedAt: string | null;
 }
 
-export type SettingKey = 'dedication' | 'categories' | 'featured' | 'profile';
+export type SettingKey = 'dedication' | 'categories' | 'featured' | 'profile' | 'story';
+/** Impostazioni leggibili solo dai membri (come in RLS: settings_public_read). */
+export const PRIVATE_SETTINGS: readonly SettingKey[] = ['dedication', 'story'];
 
 export class BackendError extends Error {
   constructor(

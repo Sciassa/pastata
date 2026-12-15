@@ -5,7 +5,7 @@ import { useAuth, ROLE_LABELS } from '@/state/auth';
 import { useCatalog } from '@/state/catalog';
 import { useToast } from '@/state/toast';
 import { CATEGORIES, CATEGORY_LABELS, RecipeSchema, type Category, type Recipe } from '@/domain/schema';
-import { readDedication, readProfile, defaultCategoryLabel, DEFAULT_DEDICATION, applyCategoryLabels } from '@/domain/settings';
+import { readDedication, readProfile, readStory, defaultCategoryLabel, DEFAULT_DEDICATION, DEFAULT_STORY, applyCategoryLabels } from '@/domain/settings';
 import { fold } from '@/domain/text';
 import type { Invite, Member, Role } from '@/lib/backend';
 import { MembersOnly } from '@/components/Gate';
@@ -162,10 +162,11 @@ function ContentTab() {
   const [tagline, setTagline] = useState(profile.tagline ?? '');
   const [dedText, setDedText] = useState(ded.text);
   const [signature, setSignature] = useState(ded.signature ?? '');
+  const [storyText, setStoryText] = useState(readStory(settings.story).text);
   const [featured, setFeatured] = useState<string>((settings.featured as { id?: string | null } | undefined)?.id ?? '');
   const [labels, setLabels] = useState<Record<Category, string>>(() => ({ ...CATEGORY_LABELS }));
 
-  const saveAll = async (key: 'profile' | 'dedication' | 'featured' | 'categories', value: unknown) => {
+  const saveAll = async (key: 'profile' | 'dedication' | 'featured' | 'categories' | 'story', value: unknown) => {
     try {
       await backend!.setSetting(key, value);
       if (key === 'categories') applyCategoryLabels(value);
@@ -220,6 +221,20 @@ function ContentTab() {
           </button>
           <button type="button" className="link-btn" onClick={() => setDedText(DEFAULT_DEDICATION)}>
             Testo originale
+          </button>
+        </div>
+      </section>
+
+      <section className="form">
+        <h2 className="t-h3">La nostra storia</h2>
+        <p className="t-small t-muted">Il testo della pagina “La nostra storia”. Visibile solo ai membri; agli altri appare il testo di partenza. Una riga vuota separa i paragrafi.</p>
+        <textarea aria-label="Testo della storia" className="input" rows={8} maxLength={2000} value={storyText} onChange={(e) => setStoryText(e.target.value)} />
+        <div className="row-actions">
+          <button type="button" className="btn btn--primary" disabled={!storyText.trim()} onClick={() => void saveAll('story', { text: storyText.trim() })}>
+            Salva la storia
+          </button>
+          <button type="button" className="link-btn" onClick={() => setStoryText(DEFAULT_STORY)}>
+            Testo di partenza
           </button>
         </div>
       </section>
@@ -438,7 +453,7 @@ function DataTab() {
         await backend!.upsertRecipe({ id: row.id, status: row.status, origin: row.origin, data: row.data });
         n++;
       }
-      for (const k of ['dedication', 'categories', 'featured', 'profile'] as const) if (data.settings?.[k] !== undefined) await backend!.setSetting(k, data.settings[k]);
+      for (const k of ['dedication', 'categories', 'featured', 'profile', 'story'] as const) if (data.settings?.[k] !== undefined) await backend!.setSetting(k, data.settings[k]);
       await reload();
       toast.show(`Ripristinate ${n} modifiche alle ricette e le impostazioni. Il diario si ripristina dalla guida.`);
     } catch {

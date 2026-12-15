@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 import type { Recipe } from '@/domain/schema';
 import { getBackend } from '@/lib/backend';
 import { applyCategoryLabels } from '@/domain/settings';
+import type { SettingKey } from '@/lib/backend/types';
 // Import statico: il catalogo è un chunk a parte scaricato in parallelo al codice (modulepreload) ed è pronto al primo
 // disegno, senza scheletri che poi spostano la pagina. Il service worker lo precarica: consultabile anche offline.
 import catalogData from '@data/recipes.json';
@@ -16,7 +17,7 @@ interface CatalogValue {
   byId: Map<string, Recipe>;
   bySlug: Map<string, Recipe>;
   sync: SyncState;
-  settings: Partial<Record<'dedication' | 'categories' | 'featured' | 'profile', unknown>>;
+  settings: Partial<Record<SettingKey, unknown>>;
   staticRecipes: Recipe[];
   reload: () => Promise<void>;
 }

@@ -295,7 +295,7 @@ function Cook({ recipe: r }: { recipe: Recipe }) {
         <button type="button" className="btn btn--ghost btn--lg" onClick={() => go(-1)} disabled={step === 0}>
           <ArrowLeft size={20} aria-hidden="true" /> Indietro
         </button>
-        <button type="button" className="btn btn--ink btn--lg" onClick={() => go(1)} disabled={step === total - 1}>
+        <button type="button" className="btn btn--primary btn--lg" onClick={() => go(1)} disabled={step === total - 1}>
           {step === 0 ? 'Si parte' : step === total - 2 ? 'Finito' : 'Avanti'} <ArrowRight size={20} aria-hidden="true" />
         </button>
       </nav>

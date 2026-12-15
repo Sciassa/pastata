@@ -4,7 +4,8 @@ import { fresh, noHorizontalOverflow, SLUG } from './helpers';
 test('homepage: wordmark, numero reale di ricette, ricetta del giorno', async ({ page }) => {
   await fresh(page);
   await expect(page).toHaveTitle('PASTATA?!');
-  await expect(page.getByText(/Il ricettario di Seppia · \d+ ricette/)).toBeVisible();
+  await expect(page.getByText('Il ricettario di Seppia')).toBeVisible();
+  await expect(page.getByRole('link', { name: /Tutte le \d{3}/ })).toBeVisible();
   await expect(page.getByText('La pastata di oggi')).toBeVisible();
   await expect(page.getByRole('link', { name: 'Estrai una pastata' })).toBeVisible();
   await noHorizontalOverflow(page);
@@ -75,7 +76,7 @@ test('dettaglio: porzioni dinamiche, preferiti, spesa', async ({ page }) => {
 test('estrazione: casuale e con filtri impossibili', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await fresh(page, '/estrai');
-  await page.getByRole('button', { name: 'Estrai', exact: true }).click();
+  await page.getByRole('button', { name: 'Estrai una pastata', exact: true }).click();
   await expect(page.getByRole('link', { name: 'Apri la ricetta' })).toBeVisible();
   const first = await page.locator('.draw-card h2').textContent();
   await page.getByRole('button', { name: 'Estrai di nuovo' }).click();
@@ -112,4 +113,16 @@ test('cosa abbiamo in casa: ricette compatibili ordinate', async ({ page }) => {
   await fresh(page, '/in-casa?ing=limone&ing=ricotta');
   await expect(page.locator('.match').first()).toBeVisible();
   await expect(page.locator('.match').first()).toContainText(/ingredienti/);
+});
+
+test('storia: dal banner della home a /la-nostra-storia, senza foto privata per gli ospiti', async ({ page }) => {
+  await fresh(page);
+  await page.getByRole('link', { name: /Dove tutto è iniziato/ }).click();
+  await expect(page).toHaveURL(/\/la-nostra-storia$/);
+  await expect(page.getByRole('heading', { name: 'La nostra storia', level: 1 })).toBeVisible();
+  await expect(page.getByText('Illustrazione, non la foto vera')).toBeVisible();
+  await expect(page.getByText('22.12.2026')).toBeVisible();
+  await expect(page.locator('img[src*="pastata-001"], img[src$=".jpg"]')).toHaveCount(0);
+  await page.getByRole('link', { name: 'Vai al diario' }).click();
+  await expect(page).toHaveURL(/\/diario$/);
 });

@@ -80,7 +80,7 @@ function HeaderSearch() {
       <input
         type="search"
         className="topsearch__input"
-        placeholder="Cerca una pastata o un ingrediente"
+        placeholder="Pastata o ingrediente"
         aria-label="Cerca nelle ricette"
         value={q}
         onChange={(e) => setQ(e.target.value)}
