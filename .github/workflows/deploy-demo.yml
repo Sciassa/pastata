@@ -1,5 +1,5 @@
 # Pubblica la VERSIONE DEMO su GitHub Pages (https://<utente>.github.io/pastata/).
-# - Parte solo da push sul branch restyle-demo (o a mano): nessun altro branch viene pubblicato.
+# - Parte da push sul branch main (o a mano su main): nessun altro branch viene pubblicato.
 # - Nessun segreto, nessun token personale: usa solo il GITHUB_TOKEN con i permessi minimi qui sotto.
 # - Il build demo si ferma se trova variabili Supabase; check-build blocca foto, segreti e codice Supabase.
 # - La versione live (Supabase) NON si pubblica da qui.
@@ -7,7 +7,7 @@ name: Demo su GitHub Pages
 
 on:
   push:
-    branches: [restyle-demo]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -19,6 +19,7 @@ concurrency:
 
 jobs:
   build:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
