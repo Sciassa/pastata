@@ -34,3 +34,5 @@ Formato: data · decisione · motivo.
 - 2026-12-15 · **Nessun asset dalla versione Codex**: `Sciassa/pastata-openai` contiene solo un README.
 - 2026-12-15 · **Testo della storia nuovo senza sovrascrivere**: il vecchio testo di partenza, se salvato identico, vale come non personalizzato; qualsiasi altro testo salvato resta.
 - 2026-12-15 · **Catalogo ancora nel percorso critico** nonostante Lighthouse < 90 su quasi tutte le pagine: cambiarlo è architettura, non grafica. Misure in `DESIGN_QA_M3.md`.
+- 2026-12-15 · **Prima pastata: robiola, non burrata** (correzione di Pietro). Testo, ingredienti e illustrazioni aggiornati; un testo della storia già personalizzato resta com'è.
+- 2026-12-15 · **Niente dedica nella pagina storia**: su richiesta di Pietro la dedica resta solo nella pagina regalo.
