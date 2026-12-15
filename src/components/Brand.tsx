@@ -1,11 +1,6 @@
 import { memo } from 'react';
 import wordmarkSvg from '@/assets/brand/wordmark.svg?raw';
-import seppiaUrl from '@/assets/brand/seppia.svg';
-import seppiaCheerUrl from '@/assets/brand/seppia-cheer.svg';
-import scimmiaUrl from '@/assets/brand/scimmia.svg';
-import scimmiaCheerUrl from '@/assets/brand/scimmia-cheer.svg';
-import duoUrl from '@/assets/brand/cucinano.svg';
-import headUrl from '@/assets/brand/head.svg';
+import MASCOT_INDEX from '@/assets/mascots/index.json';
 
 const WM_VIEWBOX = /viewBox="([^"]+)"/.exec(wordmarkSvg)![1]!;
 const WM_PATH = /<path d="([^"]+)"/.exec(wordmarkSvg)![1]!;
@@ -58,65 +53,70 @@ export function BigNumber({ text, className, size = 'md' }: { text: string; clas
   return <span className={`big-number big-number--${size} ${className ?? ''}`}>{text}</span>;
 }
 
-export type MascotPose = 'idle' | 'blink' | 'empty' | 'sleep' | 'mark' | 'cheer';
-export type MascotWho = 'seppia' | 'scimmia' | 'duo';
+/** Le pose della libreria (src/assets/mascots, generate da scripts/generate-mascots.mts). Vedi docs/DESIGN_SYSTEM.md. */
+export type MascotName =
+  | 'cucinano'
+  | 'cucinano-hero'
+  | 'seppia'
+  | 'scimmia'
+  | 'estrai'
+  | 'chef'
+  | 'affamata'
+  | 'ricordo'
+  | 'diario'
+  | 'spesa'
+  | 'riuscita'
+  | 'preferiti'
+  | 'vuoto'
+  | 'seppia-testa'
+  | 'prima-pastata'
+  | 'ingrediente-peperone'
+  | 'ingrediente-speck'
+  | 'ingrediente-burrata';
 
-const SOURCES: Record<MascotWho, Partial<Record<MascotPose, string>> & { default: string }> = {
-  seppia: { default: seppiaUrl, cheer: seppiaCheerUrl, mark: headUrl },
-  scimmia: { default: scimmiaUrl, cheer: scimmiaCheerUrl },
-  duo: { default: duoUrl },
-};
-const RATIO: Record<string, number> = {
-  [seppiaUrl]: 330 / 288,
-  [seppiaCheerUrl]: 330 / 288,
-  [scimmiaUrl]: 290 / 240,
-  [scimmiaCheerUrl]: 290 / 240,
-  [duoUrl]: 470 / 640,
-  [headUrl]: 1,
-};
-const NAMES: Record<MascotWho, string> = {
-  seppia: 'La seppia con la bandana',
-  scimmia: 'La scimmietta',
-  duo: 'La seppia e la scimmietta che cucinano insieme',
-};
+const FILES = import.meta.glob<string>('../assets/mascots/*.svg', { eager: true, query: '?url', import: 'default' });
+type Entry = { src: string; w: number; h: number; label: string };
+const MASCOTS = {} as Record<MascotName, Entry>;
+for (const e of MASCOT_INDEX as Array<{ file: string; width: number; height: number; label: string }>) {
+  const name = e.file.replace(/\.svg$/, '').replace(/^\d+-/, '') as MascotName;
+  MASCOTS[name] = { src: FILES[`../assets/mascots/${e.file}`]!, w: e.width, h: e.height, label: e.label };
+}
+export const mascotLabel = (name: MascotName) => MASCOTS[name].label;
 
 /**
- * Le mascotte: la seppia (Seppia) e la scimmietta (Pietro). Illustrazioni SVG originali, generate da scripts/generate-mascots.mts.
- * `animated` aggiunge un piccolo movimento una tantum all'ingresso (niente loop continui; spento con movimento ridotto).
+ * Una posa delle mascotte: la seppia (Seppia) e la scimmietta (Pietro), ricostruite dalle illustrazioni approvate.
+ * `size` è la larghezza in px; l'altezza segue le proporzioni del disegno (niente spostamenti del layout).
+ * `alt` vuoto = decorativa. `animated` = piccola entrata una tantum (spenta con movimento ridotto).
  */
 export function Mascot({
-  pose = 'idle',
-  who = 'seppia',
+  name,
   size = 96,
   animated = false,
   className,
-  title,
+  alt,
+  priority = false,
 }: {
-  pose?: MascotPose;
-  who?: MascotWho;
+  name: MascotName;
   size?: number;
   animated?: boolean;
   className?: string;
-  title?: string;
+  alt?: string;
+  priority?: boolean;
 }) {
-  const set = SOURCES[who];
-  const src = set[pose] ?? set.default;
-  const h = Math.round(size * (RATIO[src] ?? 1));
+  const m = MASCOTS[name];
   return (
     <img
       className={`mascot ${animated ? 'mascot--enter' : ''} ${className ?? ''}`}
-      src={src}
+      src={m.src}
       width={size}
-      height={h}
-      alt={title ?? ''}
-      aria-hidden={title ? undefined : true}
+      height={Math.round((size * m.h) / m.w)}
+      alt={alt ?? ''}
+      aria-hidden={alt ? undefined : true}
       draggable={false}
-      decoding="async"
-      data-who={who}
-      data-pose={pose}
-      title={undefined}
+      decoding={priority ? 'sync' : 'async'}
+      loading={priority ? 'eager' : 'lazy'}
+      fetchPriority={priority ? 'high' : undefined}
+      data-mascot={name}
     />
   );
 }
-
-export const MASCOT_NAMES = NAMES;

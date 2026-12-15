@@ -1,6 +1,6 @@
 /**
  * Asset del marchio come stringhe SVG, per gli script (icone, favicon, stampa).
- * Sorgenti: src/assets/brand/*.svg (wordmark e mascotte, generati da scripts/generate-wordmark.py e generate-mascots.mts).
+ * Sorgenti: src/assets/brand/wordmark.svg (scripts/generate-wordmark.py) e src/assets/mascots/*.svg (scripts/generate-mascots.mts).
  */
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -34,14 +34,25 @@ export function wordmarkSvg(opts: { color?: string; title?: boolean } = {}) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${p.viewBox}" width="${Math.round(p.w / 10)}" height="${Math.round(p.h / 10)}"${opts.title ? ' role="img" aria-label="PASTATA?!"' : ''}>${opts.title ? '<title>PASTATA?!</title>' : ''}${inner}</svg>`;
 }
 
-export const mascotSvg = (name: 'seppia' | 'seppia-cheer' | 'scimmia' | 'scimmia-cheer' | 'cucinano' | 'head') => brandFile(`${name}.svg`);
+const mascotDir = join(dirname(fileURLToPath(import.meta.url)), '..', 'src', 'assets', 'mascots');
+const MASCOT_FILES = {
+  cucinano: '01-cucinano.svg',
+  'cucinano-hero': '01-cucinano-hero.svg',
+  seppia: '02-seppia.svg',
+  scimmia: '03-scimmia.svg',
+  ricordo: '07-ricordo.svg',
+  riuscita: '10-riuscita.svg',
+  testa: 'seppia-testa.svg',
+  'prima-pastata': 'prima-pastata.svg',
+} as const;
+export const mascotSvg = (name: keyof typeof MASCOT_FILES) => readFileSync(join(mascotDir, MASCOT_FILES[name]), 'utf8');
 
-/** Icona dell'app: la testa della seppia su fondo bianco caldo, con il colpo rosso in basso. */
+/** Icona dell'app: la seppia (posa iconica) su fondo bianco caldo, con il colpo rosso in basso. */
 export function appIconSvg(size: number, opts: { maskable?: boolean; rounded?: boolean } = {}) {
   const S = 512;
-  const scale = opts.maskable ? 0.64 : 0.82;
+  const scale = opts.maskable ? 0.66 : 0.84;
   const w = S * scale;
-  const head = place(mascotSvg('head'), (S - w) / 2, (S - w) / 2 + (opts.maskable ? 6 : 14), w);
+  const head = place(mascotSvg('seppia'), (S - w) / 2, (S - w) / 2 - (opts.maskable ? 4 : 10), w);
   const r = opts.rounded === false || opts.maskable ? 0 : 112;
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${S} ${S}" width="${size}" height="${size}">` +
@@ -53,8 +64,32 @@ export function appIconSvg(size: number, opts: { maskable?: boolean; rounded?: b
   );
 }
 
-/** Favicon: la testa della seppia, tagliata stretta, su tondo bianco caldo (leggibile a 16 px). */
+/** Favicon: la seppia, ingrandita sul mantello e sugli occhi, ritagliata nel tondo bianco caldo. */
 export function faviconSvg() {
-  const head = place(mascotSvg('head'), 2, 3, 60);
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="${WARM}"/>${head.markup}</svg>`;
+  const sep = place(mascotSvg('seppia'), -9, 3, 80);
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><clipPath id="c"><circle cx="32" cy="32" r="32"/></clipPath><circle cx="32" cy="32" r="32" fill="${WARM}"/><g clip-path="url(#c)">${sep.markup}</g></svg>`;
+}
+
+/**
+ * Logo completo: seppia + wordmark, nelle proporzioni dell'intestazione (seppia alta circa il doppio delle lettere).
+ * dark: wordmark bianco per fondi scuri (la seppia resta bianca e rossa); mono: tutto in un colore, per timbri e incisioni.
+ */
+export function logoSvg(opts: { dark?: boolean; mono?: string }) {
+  const wm = parts(brandFile('wordmark.svg'));
+  const sep = parts(mascotSvg('seppia'));
+  const H = 100;
+  const sepW = (H * sep.w) / sep.h;
+  const wmH = H * 0.5;
+  const wmW = (wmH * wm.w) / wm.h;
+  const gap = 16;
+  const W = sepW + gap + wmW;
+  const wmColor = opts.mono ?? (opts.dark ? '#FFFFFF' : RED);
+  let sepInner = sep.inner;
+  if (opts.mono) sepInner = sepInner.replace(/fill="#FFFFFF"/g, 'fill="none"').replace(/fill="#E50914"/g, `fill="${opts.mono}"`);
+  return (
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${Math.round(W)} ${H}" role="img" aria-label="PASTATA?!"><title>PASTATA?!</title>` +
+    `<svg x="0" y="0" width="${sepW.toFixed(1)}" height="${H}" viewBox="${sep.viewBox}">${sepInner}</svg>` +
+    `<svg x="${(sepW + gap).toFixed(1)}" y="${((H - wmH) / 2 + 4).toFixed(1)}" width="${wmW.toFixed(1)}" height="${wmH}" viewBox="${wm.viewBox}">${wm.inner.replace('fill="currentColor"', `fill="${wmColor}"`)}</svg>` +
+    `</svg>`
+  );
 }

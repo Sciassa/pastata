@@ -56,9 +56,9 @@ export default function Gift() {
 
         <div className="gift__duo">
           <button type="button" className="gift__mascot" aria-label="La seppia" onClick={() => setTaps((t) => t + 1)}>
-            <Mascot who="seppia" pose={taps % 2 ? 'cheer' : 'idle'} size={120} />
+            <Mascot name="seppia" size={120} className={taps % 2 ? 'gift__tap' : undefined} />
           </button>
-          <Mascot who="scimmia" pose={taps >= 3 ? 'idle' : 'cheer'} size={104} className="gift__monkey" />
+          <Mascot name="scimmia" size={112} className="gift__monkey" />
         </div>
         <p className="gift__egg t-data" aria-live="polite">
           {taps >= 3 ? 'Smash Bros: Seppia imbattuto, due ore di fila.' : ''}

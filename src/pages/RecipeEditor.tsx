@@ -113,7 +113,7 @@ function Gatekeeper({ id }: { id?: string }) {
   const { byId, recipes, archived } = useCatalog();
   if (!can('editRecipes'))
     return (
-      <EmptyState title="Serve il ruolo di collaboratore o proprietario" pose="sleep">
+      <EmptyState title="Serve il ruolo di collaboratore o proprietario" pose="scimmia">
         <p>Il proprietario può cambiarti ruolo dal pannello, sezione Accessi.</p>
       </EmptyState>
     );

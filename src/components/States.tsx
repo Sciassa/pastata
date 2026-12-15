@@ -1,10 +1,11 @@
 import type { ReactNode } from 'react';
-import { Mascot } from './Brand';
+import { Mascot, type MascotName } from './Brand';
 
-export function EmptyState({ title, children, action, pose = 'empty' }: { title: string; children?: ReactNode; action?: ReactNode; pose?: 'empty' | 'sleep' | 'idle' }) {
+/** Stato vuoto con la posa adatta al contesto (default: la scimmietta davanti alla padella vuota). */
+export function EmptyState({ title, children, action, pose = 'vuoto' }: { title: string; children?: ReactNode; action?: ReactNode; pose?: MascotName }) {
   return (
     <div className="state">
-      <Mascot who={pose === 'sleep' ? 'scimmia' : 'seppia'} pose={pose === 'idle' ? 'cheer' : 'idle'} size={112} className="state__mascot" />
+      <Mascot name={pose} size={150} animated className="state__mascot" />
       <h2 className="t-h3">{title}</h2>
       {children ? <div className="state__text t-muted prose">{children}</div> : null}
       {action ? <div className="state__action">{action}</div> : null}
@@ -25,7 +26,7 @@ export function ErrorState({ title, children, action }: { title: string; childre
 export function Loading({ label = 'Caricamento' }: { label?: string }) {
   return (
     <div className="loading" role="status">
-      <Mascot pose="mark" size={72} animated className="loading__mascot" />
+      <Mascot name="seppia" size={72} className="loading__mascot" />
       <span className="t-small t-faint">{label}…</span>
     </div>
   );

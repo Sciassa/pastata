@@ -92,10 +92,12 @@ test('demo: diario con foto sintetica, persiste dopo il refresh, modifica ed eli
   await page.getByRole('button', { name: 'Salva' }).click();
   await expect(page).toHaveURL(/#\/diario\/[^/]+$/);
   await expect(page.getByRole('heading', { name: 'Pasta di prova demo' })).toBeVisible();
+  await expect(page.getByRole('status').filter({ hasText: 'Pastata registrata.' })).toBeVisible();
   await expect(page.locator('.entry__photo img')).toHaveCount(1);
 
   await page.reload();
   await expect(page.getByRole('heading', { name: 'Pasta di prova demo' })).toBeVisible();
+  await expect(page.getByText('Pastata registrata.')).toHaveCount(0);
   const img = page.locator('.entry__photo img');
   await expect(img).toHaveAttribute('src', /^blob:/);
   await expect.poll(() => img.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0);

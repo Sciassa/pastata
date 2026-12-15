@@ -28,3 +28,9 @@ Formato: data · decisione · motivo.
 - 2026-12-16 · **Inviti accettati solo con email confermata in `auth.users`**, non con `user_metadata.email_verified` (modificabile dall'utente). Consigliato anche disattivare il provider Email in Supabase.
 - 2026-12-16 · **Catalogo a blocchi durante lo scorrimento** (12 card subito, poi 24 alla volta) per alleggerire il primo disegno; nessun pulsante "carica altro".
 - 2026-12-16 · **Pagina "La nostra storia" senza ricordi inventati**: testo di partenza con i soli fatti forniti da Pietro, modificabile dall'owner; tappe solo dal diario reale.
+- 2026-12-15 · **Mascotte tracciate dalle reference approvate**, non ridisegnate da zero: la milestone 03 chiede fedeltà prima che originalità. Tracciamento potrace a livelli di colore; reference fuori dal repository, script in `scripts/trace/`.
+- 2026-12-15 · **Wordmark ricostruito dal font**, non tracciato: il tracciato del mockup veniva frastagliato. Archivo wdth 78 / wght 900 con lettere posizionate sul mockup: nitido a ogni scala e rigenerabile.
+- 2026-12-15 · **Pose 04–12 composte** dalle parti tracciate più oggetti disegnati in codice, senza nuove espressioni: un'altra mano avrebbe tradito lo stile approvato.
+- 2026-12-15 · **Nessun asset dalla versione Codex**: `Sciassa/pastata-openai` contiene solo un README.
+- 2026-12-15 · **Testo della storia nuovo senza sovrascrivere**: il vecchio testo di partenza, se salvato identico, vale come non personalizzato; qualsiasi altro testo salvato resta.
+- 2026-12-15 · **Catalogo ancora nel percorso critico** nonostante Lighthouse < 90 su quasi tutte le pagine: cambiarlo è architettura, non grafica. Misure in `DESIGN_QA_M3.md`.

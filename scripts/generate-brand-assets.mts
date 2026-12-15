@@ -7,7 +7,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import sharp from 'sharp';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { appIconSvg, faviconSvg, mascotSvg, wordmarkSvg, INK, RED } from './brand.mts';
+import { appIconSvg, faviconSvg, logoSvg, mascotSvg, wordmarkSvg, INK, RED } from './brand.mts';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const pub = join(root, 'public');
@@ -63,6 +63,10 @@ writeFileSync(join(brand, 'pastata-wordmark-red.svg'), wordmarkSvg({ color: RED,
 writeFileSync(join(brand, 'pastata-wordmark-ink.svg'), wordmarkSvg({ color: INK, title: true }));
 writeFileSync(join(brand, 'pastata-wordmark-white.svg'), wordmarkSvg({ color: '#FFFFFF', title: true }));
 for (const m of ['seppia', 'scimmia', 'cucinano'] as const) writeFileSync(join(brand, `${m}.svg`), mascotSvg(m));
+// Logo completo: la seppia accanto al wordmark, come nell'intestazione del sito.
+writeFileSync(join(brand, 'pastata-logo.svg'), logoSvg({}));
+writeFileSync(join(brand, 'pastata-logo-scuro.svg'), logoSvg({ dark: true }));
+writeFileSync(join(brand, 'pastata-logo-mono.svg'), logoSvg({ mono: INK }));
 writeFileSync(join(brand, 'app-icon.svg'), appIconSvg(512));
 writeFileSync(join(brand, 'app-icon-1024.png'), await png(appIconSvg(1024), 1024));
 console.log('Asset del brand generati in public/ e brand/.');

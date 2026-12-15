@@ -38,7 +38,7 @@ function Panel() {
   const tab = (tabs.find(([k]) => k === params.get('tab'))?.[0] ?? 'ricette') as Tab;
   if (!can('editRecipes'))
     return (
-      <EmptyState title="Il pannello è per proprietario e collaboratori" pose="sleep">
+      <EmptyState title="Il pannello è per proprietario e collaboratori" pose="scimmia">
         <p>Il tuo ruolo è {role ? ROLE_LABELS[role].toLowerCase() : 'nessuno'}: puoi usare diario e raccolte.</p>
       </EmptyState>
     );

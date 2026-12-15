@@ -1,7 +1,37 @@
 # Stato del lavoro
 
-Aggiornato: 16.12.2026. Branch di lavoro: `restyle-demo` (milestone 02 "Visual rebirth"). Il branch predefinito
-`claude/stoic-edison-67l0pd` contiene la milestone 01 e **non** le correzioni di sicurezza del 16.12: il merge spetta a Pietro.
+Aggiornato: 15.12.2026. `main` contiene le milestone 01 e 02 e pubblica la demo su GitHub Pages. La milestone 03 è sul
+branch `claude/stoic-edison-67l0pd`, in pull request verso `main`: si pubblica quando Pietro la unisce.
+
+## Milestone 03 — Marchio, mascotte e racconto (15.12.2026)
+
+- **Wordmark** ricostruito sul mockup (Archivo stretto, IoU ~0,89); logo con la seppia, versioni scura e mono,
+  favicon e icone PWA nuove.
+- **Mascotte fedeli alle reference approvate**, tracciate in vettoriale. Seppia con bandana e fiocco; scimmietta rossa
+  a busto con forchetta.
+- **12 pose + 5 elementi di supporto** in `src/assets/mascots/`, usate con `<Mascot name>`. Character sheet:
+  `docs/qa/m3/character-sheet.png`.
+- **Home:** la coppia che cucina con le fasce rosse a vivo; banner #001 con l'illustrazione di crema di peperoni,
+  speck e burrata; "Tutte →".
+- **La nostra storia:** testo di Pietro, impaginazione editoriale, trio di ingredienti della #001, foto vera solo ai
+  membri. I testi già personalizzati non vengono toccati.
+- **Pose nei contesti:** estrazione, modalità cucina, diario (con "Pastata registrata." dopo il salvataggio), lista,
+  preferiti, stati vuoti, 404, regalo.
+- **Stampa** rigenerata con il nuovo logo e la coppia; spazio QR ancora vuoto.
+- **Codex:** `Sciassa/pastata-openai` contiene solo un README, nessun asset recuperato.
+- Dettagli, scostamenti dalle reference, revisione in due giri e Lighthouse: `DESIGN_QA_M3.md`.
+
+Test del 15.12: tsc e lint puliti · unit 36/36 · E2E live 64/64 · E2E demo 18/18 · `npm run build` e
+`npm run build:demo` con `check-build` ok · overflow 0 su 9 viewport. Lighthouse mobile: performance 80–90
+(home live 90), accessibilità e best practices 100.
+
+Aperto dopo la milestone 03:
+- Unire la pull request: il deploy della demo parte da `main`.
+- Lighthouse performance sotto 90 su quasi tutte le pagine: il catalogo è nel percorso critico (`DESIGN_QA_M3.md`).
+- Le pose 04–12 riusano le stesse espressioni: un illustratore potrebbe variarle.
+- Tutto ciò che richiede Supabase e Google veri: `LIVE_RELEASE_CHECKLIST.md` §B.
+
+---
 
 ## Milestone 02 — Visual rebirth (16.12.2026)
 

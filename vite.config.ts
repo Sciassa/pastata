@@ -24,7 +24,7 @@ function previewHeaders(): Record<string, string> {
 
 /**
  * Intestazione statica nel #root: la prima pittura arriva con HTML e CSS, senza aspettare React,
- * che poi la sostituisce con la stessa intestazione (testa della seppia + wordmark).
+ * che poi la sostituisce con la stessa intestazione (la seppia + wordmark).
  */
 function staticShell(base: string): Plugin {
   const wm = readFileSync(new URL('./src/assets/brand/wordmark.svg', import.meta.url), 'utf8');
@@ -42,13 +42,13 @@ function staticShell(base: string): Plugin {
         // Le mascotte sono <img> create da React: senza preload il browser le scopre solo dopo il JavaScript.
         // La scena della home è il contenuto più grande (LCP); la testa sta nell'intestazione di ogni pagina.
         const assets = Object.keys(ctx.bundle ?? {});
-        const links = ['cucinano', 'head']
+        const links = ['01-cucinano-hero', '02-seppia']
           .map((n) => assets.find((f) => new RegExp(`^assets/${n}-[\\w-]+\\.svg$`).test(f)))
           .filter(Boolean)
           .map((f, i) => `<link rel="preload" as="image" type="image/svg+xml" href="${base}${f}"${i === 0 ? ' fetchpriority="high"' : ''} />`);
         if (links.length) out = out.replace('</head>', `    ${links.join('\n    ')}\n  </head>`);
-        const head = assets.find((f) => /^assets\/head-[\w-]+\.svg$/.test(f));
-        if (head) out = out.replace('<span class="topbar__mascot" aria-hidden="true"></span>', `<img class="mascot topbar__mascot" src="${base}${head}" width="40" height="40" alt="" />`);
+        const head = assets.find((f) => /^assets\/02-seppia-[\w-]+\.svg$/.test(f));
+        if (head) out = out.replace('<span class="topbar__mascot" aria-hidden="true"></span>', `<img class="mascot topbar__mascot" src="${base}${head}" width="44" height="41" alt="" />`);
         return out;
       },
     },

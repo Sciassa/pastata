@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router';
+import { useEffect, useState } from 'react';
+import { Link, useLocation, useNavigate, useParams } from 'react-router';
 import { Download, Pencil, Trash2 } from 'lucide-react';
 import { useCatalog } from '@/state/catalog';
 import { useAuth } from '@/state/auth';
@@ -7,7 +7,7 @@ import { useToast } from '@/state/toast';
 import { useDiary, formatDiaryDate, averageScore } from '@/state/diary';
 import { MembersOnly } from '@/components/Gate';
 import { PrivatePhoto } from '@/components/PrivatePhoto';
-import { BigNumber, pad3 } from '@/components/Brand';
+import { BigNumber, Mascot, pad3 } from '@/components/Brand';
 import { Confirm } from '@/components/Sheet';
 import { EmptyState, Loading } from '@/components/States';
 import { usePageTitle } from '@/lib/usePageTitle';
@@ -36,6 +36,13 @@ function Entry() {
   const navigate = useNavigate();
   const [confirm, setConfirm] = useState(false);
   const [delPhoto, setDelPhoto] = useState<DiaryPhoto | null>(null);
+  const location = useLocation();
+  // Il "Pastata registrata." si vede solo all'arrivo dal salvataggio: lo stato si toglie subito dalla cronologia,
+  // così un refresh o il tasto indietro non lo ripropongono.
+  const [fresh] = useState(() => (location.state as { fresh?: boolean } | null)?.fresh === true);
+  useEffect(() => {
+    if ((location.state as { fresh?: boolean } | null)?.fresh) navigate(location.pathname, { replace: true, state: null });
+  }, [location.state, location.pathname, navigate]);
   if (status !== 'ready') return <Loading label="Apro la pastata" />;
   const e = entries.find((x) => x.id === id);
   if (!e)
@@ -65,6 +72,12 @@ function Entry() {
 
   return (
     <article className="entry">
+      {fresh && (
+        <div className="entry__fresh" role="status">
+          <Mascot name="riuscita" size={240} animated />
+          <p className="entry__fresh-text">Pastata registrata.</p>
+        </div>
+      )}
       <header className="entry__head">
         <p className="entry__number" aria-label={`Pastata numero ${e.number}`}>
           <BigNumber text={`#${pad3(e.number)}`} size="md" />

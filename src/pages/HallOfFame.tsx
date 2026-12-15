@@ -31,7 +31,7 @@ function Board() {
   if (status !== 'ready') return <Loading />;
   if (entries.length === 0)
     return (
-      <EmptyState title="Ancora niente da premiare" action={<Link to="/diario/nuova" className="btn btn--ink">Registra una pastata</Link>}>
+      <EmptyState title="Ancora niente da premiare" pose="riuscita" action={<Link to="/diario/nuova" className="btn btn--ink">Registra una pastata</Link>}>
         <p>Le classifiche nascono dalle pastate registrate, con i vostri voti. Nessun numero inventato.</p>
       </EmptyState>
     );

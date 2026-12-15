@@ -44,8 +44,9 @@ const swoosh = (style: string) =>
 const wmRed = wordmarkSvg({ color: RED });
 const wmWhite = wordmarkSvg({ color: '#FFFFFF' });
 const duo = mascotSvg('cucinano');
-const seppia = mascotSvg('seppia-cheer');
-const scimmia = mascotSvg('scimmia-cheer');
+const duoHero = mascotSvg('cucinano-hero'); // la stessa scena, con le fasce rosse che escono dai bordi
+const seppia = mascotSvg('seppia');
+const scimmia = mascotSvg('scimmia');
 
 async function qrBlock(size: string): Promise<string> {
   if (!target)
@@ -66,13 +67,12 @@ const pages: Array<{ name: string; w: number; h: number; html: () => Promise<str
     name: 'cartolina-fronte',
     w: 148,
     h: 105,
-    html: async () => `<div class="page" style="width:148mm;height:105mm;padding:8mm 9mm">
-      ${swoosh('right:-14mm;bottom:-10mm;width:120mm;height:90mm')}
-      <div class="kicker" style="font-size:2.4mm;position:relative">Edizione 001 — 22.12.2026</div>
-      <div style="position:relative;width:92mm;margin-top:5mm">${wmRed}</div>
-      <div class="it" style="position:relative;font-size:11mm;margin-top:2mm">DI SEPPIA.</div>
-      <div style="position:absolute;right:6mm;bottom:5mm;width:78mm">${duo}</div>
-      <div style="position:absolute;left:9mm;bottom:8mm;font-size:2.6mm;line-height:1.35;color:#46423E;max-width:48mm">Il ricettario di pasta.<br>Veloci, sfiziose, da rifare insieme.</div>
+    // La coppia occupa 96 mm (riquadro dei personaggi 770 unità su 1670: le fasce escono dalla pagina ai lati).
+    html: async () => `<div class="page" style="width:148mm;height:105mm;padding:7mm 9mm">
+      <div style="position:absolute;left:-8mm;bottom:-3mm;width:208.2mm">${duoHero}</div>
+      <div class="kicker" style="font-size:2.3mm;position:relative">Edizione 001 — 22.12.2026</div>
+      <div style="position:relative;width:62mm;margin-top:3.5mm">${wmRed}</div>
+      <div class="it" style="position:relative;font-size:8mm;margin-top:1.5mm">DI SEPPIA.</div>
     </div>`,
   },
   {

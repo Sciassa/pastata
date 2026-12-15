@@ -4,17 +4,19 @@ import { ArrowRight, Plus } from 'lucide-react';
 import { useCatalog } from '@/state/catalog';
 import { useAuth } from '@/state/auth';
 import { useDiary, formatDiaryDate } from '@/state/diary';
-import { readDedication, readStory } from '@/domain/settings';
-import { Mascot, pad3 } from '@/components/Brand';
-import { Swoosh } from '@/components/Swoosh';
+import { readDedication, readStory, storyParts, FIRST_PASTATA_INGREDIENTS } from '@/domain/settings';
+import { Mascot, pad3, type MascotName } from '@/components/Brand';
 import { PrivatePhoto } from '@/components/PrivatePhoto';
 import { SignInButton } from '@/components/Gate';
 import { usePageTitle } from '@/lib/usePageTitle';
-import { plateSvg } from '@/visual/plate';
+import primaPastataUrl from '@/assets/mascots/prima-pastata.svg';
 import { entryTitle } from './Diary';
 
-/** Piatto generico, senza condimenti: la ricetta della #001 non è nota e l'illustrazione non ne suggerisce una. */
-const ART = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(plateSvg({ id: 'pastata-001-illustrazione', shape: 'spaghetti', sauce: 'olio', hero: [] }));
+const INGREDIENT_ART: Record<(typeof FIRST_PASTATA_INGREDIENTS)[number], MascotName> = {
+  'Crema di peperoni': 'ingrediente-peperone',
+  'Speck croccante': 'ingrediente-speck',
+  Burrata: 'ingrediente-burrata',
+};
 
 /**
  * "La nostra storia". Contiene solo ciò che è vero: il testo (modificabile dal proprietario),
@@ -26,7 +28,7 @@ export default function StoryPage() {
   const { settings, recipes } = useCatalog();
   const { status } = useAuth();
   const { entries } = useDiary();
-  const story = readStory(settings.story);
+  const story = storyParts(readStory(settings.story).text);
   const ded = readDedication(settings.dedication);
   const byId = useMemo(() => new Map(recipes.map((r) => [r.id, r])), [recipes]);
   const member = status === 'member';
@@ -39,18 +41,23 @@ export default function StoryPage() {
       <header className="story-hero wrap">
         <div className="story-hero__text">
           <p className="kicker">PASTATA?! · Edizione 001</p>
-          <h1 className="t-display">La nostra storia</h1>
-          <div className="story-hero__copy prose">
-            {story.text.split(/\n{2,}/).map((p, i) => (
-              <p key={i}>{p}</p>
-            ))}
-          </div>
+          <h1 className="story-hero__title">La nostra storia</h1>
+          {story.headline && <p className="story-hero__headline">{story.headline}</p>}
         </div>
-        <div className="story-hero__art" aria-hidden="true">
-          <Swoosh className="story-hero__swoosh" />
-          <Mascot who="duo" size={520} className="story-hero__mascots" />
+        <div className="story-hero__art">
+          <Mascot name="ricordo" size={600} priority className="story-hero__mascots" alt="La seppia e la scimmietta a tavola, davanti alla prima pastata" />
         </div>
       </header>
+
+      {story.body.length > 0 && (
+        <section className="wrap story-text" aria-label="Il racconto">
+          {story.body.map((p, i) => (
+            <p key={i} className={i === 0 ? 'story-text__lead' : undefined}>
+              {p}
+            </p>
+          ))}
+        </section>
+      )}
 
       <section className="wrap story-block" aria-labelledby="first-title">
         <div className="first">
@@ -62,7 +69,7 @@ export default function StoryPage() {
               </>
             ) : (
               <>
-                <img src={ART} alt="" width={400} height={400} loading="lazy" decoding="async" />
+                <img className="first__art" src={primaPastataUrl} alt="Illustrazione della prima pastata: crema di peperoni, speck croccante e burrata" width={320} height={200} loading="lazy" decoding="async" />
                 <figcaption className="first__tag">Illustrazione, non la foto vera</figcaption>
               </>
             )}
@@ -70,6 +77,14 @@ export default function StoryPage() {
           <div className="first__body">
             <p className="kicker kicker--red">Pastata #001</p>
             <h2 id="first-title" className="t-h1">Dove tutto è iniziato.</h2>
+            <ul className="trio" role="list" aria-label="Gli ingredienti della prima pastata">
+              {FIRST_PASTATA_INGREDIENTS.map((name) => (
+                <li key={name} className="trio__item">
+                  <Mascot name={INGREDIENT_ART[name]} size={64} className="trio__art" />
+                  <span className="trio__name">{name}</span>
+                </li>
+              ))}
+            </ul>
             {member ? (
               first ? (
                 <>
@@ -93,12 +108,18 @@ export default function StoryPage() {
         </div>
       </section>
 
+      {story.closing && (
+        <section className="wrap story-closing" aria-label="La chiusa">
+          <p>{story.closing}</p>
+        </section>
+      )}
+
       <section className="wrap story-block" aria-labelledby="tl-title">
         <h2 id="tl-title" className="kicker">Le tappe</h2>
         <ol className="timeline" role="list">
           <li className="timeline__item">
             <span className="timeline__when">All'inizio</span>
-            <span className="timeline__what">Una cena a casa della zia di Seppia. Nascono le pastate.</span>
+            <span className="timeline__what">A casa della zia di Seppia, la prima pastata.</span>
           </li>
           {member && sorted.length > 0 ? (
             sorted.map((e) => (
@@ -140,7 +161,7 @@ export default function StoryPage() {
 
       <section className="wrap story-block" aria-labelledby="ded-title">
         <div className="story-dedication">
-          <Mascot who="scimmia" pose="cheer" size={96} className="story-dedication__mascot" />
+          <Mascot name="scimmia" size={104} className="story-dedication__mascot" />
           <div>
             <h2 id="ded-title" className="kicker">Una riga di Pietro</h2>
             <div className="story-dedication__text">
