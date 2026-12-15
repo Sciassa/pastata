@@ -1,263 +1,440 @@
 /**
- * Mascotte di PASTATA?!: la seppia (Seppia) e la scimmietta (Pietro), disegnate in SVG da codice.
- * Stesso spessore di linea, stessa palette, stesse curve: le scene si compongono riusando le parti.
- * Uscita: src/assets/brand/*.svg (usati dall'app) e icone PWA/favicon in public/.
+ * Libreria delle mascotte di PASTATA?!: la seppia (Seppia) e la scimmietta (Pietro).
  *
- *   npm run brand:mascots
+ * I personaggi NON sono ridisegnati qui: vengono dalle illustrazioni approvate da Pietro, ricostruite in vettoriale
+ * (tracciamento a livelli di colore, script in scripts/trace/) e salvate come parti in brand/parts/:
+ *   - seppia.svg          la seppia singola (posa iconica)
+ *   - cucinano.svg        la coppia che cucina (composizione completa)
+ *   - scimmia*.svg        la scimmietta presa dalla coppia, con e senza forchetta, tagliata all'altezza della padella
+ *   - seppia-duo*.svg     la seppia presa dalla coppia (stesso tratto della scimmietta), per le scene a due
+ * Qui le pose si compongono: stesse parti, più pochi oggetti (piatto, dado, lista, macchina fotografica...) disegnati
+ * con lo stesso spessore di linea e la stessa palette. Così i due personaggi restano identici in ogni posa.
+ *
+ *   npm run brand:mascots   → src/assets/mascots/*.svg
  */
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(fileURLToPath(import.meta.url), '../..');
-const OUT = join(ROOT, 'src/assets/brand');
+const PARTS = join(ROOT, 'brand/parts');
+const OUT = join(ROOT, 'src/assets/mascots');
 mkdirSync(OUT, { recursive: true });
 
 export const RED = '#E50914';
-export const INK = '#161616';
+export const INK = '#272625';
 export const WHITE = '#FFFFFF';
-export const PASTA = '#F4C45B';
-export const PASTA_DARK = '#D99A2B';
-const LW = 6; // spessore della linea di contorno, in unità del disegno
+const P1 = '#FFF0BD'; // pasta, chiaro
+const P2 = '#F8C870'; // pasta, medio
+const P3 = '#F09820'; // pasta, ombra / crema di peperoni
 
-type Pt = [number, number];
-const f = (n: number) => Math.round(n * 10) / 10;
-const P = (pts: Pt[]) => pts.map(([x, y]) => `${f(x)},${f(y)}`).join(' ');
-
-/* ---------- utilità geometriche ---------- */
-function bez(p0: Pt, p1: Pt, p2: Pt, p3: Pt, t: number): Pt {
-  const u = 1 - t;
-  return [
-    u * u * u * p0[0] + 3 * u * u * t * p1[0] + 3 * u * t * t * p2[0] + t * t * t * p3[0],
-    u * u * u * p0[1] + 3 * u * u * t * p1[1] + 3 * u * t * t * p2[1] + t * t * t * p3[1],
-  ];
+type Part = { w: number; h: number; inner: string };
+function part(name: string): Part {
+  const svg = readFileSync(join(PARTS, `${name}.svg`), 'utf8');
+  const [, , w, h] = /viewBox="([^"]+)"/.exec(svg)![1]!.split(/\s+/).map(Number) as number[];
+  const inner = svg.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
+  return { w: w!, h: h!, inner };
 }
-/** Bordo "a frangia" (pinna della seppia) lungo una cubica: smerli verso l'esterno. */
-function finPath(p0: Pt, p1: Pt, p2: Pt, p3: Pt, side: 1 | -1, waves = 5, depth = 22): string {
-  const N = waves * 8;
-  const edge: Pt[] = [];
-  const outer: Pt[] = [];
-  for (let i = 0; i <= N; i++) {
-    const t = 0.06 + (i / N) * 0.86;
-    const a = bez(p0, p1, p2, p3, t);
-    const b = bez(p0, p1, p2, p3, Math.min(1, t + 0.001));
-    let nx = -(b[1] - a[1]);
-    let ny = b[0] - a[0];
-    const len = Math.hypot(nx, ny) || 1;
-    nx = (nx / len) * side;
-    ny = (ny / len) * side;
-    // ampiezza che cresce al centro della pinna e smerli regolari
-    const env = Math.sin(Math.PI * (i / N)) ** 0.6;
-    const scallop = 0.55 + 0.45 * Math.abs(Math.sin((i / N) * Math.PI * waves));
-    const d = depth * env * scallop;
-    edge.push(a);
-    outer.push([a[0] + nx * d, a[1] + ny * d]);
-  }
-  return `M${P(edge)} L${P(outer.reverse())} Z`;
+const SEPPIA = part('seppia');
+const SCIMMIA = part('scimmia');
+const SCIMMIA_MANO = part('scimmia-mano');
+const SEPPIA_DUO = part('seppia-duo');
+const SEPPIA_DUO_MANO = part('seppia-duo-mano');
+const DUO = part('cucinano');
+const DUO_HERO = part('cucinano-esteso'); // stessa scena, con le fasce rosse prolungate a sinistra (300), destra (600) e sopra (120)
+
+const n = (v: number) => String(Math.round(v * 10) / 10);
+/** Una parte posizionata: x, y dell'angolo in alto a sinistra, scala, specchio orizzontale opzionale. */
+function put(p: Part, x: number, y: number, s: number, flip = false) {
+  const t = flip ? `translate(${n(x + p.w * s)} ${n(y)}) scale(${-s} ${s})` : `translate(${n(x)} ${n(y)}) scale(${s})`;
+  return `<g transform="${t}">${p.inner}</g>`;
 }
 
-/** Tubo con contorno: linea rossa spessa + linea bianca interna (tentacoli, braccia, code). */
-function tube(d: string, w = 15, fill = WHITE, stroke = RED) {
-  return `<path d="${d}" fill="none" stroke="${stroke}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${fill}" stroke-width="${w - LW * 1.6}" stroke-linecap="round" stroke-linejoin="round"/>`;
-}
-
-/* ---------- SEPPIA ---------- */
-/**
- * Seppia di fronte, in un riquadro 240×330. Mantello allungato con la bandana, pinne a frangia sui fianchi,
- * occhi grandi nella parte bassa, braccia corte e due tentacoli lunghi.
- * `pose`: 'cook' tiene una forchetta con il tentacolo destro; 'cheer' alza i tentacoli; 'calm' a riposo.
- */
-export function seppia(pose: 'cook' | 'cheer' | 'calm' = 'calm', expr: 'fierce' | 'happy' = 'fierce'): string {
-  const L0: Pt = [64, 232], L1: Pt = [34, 196], L2: Pt = [30, 120], L3: Pt = [56, 70];
-  const R0: Pt = [176, 232], R1: Pt = [206, 196], R2: Pt = [210, 120], R3: Pt = [184, 70];
-  const mantle = `M64,232 C34,196 30,120 56,70 C76,34 98,22 120,22 C142,22 164,34 184,70 C210,120 206,196 176,232 C158,252 82,252 64,232 Z`;
-  const fins =
-    `<path d="${finPath(L0, L1, L2, L3, -1)}" fill="${WHITE}" stroke="${RED}" stroke-width="${LW}" stroke-linejoin="round"/>` +
-    `<path d="${finPath(R0, R1, R2, R3, 1)}" fill="${WHITE}" stroke="${RED}" stroke-width="${LW}" stroke-linejoin="round"/>`;
-
-  // braccia corte (davanti, sotto la testa) e tentacoli lunghi
-  const arms = [
-    tube(`M92,236 C88,252 80,262 70,266 q-8,2 -8,-6`, 15),
-    tube(`M110,240 C110,258 104,272 96,280 q-6,6 -11,0`, 15),
-    tube(`M130,240 C130,258 136,272 144,280 q6,6 11,0`, 15),
-    tube(`M148,236 C152,252 160,262 170,266 q8,2 8,-6`, 15),
-  ];
-  let tentL: string, tentR: string;
-  if (pose === 'cheer') {
-    tentL = `M70,226 C40,232 18,206 22,176 C24,160 36,150 46,156 C54,162 48,174 40,170`;
-    tentR = `M170,226 C200,232 222,206 218,176 C216,160 204,150 194,156 C186,162 192,174 200,170`;
-  } else if (pose === 'cook') {
-    tentL = `M72,228 C44,244 28,270 34,296 C38,312 56,312 58,300 C59,292 50,288 45,294`;
-    tentR = `M168,224 C196,232 220,244 236,262`;
-  } else {
-    tentL = `M72,228 C44,244 28,270 34,296 C38,312 56,312 58,300 C59,292 50,288 45,294`;
-    tentR = `M168,228 C196,244 212,270 206,296 C202,312 184,312 182,300 C181,292 190,288 195,294`;
-  }
-
-  // bandana: calotta a pois sopra la fascia, fascia a righe, fiocco a sinistra
-  const band = `M40,118 C70,96 170,96 200,118 L204,140 C170,120 70,120 36,140 Z`;
-  const dots: string[] = [];
-  for (let row = 0; row < 4; row++) {
-    for (let col = 0; col < 7; col++) {
-      const x = 58 + col * 22 + (row % 2) * 11;
-      const y = 42 + row * 18;
-      dots.push(`<circle cx="${f(x)}" cy="${f(y)}" r="4.2" fill="${RED}"/>`);
-    }
-  }
-  const stripes: string[] = [];
-  for (let i = 0; i < 12; i++) {
-    const x = 52 + i * 13.5;
-    const yTop = 110 - Math.sin(((x - 40) / 160) * Math.PI) * 9;
-    stripes.push(`M${f(x)},${f(yTop + 1)} l7,${f(17)}`);
-  }
-  const bow =
-    tube(`M50,130 C40,146 36,160 42,172`, 13) +
-    tube(`M50,130 C54,148 58,160 68,168`, 13) +
-    `<path d="M50,130 C30,100 6,104 8,124 C10,142 34,142 50,130 Z" fill="${WHITE}" stroke="${RED}" stroke-width="${LW}" stroke-linejoin="round"/>` +
-    `<path d="M50,130 C44,100 66,86 78,100 C88,114 70,132 50,130 Z" fill="${WHITE}" stroke="${RED}" stroke-width="${LW}" stroke-linejoin="round"/>` +
-    `<path d="M22,118 C28,124 36,126 42,126 M62,106 C64,114 64,120 60,124" fill="none" stroke="${RED}" stroke-width="3.5" stroke-linecap="round"/>` +
-    `<circle cx="50" cy="130" r="8.5" fill="${RED}"/>`;
-
-  // volto
-  const eyes =
-    expr === 'fierce'
-      ? `<ellipse cx="92" cy="176" rx="15" ry="17" fill="${WHITE}" stroke="${RED}" stroke-width="${LW}"/>
-         <ellipse cx="148" cy="176" rx="15" ry="17" fill="${WHITE}" stroke="${RED}" stroke-width="${LW}"/>
-         <circle cx="96" cy="181" r="8.5" fill="${RED}"/><circle cx="144" cy="181" r="8.5" fill="${RED}"/>
-         <circle cx="99" cy="177" r="2.8" fill="${WHITE}"/><circle cx="147" cy="177" r="2.8" fill="${WHITE}"/>
-         <path d="M72,152 L112,166" stroke="${RED}" stroke-width="${LW + 1}" stroke-linecap="round"/>
-         <path d="M168,152 L128,166" stroke="${RED}" stroke-width="${LW + 1}" stroke-linecap="round"/>`
-      : `<path d="M78,180 Q92,164 106,180" fill="none" stroke="${RED}" stroke-width="${LW + 1}" stroke-linecap="round"/>
-         <path d="M134,180 Q148,164 162,180" fill="none" stroke="${RED}" stroke-width="${LW + 1}" stroke-linecap="round"/>`;
-  const mouth = `<path d="M104,203 Q120,230 136,203 Q120,209 104,203 Z" fill="${RED}" stroke="${RED}" stroke-width="3" stroke-linejoin="round"/><path d="M110,206 l4,6 l4,-5.5" fill="${WHITE}"/>`;
-
-  return `<g class="seppia">
-    ${fins}
-    <path d="${tentL}" fill="none" stroke="${RED}" stroke-width="16" stroke-linecap="round"/><path d="${tentL}" fill="none" stroke="${WHITE}" stroke-width="6.4" stroke-linecap="round"/>
-    ${pose === 'cook' ? '' : `<path d="${tentR}" fill="none" stroke="${RED}" stroke-width="16" stroke-linecap="round"/><path d="${tentR}" fill="none" stroke="${WHITE}" stroke-width="6.4" stroke-linecap="round"/>`}
-    ${arms.join('')}
-    <path d="${mantle}" fill="${WHITE}" stroke="${RED}" stroke-width="${LW}" stroke-linejoin="round"/>
-    <clipPath id="cap-${pose}-${expr}"><path d="${mantle}"/></clipPath>
-    <g clip-path="url(#cap-${pose}-${expr})">${dots.join('')}</g>
-    <path d="${band}" fill="${WHITE}" stroke="${RED}" stroke-width="${LW}" stroke-linejoin="round"/>
-    <path d="${stripes.join(' ')}" stroke="${RED}" stroke-width="4" stroke-linecap="round"/>
-    ${bow}
-    ${eyes}
-    ${mouth}
-    ${pose === 'cook' ? `<path d="${tentR}" fill="none" stroke="${RED}" stroke-width="16" stroke-linecap="round"/><path d="${tentR}" fill="none" stroke="${WHITE}" stroke-width="6.4" stroke-linecap="round"/>` : ''}
-  </g>`;
-}
-
-/** Testa della seppia per header, favicon e icona: solo mantello, bandana, occhi. */
-export function seppiaHead(): string {
-  // riuso della seppia, inquadrata sulla parte alta
-  return seppia('calm', 'fierce');
-}
-
-/* ---------- SCIMMIETTA ---------- */
-/** Scimmietta rossa con maschera bianca, in un riquadro 240×300. `pose`: 'cook' con forchetta, 'calm', 'cheer'. */
-export function scimmia(pose: 'cook' | 'calm' | 'cheer' = 'calm', expr: 'fierce' | 'happy' = 'fierce'): string {
-  const outline = `stroke="${WHITE}" stroke-width="5" paint-order="stroke"`;
-  const body = `<path d="M80,164 C52,196 50,262 74,294 Q120,308 166,294 C190,262 188,196 160,164 Z" fill="${RED}" ${outline}/>`;
-  const belly = `<path d="M96,236 C96,214 144,214 144,236 C146,262 136,282 120,284 C104,282 94,262 96,236 Z" fill="none" stroke="${WHITE}" stroke-width="4" stroke-linecap="round"/>`;
-  let arm: string;
-  if (pose === 'cook') arm = `<path d="M86,204 C70,222 54,232 32,236" fill="none" stroke="${WHITE}" stroke-width="27" stroke-linecap="round"/><path d="M86,204 C70,222 54,232 32,236" fill="none" stroke="${RED}" stroke-width="19" stroke-linecap="round"/><circle cx="28" cy="236" r="14" fill="${RED}" ${outline}/>`;
-  else if (pose === 'cheer') arm = `<path d="M74,196 C50,180 40,150 46,124" fill="none" stroke="${WHITE}" stroke-width="27" stroke-linecap="round"/><path d="M74,196 C50,180 40,150 46,124" fill="none" stroke="${RED}" stroke-width="19" stroke-linecap="round"/><path d="M180,196 C204,180 214,150 208,124" fill="none" stroke="${WHITE}" stroke-width="27" stroke-linecap="round"/><path d="M180,196 C204,180 214,150 208,124" fill="none" stroke="${RED}" stroke-width="19" stroke-linecap="round"/>`;
-  else arm = `<path d="M84,200 C70,222 72,250 92,262" fill="none" stroke="${WHITE}" stroke-width="5" stroke-linecap="round"/><path d="M156,200 C170,222 168,250 148,262" fill="none" stroke="${WHITE}" stroke-width="5" stroke-linecap="round"/>`;
-  const ears = [
-    [50, 108],
-    [190, 108],
-  ]
-    .map(([x, y]) => `<circle cx="${x}" cy="${y}" r="27" fill="${RED}" ${outline}/><circle cx="${x}" cy="${y}" r="15" fill="none" stroke="${WHITE}" stroke-width="4"/>`)
+/* ---------- oggetti, con lo stesso tratto dei personaggi ---------- */
+// lw = spessore della linea rossa nella scala della scena (seppia singola ≈ 3.8, parti della coppia ≈ 4.6)
+const line = (lw: number, color = RED) => `stroke="${color}" stroke-width="${n(lw)}" stroke-linecap="round" stroke-linejoin="round"`;
+/** Tre tratti di "sorpresa" a raggiera, come sopra la coppia nell'illustrazione approvata. */
+function burst(cx: number, cy: number, r: number, lw: number, rot = 0) {
+  return [-38, 0, 38]
+    .map((a) => {
+      const t = ((a + rot - 90) * Math.PI) / 180;
+      const r0 = r * 0.55;
+      return `<path d="M${n(cx + Math.cos(t) * r0)} ${n(cy + Math.sin(t) * r0)}L${n(cx + Math.cos(t) * r)} ${n(cy + Math.sin(t) * r)}" ${line(lw * 1.15)} fill="none"/>`;
+    })
     .join('');
-  const head = `<circle cx="120" cy="106" r="66" fill="${RED}" ${outline}/>`;
-  const tuft = `<path d="M100,44 C104,26 122,20 134,30 C124,30 118,36 120,44 C128,36 142,38 146,48" fill="none" stroke="${RED}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>`;
-  const mask = `<g fill="${WHITE}"><circle cx="99" cy="102" r="27"/><circle cx="141" cy="102" r="27"/><ellipse cx="120" cy="138" rx="42" ry="28"/></g>`;
-  const eyes =
-    expr === 'fierce'
-      ? `<ellipse cx="101" cy="106" rx="8" ry="10" fill="${RED}"/><ellipse cx="139" cy="106" rx="8" ry="10" fill="${RED}"/>
-         <circle cx="103.5" cy="102" r="2.6" fill="${WHITE}"/><circle cx="141.5" cy="102" r="2.6" fill="${WHITE}"/>
-         <path d="M82,86 L112,96" stroke="${RED}" stroke-width="7" stroke-linecap="round"/><path d="M158,86 L128,96" stroke="${RED}" stroke-width="7" stroke-linecap="round"/>`
-      : `<path d="M90,108 Q101,94 112,108" fill="none" stroke="${RED}" stroke-width="6.5" stroke-linecap="round"/><path d="M128,108 Q139,94 150,108" fill="none" stroke="${RED}" stroke-width="6.5" stroke-linecap="round"/>`;
-  const face = `<circle cx="114" cy="128" r="3.4" fill="${RED}"/><circle cx="126" cy="128" r="3.4" fill="${RED}"/>
-    <path d="M98,142 Q120,164 142,142" fill="none" stroke="${RED}" stroke-width="6" stroke-linecap="round"/>`;
-  return `<g class="scimmia">${body}${belly}${ears}${head}${tuft}${mask}${eyes}${face}${arm}</g>`;
 }
 
-/* ---------- oggetti ---------- */
-function fork(x: number, y: number, angle: number, scale = 1): string {
-  return `<g transform="translate(${x} ${y}) rotate(${angle}) scale(${scale})">
-    <rect x="-4" y="0" width="8" height="62" rx="4" fill="${INK}"/>
-    <path d="M-13,-34 L-13,-6 C-13,6 13,6 13,-6 L13,-34" fill="none" stroke="${INK}" stroke-width="5.5" stroke-linecap="round"/>
-    <path d="M-4.3,-34 L-4.3,-2 M4.3,-34 L4.3,-2" stroke="${INK}" stroke-width="5.5" stroke-linecap="round"/>
-  </g>`;
+/** Piatto visto di tre quarti, con contenuto. */
+function plate(cx: number, cy: number, rx: number, lw: number, content: string) {
+  const ry = rx * 0.36;
+  return (
+    `<ellipse cx="${n(cx)}" cy="${n(cy)}" rx="${n(rx + lw * 2)}" ry="${n(ry + lw * 2)}" fill="${WHITE}"/>` +
+    `<ellipse cx="${n(cx)}" cy="${n(cy)}" rx="${n(rx)}" ry="${n(ry)}" fill="${WHITE}" ${line(lw)}/>` +
+    `<ellipse cx="${n(cx)}" cy="${n(cy - ry * 0.08)}" rx="${n(rx * 0.68)}" ry="${n(ry * 0.6)}" fill="none" ${line(lw * 0.55)}/>` +
+    content
+  );
 }
-
-function pan(cx: number, cy: number, w: number): string {
-  const h = w * 0.3;
-  const rnd = mulberry(11);
-  const strands: string[] = [];
-  for (let i = 0; i < 16; i++) {
-    const x0 = cx - w * 0.36 + rnd() * w * 0.2;
-    const x3 = cx + w * 0.16 + rnd() * w * 0.2;
-    const y0 = cy - h * 0.05 + rnd() * h * 0.3;
-    const lift = h * (0.5 + rnd() * 0.7);
-    const d = `M${f(x0)},${f(y0)} C${f(x0 + w * 0.12)},${f(y0 - lift)} ${f(x3 - w * 0.12)},${f(y0 - lift * 0.9)} ${f(x3)},${f(y0 + rnd() * 8)}`;
-    strands.push(d);
+/** Nido di spaghetti nello stile della padella approvata: base chiara, fasce medie, contorni arancio. */
+let clipSeq = 0;
+function spaghetti(cx: number, cy: number, w: number, lw: number) {
+  const h = w * 0.34;
+  const id = `n${++clipSeq}`;
+  // sagoma: base appena curva, sopra cinque gobbe di spaghetti arrotolati
+  const bumps = [-0.5, -0.3, -0.1, 0.12, 0.32, 0.5];
+  const heights = [0.35, 0.8, 1, 0.9, 0.62, 0.3];
+  let top = `M${n(cx + bumps[0]! * w)} ${n(cy - heights[0]! * h)}`;
+  for (let i = 1; i < bumps.length; i++) {
+    const xa = cx + bumps[i - 1]! * w, xb = cx + bumps[i]! * w;
+    const ya = cy - heights[i - 1]! * h, yb = cy - heights[i]! * h;
+    top += `Q${n((xa + xb) / 2)} ${n(Math.min(ya, yb) - h * 0.28)} ${n(xb)} ${n(yb)}`;
   }
-  const mound = `M${f(cx - w * 0.4)},${f(cy)} C${f(cx - w * 0.3)},${f(cy - h * 1.1)} ${f(cx + w * 0.3)},${f(cy - h * 1.1)} ${f(cx + w * 0.4)},${f(cy)} Z`;
-  return `<g class="pan">
-    <path d="M${f(cx + w * 0.47)},${f(cy + h * 0.05)} L${f(cx + w * 0.72)},${f(cy - h * 0.22)}" stroke="${INK}" stroke-width="${f(w * 0.06)}" stroke-linecap="round"/>
-    <path d="${mound}" fill="${PASTA}" stroke="${PASTA_DARK}" stroke-width="3"/>
-    <path d="${strands.join(' ')}" fill="none" stroke="${PASTA_DARK}" stroke-width="7" stroke-linecap="round"/>
-    <path d="${strands.join(' ')}" fill="none" stroke="${PASTA}" stroke-width="4" stroke-linecap="round"/>
-    <path d="M${f(cx - w / 2)},${f(cy)} C${f(cx - w * 0.46)},${f(cy + h * 1.25)} ${f(cx + w * 0.46)},${f(cy + h * 1.25)} ${f(cx + w / 2)},${f(cy)} Z" fill="${INK}"/>
-    <ellipse cx="${cx}" cy="${cy}" rx="${f(w / 2)}" ry="${f(h * 0.22)}" fill="none" stroke="${INK}" stroke-width="7"/>
-    <path d="M${f(cx - w * 0.4)},${f(cy + h * 0.35)} C${f(cx - w * 0.2)},${f(cy + h * 0.6)} ${f(cx + w * 0.2)},${f(cy + h * 0.6)} ${f(cx + w * 0.4)},${f(cy + h * 0.35)}" fill="none" stroke="#3a3a3a" stroke-width="3" stroke-linecap="round"/>
-  </g>`;
+  const mound = `${top}Q${n(cx + w * 0.52)} ${n(cy)} ${n(cx + w * 0.4)} ${n(cy + h * 0.1)}Q${n(cx)} ${n(cy + h * 0.22)} ${n(cx - w * 0.4)} ${n(cy + h * 0.1)}Q${n(cx - w * 0.52)} ${n(cy)} ${n(cx - w / 2)} ${n(cy - heights[0]! * h)}Z`;
+  let swirls = '';
+  const arcs: Array<[number, number, number, number, number]> = [
+    // dx, dy (frazioni), rx, ry (frazioni di w), rotazione
+    [-0.18, -0.45, 0.2, 0.08, -12], [0.12, -0.6, 0.22, 0.09, 8], [0.02, -0.25, 0.3, 0.1, -4], [-0.28, -0.15, 0.16, 0.06, 15], [0.3, -0.22, 0.15, 0.07, -18],
+  ];
+  for (const [dx, dy, rx, ry, a] of arcs) {
+    const x = cx + dx * w, y = cy + dy * h * 1.6;
+    swirls += `<ellipse cx="${n(x)}" cy="${n(y)}" rx="${n(rx * w)}" ry="${n(ry * w)}" transform="rotate(${a} ${n(x)} ${n(y)})" fill="none" stroke="${P2}" stroke-width="${n(lw * 1.5)}"/>`;
+    swirls += `<path d="M${n(x - rx * w * 0.9)} ${n(y + ry * w * 0.3)}A${n(rx * w)} ${n(ry * w)} ${a} 0 0 ${n(x + rx * w * 0.7)} ${n(y + ry * w * 0.6)}" transform="rotate(${a} ${n(x)} ${n(y)})" fill="none" stroke="${P3}" stroke-width="${n(lw * 0.55)}" stroke-linecap="round"/>`;
+  }
+  // fili lunghi: archi sottili che attraversano il nido
+  for (let i = 0; i < 6; i++) {
+    const y = cy - h * (0.1 + i * 0.17);
+    const k = 0.5 - i * 0.05;
+    const dir = i % 2 ? 1 : -1;
+    swirls += `<path d="M${n(cx - w * k)} ${n(y + h * 0.1)}Q${n(cx + dir * w * 0.1)} ${n(y - h * 0.32)} ${n(cx + w * k)} ${n(y + h * 0.04)}" fill="none" stroke="${P3}" stroke-width="${n(lw * 0.5)}" stroke-linecap="round"/>`;
+  }
+  return (
+    `<clipPath id="${id}"><path d="${mound}"/></clipPath>` +
+    `<path d="${mound}" fill="${P1}"/>` +
+    `<g clip-path="url(#${id})">${swirls}</g>` +
+    `<path d="${mound}" fill="none" stroke="${P3}" stroke-width="${n(lw * 0.75)}" stroke-linejoin="round"/>`
+  );
 }
-
-const steam = (x: number, y: number) =>
-  `<g fill="none" stroke="${RED}" stroke-width="6" stroke-linecap="round">
-    <path d="M${x},${y} c-18,-22 18,-36 0,-62 c-12,-18 10,-30 6,-46"/>
-    <path d="M${x + 34},${y + 4} c-14,-18 16,-30 2,-52"/>
-  </g>`;
-const spark = (x: number, y: number) =>
-  `<g stroke="${RED}" stroke-width="6" stroke-linecap="round"><path d="M${x},${y} l0,-26"/><path d="M${x - 26},${y + 6} l-12,-18"/><path d="M${x + 26},${y + 6} l12,-18"/></g>`;
-
-/* ---------- composizioni ---------- */
-const svg = (vb: string, body: string, title: string) =>
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" role="img" aria-label="${title}"><title>${title}</title>${body}</svg>\n`;
-
-function mulberry(seed: number) {
-  let a = seed;
-  return () => {
-    a |= 0;
-    a = (a + 0x6d2b79f5) | 0;
-    let t = Math.imul(a ^ (a >>> 15), 1 | a);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+/** La prima pastata: pasta corta nella crema di peperoni, speck croccante, burrata al centro. */
+function primaPastata(cx: number, cy: number, w: number, lw: number) {
+  const h = w * 0.34;
+  let out = `<path d="M${n(cx - w / 2)} ${n(cy)}C${n(cx - w * 0.44)} ${n(cy - h)} ${n(cx + w * 0.44)} ${n(cy - h)} ${n(cx + w / 2)} ${n(cy)}Z" fill="${P3}" stroke="#D9731A" stroke-width="${n(lw * 0.5)}"/>`;
+  // mezze maniche: tubetti corti
+  const tubes: Array<[number, number, number]> = [
+    [-0.3, -0.25, -20], [-0.12, -0.45, 15], [0.1, -0.3, -10], [0.28, -0.22, 25], [-0.22, -0.6, 40], [0.18, -0.62, -35], [0, -0.12, 5],
+  ];
+  for (const [dx, dy, a] of tubes) {
+    const x = cx + dx * w, y = cy + dy * h * 1.2;
+    out += `<g transform="translate(${n(x)} ${n(y)}) rotate(${a})"><rect x="${n(-w * 0.07)}" y="${n(-w * 0.03)}" width="${n(w * 0.14)}" height="${n(w * 0.06)}" rx="${n(w * 0.02)}" fill="${P2}" stroke="#D9731A" stroke-width="${n(lw * 0.4)}"/><ellipse cx="${n(w * 0.07)}" cy="0" rx="${n(w * 0.012)}" ry="${n(w * 0.026)}" fill="#D9731A"/></g>`;
+  }
+  // speck croccante: schegge rosse
+  const shards: Array<[number, number, number]> = [[-0.36, -0.38, 10], [0.33, -0.42, -25], [-0.05, -0.78, 30], [0.2, -0.12, 60], [-0.2, -0.05, -40]];
+  for (const [dx, dy, a] of shards) {
+    const x = cx + dx * w, y = cy + dy * h;
+    const s = w * 0.05;
+    out += `<path transform="translate(${n(x)} ${n(y)}) rotate(${a})" d="M${n(-s)} 0L${n(-s * 0.2)} ${n(-s * 0.7)}L${n(s)} ${n(-s * 0.2)}L${n(s * 0.3)} ${n(s * 0.6)}Z" fill="${RED}" stroke="${RED}" stroke-width="${n(lw * 0.3)}" stroke-linejoin="round"/>`;
+  }
+  // burrata
+  const br = w * 0.15;
+  out += `<path d="M${n(cx - br)} ${n(cy - h * 0.55)}c0 ${n(-br * 1.1)} ${n(br * 2)} ${n(-br * 1.1)} ${n(br * 2)} 0c0 ${n(br * 0.7)} ${n(-br * 2)} ${n(br * 0.7)} ${n(-br * 2)} 0z" fill="${WHITE}" ${line(lw * 0.8)}/>`;
+  out += `<path d="M${n(cx - br * 0.35)} ${n(cy - h * 0.55 - br * 0.55)}q${n(br * 0.4)} ${n(-br * 0.3)} ${n(br * 0.8)} 0" fill="none" ${line(lw * 0.5)}/>`;
+  return out;
+}
+/** Vapore: tre onde rosse. */
+function steam(cx: number, cy: number, h: number, lw: number) {
+  return [-1, 0, 1]
+    .map((i) => {
+      const x = cx + i * h * 0.32;
+      const y = cy - (i === 0 ? h * 0.12 : 0);
+      return `<path d="M${n(x)} ${n(y)}c${n(-h * 0.14)} ${n(-h * 0.18)} ${n(h * 0.14)} ${n(-h * 0.3)} 0 ${n(-h * 0.5)}s${n(h * 0.14)} ${n(-h * 0.3)} 0 ${n(-h * 0.5)}" fill="none" ${line(lw * 0.8)}/>`;
+    })
+    .join('');
+}
+/** Padella nera vista di tre quarti, come nella composizione approvata. */
+function pan(cx: number, cy: number, w: number, lw: number, handle: 1 | -1 = 1, inside = '') {
+  const ry = w * 0.12;
+  const body = `M${n(cx - w / 2)} ${n(cy)}C${n(cx - w * 0.47)} ${n(cy + w * 0.32)} ${n(cx + w * 0.47)} ${n(cy + w * 0.32)} ${n(cx + w / 2)} ${n(cy)}Z`;
+  const hx = cx + handle * w * 0.48;
+  return (
+    `<path d="M${n(hx)} ${n(cy + ry * 0.2)}L${n(hx + handle * w * 0.34)} ${n(cy - ry * 0.9)}" stroke="${WHITE}" stroke-width="${n(w * 0.1)}" stroke-linecap="round"/>` +
+    `<path d="M${n(hx)} ${n(cy + ry * 0.2)}L${n(hx + handle * w * 0.34)} ${n(cy - ry * 0.9)}" stroke="${INK}" stroke-width="${n(w * 0.055)}" stroke-linecap="round"/>` +
+    `<path d="${body}" fill="${WHITE}" stroke="${WHITE}" stroke-width="${n(lw * 3)}" stroke-linejoin="round"/>` +
+    `<ellipse cx="${n(cx)}" cy="${n(cy)}" rx="${n(w / 2 + lw * 1.4)}" ry="${n(ry + lw * 1.4)}" fill="${WHITE}"/>` +
+    `<path d="${body}" fill="${INK}"/>` +
+    `<ellipse cx="${n(cx)}" cy="${n(cy)}" rx="${n(w / 2)}" ry="${n(ry)}" fill="${INK}"/>` +
+    `<ellipse cx="${n(cx)}" cy="${n(cy + ry * 0.1)}" rx="${n(w / 2 - lw * 1.6)}" ry="${n(ry - lw * 1.1)}" fill="#3a3836"/>` +
+    inside +
+    `<path d="M${n(cx - w * 0.36)} ${n(cy + w * 0.17)}C${n(cx - w * 0.15)} ${n(cy + w * 0.23)} ${n(cx + w * 0.15)} ${n(cy + w * 0.23)} ${n(cx + w * 0.36)} ${n(cy + w * 0.17)}" fill="none" stroke="#4a4744" stroke-width="${n(lw * 0.6)}" stroke-linecap="round"/>`
+  );
+}
+/** Dado bianco a spigoli morbidi, ruotato, con i punti rossi. */
+function die(cx: number, cy: number, s: number, rot: number, lw: number, face: 3 | 5 | 2 | 4 = 3) {
+  const h = s / 2;
+  const pips: Record<number, Array<[number, number]>> = {
+    2: [[-0.5, -0.5], [0.5, 0.5]],
+    3: [[-0.5, -0.5], [0, 0], [0.5, 0.5]],
+    4: [[-0.5, -0.5], [0.5, -0.5], [-0.5, 0.5], [0.5, 0.5]],
+    5: [[-0.5, -0.5], [0.5, -0.5], [0, 0], [-0.5, 0.5], [0.5, 0.5]],
   };
+  const dots = pips[face]!.map(([x, y]) => `<circle cx="${n(x * h * 0.95)}" cy="${n(y * h * 0.95)}" r="${n(s * 0.09)}" fill="${RED}"/>`).join('');
+  return (
+    `<g transform="translate(${n(cx)} ${n(cy)}) rotate(${rot})">` +
+    `<rect x="${n(-h - lw * 2)}" y="${n(-h - lw * 2)}" width="${n(s + lw * 4)}" height="${n(s + lw * 4)}" rx="${n(s * 0.26)}" fill="${WHITE}"/>` +
+    `<rect x="${n(-h)}" y="${n(-h)}" width="${n(s)}" height="${n(s)}" rx="${n(s * 0.2)}" fill="${WHITE}" ${line(lw)}/>` +
+    dots +
+    `</g>`
+  );
+}
+/** Cuore rosso pieno con alone bianco. */
+function heart(cx: number, cy: number, s: number, lw: number, rot = 0) {
+  const d = `M0 ${n(s * 0.35)}C${n(-s * 0.9)} ${n(-s * 0.2)} ${n(-s * 0.45)} ${n(-s * 0.85)} 0 ${n(-s * 0.4)}C${n(s * 0.45)} ${n(-s * 0.85)} ${n(s * 0.9)} ${n(-s * 0.2)} 0 ${n(s * 0.35)}Z`;
+  return (
+    `<g transform="translate(${n(cx)} ${n(cy)}) rotate(${rot})">` +
+    `<path d="${d}" fill="${WHITE}" stroke="${WHITE}" stroke-width="${n(lw * 3.4)}" stroke-linejoin="round"/>` +
+    `<path d="${d}" fill="${RED}" stroke="${RED}" stroke-width="${n(lw)}" stroke-linejoin="round"/>` +
+    `<path d="M${n(-s * 0.36)} ${n(-s * 0.36)}q${n(s * 0.08)} ${n(-s * 0.14)} ${n(s * 0.2)} ${n(-s * 0.1)}" fill="none" stroke="${WHITE}" stroke-width="${n(lw * 0.7)}" stroke-linecap="round"/>` +
+    `</g>`
+  );
+}
+/** Macchina fotografica compatta, nera, con l'obiettivo bianco e rosso. */
+function camera(cx: number, cy: number, w: number, lw: number, rot = 0) {
+  const h = w * 0.66;
+  return (
+    `<g transform="translate(${n(cx)} ${n(cy)}) rotate(${rot})">` +
+    `<rect x="${n(-w / 2 - lw * 2)}" y="${n(-h / 2 - lw * 2 - h * 0.18)}" width="${n(w + lw * 4)}" height="${n(h + lw * 4 + h * 0.18)}" rx="${n(w * 0.2)}" fill="${WHITE}"/>` +
+    `<rect x="${n(-w * 0.2)}" y="${n(-h / 2 - h * 0.18)}" width="${n(w * 0.34)}" height="${n(h * 0.3)}" rx="${n(w * 0.05)}" fill="${INK}"/>` +
+    `<rect x="${n(-w / 2)}" y="${n(-h / 2)}" width="${n(w)}" height="${n(h)}" rx="${n(w * 0.14)}" fill="${INK}"/>` +
+    `<circle cx="0" cy="${n(h * 0.04)}" r="${n(h * 0.36)}" fill="${WHITE}"/>` +
+    `<circle cx="0" cy="${n(h * 0.04)}" r="${n(h * 0.26)}" fill="${WHITE}" ${line(lw)}/>` +
+    `<circle cx="0" cy="${n(h * 0.04)}" r="${n(h * 0.1)}" fill="${RED}"/>` +
+    `<circle cx="${n(w * 0.33)}" cy="${n(-h * 0.26)}" r="${n(w * 0.05)}" fill="${RED}"/>` +
+    `</g>`
+  );
+}
+/** Lista della spesa: foglio bianco con righe e spunte rosse. */
+function list(cx: number, cy: number, w: number, lw: number, rot = 0) {
+  const h = w * 1.3;
+  let rows = '';
+  for (let i = 0; i < 4; i++) {
+    const y = -h / 2 + h * 0.2 + i * h * 0.2;
+    const done = i < 2;
+    rows += done
+      ? `<path d="M${n(-w * 0.32)} ${n(y)}l${n(w * 0.07)} ${n(w * 0.07)} ${n(w * 0.12)} ${n(-w * 0.14)}" fill="none" ${line(lw * 0.7)}/>`
+      : `<rect x="${n(-w * 0.33)}" y="${n(y - w * 0.06)}" width="${n(w * 0.12)}" height="${n(w * 0.12)}" rx="${n(w * 0.02)}" fill="none" ${line(lw * 0.55)}/>`;
+    rows += `<path d="M${n(-w * 0.1)} ${n(y)}H${n(w * (0.3 - (i % 2) * 0.08))}" fill="none" ${line(lw * 0.6)}/>`;
+  }
+  return (
+    `<g transform="translate(${n(cx)} ${n(cy)}) rotate(${rot})">` +
+    `<rect x="${n(-w / 2 - lw * 2)}" y="${n(-h / 2 - lw * 2)}" width="${n(w + lw * 4)}" height="${n(h + lw * 4)}" rx="${n(w * 0.1)}" fill="${WHITE}"/>` +
+    `<path d="M${n(-w / 2)} ${n(-h / 2)}H${n(w / 2)}V${n(h / 2 - w * 0.08)}l${n(-w * 0.12)} ${n(w * 0.08)} ${n(-w * 0.12)} ${n(-w * 0.08)} ${n(-w * 0.13)} ${n(w * 0.08)} ${n(-w * 0.13)} ${n(-w * 0.08)} ${n(-w * 0.12)} ${n(w * 0.08)} ${n(-w * 0.13)} ${n(-w * 0.08)}Z" fill="${WHITE}" ${line(lw)}/>` +
+    rows +
+    `</g>`
+  );
+}
+/** Punto interrogativo disegnato con lo stesso tratto. */
+function question(cx: number, cy: number, s: number, lw: number, rot = 0) {
+  return (
+    `<g transform="translate(${n(cx)} ${n(cy)}) rotate(${rot})">` +
+    `<path d="M${n(-s * 0.3)} ${n(-s * 0.3)}c0 ${n(-s * 0.4)} ${n(s * 0.62)} ${n(-s * 0.44)} ${n(s * 0.62)} ${n(-s * 0.02)}c0 ${n(s * 0.26)} ${n(-s * 0.3)} ${n(s * 0.26)} ${n(-s * 0.3)} ${n(s * 0.5)}" fill="none" stroke="${WHITE}" stroke-width="${n(lw * 3.2)}" stroke-linecap="round" stroke-linejoin="round"/>` +
+    `<path d="M${n(-s * 0.3)} ${n(-s * 0.3)}c0 ${n(-s * 0.4)} ${n(s * 0.62)} ${n(-s * 0.44)} ${n(s * 0.62)} ${n(-s * 0.02)}c0 ${n(s * 0.26)} ${n(-s * 0.3)} ${n(s * 0.26)} ${n(-s * 0.3)} ${n(s * 0.5)}" fill="none" ${line(lw * 1.3)}/>` +
+    `<circle cx="${n(s * 0.01)}" cy="${n(s * 0.48)}" r="${n(lw * 1.25)}" fill="${RED}" stroke="${WHITE}" stroke-width="${n(lw)}"/>` +
+    `</g>`
+  );
+}
+/** Coriandoli: trattini rossi e gialli. */
+function confetti(seed: number, x0: number, y0: number, w: number, h: number, lw: number, count = 14) {
+  let s = seed;
+  const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+  let out = '';
+  for (let i = 0; i < count; i++) {
+    const x = x0 + rnd() * w, y = y0 + rnd() * h, a = rnd() * 180, len = lw * (2 + rnd() * 2);
+    const c = i % 3 === 0 ? P2 : RED;
+    out += `<path transform="translate(${n(x)} ${n(y)}) rotate(${n(a)})" d="M${n(-len / 2)} 0H${n(len / 2)}" stroke="${c}" stroke-width="${n(lw)}" stroke-linecap="round"/>`;
+  }
+  return out;
+}
+/** Il tavolo: una fascia rossa come il colpo del marchio, con il filo bianco; copre la parte bassa dei personaggi. */
+function table(x: number, y: number, w: number, h: number, lw: number) {
+  return (
+    `<path d="M${n(x)} ${n(y - lw * 1.6)}H${n(x + w)}V${n(y + h)}H${n(x)}Z" fill="${WHITE}"/>` +
+    `<path d="M${n(x)} ${n(y)}H${n(x + w)}V${n(y + h)}H${n(x)}Z" fill="${RED}"/>` +
+    `<path d="M${n(x)} ${n(y + lw * 2.2)}H${n(x + w)}" stroke="${WHITE}" stroke-width="${n(lw * 0.6)}"/>`
+  );
 }
 
-const files: Record<string, string> = {
-  'seppia.svg': svg('-24 0 288 330', seppia('calm'), 'La seppia'),
-  'seppia-cheer.svg': svg('-24 0 288 330', seppia('cheer', 'happy'), 'La seppia che festeggia'),
-  'scimmia.svg': svg('0 20 240 290', scimmia('calm'), 'La scimmietta'),
-  'scimmia-cheer.svg': svg('0 20 240 290', scimmia('cheer', 'happy'), 'La scimmietta che festeggia'),
-  // scena principale: seppia a sinistra, scimmietta a destra, padella al centro
-  'cucinano.svg': svg(
-    '0 0 640 470',
-    `<g transform="translate(40 30)">${seppia('cook')}</g>
-     <g transform="translate(390 60)">${scimmia('cook')}</g>
-     ${steam(300, 236)}${spark(312, 84)}
-     ${fork(320, 336, 135, 1)}${fork(374, 340, 225, 1)}
-     ${pan(318, 362, 300)}
-     <g transform="translate(390 60)"><circle cx="28" cy="236" r="14" fill="${RED}" stroke="${WHITE}" stroke-width="5" paint-order="stroke"/></g>`,
-    'La seppia e la scimmietta cucinano insieme',
-  ),
-  'head.svg': svg('0 14 240 240', seppia('calm'), 'PASTATA?!'),
-};
+/* ---------- pose ---------- */
+type Pose = { file: string; w: number; h: number; body: string; label: string };
+const svg = (p: Pose) =>
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n(p.w)} ${n(p.h)}">${p.body}</svg>\n`;
 
-for (const [name, content] of Object.entries(files)) writeFileSync(join(OUT, name), content);
-console.log('mascotte:', Object.keys(files).join(', '));
+// Scale di lavoro: la seppia singola è alta 157.5 e ha il tratto di ~3.8; le parti della coppia hanno il tratto di ~4.6.
+const LWS = 3.8;
+const LWD = 4.6;
+
+const poses: Pose[] = [];
+
+// 01 — La coppia principale (home). Composizione approvata, invariata.
+poses.push({ file: '01-cucinano', w: DUO.w, h: DUO.h, body: DUO.inner, label: 'La seppia e la scimmietta cucinano insieme una padella di spaghetti' });
+
+// 01b — La stessa scena per la home, con le fasce rosse che escono dai bordi (niente tagli netti sullo schermo).
+poses.push({ file: '01-cucinano-hero', w: DUO_HERO.w, h: DUO_HERO.h, body: DUO_HERO.inner, label: 'La seppia e la scimmietta cucinano insieme una padella di spaghetti' });
+
+// 02 — Seppia, posa iconica (logo, profilo, favicon, icona).
+poses.push({ file: '02-seppia', w: SEPPIA.w, h: SEPPIA.h, body: SEPPIA.inner, label: 'La seppia con la bandana' });
+
+// 03 — Scimmietta, con la sua forchetta.
+poses.push({ file: '03-scimmia', w: SCIMMIA.w, h: SCIMMIA.h, body: SCIMMIA.inner, label: 'La scimmietta con la forchetta' });
+
+// 04 — Estrazione: la scimmietta lancia il dado.
+{
+  const w = 360, h = 300;
+  const s = 0.95, x = 40, y = h - SCIMMIA_MANO.h * s;
+  const body =
+    put(SCIMMIA_MANO, x, y, s) +
+    die(68, 66, 54, -18, LWD, 5) +
+    burst(68, 66, 66, LWD * 0.9, -30) +
+    `<path d="M58 140c-6-18 0-36 10-44" fill="none" ${line(LWD * 0.7)} stroke-dasharray="2 9"/>`;
+  poses.push({ file: '04-estrai', w, h, body, label: 'La scimmietta lancia un dado' });
+}
+
+// 05 — Seppia chef: presenta un piatto di spaghetti appena fatto.
+{
+  const w = 262, h = 196;
+  const body =
+    put(SEPPIA, 0, h - SEPPIA.h - 4, 1) +
+    plate(190, 166, 60, LWS, spaghetti(190, 166, 92, LWS)) +
+    steam(214, 112, 44, LWS);
+  poses.push({ file: '05-chef', w, h, body, label: 'La seppia presenta un piatto di spaghetti' });
+}
+
+// 06 — Scimmietta affamata: forchetta in mano, aspetta il piatto.
+{
+  const w = 330, h = 300;
+  const s = 0.95;
+  const body =
+    put(SCIMMIA, 20, 8, s) +
+    plate(186, 268, 118, LWD, spaghetti(186, 272, 180, LWD)) +
+    burst(262, 52, 44, LWD * 0.9, 20);
+  poses.push({ file: '06-affamata', w, h, body, label: 'La scimmietta aspetta il piatto con la forchetta in mano' });
+}
+
+// 07 — Il ricordo della prima pastata: a tavola, un piatto in due.
+{
+  const sS = 0.78, sM = 0.78;
+  const w = 600, h = 300;
+  const sx = 0, sy = 28;
+  const mx = 340, my = 40;
+  const ty = 248;
+  const body =
+    put(SEPPIA_DUO_MANO, sx, sy, sS) +
+    put(SCIMMIA_MANO, mx, my, sM) +
+    table(0, ty, w, h - ty, LWD) +
+    plate(300, ty + 6, 104, LWD, primaPastata(300, ty + 8, 160, LWD)) +
+    steam(300, ty - 52, 40, LWD);
+  poses.push({ file: '07-ricordo', w, h, body, label: 'La seppia e la scimmietta a tavola con la prima pastata' });
+}
+
+// 08 — Diario: la seppia scatta una foto.
+{
+  const w = 220, h = 190;
+  const body = put(SEPPIA, 4, h - SEPPIA.h - 2, 1) + camera(150, 140, 72, LWS, -8) + burst(196, 104, 30, LWS * 0.9, 35);
+  poses.push({ file: '08-diario', w, h, body, label: 'La seppia scatta una foto per il diario' });
+}
+
+// 09 — Lista della spesa: la scimmietta controlla la lista.
+{
+  const w = 320, h = 300;
+  const s = 0.95;
+  const body = put(SCIMMIA_MANO, 36, h - SCIMMIA_MANO.h * s, s) + list(76, 214, 78, LWD, -12);
+  poses.push({ file: '09-spesa', w, h, body, label: 'La scimmietta con la lista della spesa' });
+}
+
+// 10 — Pastata riuscita: tutti e due, coriandoli e piatto finito.
+{
+  const w = 600, h = 300;
+  const body =
+    confetti(11, 30, 4, 540, 110, LWD * 1.1, 24) +
+    put(SEPPIA_DUO, 0, 30, 0.78) +
+    put(SCIMMIA, 350, 42, 0.78) +
+    plate(300, 262, 118, LWD, spaghetti(300, 266, 180, LWD)) +
+    burst(300, 150, 60, LWD);
+  poses.push({ file: '10-riuscita', w, h, body, label: 'La seppia e la scimmietta festeggiano una pastata riuscita' });
+}
+
+// 11 — Preferiti: la seppia stringe un cuore.
+{
+  const w = 210, h = 180;
+  const body = put(SEPPIA, 4, h - SEPPIA.h - 2, 1) + heart(150, 128, 52, LWS, 12);
+  poses.push({ file: '11-preferiti', w, h, body, label: 'La seppia con un cuore' });
+}
+
+// 12 — Vuoto / errore: la scimmietta davanti a una padella vuota.
+{
+  const w = 340, h = 300;
+  const s = 0.95;
+  const body =
+    put(SCIMMIA_MANO, 16, 6, s) +
+    pan(210, 252, 190, LWD, 1) +
+    question(268, 70, 54, LWD, 12) +
+    question(306, 118, 34, LWD, -10);
+  poses.push({ file: '12-vuoto', w, h, body, label: 'La scimmietta guarda una padella vuota' });
+}
+
+// Testa della seppia, ritagliata stretta: favicon e icone molto piccole.
+{
+  const cut = { x: 8, y: 6, w: 150, h: 112 };
+  poses.push({
+    file: 'seppia-testa',
+    w: cut.w,
+    h: cut.h,
+    body: `<g transform="translate(${-cut.x} ${-cut.y})">${SEPPIA.inner}</g>`,
+    label: 'La testa della seppia',
+  });
+}
+
+/* ---------- la prima pastata e i suoi ingredienti (illustrazioni, non foto) ---------- */
+{
+  const w = 320, h = 200;
+  poses.push({
+    file: 'prima-pastata',
+    w,
+    h,
+    body: plate(160, 136, 138, 4.4, primaPastata(160, 140, 214, 4.4)) + steam(160, 66, 50, 4.4),
+    label: 'Illustrazione della prima pastata: crema di peperoni, speck croccante e burrata',
+  });
+}
+{
+  const lw = 3.6;
+  // peperone: corpo rosso a tre lobi, picciolo nero, riflesso bianco
+  const pep =
+    `<path d="M22 26c-8 4-10 16-8 28 2 9 6 16 12 16 4 0 6-3 8-4 2 2 4 4 8 4s6-2 8-4c2 1 4 4 8 4 6 0 10-7 12-16 2-12 0-24-8-28-6-3-12 0-16 2-4-2-10-5-16-2z" fill="${WHITE}" stroke="${WHITE}" stroke-width="${lw * 3}" stroke-linejoin="round"/>` +
+    `<path d="M22 26c-8 4-10 16-8 28 2 9 6 16 12 16 4 0 6-3 8-4 2 2 4 4 8 4s6-2 8-4c2 1 4 4 8 4 6 0 10-7 12-16 2-12 0-24-8-28-6-3-12 0-16 2-4-2-10-5-16-2z" fill="${RED}" stroke="${RED}" stroke-width="${lw}" stroke-linejoin="round"/>` +
+    `<path d="M31 27c3-4 15-4 18 0" fill="none" stroke="${INK}" stroke-width="${lw * 1.3}" stroke-linecap="round"/>` +
+    `<path d="M40 25c0-7 2-11 7-13" fill="none" stroke="${INK}" stroke-width="${lw * 1.4}" stroke-linecap="round"/>` +
+    `<path d="M21 36c-2 6-2 13 1 19" fill="none" stroke="${WHITE}" stroke-width="${lw * 0.9}" stroke-linecap="round"/>`;
+  poses.push({ file: 'ingrediente-peperone', w: 80, h: 80, body: pep, label: 'Peperone' });
+  // speck: fetta ondulata rossa con le venature bianche
+  const speckD = 'M12 30c10-8 18 4 28-4s18 2 28-4l2 26c-10 6-18-4-28 4s-18-4-28 4z';
+  const speck =
+    `<path d="${speckD}" fill="${WHITE}" stroke="${WHITE}" stroke-width="${lw * 3}" stroke-linejoin="round"/>` +
+    `<path d="${speckD}" fill="${RED}" stroke="${RED}" stroke-width="${lw}" stroke-linejoin="round"/>` +
+    `<path d="M16 40c9-6 16 3 25-3s16 1 25-4" fill="none" stroke="${WHITE}" stroke-width="${lw * 0.8}" stroke-linecap="round"/>` +
+    `<path d="M18 50c8-5 14 2 22-2" fill="none" stroke="${WHITE}" stroke-width="${lw * 0.6}" stroke-linecap="round"/>`;
+  poses.push({ file: 'ingrediente-speck', w: 80, h: 80, body: speck, label: 'Speck croccante' });
+  // burrata: sfera bianca con il nodo in cima
+  const bur =
+    `<path d="M40 22c16 0 26 12 26 26S54 70 40 70 14 62 14 48s10-26 26-26z" fill="${WHITE}" ${line(lw)}/>` +
+    `<path d="M33 23c1-7 13-7 14 0" fill="${WHITE}" ${line(lw)}/>` +
+    `<path d="M34 16c3 3 9 3 12 0" fill="none" ${line(lw)}/>` +
+    `<path d="M24 46c2-8 8-13 15-14" fill="none" ${line(lw * 0.6)}/>`;
+  poses.push({ file: 'ingrediente-burrata', w: 80, h: 80, body: bur, label: 'Burrata' });
+}
+
+for (const p of poses) writeFileSync(join(OUT, `${p.file}.svg`), svg(p));
+writeFileSync(
+  join(OUT, 'index.json'),
+  JSON.stringify(
+    poses.map((p) => ({ file: `${p.file}.svg`, width: Math.round(p.w * 10) / 10, height: Math.round(p.h * 10) / 10, label: p.label })),
+    null,
+    2,
+  ) + '\n',
+);
+console.log(`${poses.length} pose in src/assets/mascots/`);

@@ -45,7 +45,7 @@ export function MembersOnly({ children, what = 'il diario' }: { children: ReactN
   if (status === 'member') return <>{children}</>;
   if (status === 'unconfigured')
     return (
-      <EmptyState title="Area privata non ancora attiva" pose="sleep" action={<Link to="/profilo#stato" className="btn btn--ghost">Dettagli</Link>}>
+      <EmptyState title="Area privata non ancora attiva" pose="seppia" action={<Link to="/profilo#stato" className="btn btn--ghost">Dettagli</Link>}>
         <p>Il ricettario funziona già. Per {what} serve collegare il database: è un passaggio di configurazione descritto nella guida di pubblicazione.</p>
       </EmptyState>
     );
@@ -69,7 +69,7 @@ export function MembersOnly({ children, what = 'il diario' }: { children: ReactN
     return (
       <EmptyState
         title="Questo account non è invitato"
-        pose="sleep"
+        pose="seppia"
         action={
           <button type="button" className="btn btn--ghost" onClick={() => void signOut()}>
             Esci
@@ -82,7 +82,7 @@ export function MembersOnly({ children, what = 'il diario' }: { children: ReactN
       </EmptyState>
     );
   return (
-    <EmptyState title={`Per ${what} serve l'accesso`} pose="idle" action={<SignInButton />}>
+    <EmptyState title={`Per ${what} serve l'accesso`} pose="seppia" action={<SignInButton />}>
       <p>Il ricettario è aperto a tutti; le pastate cucinate, le foto e i voti restano privati.</p>
     </EmptyState>
   );

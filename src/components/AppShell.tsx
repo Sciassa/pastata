@@ -113,7 +113,7 @@ export function AppShell() {
         <header className="topbar">
           <div className="topbar__inner">
             <Link to="/" className="topbar__brand" aria-label="PASTATA?! — home">
-              <Mascot pose="mark" size={40} className="topbar__mascot" />
+              <Mascot name="seppia" size={44} priority className="topbar__mascot" />
               <Wordmark height={20} label={false} />
             </Link>
             <nav className="topnav" aria-label="Principale">

@@ -1,0 +1,110 @@
+[
+  {
+    "file": "01-cucinano.svg",
+    "width": 770,
+    "height": 428,
+    "label": "La seppia e la scimmietta cucinano insieme una padella di spaghetti"
+  },
+  {
+    "file": "01-cucinano-hero.svg",
+    "width": 1670,
+    "height": 548,
+    "label": "La seppia e la scimmietta cucinano insieme una padella di spaghetti"
+  },
+  {
+    "file": "02-seppia.svg",
+    "width": 169.8,
+    "height": 157.5,
+    "label": "La seppia con la bandana"
+  },
+  {
+    "file": "03-scimmia.svg",
+    "width": 304.5,
+    "height": 289.2,
+    "label": "La scimmietta con la forchetta"
+  },
+  {
+    "file": "04-estrai.svg",
+    "width": 360,
+    "height": 300,
+    "label": "La scimmietta lancia un dado"
+  },
+  {
+    "file": "05-chef.svg",
+    "width": 262,
+    "height": 196,
+    "label": "La seppia presenta un piatto di spaghetti"
+  },
+  {
+    "file": "06-affamata.svg",
+    "width": 330,
+    "height": 300,
+    "label": "La scimmietta aspetta il piatto con la forchetta in mano"
+  },
+  {
+    "file": "07-ricordo.svg",
+    "width": 600,
+    "height": 300,
+    "label": "La seppia e la scimmietta a tavola con la prima pastata"
+  },
+  {
+    "file": "08-diario.svg",
+    "width": 220,
+    "height": 190,
+    "label": "La seppia scatta una foto per il diario"
+  },
+  {
+    "file": "09-spesa.svg",
+    "width": 320,
+    "height": 300,
+    "label": "La scimmietta con la lista della spesa"
+  },
+  {
+    "file": "10-riuscita.svg",
+    "width": 600,
+    "height": 300,
+    "label": "La seppia e la scimmietta festeggiano una pastata riuscita"
+  },
+  {
+    "file": "11-preferiti.svg",
+    "width": 210,
+    "height": 180,
+    "label": "La seppia con un cuore"
+  },
+  {
+    "file": "12-vuoto.svg",
+    "width": 340,
+    "height": 300,
+    "label": "La scimmietta guarda una padella vuota"
+  },
+  {
+    "file": "seppia-testa.svg",
+    "width": 150,
+    "height": 112,
+    "label": "La testa della seppia"
+  },
+  {
+    "file": "prima-pastata.svg",
+    "width": 320,
+    "height": 200,
+    "label": "Illustrazione della prima pastata: crema di peperoni, speck croccante e burrata"
+  },
+  {
+    "file": "ingrediente-peperone.svg",
+    "width": 80,
+    "height": 80,
+    "label": "Peperone"
+  },
+  {
+    "file": "ingrediente-speck.svg",
+    "width": 80,
+    "height": 80,
+    "label": "Speck croccante"
+  },
+  {
+    "file": "ingrediente-burrata.svg",
+    "width": 80,
+    "height": 80,
+    "label": "Burrata"
+  }
+]
