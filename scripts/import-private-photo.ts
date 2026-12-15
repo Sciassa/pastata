@@ -68,8 +68,9 @@ async function main() {
   }
   if (!ownerId) throw new Error(`Nessun utente con email ${ownerEmail}: fai prima un accesso all'app con quell'account.`);
 
-  let { data: entry, error: e1 } = await sb.from('diary_entries').select('id, diary_photos(id)').eq('number', 1).maybeSingle();
-  if (e1) throw e1;
+  const first = await sb.from('diary_entries').select('id, diary_photos(id)').eq('number', 1).maybeSingle();
+  if (first.error) throw first.error;
+  let entry = first.data;
   if (!entry) {
     const ins = await sb
       .from('diary_entries')
