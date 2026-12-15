@@ -35,7 +35,7 @@ export default function DemoPage() {
   if (!demo)
     return (
       <div className="page wrap">
-        <EmptyState title="Questa non è la versione demo" pose="sleep">
+        <EmptyState title="Questa non è la versione demo" pose="seppia">
           <p>La gestione dei dati di prova esiste solo nella demo.</p>
         </EmptyState>
       </div>
@@ -109,7 +109,7 @@ export default function DemoPage() {
                   <UserRound size={32} strokeWidth={1.8} />
                 </span>
               ) : (
-                <Mascot who={p.id === 'seppia' ? 'seppia' : 'scimmia'} size={64} className="persona__mascot" />
+                <Mascot name={p.id === 'seppia' ? 'seppia' : 'scimmia'} size={64} className="persona__mascot" />
               )}
               <div className="persona__text">
                 <p className="persona__name">

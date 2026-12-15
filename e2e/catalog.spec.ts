@@ -1,11 +1,12 @@
 import { expect, test } from '@playwright/test';
 import { fresh, noHorizontalOverflow, SLUG } from './helpers';
 
-test('homepage: wordmark, numero reale di ricette, ricetta del giorno', async ({ page }) => {
+test('homepage: wordmark, mascotte, link alle ricette, ricetta del giorno', async ({ page }) => {
   await fresh(page);
   await expect(page).toHaveTitle('PASTATA?!');
   await expect(page.getByText('Il ricettario di Seppia')).toBeVisible();
-  await expect(page.getByRole('link', { name: /Tutte le \d{3}/ })).toBeVisible();
+  await expect(page.getByRole('img', { name: /La seppia e la scimmietta cucinano/ })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Tutte', exact: true }).first()).toBeVisible();
   await expect(page.getByText('La pastata di oggi')).toBeVisible();
   await expect(page.getByRole('link', { name: 'Estrai una pastata' })).toBeVisible();
   await noHorizontalOverflow(page);
@@ -120,6 +121,11 @@ test('storia: dal banner della home a /la-nostra-storia, senza foto privata per 
   await page.getByRole('link', { name: /Dove tutto è iniziato/ }).click();
   await expect(page).toHaveURL(/\/la-nostra-storia$/);
   await expect(page.getByRole('heading', { name: 'La nostra storia', level: 1 })).toBeVisible();
+  await expect(page.getByText('Tutto è iniziato con una pasta.')).toBeVisible();
+  await expect(page.getByText('Il resto è ancora da cucinare.')).toBeVisible();
+  for (const ing of ['Crema di peperoni', 'Speck croccante', 'Burrata']) {
+    await expect(page.locator('.trio').getByText(ing)).toBeVisible();
+  }
   await expect(page.getByText('Illustrazione, non la foto vera')).toBeVisible();
   await expect(page.getByText('22.12.2026')).toBeVisible();
   await expect(page.locator('img[src*="pastata-001"], img[src$=".jpg"]')).toHaveCount(0);

@@ -260,7 +260,7 @@ function Cook({ recipe: r }: { recipe: Recipe }) {
 
         {step === total - 1 && (
           <section aria-labelledby="cook-h" className="cook__end">
-            <Mascot pose="idle" size={120} animated />
+            <Mascot name="riuscita" size={260} animated className="cook__end-mascot" />
             <h1 id="cook-h" ref={headingRef} tabIndex={-1} className="cook__heading">
               In tavola.
             </h1>

@@ -15,7 +15,7 @@ import { SkeletonCards, ErrorState } from '@/components/States';
 import { PASTA_LABEL } from '@/domain/labels';
 import { usePageTitle } from '@/lib/usePageTitle';
 import { seeded } from '@/domain/draw';
-import { plateSvg } from '@/visual/plate';
+import primaPastataUrl from '@/assets/mascots/prima-pastata.svg';
 
 /** Ricetta consigliata: scelta dal proprietario, altrimenti una al giorno (stabile per tutta la giornata). */
 function useFeatured(recipes: Recipe[], featuredId: unknown): Recipe | undefined {
@@ -34,7 +34,8 @@ function useFeatured(recipes: Recipe[], featuredId: unknown): Recipe | undefined
  * Illustrazione del banner #001: un piatto di pasta generico, senza condimenti.
  * La ricetta della prima pastata non è nota, quindi l'illustrazione non ne suggerisce una.
  */
-const STORY_ART = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(plateSvg({ id: 'pastata-001-illustrazione', shape: 'spaghetti', sauce: 'olio', hero: [] }));
+/** Illustrazione della prima pastata (crema di peperoni, speck croccante, burrata): disegno, non la foto vera. */
+const STORY_ART = primaPastataUrl;
 
 export default function HomePage() {
   usePageTitle();
@@ -74,8 +75,7 @@ export default function HomePage() {
             </div>
           </div>
           <div className="hero__scene">
-            <Swoosh className="hero__swoosh" />
-            <Mascot who="duo" size={560} className="hero__mascots" title="La seppia e la scimmietta cucinano insieme una padella di spaghetti" />
+            <Mascot name="cucinano-hero" size={1670} priority className="hero__mascots" alt="La seppia e la scimmietta cucinano insieme una padella di spaghetti" />
           </div>
         </div>
       </section>
@@ -83,7 +83,7 @@ export default function HomePage() {
       <section className="wrap home-block" aria-label="La prima pastata">
         <Link to="/la-nostra-storia" className="story-banner">
           <span className="story-banner__art">
-            <img src={STORY_ART} alt="" width={400} height={400} loading="lazy" decoding="async" />
+            <img src={STORY_ART} alt="" width={320} height={200} loading="lazy" decoding="async" />
             <Swoosh variant="banner" className="story-banner__swoosh" />
             <span className="story-banner__tag">Illustrazione</span>
           </span>
@@ -99,7 +99,7 @@ export default function HomePage() {
         <header className="block-head">
           <h2 id="cat-title" className="kicker">Esplora per categoria</h2>
           <Link to="/ricette" className="link-more">
-            Tutte le {recipes.length} <ArrowRight size={16} strokeWidth={2.2} aria-hidden="true" />
+            Tutte <ArrowRight size={16} strokeWidth={2.2} aria-hidden="true" />
           </Link>
         </header>
         <ul className="cat-tiles" role="list">
@@ -187,7 +187,7 @@ export default function HomePage() {
       </section>
 
       <footer className="site-footer wrap">
-        <Mascot who="scimmia" size={44} />
+        <Mascot name="scimmia" size={48} />
         <div>
           <p className="t-small t-faint">
             Edizione 001 · 22.12.2026. Ogni ricetta riporta la sua fonte; testi riscritti, illustrazioni originali.

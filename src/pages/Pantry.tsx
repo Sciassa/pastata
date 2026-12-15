@@ -67,7 +67,7 @@ export default function Pantry() {
       {!ready ? (
         <SkeletonCards n={3} />
       ) : have.length === 0 ? null : results.length === 0 ? (
-        <EmptyState title="Niente che li usi" action={<Link to="/estrai" className="btn btn--ink">Estrai a caso</Link>}>
+        <EmptyState title="Niente che li usi" pose="affamata" action={<Link to="/estrai" className="btn btn--ink">Estrai a caso</Link>}>
           <p>Nessuna ricetta del catalogo contiene questi ingredienti. Prova con il nome più semplice (“pomodoro” invece di “passata di pomodoro datterino”).</p>
         </EmptyState>
       ) : (

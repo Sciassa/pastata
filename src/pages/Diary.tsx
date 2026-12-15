@@ -53,7 +53,7 @@ function DiaryList() {
         )}
       </div>
       {entries.length === 0 ? (
-        <EmptyState title="Ancora nessuna pastata registrata">
+        <EmptyState title="Ancora nessuna pastata registrata" pose="diario">
           <p>Quando ne cucinate una, segnatela qui: foto, chi c'era, voti, cosa avete cambiato.</p>
         </EmptyState>
       ) : (

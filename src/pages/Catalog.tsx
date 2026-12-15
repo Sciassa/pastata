@@ -142,9 +142,22 @@ export default function Catalog() {
 
           {!ready ? (
             <SkeletonCards n={6} />
+          ) : results.length === 0 && f.collection === 'favorite' && activeFilterCount({ ...f, collection: null }) === 0 && !f.q ? (
+            <EmptyState
+              title="Ancora nessuna preferita"
+              pose="preferiti"
+              action={
+                <button type="button" className="btn btn--ink" onClick={reset}>
+                  Vedi tutte le ricette
+                </button>
+              }
+            >
+              <p>Tocca il cuore su una ricetta e la ritrovi qui.</p>
+            </EmptyState>
           ) : results.length === 0 ? (
             <EmptyState
               title="Nessuna pastata con questi filtri"
+              pose="affamata"
               action={
                 <div className="row-actions">
                   <button type="button" className="btn btn--ink" onClick={reset}>

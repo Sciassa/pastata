@@ -116,6 +116,7 @@ export default function Shopping() {
       {empty ? (
         <EmptyState
           title="La lista è vuota"
+          pose="spesa"
           action={
             <Link to="/ricette" className="btn btn--ink">
               Scegli una ricetta

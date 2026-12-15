@@ -99,12 +99,12 @@ export default function Draw() {
         <section className="draw__machine" aria-labelledby="draw-status">
           <div className={`stage ${phase}`} aria-hidden="true">
             <Swoosh className="stage__swoosh" />
-            <Mascot who="seppia" pose={phase === 'done' ? 'cheer' : 'idle'} size={150} className="stage__seppia" />
+            <Mascot name="estrai" size={170} className="stage__seppia" />
             <div className="stage__num">
               <span className="stage__label">{phase === 'done' ? 'Esce il numero' : phase === 'rolling' ? 'Si gira…' : 'Il sacchetto è pronto'}</span>
               <BigNumber text={display ? pad3(display) : '???'} className="stage__digits" size="xl" />
             </div>
-            <Mascot who="scimmia" pose={phase === 'done' ? 'cheer' : 'idle'} size={136} className="stage__scimmia" />
+            <Mascot name="seppia" size={140} className="stage__scimmia" />
           </div>
           <p id="draw-status" className="sr-only" aria-live="polite">
             {phase === 'rolling' ? 'Estrazione in corso' : result ? `Estratta la numero ${result.number}: ${result.title}` : ''}
@@ -137,7 +137,7 @@ export default function Draw() {
 
         <section className="draw__result" aria-label="Risultato">
           {empty ? (
-            <EmptyState title="Nessuna ricetta con questi filtri" pose="sleep">
+            <EmptyState title="Nessuna ricetta con questi filtri" pose="affamata">
               <p>Non estraggo a caso fuori dai filtri: allargane uno e riprova.</p>
             </EmptyState>
           ) : result ? (

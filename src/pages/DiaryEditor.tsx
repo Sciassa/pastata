@@ -170,7 +170,7 @@ function Form({ existing }: { existing?: DiaryEntry }) {
       for (const q of queue.filter((x) => x.state === 'ready' || x.state === 'error')) if (q.prepared) ok = (await uploadOne(saved.id, q)) && ok;
       if (ok) {
         toast.show(existing ? 'Modifiche salvate.' : `Pastata #${pad3(number)} salvata.`);
-        navigate(`/diario/${saved.id}`, { replace: true });
+        navigate(`/diario/${saved.id}`, { replace: true, state: existing ? undefined : { fresh: true } });
       } else {
         toast.show('Voce salvata, ma alcune foto non sono state caricate: riprova da qui.', { tone: 'error' });
       }
