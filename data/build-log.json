@@ -126,9 +126,99 @@
  ],
  "issues": [
   {
+   "candidate": "B1-01",
+   "level": "warning",
+   "message": "tempo totale 20 min sotto il minimo realistico 22 (acqua 10 + pasta 11 + 1)"
+  },
+  {
+   "candidate": "B1-01",
+   "level": "warning",
+   "message": "ingrediente non citato nei passaggi: \"maggiorana fresca\""
+  },
+  {
+   "candidate": "B1-01",
+   "level": "warning",
+   "message": "ingrediente non citato nei passaggi: \"menta fresca\""
+  },
+  {
+   "candidate": "B1-01",
+   "level": "warning",
+   "message": "ingrediente non citato nei passaggi: \"origano\""
+  },
+  {
+   "candidate": "B1-04",
+   "level": "warning",
+   "message": "tempo totale 21 min sotto il minimo realistico 23 (acqua 10 + pasta 12 + 1)"
+  },
+  {
+   "candidate": "B1-11",
+   "level": "warning",
+   "message": "tempo totale 20 min sotto il minimo realistico 21 (acqua 10 + pasta 10 + 1)"
+  },
+  {
+   "candidate": "B1-12",
+   "level": "warning",
+   "message": "tempo totale 18 min sotto il minimo realistico 21 (acqua 10 + pasta 10 + 1)"
+  },
+  {
+   "candidate": "B1-14",
+   "level": "warning",
+   "message": "tempo totale 18 min sotto il minimo realistico 21 (acqua 10 + pasta 10 + 1)"
+  },
+  {
+   "candidate": "B1-14",
+   "level": "warning",
+   "message": "ingrediente non citato nei passaggi: \"limone non trattato\""
+  },
+  {
+   "candidate": "B1-14",
+   "level": "warning",
+   "message": "ingrediente non citato nei passaggi: \"lime\""
+  },
+  {
+   "candidate": "B1-15",
+   "level": "warning",
+   "message": "ingrediente non citato nei passaggi: \"ditalini\""
+  },
+  {
+   "candidate": "B1-20",
+   "level": "warning",
+   "message": "tempo totale 20 min sotto il minimo realistico 21 (acqua 10 + pasta 10 + 1)"
+  },
+  {
+   "candidate": "B1-21",
+   "level": "warning",
+   "message": "tempo totale 20 min sotto il minimo realistico 21 (acqua 10 + pasta 10 + 1)"
+  },
+  {
+   "candidate": "B1-22",
+   "level": "warning",
+   "message": "ingrediente non citato nei passaggi: \"mezze maniche o pasta mista\""
+  },
+  {
    "candidate": "B1-24",
    "level": "warning",
    "message": "nessun passaggio esplicito di cottura della pasta"
+  },
+  {
+   "candidate": "B1-25",
+   "level": "warning",
+   "message": "tempo totale 20 min sotto il minimo realistico 22 (acqua 10 + pasta 11 + 1)"
+  },
+  {
+   "candidate": "B1-26",
+   "level": "warning",
+   "message": "ingrediente non citato nei passaggi: \"rigatoni\""
+  },
+  {
+   "candidate": "B1-28",
+   "level": "warning",
+   "message": "tempo totale 18 min sotto il minimo realistico 21 (acqua 10 + pasta 10 + 1)"
+  },
+  {
+   "candidate": "B1-29",
+   "level": "warning",
+   "message": "tempo totale 20 min sotto il minimo realistico 21 (acqua 10 + pasta 10 + 1)"
   },
   {
    "candidate": "B2-02",
@@ -136,14 +226,104 @@
    "message": "allergene \"uova\" aggiunto da ingrediente"
   },
   {
+   "candidate": "B2-05",
+   "level": "warning",
+   "message": "tempo totale 18 min sotto il minimo realistico 21 (acqua 10 + pasta 10 + 1)"
+  },
+  {
+   "candidate": "B2-06",
+   "level": "warning",
+   "message": "tempo totale 18 min sotto il minimo realistico 21 (acqua 10 + pasta 10 + 1)"
+  },
+  {
+   "candidate": "B2-10",
+   "level": "warning",
+   "message": "tempo totale 20 min sotto il minimo realistico 22 (acqua 10 + pasta 11 + 1)"
+  },
+  {
    "candidate": "B2-11",
    "level": "warning",
    "message": "nessun passaggio esplicito di cottura della pasta"
   },
   {
+   "candidate": "B2-12",
+   "level": "warning",
+   "message": "tempo totale 18 min sotto il minimo realistico 20 (acqua 10 + pasta 9 + 1)"
+  },
+  {
+   "candidate": "B3-01",
+   "level": "warning",
+   "message": "tempo totale 18 min sotto il minimo realistico 22 (acqua 10 + pasta 11 + 1)"
+  },
+  {
+   "candidate": "B3-02",
+   "level": "warning",
+   "message": "tempo totale 22 min sotto il minimo realistico 23 (acqua 10 + pasta 12 + 1)"
+  },
+  {
+   "candidate": "B3-03",
+   "level": "warning",
+   "message": "tempo totale 20 min sotto il minimo realistico 21 (acqua 10 + pasta 10 + 1)"
+  },
+  {
+   "candidate": "B3-05",
+   "level": "warning",
+   "message": "ingrediente non citato nei passaggi: \"passata o pelati\""
+  },
+  {
+   "candidate": "B3-07",
+   "level": "warning",
+   "message": "tempo totale 20 min sotto il minimo realistico 21 (acqua 10 + pasta 10 + 1)"
+  },
+  {
+   "candidate": "B3-08",
+   "level": "warning",
+   "message": "ingrediente non citato nei passaggi: \"mezze maniche\""
+  },
+  {
+   "candidate": "B3-08",
+   "level": "warning",
+   "message": "ingrediente non citato nei passaggi: \"groviera (Gruyère)\""
+  },
+  {
+   "candidate": "B3-10",
+   "level": "warning",
+   "message": "tempo totale 18 min sotto il minimo realistico 24 (acqua 10 + pasta 13 + 1)"
+  },
+  {
+   "candidate": "B3-10",
+   "level": "warning",
+   "message": "ingrediente non citato nei passaggi: \"basilico o menta\""
+  },
+  {
+   "candidate": "B3-12",
+   "level": "warning",
+   "message": "tempo totale 20 min sotto il minimo realistico 21 (acqua 10 + pasta 10 + 1)"
+  },
+  {
+   "candidate": "B3-13",
+   "level": "warning",
+   "message": "tempo totale 22 min sotto il minimo realistico 23 (acqua 10 + pasta 12 + 1)"
+  },
+  {
+   "candidate": "B3-13",
+   "level": "warning",
+   "message": "ingrediente non citato nei passaggi: \"basilico o prezzemolo\""
+  },
+  {
    "candidate": "B4-01",
    "level": "fixed",
    "message": "allergene \"solfiti\" aggiunto da ingrediente"
+  },
+  {
+   "candidate": "B4-04",
+   "level": "warning",
+   "message": "ingrediente non citato nei passaggi: \"foglie di fieno greco secche (kasuri methi)\""
+  },
+  {
+   "candidate": "B4-06",
+   "level": "warning",
+   "message": "ingrediente non citato nei passaggi: \"champignon\""
   },
   {
    "candidate": "B4-07",
@@ -166,6 +346,26 @@
    "message": "allergene \"uova\" aggiunto da ingrediente"
   },
   {
+   "candidate": "B4-11",
+   "level": "warning",
+   "message": "tempo totale 18 min sotto il minimo realistico 20 (acqua 10 + pasta 9 + 1)"
+  },
+  {
+   "candidate": "B4-13",
+   "level": "warning",
+   "message": "tempo totale 20 min sotto il minimo realistico 22 (acqua 10 + pasta 11 + 1)"
+  },
+  {
+   "candidate": "B4-13",
+   "level": "warning",
+   "message": "ingrediente non citato nei passaggi: \"champignon\""
+  },
+  {
+   "candidate": "B4-14",
+   "level": "warning",
+   "message": "ingrediente non citato nei passaggi: \"prezzemolo o basilico\""
+  },
+  {
    "candidate": "B4-15",
    "level": "fixed",
    "message": "allergene \"uova\" aggiunto da ingrediente"
@@ -176,9 +376,49 @@
    "message": "tag \"vegana\" dichiarato ma ingredienti animali presenti: tag rimosso"
   },
   {
+   "candidate": "B4-16",
+   "level": "warning",
+   "message": "ingrediente non citato nei passaggi: \"feta delicata o ricotta salata sbriciolata\""
+  },
+  {
+   "candidate": "B4-17",
+   "level": "warning",
+   "message": "tempo totale 17 min sotto il minimo realistico 19 (acqua 10 + pasta 8 + 1)"
+  },
+  {
+   "candidate": "B4-18",
+   "level": "warning",
+   "message": "tempo totale 18 min sotto il minimo realistico 20 (acqua 10 + pasta 9 + 1)"
+  },
+  {
+   "candidate": "B4-20",
+   "level": "warning",
+   "message": "tempo totale 15 min sotto il minimo realistico 20 (acqua 10 + pasta 9 + 1)"
+  },
+  {
    "candidate": "B4-21",
    "level": "warning",
    "message": "nessun passaggio esplicito di cottura della pasta"
+  },
+  {
+   "candidate": "B4-22",
+   "level": "warning",
+   "message": "ingrediente non citato nei passaggi: \"parmigiano grattugiato\""
+  },
+  {
+   "candidate": "B4-23",
+   "level": "warning",
+   "message": "tempo totale 20 min sotto il minimo realistico 23 (acqua 10 + pasta 12 + 1)"
+  },
+  {
+   "candidate": "B4-24",
+   "level": "warning",
+   "message": "ingrediente non citato nei passaggi: \"gherigli di noce\""
+  },
+  {
+   "candidate": "B4-24",
+   "level": "warning",
+   "message": "ingrediente non citato nei passaggi: \"origano e timo secchi\""
   },
   {
    "candidate": "B4-29",
@@ -186,9 +426,34 @@
    "message": "allergene \"solfiti\" aggiunto da ingrediente"
   },
   {
+   "candidate": "B5-01",
+   "level": "warning",
+   "message": "ingrediente non citato nei passaggi: \"mezze maniche o maccheroni\""
+  },
+  {
+   "candidate": "B5-02",
+   "level": "warning",
+   "message": "ingrediente non citato nei passaggi: \"quark o ricotta vaccina ben asciutta\""
+  },
+  {
+   "candidate": "B5-02",
+   "level": "warning",
+   "message": "ingrediente non citato nei passaggi: \"aneto o erba cipollina\""
+  },
+  {
    "candidate": "B5-03",
    "level": "fixed",
    "message": "allergene \"uova\" aggiunto da ingrediente"
+  },
+  {
+   "candidate": "B5-04",
+   "level": "warning",
+   "message": "tempo totale 20 min sotto il minimo realistico 21 (acqua 10 + pasta 10 + 1)"
+  },
+  {
+   "candidate": "B5-06",
+   "level": "warning",
+   "message": "tempo totale 18 min sotto il minimo realistico 21 (acqua 10 + pasta 10 + 1)"
   },
   {
    "candidate": "B5-07",
@@ -196,9 +461,39 @@
    "message": "allergene \"uova\" aggiunto da ingrediente"
   },
   {
+   "candidate": "B5-08",
+   "level": "warning",
+   "message": "ingrediente non citato nei passaggi: \"feta o primo sale\""
+  },
+  {
+   "candidate": "B5-10",
+   "level": "warning",
+   "message": "ingrediente non citato nei passaggi: \"campanelle (o radiatori)\""
+  },
+  {
+   "candidate": "B5-14",
+   "level": "warning",
+   "message": "tempo totale 18 min sotto il minimo realistico 22 (acqua 10 + pasta 11 + 1)"
+  },
+  {
+   "candidate": "B5-15",
+   "level": "warning",
+   "message": "tempo totale 18 min sotto il minimo realistico 21 (acqua 10 + pasta 10 + 1)"
+  },
+  {
+   "candidate": "B5-18",
+   "level": "warning",
+   "message": "tempo totale 16 min sotto il minimo realistico 18 (acqua 10 + pasta 7 + 1)"
+  },
+  {
    "candidate": "B5-19",
    "level": "fixed",
    "message": "allergene \"uova\" aggiunto da ingrediente"
+  },
+  {
+   "candidate": "B5-21",
+   "level": "warning",
+   "message": "tempo totale 15 min sotto il minimo realistico 18 (acqua 10 + pasta 7 + 1)"
   },
   {
    "candidate": "B5-25",

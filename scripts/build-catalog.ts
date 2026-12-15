@@ -24,11 +24,13 @@ import {
 } from '../src/domain/schema';
 import { speedFromMinutes } from '../src/domain/ratings';
 import { classifyAvailability } from '../src/domain/availability';
+import { costStars, firstShoppingCost, ingredientCost } from './lib/prices';
 import { dietFlags, normalizeIngredient } from '../src/domain/ingredients';
 import { findDuplicates, type DedupFinding } from '../src/domain/dedup';
 import { canonicalUrl, shortHash, slugify, fold } from '../src/domain/text';
 
 const ROOT = join(import.meta.dirname, '..');
+const DRY = process.argv.includes('--dry');
 const DATA = join(ROOT, 'data');
 
 // ---------- schema dei record grezzi (tollerante, poi normalizzato) ----------
@@ -87,12 +89,18 @@ const RawRecipe = z.object({
   equipment: z.array(z.string()).default([]),
   pairing: z.object({ wine: RawPair, beer: RawPair, soft: RawPair }),
   adapted: z.string().default(''),
+  /** Motivazione breve del rating di complessità (M04). */
+  complexity_why: z.string().optional(),
+  /** Tempo attivo (mani occupate), se distinto dal totale (M04). */
+  active_min: z.number().optional(),
+  /** Tempo totale dichiarato dalla fonte, se noto (M04): resta distinto da quello adattato. */
+  source_total_min: z.number().optional(),
   visual: z.object({ sauce: z.enum(SAUCES), hero: z.array(z.enum(HERO_GLYPHS)).min(1).max(4) }),
 });
 type Raw = z.infer<typeof RawRecipe>;
 
 interface Curation {
-  exclude: Array<{ candidate_id: string; reason: string }>;
+  exclude: Array<{ candidate_id: string; reason: string; merged_into?: string }>;
   titleOnly?: string[];
   notes?: Record<string, string>;
 }
@@ -123,6 +131,90 @@ const ALLERGEN_RULES: Array<[RegExp, (typeof ALLERGENS)[number]]> = [
   [/senape/, 'senape'],
   [/\b(?:vino|aceto|mirin|sake)\b/, 'solfiti'],
 ];
+
+// ---------- revisione M04: patch per ricetta applicate ai record grezzi (tracciabili, riproducibili) ----------
+interface ReviewPatch {
+  note?: string;
+  title_it?: string;
+  description_it?: string;
+  ingredients_qty?: Record<string, number | null>;
+  ingredients_rename?: Record<string, string>;
+  ingredients_remove?: string[];
+  ingredients_add?: Raw['ingredients'];
+  steps?: Raw['steps'];
+  prep_min?: number;
+  cook_min?: number;
+  total_min?: number;
+  active_min?: number;
+  complexity_rating?: number;
+  complexity_why?: string;
+  cost_override?: { rating: number; why: string };
+  substitutions?: string[];
+  mistakes?: string[];
+  food_safety?: string[];
+  equipment?: string[];
+  pairing?: Raw['pairing'];
+  tags?: string[];
+  category?: Raw['category'];
+  visual?: Raw['visual'];
+  adapted_append?: string;
+}
+
+function applyReview(raw: Raw, patch: ReviewPatch | undefined, issues: Issue[]): Raw {
+  if (!patch) return raw;
+  const fix = (message: string) => issues.push({ candidate: raw.candidate_id, level: 'fixed', message: 'revisione M04: ' + message });
+  const r: Raw = structuredClone(raw);
+  const byName = (n: string) => r.ingredients.find((i) => i.name === n);
+  for (const [n, q] of Object.entries(patch.ingredients_qty ?? {})) {
+    const ing = byName(n);
+    if (!ing) throw new Error(`${raw.candidate_id}: ingrediente da correggere non trovato "${n}"`);
+    ing.qty = q;
+  }
+  for (const [n, to] of Object.entries(patch.ingredients_rename ?? {})) {
+    const ing = byName(n);
+    if (!ing) throw new Error(`${raw.candidate_id}: ingrediente da rinominare non trovato "${n}"`);
+    ing.name = to;
+  }
+  for (const n of patch.ingredients_remove ?? []) {
+    if (!byName(n)) throw new Error(`${raw.candidate_id}: ingrediente da togliere non trovato "${n}"`);
+    r.ingredients = r.ingredients.filter((i) => i.name !== n);
+  }
+  if (patch.ingredients_add) r.ingredients.push(...patch.ingredients_add);
+  const simple = [
+    'title_it', 'description_it', 'steps', 'prep_min', 'cook_min', 'total_min', 'active_min', 'complexity_rating',
+    'complexity_why', 'substitutions', 'mistakes', 'food_safety', 'equipment', 'pairing', 'tags', 'category', 'visual',
+  ] as const;
+  for (const k of simple) if (patch[k] !== undefined) (r as Record<string, unknown>)[k] = patch[k];
+  if (patch.adapted_append) r.adapted = `${r.adapted.trim()} ${patch.adapted_append.trim()}`.trim();
+  const changed = Object.keys(patch).filter((k) => k !== 'note');
+  if (changed.length) fix(`${changed.join(', ')}${patch.note ? ' — ' + patch.note : ''}`);
+  return RawRecipe.parse(r);
+}
+
+/** Costo stimato per due persone dal listino interno (mai nell'interfaccia: solo stelle). */
+const costOverrides = new Map<string, { rating: number; why: string }>();
+function costOf(r: Raw) {
+  const lines = r.ingredients.map((i) => ingredientCost({ name: i.name, qty: i.qty ?? null, unit: i.unit }));
+  const eur = (lines.reduce((s, l) => s + l.eur, 0) * 2) / r.servings;
+  const override = costOverrides.get(r.candidate_id);
+  return {
+    eur,
+    first: firstShoppingCost(r.ingredients),
+    stars: (override?.rating ?? costStars(eur)) as 1 | 2 | 3 | 4 | 5,
+    computed: costStars(eur),
+    override,
+    unpriced: lines.filter((l, k) => !l.key && r.ingredients[k]!.unit !== 'qb').map((l) => l.name),
+    estimatedOnly: lines.every((l) => l.basis !== 'misurato'),
+  };
+}
+
+/** Minuti di cottura della pasta in acqua separata (timer del passaggio di bollitura), 0 se one-pot. */
+function pastaBoilMinutes(r: Raw): number {
+  return Math.max(0, ...r.steps.filter((s) => s.technique === 'boil').map((s) => s.timer_min ?? 0));
+}
+
+/** Acqua per due porzioni (2–3 l, pentola coperta, fornello domestico): ~10 minuti al bollore. */
+export const WATER_BOIL_MIN = 10;
 
 function mapRaw(r: Raw, issues: Issue[], titleOnly: boolean): Omit<Recipe, 'id' | 'slug' | 'number'> {
   const fix = (message: string) => issues.push({ candidate: r.candidate_id, level: 'fixed', message });
@@ -173,6 +265,19 @@ function mapRaw(r: Raw, issues: Issue[], titleOnly: boolean): Omit<Recipe, 'id' 
     fix(`tempo totale corretto a ${total} min (era inferiore alla cottura)`);
   }
   if (total < 8) warn(`tempo totale molto basso (${total} min): verificare`);
+  const boilMin = pastaBoilMinutes(r);
+  if (boilMin && total < WATER_BOIL_MIN + boilMin + 1)
+    warn(`tempo totale ${total} min sotto il minimo realistico ${WATER_BOIL_MIN + boilMin + 1} (acqua ${WATER_BOIL_MIN} + pasta ${boilMin} + 1)`);
+
+  // Ogni ingrediente non "q.b." deve comparire nei passaggi (per la sua parola principale).
+  const stepText = fold(r.steps.map((s) => s.text).join(' '));
+  const generic = /^(sale|pepe|olio|acqua)/;
+  for (const ing of r.ingredients) {
+    const head = fold(ing.name).split(/[ ,(]/).filter((w) => w.length > 2 && !['di', 'del', 'della', 'con', 'per', 'non'].includes(w));
+    if (generic.test(fold(ing.name)) || !head.length) continue;
+    const stems = head.slice(0, 2).map((w) => w.slice(0, Math.max(4, w.length - 2)));
+    if (!stems.some((st) => stepText.includes(st))) warn(`ingrediente non citato nei passaggi: "${ing.name}"`);
+  }
 
   const steps = r.steps.map((s) => ({
     text: s.text.trim(),
@@ -213,8 +318,14 @@ function mapRaw(r: Raw, issues: Issue[], titleOnly: boolean): Omit<Recipe, 'id' 
       pantry: i.pantry,
       ...(i.note ? { note: i.note.trim() } : {}),
     })),
-    times: { prep: r.prep_min, cook: r.cook_min, total },
-    ratings: { cost: r.cost_rating, speed: speedFromMinutes(total), complexity: r.complexity_rating },
+    times: {
+      prep: r.prep_min,
+      cook: r.cook_min,
+      total,
+      ...(r.active_min ? { active: r.active_min } : {}),
+      ...(r.source_total_min ? { sourceTotal: r.source_total_min } : {}),
+    },
+    ratings: { cost: costOf(r).stars, speed: speedFromMinutes(total), complexity: r.complexity_rating },
     steps,
     substitutions: r.substitutions,
     mistakes: r.mistakes,
@@ -236,7 +347,11 @@ function mapRaw(r: Raw, issues: Issue[], titleOnly: boolean): Omit<Recipe, 'id' 
       ...(r.source.missing_info ? { missingInfo: r.source.missing_info } : {}),
     },
     visual: { kind: 'illustration', sauce: r.visual.sauce, hero: r.visual.hero },
-    editorial: { adapted: (r.adapted + scaledNote).trim(), estimated },
+    editorial: {
+      adapted: (r.adapted + scaledNote).trim(),
+      estimated,
+      ...(r.complexity_why ? { complexityWhy: r.complexity_why.trim() } : {}),
+    },
     availability: classifyAvailability(r.ingredients),
     status: 'active',
   };
@@ -276,6 +391,14 @@ function build(): void {
   const curation = readJson<Curation>(join(DATA, 'curation.json'), { exclude: [] });
   const excluded = new Map(curation.exclude.map((e) => [e.candidate_id, e.reason]));
   const numbering = readJson<Record<string, number>>(join(DATA, 'numbering.json'), {});
+  // ID stabili (M04): una volta assegnato, l'id di un candidato non cambia anche se cambiano titolo o URL.
+  const ids = readJson<Record<string, string>>(join(DATA, 'ids.json'), {});
+  const review = readJson<Record<string, ReviewPatch>>(join(DATA, 'review-m4.json'), {});
+  // --dry --review <file>: prova un file di patch aggiuntivo senza scrivere nulla (per revisioni a blocchi).
+  const extraIdx = process.argv.indexOf('--review');
+  if (extraIdx > 0) Object.assign(review, readJson<Record<string, ReviewPatch>>(process.argv[extraIdx + 1]!, {}));
+  for (const [cid, p] of Object.entries(review)) if (p.cost_override) costOverrides.set(cid, p.cost_override);
+  const costReport: Record<string, unknown> = {};
 
   const issues: Issue[] = [];
   const rejected: Array<{ candidate: string; file: string; reason: string }> = [];
@@ -301,7 +424,7 @@ function build(): void {
         });
         continue;
       }
-      const raw = parsed.data;
+      const raw = applyReview(parsed.data, review[parsed.data.candidate_id], issues);
       if (excluded.has(raw.candidate_id)) {
         rejected.push({
           candidate: raw.candidate_id,
@@ -315,7 +438,19 @@ function build(): void {
         continue;
       }
       const rec = mapRaw(raw, issues, (curation.titleOnly ?? []).includes(raw.candidate_id));
-      const id = `${slugify(rec.title, 48)}-${shortHash(rec.source.url, 4)}`;
+      const id = (ids[raw.candidate_id] ??= `${slugify(rec.title, 48)}-${shortHash(rec.source.url, 4)}`);
+      const c = costOf(raw);
+      costReport[raw.candidate_id] = {
+        id,
+        eur_for_2: Math.round(c.eur * 100) / 100,
+        first_shopping_eur: Math.round(c.first * 10) / 10,
+        stars: c.stars,
+        stars_from_price_list: c.computed,
+        previous_stars: raw.cost_rating,
+        ...(c.override ? { override: c.override } : {}),
+        unpriced: c.unpriced,
+        basis: c.estimatedOnly ? 'stima' : 'misto',
+      };
       accepted.push({ raw, rec, id });
     }
   }
@@ -362,8 +497,29 @@ function build(): void {
   const prev = readJson<{ version?: number; generatedAt?: string }>(join(DATA, 'recipes.json'), {});
   if (prev.version === catalog.version && prev.generatedAt) catalog.generatedAt = prev.generatedAt;
 
+  if (DRY) {
+    const touched = new Set(Object.keys(review));
+    const mine = issues.filter((i) => touched.has(i.candidate) && i.level === 'warning');
+    console.log(`prova a secco: ${recipes.length} ricette valide, ${touched.size} patch; avvisi sulle ricette toccate:`);
+    for (const i of mine) console.log(`  ${i.candidate} (#${numbering[ids[i.candidate]!]}): ${i.message}`);
+    return;
+  }
   writeFileSync(join(DATA, 'recipes.json'), JSON.stringify(catalog, null, 1) + '\n');
   writeFileSync(join(DATA, 'numbering.json'), JSON.stringify(numbering, null, 1) + '\n');
+  writeFileSync(join(DATA, 'ids.json'), JSON.stringify(ids, null, 1) + '\n');
+  // Ricette accorpate o archiviate: il vecchio id/slug resta valido e porta alla ricetta che la sostituisce.
+  const aliases: Record<string, string> = {};
+  for (const e of curation.exclude) {
+    const from = ids[e.candidate_id];
+    const to = e.merged_into ? ids[e.merged_into] : undefined;
+    if (from && to && recipes.some((r) => r.id === to)) aliases[from] = to;
+  }
+  writeFileSync(join(DATA, 'aliases.json'), JSON.stringify(aliases, null, 1) + '\n');
+  // Costi in euro: solo per la redazione, mai importati dall'app.
+  writeFileSync(
+    join(DATA, 'cost-report.json'),
+    JSON.stringify({ note: 'Stime interne per le stelle del costo. Non mostrare in euro nell\'interfaccia. Listino: scripts/lib/prices.ts', bands_eur_for_2: [3, 5, 8, 12], recipes: costReport }, null, 1) + '\n',
+  );
 
   const header = [
     'number',
@@ -467,5 +623,5 @@ function build(): void {
 if (process.argv.includes('--check')) check();
 else {
   build();
-  check();
+  if (!DRY) check();
 }

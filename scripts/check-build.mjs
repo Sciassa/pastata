@@ -66,6 +66,9 @@ for (const [rel, src] of texts) {
 }
 
 const all = texts.map(([, s]) => s).join('\n');
+
+// 3. Niente importi in euro (M04): il listino interno e il report dei costi restano fuori dal bundle.
+if (/eur_for_2|first_shopping_eur|perKg/.test(all)) fail('dati di prezzo del listino interno nel build');
 const has = (re) => re.test(all);
 const E2E_MARKERS = [/__pastataE2E/, /pastata:e2e-db/];
 

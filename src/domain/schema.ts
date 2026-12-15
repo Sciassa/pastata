@@ -74,6 +74,10 @@ export const RecipeSchema = z.object({
     prep: z.number().min(0).max(120),
     cook: z.number().min(0).max(180),
     total: z.number().min(3).max(240),
+    /** Tempo attivo (mani occupate), se distinto dal totale. */
+    active: z.number().min(1).max(240).optional(),
+    /** Tempo totale dichiarato dalla fonte, se noto: distinto da quello adattato. */
+    sourceTotal: z.number().min(1).max(600).optional(),
   }),
   ratings: z.object({ cost: rating, speed: rating, complexity: rating }),
   steps: z.array(StepSchema).min(2).max(14),
@@ -90,7 +94,12 @@ export const RecipeSchema = z.object({
     hero: z.array(z.enum(HERO_GLYPHS)).min(1).max(4),
     photoPath: z.string().max(300).optional(),
   }),
-  editorial: z.object({ adapted: z.string().max(900), estimated: z.boolean() }),
+  editorial: z.object({
+    adapted: z.string().max(1200),
+    estimated: z.boolean(),
+    /** Motivazione breve del rating di complessità. */
+    complexityWhy: z.string().max(300).optional(),
+  }),
   /** Reperibilità (M04): derivata dagli ingredienti; default per le righe salvate prima della M04. */
   availability: z
     .object({
