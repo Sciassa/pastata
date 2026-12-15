@@ -1,6 +1,6 @@
 {
- "candidates": 84,
- "accepted": 82,
+ "candidates": 110,
+ "accepted": 108,
  "map": {
   "B1-01": "mezze-maniche-ricotta-limone-ed-erbe-ju5g",
   "B1-02": "orecchiette-con-sarde-arancia-olive-e-mollica-j919",
@@ -83,7 +83,33 @@
   "B4-27": "spaghetti-alla-malese-con-ragu-al-curry-e-4yzh",
   "B4-28": "macarrones-con-chorizo-alla-spagnola-og2a",
   "B4-29": "spaghetti-wafu-ai-gamberi-pomodorini-sake-e-soia-qb33",
-  "B4-30": "orzo-con-feta-croccante-in-padella-pomodorini-yaox"
+  "B4-30": "orzo-con-feta-croccante-in-padella-pomodorini-yaox",
+  "B5-01": "alplermagronen-pasta-e-patate-svizzere-con-mxnf",
+  "B5-02": "turos-csusza-pasta-ungherese-con-formaggio-wwji",
+  "B5-03": "pappardelle-al-gorgonzola-con-pere-al-rosmarino-fceq",
+  "B5-04": "tallarines-verdes-spaghetti-peruviani-al-pesto-qmmq",
+  "B5-05": "busiate-al-pesto-alla-trapanese-con-pomodoro-8wz6",
+  "B5-06": "spaghetti-alla-salsa-di-noci-ligure-phob",
+  "B5-07": "tagliatelle-piccanti-con-nduja-verza-al-limone-9y0j",
+  "B5-08": "espagueti-rojo-spaghetti-messicani-al-pomodoro-mjpb",
+  "B5-09": "spaghetti-ubriachi-al-vino-rosso-alloro-e-dpqa",
+  "B5-10": "campanelle-al-burro-nocciola-con-zucca-weiz",
+  "B5-11": "orecchiette-con-ceci-pomodoro-e-spinaci-e-panko-rfua",
+  "B5-12": "bucatini-con-le-sarde-a-mare-finocchietto-88j2",
+  "B5-13": "maccheroni-alla-marinara-russa-con-manzo-cemm",
+  "B5-14": "fusilli-con-sgombro-in-scatola-pomodorini-c3ka",
+  "B5-15": "ditalini-cacio-e-uova-al-burro-e-prezzemolo-c0r0",
+  "B5-16": "rasta-pasta-vegana-penne-ai-tre-peperoni-spezie-gfo3",
+  "B5-17": "frittata-di-spaghetti-con-pancetta-e-scamorza-n0ge",
+  "B5-18": "tagliatelle-con-piselli-schiacciati-creme-5d39",
+  "B5-19": "fettuccine-vegane-ai-cavoletti-di-bruxelles-mop4",
+  "B5-20": "insalata-di-fusilli-integrali-cannellini-e-5cvt",
+  "B5-21": "tagliatelle-al-limone-di-anna-del-conte-con-7eqs",
+  "B5-22": "spaghetti-somali-con-suugo-suqaar-ragu-lampo-di-dby0",
+  "B5-23": "fettuccine-alfredo-come-all-origine-solo-burro-8wx5",
+  "B5-24": "calamarata-napoletana-con-calamari-e-pomodorini-tgo6",
+  "B5-25": "harak-osbao-pasta-e-lenticchie-siriana-con-09gi",
+  "B5-26": "tagliatelle-alla-fondue-di-porri-panna-ed-erba-juxx"
  },
  "rejected": [
   {
@@ -157,6 +183,26 @@
    "candidate": "B4-29",
    "level": "fixed",
    "message": "allergene \"solfiti\" aggiunto da ingrediente"
+  },
+  {
+   "candidate": "B5-03",
+   "level": "fixed",
+   "message": "allergene \"uova\" aggiunto da ingrediente"
+  },
+  {
+   "candidate": "B5-07",
+   "level": "fixed",
+   "message": "allergene \"uova\" aggiunto da ingrediente"
+  },
+  {
+   "candidate": "B5-19",
+   "level": "fixed",
+   "message": "allergene \"uova\" aggiunto da ingrediente"
+  },
+  {
+   "candidate": "B5-25",
+   "level": "fixed",
+   "message": "allergene \"uova\" aggiunto da ingrediente"
   }
  ],
  "findings": [
@@ -178,6 +224,7 @@
   "batch-1.json",
   "batch-2.json",
   "batch-3.json",
-  "batch-4.json"
+  "batch-4.json",
+  "batch-5.json"
  ]
 }

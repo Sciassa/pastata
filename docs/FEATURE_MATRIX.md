@@ -11,7 +11,7 @@
 | --- | --- | --- | --- | --- |
 | P0 | Brand: wordmark dot-matrix, mascotte seppia, icone | fatto | screenshot, manifest E2E | `src/brand/`, `brand/`, `public/icons/` |
 | P0 | Home editoriale (consigliata, estrai, diario, sezioni, conteggio reale) | fatto | ✓ E2E | `src/pages/Home.tsx` |
-| P0 | ≥ 100 ricette da ≥ 100 fonti verificate | **non raggiunto** (vedi DATA_QUALITY_REPORT) | report automatico | `data/` |
+| P0 | ≥ 100 ricette da ≥ 100 fonti verificate | 108 ricette, 108 fonti, 100 domini; verifica dai risultati di ricerca, non pagina letta (vedi DATA_QUALITY_REPORT) | report automatico | `data/` |
 | P0 | Visual per ogni ricetta (illustrazione originale dichiarata) | fatto | report: 0 senza visual | `src/visual/`, `RecipeVisual.tsx` |
 | P0 | Procedimenti, rating 1–5 con etichette, 3 abbinamenti | fatto | ✓ unit (rating), schema Zod | `src/domain/` |
 | P0 | Catalogo: ricerca testo/ingrediente, filtri combinabili, ordinamento, reset, conteggio, vuoto, URL condivisibili, stato salvato | fatto | ✓ E2E, ✓ unit (filtri) | `Catalog.tsx`, `filters.ts` |
@@ -23,7 +23,7 @@
 | P0 | Upload foto: galleria, fotocamera, anteprima, compressione, orientamento, EXIF/GPS rimossi, progresso, retry, eliminazione, download | fatto | ✓ E2E ⚠ mock (upload di un'immagine generata) | `lib/image.ts`, `DiaryEditor.tsx` |
 | P0 | Preferiti, da provare, cucinate (locale + sync + migrazione al login) | fatto | ✓ E2E (locale), ⚠ sync | `state/collections.tsx` |
 | P0 | Pannello owner: ricette (crea/modifica/archivia/elimina), contenuti, accessi, backup/ripristino | fatto | ✓ E2E ⚠ mock | `Admin.tsx`, `RecipeEditor.tsx` |
-| P0 | Responsive 320 → 1920 senza overflow | fatto | ✓ E2E (320×568, 768×1024, 1920×1080 + Pixel 7) | `app.css` |
+| P0 | Responsive 320 → 1920 senza overflow | fatto | ✓ E2E (320×568, 360×800, 390×844, 412×915, 844×390, 768×1024, 1024×768, 1440×900, 1920×1080) | `app.css` |
 | P0 | PWA: manifest, icone, SW, offline del catalogo, aggiornamenti, nessun dato privato in cache | fatto | ✓ E2E (manifest, SW senza Supabase, offline) | `vite.config.ts` |
 | P0 | Sicurezza: RLS, storage privato, CSP e header, nessun segreto | fatto | ✓ SQL, ✓ E2E (header) | `SECURITY.md` |
 | P0 | Esportazione dati (backup JSON, catalogo, dati locali) | fatto | ✓ E2E (download) | `Admin.tsx`, `Profile.tsx` |

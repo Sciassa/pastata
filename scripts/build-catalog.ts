@@ -104,7 +104,7 @@ interface Issue {
 
 const ALLERGEN_RULES: Array<[RegExp, (typeof ALLERGENS)[number]]> = [
   [
-    /\b(?:parmigiano|pecorino|grana|mozzarella|burrata|ricotta|stracciatella|provola|scamorza|fontina|gorgonzola|taleggio|feta|mascarpone|formaggio|cheddar|burro(?! (?:di arachidi|di cacao|vegetale|di anacardi|di mandorle))|panna(?! (?:vegetale|di soia|di avena|di cocco))|latte(?! (?:di cocco|di soia|di avena|di mandorl|di riso|vegetale))|yogurt(?! (?:di soia|vegetale|di cocco))|stracchino|caciocavallo|halloumi|robiola|ghee)/,
+    /\b(?:parmigiano|pecorino|grana|mozzarella|burrata|ricotta|stracciatella|provola|scamorza|fontina|gorgonzola|taleggio|feta|mascarpone|formaggio(?! (?:vegetale|vegano|di anacardi))|cheddar|burro(?! (?:di arachidi|di cacao|vegetale|di anacardi|di mandorle))|panna(?! (?:vegetale|di soia|di avena|di cocco))|latte(?! (?:di cocco|di soia|di avena|di mandorl|di riso|vegetale))|yogurt(?! (?:di soia|vegetale|di cocco))|stracchino|caciocavallo|halloumi|robiola|ghee)/,
     'latte',
   ],
   [/\b(?:uov|tuorl|tagliatelle|pappardelle|fettuccine|maionese)/, 'uova'],

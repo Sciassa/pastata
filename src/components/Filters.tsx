@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { X } from 'lucide-react';
-import { CATEGORIES, CATEGORY_LABELS, DIETS, type Category, type Diet } from '@/domain/schema';
+import { CATEGORIES, CATEGORY_LABELS, DIETS, type Category, type Diet } from '@/domain/constants';
 import { DIET_LABEL } from '@/domain/labels';
 import { RATING_LABELS } from '@/domain/ratings';
 import type { Filters } from '@/domain/filters';

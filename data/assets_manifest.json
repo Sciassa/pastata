@@ -1760,6 +1760,559 @@
    "license": "progetto",
    "attribution_required": false,
    "licenseVerified": true
+  },
+  {
+   "recipe": "alplermagronen-pasta-e-patate-svizzere-con-mxnf",
+   "number": 83,
+   "kind": "illustration",
+   "generator": "src/components/RecipeVisual.tsx",
+   "seed": "alplermagronen-pasta-e-patate-svizzere-con-mxnf",
+   "inputs": {
+    "shape": "mezze-maniche",
+    "sauce": "crema",
+    "hero": [
+     "cheese",
+     "potato",
+     "onion"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
+  },
+  {
+   "recipe": "turos-csusza-pasta-ungherese-con-formaggio-wwji",
+   "number": 84,
+   "kind": "illustration",
+   "generator": "src/components/RecipeVisual.tsx",
+   "seed": "turos-csusza-pasta-ungherese-con-formaggio-wwji",
+   "inputs": {
+    "shape": "tagliatelle",
+    "sauce": "bianco",
+    "hero": [
+     "ricotta",
+     "cured-meat",
+     "cream"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
+  },
+  {
+   "recipe": "pappardelle-al-gorgonzola-con-pere-al-rosmarino-fceq",
+   "number": 85,
+   "kind": "illustration",
+   "generator": "src/components/RecipeVisual.tsx",
+   "seed": "pappardelle-al-gorgonzola-con-pere-al-rosmarino-fceq",
+   "inputs": {
+    "shape": "pappardelle",
+    "sauce": "crema",
+    "hero": [
+     "cheese",
+     "walnut",
+     "herbs"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
+  },
+  {
+   "recipe": "tallarines-verdes-spaghetti-peruviani-al-pesto-qmmq",
+   "number": 86,
+   "kind": "illustration",
+   "generator": "src/components/RecipeVisual.tsx",
+   "seed": "tallarines-verdes-spaghetti-peruviani-al-pesto-qmmq",
+   "inputs": {
+    "shape": "spaghetti",
+    "sauce": "verde",
+    "hero": [
+     "greens",
+     "basil",
+     "cheese"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
+  },
+  {
+   "recipe": "busiate-al-pesto-alla-trapanese-con-pomodoro-8wz6",
+   "number": 87,
+   "kind": "illustration",
+   "generator": "src/components/RecipeVisual.tsx",
+   "seed": "busiate-al-pesto-alla-trapanese-con-pomodoro-8wz6",
+   "inputs": {
+    "shape": "casarecce",
+    "sauce": "rosa",
+    "hero": [
+     "cherry-tomato",
+     "nut",
+     "basil"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
+  },
+  {
+   "recipe": "spaghetti-alla-salsa-di-noci-ligure-phob",
+   "number": 88,
+   "kind": "illustration",
+   "generator": "src/components/RecipeVisual.tsx",
+   "seed": "spaghetti-alla-salsa-di-noci-ligure-phob",
+   "inputs": {
+    "shape": "spaghetti",
+    "sauce": "crema",
+    "hero": [
+     "walnut",
+     "breadcrumb",
+     "cheese"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
+  },
+  {
+   "recipe": "tagliatelle-piccanti-con-nduja-verza-al-limone-9y0j",
+   "number": 89,
+   "kind": "illustration",
+   "generator": "src/components/RecipeVisual.tsx",
+   "seed": "tagliatelle-piccanti-con-nduja-verza-al-limone-9y0j",
+   "inputs": {
+    "shape": "tagliatelle",
+    "sauce": "arancio",
+    "hero": [
+     "chili",
+     "greens",
+     "breadcrumb",
+     "lemon"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
+  },
+  {
+   "recipe": "espagueti-rojo-spaghetti-messicani-al-pomodoro-mjpb",
+   "number": 90,
+   "kind": "illustration",
+   "generator": "src/components/RecipeVisual.tsx",
+   "seed": "espagueti-rojo-spaghetti-messicani-al-pomodoro-mjpb",
+   "inputs": {
+    "shape": "spaghetti",
+    "sauce": "rosa",
+    "hero": [
+     "tomato",
+     "chili",
+     "cream"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
+  },
+  {
+   "recipe": "spaghetti-ubriachi-al-vino-rosso-alloro-e-dpqa",
+   "number": 91,
+   "kind": "illustration",
+   "generator": "src/components/RecipeVisual.tsx",
+   "seed": "spaghetti-ubriachi-al-vino-rosso-alloro-e-dpqa",
+   "inputs": {
+    "shape": "spaghetti",
+    "sauce": "marrone",
+    "hero": [
+     "cheese",
+     "herbs"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
+  },
+  {
+   "recipe": "campanelle-al-burro-nocciola-con-zucca-weiz",
+   "number": 92,
+   "kind": "illustration",
+   "generator": "src/components/RecipeVisual.tsx",
+   "seed": "campanelle-al-burro-nocciola-con-zucca-weiz",
+   "inputs": {
+    "shape": "radiatori",
+    "sauce": "olio",
+    "hero": [
+     "butter",
+     "pumpkin",
+     "herbs",
+     "nut"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
+  },
+  {
+   "recipe": "orecchiette-con-ceci-pomodoro-e-spinaci-e-panko-rfua",
+   "number": 93,
+   "kind": "illustration",
+   "generator": "src/components/RecipeVisual.tsx",
+   "seed": "orecchiette-con-ceci-pomodoro-e-spinaci-e-panko-rfua",
+   "inputs": {
+    "shape": "orecchiette",
+    "sauce": "rosso",
+    "hero": [
+     "legume",
+     "greens",
+     "breadcrumb",
+     "lemon"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
+  },
+  {
+   "recipe": "bucatini-con-le-sarde-a-mare-finocchietto-88j2",
+   "number": 94,
+   "kind": "illustration",
+   "generator": "src/components/RecipeVisual.tsx",
+   "seed": "bucatini-con-le-sarde-a-mare-finocchietto-88j2",
+   "inputs": {
+    "shape": "bucatini",
+    "sauce": "verde",
+    "hero": [
+     "fennel",
+     "anchovy",
+     "nut",
+     "breadcrumb"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
+  },
+  {
+   "recipe": "maccheroni-alla-marinara-russa-con-manzo-cemm",
+   "number": 95,
+   "kind": "illustration",
+   "generator": "src/components/RecipeVisual.tsx",
+   "seed": "maccheroni-alla-marinara-russa-con-manzo-cemm",
+   "inputs": {
+    "shape": "maccheroni",
+    "sauce": "marrone",
+    "hero": [
+     "beef",
+     "onion",
+     "herbs"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
+  },
+  {
+   "recipe": "fusilli-con-sgombro-in-scatola-pomodorini-c3ka",
+   "number": 96,
+   "kind": "illustration",
+   "generator": "src/components/RecipeVisual.tsx",
+   "seed": "fusilli-con-sgombro-in-scatola-pomodorini-c3ka",
+   "inputs": {
+    "shape": "fusilli",
+    "sauce": "rosso",
+    "hero": [
+     "cherry-tomato",
+     "olive",
+     "tuna"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
+  },
+  {
+   "recipe": "ditalini-cacio-e-uova-al-burro-e-prezzemolo-c0r0",
+   "number": 97,
+   "kind": "illustration",
+   "generator": "src/components/RecipeVisual.tsx",
+   "seed": "ditalini-cacio-e-uova-al-burro-e-prezzemolo-c0r0",
+   "inputs": {
+    "shape": "ditalini",
+    "sauce": "giallo",
+    "hero": [
+     "egg",
+     "cheese",
+     "parsley",
+     "black-pepper"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
+  },
+  {
+   "recipe": "rasta-pasta-vegana-penne-ai-tre-peperoni-spezie-gfo3",
+   "number": 98,
+   "kind": "illustration",
+   "generator": "src/components/RecipeVisual.tsx",
+   "seed": "rasta-pasta-vegana-penne-ai-tre-peperoni-spezie-gfo3",
+   "inputs": {
+    "shape": "penne",
+    "sauce": "arancio",
+    "hero": [
+     "bell-pepper",
+     "coconut",
+     "chili"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
+  },
+  {
+   "recipe": "frittata-di-spaghetti-con-pancetta-e-scamorza-n0ge",
+   "number": 99,
+   "kind": "illustration",
+   "generator": "src/components/RecipeVisual.tsx",
+   "seed": "frittata-di-spaghetti-con-pancetta-e-scamorza-n0ge",
+   "inputs": {
+    "shape": "spaghetti",
+    "sauce": "giallo",
+    "hero": [
+     "egg",
+     "cured-meat",
+     "cheese"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
+  },
+  {
+   "recipe": "tagliatelle-con-piselli-schiacciati-creme-5d39",
+   "number": 100,
+   "kind": "illustration",
+   "generator": "src/components/RecipeVisual.tsx",
+   "seed": "tagliatelle-con-piselli-schiacciati-creme-5d39",
+   "inputs": {
+    "shape": "tagliatelle",
+    "sauce": "verde",
+    "hero": [
+     "pea",
+     "cured-meat",
+     "cream"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
+  },
+  {
+   "recipe": "fettuccine-vegane-ai-cavoletti-di-bruxelles-mop4",
+   "number": 101,
+   "kind": "illustration",
+   "generator": "src/components/RecipeVisual.tsx",
+   "seed": "fettuccine-vegane-ai-cavoletti-di-bruxelles-mop4",
+   "inputs": {
+    "shape": "fettuccine",
+    "sauce": "crema",
+    "hero": [
+     "greens",
+     "lemon",
+     "coconut",
+     "breadcrumb"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
+  },
+  {
+   "recipe": "insalata-di-fusilli-integrali-cannellini-e-5cvt",
+   "number": 102,
+   "kind": "illustration",
+   "generator": "src/components/RecipeVisual.tsx",
+   "seed": "insalata-di-fusilli-integrali-cannellini-e-5cvt",
+   "inputs": {
+    "shape": "fusilli",
+    "sauce": "verde",
+    "hero": [
+     "parsley",
+     "legume",
+     "cherry-tomato",
+     "garlic"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
+  },
+  {
+   "recipe": "tagliatelle-al-limone-di-anna-del-conte-con-7eqs",
+   "number": 103,
+   "kind": "illustration",
+   "generator": "src/components/RecipeVisual.tsx",
+   "seed": "tagliatelle-al-limone-di-anna-del-conte-con-7eqs",
+   "inputs": {
+    "shape": "tagliatelle",
+    "sauce": "giallo",
+    "hero": [
+     "lemon",
+     "butter",
+     "herbs",
+     "cheese"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
+  },
+  {
+   "recipe": "spaghetti-somali-con-suugo-suqaar-ragu-lampo-di-dby0",
+   "number": 104,
+   "kind": "illustration",
+   "generator": "src/components/RecipeVisual.tsx",
+   "seed": "spaghetti-somali-con-suugo-suqaar-ragu-lampo-di-dby0",
+   "inputs": {
+    "shape": "spaghetti",
+    "sauce": "rosso",
+    "hero": [
+     "beef",
+     "tomato",
+     "onion"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
+  },
+  {
+   "recipe": "fettuccine-alfredo-come-all-origine-solo-burro-8wx5",
+   "number": 105,
+   "kind": "illustration",
+   "generator": "src/components/RecipeVisual.tsx",
+   "seed": "fettuccine-alfredo-come-all-origine-solo-burro-8wx5",
+   "inputs": {
+    "shape": "fettuccine",
+    "sauce": "crema",
+    "hero": [
+     "cheese",
+     "butter"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
+  },
+  {
+   "recipe": "calamarata-napoletana-con-calamari-e-pomodorini-tgo6",
+   "number": 106,
+   "kind": "illustration",
+   "generator": "src/components/RecipeVisual.tsx",
+   "seed": "calamarata-napoletana-con-calamari-e-pomodorini-tgo6",
+   "inputs": {
+    "shape": "calamarata",
+    "sauce": "rosso",
+    "hero": [
+     "squid",
+     "cherry-tomato",
+     "parsley"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
+  },
+  {
+   "recipe": "harak-osbao-pasta-e-lenticchie-siriana-con-09gi",
+   "number": 107,
+   "kind": "illustration",
+   "generator": "src/components/RecipeVisual.tsx",
+   "seed": "harak-osbao-pasta-e-lenticchie-siriana-con-09gi",
+   "inputs": {
+    "shape": "fettuccine",
+    "sauce": "marrone",
+    "hero": [
+     "legume",
+     "onion",
+     "breadcrumb",
+     "herbs"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
+  },
+  {
+   "recipe": "tagliatelle-alla-fondue-di-porri-panna-ed-erba-juxx",
+   "number": 108,
+   "kind": "illustration",
+   "generator": "src/components/RecipeVisual.tsx",
+   "seed": "tagliatelle-alla-fondue-di-porri-panna-ed-erba-juxx",
+   "inputs": {
+    "shape": "tagliatelle",
+    "sauce": "crema",
+    "hero": [
+     "leek",
+     "cream",
+     "herbs"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
   }
  ],
  "brand": [

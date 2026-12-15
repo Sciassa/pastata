@@ -35,11 +35,20 @@
     "B1-24": "Ricetta one-pot (assassina): la pasta cuoce in padella, nessun passaggio di bollitura separato.",
     "B2-11": "Ricetta one-pot: nessun passaggio di bollitura separato.",
     "B4-21": "Ricetta one-pot: nessun passaggio di bollitura separato.",
-    "B4-06": "Il kimchi commerciale può contenere salsa di pesce o gamberetti: allergeni pesce e crostacei indicati per prudenza."
+    "B4-06": "Il kimchi commerciale può contenere salsa di pesce o gamberetti: allergeni pesce e crostacei indicati per prudenza.",
+    "B5-16": "Gli ingredienti visti potrebbero venire dalla variante vegana pubblicata dallo stesso sito, non dalla pagina citata.",
+    "B5-20": "Evidenza minima: ingredienti visti senza quantità; dosi stimate.",
+    "B5-22": "La lista ingredienti potrebbe venire da una ripubblicazione della stessa ricetta di Hawa Hassan, non dalla pagina di The Splendid Table.",
+    "B5-23": "Pubblicata da ABC News; la fonte editoriale registrata è il ristorante Alfredo alla Scrofa, autore della ricetta.",
+    "B5-24": "Evidenza parziale: poche quantità viste, il resto stimato.",
+    "B5-25": "Evidenza minima: ingredienti visti senza quantità; dosi stimate.",
+    "B5-26": "Visti nei risultati 4 dei 6 ingredienti; gli altri sono un completamento editoriale dichiarato."
   },
   "reportGeneral": [
     "Per alcune fonti l'URL esatto è stato ricostruito o normalizzato dai risultati di ricerca (shortlink ?p= di un sito di chef, ID video ricavato da un mirror, slug di un blog dedotto dal titolo): esistenza confermata nei risultati, pagina non letta.",
     "Per alcuni blog (es. Misya, Cucina Botanica) il nome dell'autrice deriva da conoscenza generale del sito, non dalla pagina letta.",
-    "La coppia 'pasta alla eoliana con tonno' / 'mezze maniche tonno e capperi' è stata tenuta: ingredienti vicini ma condimento (crudo vs cotto) e fonte diversi."
+    "La coppia 'pasta alla eoliana con tonno' / 'mezze maniche tonno e capperi' è stata tenuta: ingredienti vicini ma condimento (crudo vs cotto) e fonte diversi.",
+    "Batch 5: l'URL di Connoisseurus Veg è nella forma ?p= (unico URL di pagina visto nei risultati); quello di Grantourismo è la forma percent-encoded dell'URL in cirillico.",
+    "Formati fuori elenco mappati sul più vicino e dichiarati nell'adattamento: busiate → casarecce, campanelle → radiatori. Alcuni ingredienti esteri sostituiti con equivalenti reperibili in Italia (es. queso fresco → feta o primo sale)."
   ]
 }

@@ -1,7 +1,7 @@
 import { Link } from 'react-router';
 import { useCatalog } from '@/state/catalog';
 import { useDiary, averageScore, formatDiaryDate } from '@/state/diary';
-import { CATEGORY_LABELS, type Category } from '@/domain/schema';
+import { CATEGORY_LABELS, type Category } from '@/domain/constants';
 import { MembersOnly } from '@/components/Gate';
 import { DotText, pad3 } from '@/components/Brand';
 import { EmptyState, Loading } from '@/components/States';

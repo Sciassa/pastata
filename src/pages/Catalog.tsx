@@ -3,7 +3,7 @@ import { Link, useSearchParams } from 'react-router';
 import { Search, SlidersHorizontal, X } from 'lucide-react';
 import { useCatalog } from '@/state/catalog';
 import { useCollections } from '@/state/collections';
-import { CATEGORIES, DIETS, CATEGORY_LABELS } from '@/domain/schema';
+import { CATEGORIES, DIETS, CATEGORY_LABELS } from '@/domain/constants';
 import { activeFilterCount, applyFilters, EMPTY_FILTERS, filtersToParams, paramsToFilters, type Filters, type SortKey } from '@/domain/filters';
 import { ingredientVocabulary } from '@/domain/pantry';
 import { DIET_LABEL } from '@/domain/labels';
@@ -130,6 +130,7 @@ export default function Catalog() {
             </div>
           )}
 
+          <h2 className="sr-only">Risultati</h2>
           <p className="results-count t-small t-muted" aria-live="polite">
             {ready ? (results.length === 1 ? '1 ricetta' : `${results.length} ricette`) : 'Caricamento…'}
           </p>

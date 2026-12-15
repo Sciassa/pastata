@@ -1,9 +1,10 @@
 /// <reference types="vitest/config" />
-import { defineConfig, loadEnv } from 'vite';
+import { defineConfig, loadEnv, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 import { fileURLToPath, URL } from 'node:url';
 import { readFileSync } from 'node:fs';
+import { layoutDots } from './src/brand/dotfont';
 
 /** Header del blocco "/*" di public/_headers: `vite preview` li applica, così i test girano con la stessa CSP. */
 function previewHeaders(): Record<string, string> {
@@ -22,6 +23,21 @@ function previewHeaders(): Record<string, string> {
   return out;
 }
 
+/**
+ * Intestazione statica nel #root: la prima pittura arriva con HTML e CSS, senza aspettare React,
+ * che poi la sostituisce con la stessa intestazione. Il wordmark è generato dallo stesso carattere dot-matrix.
+ */
+function staticShell(): Plugin {
+  const { cells, width, height } = layoutDots('PASTATA?!');
+  const lig = width - 7;
+  const dots = cells
+    .map((c) => `<circle cx="${c.x + 0.5}" cy="${c.y + 0.5}" r="0.42" fill="${c.x >= lig ? 'var(--c-red)' : 'currentColor'}"/>`)
+    .join('');
+  const svg = `<svg viewBox="0 0 ${width} ${height}" height="18" width="${(18 * width) / height}" aria-hidden="true">${dots}</svg>`;
+  const shell = `<div id="root"><div class="shell"><header class="topbar"><div class="topbar__inner"><a class="topbar__brand" href="/" aria-label="PASTATA?! — inizio">${svg}</a></div></header></div></div>`;
+  return { name: 'pastata-static-shell', transformIndexHtml: (html) => html.replace('<div id="root"></div>', shell) };
+}
+
 export default defineConfig(({ mode, command }) => {
   const env = loadEnv(mode, process.cwd(), 'VITE_');
   const e2eBackend = env.VITE_E2E_MEMORY_BACKEND === 'true';
@@ -37,9 +53,25 @@ export default defineConfig(({ mode, command }) => {
       },
     },
     preview: { headers: previewHeaders() },
-    build: { target: 'es2022', sourcemap: false, chunkSizeWarningLimit: 700 },
+    build: {
+      target: 'es2022',
+      sourcemap: false,
+      chunkSizeWarningLimit: 700,
+      rolldownOptions: {
+        output: {
+          // Catalogo e librerie stabili in chunk propri: si scaricano in parallelo e restano in cache tra un deploy e l'altro.
+          advancedChunks: {
+            groups: [
+              { name: 'recipes', test: /[\\/]data[\\/]recipes\.json/ },
+              { name: 'react', test: /node_modules[\\/](react|react-dom|scheduler|react-router)[\\/]/ },
+            ],
+          },
+        },
+      },
+    },
     plugins: [
       react(),
+      staticShell(),
       VitePWA({
         registerType: 'prompt',
         injectRegister: false,

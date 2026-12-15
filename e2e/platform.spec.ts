@@ -61,12 +61,18 @@ test('404 curata', async ({ page }) => {
 
 for (const [w, h] of [
   [320, 568],
+  [360, 800],
+  [390, 844],
+  [412, 915],
+  [844, 390],
   [768, 1024],
+  [1024, 768],
+  [1440, 900],
   [1920, 1080],
 ] as const) {
   test(`responsive ${w}×${h}: nessun overflow orizzontale`, async ({ page }) => {
     await page.setViewportSize({ width: w, height: h });
-    for (const p of ['/', '/ricette', `/ricette/${SLUG}`, '/estrai', '/spesa', '/in-casa?ing=limone', '/diario', '/profilo', '/regalo']) {
+    for (const p of ['/', '/ricette', `/ricette/${SLUG}`, `/ricette/${SLUG}/cucina`, '/estrai', '/spesa', '/in-casa?ing=limone', '/diario', '/profilo', '/regalo']) {
       await page.goto(p);
       await page.waitForLoadState('networkidle');
       await noHorizontalOverflow(page);

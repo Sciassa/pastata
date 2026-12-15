@@ -3,16 +3,16 @@
 | # | Fase | Contenuto | Stato |
 |---|------|-----------|-------|
 | 1 | Setup | Audit ambiente, skill, documenti persistenti, configurazioni | fatto |
-| 2 | Ricerca | 4 ricercatori paralleli con partizioni di fonti disgiunte (IT editoriali, internazionali, creator social, fusion/vegan), ~160 candidati | in corso |
-| 3 | Pipeline dati | Schema Zod, build deterministico, dedup (URL, fonte, titolo, Jaccard ingredienti), rating velocità calcolato, report qualità | |
-| 4 | Brand | Wordmark dot-matrix, mascotte seppia (pupilla a W), icone PWA, favicon, illustrazioni procedurali per ricetta | |
-| 5 | Frontend | Shell, home, catalogo, scheda, estrazione, cucina, spesa, dispensa, diario, Hall of Fame, admin, regalo | |
-| 6 | Backend | Migrazioni Supabase, RLS, storage privato, inviti/ruoli, test RLS su Postgres locale | |
-| 7 | PWA | Manifest, SW con precache del catalogo, niente cache di dati privati, aggiornamenti | |
-| 8 | Test | Vitest (dominio), Playwright E2E con backend in memoria (solo build e2e), test SQL RLS | |
-| 9 | QA visuale | Screenshot 8 viewport, 2 iterazioni di revisione, Lighthouse | |
-| 10 | Stampa | Cartolina, fascetta, certificato simbolico; script per QR quando c'è il dominio | |
-| 11 | Docs | DEPLOYMENT_GUIDE, OWNER_HANDOVER, SECURITY, COSTS, DATA_QUALITY_REPORT | |
+| 2 | Ricerca | 4 ricercatori paralleli con partizioni di fonti disgiunte (IT editoriali, internazionali, creator social, fusion/vegan), ~160 candidati | fatto: 108 ricette, 108 fonti (vedi DATA_QUALITY_REPORT) |
+| 3 | Pipeline dati | Schema Zod, build deterministico, dedup (URL, fonte, titolo, Jaccard ingredienti), rating velocità calcolato, report qualità | fatto |
+| 4 | Brand | Wordmark dot-matrix, mascotte seppia (pupilla a W), icone PWA, favicon, illustrazioni procedurali per ricetta | fatto |
+| 5 | Frontend | Shell, home, catalogo, scheda, estrazione, cucina, spesa, dispensa, diario, Hall of Fame, admin, regalo | fatto |
+| 6 | Backend | Migrazioni Supabase, RLS, storage privato, inviti/ruoli, test RLS su Postgres locale | fatto |
+| 7 | PWA | Manifest, SW con precache del catalogo, niente cache di dati privati, aggiornamenti | fatto |
+| 8 | Test | Vitest (dominio), Playwright E2E con backend in memoria (solo build e2e), test SQL RLS | fatto |
+| 9 | QA visuale | Screenshot 8 viewport, 2 iterazioni di revisione, Lighthouse | fatto |
+| 10 | Stampa | Cartolina, fascetta, certificato simbolico; script per QR quando c'è il dominio | fatto |
+| 11 | Docs | DEPLOYMENT_GUIDE, OWNER_HANDOVER, SECURITY, COSTS, DATA_QUALITY_REPORT | fatto |
 
 ## Architettura in breve
 - `data/recipes.json` (catalogo statico versionato) → importato lazy dal frontend e precache dal service worker.
