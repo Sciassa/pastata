@@ -127,7 +127,7 @@ larghezza 78, +2° di inclinazione, con le lettere posizionate come nel mockup. 
 | 10 | `riuscita` | dopo il salvataggio di una pastata, fine della modalità cucina, Hall of Fame vuota |
 | 11 | `preferiti` | preferiti vuoti |
 | 12 | `vuoto` | stati vuoti generici, 404 |
-| — | `prima-pastata`, `ingrediente-{peperone,speck,burrata}` | banner #001 e storia (illustrazioni, non la foto) |
+| — | `prima-pastata`, `ingrediente-{peperone,speck,robiola}` | banner #001 e storia (illustrazioni, non la foto) |
 | — | `seppia-testa` | ritagli piccoli |
 
 **Regole d'uso.**

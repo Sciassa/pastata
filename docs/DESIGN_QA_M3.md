@@ -22,7 +22,7 @@ Data: 15.12.2026. Base: `main` a 308b7db. Branch: `claude/stoic-edison-67l0pd`.
 | Seppia | cupola alta, 6 tentacoli simmetrici | tracciata dalla reference: mantello largo e inclinato, bandana con fiocco, sorriso |
 | Scimmietta | corpo a pillola, in piedi | tracciata dalla coppia: busto rosso, orecchie tonde, muso bianco, ciuffo, forchetta |
 | Hero home | mascotte disegnate da script + fascia rossa a parte | la coppia tracciata con le fasce rosse prolungate ai lati |
-| Banner #001 | piatto generico | illustrazione della #001: crema di peperoni, speck, burrata (non la foto) |
+| Banner #001 | piatto generico | illustrazione della #001: crema di peperoni, speck, robiola (non la foto) |
 | Pose | 6 varianti | 12 pose + 5 elementi di supporto, un solo componente `<Mascot>` |
 | Storia | testo della milestone 02 | testo di Pietro, impaginazione editoriale, trio di ingredienti |
 | Link | "Tutte le 108 →" | "Tutte →" (il numero resta nel catalogo) |
@@ -32,8 +32,8 @@ Character sheet: `docs/qa/m3/character-sheet.png`. Prima/dopo con le reference: 
 ## Dove si discosta dalle reference, e perché
 
 1. **Fasce rosse della home prolungate.** La reference è 770 px di larghezza: per riempire mobile e desktop senza
-   tagliare i personaggi, le fasce sono estese ai lati, prolungando i bordi in linea retta (`duo_ext.py`). I personaggi
-   sono invariati.
+   tagliare i personaggi, le fasce sono estese ai lati, prolungando i bordi in linea retta (`duo_ext.py`): a sinistra
+   finché escono dal fondo in diagonale, così su desktop non resta un taglio verticale. I personaggi sono invariati.
 2. **Scimmietta da sola = busto.** Esiste solo nella coppia, dove è tagliata in basso: la versione singola è quel busto,
    con il taglio chiuso e un contorno bianco. Non ho inventato gambe o un corpo intero.
 3. **Pose 04–12 composte, non ridisegnate.** Le figure sono le stesse parti tracciate; cambiano oggetti (dado, macchina
@@ -64,8 +64,26 @@ Character sheet: `docs/qa/m3/character-sheet.png`. Prima/dopo con le reference: 
 - Cartolina: la fascia rossa non arrivava al bordo sinistro. Spostata a vivo.
 - Screenshot del regalo presi a metà dell'apertura: lo script ora aspetta la fine.
 
-Controllato e lasciato così: la scena a 768 px è grande, come nel mockup mobile; in orizzontale su telefono (844×390)
-la prima schermata mostra solo il titolo e l'illustrazione arriva scorrendo.
+Controllato e lasciato così: in orizzontale su telefono (844×390) la prima schermata mostra solo il titolo e
+l'illustrazione arriva scorrendo.
+
+**Giro 3 (dopo la revisione di Pietro sulla demo pubblicata, 15.12)**
+- **Correzione dei fatti:** la prima pastata aveva la **robiola**, non la burrata. Cambiati il testo di partenza della
+  storia, il trio di ingredienti, l'illustrazione della #001 (cucchiaiate di robiola al posto della burrata) e la
+  posa 07. Un testo della storia già salvato non viene toccato; quello di partenza con la burrata, se salvato identico,
+  passa al nuovo (test unitario).
+- **"Una riga di Pietro" tolta dalla storia**, su sua richiesta. La dedica resta solo nella pagina regalo.
+- **Home desktop:** il banner #001 copriva il fondo della padella. Ora la padella poggia sul banner, senza
+  sovrapposizione, come nel mockup.
+- **Home desktop:** la fascia rossa di sinistra finiva con un taglio verticale a metà pagina. Ora è prolungata (1000
+  unità invece di 300) ed esce dal fondo in diagonale, passando dietro ai pulsanti.
+- **Home mobile:** il pulsante "Estrai una pastata" copriva il fondo della padella. Ora parte dal fondo della padella.
+- **Home tablet (600–899 px):** la scena era enorme; ora è larga al massimo 560 px, con le fasce che arrivano ai bordi.
+- **Banner #001 a 768 e 320 px:** l'etichetta "Illustrazione" finiva sotto il piatto (768) o veniva tagliata (320).
+  Il piatto lascia libera la fascia dell'etichetta; sotto 360 px l'etichetta è più piccola.
+- **Storia desktop:** la seppia della scena era tagliata in verticale a metà pagina (il taglio viene dalla reference)
+  e la tavola finiva di netto. Ora su desktop la scena sta a sinistra e arriva al bordo dello schermo, e la tavola
+  finisce con un angolo morbido.
 
 ## Microinterazioni
 

@@ -69,7 +69,7 @@ const pages: Array<{ name: string; w: number; h: number; html: () => Promise<str
     h: 105,
     // La coppia occupa 96 mm (riquadro dei personaggi 770 unità su 1670: le fasce escono dalla pagina ai lati).
     html: async () => `<div class="page" style="width:148mm;height:105mm;padding:7mm 9mm">
-      <div style="position:absolute;left:-8mm;bottom:-3mm;width:208.2mm">${duoHero}</div>
+      <div style="position:absolute;left:-95.3mm;bottom:-3mm;width:295.5mm">${duoHero}</div>
       <div class="kicker" style="font-size:2.3mm;position:relative">Edizione 001 — 22.12.2026</div>
       <div style="position:relative;width:62mm;margin-top:3.5mm">${wmRed}</div>
       <div class="it" style="position:relative;font-size:8mm;margin-top:1.5mm">DI SEPPIA.</div>

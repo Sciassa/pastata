@@ -5,7 +5,7 @@ Il nome è sempre e solo **PASTATA?!**.
 
 ## Regole non negoziabili
 - Il repository è **pubblico**: nessuna foto personale, nessun dato personale, nessun segreto. Le foto private stanno in `private/` (ignorata da git) e vanno solo nello storage privato Supabase.
-- Non inventare ricordi, voti, date o ricette delle pastate reali. Solo Pastata #001 esiste (foto autentica; ingredienti noti: crema di peperoni, speck croccante, burrata; procedimento ignoto).
+- Non inventare ricordi, voti, date o ricette delle pastate reali. Solo Pastata #001 esiste (foto autentica; ingredienti noti: crema di peperoni, speck croccante, robiola; procedimento ignoto).
 - Niente prezzi in euro. Rating 1–5 con etichette (vedi `docs/RECIPE_RATING_METHODOLOGY.md`).
 - Niente servizi a pagamento, niente funzionalità finte in produzione.
 

@@ -265,6 +265,12 @@ describe('la nostra storia', () => {
     ].join('\n\n');
     expect(readStory({ text: legacy }).text).toBe(DEFAULT_STORY);
   });
+  it('il testo di partenza con la burrata (sbagliata) passa a quello con la robiola', () => {
+    const wrong = DEFAULT_STORY.replace('e robiola.', 'e burrata.');
+    expect(wrong).not.toBe(DEFAULT_STORY);
+    expect(readStory({ text: wrong }).text).toBe(DEFAULT_STORY);
+    expect(DEFAULT_STORY).toContain('Crema di peperoni, speck croccante e robiola.');
+  });
   it('un testo personalizzato non viene mai sovrascritto', () => {
     expect(readStory({ text: 'Scritto da Seppia.' }).text).toBe('Scritto da Seppia.');
   });

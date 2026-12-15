@@ -41,7 +41,7 @@ const SCIMMIA_MANO = part('scimmia-mano');
 const SEPPIA_DUO = part('seppia-duo');
 const SEPPIA_DUO_MANO = part('seppia-duo-mano');
 const DUO = part('cucinano');
-const DUO_HERO = part('cucinano-esteso'); // stessa scena, con le fasce rosse prolungate a sinistra (300), destra (600) e sopra (120)
+const DUO_HERO = part('cucinano-esteso'); // stessa scena, con le fasce rosse prolungate a sinistra (1000, finché escono dal fondo), destra (600) e sopra (120)
 
 const n = (v: number) => String(Math.round(v * 10) / 10);
 /** Una parte posizionata: x, y dell'angolo in alto a sinistra, scala, specchio orizzontale opzionale. */
@@ -113,7 +113,7 @@ function spaghetti(cx: number, cy: number, w: number, lw: number) {
     `<path d="${mound}" fill="none" stroke="${P3}" stroke-width="${n(lw * 0.75)}" stroke-linejoin="round"/>`
   );
 }
-/** La prima pastata: pasta corta nella crema di peperoni, speck croccante, burrata al centro. */
+/** La prima pastata: pasta corta nella crema di peperoni, speck croccante, cucchiaiate di robiola. */
 function primaPastata(cx: number, cy: number, w: number, lw: number) {
   const h = w * 0.34;
   let out = `<path d="M${n(cx - w / 2)} ${n(cy)}C${n(cx - w * 0.44)} ${n(cy - h)} ${n(cx + w * 0.44)} ${n(cy - h)} ${n(cx + w / 2)} ${n(cy)}Z" fill="${P3}" stroke="#D9731A" stroke-width="${n(lw * 0.5)}"/>`;
@@ -132,10 +132,13 @@ function primaPastata(cx: number, cy: number, w: number, lw: number) {
     const s = w * 0.05;
     out += `<path transform="translate(${n(x)} ${n(y)}) rotate(${a})" d="M${n(-s)} 0L${n(-s * 0.2)} ${n(-s * 0.7)}L${n(s)} ${n(-s * 0.2)}L${n(s * 0.3)} ${n(s * 0.6)}Z" fill="${RED}" stroke="${RED}" stroke-width="${n(lw * 0.3)}" stroke-linejoin="round"/>`;
   }
-  // burrata
-  const br = w * 0.15;
-  out += `<path d="M${n(cx - br)} ${n(cy - h * 0.55)}c0 ${n(-br * 1.1)} ${n(br * 2)} ${n(-br * 1.1)} ${n(br * 2)} 0c0 ${n(br * 0.7)} ${n(-br * 2)} ${n(br * 0.7)} ${n(-br * 2)} 0z" fill="${WHITE}" ${line(lw * 0.8)}/>`;
-  out += `<path d="M${n(cx - br * 0.35)} ${n(cy - h * 0.55 - br * 0.55)}q${n(br * 0.4)} ${n(-br * 0.3)} ${n(br * 0.8)} 0" fill="none" ${line(lw * 0.5)}/>`;
+  // robiola: tre cucchiaiate bianche e morbide, con il ricciolo lasciato dal cucchiaio
+  const dollops: Array<[number, number, number]> = [[-0.02, -0.72, 1], [-0.24, -0.4, 0.72], [0.22, -0.48, 0.78]];
+  for (const [dx, dy, k] of dollops) {
+    const x = cx + dx * w, y = cy + dy * h, r = w * 0.085 * k;
+    out += `<path d="M${n(x - r * 1.25)} ${n(y + r * 0.45)}c${n(-r * 0.2)} ${n(-r * 0.9)} ${n(r * 0.5)} ${n(-r * 1.5)} ${n(r * 1.15)} ${n(-r * 1.45)}c${n(r * 0.75)} ${n(-r * 0.05)} ${n(r * 1.5)} ${n(r * 0.55)} ${n(r * 1.35)} ${n(r * 1.45)}c${n(-r * 0.6)} ${n(r * 0.4)} ${n(-r * 1.9)} ${n(r * 0.4)} ${n(-r * 2.5)} 0z" fill="${WHITE}" ${line(lw * 0.7)}/>`;
+    out += `<path d="M${n(x - r * 0.45)} ${n(y - r * 0.35)}q${n(r * 0.45)} ${n(-r * 0.5)} ${n(r * 0.9)} ${n(-r * 0.1)}" fill="none" ${line(lw * 0.45)}/>`;
+  }
   return out;
 }
 /** Vapore: tre onde rosse. */
@@ -252,11 +255,15 @@ function confetti(seed: number, x0: number, y0: number, w: number, h: number, lw
   return out;
 }
 /** Il tavolo: una fascia rossa come il colpo del marchio, con il filo bianco; copre la parte bassa dei personaggi. */
-function table(x: number, y: number, w: number, h: number, lw: number) {
+function table(x: number, y: number, w: number, h: number, lw: number, roundRight = false) {
+  // roundRight: il bordo destro finisce con un angolo morbido invece che con un taglio (pagina storia su desktop)
+  const r = roundRight ? Math.min(h * 0.6, 22) : 0;
+  const edge = (top: number) =>
+    roundRight ? `H${n(x + w - r)}Q${n(x + w)} ${n(top)} ${n(x + w)} ${n(top + r)}V${n(y + h)}` : `H${n(x + w)}V${n(y + h)}`;
   return (
-    `<path d="M${n(x)} ${n(y - lw * 1.6)}H${n(x + w)}V${n(y + h)}H${n(x)}Z" fill="${WHITE}"/>` +
-    `<path d="M${n(x)} ${n(y)}H${n(x + w)}V${n(y + h)}H${n(x)}Z" fill="${RED}"/>` +
-    `<path d="M${n(x)} ${n(y + lw * 2.2)}H${n(x + w)}" stroke="${WHITE}" stroke-width="${n(lw * 0.6)}"/>`
+    `<path d="M${n(x)} ${n(y - lw * 1.6)}${edge(y - lw * 1.6)}H${n(x)}Z" fill="${WHITE}"/>` +
+    `<path d="M${n(x)} ${n(y)}${edge(y)}H${n(x)}Z" fill="${RED}"/>` +
+    `<path d="M${n(x)} ${n(y + lw * 2.2)}H${n(x + w - r * 1.2)}" stroke="${WHITE}" stroke-width="${n(lw * 0.6)}"/>`
   );
 }
 
@@ -326,7 +333,7 @@ poses.push({ file: '03-scimmia', w: SCIMMIA.w, h: SCIMMIA.h, body: SCIMMIA.inner
   const body =
     put(SEPPIA_DUO_MANO, sx, sy, sS) +
     put(SCIMMIA_MANO, mx, my, sM) +
-    table(0, ty, w, h - ty, LWD) +
+    table(0, ty, w, h - ty, LWD, true) +
     plate(300, ty + 6, 104, LWD, primaPastata(300, ty + 8, 160, LWD)) +
     steam(300, ty - 52, 40, LWD);
   poses.push({ file: '07-ricordo', w, h, body, label: 'La seppia e la scimmietta a tavola con la prima pastata' });
@@ -398,7 +405,7 @@ poses.push({ file: '03-scimmia', w: SCIMMIA.w, h: SCIMMIA.h, body: SCIMMIA.inner
     w,
     h,
     body: plate(160, 136, 138, 4.4, primaPastata(160, 140, 214, 4.4)) + steam(160, 66, 50, 4.4),
-    label: 'Illustrazione della prima pastata: crema di peperoni, speck croccante e burrata',
+    label: 'Illustrazione della prima pastata: crema di peperoni, speck croccante e robiola',
   });
 }
 {
@@ -419,13 +426,15 @@ poses.push({ file: '03-scimmia', w: SCIMMIA.w, h: SCIMMIA.h, body: SCIMMIA.inner
     `<path d="M16 40c9-6 16 3 25-3s16 1 25-4" fill="none" stroke="${WHITE}" stroke-width="${lw * 0.8}" stroke-linecap="round"/>` +
     `<path d="M18 50c8-5 14 2 22-2" fill="none" stroke="${WHITE}" stroke-width="${lw * 0.6}" stroke-linecap="round"/>`;
   poses.push({ file: 'ingrediente-speck', w: 80, h: 80, body: speck, label: 'Speck croccante' });
-  // burrata: sfera bianca con il nodo in cima
-  const bur =
-    `<path d="M40 22c16 0 26 12 26 26S54 70 40 70 14 62 14 48s10-26 26-26z" fill="${WHITE}" ${line(lw)}/>` +
-    `<path d="M33 23c1-7 13-7 14 0" fill="${WHITE}" ${line(lw)}/>` +
-    `<path d="M34 16c3 3 9 3 12 0" fill="none" ${line(lw)}/>` +
-    `<path d="M24 46c2-8 8-13 15-14" fill="none" ${line(lw * 0.6)}/>`;
-  poses.push({ file: 'ingrediente-burrata', w: 80, h: 80, body: bur, label: 'Burrata' });
+  // robiola: panetto morbido visto di tre quarti, con una cucchiaiata già presa
+  const rob =
+    // panetto basso e morbido: facce un po' bombate, spigoli arrotondati
+    `<path d="M13 41c0-2 1-3 3-4l22-9c1.5-.6 2.5-.6 4 0l22 9c2 1 3 2 3 4v12c0 2-1 3-3 4l-22 9c-1.5.6-2.5.6-4 0l-22-9c-2-1-3-2-3-4z" fill="${WHITE}" ${line(lw)}/>` +
+    `<path d="M15 39.5l23 9.5c1.3.5 2.7.5 4 0l23-9.5M40 49.5v16" fill="none" ${line(lw * 0.9)}/>` +
+    // la cucchiaiata presa al centro: un incavo cremoso con il ricciolo del cucchiaio
+    `<path d="M31 37.5c2-3.5 16-3.5 18 0-2 3.5-16 3.5-18 0z" fill="${WHITE}" ${line(lw * 0.8)}/>` +
+    `<path d="M35 38.5q5 2.5 10 0" fill="none" ${line(lw * 0.55)}/>`;
+  poses.push({ file: 'ingrediente-robiola', w: 80, h: 80, body: rob, label: 'Robiola' });
 }
 
 for (const p of poses) writeFileSync(join(OUT, `${p.file}.svg`), svg(p));

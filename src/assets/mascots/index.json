@@ -7,7 +7,7 @@
   },
   {
     "file": "01-cucinano-hero.svg",
-    "width": 1670,
+    "width": 2370,
     "height": 548,
     "label": "La seppia e la scimmietta cucinano insieme una padella di spaghetti"
   },
@@ -87,7 +87,7 @@
     "file": "prima-pastata.svg",
     "width": 320,
     "height": 200,
-    "label": "Illustrazione della prima pastata: crema di peperoni, speck croccante e burrata"
+    "label": "Illustrazione della prima pastata: crema di peperoni, speck croccante e robiola"
   },
   {
     "file": "ingrediente-peperone.svg",
@@ -102,9 +102,9 @@
     "label": "Speck croccante"
   },
   {
-    "file": "ingrediente-burrata.svg",
+    "file": "ingrediente-robiola.svg",
     "width": 80,
     "height": 80,
-    "label": "Burrata"
+    "label": "Robiola"
   }
 ]

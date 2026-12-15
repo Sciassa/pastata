@@ -719,9 +719,10 @@
   max-width: 22ch;
   font-weight: 500;
 }
-/* La scena è la coppia che cucina (src/assets/mascots/01-cucinano-hero.svg, 1670 × 548): i personaggi occupano
-   x 300–1070 e y 120–548; le fasce rosse proseguono 300 a sinistra, 600 a destra e 120 sopra, così escono dallo
-   schermo invece di finire con un taglio netto. Il riquadro ha le proporzioni dei soli personaggi (770 × 428). */
+/* La scena è la coppia che cucina (src/assets/mascots/01-cucinano-hero.svg, 2370 × 548): i personaggi occupano
+   x 1000–1770 e y 120–548; le fasce rosse proseguono 1000 a sinistra (finché escono dal fondo, in diagonale), 600 a
+   destra e 120 sopra, così escono dallo schermo invece di finire con un taglio netto. Il riquadro ha le proporzioni
+   dei soli personaggi (770 × 428). */
 .hero__scene {
   position: relative;
   margin-inline: calc(var(--margin) * -1);
@@ -730,9 +731,9 @@
 }
 .hero__mascots {
   position: absolute;
-  left: -38.96%;
+  left: -129.87%;
   bottom: 0;
-  width: 216.88%;
+  width: 307.79%;
   max-width: none;
   height: auto;
 }
@@ -764,9 +765,18 @@
   .hero__scene {
     order: 2;
   }
+  /* Tablet in verticale: la coppia non supera 560 px; le fasce rosse escono comunque fino ai bordi. */
+  @media (min-width: 600px) {
+    .hero__scene {
+      width: 560px;
+      justify-self: center;
+      margin-inline: 0;
+    }
+  }
+  /* Il pulsante parte dal fondo della padella, senza coprirla. */
   .hero__ctas {
     order: 3;
-    margin-top: calc(var(--s-3) * -1);
+    margin-top: 0;
     padding-inline: var(--s-4);
   }
 }
@@ -780,11 +790,13 @@
     align-items: center;
     gap: var(--s-5);
   }
-  /* La scena scende sotto il bordo della sezione: il fondo della padella resta coperto dal banner della #001
-     (che sta sopra, z-index 1), come nel mockup, invece di finire con un taglio netto. */
+  /* La padella poggia sul banner della #001, come nel mockup: il banner segue la scena senza spazio e senza
+     coprirla. Le fasce rosse passano dietro al testo e ai pulsanti (che stanno sopra, z-index 2). */
   .hero__scene {
-    margin: 0 0 -72px;
     align-self: end;
+  }
+  .hero + .home-block {
+    padding-top: 0;
   }
   .hero__ctas {
     max-width: 440px;
@@ -823,12 +835,14 @@
   min-height: 132px;
 }
 .story-banner__art img {
+  /* Il piatto lascia libera la fascia in basso dell'etichetta "Illustrazione". */
   position: absolute;
-  inset: 6% 18% 6% 2%;
-  width: 80%;
-  height: 88%;
+  top: 8px;
+  left: 3%;
+  width: 79%;
+  height: calc(100% - 38px);
   object-fit: contain;
-  object-position: 50% 60%;
+  object-position: 50% 50%;
   z-index: 1;
 }
 .story-banner__swoosh {
@@ -849,6 +863,16 @@
   color: #161616;
   padding: 2px 6px;
   border-radius: 4px;
+  z-index: 2;
+}
+@media (max-width: 359px) {
+  .story-banner__tag {
+    left: 6px;
+    bottom: 6px;
+    font-size: 9px;
+    letter-spacing: 0.03em;
+    padding: 2px 4px;
+  }
 }
 .story-banner__text {
   display: grid;
@@ -3509,42 +3533,23 @@ a.timeline__what:hover {
   font-size: 1.5rem;
   color: var(--c-red-text);
 }
-.story-dedication {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: var(--s-3);
-  align-items: start;
-  background: var(--c-pasta-soft);
-  border-radius: var(--r-lg);
-  padding: var(--s-4);
-}
-.story-dedication__text {
-  font-style: italic;
-  font-weight: 700;
-  font-size: 1.25rem;
-  line-height: 1.35;
-  margin: var(--s-2) 0;
-}
-.story-dedication__text p {
-  margin: 0;
-}
 @media (max-width: 420px) {
   .timeline__item {
     grid-template-columns: 1fr;
     gap: 2px;
   }
-  .story-dedication {
-    grid-template-columns: 1fr;
-  }
 }
 @media (min-width: 900px) {
   .story-hero {
-    grid-template-columns: 1fr 1.1fr;
+    grid-template-columns: 1.1fr 1fr;
     align-items: center;
     padding-top: var(--s-6);
   }
+  /* La seppia della scena è tagliata a sinistra (come nella reference): su desktop la scena sta a sinistra e arriva
+     al bordo dello schermo, così il taglio coincide con il bordo invece di vedersi a metà pagina. */
   .story-hero__art {
-    margin-inline: 0;
+    order: -1;
+    margin-inline: calc(-1 * (var(--margin) + max(0px, (100vw - var(--maxw)) / 2))) 0;
   }
   .first {
     grid-template-columns: 1.1fr 1fr;

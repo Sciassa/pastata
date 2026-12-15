@@ -1,7 +1,17 @@
 # Stato del lavoro
 
-Aggiornato: 15.12.2026. `main` contiene le milestone 01 e 02 e pubblica la demo su GitHub Pages. La milestone 03 è sul
-branch `claude/stoic-edison-67l0pd`, in pull request verso `main`: si pubblica quando Pietro la unisce.
+Aggiornato: 15.12.2026. `main` contiene le milestone 01, 02 e 03 (pull request 1) e pubblica la demo su GitHub Pages.
+Le correzioni dopo la revisione di Pietro sono sul branch `claude/stoic-edison-67l0pd`, in una nuova pull request.
+
+## Correzioni dopo la revisione della milestone 03 (15.12.2026)
+
+- Prima pastata: **robiola, non burrata** (testo della storia, ingredienti, illustrazioni).
+- Tolta "Una riga di Pietro" dalla pagina storia.
+- Home: la padella non è più coperta dal banner #001 né dal pulsante su mobile; la fascia rossa di sinistra esce in
+  diagonale invece di finire con un taglio verticale; scena contenuta su tablet.
+- Banner #001: etichetta "Illustrazione" non più coperta (768 px) o tagliata (320 px).
+- Storia desktop: la scena arriva al bordo sinistro, niente seppia tagliata a metà pagina.
+- Dettagli: `DESIGN_QA_M3.md`, giro 3. Test: unit 37/37 · E2E live 64/64 · E2E demo 18/18 · build live e demo ok.
 
 ## Milestone 03 — Marchio, mascotte e racconto (15.12.2026)
 
@@ -12,7 +22,7 @@ branch `claude/stoic-edison-67l0pd`, in pull request verso `main`: si pubblica q
 - **12 pose + 5 elementi di supporto** in `src/assets/mascots/`, usate con `<Mascot name>`. Character sheet:
   `docs/qa/m3/character-sheet.png`.
 - **Home:** la coppia che cucina con le fasce rosse a vivo; banner #001 con l'illustrazione di crema di peperoni,
-  speck e burrata; "Tutte →".
+  speck e robiola; "Tutte →".
 - **La nostra storia:** testo di Pietro, impaginazione editoriale, trio di ingredienti della #001, foto vera solo ai
   membri. I testi già personalizzati non vengono toccati.
 - **Pose nei contesti:** estrazione, modalità cucina, diario (con "Pastata registrata." dopo il salvataggio), lista,
