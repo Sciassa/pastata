@@ -6,15 +6,15 @@ Generato da `npm run catalog:report` il 2026-12-15 a partire da `data/recipes.js
 
 | Voce | Valore | Obiettivo | Stato |
 | --- | --- | --- | --- |
-| Candidati raccolti (file grezzi) | 110 | 130–160 | **non raggiunto** |
-| Ricette nel catalogo | 108 | ≥ 100 | raggiunto |
-| Ricette valide (schema Zod) | 108 | tutte | raggiunto |
-| URL originali distinti | 108 | ≥ 100 | raggiunto |
-| Fonti editoriali indipendenti (autori/pubblicazioni) | 108 | ≥ 100 | raggiunto |
-| …di cui con esistenza verificata (letta o indicizzata) | 108 | ≥ 100 | raggiunto |
-| Domini/piattaforme distinti | 100 | ≥ 15 | raggiunto |
-| Entro 25 minuti | 70 (65%) | ≥ 70% | **non raggiunto** |
-| Entro 35 minuti | 104 (96%) | ≥ 90% | raggiunto |
+| Candidati raccolti (file grezzi) | 111 | 130–160 | **non raggiunto** |
+| Ricette nel catalogo | 109 | ≥ 100 | raggiunto |
+| Ricette valide (schema Zod) | 109 | tutte | raggiunto |
+| URL originali distinti | 109 | ≥ 100 | raggiunto |
+| Fonti editoriali indipendenti (autori/pubblicazioni) | 109 | ≥ 100 | raggiunto |
+| …di cui con esistenza verificata (letta o indicizzata) | 109 | ≥ 100 | raggiunto |
+| Domini/piattaforme distinti | 101 | ≥ 15 | raggiunto |
+| Entro 25 minuti | 71 (65%) | ≥ 70% | **non raggiunto** |
+| Entro 35 minuti | 105 (96%) | ≥ 90% | raggiunto |
 | Oltre 45 minuti | 0 | 0 | raggiunto |
 
 ### Cosa significa "verificata"
@@ -22,29 +22,29 @@ Generato da `npm run catalog:report` il 2026-12-15 a partire da `data/recipes.js
 L'ambiente di sviluppo non può aprire i siti di cucina (il proxy di rete li blocca); lo strumento di ricerca web invece funziona. Per questo:
 
 - **fetched** (pagina letta direttamente): **0**.
-- **search_indexed** (URL e contenuto visti nei risultati del motore di ricerca: titolo, autore, estratti con ingredienti e tempi): **108**.
+- **search_indexed** (URL e contenuto visti nei risultati del motore di ricerca: titolo, autore, estratti con ingredienti e tempi): **109**.
 - Le ricette con base **title** (19) hanno fonte esistente ma contenuto ricostruito editorialmente dal titolo e dalla tecnica nota: lo dichiara la pagina della ricetta, in rosso, nel blocco Fonte.
 
 Nessuna fonte è contata come "letta" se non lo è stata. Le fonti in `not_accessible` non sono contate tra le verificate.
 
 | Verifica | Ricette |
 | --- | --- |
-| search_indexed | 108 |
+| search_indexed | 109 |
 
 | Base del contenuto | Ricette |
 | --- | --- |
-| snippet | 89 |
+| snippet | 90 |
 | title | 19 |
 
 ## Piattaforme e domini
 
 | Piattaforma | Ricette |
 | --- | --- |
-| website | 105 |
+| website | 106 |
 | youtube | 2 |
 | tiktok | 1 |
 
-<details><summary>100 domini</summary>
+<details><summary>101 domini</summary>
 
 | Dominio | Ricette |
 | --- | --- |
@@ -52,6 +52,7 @@ Nessuna fonte è contata come "letta" se non lo è stata. Le fonti in `not_acces
 | youtube.com | 2 |
 | abcnews.go.com | 1 |
 | agrodolce.it | 1 |
+| altacucina.co | 1 |
 | andy-cooks.com | 1 |
 | avirtualvegan.com | 1 |
 | bbcgoodfoodme.com | 1 |
@@ -160,8 +161,8 @@ Nessuna fonte è contata come "letta" se non lo è stata. Le fonti in `not_acces
 | Fusion asiatiche | 11 | 10% |
 | Mare | 11 | 10% |
 | Verdure | 11 | 10% |
+| Cremose | 10 | 9% |
 | Croccanti | 10 | 9% |
-| Cremose | 9 | 8% |
 | Carne e salumi | 8 | 7% |
 | Pesti e salse verdi | 8 | 7% |
 | Pomodoro | 8 | 7% |
@@ -175,13 +176,12 @@ Nessuna fonte è contata come "letta" se non lo è stata. Le fonti in `not_acces
 
 | Fascia | Ricette | % |
 | --- | --- | --- |
-| ≤ 10 min | 0 | 0% |
-| 11–15 min | 4 | 4% |
-| 16–20 min | 38 | 35% |
-| 21–25 min | 28 | 26% |
+| ≤ 20 min | 42 | 39% |
+| 21–25 min | 29 | 27% |
 | 26–30 min | 18 | 17% |
 | 31–35 min | 16 | 15% |
-| 36–45 min | 4 | 4% |
+| 36–40 min | 3 | 3% |
+| 41–45 min | 1 | 1% |
 | > 45 min | 0 | 0% |
 
 Minimo 14 min · mediana 24 min · massimo 45 min.
@@ -190,18 +190,18 @@ Minimo 14 min · mediana 24 min · massimo 45 min.
 
 | Stelle | Costo | Velocità | Complessità |
 | --- | --- | --- | --- |
-| ★ | 22 | 20 | 10 |
-| ★★ | 68 | 46 | 57 |
-| ★★★ | 18 | 38 | 36 |
-| ★★★★ | 0 | 4 | 5 |
-| ★★★★★ | 0 | 0 | 0 |
+| ★ | 26 | 1 | 10 |
+| ★★ | 63 | 19 | 58 |
+| ★★★ | 20 | 18 | 36 |
+| ★★★★ | 0 | 29 | 5 |
+| ★★★★★ | 0 | 42 | 0 |
 
 ### Cucina, formato, diete
 
 | Cucina | Ricette |
 | --- | --- |
+| italiana | 25 |
 | italiana-regionale | 25 |
-| italiana | 24 |
 | internazionale | 16 |
 | americana | 10 |
 | fusion | 8 |
@@ -242,20 +242,79 @@ Formati di pasta distinti: **23**. Ricette vegetariane: **64**, vegane: **20**, 
 - Record incompleti (meno di 3 passaggi o ingredienti, campi mancanti): **0**.
 - Ricette senza visual: **0**. Tutti i visual sono illustrazioni originali generate dal codice (`data/assets_manifest.json`).
 - Asset senza licenza verificata: **0** (nessun asset di terzi).
-- Ricette senza i tre abbinamenti (vino, birra, analcolico): **0**. Stili distinti usati: vino 102, birra 67, analcolico 83.
+- Ricette senza i tre abbinamenti (vino, birra, analcolico): **0**. Stili distinti usati: vino 103, birra 68, analcolico 84.
 - Fonti non accessibili: **0**.
-- Ricette con adattamenti editoriali dichiarati: **108**; con tempi o quantità stimati: **108**.
+- Ricette con adattamenti editoriali dichiarati: **109**; con tempi o quantità stimati: **109**.
 
 ## Problemi culinari e correzioni
 
 | Ricetta | Segnalazione |
 | --- | --- |
+| #001 Mezze maniche ricotta, limone ed erbe | tempo totale 20 min sotto il minimo realistico 22 (acqua 10 + pasta 11 + 1) |
+| #001 Mezze maniche ricotta, limone ed erbe | ingrediente non citato nei passaggi: "maggiorana fresca" |
+| #001 Mezze maniche ricotta, limone ed erbe | ingrediente non citato nei passaggi: "menta fresca" |
+| #001 Mezze maniche ricotta, limone ed erbe | ingrediente non citato nei passaggi: "origano" |
+| #004 Spaghettoni mollicati con colatura di alici e prezzemolo | tempo totale 21 min sotto il minimo realistico 23 (acqua 10 + pasta 12 + 1) |
+| #011 Spaghetti burro, acciughe e scorza di limone | tempo totale 20 min sotto il minimo realistico 21 (acqua 10 + pasta 10 + 1) |
+| #012 Spaghetti aglio e olio con pomodori secchi e pangrattato dorato | tempo totale 18 min sotto il minimo realistico 21 (acqua 10 + pasta 10 + 1) |
+| #014 Fusilli integrali con hummus agli agrumi | tempo totale 18 min sotto il minimo realistico 21 (acqua 10 + pasta 10 + 1) |
+| #014 Fusilli integrali con hummus agli agrumi | ingrediente non citato nei passaggi: "limone non trattato" |
+| #014 Fusilli integrali con hummus agli agrumi | ingrediente non citato nei passaggi: "lime" |
+| #015 Pasta e fagioli lampo con borlotti e rosmarino | ingrediente non citato nei passaggi: "ditalini" |
+| #020 Spaghetti alla eoliana con tonno, pomodorini, capperi e olive | tempo totale 20 min sotto il minimo realistico 21 (acqua 10 + pasta 10 + 1) |
+| #021 Spaghetti con piselli, pomodoro ed erbe | tempo totale 20 min sotto il minimo realistico 21 (acqua 10 + pasta 10 + 1) |
+| #022 Pasta e cavolfiore risottata con pecorino | ingrediente non citato nei passaggi: "mezze maniche o pasta mista" |
 | #024 Spaghetti all'assassina in padella di ferro | nessun passaggio esplicito di cottura della pasta |
+| #025 Casarecce alla caprese con pomodori marinati e fiordilatte | tempo totale 20 min sotto il minimo realistico 22 (acqua 10 + pasta 11 + 1) |
+| #026 Pasta alla Norma con melanzane fritte e ricotta salata | ingrediente non citato nei passaggi: "rigatoni" |
+| #028 Spaghetti alla poverella con uova fritte e pecorino | tempo totale 18 min sotto il minimo realistico 21 (acqua 10 + pasta 10 + 1) |
+| #029 Spaghetti con peperoni cruschi, aglio e mollica fritta | tempo totale 20 min sotto il minimo realistico 21 (acqua 10 + pasta 10 + 1) |
+| #034 Linguine con funghi crudi al limone, aglio e timo | tempo totale 18 min sotto il minimo realistico 21 (acqua 10 + pasta 10 + 1) |
+| #035 Conchiglie al tonno con pomodorini e capperi croccanti | tempo totale 18 min sotto il minimo realistico 21 (acqua 10 + pasta 10 + 1) |
+| #039 Rigatoni all'harissa e mascarpone con basilico | tempo totale 20 min sotto il minimo realistico 22 (acqua 10 + pasta 11 + 1) |
 | #040 Orecchiette in un'unica pentola con salsiccia, asparagi, limone e basilico | nessun passaggio esplicito di cottura della pasta |
+| #041 Spaghetti con acciughe, aglio, limone e pangrattato croccante | tempo totale 18 min sotto il minimo realistico 20 (acqua 10 + pasta 9 + 1) |
+| #042 Pasta lampo al pesto di pomodori secchi, mandorle e ricotta | tempo totale 18 min sotto il minimo realistico 22 (acqua 10 + pasta 11 + 1) |
+| #043 Mezze maniche al tonno, capperi e pomodorini | tempo totale 22 min sotto il minimo realistico 23 (acqua 10 + pasta 12 + 1) |
+| #044 Spaghetti alla checca con pomodoro crudo e mozzarella | tempo totale 20 min sotto il minimo realistico 21 (acqua 10 + pasta 10 + 1) |
+| #046 Rigatoni alla zozzona con salsiccia, guanciale e tuorlo | ingrediente non citato nei passaggi: "passata o pelati" |
+| #048 Spaghetti con gamberi, peperoncino e pomodorini | tempo totale 20 min sotto il minimo realistico 21 (acqua 10 + pasta 10 + 1) |
+| #049 Pasta alla zuppa di cipolle con gruviera e porro croccante | ingrediente non citato nei passaggi: "mezze maniche" |
+| #049 Pasta alla zuppa di cipolle con gruviera e porro croccante | ingrediente non citato nei passaggi: "groviera (Gruyère)" |
+| #050 Pasta cremosa ricotta e limone | tempo totale 18 min sotto il minimo realistico 24 (acqua 10 + pasta 13 + 1) |
+| #050 Pasta cremosa ricotta e limone | ingrediente non citato nei passaggi: "basilico o menta" |
+| #052 Spaghetti piccanti al limone con pangrattato croccante | tempo totale 20 min sotto il minimo realistico 21 (acqua 10 + pasta 10 + 1) |
+| #053 Pasta primavera con zucchine, piselli e pomodorini | tempo totale 22 min sotto il minimo realistico 23 (acqua 10 + pasta 12 + 1) |
+| #053 Pasta primavera con zucchine, piselli e pomodorini | ingrediente non citato nei passaggi: "basilico o prezzemolo" |
+| #057 Penne masala all'indiana con verdure | ingrediente non citato nei passaggi: "foglie di fieno greco secche (kasuri methi)" |
+| #059 Spaghetti al kimchi con pancetta, funghi e mozzarella | ingrediente non citato nei passaggi: "champignon" |
+| #064 Fettuccine all'aglio in stile vietnamita-californiano | tempo totale 18 min sotto il minimo realistico 20 (acqua 10 + pasta 9 + 1) |
+| #066 Spaghetti Napolitan, la pasta al ketchup dei caffè giapponesi | tempo totale 20 min sotto il minimo realistico 22 (acqua 10 + pasta 11 + 1) |
+| #066 Spaghetti Napolitan, la pasta al ketchup dei caffè giapponesi | ingrediente non citato nei passaggi: "champignon" |
+| #067 Fusilli vegani cremosi al limone e asparagi con crema di tofu | ingrediente non citato nei passaggi: "prezzemolo o basilico" |
 | #068 Fettuccine vegane con alfredo leggera di cavolfiore | tag "vegana" dichiarato ma ingredienti animali presenti: tag rimosso |
+| #069 Espagueti verde, spaghetti messicani alla crema di peperoni verdi arrostiti | ingrediente non citato nei passaggi: "feta delicata o ricotta salata sbriciolata" |
+| #070 Spaghetti mediterranei all'olio con carciofini, olive e feta | tempo totale 17 min sotto il minimo realistico 19 (acqua 10 + pasta 8 + 1) |
+| B4-18 | tempo totale 18 min sotto il minimo realistico 20 (acqua 10 + pasta 9 + 1) |
+| #072 Spaghetti greci al burro nocciola con formaggi secchi | tempo totale 15 min sotto il minimo realistico 20 (acqua 10 + pasta 9 + 1) |
 | #073 Orzo greco cremoso con spinaci, feta, aneto e limone | nessun passaggio esplicito di cottura della pasta |
+| #074 Spaghetti ai gamberi alla portoghese con burro, limone e prezzemolo | ingrediente non citato nei passaggi: "parmigiano grattugiato" |
+| #075 Rigatoni cremosi al gochujang con burro e parmigiano | tempo totale 20 min sotto il minimo realistico 23 (acqua 10 + pasta 12 + 1) |
+| #076 Spaghetti con bolognese vegana di lenticchie rosse e noci | ingrediente non citato nei passaggi: "gherigli di noce" |
+| #076 Spaghetti con bolognese vegana di lenticchie rosse e noci | ingrediente non citato nei passaggi: "origano e timo secchi" |
+| #083 Älplermagronen: pasta e patate svizzere con formaggio d'alpeggio e cipolle dorate | ingrediente non citato nei passaggi: "mezze maniche o maccheroni" |
+| #084 Túrós csusza: pasta ungherese con formaggio fresco, panna acida e pancetta croccante | ingrediente non citato nei passaggi: "quark o ricotta vaccina ben asciutta" |
+| #084 Túrós csusza: pasta ungherese con formaggio fresco, panna acida e pancetta croccante | ingrediente non citato nei passaggi: "aneto o erba cipollina" |
+| #086 Tallarines verdes: spaghetti peruviani al pesto di spinaci, basilico e formaggio fresco | tempo totale 20 min sotto il minimo realistico 21 (acqua 10 + pasta 10 + 1) |
+| #088 Spaghetti alla salsa di noci ligure | tempo totale 18 min sotto il minimo realistico 21 (acqua 10 + pasta 10 + 1) |
+| #090 Espagueti rojo: spaghetti messicani al pomodoro, chipotle e panna | ingrediente non citato nei passaggi: "feta o primo sale" |
+| #092 Campanelle al burro nocciola con zucca croccante, salvia e pinoli | ingrediente non citato nei passaggi: "campanelle (o radiatori)" |
+| #096 Fusilli con sgombro in scatola, pomodorini schiacciati e olive taggiasche | tempo totale 18 min sotto il minimo realistico 22 (acqua 10 + pasta 11 + 1) |
+| #097 Ditalini cacio e uova al burro e prezzemolo | tempo totale 18 min sotto il minimo realistico 21 (acqua 10 + pasta 10 + 1) |
+| #100 Tagliatelle con piselli schiacciati, crème fraîche e prosciutto crudo strappato | tempo totale 16 min sotto il minimo realistico 18 (acqua 10 + pasta 7 + 1) |
+| #103 Tagliatelle al limone di Anna Del Conte con burro, erbe e parmigiano | tempo totale 15 min sotto il minimo realistico 18 (acqua 10 + pasta 7 + 1) |
 
-Correzioni automatiche applicate in build: **12** (allergeni aggiunti dagli ingredienti, nomi normalizzati).
+Correzioni automatiche applicate in build: **14** (allergeni aggiunti dagli ingredienti, nomi normalizzati).
 
 ### Note di revisione
 
@@ -301,6 +360,90 @@ Correzioni automatiche applicate in build: **12** (allergeni aggiunti dagli ingr
 - #082 Orzo con feta croccante in padella, pomodorini ed erbe — Food by Maria (foodbymaria.com)
 
 </details>
+
+## Milestone 04: prima e dopo
+
+Baseline: catalogo al commit `edd0588` (108 ricette). Revisione senza i file di audit esterni (non ricevuti nella sessione): le correzioni sono patch per ricetta in `data/review-m4.json`, applicate dalla pipeline e tracciate nel log.
+
+| Voce | Prima | Dopo |
+| --- | --- | --- |
+| Ricette attive | 108 | 109 |
+| Ricette revisionate (patch M04) | — | 0 |
+| Ricette aggiunte | — | 1 |
+| Ricette accorpate in un'altra (id conservato come alias) | — | 0 |
+| Ricette archiviate | — | 0 |
+| Fonti editoriali indipendenti | 108 | 109 |
+| Fonti lette direttamente | 0 | 0 |
+| Fonti viste solo negli estratti di ricerca | 108 | 109 |
+| …di cui ricostruite dal solo titolo | 19 | 19 |
+| Fonti non verificabili | 0 | 0 |
+| Entro 25 minuti | 70 (65%) | 71 (65%) |
+| Entro 35 minuti | 104 (96%) | 105 (96%) |
+| Tempo totale cambiato (ricette presenti prima e dopo) | — | 0 |
+| Stelle del costo cambiate | — | 41 |
+| Stelle della velocità cambiate (anche per la nuova scala) | — | 107 |
+| Stelle della complessità cambiate | — | 0 |
+| Con motivazione della complessità | 0 | 0 |
+
+### Valutazioni prima e dopo
+
+La velocità "prima" usa la scala precedente (10/15/20/30 minuti), "dopo" la scala M04 (20/25/30/40).
+
+| Stelle | Costo prima | Costo dopo | Velocità prima | Velocità dopo | Complessità prima | Complessità dopo |
+| --- | --- | --- | --- | --- | --- | --- |
+| ★ | 22 | 26 | 20 | 1 | 10 | 10 |
+| ★★ | 68 | 63 | 46 | 19 | 57 | 58 |
+| ★★★ | 18 | 20 | 38 | 18 | 36 | 36 |
+| ★★★★ | 0 | 0 | 4 | 29 | 5 | 5 |
+| ★★★★★ | 0 | 0 | 0 | 42 | 0 | 0 |
+
+### Reperibilità
+
+| Livello | Ricetta come scritta | Con le alternative indicate |
+| --- | --- | --- |
+| A — Spesa semplice | 68 (62%) | 107 (98%) |
+| B — Qualcosa di particolare | 29 (27%) | 2 (2%) |
+| C — Pastata sperimentale | 12 (11%) | 0 (0%) |
+
+Obiettivo: almeno l'85% realizzabile con una spesa normale o con una variante semplice documentata → 98% (raggiunto).
+Ricette con almeno un ingrediente specialistico (livello C): **16**: #29, #54, #56, #57, #61, #62, #65, #69, #71, #75, #79, #81, #90, #98, #104, #107.
+
+### Cucina (prima e dopo)
+
+| Cucina | Prima | Dopo |
+| --- | --- | --- |
+| americana | 10 | 10 |
+| cinese | 3 | 3 |
+| coreana | 3 | 3 |
+| filippina | 1 | 1 |
+| francese | 2 | 2 |
+| fusion | 8 | 8 |
+| giapponese | 4 | 4 |
+| greca | 4 | 4 |
+| indiana | 2 | 2 |
+| internazionale | 16 | 16 |
+| italiana | 24 | 25 |
+| italiana-regionale | 25 | 25 |
+| mediorientale | 1 | 1 |
+| messicana | 2 | 2 |
+| spagnola | 1 | 1 |
+| thai | 1 | 1 |
+| turca | 1 | 1 |
+
+### Prezzi del listino interno
+
+Le stelle del costo sono calcolate da `scripts/lib/prices.ts` sulle quantità per due persone (non sulle confezioni intere); fasce 3/5/8/12 euro. Gli euro restano in `data/cost-report.json` e non entrano mai nell'app.
+
+| Base del prezzo | Voci del listino |
+| --- | --- |
+| stima | 121 |
+| fonte-indiretta | 1 |
+
+Nessun prezzo è misurato a scaffale: i siti dei supermercati non erano raggiungibili dalla rete della sessione. Le stime sono dichiarate come tali.
+
+### Accorpamenti
+
+Nessuno.
 
 ## File
 
