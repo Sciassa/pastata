@@ -1,5 +1,5 @@
 /**
- * Genera gli asset del brand a partire dalle geometrie in src/brand (nessun file disegnato a mano):
+ * Genera gli asset del brand a partire da src/assets/brand (wordmark e mascotte generati da script):
  * favicon SVG/ICO, apple-touch-icon, icone PWA (anche maskable), logo SVG per chiaro e scuro.
  * Uso: npm run brand:assets
  */
@@ -7,14 +7,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import sharp from 'sharp';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import {
-  appIconSvg,
-  faviconSvg,
-  mascotSvg,
-  wordmarkSvg,
-  INK_ON_LIGHT,
-  LIGHT_ON_INK,
-} from '../src/brand/svg.ts';
+import { appIconSvg, faviconSvg, mascotSvg, wordmarkSvg, INK, RED } from './brand.mts';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const pub = join(root, 'public');
@@ -66,18 +59,10 @@ for (const s of [192, 512]) {
 }
 
 // Logo vettoriali per usi esterni (stampa, presentazioni, README).
-writeFileSync(join(brand, 'pastata-wordmark-light.svg'), wordmarkSvg({ palette: INK_ON_LIGHT, title: true }));
-writeFileSync(join(brand, 'pastata-wordmark-dark.svg'), wordmarkSvg({ palette: LIGHT_ON_INK, title: true }));
-writeFileSync(
-  join(brand, 'pastata-wordmark-mono.svg'),
-  wordmarkSvg({ palette: INK_ON_LIGHT, accent: false, title: true }),
-);
-writeFileSync(
-  join(brand, 'pastata-wordmark-square.svg'),
-  wordmarkSvg({ palette: INK_ON_LIGHT, shape: 'square', title: true }),
-);
-writeFileSync(join(brand, 'seppia-mascot.svg'), mascotSvg('idle', INK_ON_LIGHT));
-writeFileSync(join(brand, 'seppia-mascot-dark.svg'), mascotSvg('idle', LIGHT_ON_INK));
+writeFileSync(join(brand, 'pastata-wordmark-red.svg'), wordmarkSvg({ color: RED, title: true }));
+writeFileSync(join(brand, 'pastata-wordmark-ink.svg'), wordmarkSvg({ color: INK, title: true }));
+writeFileSync(join(brand, 'pastata-wordmark-white.svg'), wordmarkSvg({ color: '#FFFFFF', title: true }));
+for (const m of ['seppia', 'scimmia', 'cucinano'] as const) writeFileSync(join(brand, `${m}.svg`), mascotSvg(m));
 writeFileSync(join(brand, 'app-icon.svg'), appIconSvg(512));
 writeFileSync(join(brand, 'app-icon-1024.png'), await png(appIconSvg(1024), 1024));
 console.log('Asset del brand generati in public/ e brand/.');

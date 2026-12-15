@@ -1,30 +1,39 @@
+/* PASTATA?! — token "Sporty editorial": rosso e bianco dominanti, nero per il testo, giallo pasta come accento caldo. */
 :root {
   color-scheme: light;
-  --c-bg: #f4f2ed;
-  --c-surface: #fbfaf7;
-  --c-well: #eae7e0;
-  --c-ink: #111111;
-  --c-ink-2: #4a4946;
-  --c-ink-3: #6b6a66;
-  --c-line: #d9d6ce;
-  --c-steel: #a3a3a3;
-  --c-red: #d71920;
+  --c-bg: #f9f6f1;
+  --c-surface: #ffffff;
+  --c-well: #f2ede6;
+  --c-ink: #161616;
+  --c-ink-2: #46423e;
+  --c-ink-3: #6b665f;
+  --c-line: #e7e0d6;
+  --c-line-2: #d6cdc1;
+  --c-steel: #b9b1a6;
+  --c-red: #e50914;
+  --c-red-press: #c40711;
   --c-red-ink: #ffffff;
-  --c-grain: #e5c36d;
-  --c-on-grain: #111111;
+  --c-red-soft: #fde9e9;
+  --c-pasta: #f4c45b;
+  --c-pasta-soft: #fdf3dc;
+  --c-grain: var(--c-pasta);
+  --c-on-grain: #161616;
   --c-ok: #2f6b2a;
-  --c-scrim: rgb(17 17 17 / 0.42);
+  --c-scrim: rgb(22 22 22 / 0.45);
+  --c-card-shadow: 0 1px 0 rgb(22 22 22 / 0.04), 0 6px 18px -10px rgb(22 22 22 / 0.18);
 
   --f-sans: 'Archivo', 'Helvetica Neue', Arial, system-ui, sans-serif;
-  --f-mono: 'Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  /* Niente più monospace: i dati usano la sans con cifre tabellari. */
+  --f-mono: var(--f-sans);
 
-  --t-display: clamp(2.6rem, 10vw, 5.5rem);
-  --t-h1: clamp(2rem, 6vw, 3.25rem);
-  --t-h2: clamp(1.375rem, 3vw, 1.75rem);
+  --t-display: clamp(2.25rem, 8vw, 3.75rem);
+  --t-h1: clamp(1.75rem, 5.2vw, 2.5rem);
+  --t-h2: clamp(1.3rem, 3vw, 1.625rem);
   --t-h3: 1.125rem;
   --t-body: 1.0625rem;
   --t-small: 0.875rem;
   --t-data: 0.8125rem;
+  --t-kicker: 0.75rem;
   --t-cook: clamp(1.5rem, 5.5vw, 2.25rem);
 
   --s-1: 4px;
@@ -37,9 +46,15 @@
   --s-8: 64px;
   --s-9: 96px;
 
+  --r-xs: 6px;
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 20px;
+  --r-pill: 999px;
+
   --margin: 16px;
   --maxw: 1240px;
-  --radius-sheet: 16px;
+  --radius-sheet: 20px;
   --tap: 44px;
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -49,13 +64,13 @@
   --dur-ui: 200ms;
   --dur-sheet: 340ms;
 
-  --nav-h: 64px;
+  --nav-h: 66px;
   --safe-b: env(safe-area-inset-bottom, 0px);
   --safe-t: env(safe-area-inset-top, 0px);
 }
 
 @media (min-width: 600px) {
-  :root { --margin: 24px; --t-body: 1.0625rem; }
+  :root { --margin: 24px; }
 }
 @media (min-width: 900px) {
   :root { --margin: 32px; --t-body: 1rem; }
@@ -63,33 +78,43 @@
 
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --c-bg: #0d0d0c;
-  --c-surface: #171716;
-  --c-well: #222220;
-  --c-ink: #f4f2ed;
-  --c-ink-2: #bdbab2;
-  --c-ink-3: #8f8d87;
-  --c-line: #2e2d2b;
-  --c-steel: #5a5955;
-  --c-red: #ff4438;
-  --c-red-ink: #111111;
+  --c-bg: #141312;
+  --c-surface: #1e1c1a;
+  --c-well: #262321;
+  --c-ink: #f9f6f1;
+  --c-ink-2: #cfc8bf;
+  --c-ink-3: #a39b91;
+  --c-line: #34302c;
+  --c-line-2: #48423c;
+  --c-steel: #5d5750;
+  --c-red: #ff3b45;
+  --c-red-press: #ff5a62;
+  --c-red-ink: #160606;
+  --c-red-soft: #3a1416;
+  --c-pasta-soft: #3a2f17;
   --c-ok: #8fc46e;
   --c-scrim: rgb(0 0 0 / 0.6);
+  --c-card-shadow: 0 1px 0 rgb(0 0 0 / 0.3);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
     color-scheme: dark;
-    --c-bg: #0d0d0c;
-    --c-surface: #171716;
-    --c-well: #222220;
-    --c-ink: #f4f2ed;
-    --c-ink-2: #bdbab2;
-    --c-ink-3: #8f8d87;
-    --c-line: #2e2d2b;
-    --c-steel: #5a5955;
-    --c-red: #ff4438;
-    --c-red-ink: #111111;
+    --c-bg: #141312;
+    --c-surface: #1e1c1a;
+    --c-well: #262321;
+    --c-ink: #f9f6f1;
+    --c-ink-2: #cfc8bf;
+    --c-ink-3: #a39b91;
+    --c-line: #34302c;
+    --c-line-2: #48423c;
+    --c-steel: #5d5750;
+    --c-red: #ff3b45;
+    --c-red-press: #ff5a62;
+    --c-red-ink: #160606;
+    --c-red-soft: #3a1416;
+    --c-pasta-soft: #3a2f17;
     --c-ok: #8fc46e;
     --c-scrim: rgb(0 0 0 / 0.6);
+    --c-card-shadow: 0 1px 0 rgb(0 0 0 / 0.3);
   }
 }

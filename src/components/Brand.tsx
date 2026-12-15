@@ -1,70 +1,38 @@
-import { memo, useEffect, useState } from 'react';
-import { layoutDots } from '@/brand/dotfont';
-import { mascotPixels, type MascotPose } from '@/brand/mascot';
+import { memo } from 'react';
+import wordmarkSvg from '@/assets/brand/wordmark.svg?raw';
+import seppiaUrl from '@/assets/brand/seppia.svg';
+import seppiaCheerUrl from '@/assets/brand/seppia-cheer.svg';
+import scimmiaUrl from '@/assets/brand/scimmia.svg';
+import scimmiaCheerUrl from '@/assets/brand/scimmia-cheer.svg';
+import duoUrl from '@/assets/brand/cucinano.svg';
+import headUrl from '@/assets/brand/head.svg';
 
-/** Wordmark PASTATA?! in dot-matrix proprietario. Il "?!" usa il colore d'accento. */
+const WM_VIEWBOX = /viewBox="([^"]+)"/.exec(wordmarkSvg)![1]!;
+const WM_PATH = /<path d="([^"]+)"/.exec(wordmarkSvg)![1]!;
+const [, , WM_W, WM_H] = WM_VIEWBOX.split(' ').map(Number) as [number, number, number, number];
+
+/** Wordmark PASTATA?!: Archivo corsivo nero, ridisegnato in un solo tracciato. Colore da `currentColor` (rosso per default). */
 export const Wordmark = memo(function Wordmark({
   height = 20,
-  shape = 'dot',
-  accent = true,
   className,
   label = true,
 }: {
   height?: number;
-  shape?: 'dot' | 'square';
-  accent?: boolean;
   className?: string;
   label?: boolean;
 }) {
-  const { cells, width, height: h } = layoutDots('PASTATA?!');
-  const lig = width - 7;
   return (
     <svg
-      className={className}
-      viewBox={`0 0 ${width} ${h}`}
+      className={`wordmark ${className ?? ''}`}
+      viewBox={WM_VIEWBOX}
       height={height}
-      width={(height * width) / h}
+      width={Math.round((height * WM_W) / WM_H)}
       role={label ? 'img' : undefined}
       aria-label={label ? 'PASTATA?!' : undefined}
       aria-hidden={label ? undefined : true}
+      focusable="false"
     >
-      {cells.map((c) => {
-        const fill = accent && c.x >= lig ? 'var(--c-red)' : 'currentColor';
-        return shape === 'dot' ? (
-          <circle key={`${c.x}-${c.y}`} cx={c.x + 0.5} cy={c.y + 0.5} r={0.42} fill={fill} />
-        ) : (
-          <rect key={`${c.x}-${c.y}`} x={c.x} y={c.y} width={1.02} height={1.02} fill={fill} />
-        );
-      })}
-    </svg>
-  );
-});
-
-/** Testo breve in dot-matrix (numeri, sigle). Mai per frasi. */
-export const DotText = memo(function DotText({
-  text,
-  height = 18,
-  className,
-  off = false,
-}: {
-  text: string;
-  height?: number;
-  className?: string;
-  off?: boolean;
-}) {
-  const { cells, width, height: h } = layoutDots(text, { includeOff: off });
-  return (
-    <svg className={className} viewBox={`0 0 ${width} ${h}`} height={height} width={(height * width) / h} aria-hidden="true">
-      {cells.map((c) => (
-        <circle
-          key={`${c.x}-${c.y}`}
-          cx={c.x + 0.5}
-          cy={c.y + 0.5}
-          r={0.4}
-          fill={c.on ? 'currentColor' : 'var(--c-steel)'}
-          opacity={c.on ? 1 : 0.35}
-        />
-      ))}
+      <path d={WM_PATH} fill="currentColor" />
     </svg>
   );
 });
@@ -73,68 +41,82 @@ export function pad3(n: number) {
   return String(n).padStart(3, '0');
 }
 
-/** "N°047" con numero in dot-matrix; il testo accessibile è "Ricetta numero 47". */
-export function RecipeNumber({ n, height = 16, className }: { n: number; height?: number; className?: string }) {
+/** Numero editoriale in corsivo pesante ("N°047"). Il testo accessibile è "Numero 47". */
+export function RecipeNumber({ n, className }: { n: number; height?: number; className?: string }) {
   return (
     <span className={`recipe-number ${className ?? ''}`}>
       <span className="sr-only">Numero {n}</span>
-      <DotText text={pad3(n)} height={height} />
+      <span aria-hidden="true">
+        N°<b>{pad3(n)}</b>
+      </span>
     </span>
   );
 }
 
-const COLORS = {
-  body: 'currentColor',
-  fin: 'var(--c-ink-3)',
-  pupil: 'currentColor',
-  pasta: 'var(--c-grain)',
-} as const;
+/** Numero o sigla in evidenza (contatori, #001). Sostituisce il vecchio dot-matrix: testo vero, corsivo pesante. */
+export function BigNumber({ text, className, size = 'md' }: { text: string; className?: string; size?: 'sm' | 'md' | 'lg' | 'xl' }) {
+  return <span className={`big-number big-number--${size} ${className ?? ''}`}>{text}</span>;
+}
 
-/** La seppia. `animated` fa sbattere le palpebre ogni tanto (disattivato con movimento ridotto). */
+export type MascotPose = 'idle' | 'blink' | 'empty' | 'sleep' | 'mark' | 'cheer';
+export type MascotWho = 'seppia' | 'scimmia' | 'duo';
+
+const SOURCES: Record<MascotWho, Partial<Record<MascotPose, string>> & { default: string }> = {
+  seppia: { default: seppiaUrl, cheer: seppiaCheerUrl, mark: headUrl },
+  scimmia: { default: scimmiaUrl, cheer: scimmiaCheerUrl },
+  duo: { default: duoUrl },
+};
+const RATIO: Record<string, number> = {
+  [seppiaUrl]: 330 / 288,
+  [seppiaCheerUrl]: 330 / 288,
+  [scimmiaUrl]: 290 / 240,
+  [scimmiaCheerUrl]: 290 / 240,
+  [duoUrl]: 470 / 640,
+  [headUrl]: 1,
+};
+const NAMES: Record<MascotWho, string> = {
+  seppia: 'La seppia con la bandana',
+  scimmia: 'La scimmietta',
+  duo: 'La seppia e la scimmietta che cucinano insieme',
+};
+
+/**
+ * Le mascotte: la seppia (Seppia) e la scimmietta (Pietro). Illustrazioni SVG originali, generate da scripts/generate-mascots.mts.
+ * `animated` aggiunge un piccolo movimento una tantum all'ingresso (niente loop continui; spento con movimento ridotto).
+ */
 export function Mascot({
   pose = 'idle',
+  who = 'seppia',
   size = 96,
   animated = false,
   className,
   title,
 }: {
   pose?: MascotPose;
+  who?: MascotWho;
   size?: number;
   animated?: boolean;
   className?: string;
   title?: string;
 }) {
-  const [blink, setBlink] = useState(false);
-  useEffect(() => {
-    if (!animated || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    let t: number;
-    const loop = () => {
-      t = window.setTimeout(() => {
-        setBlink(true);
-        window.setTimeout(() => setBlink(false), 140);
-        loop();
-      }, 2600 + Math.random() * 2400);
-    };
-    loop();
-    return () => window.clearTimeout(t);
-  }, [animated]);
-  const actual: MascotPose = blink && pose === 'idle' ? 'blink' : pose;
-  const { pixels, w, h } = mascotPixels(actual);
+  const set = SOURCES[who];
+  const src = set[pose] ?? set.default;
+  const h = Math.round(size * (RATIO[src] ?? 1));
   return (
-    <svg
-      className={className}
-      viewBox={`0 0 ${w} ${h}`}
+    <img
+      className={`mascot ${animated ? 'mascot--enter' : ''} ${className ?? ''}`}
+      src={src}
       width={size}
-      height={(size * h) / w}
-      role={title ? 'img' : undefined}
-      aria-label={title}
+      height={h}
+      alt={title ?? ''}
       aria-hidden={title ? undefined : true}
-    >
-      {pixels.map((p) =>
-        p.kind === 'eye' ? null : (
-          <circle key={`${p.x}-${p.y}`} cx={p.x + 0.5} cy={p.y + 0.5} r={0.45} fill={COLORS[p.kind]} />
-        ),
-      )}
-    </svg>
+      draggable={false}
+      decoding="async"
+      data-who={who}
+      data-pose={pose}
+      title={undefined}
+    />
   );
 }
+
+export const MASCOT_NAMES = NAMES;

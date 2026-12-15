@@ -11,7 +11,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import QRCode from 'qrcode';
 import { chromium } from 'playwright';
-import { wordmarkSvg, mascotSvg, INK_ON_LIGHT, LIGHT_ON_INK } from '../src/brand/svg.ts';
+import { wordmarkSvg, mascotSvg, RED } from './brand.mts';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const outDir = join(root, 'print');
@@ -25,20 +25,20 @@ if (target && !/^https:\/\/[a-z0-9.-]+\.[a-z]{2,}(\/[\w\-./?=&]*)?$/i.test(targe
 const font = (f: string) => readFileSync(join(root, 'src/assets/fonts', f)).toString('base64');
 const CSS = `
 @font-face{font-family:Archivo;src:url(data:font/woff2;base64,${font('archivo-latin-wdth-normal.woff2')}) format('woff2');font-weight:100 900;font-stretch:62% 125%}
-@font-face{font-family:Plex;src:url(data:font/woff2;base64,${font('ibm-plex-mono-latin-400-normal.woff2')}) format('woff2')}
+@font-face{font-family:Archivo;font-style:italic;src:url(data:font/woff2;base64,${font('archivo-latin-wdth-italic.woff2')}) format('woff2');font-weight:100 900;font-stretch:62% 125%}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 body{font-family:Archivo,sans-serif;color:#111}
 .page{position:relative;overflow:hidden}
-.mono{font-family:Plex,monospace;letter-spacing:.08em;text-transform:uppercase}
+.mono{font-weight:700;letter-spacing:.14em;text-transform:uppercase}
 .cond{font-weight:800;font-stretch:66%;line-height:.92;text-transform:uppercase}
 svg{display:block}
 `;
 
-const wmDark = wordmarkSvg({ palette: LIGHT_ON_INK });
-const wmLight = wordmarkSvg({ palette: INK_ON_LIGHT });
-const mascotDark = mascotSvg('idle', LIGHT_ON_INK, 'dot');
-const mascotLight = mascotSvg('idle', INK_ON_LIGHT, 'dot');
+const wmDark = wordmarkSvg({ color: '#FFFFFF' });
+const wmLight = wordmarkSvg({ color: RED });
+const mascotDark = mascotSvg('seppia');
+const mascotLight = mascotSvg('seppia');
 
 async function qrBlock(size: string): Promise<string> {
   if (!target)

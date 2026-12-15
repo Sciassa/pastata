@@ -7,7 +7,7 @@ import { useToast } from '@/state/toast';
 import { useDiary, formatDiaryDate, averageScore } from '@/state/diary';
 import { MembersOnly } from '@/components/Gate';
 import { PrivatePhoto } from '@/components/PrivatePhoto';
-import { DotText, pad3 } from '@/components/Brand';
+import { BigNumber, pad3 } from '@/components/Brand';
 import { Confirm } from '@/components/Sheet';
 import { EmptyState, Loading } from '@/components/States';
 import { usePageTitle } from '@/lib/usePageTitle';
@@ -67,7 +67,7 @@ function Entry() {
     <article className="entry">
       <header className="entry__head">
         <p className="entry__number" aria-label={`Pastata numero ${e.number}`}>
-          <DotText text={`#${pad3(e.number)}`} height={28} />
+          <BigNumber text={`#${pad3(e.number)}`} size="md" />
         </p>
         <h1 className="t-display">{title}</h1>
         <p className="t-muted">{formatDiaryDate(e)}</p>

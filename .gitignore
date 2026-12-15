@@ -36,3 +36,4 @@ supabase/.branches/
 dist-e2e
 test-results/
 print/*.html
+plates-preview.png

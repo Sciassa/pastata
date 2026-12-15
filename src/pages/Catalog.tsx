@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, useDeferredValue } from 'react';
-import { Link, useSearchParams } from 'react-router';
+import { Link, useLocation, useSearchParams } from 'react-router';
 import { Search, SlidersHorizontal, X } from 'lucide-react';
 import { useCatalog } from '@/state/catalog';
 import { useCollections } from '@/state/collections';
@@ -28,6 +28,7 @@ export default function Catalog() {
   const { sets } = useCollections();
   const [params, setParams] = useSearchParams();
   const [sheet, setSheet] = useState(false);
+  const focusSearch = Boolean((useLocation().state as { focusSearch?: boolean } | null)?.focusSearch);
 
   // Ripristina gli ultimi filtri se si arriva senza parametri (navigazione dal menu).
   useEffect(() => {
@@ -93,6 +94,7 @@ export default function Catalog() {
                 type="search"
                 value={f.q}
                 placeholder="Ricetta o ingrediente"
+                autoFocus={focusSearch}
                 enterKeyHint="search"
                 onChange={(e) => set({ q: e.target.value })}
               />

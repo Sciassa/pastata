@@ -1,19 +1,21 @@
 import { useMemo } from 'react';
 import { Link } from 'react-router';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, BookOpen, Dices } from 'lucide-react';
 import { useCatalog } from '@/state/catalog';
-import { useAuth } from '@/state/auth';
 import { readProfile } from '@/domain/settings';
 import { CATEGORY_LABELS, type Category } from '@/domain/constants';
 import type { Recipe } from '@/domain/schema';
 import { RecipeVisual } from '@/components/RecipeVisual';
-import { RecipeNumber, Mascot } from '@/components/Brand';
+import { Mascot, RecipeNumber, Wordmark } from '@/components/Brand';
 import { RatingRow } from '@/components/Rating';
-import { RecipeCard, Minutes } from '@/components/RecipeCard';
+import { Minutes } from '@/components/RecipeCard';
+import { CategoryIcon } from '@/components/CategoryIcon';
+import { Swoosh } from '@/components/Swoosh';
 import { SkeletonCards, ErrorState } from '@/components/States';
 import { PASTA_LABEL } from '@/domain/labels';
 import { usePageTitle } from '@/lib/usePageTitle';
 import { seeded } from '@/domain/draw';
+import { plateSvg } from '@/visual/plate';
 
 /** Ricetta consigliata: scelta dal proprietario, altrimenti una al giorno (stabile per tutta la giornata). */
 function useFeatured(recipes: Recipe[], featuredId: unknown): Recipe | undefined {
@@ -28,71 +30,123 @@ function useFeatured(recipes: Recipe[], featuredId: unknown): Recipe | undefined
   }, [recipes, featuredId]);
 }
 
+/**
+ * Illustrazione del banner #001: un piatto di pasta generico, senza condimenti.
+ * La ricetta della prima pastata non è nota, quindi l'illustrazione non ne suggerisce una.
+ */
+const STORY_ART = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(plateSvg({ id: 'pastata-001-illustrazione', shape: 'spaghetti', sauce: 'olio', hero: [] }));
+
 export default function HomePage() {
   usePageTitle();
   const { recipes, ready, error, settings } = useCatalog();
-  const { status } = useAuth();
+  const owner = readProfile(settings.profile).ownerName;
   const featured = useFeatured(recipes, (settings.featured as { id?: string } | undefined)?.id);
 
   const quick = useMemo(() => recipes.filter((r) => r.times.total <= 20).sort((a, b) => a.times.total - b.times.total).slice(0, 8), [recipes]);
-  const cheap = useMemo(() => recipes.filter((r) => r.ratings.cost === 1 && r.id !== featured?.id).slice(0, 4), [recipes, featured]);
   const byCategory = useMemo(() => {
     const m = new Map<Category, number>();
     for (const r of recipes) m.set(r.category, (m.get(r.category) ?? 0) + 1);
-    return [...m.entries()].sort((a, b) => b[1] - a[1]);
+    return [...m.entries()].sort((a, b) => b[1] - a[1]).map(([c]) => c);
   }, [recipes]);
 
   if (error) return <div className="page"><ErrorState title="Il ricettario non si è caricato">{error}</ErrorState></div>;
 
   return (
     <div className="home">
-      <section className="home-hero" aria-labelledby="hero-title">
-        <div className="home-hero__intro wrap">
-          <p className="home-hero__owner">
-            Il ricettario di {readProfile(settings.profile).ownerName}{ready ? <> · <span className="t-data">{recipes.length}</span> ricette</> : null}
-          </p>
-          <Link to="/estrai" className="btn btn--primary btn--lg home-hero__draw">
-            Estrai una pastata
-          </Link>
+      <section className="hero" aria-labelledby="hero-title">
+        <div className="hero__inner wrap">
+          <div className="hero__text">
+            <p className="kicker">Il ricettario di {owner}</p>
+            <h1 id="hero-title" className="hero__title">
+              <Wordmark height={96} className="hero__wordmark" />
+            </h1>
+            <p className="hero__sub">Ricette di pasta, veloci, sfiziose e da rifare insieme.</p>
+            <div className="hero__ctas">
+              <Link to="/estrai" className="btn btn--primary btn--xl btn--block hero__cta">
+                <Dices size={26} strokeWidth={1.8} aria-hidden="true" />
+                <span>Estrai una pastata</span>
+                <ArrowRight size={24} strokeWidth={2} aria-hidden="true" className="btn__end" />
+              </Link>
+              <Link to="/ricette" className="btn btn--outline btn--xl btn--block hero__cta">
+                <BookOpen size={24} strokeWidth={1.8} aria-hidden="true" />
+                <span>Vai alle ricette</span>
+              </Link>
+            </div>
+          </div>
+          <div className="hero__scene">
+            <Swoosh className="hero__swoosh" />
+            <Mascot who="duo" size={560} className="hero__mascots" title="La seppia e la scimmietta cucinano insieme una padella di spaghetti" />
+          </div>
         </div>
+      </section>
 
-        {featured ? (
-          <article className="poster wrap">
-            <Link to={`/ricette/${featured.slug}`} className="poster__visual" tabIndex={-1} aria-hidden="true">
-              <RecipeVisual recipe={featured} size={44} eager decorative />
+      <section className="wrap home-block" aria-label="La prima pastata">
+        <Link to="/la-nostra-storia" className="story-banner">
+          <span className="story-banner__art">
+            <img src={STORY_ART} alt="" width={400} height={400} loading="lazy" decoding="async" />
+            <Swoosh variant="banner" className="story-banner__swoosh" />
+            <span className="story-banner__tag">Illustrazione</span>
+          </span>
+          <span className="story-banner__text">
+            <span className="kicker kicker--red">Pastata #001</span>
+            <span className="story-banner__title">Dove tutto è iniziato.</span>
+          </span>
+          <ArrowRight size={26} strokeWidth={2} aria-hidden="true" className="story-banner__arrow" />
+        </Link>
+      </section>
+
+      <section className="wrap home-block" aria-labelledby="cat-title">
+        <header className="block-head">
+          <h2 id="cat-title" className="kicker">Esplora per categoria</h2>
+          <Link to="/ricette" className="link-more">
+            Vedi tutte <ArrowRight size={16} strokeWidth={2.2} aria-hidden="true" />
+          </Link>
+        </header>
+        <ul className="cat-tiles" role="list">
+          {byCategory.map((c) => (
+            <li key={c}>
+              <Link to={`/ricette?cat=${c}`} className="cat-tile">
+                <CategoryIcon category={c} size={36} className="cat-tile__icon" />
+                <span className="cat-tile__name">{CATEGORY_LABELS[c]}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {featured ? (
+        <section className="wrap home-block" aria-labelledby="today-title">
+          <header className="block-head">
+            <h2 id="today-title" className="kicker">La pastata di oggi</h2>
+          </header>
+          <article className="today">
+            <Link to={`/ricette/${featured.slug}`} className="today__visual" tabIndex={-1} aria-hidden="true">
+              <RecipeVisual recipe={featured} decorative />
             </Link>
-            <div className="poster__body">
-              <p className="poster__kicker">
-                <RecipeNumber n={featured.number} height={14} />
-                <span className="t-small t-muted">La pastata di oggi</span>
-              </p>
-              <h1 id="hero-title" className="t-display poster__title">
+            <div className="today__body">
+              <RecipeNumber n={featured.number} />
+              <h3 className="t-h2 today__title">
                 <Link to={`/ricette/${featured.slug}`}>{featured.title}</Link>
-              </h1>
-              <p className="poster__desc prose t-muted">{featured.description}</p>
+              </h3>
+              <p className="t-muted prose today__desc">{featured.description}</p>
               <dl className="spec">
                 <RatingRow kind="cost" value={featured.ratings.cost} />
                 <RatingRow kind="speed" value={featured.ratings.speed} extra={`${featured.times.total} min`} />
                 <RatingRow kind="complexity" value={featured.ratings.complexity} />
               </dl>
-              <Link to={`/ricette/${featured.slug}`} className="btn btn--ink">
+              <Link to={`/ricette/${featured.slug}`} className="btn btn--outline">
                 Apri la ricetta <ArrowRight size={18} aria-hidden="true" />
               </Link>
             </div>
           </article>
-        ) : (
-          <div className="wrap">
-            <h1 id="hero-title" className="sr-only">PASTATA?!</h1>
-            <div className="poster poster--skeleton" aria-hidden="true" />
-          </div>
-        )}
-      </section>
+        </section>
+      ) : null}
 
-      <section className="band wrap" aria-labelledby="quick-title">
-        <header className="band__head">
-          <h2 id="quick-title" className="t-h2">Entro venti minuti</h2>
+      <section className="wrap home-block" aria-labelledby="quick-title">
+        <header className="block-head">
+          <h2 id="quick-title" className="kicker">Entro venti minuti</h2>
           <Link to="/ricette?minuti=20&ordine=tempo" className="link-more">
-            Tutte
+            Tutte <ArrowRight size={16} strokeWidth={2.2} aria-hidden="true" />
           </Link>
         </header>
         {ready ? (
@@ -100,7 +154,7 @@ export default function HomePage() {
             {quick.map((r) => (
               <li key={r.id}>
                 <Link to={`/ricette/${r.slug}`} className="quick-item">
-                  <RecipeVisual recipe={r} size={28} decorative className="quick-item__visual" />
+                  <RecipeVisual recipe={r} decorative className="quick-item__visual" />
                   <span className="quick-item__title">{r.title}</span>
                   <span className="quick-item__meta t-small t-faint">{PASTA_LABEL[r.pasta.shape]}</span>
                   <Minutes m={r.times.total} />
@@ -113,10 +167,12 @@ export default function HomePage() {
         )}
       </section>
 
-      <section className="band band--split wrap" aria-labelledby="pantry-title">
+      <section className="wrap home-block" aria-labelledby="pantry-title">
         <div className="pantry-cta">
-          <h2 id="pantry-title" className="t-h1">Cosa abbiamo in casa?</h2>
-          <p className="t-muted prose">Scrivi cosa c'è in frigo e in dispensa: ti mostriamo le pastate che puoi fare con quello, e cosa manca.</p>
+          <div>
+            <h2 id="pantry-title" className="t-h2">Cosa abbiamo in casa?</h2>
+            <p className="t-muted prose">Scrivi cosa c'è in frigo e in dispensa: escono le pastate che si possono fare, e cosa manca.</p>
+          </div>
           <div className="chip-row">
             {['limone', 'tonno', 'ceci', 'zucchine', 'uova', 'pomodorini'].map((i) => (
               <Link key={i} to={`/in-casa?ing=${encodeURIComponent(i)}`} className="chip">
@@ -124,67 +180,25 @@ export default function HomePage() {
               </Link>
             ))}
           </div>
-          <Link to="/in-casa" className="btn btn--ghost">
+          <Link to="/in-casa" className="btn btn--outline">
             Apri la dispensa
           </Link>
-        </div>
-        <div className="cheap">
-          <h2 className="t-h3">Con quasi niente</h2>
-          <p className="t-small t-faint">Costo: una stella su cinque.</p>
-          <div className="grid-cards grid-cards--2">
-            {cheap.map((r) => (
-              <RecipeCard key={r.id} recipe={r} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="band wrap" aria-labelledby="cat-title">
-        <header className="band__head">
-          <h2 id="cat-title" className="t-h2">Per tipo di pastata</h2>
-        </header>
-        <ul className="index-list" role="list">
-          {byCategory.map(([c, n]) => (
-            <li key={c}>
-              <Link to={`/ricette?cat=${c}`} className="index-list__item">
-                <span className="index-list__name">{CATEGORY_LABELS[c]}</span>
-                <span className="index-list__count t-data">{n}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="band band--diary wrap" aria-labelledby="diary-title">
-        <div className="diary-teaser">
-          <Mascot pose="idle" size={120} animated className="diary-teaser__mascot" />
-          <div>
-            <h2 id="diary-title" className="t-h2">Il diario delle pastate</h2>
-            <p className="t-muted prose">
-              Le pastate cucinate davvero, con foto, voti e cosa avete cambiato. Si comincia dalla #001.
-            </p>
-            {status === 'member' ? (
-              <Link to="/diario" className="btn btn--ink">
-                Apri il diario
-              </Link>
-            ) : (
-              <Link to="/diario" className="btn btn--ghost">
-                {status === 'unconfigured' ? 'Com’è fatto il diario' : 'Accedi al diario'}
-              </Link>
-            )}
-          </div>
         </div>
       </section>
 
       <footer className="site-footer wrap">
-        <p className="t-small t-faint">
-          Edizione 001 · 22.12.2026. Ogni ricetta riporta la sua fonte; testi riscritti, illustrazioni originali.
-        </p>
-        <nav className="site-footer__links t-small" aria-label="Altre pagine">
-          <Link to="/hall-of-fame">Hall of Fame</Link>
-          <Link to="/in-casa">Cosa abbiamo in casa</Link>
-          <Link to="/profilo">Profilo e app</Link>
-        </nav>
+        <Mascot who="scimmia" size={44} />
+        <div>
+          <p className="t-small t-faint">
+            Edizione 001 · 22.12.2026. Ogni ricetta riporta la sua fonte; testi riscritti, illustrazioni originali.
+          </p>
+          <nav className="site-footer__links t-small" aria-label="Altre pagine">
+            <Link to="/la-nostra-storia">La nostra storia</Link>
+            <Link to="/hall-of-fame">Hall of Fame</Link>
+            <Link to="/in-casa">Cosa abbiamo in casa</Link>
+            <Link to="/profilo">Profilo e app</Link>
+          </nav>
+        </div>
       </footer>
     </div>
   );

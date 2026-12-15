@@ -402,13 +402,15 @@ function build(): void {
   writeFileSync(join(DATA, 'sources.csv'), [header.join(','), ...rows].join('\n') + '\n');
 
   const manifest = {
-    note: 'Tutti i visual delle ricette sono illustrazioni SVG originali generate in modo deterministico dal codice di PASTATA?! (src/components/RecipeVisual.tsx). Nessuna foto o video di terzi è incluso. Le foto personali del Diario non sono nel repository: stanno nello storage privato Supabase.',
+    note: 'Tutti i visual delle ricette sono illustrazioni vettoriali originali (piatto visto dall\'alto) generate in modo deterministico dal codice di PASTATA?! (src/visual/plate.ts). Non sono fotografie e non lo dichiarano. Nessuna foto o video di terzi è incluso. Le foto personali del Diario non sono nel repository: stanno nello storage privato.',
     license: 'Stessa licenza del codice del progetto; nessun diritto di terzi.',
     assets: recipes.map((r) => ({
       recipe: r.id,
       number: r.number,
       kind: 'illustration',
-      generator: 'src/components/RecipeVisual.tsx',
+      generator: 'src/visual/plate.ts',
+      style: 'illustrazione vettoriale flat, vista dall\'alto',
+      replaceableWithPhoto: true,
       seed: r.id,
       inputs: { shape: r.pasta.shape, sauce: r.visual.sauce, hero: r.visual.hero },
       origin: 'originale (generata)',
@@ -418,14 +420,11 @@ function build(): void {
       licenseVerified: true,
     })),
     brand: [
-      { file: 'public/favicon.svg', origin: 'originale', generator: 'scripts/generate-brand-assets.ts' },
-      { file: 'public/icons/*', origin: 'originale', generator: 'scripts/generate-brand-assets.ts' },
+      { file: 'src/assets/brand/wordmark.svg', origin: 'originale (Archivo corsivo nero ridisegnato in tracciato)', generator: 'scripts/generate-wordmark.py', license: 'SIL OFL 1.1 (font di partenza) + progetto' },
+      { file: 'src/assets/brand/{seppia,seppia-cheer,scimmia,scimmia-cheer,cucinano,head}.svg', origin: 'originale', generator: 'scripts/generate-mascots.mts', license: 'progetto' },
+      { file: 'public/favicon.svg', origin: 'originale', generator: 'scripts/generate-brand-assets.mts' },
+      { file: 'public/icons/*', origin: 'originale', generator: 'scripts/generate-brand-assets.mts' },
       { file: 'src/assets/fonts/archivo-*.woff2', origin: 'Archivo — Omnibus-Type', license: 'SIL OFL 1.1' },
-      {
-        file: 'src/assets/fonts/ibm-plex-mono-*.woff2',
-        origin: 'IBM Plex Mono — IBM',
-        license: 'SIL OFL 1.1',
-      },
     ],
   };
   writeFileSync(join(DATA, 'assets_manifest.json'), JSON.stringify(manifest, null, 1) + '\n');

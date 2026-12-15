@@ -4,7 +4,7 @@ import { useCatalog } from '@/state/catalog';
 import { useAuth } from '@/state/auth';
 import { useDiary } from '@/state/diary';
 import { readDedication, readProfile } from '@/domain/settings';
-import { Wordmark, Mascot, DotText } from '@/components/Brand';
+import { Wordmark, Mascot, BigNumber } from '@/components/Brand';
 import { SignInButton } from '@/components/Gate';
 import { usePageTitle } from '@/lib/usePageTitle';
 
@@ -69,7 +69,7 @@ function FirstPastata({ status }: { status: ReturnType<typeof useAuth>['status']
     const first = entries.find((e) => e.number === 1);
     return first ? (
       <Link to={`/diario/${first.id}`} className="gift__first">
-        <DotText text="#001" height={18} /> <span>La prima pastata</span>
+        <BigNumber text="#001" size="sm" /> <span>La prima pastata</span>
       </Link>
     ) : null;
   }

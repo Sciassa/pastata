@@ -8,7 +8,7 @@ import { activeFilterCount, applyFilters, EMPTY_FILTERS, type Filters } from '@/
 import { drawRecipe, reelSequence } from '@/domain/draw';
 import { ingredientVocabulary } from '@/domain/pantry';
 import type { Recipe } from '@/domain/schema';
-import { DotText, Mascot, pad3 } from '@/components/Brand';
+import { BigNumber, Mascot, pad3 } from '@/components/Brand';
 import { RecipeVisual } from '@/components/RecipeVisual';
 import { RatingRow } from '@/components/Rating';
 import { FilterFields } from '@/components/Filters';
@@ -97,7 +97,7 @@ export default function Draw() {
       <div className="draw__layout">
         <section className="draw__machine" aria-labelledby="draw-status">
           <div className={`display ${phase}`} aria-hidden="true">
-            <DotText text={display ? pad3(display) : '???'} height={72} off className="display__digits" />
+            <BigNumber text={display ? pad3(display) : '???'} className="display__digits" size="xl" />
             <Mascot pose={phase === 'rolling' ? 'blink' : phase === 'done' ? 'idle' : 'sleep'} size={64} className="display__mascot" />
           </div>
           <p id="draw-status" className="sr-only" aria-live="polite">

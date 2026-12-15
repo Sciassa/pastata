@@ -1,32 +1,29 @@
-import { useEffect, useState } from 'react';
-import { Link, NavLink, Outlet, useLocation } from 'react-router';
-import { BookOpen, House, NotebookPen, ShoppingBasket, UserRound, WifiOff } from 'lucide-react';
-import { Wordmark } from './Brand';
+import { useEffect, useState, type FormEvent } from 'react';
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router';
+import { BookOpen, Dices, House, Images, Menu, Search, ShoppingCart, UserRound, WifiOff } from 'lucide-react';
+import { Mascot, Wordmark } from './Brand';
+import { Sheet } from './Sheet';
 import { useAuth } from '@/state/auth';
 import { useCatalog } from '@/state/catalog';
 import { UpdatePrompt } from './UpdatePrompt';
 
-function DrawIcon() {
-  // "?!" a punti: l'icona dell'estrazione.
-  const dots = [
-    [1, 0], [2, 0], [0, 1], [3, 1], [3, 2], [2, 3], [1, 4], [1, 6],
-    [5, 0], [5, 1], [5, 2], [5, 3], [5, 4], [5, 6],
-  ];
-  return (
-    <svg viewBox="0 0 6 7" width="22" height="22" aria-hidden="true">
-      {dots.map(([x, y]) => (
-        <circle key={`${x}-${y}`} cx={x! + 0.5} cy={y! + 0.5} r={0.42} fill="currentColor" />
-      ))}
-    </svg>
-  );
-}
+const ICON = { size: 24, strokeWidth: 1.9, 'aria-hidden': true } as const;
 
 const NAV = [
-  { to: '/', label: 'Inizio', icon: <House size={22} strokeWidth={1.75} aria-hidden="true" />, end: true },
-  { to: '/ricette', label: 'Ricette', icon: <BookOpen size={22} strokeWidth={1.75} aria-hidden="true" /> },
-  { to: '/estrai', label: 'Estrai', icon: <DrawIcon />, accent: true },
-  { to: '/spesa', label: 'Spesa', icon: <ShoppingBasket size={22} strokeWidth={1.75} aria-hidden="true" /> },
-  { to: '/diario', label: 'Diario', icon: <NotebookPen size={22} strokeWidth={1.75} aria-hidden="true" /> },
+  { to: '/', label: 'Home', icon: <House {...ICON} />, end: true },
+  { to: '/ricette', label: 'Ricette', icon: <BookOpen {...ICON} /> },
+  { to: '/estrai', label: 'Estrai', icon: <Dices {...ICON} /> },
+  { to: '/diario', label: 'Diario', icon: <Images {...ICON} /> },
+  { to: '/spesa', label: 'Lista', icon: <ShoppingCart {...ICON} /> },
+];
+
+/** Pagine secondarie: nel menu su mobile, nella barra su desktop (le prime) o nel menu. */
+const MORE = [
+  { to: '/la-nostra-storia', label: 'La nostra storia' },
+  { to: '/in-casa', label: 'Cosa abbiamo in casa?' },
+  { to: '/ricette?raccolta=favorite', label: 'Preferite' },
+  { to: '/hall-of-fame', label: 'Hall of Fame' },
+  { to: '/profilo', label: 'Profilo e impostazioni' },
 ];
 
 function useOnline() {
@@ -63,8 +60,33 @@ function AccountButton() {
   }
   return (
     <Link to="/profilo" className="account-btn account-btn--guest" aria-label="Profilo, accesso e impostazioni">
-      <UserRound size={20} strokeWidth={1.75} aria-hidden="true" />
+      <UserRound size={22} strokeWidth={1.9} aria-hidden="true" />
     </Link>
+  );
+}
+
+function HeaderSearch() {
+  const navigate = useNavigate();
+  const [q, setQ] = useState('');
+  const submit = (e: FormEvent) => {
+    e.preventDefault();
+    const t = q.trim();
+    navigate(t ? `/ricette?q=${encodeURIComponent(t)}` : '/ricette', { state: { focusSearch: !t } });
+    setQ('');
+  };
+  return (
+    <form className="topsearch" role="search" onSubmit={submit}>
+      <Search size={18} strokeWidth={2} aria-hidden="true" className="topsearch__icon" />
+      <input
+        type="search"
+        className="topsearch__input"
+        placeholder="Cerca una pastata o un ingrediente"
+        aria-label="Cerca nelle ricette"
+        value={q}
+        onChange={(e) => setQ(e.target.value)}
+        enterKeyHint="search"
+      />
+    </form>
   );
 }
 
@@ -72,10 +94,12 @@ export function AppShell() {
   const online = useOnline();
   const { sync } = useCatalog();
   const { pathname } = useLocation();
+  const [menu, setMenu] = useState(false);
   const immersive = pathname.endsWith('/cucina') || pathname === '/regalo';
 
   useEffect(() => {
     window.scrollTo({ top: 0 });
+    setMenu(false);
   }, [pathname]);
 
   return (
@@ -86,17 +110,18 @@ export function AppShell() {
       {!immersive && (
         <header className="topbar">
           <div className="topbar__inner">
-            <Link to="/" className="topbar__brand" aria-label="PASTATA?! — inizio">
-              <Wordmark height={18} label={false} />
+            <Link to="/" className="topbar__brand" aria-label="PASTATA?! — home">
+              <Mascot pose="mark" size={40} className="topbar__mascot" />
+              <Wordmark height={20} label={false} />
             </Link>
             <nav className="topnav" aria-label="Principale">
               {NAV.map((n) => (
-                <NavLink key={n.to} to={n.to} end={n.end} className={({ isActive }) => `topnav__link ${n.accent ? 'topnav__link--accent' : ''} ${isActive ? 'is-active' : ''}`}>
+                <NavLink key={n.to} to={n.to} end={n.end} className={({ isActive }) => `topnav__link ${isActive ? 'is-active' : ''}`}>
                   {n.label}
                 </NavLink>
               ))}
-              <NavLink to="/in-casa" className={({ isActive }) => `topnav__link ${isActive ? 'is-active' : ''}`}>
-                In casa
+              <NavLink to="/la-nostra-storia" className={({ isActive }) => `topnav__link ${isActive ? 'is-active' : ''}`}>
+                Storia
               </NavLink>
             </nav>
             <div className="topbar__end">
@@ -105,7 +130,15 @@ export function AppShell() {
                   <WifiOff size={14} aria-hidden="true" /> Offline
                 </span>
               )}
+              <HeaderSearch />
+              <span className="topbar__rule" aria-hidden="true" />
+              <Link to="/ricette" state={{ focusSearch: true }} className="icon-btn topbar__search-btn" aria-label="Cerca nelle ricette">
+                <Search size={24} strokeWidth={1.9} aria-hidden="true" />
+              </Link>
               <AccountButton />
+              <button type="button" className="icon-btn topbar__menu" aria-label="Apri il menu" aria-haspopup="dialog" onClick={() => setMenu(true)}>
+                <Menu size={26} strokeWidth={1.9} aria-hidden="true" />
+              </button>
             </div>
           </div>
           {online && sync === 'unavailable' && (
@@ -122,13 +155,24 @@ export function AppShell() {
       {!immersive && (
         <nav className="bottomnav" aria-label="Principale">
           {NAV.map((n) => (
-            <NavLink key={n.to} to={n.to} end={n.end} className={({ isActive }) => `bottomnav__item ${n.accent ? 'bottomnav__item--accent' : ''} ${isActive ? 'is-active' : ''}`}>
+            <NavLink key={n.to} to={n.to} end={n.end} className={({ isActive }) => `bottomnav__item ${isActive ? 'is-active' : ''}`}>
               <span className="bottomnav__icon">{n.icon}</span>
               <span className="bottomnav__label">{n.label}</span>
             </NavLink>
           ))}
         </nav>
       )}
+      <Sheet open={menu} onClose={() => setMenu(false)} title="Menu" size="sm">
+        <ul className="menu-list" role="list">
+          {[...NAV.slice(1), ...MORE].map((m) => (
+            <li key={m.to}>
+              <Link to={m.to} className="menu-list__item" onClick={() => setMenu(false)}>
+                {m.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </Sheet>
       <UpdatePrompt />
     </div>
   );

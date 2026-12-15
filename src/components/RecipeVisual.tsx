@@ -1,12 +1,14 @@
 import { memo } from 'react';
 import type { Recipe } from '@/domain/schema';
-import { recipeVisualDataUri } from '@/visual/compose';
+import { recipeVisualDataUri } from '@/visual/plate';
 import { PASTA_LABEL } from '@/domain/labels';
 
-/** Illustrazione dot-matrix della ricetta (originale, deterministica). Non è una foto: l'alt lo dice. */
+/**
+ * Illustrazione vettoriale della ricetta (originale, deterministica). Non è una foto: l'alt lo dice.
+ * `size` resta per compatibilità: l'SVG è vettoriale e si adatta al contenitore.
+ */
 export const RecipeVisual = memo(function RecipeVisual({
   recipe,
-  size = 40,
   className,
   eager = false,
   decorative = false,
@@ -17,20 +19,16 @@ export const RecipeVisual = memo(function RecipeVisual({
   eager?: boolean;
   decorative?: boolean;
 }) {
-  const uri = recipeVisualDataUri(
-    { id: recipe.id, shape: recipe.pasta.shape, sauce: recipe.visual.sauce, hero: recipe.visual.hero },
-    size,
-    size,
-  );
+  const uri = recipeVisualDataUri({ id: recipe.id, shape: recipe.pasta.shape, sauce: recipe.visual.sauce, hero: recipe.visual.hero });
   return (
     <img
       className={`recipe-visual ${className ?? ''}`}
       src={uri}
-      width={size * 12}
-      height={size * 12}
+      width={400}
+      height={400}
       loading={eager ? 'eager' : 'lazy'}
       decoding="async"
-      alt={decorative ? '' : `Illustrazione a punti: ${PASTA_LABEL[recipe.pasta.shape].toLowerCase()} nel piatto, vista dall'alto`}
+      alt={decorative ? '' : `Illustrazione: ${PASTA_LABEL[recipe.pasta.shape].toLowerCase()} nel piatto, vista dall'alto`}
       draggable={false}
     />
   );

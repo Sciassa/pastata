@@ -23,7 +23,9 @@
     "catalog:report": "tsx scripts/data-quality-report.ts",
     "brand:assets": "tsx scripts/generate-brand-assets.mts",
     "print:postcard": "tsx scripts/generate-print.mts",
-    "import:pastata-001": "tsx scripts/import-private-photo.ts"
+    "import:pastata-001": "tsx scripts/import-private-photo.ts",
+    "brand:mascots": "tsx scripts/generate-mascots.mts",
+    "brand:preview-visuals": "tsx scripts/preview-visuals.mts"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^5.3.1",

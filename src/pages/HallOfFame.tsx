@@ -3,7 +3,7 @@ import { useCatalog } from '@/state/catalog';
 import { useDiary, averageScore, formatDiaryDate } from '@/state/diary';
 import { CATEGORY_LABELS, type Category } from '@/domain/constants';
 import { MembersOnly } from '@/components/Gate';
-import { DotText, pad3 } from '@/components/Brand';
+import { BigNumber, pad3 } from '@/components/Brand';
 import { EmptyState, Loading } from '@/components/States';
 import { usePageTitle } from '@/lib/usePageTitle';
 import { entryTitle } from './Diary';
@@ -63,12 +63,12 @@ function Board() {
   return (
     <div className="hof__grid">
       <section className="hof__stat">
-        <DotText text={pad3(entries.length)} height={48} />
+        <BigNumber text={pad3(entries.length)} size="lg" />
         <p className="t-small t-muted">{entries.length === 1 ? 'pastata registrata' : 'pastate registrate'}</p>
       </section>
       {allScores.length > 0 && (
         <section className="hof__stat">
-          <DotText text={fmt(allScores.reduce((a, b) => a + b, 0) / allScores.length).replace(',', '.')} height={48} />
+          <BigNumber text={fmt(allScores.reduce((a, b) => a + b, 0) / allScores.length).replace(',', '.')} size="lg" />
           <p className="t-small t-muted">voto medio su {allScores.length} voti</p>
         </section>
       )}

@@ -4,7 +4,7 @@ import { useCatalog } from '@/state/catalog';
 import { useDiary, formatDiaryDate, averageScore } from '@/state/diary';
 import { MembersOnly } from '@/components/Gate';
 import { PrivatePhoto } from '@/components/PrivatePhoto';
-import { DotText, pad3 } from '@/components/Brand';
+import { BigNumber, pad3 } from '@/components/Brand';
 import { EmptyState, ErrorState, Loading } from '@/components/States';
 import { usePageTitle } from '@/lib/usePageTitle';
 import type { DiaryEntry } from '@/lib/backend';
@@ -69,7 +69,7 @@ function DiaryList() {
                       <PrivatePhoto photo={e.photos[0]} alt="" sizes="(min-width: 900px) 33vw, 100vw" />
                     ) : (
                       <span className="archive__nophoto">
-                        <DotText text={pad3(e.number)} height={40} off />
+                        <BigNumber text={pad3(e.number)} size="md" />
                       </span>
                     )}
                   </span>
