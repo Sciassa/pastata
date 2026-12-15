@@ -88,14 +88,54 @@ Focus: contorno 3 px rosso con offset. Target tattili ≥ 44×44 px.
 
 ## 6. Marchio e mascotte
 
-Generati da script, SVG puri senza riferimenti esterni (`npm run brand:mascots`, `scripts/generate-brand-assets.mts`):
+Aggiornato con la milestone 03. Le due mascotte vengono dalle illustrazioni approvate da Pietro, tracciate in vettoriale
+(`brand/parts/`, script in `scripts/trace/`). Nessun generatore d'immagini, niente figure umane, niente personaggi
+commerciali, niente emoji.
 
-- **Seppia** = Seppia: mantello a cupola con bandana a pois e fiocco, pinne ondulate, quattro braccia e due tentacoli
-  arricciati. È una seppia, non un polpo.
-- **Scimmietta** = Pietro: rossa, maschera chiara sul muso, in piedi.
-- Varianti: `seppia`, `seppia-cheer`, `scimmia`, `scimmia-cheer`, `cucinano` (insieme sulla padella), `head` (header,
-  favicon, icona PWA). Niente figure umane, niente personaggi commerciali, niente emoji.
-- Icona PWA: fondo bianco caldo, fascia rossa, testa della seppia; versione maskable con zona sicura.
+**Wordmark.** `src/assets/brand/wordmark.svg`, un solo tracciato in `currentColor`. È Archivo (OFL) italico, peso 900,
+larghezza 78, +2° di inclinazione, con le lettere posizionate come nel mockup. Si rigenera con
+`python scripts/generate-wordmark.py` (serve `fonttools`).
+
+**Logo.** Varianti in `brand/` (`npm run brand:assets`):
+- `pastata-logo.svg`, con la seppia, principale; `pastata-logo-scuro.svg` per fondi scuri; `pastata-logo-mono.svg`
+  monocromatico;
+- `pastata-wordmark-{red,ink,white}.svg`, solo la scritta, anche per la stampa;
+- `favicon.svg`/`.ico` con la seppia nel cerchio; icone PWA 192/512 e maskable, apple-touch-icon.
+
+**Personaggi.**
+- **Seppia** = Seppia: mantello largo e inclinato con pois, bandana rossa con fiocco, sguardo deciso, sorriso,
+  tentacoli arricciati. Contorno rosso su riempimento bianco.
+- **Scimmietta** = Pietro: rossa piena, orecchie tonde, muso bianco, ciuffo, forchetta nera. Sempre a busto.
+- Stesso spessore di linea per entrambi (≈ 3,8 alla scala della seppia singola). Gli oggetti disegnati in codice
+  (piatto, dado, cuore, lista…) usano lo stesso spessore e la stessa palette: rosso `#E50914`, inchiostro `#272625`,
+  bianco caldo, tre gialli pasta.
+
+**Pose.** `src/assets/mascots/` (`npm run brand:mascots`, elenco in `index.json`). Nel codice si usano solo con
+`<Mascot name="…" />` (`src/components/Brand.tsx`): il nome è quello del file senza numero.
+
+| N. | Nome | Dove si usa |
+|---|---|---|
+| 01 | `cucinano`, `cucinano-hero` | hero della home (versione con fasce estese), cartolina, fascetta |
+| 02 | `seppia` | header, logo, favicon, icona PWA, caricamento, accessi |
+| 03 | `scimmia` | ciò che viene da Pietro: dedica, footer; pannello |
+| 04 | `estrai` | pagina Estrai (dado, non slot machine) |
+| 05 | `chef` | modalità cucina |
+| 06 | `affamata` | catalogo senza risultati, dispensa, estrazione senza candidati |
+| 07 | `ricordo` | La nostra storia |
+| 08 | `diario` | diario vuoto |
+| 09 | `spesa` | lista della spesa vuota |
+| 10 | `riuscita` | dopo il salvataggio di una pastata, fine della modalità cucina, Hall of Fame vuota |
+| 11 | `preferiti` | preferiti vuoti |
+| 12 | `vuoto` | stati vuoti generici, 404 |
+| — | `prima-pastata`, `ingrediente-{peperone,speck,burrata}` | banner #001 e storia (illustrazioni, non la foto) |
+| — | `seppia-testa` | ritagli piccoli |
+
+**Regole d'uso.**
+- Una mascotte per schermata al massimo, e solo dove spiega qualcosa: uno stato vuoto, un momento riuscito,
+  l'identità.
+- Mai dentro le card delle ricette o accanto ai dati.
+- Animazioni solo all'entrata o durante un'azione (estrazione), mai in loop; ferme con `prefers-reduced-motion`.
+- Sempre `<img>` con larghezza e altezza dichiarate (CLS 0). `priority` solo per l'header e la scena della home.
 
 ## 7. Illustrazioni dei piatti
 

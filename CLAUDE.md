@@ -5,7 +5,7 @@ Il nome è sempre e solo **PASTATA?!**.
 
 ## Regole non negoziabili
 - Il repository è **pubblico**: nessuna foto personale, nessun dato personale, nessun segreto. Le foto private stanno in `private/` (ignorata da git) e vanno solo nello storage privato Supabase.
-- Non inventare ricordi, voti, date o ricette delle pastate reali. Solo Pastata #001 esiste (foto autentica, ricetta ignota).
+- Non inventare ricordi, voti, date o ricette delle pastate reali. Solo Pastata #001 esiste (foto autentica; ingredienti noti: crema di peperoni, speck croccante, burrata; procedimento ignoto).
 - Niente prezzi in euro. Rating 1–5 con etichette (vedi `docs/RECIPE_RATING_METHODOLOGY.md`).
 - Niente servizi a pagamento, niente funzionalità finte in produzione.
 
@@ -21,4 +21,5 @@ Il nome è sempre e solo **PASTATA?!**.
 - Dati: `data/` (catalogo statico versionato), schema in `src/domain/schema.ts`
 - Backend: `supabase/migrations/`, test RLS in `supabase/tests/`
 - Deploy e consegna: `docs/DEPLOYMENT_GUIDE.md`, `docs/OWNER_HANDOVER.md`, prima del live `docs/LIVE_RELEASE_CHECKLIST.md`
-- Demo: `docs/DEMO_GUIDE.md` · QA visiva: `docs/DESIGN_QA_RESTYLE.md`, screenshot in `docs/qa/restyle/`
+- Demo: `docs/DEMO_GUIDE.md` · QA visiva: `docs/DESIGN_QA_M3.md` (ultima), `docs/DESIGN_QA_RESTYLE.md`, screenshot in `docs/qa/`
+- Mascotte: `src/assets/mascots/` via `<Mascot name>`; usi e regole in `docs/DESIGN_SYSTEM.md` §6
