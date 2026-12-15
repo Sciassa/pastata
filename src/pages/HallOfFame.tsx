@@ -31,7 +31,15 @@ function Board() {
   if (status !== 'ready') return <Loading />;
   if (entries.length === 0)
     return (
-      <EmptyState title="Ancora niente da premiare" pose="riuscita" action={<Link to="/diario/nuova" className="btn btn--ink">Registra una pastata</Link>}>
+      <EmptyState
+        title="Ancora niente da premiare"
+        pose="riuscita"
+        action={
+          <Link to="/diario/nuova" className="btn btn--ink">
+            Registra una pastata
+          </Link>
+        }
+      >
         <p>Le classifiche nascono dalle pastate registrate, con i vostri voti. Nessun numero inventato.</p>
       </EmptyState>
     );
@@ -42,8 +50,15 @@ function Board() {
     .sort((a, b) => b.avg - a.avg || a.e.number - b.e.number);
 
   const byRecipe = new Map<string, number>();
-  for (const e of entries) if (e.recipeId) byRecipe.set(e.recipeId, (byRecipe.get(e.recipeId) ?? 0) + 1);
-  const most = [...byRecipe.entries()].filter(([, n]) => n > 1).sort((a, b) => b[1] - a[1]).slice(0, 5);
+  for (const e of entries)
+    if (e.recipeId) {
+      const rid = byId.get(e.recipeId)?.id ?? e.recipeId; // vecchi id accorpati contano con la ricetta che resta
+      byRecipe.set(rid, (byRecipe.get(rid) ?? 0) + 1);
+    }
+  const most = [...byRecipe.entries()]
+    .filter(([, n]) => n > 1)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 5);
 
   const redo = entries.filter((e) => e.wouldRedo === 'si');
   const latest = [...entries].sort((a, b) => b.number - a.number).slice(0, 3);
@@ -58,17 +73,23 @@ function Board() {
   const allScores = entries.flatMap((e) => e.ratings.map((r) => r.score));
 
   const people = new Map<string, number[]>();
-  for (const e of entries) for (const r of e.ratings) people.set(r.participant, [...(people.get(r.participant) ?? []), r.score]);
+  for (const e of entries)
+    for (const r of e.ratings) people.set(r.participant, [...(people.get(r.participant) ?? []), r.score]);
 
   return (
     <div className="hof__grid">
       <section className="hof__stat">
         <BigNumber text={pad3(entries.length)} size="lg" />
-        <p className="t-small t-muted">{entries.length === 1 ? 'pastata registrata' : 'pastate registrate'}</p>
+        <p className="t-small t-muted">
+          {entries.length === 1 ? 'pastata registrata' : 'pastate registrate'}
+        </p>
       </section>
       {allScores.length > 0 && (
         <section className="hof__stat">
-          <BigNumber text={fmt(allScores.reduce((a, b) => a + b, 0) / allScores.length).replace(',', '.')} size="lg" />
+          <BigNumber
+            text={fmt(allScores.reduce((a, b) => a + b, 0) / allScores.length).replace(',', '.')}
+            size="lg"
+          />
           <p className="t-small t-muted">voto medio su {allScores.length} voti</p>
         </section>
       )}

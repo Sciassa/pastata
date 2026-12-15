@@ -1,6 +1,6 @@
 import { appUrl } from '@/lib/env';
 import { useMemo } from 'react';
-import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
+import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router';
 import { Bookmark, Check, ChefHat, ExternalLink, Heart, Minus, Pencil, Plus, Share2, ShoppingBasket } from 'lucide-react';
 import { useCatalog } from '@/state/catalog';
 import { useCollections } from '@/state/collections';
@@ -61,6 +61,8 @@ export default function RecipeDetail() {
   usePageTitle(recipe?.title ?? (ready ? 'Ricetta non trovata' : undefined));
 
   if (!ready) return <Loading label="Apro la ricetta" />;
+  // Link a una ricetta poi accorpata: si apre quella che la sostituisce, con il suo indirizzo.
+  if (recipe && recipe.slug !== slug) return <Navigate to={`/ricette/${recipe.slug}`} replace />;
   if (!recipe)
     return (
       <div className="page wrap">
@@ -142,6 +144,7 @@ function Detail({ recipe: r, all }: { recipe: Recipe; all: Recipe[] }) {
             <RatingRow kind="speed" value={r.ratings.speed} extra={`${r.times.total} min`} />
             <RatingRow kind="complexity" value={r.ratings.complexity} />
           </dl>
+          {r.editorial.complexityWhy && <p className="t-small t-muted recipe-hero__why">{r.editorial.complexityWhy}</p>}
           <dl className="times t-small">
             <div>
               <dt>Preparazione</dt>
@@ -151,6 +154,12 @@ function Detail({ recipe: r, all }: { recipe: Recipe; all: Recipe[] }) {
               <dt>Cottura</dt>
               <dd className="t-data">{r.times.cook} min</dd>
             </div>
+            {r.times.active != null && (
+              <div>
+                <dt>Mani in pasta</dt>
+                <dd className="t-data">{r.times.active} min</dd>
+              </div>
+            )}
             <div>
               <dt>In tutto</dt>
               <dd className="t-data">{r.times.total} min</dd>

@@ -1857,11 +1857,16 @@ textarea.input {
 }
 .times {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
   border: 1px solid var(--c-line);
   border-radius: var(--r-md);
   overflow: hidden;
   background: var(--c-surface);
+}
+.recipe-hero__why {
+  margin-top: calc(var(--s-2) * -1);
+  max-width: 46ch;
 }
 .times > div {
   padding: var(--s-2) var(--s-3);

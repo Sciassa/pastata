@@ -4,6 +4,7 @@ import { getBackend } from '@/lib/backend';
 import { applyCategoryLabels } from '@/domain/settings';
 import type { SettingKey } from '@/lib/backend/types';
 import type { RecipeRow } from '@/domain/reconcile';
+import { aliasEntries } from '@/domain/aliases';
 
 export type SyncState = 'static' | 'syncing' | 'synced' | 'unavailable';
 
@@ -145,13 +146,21 @@ export function CatalogProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo<CatalogValue>(() => {
     const all = [...recipes, ...archived];
+    const byId = new Map(all.map((r) => [r.id, r]));
+    const bySlug = new Map(all.map((r) => [r.slug, r]));
+    // Vecchi id/slug di ricette accorpate → la ricetta che le sostituisce (se non esiste ancora con quell'id).
+    for (const [from, to] of aliasEntries()) {
+      const target = byId.get(to);
+      if (target && !byId.has(from)) byId.set(from, target);
+      if (target && !bySlug.has(from)) bySlug.set(from, target);
+    }
     return {
       ready,
       error,
       recipes,
       archived,
-      byId: new Map(all.map((r) => [r.id, r])),
-      bySlug: new Map(all.map((r) => [r.slug, r])),
+      byId,
+      bySlug,
       sync,
       settings,
       staticRecipes,
