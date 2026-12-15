@@ -22,6 +22,7 @@ import {
 } from '@/domain/schema';
 import { ALLERGEN_LABEL, CUISINE_LABEL, PASTA_LABEL, TECHNIQUE_LABEL } from '@/domain/labels';
 import { RATING_LABELS, speedFromMinutes } from '@/domain/ratings';
+import { classifyAvailability } from '@/domain/availability';
 import { dietFlags } from '@/domain/ingredients';
 import { nextNumber } from '@/domain/reconcile';
 import { canonicalUrl, shortHash, slugify } from '@/domain/text';
@@ -63,11 +64,11 @@ function blank(number: number): Recipe {
     pasta: { shape: 'spaghetti', alternatives: [] },
     servings: 2,
     ingredients: [
-      { name: '', qty: 160, unit: 'g', group: 'pasta', essential: true, optional: false, pantry: false },
+      { name: '', qty: 200, unit: 'g', group: 'pasta', essential: true, optional: false, pantry: false },
       { name: '', qty: null, unit: 'g', group: 'condimento', essential: true, optional: false, pantry: false },
     ],
-    times: { prep: 5, cook: 10, total: 15 },
-    ratings: { cost: 2, speed: 4, complexity: 2 },
+    times: { prep: 5, cook: 12, total: 20 },
+    ratings: { cost: 2, speed: 5, complexity: 2 },
     steps: [
       { text: '', minutes: null, timerMin: null, technique: 'boil' },
       { text: '', minutes: null, timerMin: null, technique: 'toss' },
@@ -92,6 +93,7 @@ function blank(number: number): Recipe {
     },
     visual: { kind: 'illustration', sauce: 'rosso', hero: ['tomato'] },
     editorial: { adapted: '', estimated: false },
+    availability: { level: 'A', adaptedLevel: 'A', special: [] },
     status: 'active',
   };
 }
@@ -170,6 +172,7 @@ function Wizard({ initial, isNew }: { initial: Recipe; isNew: boolean }) {
       foodSafety: lines(safety),
       equipment: lines(equip),
       ingredients: r.ingredients.filter((i) => i.name.trim()),
+      availability: classifyAvailability(r.ingredients.filter((i) => i.name.trim())),
       steps: r.steps.filter((s) => s.text.trim()),
       source: isNew
         ? { ...r.source, url, domain: domainOf(url), platform: platformOf(url), authorKey: slugify(r.source.author || r.source.publication || 'owner', 40) || 'owner' }

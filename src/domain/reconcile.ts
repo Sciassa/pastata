@@ -1,5 +1,6 @@
 import { RecipeSchema, type Recipe } from './schema';
 import { speedFromMinutes } from './ratings';
+import { classifyAvailability } from './availability';
 
 /** Riga della tabella `recipes` su Supabase (override, tombstone o ricetta nuova). */
 export interface RecipeRow {
@@ -35,9 +36,14 @@ export function reconcile(staticRecipes: Recipe[], rows: RecipeRow[]): Reconcile
     let rec: Recipe | undefined = byId.get(row.id);
     if (row.data) {
       const parsed = RecipeSchema.safeParse({ ...(row.data as object), id: row.id });
-      // La velocità è sempre derivata dal tempo totale: le righe salvate con la scala precedente
+      // Velocità e reperibilità sono sempre derivate (tempo totale, ingredienti): le righe salvate con la scala precedente
       // (ricette personali, override, backup demo) si allineano alla scala corrente senza riscriverle.
-      if (parsed.success) rec = { ...parsed.data, ratings: { ...parsed.data.ratings, speed: speedFromMinutes(parsed.data.times.total) } };
+      if (parsed.success)
+        rec = {
+          ...parsed.data,
+          ratings: { ...parsed.data.ratings, speed: speedFromMinutes(parsed.data.times.total) },
+          availability: classifyAvailability(parsed.data.ingredients),
+        };
       else invalid.push(row.id);
     }
     if (!rec) continue;

@@ -2005,6 +2005,18 @@ textarea.input {
   padding-bottom: var(--s-1);
   border-bottom: 2px solid var(--c-red);
 }
+.ing-special__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: var(--s-1);
+  color: var(--c-ink-2, inherit);
+}
+.ing-special__list li {
+  padding-block: var(--s-1);
+  border-bottom: 1px solid var(--c-line);
+}
 .ing-list {
   list-style: none;
   padding: 0;

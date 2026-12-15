@@ -91,6 +91,22 @@ export const RecipeSchema = z.object({
     photoPath: z.string().max(300).optional(),
   }),
   editorial: z.object({ adapted: z.string().max(900), estimated: z.boolean() }),
+  /** Reperibilità (M04): derivata dagli ingredienti; default per le righe salvate prima della M04. */
+  availability: z
+    .object({
+      level: z.enum(['A', 'B', 'C']),
+      adaptedLevel: z.enum(['A', 'B', 'C']),
+      special: z
+        .array(
+          z.object({
+            name: z.string().max(80),
+            level: z.enum(['B', 'C']),
+            alternative: z.string().max(200).optional(),
+          }),
+        )
+        .max(12),
+    })
+    .default({ level: 'A', adaptedLevel: 'A', special: [] }),
   status: z.enum(['active', 'archived']).default('active'),
 });
 

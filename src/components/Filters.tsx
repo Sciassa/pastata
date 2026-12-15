@@ -163,7 +163,8 @@ export function TagInput({
   );
 }
 
-const TIMES = [10, 15, 20, 30, 45];
+// Allineati alla scala della velocità: 20 = cinque stelle, 25, 30, 40.
+const TIMES = [15, 20, 25, 30, 40];
 
 export function FilterFields({
   f,
@@ -192,6 +193,21 @@ export function FilterFields({
           {TIMES.map((t) => (
             <button key={t} type="button" className={`chip ${f.timeMax === t ? 'is-on' : ''}`} aria-pressed={f.timeMax === t} onClick={() => set({ timeMax: f.timeMax === t ? null : t })}>
               {t} min
+            </button>
+          ))}
+        </div>
+      </fieldset>
+      <fieldset className="chips-field">
+        <legend className="scale__legend">Spesa</legend>
+        <div className="chip-row">
+          {(
+            [
+              ['A', 'Solo spesa semplice'],
+              ['B', 'Niente sperimentali'],
+            ] as const
+          ).map(([k, l]) => (
+            <button key={k} type="button" className={`chip ${f.availMax === k ? 'is-on' : ''}`} aria-pressed={f.availMax === k} onClick={() => set({ availMax: f.availMax === k ? null : k })}>
+              {l}
             </button>
           ))}
         </div>

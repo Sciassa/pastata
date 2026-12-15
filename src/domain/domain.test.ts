@@ -12,6 +12,7 @@ import { reconcile } from './reconcile';
 import { canonicalUrl, slugify, shortHash } from './text';
 import { CATEGORIES, DIETS } from './schema';
 import { DEFAULT_STORY, readStory, storyParts } from './settings';
+import { classifyAvailability } from './availability';
 
 describe('porzioni', () => {
   const r = makeRecipe();
@@ -286,5 +287,28 @@ describe('la nostra storia', () => {
     expect(p.closing).toBe('Il resto è ancora da cucinare.');
     expect(p.body).toHaveLength(4);
     expect(storyParts('Uno.\n\nDue.')).toEqual({ headline: 'Uno.', body: ['Due.'], closing: null });
+  });
+});
+
+describe('reperibilità', () => {
+  const ing = (name: string, optional = false) => ({ name, optional });
+  it('spesa semplice, particolare e sperimentale, con le alternative', () => {
+    expect(classifyAvailability([ing('spaghetti'), ing('aglio')]).level).toBe('A');
+    const b = classifyAvailability([ing('spaghetti'), ing('gochujang')]);
+    expect([b.level, b.adaptedLevel]).toEqual(['B', 'A']);
+    const c = classifyAvailability([ing('noodles'), ing('aceto nero di Chinkiang')]);
+    expect([c.level, c.adaptedLevel]).toEqual(['C', 'A']);
+    expect(classifyAvailability([ing('kimchi di cavolo')]).adaptedLevel).toBe('B');
+  });
+  it('un ingrediente facoltativo o con alternativa comune nel nome non alza il livello', () => {
+    expect(classifyAvailability([ing('panko', true)]).level).toBe('A');
+    expect(classifyAvailability([ing('kefalotyri o pecorino grattugiato')]).level).toBe('A');
+  });
+  it('filtro e URL', () => {
+    const plain = makeRecipe();
+    const exotic = makeRecipe({ availability: { level: 'C', adaptedLevel: 'A', special: [] } });
+    const f = { ...EMPTY_FILTERS, availMax: 'B' as const };
+    expect(applyFilters([plain, exotic], f)).toEqual([plain]);
+    expect(paramsToFilters(filtersToParams(f), { categories: [], diets: [] }).availMax).toBe('B');
   });
 });

@@ -13,6 +13,7 @@ import { scaleIngredients, formatQuantity } from '@/domain/scaling';
 import { ALLERGEN_LABEL, BASIS_LABEL, CUISINE_LABEL, DIET_LABEL, PASTA_LABEL, PLATFORM_LABEL, TECHNIQUE_LABEL } from '@/domain/labels';
 import { RecipeVisual } from '@/components/RecipeVisual';
 import { RecipeNumber } from '@/components/Brand';
+import { AVAILABILITY_HINTS, AVAILABILITY_LABELS } from '@/domain/availability';
 import { RatingRow } from '@/components/Rating';
 import { RecipeCard } from '@/components/RecipeCard';
 import { TechniqueGlyph } from '@/components/TechniqueGlyph';
@@ -124,6 +125,7 @@ function Detail({ recipe: r, all }: { recipe: Recipe; all: Recipe[] }) {
           <ul className="meta-list t-small" aria-label="In breve">
             <li>{PASTA_LABEL[r.pasta.shape]}</li>
             <li>{CUISINE_LABEL[r.cuisine] ?? r.cuisine}</li>
+            <li title={AVAILABILITY_HINTS[r.availability.level]}>{AVAILABILITY_LABELS[r.availability.level]}</li>
             {r.diets.map((d) => (
               <li key={d}>{DIET_LABEL[d]}</li>
             ))}
@@ -232,6 +234,20 @@ function Detail({ recipe: r, all }: { recipe: Recipe; all: Recipe[] }) {
               </div>
             );
           })}
+          {r.availability.special.length > 0 && (
+            <div className="ing-group ing-special">
+              <h3 className="ing-group__title">Da cercare</h3>
+              <ul className="ing-special__list t-small">
+                {r.availability.special.map((sp) => (
+                  <li key={sp.name}>
+                    <strong>{sp.name}</strong>
+                    {sp.level === 'C' ? ' — negozio specializzato. ' : ' — supermercato ben fornito. '}
+                    {sp.alternative ? `In alternativa: ${sp.alternative}.` : 'Nessuna alternativa che regga.'}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
           {r.pasta.alternatives.length > 0 && (
             <p className="t-small t-muted">
               Al posto di {PASTA_LABEL[r.pasta.shape].toLowerCase()}: {r.pasta.alternatives.map((a) => PASTA_LABEL[a].toLowerCase()).join(', ')}.

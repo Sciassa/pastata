@@ -23,6 +23,7 @@ import {
   type Diet,
 } from '../src/domain/schema';
 import { speedFromMinutes } from '../src/domain/ratings';
+import { classifyAvailability } from '../src/domain/availability';
 import { dietFlags, normalizeIngredient } from '../src/domain/ingredients';
 import { findDuplicates, type DedupFinding } from '../src/domain/dedup';
 import { canonicalUrl, shortHash, slugify, fold } from '../src/domain/text';
@@ -236,6 +237,7 @@ function mapRaw(r: Raw, issues: Issue[], titleOnly: boolean): Omit<Recipe, 'id' 
     },
     visual: { kind: 'illustration', sauce: r.visual.sauce, hero: r.visual.hero },
     editorial: { adapted: (r.adapted + scaledNote).trim(), estimated },
+    availability: classifyAvailability(r.ingredients),
     status: 'active',
   };
 }
@@ -260,6 +262,8 @@ function check(): void {
     numbers.add(r.number);
     if (r.ratings.speed !== speedFromMinutes(r.times.total))
       throw new Error(`rating velocità incoerente ${r.id}`);
+    if (JSON.stringify(r.availability) !== JSON.stringify(classifyAvailability(r.ingredients)))
+      throw new Error(`reperibilità non aggiornata ${r.id}: rigenera con npm run catalog:build`);
   }
   console.log(`catalogo valido: ${catalog.recipes.length} ricette`);
 }

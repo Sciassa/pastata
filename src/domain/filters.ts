@@ -1,4 +1,5 @@
 import type { Category, Diet, Recipe } from './schema';
+import { availabilityAtMost, type AvailabilityLevel } from './availability';
 import { fold } from './text';
 import { normalizeIngredient } from './ingredients';
 
@@ -11,6 +12,8 @@ export interface Filters {
   speedMin: number | null;
   complexityMax: number | null;
   timeMax: number | null;
+  /** Reperibilità massima della ricetta così com'è scritta (A = solo spesa semplice). */
+  availMax?: AvailabilityLevel | null;
   categories: Category[];
   diets: Diet[];
   collection: 'favorite' | 'to_try' | 'not_cooked' | null;
@@ -24,6 +27,7 @@ export const EMPTY_FILTERS: Filters = {
   speedMin: null,
   complexityMax: null,
   timeMax: null,
+  availMax: null,
   categories: [],
   diets: [],
   collection: null,
@@ -44,6 +48,7 @@ export function activeFilterCount(f: Filters): number {
     (f.speedMin ? 1 : 0) +
     (f.complexityMax ? 1 : 0) +
     (f.timeMax ? 1 : 0) +
+    (f.availMax ? 1 : 0) +
     f.categories.length +
     f.diets.length +
     (f.collection ? 1 : 0)
@@ -92,6 +97,7 @@ export function matches(r: Recipe, f: Filters, col?: CollectionState): boolean {
   if (f.speedMin && r.ratings.speed < f.speedMin) return false;
   if (f.complexityMax && r.ratings.complexity > f.complexityMax) return false;
   if (f.timeMax && r.times.total > f.timeMax) return false;
+  if (f.availMax && !availabilityAtMost(r.availability.level, f.availMax)) return false;
   if (f.categories.length && !f.categories.includes(r.category)) return false;
   if (f.diets.length && !f.diets.every((d) => r.diets.includes(d))) return false;
   if (f.ingredients.length && !f.ingredients.every((i) => hasIngredient(r, i))) return false;
@@ -129,6 +135,7 @@ export function filtersToParams(f: Filters): URLSearchParams {
   if (f.speedMin) p.set('velocita', String(f.speedMin));
   if (f.complexityMax) p.set('complessita', String(f.complexityMax));
   if (f.timeMax) p.set('minuti', String(f.timeMax));
+  if (f.availMax) p.set('spesa', f.availMax);
   if (f.categories.length) p.set('cat', f.categories.join(','));
   if (f.diets.length) p.set('dieta', f.diets.join(','));
   if (f.collection) p.set('raccolta', f.collection);
@@ -153,6 +160,7 @@ export function paramsToFilters(p: URLSearchParams, valid: { categories: readonl
     speedMin: int(p.get('velocita'), 1, 5),
     complexityMax: int(p.get('complessita'), 1, 5),
     timeMax: int(p.get('minuti'), 5, 120),
+    availMax: p.get('spesa') === 'A' || p.get('spesa') === 'B' ? (p.get('spesa') as 'A' | 'B') : null,
     categories: list('cat').filter((c) => valid.categories.includes(c)) as Category[],
     diets: list('dieta').filter((d) => valid.diets.includes(d)) as Diet[],
     collection: col === 'favorite' || col === 'to_try' || col === 'not_cooked' ? col : null,

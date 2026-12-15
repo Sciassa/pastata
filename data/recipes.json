@@ -1,5 +1,5 @@
 {
- "version": 1519393921,
+ "version": 1180195440,
  "generatedAt": "2026-12-15",
  "recipes": [
   {
@@ -236,6 +236,17 @@
    "editorial": {
     "adapted": "Dosi dimezzate da 4 a 2; quantità di erbe e olio stimate; tempo totale stimato includendo l'ebollizione dell'acqua.",
     "estimated": true
+   },
+   "availability": {
+    "level": "B",
+    "adaptedLevel": "A",
+    "special": [
+     {
+      "name": "maggiorana fresca",
+      "level": "B",
+      "alternative": "maggiorana secca o origano"
+     }
+    ]
    },
    "status": "active"
   },
@@ -474,6 +485,22 @@
     "adapted": "Dosi scalate da 4 a 2; orecchiette fresche sostituite con secche per praticità; quantità d'olio e tempo totale stimati.",
     "estimated": true
    },
+   "availability": {
+    "level": "B",
+    "adaptedLevel": "A",
+    "special": [
+     {
+      "name": "sarde fresche",
+      "level": "B",
+      "alternative": "sarde surgelate già pulite"
+     },
+     {
+      "name": "finocchietto selvatico",
+      "level": "B",
+      "alternative": "barbe di finocchio o aneto"
+     }
+    ]
+   },
    "status": "active"
   },
   {
@@ -711,6 +738,22 @@
     "adapted": "Dosi scalate da 4 a 2 con la pasta portata a 160 g; l'olio si insaporisce durante la cottura invece che per 30 minuti; tempo totale stimato.",
     "estimated": true
    },
+   "availability": {
+    "level": "B",
+    "adaptedLevel": "A",
+    "special": [
+     {
+      "name": "maggiorana fresca",
+      "level": "B",
+      "alternative": "maggiorana secca o origano"
+     },
+     {
+      "name": "Fiore Sardo",
+      "level": "B",
+      "alternative": "pecorino stagionato"
+     }
+    ]
+   },
    "status": "active"
   },
   {
@@ -922,6 +965,17 @@
     "adapted": "Dosi scalate da 4 a 2; quantità di prezzemolo stimata; olio uniformato a 3 cucchiai; tempo totale stimato includendo l'ebollizione.",
     "estimated": true
    },
+   "availability": {
+    "level": "B",
+    "adaptedLevel": "A",
+    "special": [
+     {
+      "name": "colatura di alici",
+      "level": "B",
+      "alternative": "acciughe sott’olio sciolte in padella"
+     }
+    ]
+   },
    "status": "active"
   },
   {
@@ -1124,6 +1178,11 @@
    "editorial": {
     "adapted": "Quantità non viste sulla fonte: dosi per 2 stimate in modo editoriale; tempo totale stimato.",
     "estimated": true
+   },
+   "availability": {
+    "level": "A",
+    "adaptedLevel": "A",
+    "special": []
    },
    "status": "active"
   },
@@ -1335,6 +1394,11 @@
    "editorial": {
     "adapted": "Dosi scalate da 4 a 2 e stimate perché le quantità non erano visibili; tempo totale stimato.",
     "estimated": true
+   },
+   "availability": {
+    "level": "A",
+    "adaptedLevel": "A",
+    "special": []
    },
    "status": "active"
   },
@@ -1567,6 +1631,17 @@
     "adapted": "Dosi scalate da 4 a 2; olio per friggere e burro stimati; tempo totale ricalcolato per 2 porzioni.",
     "estimated": true
    },
+   "availability": {
+    "level": "B",
+    "adaptedLevel": "A",
+    "special": [
+     {
+      "name": "provolone del Monaco",
+      "level": "B",
+      "alternative": "provolone dolce"
+     }
+    ]
+   },
    "status": "active"
   },
   {
@@ -1783,6 +1858,11 @@
    "editorial": {
     "adapted": "Dosi scalate da 4 a 2; cipolla, olio e parmigiano aggiunti con giudizio editoriale; tempi ricalcolati per 2 porzioni. Allergene sedano indicato per il brodo vegetale tipico.",
     "estimated": true
+   },
+   "availability": {
+    "level": "A",
+    "adaptedLevel": "A",
+    "special": []
    },
    "status": "active"
   },
@@ -2009,6 +2089,11 @@
     "adapted": "Dosi scalate da 4 a 2; orecchiette secche proposte come prima scelta (la fonte prevede le fresche e indica i tempi per le secche); tempo di pulizia stimato.",
     "estimated": true
    },
+   "availability": {
+    "level": "A",
+    "adaptedLevel": "A",
+    "special": []
+   },
    "status": "active"
   },
   {
@@ -2210,6 +2295,11 @@
     "adapted": "Dosi scalate da 4 a 2; tempo totale ricalcolato includendo l'ebollizione dell'acqua.",
     "estimated": true
    },
+   "availability": {
+    "level": "A",
+    "adaptedLevel": "A",
+    "special": []
+   },
    "status": "active"
   },
   {
@@ -2401,6 +2491,11 @@
    "editorial": {
     "adapted": "Dosi dimezzate da 4 a 2 con il burro ridotto da 75 a 70 g; tempo totale realistico stimato in 20 minuti.",
     "estimated": true
+   },
+   "availability": {
+    "level": "A",
+    "adaptedLevel": "A",
+    "special": []
    },
    "status": "active"
   },
@@ -2619,6 +2714,11 @@
    "editorial": {
     "adapted": "Dosi scalate da 4 a 2, mantenendo 2 pomodori secchi (la fonte ne usa 2 per 4) per dare più carattere; olio stimato; tempo totale stimato.",
     "estimated": true
+   },
+   "availability": {
+    "level": "A",
+    "adaptedLevel": "A",
+    "special": []
    },
    "status": "active"
   },
@@ -2842,6 +2942,11 @@
     "adapted": "Dosi dimezzate da 4 a 2; tempo totale stimato includendo l'ebollizione.",
     "estimated": true
    },
+   "availability": {
+    "level": "A",
+    "adaptedLevel": "A",
+    "special": []
+   },
    "status": "active"
   },
   {
@@ -3054,6 +3159,11 @@
    "editorial": {
     "adapted": "Dosi scalate da 6 a 2; ripartizione degli agrumi stimata; tempo totale ricalcolato includendo l'ebollizione.",
     "estimated": true
+   },
+   "availability": {
+    "level": "A",
+    "adaptedLevel": "A",
+    "special": []
    },
    "status": "active"
   },
@@ -3284,6 +3394,11 @@
     "adapted": "Cottura della pasta direttamente nella crema di fagioli ricostruita con giudizio editoriale (non vista nell'estratto); quantità d'acqua e tempo totale stimati; dosi considerate per 2 persone.",
     "estimated": true
    },
+   "availability": {
+    "level": "A",
+    "adaptedLevel": "A",
+    "special": []
+   },
    "status": "active"
   },
   {
@@ -3492,6 +3607,17 @@
    "editorial": {
     "adapted": "Dosi ricondotte a 2 persone a partire da 250 g di pasta, 1 kg di friarielli e 2 salsicce; tempi stimati; provola indicata solo come variante.",
     "estimated": true
+   },
+   "availability": {
+    "level": "B",
+    "adaptedLevel": "A",
+    "special": [
+     {
+      "name": "friarielli",
+      "level": "B",
+      "alternative": "cime di rapa o broccoletti"
+     }
+    ]
    },
    "status": "active"
   },
@@ -3706,6 +3832,11 @@
    "editorial": {
     "adapted": "Acqua acidulata al limone e tempi di cottura di gambi e spicchi stimati con giudizio editoriale; tempo totale stimato includendo la pulizia dei carciofi.",
     "estimated": true
+   },
+   "availability": {
+    "level": "A",
+    "adaptedLevel": "A",
+    "special": []
    },
    "status": "active"
   },
@@ -3943,6 +4074,11 @@
     "adapted": "Dosi già per 2 nella fonte; quantità di pecorino stimata; tempo di pulizia delle cozze aggiunto al totale.",
     "estimated": true
    },
+   "availability": {
+    "level": "A",
+    "adaptedLevel": "A",
+    "special": []
+   },
    "status": "active"
   },
   {
@@ -4152,6 +4288,11 @@
    "editorial": {
     "adapted": "Dosi ricondotte a 2 persone in modo editoriale; asparagi cotti nell'acqua della pasta per semplicità (passaggio non visto nella fonte); tempo totale stimato.",
     "estimated": true
+   },
+   "availability": {
+    "level": "A",
+    "adaptedLevel": "A",
+    "special": []
    },
    "status": "active"
   },
@@ -4388,6 +4529,11 @@
     "adapted": "Dosi scalate da 4 a 2; tonno interpretato come sott'olio sgocciolato; tempo totale stimato includendo l'ebollizione.",
     "estimated": true
    },
+   "availability": {
+    "level": "A",
+    "adaptedLevel": "A",
+    "special": []
+   },
    "status": "active"
   },
   {
@@ -4588,6 +4734,11 @@
    "editorial": {
     "adapted": "Dosi già per 2 nella fonte; tempo totale ricalcolato includendo l'ebollizione dell'acqua.",
     "estimated": true
+   },
+   "availability": {
+    "level": "A",
+    "adaptedLevel": "A",
+    "special": []
    },
    "status": "active"
   },
@@ -4808,6 +4959,11 @@
     "adapted": "Dosi scalate da 4 a 2; tempi di cottura e quantità di pecorino stimati.",
     "estimated": true
    },
+   "availability": {
+    "level": "A",
+    "adaptedLevel": "A",
+    "special": []
+   },
    "status": "active"
   },
   {
@@ -5017,6 +5173,11 @@
    "editorial": {
     "adapted": "Versione con ceci già cotti; procedimento, quantità d'acqua e porzioni ricostruiti con giudizio editoriale; tempo totale stimato per la versione con ceci cotti.",
     "estimated": true
+   },
+   "availability": {
+    "level": "A",
+    "adaptedLevel": "A",
+    "special": []
    },
    "status": "active"
   },
@@ -5229,6 +5390,11 @@
    "editorial": {
     "adapted": "Dosi ricondotte a 2 persone; procedimento ricostruito sulla tecnica tradizionale barese perché non visto in dettaglio; tempo totale realistico di 25 minuti invece dei 10 del titolo.",
     "estimated": true
+   },
+   "availability": {
+    "level": "A",
+    "adaptedLevel": "A",
+    "special": []
    },
    "status": "active"
   },
@@ -5448,6 +5614,11 @@
    "editorial": {
     "adapted": "Quantità e porzioni non viste: dosi per 2 stimate in modo editoriale; tempo totale stimato.",
     "estimated": true
+   },
+   "availability": {
+    "level": "A",
+    "adaptedLevel": "A",
+    "special": []
    },
    "status": "active"
   },
@@ -5678,6 +5849,11 @@
     "adapted": "Dosi per 2 stimate in modo editoriale; aglio e basilico nel sugo aggiunti secondo la tradizione; tempo totale stimato.",
     "estimated": true
    },
+   "availability": {
+    "level": "A",
+    "adaptedLevel": "A",
+    "special": []
+   },
    "status": "active"
   },
   {
@@ -5884,6 +6060,17 @@
     "adapted": "Visti solo titolo e URL: ingredienti principali ricavati dal titolo; dosi, prezzemolo facoltativo e procedimento ricostruiti interamente con giudizio editoriale.",
     "estimated": true
    },
+   "availability": {
+    "level": "B",
+    "adaptedLevel": "A",
+    "special": [
+     {
+      "name": "topinambur",
+      "level": "B",
+      "alternative": "patate"
+     }
+    ]
+   },
    "status": "active"
   },
   {
@@ -6069,6 +6256,11 @@
    "editorial": {
     "adapted": "Visto solo il titolo: ricetta ricostruita sulla versione tradizionale del piatto con giudizio editoriale; dosi e tempi stimati.",
     "estimated": true
+   },
+   "availability": {
+    "level": "A",
+    "adaptedLevel": "A",
+    "special": []
    },
    "status": "active"
   },
@@ -6267,6 +6459,17 @@
    "editorial": {
     "adapted": "Visto solo il titolo: ricetta ricostruita sulla versione tradizionale lucana con giudizio editoriale; mollica indicata come facoltativa; dosi e tempi stimati.",
     "estimated": true
+   },
+   "availability": {
+    "level": "C",
+    "adaptedLevel": "A",
+    "special": [
+     {
+      "name": "peperoni cruschi",
+      "level": "C",
+      "alternative": "paprika dolce affumicata (manca la croccantezza)"
+     }
+    ]
    },
    "status": "active"
   },
@@ -6482,6 +6685,11 @@
    "editorial": {
     "adapted": "Dosi ridotte da 225 g a 180 g di pasta con condimento leggermente ridotto; burro ridotto da 85 a 60 g; tempo totale stimato includendo l'ebollizione.",
     "estimated": true
+   },
+   "availability": {
+    "level": "A",
+    "adaptedLevel": "A",
+    "special": []
    },
    "status": "active"
   },
@@ -6731,6 +6939,11 @@
     "adapted": "Dosi già per 2 nella fonte; quantità di vino (60 ml) e parmigiano (15 g) stimate; tempo totale aumentato a 20 minuti includendo l'ebollizione dell'acqua.",
     "estimated": true
    },
+   "availability": {
+    "level": "A",
+    "adaptedLevel": "A",
+    "special": []
+   },
    "status": "active"
   },
   {
@@ -6955,6 +7168,11 @@
    "editorial": {
     "adapted": "Dosi della fonte non verificate per porzione; pasta fissata a 180 g e condimento ridotto in proporzione; quantità di erbe e tempi stimati.",
     "estimated": true
+   },
+   "availability": {
+    "level": "A",
+    "adaptedLevel": "A",
+    "special": []
    },
    "status": "active"
   },
@@ -7198,6 +7416,11 @@
     "adapted": "Fonte per 4 con 140 g di pasta; per 2 la pasta è aumentata a 160 g per un piatto unico e il resto è ridotto; numero di acciughe, burro e brodo stimati; pasta cotta a parte per prudenza perché il metodo della fonte non era visibile.",
     "estimated": true
    },
+   "availability": {
+    "level": "A",
+    "adaptedLevel": "A",
+    "special": []
+   },
    "status": "active"
   },
   {
@@ -7428,6 +7651,11 @@
     "adapted": "Fonte per 4-6 con 500 g di pasta; dosi scalate a 2 persone; tempo totale stimato includendo l'ebollizione. URL Food Network usato come copia attribuita a Nigella Lawson, non la pagina di nigella.com.",
     "estimated": true
    },
+   "availability": {
+    "level": "A",
+    "adaptedLevel": "A",
+    "special": []
+   },
    "status": "active"
   },
   {
@@ -7627,6 +7855,11 @@
    "editorial": {
     "adapted": "Fonte per 4 (300 g di pasta); dosi scalate a 2 con pasta a 160 g; tempo totale aumentato a 18 minuti includendo l'ebollizione; sequenza dei passaggi ricostruita da una copia di terze parti.",
     "estimated": true
+   },
+   "availability": {
+    "level": "A",
+    "adaptedLevel": "A",
+    "special": []
    },
    "status": "active"
   },
@@ -7869,6 +8102,11 @@
     "adapted": "Fonte per circa 4 porzioni con 8 oz di pasta e ricette base collegate per cavolfiore e pangrattato; per 2 la pasta è portata a 170 g; quantità di cavolfiore, pangrattato e tempo di forno stimati; campanelle sostituite da fusilli per reperibilità.",
     "estimated": true
    },
+   "availability": {
+    "level": "A",
+    "adaptedLevel": "A",
+    "special": []
+   },
    "status": "active"
   },
   {
@@ -8106,6 +8344,11 @@
    "editorial": {
     "adapted": "Fonte per 4 con 225 g di pasta; per 2 la pasta è a 170 g e il resto ridotto; quantità di limone e tempi di inserimento delle verdure stimati.",
     "estimated": true
+   },
+   "availability": {
+    "level": "A",
+    "adaptedLevel": "A",
+    "special": []
    },
    "status": "active"
   },
@@ -8345,6 +8588,11 @@
     "adapted": "Fonte per 4 con circa 255 g di pasta fresca; scalata a 2 con 200 g, aumentata perché la pasta fresca pesa più della secca e il piatto è unico; quantità di olio, aglio, acqua e sequenza ricostruite con giudizio editoriale dalla descrizione dell'articolo; URL dell'articolo AP ripubblicato invece della pagina Milk Street, che richiede abbonamento.",
     "estimated": true
    },
+   "availability": {
+    "level": "A",
+    "adaptedLevel": "A",
+    "special": []
+   },
    "status": "active"
   },
   {
@@ -8555,6 +8803,17 @@
    "editorial": {
     "adapted": "Della fonte sono stati visti solo titolo e tempo: ingredienti accessori (aglio, olio, parmigiano, limone), quantità per 2 e passaggi sono ricostruzione editoriale coerente con il titolo; tempo totale stimato a 20 minuti includendo l'ebollizione.",
     "estimated": true
+   },
+   "availability": {
+    "level": "B",
+    "adaptedLevel": "A",
+    "special": [
+     {
+      "name": "harissa",
+      "level": "B",
+      "alternative": "crema di peperoncino con un pizzico di cumino"
+     }
+    ]
    },
    "status": "active"
   },
@@ -8793,6 +9052,11 @@
     "adapted": "Della fonte sono stati visti solo titolo, tempi (30 minuti) e formula one-pot: ingredienti, quantità per 2, formato di pasta (orecchiette) e passaggi sono ricostruzione editoriale coerente con il titolo.",
     "estimated": true
    },
+   "availability": {
+    "level": "A",
+    "adaptedLevel": "A",
+    "special": []
+   },
    "status": "active"
   },
   {
@@ -9014,6 +9278,11 @@
     "adapted": "Della fonte sono stati visti solo titolo e URL: quantità per 2, formato di pasta, peperoncino, prezzemolo e passaggi sono ricostruzione editoriale coerente con il titolo; tempo totale stimato includendo l'ebollizione.",
     "estimated": true
    },
+   "availability": {
+    "level": "A",
+    "adaptedLevel": "A",
+    "special": []
+   },
    "status": "active"
   },
   {
@@ -9233,6 +9502,11 @@
    "editorial": {
     "adapted": "Dosi della caption per 2 persone come da snippet; pomodori secchi 8-10 resi come 9 pezzi; formato di pasta scelto editorialmente (non indicato negli snippet visti); procedimento ricostruito editorialmente (pesto frullato a crudo) perché il video non è stato visto; tempi stimati includendo l'ebollizione. Già cucinata da Pietro e Seppia secondo il committente.",
     "estimated": true
+   },
+   "availability": {
+    "level": "A",
+    "adaptedLevel": "A",
+    "special": []
    },
    "status": "active"
   },
@@ -9460,6 +9734,11 @@
     "adapted": "Dosi scalate a 2 persone su giudizio editoriale (la scheda indicizzata riporta quantità da 4-6); peperoncino e prezzemolo dosati editorialmente; passaggi riscritti e ricostruiti dagli elementi visti nei risultati; tempo totale stimato includendo l'ebollizione.",
     "estimated": true
    },
+   "availability": {
+    "level": "A",
+    "adaptedLevel": "A",
+    "special": []
+   },
    "status": "active"
   },
   {
@@ -9677,6 +9956,11 @@
    "editorial": {
     "adapted": "Dosi stimate per 2 persone su giudizio editoriale (la fonte è per 3-4 e le grammature non erano visibili); aglio indicato come facoltativo; passaggi riscritti; tempo totale stimato.",
     "estimated": true
+   },
+   "availability": {
+    "level": "A",
+    "adaptedLevel": "A",
+    "special": []
    },
    "status": "active"
   },
@@ -9944,6 +10228,11 @@
     "adapted": "Video non visto: ingredienti, dosi per 2 persone, tempi e passaggi ricostruiti editorialmente sulla ricetta napoletana tradizionale suggerita dal titolo; tempo totale stimato.",
     "estimated": true
    },
+   "availability": {
+    "level": "A",
+    "adaptedLevel": "A",
+    "special": []
+   },
    "status": "active"
   },
   {
@@ -10172,6 +10461,11 @@
    "editorial": {
     "adapted": "Video non visto: ingredienti, dosi per 2 persone e procedimento ricostruiti editorialmente sulla zozzona romana tradizionale; vino facoltativo aggiunto editorialmente; tempo totale stimato.",
     "estimated": true
+   },
+   "availability": {
+    "level": "A",
+    "adaptedLevel": "A",
+    "special": []
    },
    "status": "active"
   },
@@ -10423,6 +10717,17 @@
     "adapted": "Dosi scalate da 4 a 2 persone; dalla fonte sono stati visti solo olio, guanciale, peperoncini Fresno e aglio: scalogno, concentrato, vodka, panna, parmigiano e formato di pasta sono completati editorialmente secondo la classica salsa alla vodka; peperoncini Fresno sostituiti da peperoncino rosso fresco reperibile in Italia; tempo totale stimato.",
     "estimated": true
    },
+   "availability": {
+    "level": "B",
+    "adaptedLevel": "A",
+    "special": [
+     {
+      "name": "gochujang",
+      "level": "B",
+      "alternative": "concentrato di pomodoro, peperoncino, un cucchiaino di miele e salsa di soia (gusto diverso)"
+     }
+    ]
+   },
    "status": "active"
   },
   {
@@ -10641,6 +10946,11 @@
    "editorial": {
     "adapted": "Dosi convertite da 1 a 2 persone su giudizio editoriale (la fonte usa 200 g di pasta per una persona, qui 180 g per due con più gamberi e pomodorini); passaggi riscritti; tempo totale stimato includendo l'ebollizione.",
     "estimated": true
+   },
+   "availability": {
+    "level": "A",
+    "adaptedLevel": "A",
+    "special": []
    },
    "status": "active"
   },
@@ -10929,6 +11239,11 @@
     "adapted": "Dosi stimate per 2 persone su giudizio editoriale (quantità di cipolle, pasta, burro, panna e gruviera non visibili; brodi scalati dalla stampa); porto omesso; formato di pasta scelto editorialmente; temperatura di frittura dei porri convertita in indicazione domestica; tempo totale stimato in 45 minuti per la caramellizzazione.",
     "estimated": true
    },
+   "availability": {
+    "level": "A",
+    "adaptedLevel": "A",
+    "special": []
+   },
    "status": "active"
   },
   {
@@ -11137,6 +11452,11 @@
    "editorial": {
     "adapted": "Pagina non vista: ingredienti, dosi per 2 persone, formato di pasta e passaggi ricostruiti editorialmente sul classico schema ricotta e limone; tempo totale stimato.",
     "estimated": true
+   },
+   "availability": {
+    "level": "A",
+    "adaptedLevel": "A",
+    "special": []
    },
    "status": "active"
   },
@@ -11368,6 +11688,11 @@
     "adapted": "Pagina non vista: ingredienti, dosi per 2 persone e passaggi ricostruiti editorialmente sullo schema della one-pan pasta; parmigiano indicato come facoltativo (allergene latte solo se usato); tempo totale stimato.",
     "estimated": true
    },
+   "availability": {
+    "level": "A",
+    "adaptedLevel": "A",
+    "special": []
+   },
    "status": "active"
   },
   {
@@ -11586,6 +11911,11 @@
    "editorial": {
     "adapted": "Pagina non vista: dosi per 2 persone, formato di pasta, quantità di peperoncino e passaggi ricostruiti editorialmente a partire dagli elementi citati nello snippet (pasta di peperoncino calabrese, limone, pangrattato tostato); tempo totale stimato.",
     "estimated": true
+   },
+   "availability": {
+    "level": "A",
+    "adaptedLevel": "A",
+    "special": []
    },
    "status": "active"
   },
@@ -11828,6 +12158,11 @@
    "editorial": {
     "adapted": "Video non visto: ingredienti, dosi per 2 persone e passaggi ricostruiti editorialmente sullo schema della pasta primavera; scelta delle verdure editoriale; tempo totale stimato.",
     "estimated": true
+   },
+   "availability": {
+    "level": "A",
+    "adaptedLevel": "A",
+    "special": []
    },
    "status": "active"
   },
@@ -12085,6 +12420,27 @@
    "editorial": {
     "adapted": "Dosi della pasta e del cavolo stimate per 2 persone; quantità di miso, burro e soia aumentate in proporzione rispetto agli snippet (pensati per porzioni più piccole); tempo totale stimato includendo l'ebollizione dell'acqua.",
     "estimated": true
+   },
+   "availability": {
+    "level": "B",
+    "adaptedLevel": "A",
+    "special": [
+     {
+      "name": "miso (bianco o chiaro)",
+      "level": "B",
+      "alternative": "salsa di soia in quantità ridotta (meno rotondo)"
+     },
+     {
+      "name": "mirin",
+      "level": "C",
+      "alternative": "vino bianco secco con mezzo cucchiaino di zucchero"
+     },
+     {
+      "name": "alga nori a striscioline",
+      "level": "B",
+      "alternative": "si può omettere"
+     }
+    ]
    },
    "status": "active"
   },
@@ -12359,6 +12715,27 @@
     "adapted": "Dosi raddoppiate dalla porzione singola della fonte e arrotondate; broccolo cinese sostituito con cime di rapa per reperibilità; tempo totale stimato includendo l'ebollizione.",
     "estimated": true
    },
+   "availability": {
+    "level": "B",
+    "adaptedLevel": "A",
+    "special": [
+     {
+      "name": "salsa d'ostrica",
+      "level": "B",
+      "alternative": "salsa di soia con un pizzico di zucchero"
+     },
+     {
+      "name": "salsa di pesce (fish sauce)",
+      "level": "B",
+      "alternative": "colatura di alici o un filetto d’acciuga sciolto"
+     },
+     {
+      "name": "salsa di soia scura",
+      "level": "B",
+      "alternative": "salsa di soia normale"
+     }
+    ]
+   },
    "status": "active"
   },
   {
@@ -12611,6 +12988,17 @@
    "editorial": {
     "adapted": "Dosi scalate da circa 1 lb di pasta (piatto da buffet) a 2 persone e stimate dove non visibili; ketchup di banana indicato con alternativa reperibile; tempo totale stimato. Allergeni sedano/senape indicati per brodo e würstel industriali: verificare etichette.",
     "estimated": true
+   },
+   "availability": {
+    "level": "C",
+    "adaptedLevel": "A",
+    "special": [
+     {
+      "name": "ketchup di banana",
+      "level": "C",
+      "alternative": "ketchup classico"
+     }
+    ]
    },
    "status": "active"
   },
@@ -12872,6 +13260,27 @@
     "adapted": "Pasta portata da 120 g (2-3 porzioni piccole) a 160 g per 2; dosi di spezie e olio stimate; panna e kasuri methi facoltativi; tempo totale stimato includendo l'ebollizione.",
     "estimated": true
    },
+   "availability": {
+    "level": "B",
+    "adaptedLevel": "A",
+    "special": [
+     {
+      "name": "garam masala",
+      "level": "B",
+      "alternative": "curry in polvere"
+     },
+     {
+      "name": "foglie di fieno greco secche (kasuri methi)",
+      "level": "C",
+      "alternative": "si può omettere"
+     },
+     {
+      "name": "coriandolo fresco",
+      "level": "B",
+      "alternative": "prezzemolo con un po’ di scorza di lime"
+     }
+    ]
+   },
    "status": "active"
   },
   {
@@ -13112,6 +13521,17 @@
    "editorial": {
     "adapted": "Quantità stimate per 2 persone (non visibili nella fonte); tempo totale stimato includendo l'ebollizione; vodka resa facoltativa.",
     "estimated": true
+   },
+   "availability": {
+    "level": "B",
+    "adaptedLevel": "A",
+    "special": [
+     {
+      "name": "gochujang",
+      "level": "B",
+      "alternative": "concentrato di pomodoro, peperoncino, un cucchiaino di miele e salsa di soia (gusto diverso)"
+     }
+    ]
    },
    "status": "active"
   },
@@ -13361,6 +13781,21 @@
     "adapted": "Dosi scalate da 6 a 2 persone; pancetta ridotta rispetto alla proporzione originale per un piatto meno grasso; allergeni pesce/crostacei indicati perché il kimchi tradizionale li contiene (verificare l'etichetta).",
     "estimated": true
    },
+   "availability": {
+    "level": "B",
+    "adaptedLevel": "B",
+    "special": [
+     {
+      "name": "kimchi di cavolo",
+      "level": "B"
+     },
+     {
+      "name": "gochujang",
+      "level": "B",
+      "alternative": "concentrato di pomodoro, peperoncino, un cucchiaino di miele e salsa di soia (gusto diverso)"
+     }
+    ]
+   },
    "status": "active"
   },
   {
@@ -13608,6 +14043,27 @@
    "editorial": {
     "adapted": "Quantità, uso di bevanda vegetale e volumi d'acqua ricostruiti editorialmente (non visibili nella fonte); tempo totale stimato.",
     "estimated": true
+   },
+   "availability": {
+    "level": "B",
+    "adaptedLevel": "A",
+    "special": [
+     {
+      "name": "miso bianco",
+      "level": "B",
+      "alternative": "salsa di soia in quantità ridotta (meno rotondo)"
+     },
+     {
+      "name": "lievito alimentare in scaglie",
+      "level": "B",
+      "alternative": "parmigiano grattugiato (la ricetta non è più vegana)"
+     },
+     {
+      "name": "aceto di riso",
+      "level": "B",
+      "alternative": "aceto di mele con un pizzico di zucchero"
+     }
+    ]
    },
    "status": "active"
   },
@@ -13857,6 +14313,27 @@
    "editorial": {
     "adapted": "Dosi stimate per 2 persone (fonte per 4, quantità non visibili); tempo ricalcolato per mezza dose includendo l'ebollizione; sostituzioni per il vino Shaoxing indicate.",
     "estimated": true
+   },
+   "availability": {
+    "level": "C",
+    "adaptedLevel": "A",
+    "special": [
+     {
+      "name": "olio di peperoncino croccante (tipo Lao Gan Ma)",
+      "level": "C",
+      "alternative": "olio con aglio tostato e peperoncino in fiocchi fatto in padella"
+     },
+     {
+      "name": "vino Shaoxing",
+      "level": "C",
+      "alternative": "vino bianco secco con un goccio di marsala secco"
+     },
+     {
+      "name": "olio di sesamo tostato",
+      "level": "B",
+      "alternative": "olio di semi con semi di sesamo tostati"
+     }
+    ]
    },
    "status": "active"
   },
@@ -14108,6 +14585,37 @@
     "adapted": "Dosi stimate per 2 persone in base agli snippet (fonte con circa 250 g di noodles); tahina indicata come alternativa reperibile; tempo totale stimato includendo l'ebollizione.",
     "estimated": true
    },
+   "availability": {
+    "level": "C",
+    "adaptedLevel": "A",
+    "special": [
+     {
+      "name": "noodles di grano secchi",
+      "level": "B",
+      "alternative": "spaghetti o linguine"
+     },
+     {
+      "name": "pasta di sesamo (o tahina)",
+      "level": "B",
+      "alternative": "burro di arachidi senza zucchero (attenzione: arachidi)"
+     },
+     {
+      "name": "aceto nero di Chinkiang",
+      "level": "C",
+      "alternative": "aceto balsamico con qualche goccia di salsa di soia"
+     },
+     {
+      "name": "olio di sesamo tostato",
+      "level": "B",
+      "alternative": "olio di semi con semi di sesamo tostati"
+     },
+     {
+      "name": "pepe di Sichuan macinato",
+      "level": "C",
+      "alternative": "pepe nero macinato fresco con un po’ di scorza di limone"
+     }
+    ]
+   },
    "status": "active"
   },
   {
@@ -14301,6 +14809,22 @@
    "editorial": {
     "adapted": "Soia scura e zucchero inseriti sulla base del metodo tradizionale shanghainese (non visti nella fonte); dosi di noodles stimate per 2; tempo totale stimato.",
     "estimated": true
+   },
+   "availability": {
+    "level": "B",
+    "adaptedLevel": "A",
+    "special": [
+     {
+      "name": "noodles di grano sottili",
+      "level": "B",
+      "alternative": "spaghetti o linguine"
+     },
+     {
+      "name": "salsa di soia scura",
+      "level": "B",
+      "alternative": "salsa di soia normale"
+     }
+    ]
    },
    "status": "active"
   },
@@ -14532,6 +15056,22 @@
     "adapted": "Dosi di salsa ridotte in proporzione a 180 g di pasta; burro e aglio stimati (non visibili nella fonte); parmigiano reso facoltativo come nella tradizione delle garlic noodles; tempo totale stimato.",
     "estimated": true
    },
+   "availability": {
+    "level": "B",
+    "adaptedLevel": "A",
+    "special": [
+     {
+      "name": "salsa d'ostrica",
+      "level": "B",
+      "alternative": "salsa di soia con un pizzico di zucchero"
+     },
+     {
+      "name": "olio di sesamo tostato",
+      "level": "B",
+      "alternative": "olio di semi con semi di sesamo tostati"
+     }
+    ]
+   },
    "status": "active"
   },
   {
@@ -14760,6 +15300,17 @@
    "editorial": {
     "adapted": "Quantità stimate per 2 persone; funghi asiatici sostituibili con champignon e pleurotus; tempo totale stimato includendo l'ebollizione.",
     "estimated": true
+   },
+   "availability": {
+    "level": "C",
+    "adaptedLevel": "B",
+    "special": [
+     {
+      "name": "doenjang (pasta di soia coreana)",
+      "level": "C",
+      "alternative": "miso"
+     }
+    ]
    },
    "status": "active"
   },
@@ -14992,6 +15543,11 @@
    "editorial": {
     "adapted": "Dosi di pasta, pancetta e funghi stimate per 2; ketchup ridotto da 2/3 cup a circa 120 g; tecnica di riduzione del ketchup descritta secondo la prassi del piatto; tempo totale stimato.",
     "estimated": true
+   },
+   "availability": {
+    "level": "A",
+    "adaptedLevel": "A",
+    "special": []
    },
    "status": "active"
   },
@@ -15230,6 +15786,17 @@
    "editorial": {
     "adapted": "Ricetta ricostruita editorialmente: dalla fonte sono certi solo il binomio limone-asparagi e la crema di tofu frullato; dosi, tempi e passaggi sono stime per 2 persone.",
     "estimated": true
+   },
+   "availability": {
+    "level": "B",
+    "adaptedLevel": "A",
+    "special": [
+     {
+      "name": "lievito alimentare in scaglie",
+      "level": "B",
+      "alternative": "parmigiano grattugiato (la ricetta non è più vegana)"
+     }
+    ]
    },
    "status": "active"
   },
@@ -15470,6 +16037,17 @@
     "adapted": "Liquidi, condimenti e dosi di pasta stimati per 2 persone; tempo totale stimato con le due pentole in parallelo.",
     "estimated": true
    },
+   "availability": {
+    "level": "B",
+    "adaptedLevel": "A",
+    "special": [
+     {
+      "name": "lievito alimentare in scaglie",
+      "level": "B",
+      "alternative": "parmigiano grattugiato (la ricetta non è più vegana)"
+     }
+    ]
+   },
    "status": "active"
   },
   {
@@ -15706,6 +16284,27 @@
    "editorial": {
     "adapted": "Ricetta ricostruita editorialmente sulla base del titolo della fonte e della preparazione tradizionale; dosi per 2 persone stimate; sostituti indicati per poblano, crema messicana e queso fresco.",
     "estimated": true
+   },
+   "availability": {
+    "level": "C",
+    "adaptedLevel": "A",
+    "special": [
+     {
+      "name": "peperoni poblano",
+      "level": "C",
+      "alternative": "peperoni verdi o friggitelli"
+     },
+     {
+      "name": "panna acida",
+      "level": "B",
+      "alternative": "yogurt greco intero"
+     },
+     {
+      "name": "coriandolo fresco",
+      "level": "B",
+      "alternative": "prezzemolo con un po’ di scorza di lime"
+     }
+    ]
    },
    "status": "active"
   },
@@ -15956,6 +16555,11 @@
    "editorial": {
     "adapted": "Dosi scalate da 6 a 2 persone (olio ridotto in proporzione); quantità di feta stimata; tempo totale calcolato includendo l'ebollizione dell'acqua.",
     "estimated": true
+   },
+   "availability": {
+    "level": "A",
+    "adaptedLevel": "A",
+    "special": []
    },
    "status": "active"
   },
@@ -16230,6 +16834,22 @@
     "adapted": "Dosi scalate da 4 a 2 persone e arrotondate; quantità di burro speziato stimate; tempo totale stimato includendo l'ebollizione.",
     "estimated": true
    },
+   "availability": {
+    "level": "C",
+    "adaptedLevel": "A",
+    "special": [
+     {
+      "name": "pul biber (peperoncino di Aleppo)",
+      "level": "C",
+      "alternative": "peperoncino in fiocchi con un po’ di paprika dolce"
+     },
+     {
+      "name": "menta secca",
+      "level": "B",
+      "alternative": "menta fresca tritata"
+     }
+    ]
+   },
    "status": "active"
   },
   {
@@ -16437,6 +17057,11 @@
    "editorial": {
     "adapted": "Burro ridotto alla quantità necessaria per 2 (la fonte ne prepara in eccesso); pasta aumentata a 180 g per due porzioni piene; formaggi greci con alternative italiane; tempo totale stimato.",
     "estimated": true
+   },
+   "availability": {
+    "level": "A",
+    "adaptedLevel": "A",
+    "special": []
    },
    "status": "active"
   },
@@ -16665,6 +17290,17 @@
     "adapted": "Dosi scalate da 3 a 2 porzioni e stimate per orzo, brodo, feta e aneto (non visibili); tempo totale stimato. Allergene sedano indicato per il brodo industriale.",
     "estimated": true
    },
+   "availability": {
+    "level": "B",
+    "adaptedLevel": "A",
+    "special": [
+     {
+      "name": "aneto fresco",
+      "level": "B",
+      "alternative": "aneto secco o barbe di finocchio"
+     }
+    ]
+   },
    "status": "active"
   },
   {
@@ -16887,6 +17523,11 @@
    "editorial": {
     "adapted": "Dosi scalate da 4 a 2 persone con pasta aumentata a 170 g; aglio fresco proposto in alternativa all'aglio in polvere; tempo totale ricalcolato in modo realistico (la scheda della fonte indica 50 minuti).",
     "estimated": true
+   },
+   "availability": {
+    "level": "A",
+    "adaptedLevel": "A",
+    "special": []
    },
    "status": "active"
   },
@@ -17115,6 +17756,22 @@
    "editorial": {
     "adapted": "Dosi scalate da 16 oz di pasta (4 porzioni) a 180 g; formato rigatoni scelto editorialmente; parmigiano e tempi stimati.",
     "estimated": true
+   },
+   "availability": {
+    "level": "B",
+    "adaptedLevel": "A",
+    "special": [
+     {
+      "name": "gochujang",
+      "level": "B",
+      "alternative": "concentrato di pomodoro, peperoncino, un cucchiaino di miele e salsa di soia (gusto diverso)"
+     },
+     {
+      "name": "gochugaru (peperoncino coreano in fiocchi)",
+      "level": "C",
+      "alternative": "peperoncino in fiocchi con un po’ di paprika dolce"
+     }
+    ]
    },
    "status": "active"
   },
@@ -17380,6 +18037,11 @@
     "adapted": "Ammollo di 30 minuti delle lenticchie sostituito da un risciacquo e da una cottura un po' più lunga per stare intorno ai 40 minuti; dosi stimate per 2 persone; ordine dei passaggi ricostruito dagli snippet.",
     "estimated": true
    },
+   "availability": {
+    "level": "A",
+    "adaptedLevel": "A",
+    "special": []
+   },
    "status": "active"
   },
   {
@@ -17605,6 +18267,17 @@
     "adapted": "Quantità stimate per 2 persone; ammollo rapido in acqua bollente indicato per stare nei 30 minuti; tempo totale come indicato dalla fonte.",
     "estimated": true
    },
+   "availability": {
+    "level": "B",
+    "adaptedLevel": "A",
+    "special": [
+     {
+      "name": "lievito alimentare in scaglie",
+      "level": "B",
+      "alternative": "parmigiano grattugiato (la ricetta non è più vegana)"
+     }
+    ]
+   },
    "status": "active"
   },
   {
@@ -17829,6 +18502,11 @@
    "editorial": {
     "adapted": "Verdure, spezie e dosi ricostruite in base allo stile della ricetta (snippet parziali); tempo totale accorciato a circa 28 minuti grazie alle preparazioni in parallelo.",
     "estimated": true
+   },
+   "availability": {
+    "level": "A",
+    "adaptedLevel": "A",
+    "special": []
    },
    "status": "active"
   },
@@ -18058,6 +18736,17 @@
    "editorial": {
     "adapted": "Ricetta ricostruita editorialmente: dalla fonte sono certi titolo, stile malese, pasta di curry e foglie di curry; dosi, ingredienti secondari e tempi stimati per 2 persone. Allergeni da verificare sull'etichetta della pasta di curry.",
     "estimated": true
+   },
+   "availability": {
+    "level": "A",
+    "adaptedLevel": "A",
+    "special": [
+     {
+      "name": "foglie di curry fresche",
+      "level": "C",
+      "alternative": "si possono omettere; una foglia di alloro in cottura"
+     }
+    ]
    },
    "status": "active"
   },
@@ -18291,6 +18980,17 @@
    "editorial": {
     "adapted": "Ricetta ricostruita editorialmente sulla base del titolo della fonte e della versione casalinga tradizionale (sul fornello, senza gratinatura); dosi e tempi stimati per 2 persone. Verificare l'etichetta del chorizo per eventuali allergeni.",
     "estimated": true
+   },
+   "availability": {
+    "level": "B",
+    "adaptedLevel": "A",
+    "special": [
+     {
+      "name": "chorizo spagnolo stagionato",
+      "level": "B",
+      "alternative": "salame piccante e paprika affumicata"
+     }
+    ]
    },
    "status": "active"
   },
@@ -18531,6 +19231,17 @@
     "adapted": "Ricetta completata editorialmente: dalla fonte sono certi gamberi, spaghetti, soia, sake e pomodori; dosi, burro, aglio e tempi stimati per 2 persone.",
     "estimated": true
    },
+   "availability": {
+    "level": "C",
+    "adaptedLevel": "A",
+    "special": [
+     {
+      "name": "sake",
+      "level": "C",
+      "alternative": "vino bianco secco"
+     }
+    ]
+   },
    "status": "active"
   },
   {
@@ -18760,6 +19471,11 @@
    "editorial": {
     "adapted": "Ricetta completata editorialmente: dalla fonte sono certi orzo, feta fritta, pomodorini ed erbe (origano, aneto, basilico); dosi, infarinatura, miele facoltativo e tempi stimati per 2 persone.",
     "estimated": true
+   },
+   "availability": {
+    "level": "A",
+    "adaptedLevel": "A",
+    "special": []
    },
    "status": "active"
   },
@@ -18993,6 +19709,11 @@
     "adapted": "Dosi scalate da 8 a 2 persone e arrotondate; quantità di panna e burro stimate perché non visibili nei risultati di ricerca; tempi totali stimati includendo l'ebollizione e la stufatura delle cipolle in parallelo. Formaggio alternativo indicato per la reperibilità in Italia.",
     "estimated": true
    },
+   "availability": {
+    "level": "A",
+    "adaptedLevel": "A",
+    "special": []
+   },
    "status": "active"
   },
   {
@@ -19193,6 +19914,17 @@
    "editorial": {
     "adapted": "Ricostruzione editoriale: peso della pasta e procedimento dettagliato non visti, quantità scalate a 2 persone in proporzione a quelle visibili (pancetta, formaggio, panna acida) e ridotte per un piatto unico equilibrato. Túró sostituito con quark o ricotta asciutta per la reperibilità in Italia; tempi stimati.",
     "estimated": true
+   },
+   "availability": {
+    "level": "B",
+    "adaptedLevel": "A",
+    "special": [
+     {
+      "name": "panna acida",
+      "level": "B",
+      "alternative": "yogurt greco intero"
+     }
+    ]
    },
    "status": "active"
   },
@@ -19402,6 +20134,11 @@
    "editorial": {
     "adapted": "Dosi scalate da 4 a 2. Quantità di gorgonzola e uso del burro per le pere stimati con giudizio editoriale perché non visibili nell'estratto; passaggi ricostruiti dalla sintesi del procedimento.",
     "estimated": true
+   },
+   "availability": {
+    "level": "A",
+    "adaptedLevel": "A",
+    "special": []
    },
    "status": "active"
   },
@@ -19632,6 +20369,17 @@
     "adapted": "Dosi scalate a 2 persone dalle quantità viste (presumibilmente per 4); queso fresco sostituito con feta o primo sale per la reperibilità in Italia; tempi stimati includendo l'ebollizione dell'acqua.",
     "estimated": true
    },
+   "availability": {
+    "level": "B",
+    "adaptedLevel": "A",
+    "special": [
+     {
+      "name": "latte evaporato non zuccherato",
+      "level": "B",
+      "alternative": "latte intero ridotto di un terzo in pentolino"
+     }
+    ]
+   },
    "status": "active"
   },
   {
@@ -19851,6 +20599,11 @@
    "editorial": {
     "adapted": "Quantità stimate con giudizio editoriale per 2 persone (non visibili nell'estratto); aglio aggiunto secondo la versione tradizionale trapanese; usate busiate secche invece di fresche, con tempi totali ricalcolati. Formato registrato come casarecce perché le busiate non sono nell'elenco dei formati.",
     "estimated": true
+   },
+   "availability": {
+    "level": "A",
+    "adaptedLevel": "A",
+    "special": []
    },
    "status": "active"
   },
@@ -20074,6 +20827,11 @@
    "editorial": {
     "adapted": "Dosi scalate da 4 a 2 e noci ridotte rispetto alla proporzione della fonte per un condimento meno pesante; latte, olio e aglio aggiunti con giudizio editoriale secondo la tradizione ligure perché non visibili nell'estratto; passaggi ricostruiti; tempi totali stimati includendo l'ebollizione.",
     "estimated": true
+   },
+   "availability": {
+    "level": "A",
+    "adaptedLevel": "A",
+    "special": []
    },
    "status": "active"
   },
@@ -20327,6 +21085,11 @@
     "adapted": "Spring greens sostituiti con verza o cavolo cappuccio tenero, più facili da trovare in Italia; 'nduja leggermente aumentata rispetto ai 20 g visti; un aglio in meno; ordine dei passaggi ricostruito dalla sintesi. Il totale della fonte (40 min) è stato ricalcolato in 30 min reali sovrapponendo preparazione ed ebollizione.",
     "estimated": true
    },
+   "availability": {
+    "level": "A",
+    "adaptedLevel": "A",
+    "special": []
+   },
    "status": "active"
   },
   {
@@ -20578,6 +21341,17 @@
     "adapted": "Spaghetti ridotti da 300 a 180 g per 2 persone; quantità di pomodoro, chipotle e formaggio stimate con giudizio editoriale perché non visibili; queso fresco sostituito con feta o primo sale; passaggi ricostruiti dalla sintesi; tempi stimati.",
     "estimated": true
    },
+   "availability": {
+    "level": "C",
+    "adaptedLevel": "A",
+    "special": [
+     {
+      "name": "chipotle in adobo",
+      "level": "C",
+      "alternative": "paprika affumicata, un pizzico di peperoncino e un cucchiaino di concentrato"
+     }
+    ]
+   },
    "status": "active"
   },
   {
@@ -20779,6 +21553,11 @@
    "editorial": {
     "adapted": "Dosi scalate a 2 persone dalla versione vista (presumibilmente per 4) e parmigiano leggermente ridotto; burro e pepe facoltativi aggiunti con giudizio editoriale; passaggi ricostruiti dalla sintesi del procedimento; tempi stimati includendo l'ebollizione.",
     "estimated": true
+   },
+   "availability": {
+    "level": "A",
+    "adaptedLevel": "A",
+    "special": []
    },
    "status": "active"
   },
@@ -20997,6 +21776,11 @@
    "editorial": {
     "adapted": "Dosi scalate da 225 g a 180 g di pasta; burro e pinoli ridotti in proporzione; porzioni, tempi e passaggi ricostruiti con giudizio editoriale perché visibile solo la lista ingredienti; parmigiano facoltativo aggiunto. Formato registrato come radiatori perché le campanelle non sono nell'elenco dei formati.",
     "estimated": true
+   },
+   "availability": {
+    "level": "A",
+    "adaptedLevel": "A",
+    "special": []
    },
    "status": "active"
   },
@@ -21247,6 +22031,11 @@
    "editorial": {
     "adapted": "Dosi ridotte a 2 persone in modo proporzionale dalle quantità frammentarie viste (porzioni originali ignote); pomodori arrostiti sostituiti con polpa a cubetti e un pizzico facoltativo di paprika affumicata; peso della pasta, tempi e passaggi ricostruiti con giudizio editoriale.",
     "estimated": true
+   },
+   "availability": {
+    "level": "A",
+    "adaptedLevel": "A",
+    "special": []
    },
    "status": "active"
   },
@@ -21507,6 +22296,17 @@
     "adapted": "Dosi dimezzate rispetto all'elenco visto (porzioni non indicate, quantità compatibili con 4 persone); pasta, tempi e passaggi ricostruiti secondo la tradizione palermitana; pangrattato tostato aggiunto come guarnizione facoltativa tradizionale, non presente nell'estratto della fonte.",
     "estimated": true
    },
+   "availability": {
+    "level": "B",
+    "adaptedLevel": "A",
+    "special": [
+     {
+      "name": "finocchietto selvatico",
+      "level": "B",
+      "alternative": "barbe di finocchio o aneto"
+     }
+    ]
+   },
    "status": "active"
   },
   {
@@ -21736,6 +22536,17 @@
     "adapted": "Peso della pasta e dosi delle spezie stimati con giudizio editoriale per 2 persone (non visibili nell'estratto); passaggi ricostruiti dalla sintesi; tempi stimati includendo l'ebollizione.",
     "estimated": true
    },
+   "availability": {
+    "level": "B",
+    "adaptedLevel": "A",
+    "special": [
+     {
+      "name": "aneto fresco",
+      "level": "B",
+      "alternative": "aneto secco o barbe di finocchio"
+     }
+    ]
+   },
    "status": "active"
   },
   {
@@ -21954,6 +22765,11 @@
    "editorial": {
     "adapted": "Dosi, formato di pasta, aglio e aromi stimati con giudizio editoriale per 2 persone (visibile solo la base sgombro, pomodorini, olive); passaggi ricostruiti dalla sintesi; tempo totale ricalcolato: i 40 minuti della scheda non corrispondono a un sugo che si fa durante la cottura della pasta.",
     "estimated": true
+   },
+   "availability": {
+    "level": "A",
+    "adaptedLevel": "A",
+    "special": []
    },
    "status": "active"
   },
@@ -22185,6 +23001,11 @@
    "editorial": {
     "adapted": "Dosi scalate da 4 a 2; quantità di burro stimata; tecnica di temperare le uova con l'acqua di cottura aggiunta con giudizio editoriale; passaggi e tempi ricostruiti perché non visibili nei risultati.",
     "estimated": true
+   },
+   "availability": {
+    "level": "A",
+    "adaptedLevel": "A",
+    "special": []
    },
    "status": "active"
   },
@@ -22423,6 +23244,27 @@
     "adapted": "Quantità, tempi e passaggi stimati con giudizio editoriale per 2 persone: dai risultati erano visibili solo i nomi degli ingredienti. Proteine vegetali facoltative della fonte non incluse; aggiunto un sostituto casalingo del condimento jerk per la reperibilità in Italia.",
     "estimated": true
    },
+   "availability": {
+    "level": "C",
+    "adaptedLevel": "A",
+    "special": [
+     {
+      "name": "condimento jerk in polvere",
+      "level": "C",
+      "alternative": "paprika, timo secco, pimento o pepe, peperoncino e un pizzico di zucchero"
+     },
+     {
+      "name": "lievito alimentare in scaglie",
+      "level": "B",
+      "alternative": "parmigiano grattugiato (la ricetta non è più vegana)"
+     },
+     {
+      "name": "formaggio vegetale grattugiabile",
+      "level": "B",
+      "alternative": "lievito alimentare in scaglie"
+     }
+    ]
+   },
    "status": "active"
   },
   {
@@ -22641,6 +23483,11 @@
    "editorial": {
     "adapted": "Dosi ridotte a 2 persone; quantità di uova, pancetta e formaggi stimate con giudizio editoriale perché nell'estratto compariva solo il peso della pasta; passaggi ricostruiti secondo la preparazione tradizionale in padella; tempi stimati includendo la cottura della pasta.",
     "estimated": true
+   },
+   "availability": {
+    "level": "A",
+    "adaptedLevel": "A",
+    "special": []
    },
    "status": "active"
   },
@@ -22865,6 +23712,17 @@
    "editorial": {
     "adapted": "Dosi scalate da 4 a 2; tagliatelle fresche sostituite con secche all'uovo; peso di pasta e piselli stimati; primi passaggi ricostruiti con giudizio editoriale; tempi stimati includendo l'ebollizione.",
     "estimated": true
+   },
+   "availability": {
+    "level": "B",
+    "adaptedLevel": "A",
+    "special": [
+     {
+      "name": "crème fraîche",
+      "level": "B",
+      "alternative": "panna acida o panna con qualche goccia di limone"
+     }
+    ]
    },
    "status": "active"
   },
@@ -23104,6 +23962,17 @@
    "editorial": {
     "adapted": "Quantità, tempi e passaggi stimati con giudizio editoriale per 2 persone: dai risultati erano visibili solo gli ingredienti e la descrizione del piatto.",
     "estimated": true
+   },
+   "availability": {
+    "level": "B",
+    "adaptedLevel": "A",
+    "special": [
+     {
+      "name": "panko",
+      "level": "B",
+      "alternative": "pangrattato grosso"
+     }
+    ]
    },
    "status": "active"
   },
@@ -23379,6 +24248,17 @@
     "adapted": "Dosi stimate e ridotte a 2 persone (porzioni originali ignote; 3 tazze di pasta secca corrispondono a circa 4-6 porzioni); proporzioni della salsa stimate con giudizio editoriale per le parti non visibili; tempi e ordine dei passaggi ricostruiti.",
     "estimated": true
    },
+   "availability": {
+    "level": "A",
+    "adaptedLevel": "A",
+    "special": [
+     {
+      "name": "coriandolo fresco",
+      "level": "B",
+      "alternative": "prezzemolo con un po’ di scorza di lime"
+     }
+    ]
+   },
    "status": "active"
   },
   {
@@ -23574,6 +24454,11 @@
    "editorial": {
     "adapted": "Dosi ridotte a 2 persone dalla quantità di pasta secca vista; erbe scelte con giudizio editoriale perché non visibili nell'estratto; passaggi e tempi ricostruiti.",
     "estimated": true
+   },
+   "availability": {
+    "level": "A",
+    "adaptedLevel": "A",
+    "special": []
    },
    "status": "active"
   },
@@ -23803,6 +24688,17 @@
     "adapted": "Dosi ridotte a 2 persone e spezie dimezzate in proporzione; tempo di cottura del sugo stimato in 20 minuti per un ragù di macinato; olio e peperoncino facoltativo aggiunti con giudizio editoriale; passaggi ricostruiti dalla sintesi.",
     "estimated": true
    },
+   "availability": {
+    "level": "C",
+    "adaptedLevel": "A",
+    "special": [
+     {
+      "name": "miscela xawaash",
+      "level": "C",
+      "alternative": "cumino, coriandolo in polvere, cannella e pepe nero"
+     }
+    ]
+   },
    "status": "active"
   },
   {
@@ -23976,6 +24872,11 @@
    "editorial": {
     "adapted": "Dosi scalate da 6 a 2 e arrotondate; passaggi e tempi ricostruiti con giudizio editoriale secondo la tecnica descritta (emulsione di burro, formaggio e acqua di cottura) perché il testo completo non era visibile.",
     "estimated": true
+   },
+   "availability": {
+    "level": "A",
+    "adaptedLevel": "A",
+    "special": []
    },
    "status": "active"
   },
@@ -24188,6 +25089,11 @@
    "editorial": {
     "adapted": "Dosi scalate da 4 a 2 e pasta leggermente aumentata; quantità di aglio e olio stimate; passaggi e tempi ricostruiti con giudizio editoriale secondo la preparazione napoletana; vino bianco non inserito perché non confermato nella fonte.",
     "estimated": true
+   },
+   "availability": {
+    "level": "A",
+    "adaptedLevel": "A",
+    "special": []
    },
    "status": "active"
   },
@@ -24442,6 +25348,22 @@
     "adapted": "Quantità, formato della pasta e tempi stimati con giudizio editoriale (non visibili); lenticchie in scatola al posto di quelle secche per stare in circa 35 minuti, con alternativa indicata nelle sostituzioni; pita fritta nello stesso olio delle cipolle.",
     "estimated": true
    },
+   "availability": {
+    "level": "C",
+    "adaptedLevel": "A",
+    "special": [
+     {
+      "name": "melassa di melograno",
+      "level": "C",
+      "alternative": "aceto balsamico con un cucchiaino di miele"
+     },
+     {
+      "name": "coriandolo fresco",
+      "level": "B",
+      "alternative": "prezzemolo con un po’ di scorza di lime"
+     }
+    ]
+   },
    "status": "active"
   },
   {
@@ -24640,6 +25562,11 @@
    "editorial": {
     "adapted": "Dosi scalate da 4 a 2; burro, sale e pepe ricostruiti come ingredienti mancanti dei sei indicati; quantità e tecnica di stufatura stimate con giudizio editoriale; tempi stimati includendo l'ebollizione.",
     "estimated": true
+   },
+   "availability": {
+    "level": "A",
+    "adaptedLevel": "A",
+    "special": []
    },
    "status": "active"
   }
