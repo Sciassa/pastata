@@ -1,9 +1,45 @@
 {
   "exclude": [
-    { "candidate_id": "B3-09", "reason": "stesso piatto di B1-24 (spaghetti all'assassina); tenuta la versione con contenuto verificabile negli estratti" }
+    {
+      "candidate_id": "B3-09",
+      "reason": "stesso piatto di B1-24 (spaghetti all'assassina); tenuta la versione con contenuto verificabile negli estratti"
+    }
   ],
-  "titleOnly": ["B1-27", "B1-28", "B1-29", "B2-10", "B2-11", "B2-12", "B3-03", "B3-04", "B3-05", "B3-10", "B3-11", "B3-12", "B3-13", "B4-14", "B4-16", "B4-27", "B4-28", "B4-29", "B4-30"],
+  "titleOnly": [
+    "B1-27",
+    "B1-28",
+    "B1-29",
+    "B2-10",
+    "B2-11",
+    "B2-12",
+    "B3-03",
+    "B3-04",
+    "B3-05",
+    "B3-10",
+    "B3-11",
+    "B3-12",
+    "B3-13",
+    "B4-14",
+    "B4-16",
+    "B4-27",
+    "B4-28",
+    "B4-29",
+    "B4-30"
+  ],
   "notes": {
     "B4-15": "fettuccine di semola senza uova: corretto il nome dell'ingrediente per non escluderla dal filtro vegano"
-  }
+  },
+  "reportNotes": {
+    "B2-05": "L'URL punta alla pubblicazione su Food Network della ricetta di Nigella Lawson, non al sito personale.",
+    "B2-09": "L'URL è una ripubblicazione AP (Daily Herald) di una ricetta Milk Street.",
+    "B1-24": "Ricetta one-pot (assassina): la pasta cuoce in padella, nessun passaggio di bollitura separato.",
+    "B2-11": "Ricetta one-pot: nessun passaggio di bollitura separato.",
+    "B4-21": "Ricetta one-pot: nessun passaggio di bollitura separato.",
+    "B4-06": "Il kimchi commerciale può contenere salsa di pesce o gamberetti: allergeni pesce e crostacei indicati per prudenza."
+  },
+  "reportGeneral": [
+    "Per alcune fonti l'URL esatto è stato ricostruito o normalizzato dai risultati di ricerca (shortlink ?p= di un sito di chef, ID video ricavato da un mirror, slug di un blog dedotto dal titolo): esistenza confermata nei risultati, pagina non letta.",
+    "Per alcuni blog (es. Misya, Cucina Botanica) il nome dell'autrice deriva da conoscenza generale del sito, non dalla pagina letta.",
+    "La coppia 'pasta alla eoliana con tonno' / 'mezze maniche tonno e capperi' è stata tenuta: ingredienti vicini ma condimento (crudo vs cotto) e fonte diversi."
+  ]
 }

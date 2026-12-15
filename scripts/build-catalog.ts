@@ -356,7 +356,7 @@ function build(): void {
 
   writeFileSync(
     join(DATA, 'build-log.json'),
-    JSON.stringify({ candidates, accepted: recipes.length, rejected, issues, findings, files }, null, 1) + '\n',
+    JSON.stringify({ candidates, accepted: recipes.length, map: Object.fromEntries(accepted.filter((a) => !drop.has(a.id)).map((a) => [a.raw.candidate_id, a.id])), rejected, issues, findings, files }, null, 1) + '\n',
   );
   console.log(`candidati ${candidates} · in catalogo ${recipes.length} · esclusi ${rejected.length} · segnalazioni ${issues.length} · possibili duplicati semantici ${findings.filter((f) => f.kind === 'semantic').length}`);
 }
