@@ -23,7 +23,8 @@ export const CUISINE_LABEL: Record<string, string> = {
   thai: 'Thailandese', vietnamita: 'Vietnamita', indiana: 'Indiana', mediorientale: 'Mediorientale', messicana: 'Messicana',
   filippina: 'Filippina', americana: 'Americana', francese: 'Francese', spagnola: 'Spagnola', greca: 'Greca', turca: 'Turca',
   nordafricana: 'Nordafricana', fusion: 'Fusion', internazionale: 'Internazionale', britannica: 'Britannica', portoghese: 'Portoghese',
-  malese: 'Malese', indonesiana: 'Indonesiana',
+  malese: 'Malese', indonesiana: 'Indonesiana', ungherese: 'Ungherese', cajun: 'Cajun', latinoamericana: 'Latinoamericana',
+  peruviana: 'Peruviana', somala: 'Somala', siriana: 'Siriana', svizzera: 'Svizzera',
 };
 
 export const TECHNIQUE_LABEL: Record<Technique, string> = {

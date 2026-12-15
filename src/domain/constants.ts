@@ -61,7 +61,8 @@ export const DIETS = ['vegetariana', 'vegana', 'senza-carne', 'senza-lattosio', 
 export const CUISINES = [
   'italiana', 'italiana-regionale', 'giapponese', 'coreana', 'cinese', 'thai', 'vietnamita', 'indiana',
   'mediorientale', 'messicana', 'filippina', 'americana', 'francese', 'spagnola', 'greca', 'turca', 'nordafricana',
-  'fusion', 'internazionale', 'britannica', 'portoghese', 'malese', 'indonesiana',
+  'fusion', 'internazionale', 'britannica', 'portoghese', 'malese', 'indonesiana', 'ungherese', 'cajun',
+  'latinoamericana', 'peruviana', 'somala', 'siriana', 'svizzera',
 ] as const;
 
 export type Category = (typeof CATEGORIES)[number];

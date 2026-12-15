@@ -405,8 +405,11 @@ function build(): void {
   const accepted: Array<{ raw: Raw; rec: Omit<Recipe, 'id' | 'slug' | 'number'>; id: string }> = [];
   let candidates = 0;
 
-  for (const file of files) {
-    const arr = JSON.parse(readFileSync(join(rawDir, file), 'utf8')) as unknown[];
+  // --dry --raw <file>: prova un file di ricette nuove (formato dei batch) insieme al catalogo, senza scrivere nulla.
+  const rawIdx = process.argv.indexOf('--raw');
+  const extraRaw = DRY && rawIdx > 0 ? [process.argv[rawIdx + 1]!] : [];
+  for (const file of [...files, ...extraRaw]) {
+    const arr = JSON.parse(readFileSync(file.includes('/') ? file : join(rawDir, file), 'utf8')) as unknown[];
     for (const item of arr) {
       candidates++;
       const parsed = RawRecipe.safeParse(item);
@@ -499,6 +502,12 @@ function build(): void {
 
   if (DRY) {
     const touched = new Set(Object.keys(review));
+    if (extraRaw.length)
+      for (const it of JSON.parse(readFileSync(extraRaw[0]!, 'utf8')) as Array<{ candidate_id?: string }>)
+        if (it.candidate_id) touched.add(it.candidate_id);
+    for (const rj of rejected.filter((x) => touched.has(x.candidate))) console.log(`  ESCLUSA ${rj.candidate}: ${rj.reason}`);
+    for (const f of findings.filter((x) => [...touched].some((c) => ids[c] === x.a || ids[c] === x.b)))
+      console.log(`  DUPLICATO? ${f.kind} ${f.a} ~ ${f.b} (${f.detail})`);
     const mine = issues.filter((i) => touched.has(i.candidate) && i.level === 'warning');
     console.log(`prova a secco: ${recipes.length} ricette valide, ${touched.size} patch; avvisi sulle ricette toccate:`);
     for (const i of mine) console.log(`  ${i.candidate} (#${numbering[ids[i.candidate]!]}): ${i.message}`);
