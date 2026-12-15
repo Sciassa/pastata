@@ -289,7 +289,7 @@ function Form({ existing }: { existing?: DiaryEntry }) {
       </fieldset>
 
       <div className="field">
-        <TagInput id="d-people" label="Chi c'era" values={participants} onChange={(p) => setParticipants(p.slice(0, 12))} suggestions={[]} placeholder="Nome e invio" />
+        <TagInput id="d-people" label="Chi c'era" values={participants} onChange={(p) => setParticipants(p.slice(0, 12))} suggestions={[]} placeholder="Nome e invio" lowercase={false} />
       </div>
 
       {participants.length > 0 && (

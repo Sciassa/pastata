@@ -33,3 +33,5 @@ supabase/.branches/
 .idea/
 .vscode/*
 !.vscode/extensions.json
+dist-e2e
+test-results/

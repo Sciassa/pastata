@@ -92,7 +92,7 @@ export default function Catalog() {
               <input
                 type="search"
                 value={f.q}
-                placeholder="Cerca: nome, ingrediente, numero"
+                placeholder="Ricetta o ingrediente"
                 enterKeyHint="search"
                 onChange={(e) => set({ q: e.target.value })}
               />

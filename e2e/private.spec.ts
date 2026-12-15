@@ -1,0 +1,129 @@
+import { expect, test } from '@playwright/test';
+import { fresh, loginAs } from './helpers';
+
+// Backend di test in memoria: verifica l'interfaccia e i controlli di ruolo lato client.
+// Le regole vere sono nel database (RLS), coperte da `npm run test:db`.
+
+test('diario: ospite vede la richiesta di accesso, non i dati', async ({ page }) => {
+  await fresh(page, '/diario');
+  await expect(page.getByRole('heading', { name: "Per il diario serve l'accesso" })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Accedi con Google' })).toBeVisible();
+});
+
+test('diario: account non invitato resta fuori', async ({ page }) => {
+  await fresh(page, '/diario');
+  await loginAs(page, 'estraneo@example.com', null);
+  await expect(page.getByRole('heading', { name: 'Questo account non è invitato' })).toBeVisible();
+});
+
+test('diario: membro crea, carica una foto, modifica ed elimina una pastata', async ({ page }) => {
+  await fresh(page, '/diario');
+  await loginAs(page, 'membro@example.com', 'member', 'Membro');
+  await page.getByRole('link', { name: 'Nuova pastata' }).click();
+  await page.getByRole('radio', { name: 'Altra ricetta' }).click();
+  await page.getByLabel('Nome della ricetta').fill('Pasta di prova');
+  await page.getByRole('radio', { name: 'Non so' }).click();
+  await page.getByLabel("Chi c'era").fill('Anna');
+  await page.getByLabel("Chi c'era").press('Enter');
+  await page.getByLabel('Anna', { exact: true }).selectOption('8');
+  // foto generata al volo (nessuna foto personale nei test)
+  const png = await page.evaluate(async () => {
+    const c = document.createElement('canvas');
+    c.width = 800;
+    c.height = 600;
+    const x = c.getContext('2d')!;
+    x.fillStyle = '#d71920';
+    x.fillRect(0, 0, 800, 600);
+    const b: Blob = await new Promise((r) => c.toBlob((bb: Blob | null) => r(bb!), 'image/png'));
+    return Array.from(new Uint8Array(await b.arrayBuffer()));
+  });
+  await page.locator('input[type=file]').first().setInputFiles({ name: 'prova.png', mimeType: 'image/png', buffer: Buffer.from(png) });
+  await expect(page.getByText(/Pronta · \d+ KB/)).toBeVisible();
+  await page.getByRole('button', { name: 'Salva' }).click();
+
+  await expect(page.getByRole('heading', { name: 'Pasta di prova' })).toBeVisible();
+  await expect(page.getByText('8/10')).toBeVisible();
+  await expect(page.locator('.entry__photo img')).toHaveCount(1);
+
+  await page.getByRole('link', { name: 'Modifica' }).click();
+  await page.getByLabel('Note').fill('Più pepe la prossima volta.');
+  await page.getByRole('button', { name: 'Salva' }).click();
+  await expect(page.getByText('Più pepe la prossima volta.')).toBeVisible();
+
+  await page.getByRole('button', { name: 'Elimina', exact: true }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Elimina' }).click();
+  await expect(page).toHaveURL(/\/diario$/);
+  await expect(page.getByText('Ancora nessuna pastata registrata')).toBeVisible();
+});
+
+test('hall of fame: vuota senza dati, niente numeri inventati', async ({ page }) => {
+  await fresh(page, '/hall-of-fame');
+  await loginAs(page, 'membro@example.com', 'member');
+  await expect(page.getByText('Ancora niente da premiare')).toBeVisible();
+});
+
+test('pannello: un membro non ha accesso', async ({ page }) => {
+  await fresh(page, '/admin');
+  await loginAs(page, 'membro@example.com', 'member');
+  await expect(page.getByText('Il pannello è per proprietario e collaboratori')).toBeVisible();
+});
+
+test('pannello: il collaboratore modifica ricette ma non vede gli accessi', async ({ page }) => {
+  await fresh(page, '/admin');
+  await loginAs(page, 'collab@example.com', 'collaborator');
+  await expect(page.getByRole('tab', { name: 'Ricette' })).toBeVisible();
+  await expect(page.getByRole('tab', { name: 'Accessi' })).toHaveCount(0);
+});
+
+test('pannello: il proprietario archivia una ricetta, invita, esporta', async ({ page }) => {
+  await fresh(page, '/admin');
+  await loginAs(page, 'owner@example.com', 'owner', 'Owner');
+  const first = page.locator('.admin-row').first();
+  const title = (await first.locator('.admin-row__title').textContent())!;
+  await first.getByRole('button', { name: /^Archivia/ }).click();
+  await page.goto('/ricette');
+  await page.getByPlaceholder('Ricetta o ingrediente').fill(title);
+  await expect(page.locator('.card__title', { hasText: title })).toHaveCount(0);
+
+  await page.goto('/admin?tab=accessi');
+  await page.getByLabel('Email da invitare').fill('nuovo@example.com');
+  await page.getByRole('button', { name: 'Invita', exact: true }).click();
+  await expect(page.getByText('nuovo@example.com')).toBeVisible();
+
+  await page.goto('/admin?tab=dati');
+  const dl = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Scarica backup' }).click();
+  expect((await dl).suggestedFilename()).toMatch(/^pastata-backup-\d{4}-\d{2}-\d{2}\.json$/);
+});
+
+test('pannello: nuova ricetta guidata dal link della fonte', async ({ page }) => {
+  await fresh(page, '/admin/ricette/nuova');
+  await loginAs(page, 'owner@example.com', 'owner');
+  await page.getByLabel('Link alla fonte').fill('https://example.com/ricetta-prova');
+  await page.getByLabel('Autore o creator').fill('Autrice di prova');
+  await page.getByLabel('Pubblicazione o canale').fill('Blog di prova');
+  await page.getByRole('button', { name: /Avanti/ }).click();
+  await page.getByLabel('Titolo').fill('Spaghetti di collaudo');
+  await page.getByLabel('Descrizione breve').fill('Una ricetta inserita dal test end-to-end.');
+  await page.getByRole('button', { name: /Avanti/ }).click();
+  await page.getByLabel('Ingrediente', { exact: true }).nth(0).fill('spaghetti');
+  await page.getByLabel('Ingrediente', { exact: true }).nth(1).fill('pomodorini');
+  await page.getByLabel('Quantità', { exact: true }).nth(1).fill('200');
+  await page.getByRole('button', { name: /Avanti/ }).click();
+  await page.getByLabel('Passaggio 1').fill('Cuoci gli spaghetti in acqua salata.');
+  await page.getByLabel('Passaggio 2').fill('Salta con i pomodorini e servi.');
+  await page.getByRole('button', { name: /Avanti/ }).click();
+  for (const [k, s, w] of [
+    ['Vino', 'Rosato', 'Fresco con il pomodoro.'],
+    ['Birra', 'Pilsner', 'Pulisce il palato.'],
+    ['Senza alcol', 'Acqua frizzante e limone', 'Acidità che rinfresca.'],
+  ]) {
+    await page.getByLabel(`${k}: stile`).fill(s!);
+    await page.getByLabel(`${k}: perché`).fill(w!);
+  }
+  await page.getByRole('button', { name: /Avanti/ }).click();
+  await expect(page.getByText('Tutto a posto.')).toBeVisible();
+  await page.getByRole('button', { name: 'Salva ricetta' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Spaghetti di collaudo' })).toBeVisible();
+  await expect(page.getByText('Ricetta aggiunta dal proprietario.')).toBeVisible();
+});

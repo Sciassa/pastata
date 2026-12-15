@@ -93,7 +93,9 @@ export function TagInput({
   suggestions,
   placeholder,
   id,
+  lowercase = true,
 }: {
+  lowercase?: boolean;
   label: string;
   values: string[];
   onChange: (v: string[]) => void;
@@ -103,7 +105,7 @@ export function TagInput({
 }) {
   const [text, setText] = useState('');
   const add = (v: string) => {
-    const t = v.trim().toLowerCase().slice(0, 40);
+    const t = (lowercase ? v.trim().toLowerCase() : v.trim()).slice(0, 40);
     if (t && !values.includes(t)) onChange([...values, t].slice(0, 12));
     setText('');
   };

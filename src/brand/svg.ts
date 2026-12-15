@@ -88,7 +88,8 @@ export function mascotSvg(pose: MascotPose, p: Palette = INK_ON_LIGHT, shape: Do
 export function appIconSvg(size: number, opts: { maskable?: boolean; rounded?: boolean } = {}) {
   const pose: MascotPose = 'idle';
   const { w, h } = mascotPixels(pose);
-  const pad = opts.maskable ? 0.24 : 0.12;
+  // Mascotte larga: sagoma maskable dentro il cerchio sicuro (raggio 40%).
+  const pad = opts.maskable ? 0.13 : 0.07;
   const inner = size * (1 - pad * 2);
   const scale = inner / Math.max(w, h);
   const ox = (size - w * scale) / 2;

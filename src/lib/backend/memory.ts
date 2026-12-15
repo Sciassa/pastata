@@ -119,7 +119,7 @@ export function createMemoryBackend(): Backend {
     },
     async listDiary() {
       need(isMember());
-      return [...db.diary].sort((a, b) => b.number - a.number);
+      return structuredClone(db.diary).sort((a, b) => b.number - a.number);
     },
     async nextDiaryNumber() {
       return db.diary.reduce((m, e) => Math.max(m, e.number), 0) + 1;
@@ -132,13 +132,13 @@ export function createMemoryBackend(): Backend {
         need(cur.createdBy === db.user!.id || isEditor());
         Object.assign(cur, e, { updatedAt: now() });
         save();
-        return cur;
+        return structuredClone(cur);
       }
       if (db.diary.some((d) => d.number === e.number)) throw new BackendError('Numero già usato', 'invalid');
       const entry: DiaryEntry = { ...e, id: crypto.randomUUID(), createdBy: db.user!.id, createdAt: now(), updatedAt: now(), ratings: [], photos: [] };
       db.diary.push(entry);
       save();
-      return entry;
+      return structuredClone(entry);
     },
     async deleteDiaryEntry(id) {
       const cur = db.diary.find((d) => d.id === id);
@@ -166,7 +166,7 @@ export function createMemoryBackend(): Backend {
       const photo = { id, entryId, path, width: meta.width, height: meta.height, bytes: file.size, caption: null, createdBy: db.user!.id, createdAt: now() };
       db.diary.find((d) => d.id === entryId)!.photos.push(photo);
       save();
-      return photo;
+      return structuredClone(photo);
     },
     async deletePhoto(photo) {
       need(isEditor() || photo.createdBy === db.user?.id);

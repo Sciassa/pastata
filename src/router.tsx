@@ -2,6 +2,7 @@ import { createBrowserRouter, type RouteObject } from 'react-router';
 import { AppShell } from './components/AppShell';
 import { RouteError } from './pages/RouteError';
 import HomePage from './pages/Home';
+import { Loading } from './components/States';
 
 const lazy = (load: () => Promise<{ default: React.ComponentType }>) => async () => ({ Component: (await load()).default });
 
@@ -10,6 +11,7 @@ const routes: RouteObject[] = [
     path: '/',
     Component: AppShell,
     ErrorBoundary: RouteError,
+    HydrateFallback: Loading,
     children: [
       { index: true, Component: HomePage },
       { path: 'ricette', lazy: lazy(() => import('./pages/Catalog')) },

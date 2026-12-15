@@ -1,7 +1,7 @@
 /**
  * La mascotte: una seppia vista di lato, disegnata su griglia (pixel art dot-matrix).
  * Dettagli autentici: pupilla a "W" (tipica delle seppie), pinna continua che corre lungo il mantello,
- * otto braccia corte e un filo di spaghetto tenuto da un tentacolo.
+ * braccia corte in avanti e un filo di spaghetto tenuto da un tentacolo. Il mantello è ovale, la pinna è la frangia sul bordo.
  *
  * Legenda: '#' corpo · 'o' pinna (tono secondario) · 'w' bianco dell'occhio · 'p' pupilla
  *          'y' spaghetto (grano) · '.' vuoto
@@ -9,26 +9,26 @@
 export type MascotPose = 'idle' | 'blink' | 'empty' | 'sleep' | 'mark';
 
 const IDLE = [
-  '....o.o.o.o.o.o.o.o...............',
-  '..................................',
-  '....##############................',
-  '..#################..#######......',
-  'o#####################wwwww##.....',
-  '.####################wpwwwpw####..',
-  'o####################wpwpwpw######',
-  '.####################wwpwpww#####.',
-  'o#####################wwwww###.#.#',
-  '..#################..#######.#..#.',
-  '....##############............#...',
-  '..............................#y..',
-  '...............................y..',
-  '....o.o.o.o.o.o.o.o............y..',
-  '..............................y...',
+  '....................................',
+  '.........o.o.o.o.o..................',
+  '......o.##########o.o...............',
+  '...o.################o.#######......',
+  '..o#####################wwwww##.....',
+  '.o#####################wpwwwpw####..',
+  'o######################wpwpwpw####.#',
+  '.######################wwpwpww###...',
+  'o#######################wwwww#####.#',
+  '.o################################..',
+  '..o#############################....',
+  '...o.################o.#######..#...',
+  '......o.##########o.o............#..',
+  '.........o.o.o.o.o................y.',
+  '.................................yy.',
 ];
 
-// Occhio: righe 4–8, colonne 21–27. Le varianti lo ridisegnano (palpebra chiusa = fessura).
+// Occhio: righe 4–8, colonne 23–29. Le varianti lo ridisegnano (palpebra chiusa = fessura).
 const EYE_ROW = 4;
-const EYE_COL = 21;
+const EYE_COL = 23;
 function withEye(rows: string[], eye: string[]): string[] {
   return rows.map((row, y) => {
     const e = eye[y - EYE_ROW];
@@ -46,16 +46,15 @@ const EMPTY = IDLE.map((r) => r.replace(/y/g, '.'));
 
 /** Marchio compatto (favicon / 16 px): solo mantello, occhio, braccia. */
 const MARK = [
-  '................',
-  '..o.o.o.o.o.....',
-  '.o#########o....',
-  'o###########ww..',
-  '############wpw.',
-  'o############w##',
-  '.##############.',
-  'o###########.#.#',
-  '.o#########o#.#.',
-  '..o.o.o.o.o.....',
+  '..o.o.o.o........',
+  '.###############.',
+  'o#########wwwww##',
+  '.#########wpwpw#.',
+  'o#########wwpww##',
+  '.#########wwwww#.',
+  'o###############.',
+  '.#########.####..',
+  '..o.o.o.o........',
 ];
 
 export const MASCOT: Record<MascotPose, string[]> = {
