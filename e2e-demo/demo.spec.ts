@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
+const CATALOG_SIZE = (JSON.parse(readFileSync(new URL('../data/recipes.json', import.meta.url), 'utf8')) as { recipes: unknown[] }).recipes.length;
 
 const SLUG = 'mezze-maniche-ricotta-limone-ed-erbe-ju5g';
 const ORIGIN = 'http://localhost:4322';
@@ -54,7 +55,7 @@ test('demo: banner, catalogo senza Supabase, deep link e routing sotto /pastata/
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Mezze maniche');
   await page.getByRole('link', { name: 'Ricette' }).first().click();
   await expect(page).toHaveURL(/\/pastata\/#\/ricette$/);
-  await expect(page.locator('.results-count')).toContainText('108 ricette');
+  await expect(page.locator('.results-count')).toContainText(`${CATALOG_SIZE} ricette`);
   await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', /noindex/);
   await expect(page.locator('meta[http-equiv=Content-Security-Policy]')).toHaveAttribute('content', /connect-src 'self'/);
   expect(outside).toEqual([]);

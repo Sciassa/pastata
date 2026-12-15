@@ -1,12 +1,9 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from 'react';
 import type { Recipe } from '@/domain/schema';
 import { getBackend } from '@/lib/backend';
 import { applyCategoryLabels } from '@/domain/settings';
 import type { SettingKey } from '@/lib/backend/types';
 import type { RecipeRow } from '@/domain/reconcile';
-// Import statico: il catalogo è un chunk a parte scaricato in parallelo al codice (modulepreload) ed è pronto al primo
-// disegno, senza scheletri che poi spostano la pagina. Il service worker lo precarica: consultabile anche offline.
-import catalogData from '@data/recipes.json';
 
 export type SyncState = 'static' | 'syncing' | 'synced' | 'unavailable';
 
@@ -24,11 +21,45 @@ interface CatalogValue {
 }
 
 const Ctx = createContext<CatalogValue | null>(null);
+const EMPTY: Recipe[] = [];
 
-const STATIC_RECIPES = (catalogData as unknown as { recipes: Recipe[] }).recipes;
+/*
+ * Catalogo statico (M04): un chunk a parte importato in modo dinamico. La home disegna wordmark e scena senza aspettare di eseguire ~0,5 MB di dati. Le altre pagine aspettano il
+ * catalogo nel caricamento della route (vedi router), quindi si montano già con le ricette. Il service worker
+ * precarica il chunk: consultabile anche offline.
+ */
+let cached: Recipe[] | null = null;
+let pending: Promise<Recipe[]> | null = null;
+const listeners = new Set<() => void>();
+
 export function loadStaticCatalog(): Promise<Recipe[]> {
-  return Promise.resolve(STATIC_RECIPES);
+  if (cached) return Promise.resolve(cached);
+  pending ??= import('@data/recipes.json').then(
+    (m) => {
+      cached = (m.default as unknown as { recipes: Recipe[] }).recipes;
+      listeners.forEach((l) => l());
+      return cached;
+    },
+    (e: unknown) => {
+      pending = null; // si potrà riprovare
+      throw e;
+    },
+  );
+  return pending;
 }
+// Sulla home il download parte dopo il caricamento della pagina, per non contendere banda a scena e font;
+// le altre route lo chiedono subito dal router.
+const prefetch = () => void loadStaticCatalog().catch(() => undefined);
+if (typeof window !== 'undefined') {
+  if (document.readyState === 'complete') prefetch();
+  else window.addEventListener('load', prefetch, { once: true });
+}
+
+const subscribe = (l: () => void) => {
+  listeners.add(l);
+  return () => listeners.delete(l);
+};
+const snapshot = () => cached;
 
 /**
  * Ultime righe ricevute dal backend (dati pubblici: modifiche, archiviazioni, tombstone).
@@ -59,10 +90,13 @@ function writeCachedRows(rows: RecipeRow[]) {
 }
 
 export function CatalogProvider({ children }: { children: ReactNode }) {
-  const [staticRecipes, setStatic] = useState<Recipe[]>(STATIC_RECIPES);
-  const [recipes, setRecipes] = useState<Recipe[]>(STATIC_RECIPES);
-  const [archived, setArchived] = useState<Recipe[]>([]);
-  const [ready, setReady] = useState(true);
+  const base = useSyncExternalStore(subscribe, snapshot, snapshot);
+  // Esito della riconciliazione con il backend; finché manca valgono le ricette statiche.
+  const [dynamic, setDynamic] = useState<{ recipes: Recipe[]; archived: Recipe[] } | null>(null);
+  const staticRecipes = useMemo(() => base ?? [], [base]);
+  const recipes = dynamic?.recipes ?? staticRecipes;
+  const archived = dynamic?.archived ?? EMPTY;
+  const ready = base !== null;
   const [error, setError] = useState<string | null>(null);
   const [sync, setSync] = useState<SyncState>('static');
   const [settings, setSettings] = useState<CatalogValue['settings']>({});
@@ -71,9 +105,7 @@ export function CatalogProvider({ children }: { children: ReactNode }) {
     let base: Recipe[] = [];
     try {
       base = await loadStaticCatalog();
-      setStatic(base);
-      setRecipes((cur) => (cur.length ? cur : base));
-      setReady(true);
+      setError(null);
     } catch {
       setError('Il catalogo non si è caricato. Controlla la connessione e ricarica la pagina.');
       return;
@@ -86,21 +118,19 @@ export function CatalogProvider({ children }: { children: ReactNode }) {
       // Zod (validazione delle righe remote) arriva solo qui, dopo il primo disegno.
       const { reconcile } = await import('@/domain/reconcile');
       const res = reconcile(base, rows);
-      setRecipes(res.recipes);
-      setArchived(res.archived);
+      setDynamic({ recipes: res.recipes, archived: res.archived });
       applyCategoryLabels((s as Record<string, unknown>).categories);
       setSettings(s);
       setSync('synced');
       writeCachedRows(rows);
     } catch {
       // Backend in pausa o irraggiungibile: il catalogo statico resta usabile, con le ultime modifiche note.
-      const cached = readCachedRows();
-      if (cached) {
+      const cachedRows = readCachedRows();
+      if (cachedRows) {
         try {
           const { reconcile } = await import('@/domain/reconcile');
-          const res = reconcile(base, cached);
-          setRecipes(res.recipes);
-          setArchived(res.archived);
+          const res = reconcile(base, cachedRows);
+          setDynamic({ recipes: res.recipes, archived: res.archived });
         } catch {
           /* resta il catalogo statico */
         }
