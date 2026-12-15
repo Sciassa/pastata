@@ -34,7 +34,7 @@ function useFeatured(recipes: Recipe[], featuredId: unknown): Recipe | undefined
  * Illustrazione del banner #001: un piatto di pasta generico, senza condimenti.
  * La ricetta della prima pastata non è nota, quindi l'illustrazione non ne suggerisce una.
  */
-/** Illustrazione della prima pastata (crema di peperoni, speck croccante, burrata): disegno, non la foto vera. */
+/** Illustrazione della prima pastata (crema di peperoni, speck croccante, robiola): disegno, non la foto vera. */
 const STORY_ART = primaPastataUrl;
 
 export default function HomePage() {
@@ -75,7 +75,7 @@ export default function HomePage() {
             </div>
           </div>
           <div className="hero__scene">
-            <Mascot name="cucinano-hero" size={1670} priority className="hero__mascots" alt="La seppia e la scimmietta cucinano insieme una padella di spaghetti" />
+            <Mascot name="cucinano-hero" size={2370} priority className="hero__mascots" alt="La seppia e la scimmietta cucinano insieme una padella di spaghetti" />
           </div>
         </div>
       </section>

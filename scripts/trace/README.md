@@ -10,7 +10,7 @@ Servono Python 3 con `potracer`, `numpy`, `scipy`, `pillow` (non sono dipendenze
 | Script | Uscita |
 |---|---|
 | `art.py <src> <out> duo\|single [crop] [S]` | tracciato a livelli (bianco, gialli, rosso, inchiostro) |
-| `duo_ext.py <out>` | `cucinano-esteso.svg`: la coppia con le fasce rosse prolungate ai lati |
+| `EXL=1000 duo_ext.py <out>` | `cucinano-esteso.svg`: la coppia con le fasce rosse prolungate ai lati (1000 a sinistra, 600 a destra, 120 sopra) |
 | `monkey.py <out>` (`FORK=0/1`) | `scimmia.svg` / `scimmia-mano.svg` |
 | `seppia_duo.py <out>` | `seppia-duo.svg` / `seppia-duo-mano.svg` |
 
