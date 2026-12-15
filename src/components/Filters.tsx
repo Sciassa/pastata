@@ -4,7 +4,6 @@ import { CATEGORIES, CATEGORY_LABELS, DIETS, type Category, type Diet } from '@/
 import { DIET_LABEL } from '@/domain/labels';
 import { RATING_LABELS } from '@/domain/ratings';
 import type { Filters } from '@/domain/filters';
-import { Stars } from './Rating';
 
 export function ScalePicker({
   legend,
@@ -29,16 +28,23 @@ export function ScalePicker({
       <div className="scale__opts">
         {[1, 2, 3, 4, 5].map((n) => {
           const on = value === n;
+          const inRange = value !== null && (mode === 'max' ? n < value : n > value);
           return (
             <button
               key={n}
               type="button"
-              className={`scale__opt ${on ? 'is-on' : ''}`}
+              className={`scale__opt ${on ? 'is-on' : ''} ${inRange ? 'is-range' : ''}`}
               aria-pressed={on}
+              aria-label={`${mode === 'max' ? 'Fino a' : 'Almeno'} ${n} su 5: ${labels[n]}`}
               onClick={() => onChange(on ? null : n)}
               title={labels[n]}
             >
-              <Stars value={n} label={`${mode === 'max' ? 'fino a' : 'almeno'} ${n} su 5: ${labels[n]}`} />
+              <span className="scale__num" aria-hidden="true">
+                {n}
+              </span>
+              <svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true" className="scale__star">
+                <path d="M6 .8l1.55 3.3 3.6.45-2.65 2.5.68 3.57L6 8.85 2.82 10.6l.68-3.57L.85 4.55l3.6-.45z" />
+              </svg>
             </button>
           );
         })}

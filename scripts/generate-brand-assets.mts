@@ -7,7 +7,14 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import sharp from 'sharp';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { appIconSvg, faviconSvg, mascotSvg, wordmarkSvg, INK_ON_LIGHT, LIGHT_ON_INK } from '../src/brand/svg.ts';
+import {
+  appIconSvg,
+  faviconSvg,
+  mascotSvg,
+  wordmarkSvg,
+  INK_ON_LIGHT,
+  LIGHT_ON_INK,
+} from '../src/brand/svg.ts';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const pub = join(root, 'public');
@@ -15,7 +22,8 @@ const brand = join(root, 'brand');
 mkdirSync(join(pub, 'icons'), { recursive: true });
 mkdirSync(brand, { recursive: true });
 
-const png = (svg: string, size: number) => sharp(Buffer.from(svg), { density: 384 }).resize(size, size).png({ compressionLevel: 9 }).toBuffer();
+const png = (svg: string, size: number) =>
+  sharp(Buffer.from(svg), { density: 384 }).resize(size, size).png({ compressionLevel: 9 }).toBuffer();
 
 /** ICO con immagini PNG incorporate (formato supportato da tutti i browser moderni). */
 function ico(images: Array<{ size: number; data: Buffer }>): Buffer {
@@ -41,18 +49,33 @@ function ico(images: Array<{ size: number; data: Buffer }>): Buffer {
 
 const fav = faviconSvg();
 writeFileSync(join(pub, 'favicon.svg'), fav);
-writeFileSync(join(pub, 'favicon.ico'), ico([{ size: 32, data: await png(fav, 32) }, { size: 16, data: await png(fav, 16) }]));
+writeFileSync(
+  join(pub, 'favicon.ico'),
+  ico([
+    { size: 32, data: await png(fav, 32) },
+    { size: 16, data: await png(fav, 16) },
+  ]),
+);
 writeFileSync(join(pub, 'apple-touch-icon.png'), await png(appIconSvg(180), 180));
 for (const s of [192, 512]) {
   writeFileSync(join(pub, 'icons', `icon-${s}.png`), await png(appIconSvg(s, { rounded: false }), s));
-  writeFileSync(join(pub, 'icons', `icon-maskable-${s}.png`), await png(appIconSvg(s, { maskable: true }), s));
+  writeFileSync(
+    join(pub, 'icons', `icon-maskable-${s}.png`),
+    await png(appIconSvg(s, { maskable: true }), s),
+  );
 }
 
 // Logo vettoriali per usi esterni (stampa, presentazioni, README).
 writeFileSync(join(brand, 'pastata-wordmark-light.svg'), wordmarkSvg({ palette: INK_ON_LIGHT, title: true }));
 writeFileSync(join(brand, 'pastata-wordmark-dark.svg'), wordmarkSvg({ palette: LIGHT_ON_INK, title: true }));
-writeFileSync(join(brand, 'pastata-wordmark-mono.svg'), wordmarkSvg({ palette: INK_ON_LIGHT, accent: false, title: true }));
-writeFileSync(join(brand, 'pastata-wordmark-square.svg'), wordmarkSvg({ palette: INK_ON_LIGHT, shape: 'square', title: true }));
+writeFileSync(
+  join(brand, 'pastata-wordmark-mono.svg'),
+  wordmarkSvg({ palette: INK_ON_LIGHT, accent: false, title: true }),
+);
+writeFileSync(
+  join(brand, 'pastata-wordmark-square.svg'),
+  wordmarkSvg({ palette: INK_ON_LIGHT, shape: 'square', title: true }),
+);
 writeFileSync(join(brand, 'seppia-mascot.svg'), mascotSvg('idle', INK_ON_LIGHT));
 writeFileSync(join(brand, 'seppia-mascot-dark.svg'), mascotSvg('idle', LIGHT_ON_INK));
 writeFileSync(join(brand, 'app-icon.svg'), appIconSvg(512));

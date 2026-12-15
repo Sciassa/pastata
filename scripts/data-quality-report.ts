@@ -22,7 +22,9 @@ const log = read<{
   findings: Array<{ kind: string; a: string; b: string; score?: number; detail: string }>;
   files: string[];
 }>('data/build-log.json');
-const curation = read<{ reportNotes?: Record<string, string>; reportGeneral?: string[] }>('data/curation.json');
+const curation = read<{ reportNotes?: Record<string, string>; reportGeneral?: string[] }>(
+  'data/curation.json',
+);
 const idToCandidate = Object.fromEntries(Object.entries(log.map).map(([c, id]) => [id, c]));
 const byId = new Map(recipes.map((r) => [r.id, r]));
 const label = (id: string) => {
@@ -37,7 +39,11 @@ const count = <K extends string | number>(xs: K[]) => {
 };
 const pct = (n: number, d = recipes.length) => (d ? `${Math.round((n / d) * 100)}%` : '—');
 const table = (head: string[], rows: Array<Array<string | number>>) =>
-  [`| ${head.join(' | ')} |`, `| ${head.map(() => '---').join(' | ')} |`, ...rows.map((r) => `| ${r.join(' | ')} |`)].join('\n');
+  [
+    `| ${head.join(' | ')} |`,
+    `| ${head.map(() => '---').join(' | ')} |`,
+    ...rows.map((r) => `| ${r.join(' | ')} |`),
+  ].join('\n');
 
 const N = recipes.length;
 const urls = new Set(recipes.map((r) => canonicalUrl(r.source.url)));
@@ -47,7 +53,11 @@ const verif = count(recipes.map((r) => r.source.verification));
 const basis = count(recipes.map((r) => r.source.contentBasis));
 const fetched = recipes.filter((r) => r.source.verification === 'fetched').length;
 const indexed = recipes.filter((r) => r.source.verification === 'search_indexed').length;
-const verifiedSources = new Set(recipes.filter((r) => r.source.verification === 'fetched' || r.source.verification === 'search_indexed').map((r) => r.source.authorKey));
+const verifiedSources = new Set(
+  recipes
+    .filter((r) => r.source.verification === 'fetched' || r.source.verification === 'search_indexed')
+    .map((r) => r.source.authorKey),
+);
 const titleOnly = recipes.filter((r) => r.source.contentBasis === 'title');
 const t = recipes.map((r) => r.times.total);
 const within = (m: number) => t.filter((x) => x <= m).length;
@@ -64,10 +74,16 @@ const timeBands: Array<[string, (x: number) => boolean]> = [
 ];
 
 const incomplete = recipes.filter(
-  (r) => r.steps.length < 3 || r.ingredients.length < 3 || !r.description || r.allergens === undefined || !r.pairing,
+  (r) =>
+    r.steps.length < 3 ||
+    r.ingredients.length < 3 ||
+    !r.description ||
+    r.allergens === undefined ||
+    !r.pairing,
 );
 const noVisual = recipes.filter((r) => !r.visual || r.visual.hero.length === 0);
-const pairingStyles = (k: 'wine' | 'beer' | 'soft') => new Set(recipes.map((r) => r.pairing[k].style.toLowerCase())).size;
+const pairingStyles = (k: 'wine' | 'beer' | 'soft') =>
+  new Set(recipes.map((r) => r.pairing[k].style.toLowerCase())).size;
 const adapted = recipes.filter((r) => r.editorial.adapted.trim().length > 0);
 const estimated = recipes.filter((r) => r.editorial.estimated);
 const semantic = log.findings.filter((f) => f.kind === 'semantic');
@@ -90,10 +106,25 @@ ${table(
   [
     ['Candidati raccolti (file grezzi)', log.candidates, '130–160', target(log.candidates >= 130)],
     ['Ricette nel catalogo', N, '≥ 100', target(N >= 100)],
-    ['Ricette valide (schema Zod)', parsed.success ? N : `0 su ${all.length} (schema non valido)`, 'tutte', target(parsed.success)],
+    [
+      'Ricette valide (schema Zod)',
+      parsed.success ? N : `0 su ${all.length} (schema non valido)`,
+      'tutte',
+      target(parsed.success),
+    ],
     ['URL originali distinti', urls.size, '≥ 100', target(urls.size >= 100)],
-    ['Fonti editoriali indipendenti (autori/pubblicazioni)', authors.size, '≥ 100', target(authors.size >= 100)],
-    ['…di cui con esistenza verificata (letta o indicizzata)', verifiedSources.size, '≥ 100', target(verifiedSources.size >= 100)],
+    [
+      'Fonti editoriali indipendenti (autori/pubblicazioni)',
+      authors.size,
+      '≥ 100',
+      target(authors.size >= 100),
+    ],
+    [
+      '…di cui con esistenza verificata (letta o indicizzata)',
+      verifiedSources.size,
+      '≥ 100',
+      target(verifiedSources.size >= 100),
+    ],
     ['Domini/piattaforme distinti', domains.size, '≥ 15', target(domains.size >= 15)],
     ['Entro 25 minuti', `${within(25)} (${pct(within(25))})`, '≥ 70%', target(within(25) / N >= 0.7)],
     ['Entro 35 minuti', `${within(35)} (${pct(within(35))})`, '≥ 90%', target(within(35) / N >= 0.9)],
@@ -111,17 +142,29 @@ L'ambiente di sviluppo non può aprire i siti di cucina (il proxy di rete li blo
 
 Nessuna fonte è contata come "letta" se non lo è stata. Le fonti in \`not_accessible\` non sono contate tra le verificate.
 
-${table(['Verifica', 'Ricette'], verif.map(([k, v]) => [k, v]))}
+${table(
+  ['Verifica', 'Ricette'],
+  verif.map(([k, v]) => [k, v]),
+)}
 
-${table(['Base del contenuto', 'Ricette'], basis.map(([k, v]) => [k, v]))}
+${table(
+  ['Base del contenuto', 'Ricette'],
+  basis.map(([k, v]) => [k, v]),
+)}
 
 ## Piattaforme e domini
 
-${table(['Piattaforma', 'Ricette'], count(recipes.map((r) => r.source.platform)).map(([k, v]) => [k, v]))}
+${table(
+  ['Piattaforma', 'Ricette'],
+  count(recipes.map((r) => r.source.platform)).map(([k, v]) => [k, v]),
+)}
 
 <details><summary>${domains.size} domini</summary>
 
-${table(['Dominio', 'Ricette'], count(recipes.map((r) => r.source.domain.replace(/^www\./, ''))).map(([k, v]) => [k, v]))}
+${table(
+  ['Dominio', 'Ricette'],
+  count(recipes.map((r) => r.source.domain.replace(/^www\./, ''))).map(([k, v]) => [k, v]),
+)}
 
 </details>
 
@@ -129,11 +172,20 @@ ${table(['Dominio', 'Ricette'], count(recipes.map((r) => r.source.domain.replace
 
 ### Categoria
 
-${table(['Categoria', 'Ricette', '%'], count(recipes.map((r) => r.category)).map(([k, v]) => [CATEGORY_LABELS[k], v, pct(v)]))}
+${table(
+  ['Categoria', 'Ricette', '%'],
+  count(recipes.map((r) => r.category)).map(([k, v]) => [CATEGORY_LABELS[k], v, pct(v)]),
+)}
 
 ### Tempo totale
 
-${table(['Fascia', 'Ricette', '%'], timeBands.map(([l, f]) => { const n = t.filter(f).length; return [l, n, pct(n)]; }))}
+${table(
+  ['Fascia', 'Ricette', '%'],
+  timeBands.map(([l, f]) => {
+    const n = t.filter(f).length;
+    return [l, n, pct(n)];
+  }),
+)}
 
 Minimo ${Math.min(...t)} min · mediana ${[...t].sort((a, b) => a - b)[Math.floor(N / 2)]} min · massimo ${Math.max(...t)} min.
 
@@ -151,7 +203,10 @@ ${table(
 
 ### Cucina, formato, diete
 
-${table(['Cucina', 'Ricette'], count(recipes.map((r) => r.cuisine)).map(([k, v]) => [k, v]))}
+${table(
+  ['Cucina', 'Ricette'],
+  count(recipes.map((r) => r.cuisine)).map(([k, v]) => [k, v]),
+)}
 
 Formati di pasta distinti: **${new Set(recipes.map((r) => r.pasta.shape)).size}**. Ricette vegetariane: **${recipes.filter((r) => r.diets.includes('vegetariana')).length}**, vegane: **${recipes.filter((r) => r.diets.includes('vegana')).length}**, piccanti: **${recipes.filter((r) => r.diets.includes('piccante')).length}**.
 
@@ -161,11 +216,25 @@ Formati di pasta distinti: **${new Set(recipes.map((r) => r.pasta.shape)).size}*
 - Stessa fonte editoriale (stesso autore): **${sameSource.length}** — il secondo candidato è escluso, perché ogni ricetta deve venire da una fonte diversa.
 - Possibili duplicati semantici (ingredienti, titolo, tecniche, salsa): **${semantic.length}** — segnalati, non eliminati in automatico.
 
-${semantic.length ? table(['Ricetta A', 'Ricetta B', 'Punteggio', 'Dettaglio'], semantic.map((f) => [label(f.a), label(f.b), f.score ?? '', f.detail])) : ''}
+${
+  semantic.length
+    ? table(
+        ['Ricetta A', 'Ricetta B', 'Punteggio', 'Dettaglio'],
+        semantic.map((f) => [label(f.a), label(f.b), f.score ?? '', f.detail]),
+      )
+    : ''
+}
 
 ### Candidati esclusi
 
-${log.rejected.length ? table(['Candidato', 'Motivo'], log.rejected.map((r) => [r.candidate, r.reason.replace(/\|/g, '/')])) : 'Nessuno.'}
+${
+  log.rejected.length
+    ? table(
+        ['Candidato', 'Motivo'],
+        log.rejected.map((r) => [r.candidate, r.reason.replace(/\|/g, '/')]),
+      )
+    : 'Nessuno.'
+}
 
 ## Completezza
 
@@ -178,7 +247,14 @@ ${log.rejected.length ? table(['Candidato', 'Motivo'], log.rejected.map((r) => [
 
 ## Problemi culinari e correzioni
 
-${culinary.length ? table(['Ricetta', 'Segnalazione'], culinary.map((i) => [log.map[i.candidate] ? label(log.map[i.candidate]!) : i.candidate, i.message])) : 'Nessuna segnalazione.'}
+${
+  culinary.length
+    ? table(
+        ['Ricetta', 'Segnalazione'],
+        culinary.map((i) => [log.map[i.candidate] ? label(log.map[i.candidate]!) : i.candidate, i.message]),
+      )
+    : 'Nessuna segnalazione.'
+}
 
 Correzioni automatiche applicate in build: **${fixes.length}** (allergeni aggiunti dagli ingredienti, nomi normalizzati).
 
@@ -200,4 +276,6 @@ ${titleOnly.map((r) => `- ${label(r.id)} — ${r.source.publication} (${r.source
 `;
 
 writeFileSync(join(root, 'docs/DATA_QUALITY_REPORT.md'), md);
-console.log(`report: ${N} ricette, ${authors.size} fonti, ${domains.size} domini, ${idToCandidate ? 'ok' : ''}`);
+console.log(
+  `report: ${N} ricette, ${authors.size} fonti, ${domains.size} domini, ${idToCandidate ? 'ok' : ''}`,
+);

@@ -30,7 +30,9 @@ async function main() {
   if (!file) throw new Error('Indica il percorso della foto, es. private/pastata-001.jpg');
 
   const input = readFileSync(file);
-  const img = sharp(input).rotate().resize({ width: 1600, height: 1600, fit: 'inside', withoutEnlargement: true });
+  const img = sharp(input)
+    .rotate()
+    .resize({ width: 1600, height: 1600, fit: 'inside', withoutEnlargement: true });
   let quality = 82;
   let out = await img.clone().webp({ quality }).toBuffer({ resolveWithObject: true });
   while (out.data.length > 500 * 1024 && quality > 55) {
@@ -40,20 +42,25 @@ async function main() {
   const { width, height } = out.info;
   const meta = await sharp(out.data).metadata();
   if (meta.exif || meta.xmp || meta.iptc) throw new Error('Metadati ancora presenti: interrompo.');
-  console.log(`Foto preparata: ${width}×${height}, ${Math.round(out.data.length / 1024)} KB, WebP q${quality}, metadati rimossi.`);
+  console.log(
+    `Foto preparata: ${width}×${height}, ${Math.round(out.data.length / 1024)} KB, WebP q${quality}, metadati rimossi.`,
+  );
 
   if (dry) {
     const target = join(dirname(file), 'pastata-001.preview.webp');
     mkdirSync(dirname(target), { recursive: true });
     writeFileSync(target, out.data);
-    console.log(`Prova salvata in ${target} (cartella privata, ignorata da git). Nessun caricamento eseguito.`);
+    console.log(
+      `Prova salvata in ${target} (cartella privata, ignorata da git). Nessun caricamento eseguito.`,
+    );
     return;
   }
 
   const url = process.env.SUPABASE_URL;
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
   const ownerEmail = process.env.OWNER_EMAIL?.toLowerCase();
-  if (!url || !key || !ownerEmail) throw new Error('Mancano SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY o OWNER_EMAIL.');
+  if (!url || !key || !ownerEmail)
+    throw new Error('Mancano SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY o OWNER_EMAIL.');
 
   const { createClient } = await import('@supabase/supabase-js');
   const sb = createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
@@ -66,7 +73,8 @@ async function main() {
     ownerId = data.users.find((u) => u.email?.toLowerCase() === ownerEmail)?.id ?? null;
     if (data.users.length < 100) break;
   }
-  if (!ownerId) throw new Error(`Nessun utente con email ${ownerEmail}: fai prima un accesso all'app con quell'account.`);
+  if (!ownerId)
+    throw new Error(`Nessun utente con email ${ownerEmail}: fai prima un accesso all'app con quell'account.`);
 
   const first = await sb.from('diary_entries').select('id, diary_photos(id)').eq('number', 1).maybeSingle();
   if (first.error) throw first.error;
@@ -87,9 +95,20 @@ async function main() {
   }
 
   const path = `entries/${entry.id}/${randomUUID()}.webp`;
-  const up = await sb.storage.from(BUCKET).upload(path, out.data, { contentType: 'image/webp', upsert: false });
+  const up = await sb.storage
+    .from(BUCKET)
+    .upload(path, out.data, { contentType: 'image/webp', upsert: false });
   if (up.error) throw up.error;
-  const { error: e2 } = await sb.from('diary_photos').insert({ entry_id: entry.id, storage_path: path, width, height, bytes: out.data.length, created_by: ownerId });
+  const { error: e2 } = await sb
+    .from('diary_photos')
+    .insert({
+      entry_id: entry.id,
+      storage_path: path,
+      width,
+      height,
+      bytes: out.data.length,
+      created_by: ownerId,
+    });
   if (e2) {
     await sb.storage.from(BUCKET).remove([path]);
     throw e2;

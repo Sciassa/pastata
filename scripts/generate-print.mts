@@ -19,7 +19,8 @@ mkdirSync(outDir, { recursive: true });
 
 const urlArg = process.argv.indexOf('--url');
 const target = urlArg > 0 ? process.argv[urlArg + 1] : undefined;
-if (target && !/^https:\/\/[a-z0-9.-]+\.[a-z]{2,}(\/[\w\-./?=&]*)?$/i.test(target)) throw new Error('URL non valido: usa https://dominio/percorso');
+if (target && !/^https:\/\/[a-z0-9.-]+\.[a-z]{2,}(\/[\w\-./?=&]*)?$/i.test(target))
+  throw new Error('URL non valido: usa https://dominio/percorso');
 
 const font = (f: string) => readFileSync(join(root, 'src/assets/fonts', f)).toString('base64');
 const CSS = `
@@ -42,7 +43,12 @@ const mascotLight = mascotSvg('idle', INK_ON_LIGHT, 'dot');
 async function qrBlock(size: string): Promise<string> {
   if (!target)
     return `<div style="width:${size};height:${size};border:0.3mm dashed #A3A3A3;display:grid;place-items:center;text-align:center" class="mono"><span style="font-size:2mm;color:#6B6A66;padding:2mm">Spazio QR<br>si genera con<br>il dominio definitivo</span></div>`;
-  const svg = await QRCode.toString(target, { type: 'svg', errorCorrectionLevel: 'M', margin: 0, color: { dark: '#111111', light: '#0000' } });
+  const svg = await QRCode.toString(target, {
+    type: 'svg',
+    errorCorrectionLevel: 'M',
+    margin: 0,
+    color: { dark: '#111111', light: '#0000' },
+  });
   return `<div style="width:${size};height:${size}">${svg.replace('<svg', '<svg width="100%" height="100%"')}</div>`;
 }
 
@@ -123,10 +129,22 @@ for (const p of pages) {
   writeFileSync(join(outDir, `${p.name}.html`), html);
   await page.setContent(html, { waitUntil: 'load' });
   await page.evaluate(() => document.fonts.ready);
-  await page.pdf({ path: join(outDir, `${p.name}.pdf`), width: `${p.w}mm`, height: `${p.h}mm`, printBackground: true, pageRanges: '1' });
+  await page.pdf({
+    path: join(outDir, `${p.name}.pdf`),
+    width: `${p.w}mm`,
+    height: `${p.h}mm`,
+    printBackground: true,
+    pageRanges: '1',
+  });
   // PNG di anteprima a ~150 dpi
   await page.setViewportSize({ width: Math.round(p.w * 3.78), height: Math.round(p.h * 3.78) });
-  await page.screenshot({ path: join(outDir, `${p.name}.png`), clip: { x: 0, y: 0, width: Math.round(p.w * 3.78), height: Math.round(p.h * 3.78) }, scale: 'device' });
+  await page.screenshot({
+    path: join(outDir, `${p.name}.png`),
+    clip: { x: 0, y: 0, width: Math.round(p.w * 3.78), height: Math.round(p.h * 3.78) },
+    scale: 'device',
+  });
 }
 await browser.close();
-console.log(`Materiali in print/ ${target ? `con QR verso ${target}` : 'con spazio QR vuoto (nessun dominio indicato)'}.`);
+console.log(
+  `Materiali in print/ ${target ? `con QR verso ${target}` : 'con spazio QR vuoto (nessun dominio indicato)'}.`,
+);

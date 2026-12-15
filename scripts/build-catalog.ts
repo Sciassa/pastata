@@ -103,9 +103,15 @@ interface Issue {
 }
 
 const ALLERGEN_RULES: Array<[RegExp, (typeof ALLERGENS)[number]]> = [
-  [/\b(?:parmigiano|pecorino|grana|mozzarella|burrata|ricotta|stracciatella|provola|scamorza|fontina|gorgonzola|taleggio|feta|mascarpone|formaggio|cheddar|burro(?! (?:di arachidi|di cacao|vegetale|di anacardi|di mandorle))|panna(?! (?:vegetale|di soia|di avena|di cocco))|latte(?! (?:di cocco|di soia|di avena|di mandorl|di riso|vegetale))|yogurt(?! (?:di soia|vegetale|di cocco))|stracchino|caciocavallo|halloumi|robiola|ghee)/, 'latte'],
+  [
+    /\b(?:parmigiano|pecorino|grana|mozzarella|burrata|ricotta|stracciatella|provola|scamorza|fontina|gorgonzola|taleggio|feta|mascarpone|formaggio|cheddar|burro(?! (?:di arachidi|di cacao|vegetale|di anacardi|di mandorle))|panna(?! (?:vegetale|di soia|di avena|di cocco))|latte(?! (?:di cocco|di soia|di avena|di mandorl|di riso|vegetale))|yogurt(?! (?:di soia|vegetale|di cocco))|stracchino|caciocavallo|halloumi|robiola|ghee)/,
+    'latte',
+  ],
   [/\b(?:uov|tuorl|tagliatelle|pappardelle|fettuccine|maionese)/, 'uova'],
-  [/\b(?:acciug|tonno|salmone|sgombro|sarde|bottarga|baccala|pesce|colatura|fish sauce|salsa di pesce|katsuobushi|dashi)/, 'pesce'],
+  [
+    /\b(?:acciug|tonno|salmone|sgombro|sarde|bottarga|baccala|pesce|colatura|fish sauce|salsa di pesce|katsuobushi|dashi)/,
+    'pesce',
+  ],
   [/\b(?:gamber|scampi|mazzancolle|granchio|astice|aragosta)/, 'crostacei'],
   [/\b(?:cozze|vongole|calamar|seppi|polpo|totani|ricci di mare|ostric)/, 'molluschi'],
   [/\b(?:noci\b|mandorl|nocciol|pistacch|anacard|pinoli|noci pecan|macadamia)/, 'frutta-a-guscio'],
@@ -126,7 +132,9 @@ function mapRaw(r: Raw, issues: Issue[], titleOnly: boolean): Omit<Recipe, 'id' 
 
   // Allergeni: completati da regole quando mancano (dichiarato nel log).
   const allergens = new Set(r.allergens);
-  const wheat = !['noodles', 'ramen', 'udon'].includes(r.pasta_shape) || folded.some((n) => /grano|frumento|udon|ramen/.test(n));
+  const wheat =
+    !['noodles', 'ramen', 'udon'].includes(r.pasta_shape) ||
+    folded.some((n) => /grano|frumento|udon|ramen/.test(n));
   if (wheat && !allergens.has('glutine') && !folded.some((n) => /senza glutine|di riso|di mais/.test(n))) {
     allergens.add('glutine');
     fix('allergene "glutine" aggiunto (pasta di grano)');
@@ -145,10 +153,16 @@ function mapRaw(r: Raw, issues: Issue[], titleOnly: boolean): Omit<Recipe, 'id' 
   if (!f.meat && !f.fish && !f.animal) diets.push('vegana');
   if (!f.meat) diets.push('senza-carne');
   if (!f.dairy) diets.push('senza-lattosio');
-  const spicy = r.tags.includes('piccante') || folded.some((n) => /peperoncino|nduja|harissa|gochujang|sriracha|chili|jalape|gochugaru|curry piccante|sambal/.test(n));
+  const spicy =
+    r.tags.includes('piccante') ||
+    folded.some((n) =>
+      /peperoncino|nduja|harissa|gochujang|sriracha|chili|jalape|gochugaru|curry piccante|sambal/.test(n),
+    );
   if (spicy) diets.push('piccante');
-  if (r.tags.includes('vegana') && !diets.includes('vegana')) warn('tag "vegana" dichiarato ma ingredienti animali presenti: tag rimosso');
-  if (r.tags.includes('vegetariana') && !diets.includes('vegetariana')) warn('tag "vegetariana" dichiarato ma carne/pesce presenti: tag rimosso');
+  if (r.tags.includes('vegana') && !diets.includes('vegana'))
+    warn('tag "vegana" dichiarato ma ingredienti animali presenti: tag rimosso');
+  if (r.tags.includes('vegetariana') && !diets.includes('vegetariana'))
+    warn('tag "vegetariana" dichiarato ma carne/pesce presenti: tag rimosso');
   const tags = r.tags.filter((t) => !['vegana', 'vegetariana', 'piccante', 'senza-lattosio'].includes(t));
 
   // Tempi: il totale non può essere inferiore alla cottura; la velocità è sempre calcolata.
@@ -183,7 +197,10 @@ function mapRaw(r: Raw, issues: Issue[], titleOnly: boolean): Omit<Recipe, 'id' 
     diets,
     cuisine: r.cuisine,
     region: r.region || undefined,
-    pasta: { shape: r.pasta_shape, alternatives: r.pasta_alternatives.filter((p) => p !== r.pasta_shape).slice(0, 6) },
+    pasta: {
+      shape: r.pasta_shape,
+      alternatives: r.pasta_alternatives.filter((p) => p !== r.pasta_shape).slice(0, 6),
+    },
     servings: r.servings,
     ingredients: r.ingredients.map((i) => ({
       name: i.name.trim(),
@@ -241,14 +258,17 @@ function check(): void {
     if (numbers.has(r.number)) throw new Error(`numero duplicato ${r.number}`);
     ids.add(r.id);
     numbers.add(r.number);
-    if (r.ratings.speed !== speedFromMinutes(r.times.total)) throw new Error(`rating velocità incoerente ${r.id}`);
+    if (r.ratings.speed !== speedFromMinutes(r.times.total))
+      throw new Error(`rating velocità incoerente ${r.id}`);
   }
   console.log(`catalogo valido: ${catalog.recipes.length} ricette`);
 }
 
 function build(): void {
   const rawDir = join(DATA, 'raw');
-  const files = readdirSync(rawDir).filter((f) => /^batch-.*\.json$/.test(f)).sort();
+  const files = readdirSync(rawDir)
+    .filter((f) => /^batch-.*\.json$/.test(f))
+    .sort();
   const curation = readJson<Curation>(join(DATA, 'curation.json'), { exclude: [] });
   const excluded = new Map(curation.exclude.map((e) => [e.candidate_id, e.reason]));
   const numbering = readJson<Record<string, number>>(join(DATA, 'numbering.json'), {});
@@ -265,12 +285,25 @@ function build(): void {
       const parsed = RawRecipe.safeParse(item);
       const cid = (item as { candidate_id?: string }).candidate_id ?? '?';
       if (!parsed.success) {
-        rejected.push({ candidate: cid, file, reason: 'schema: ' + parsed.error.issues.slice(0, 3).map((i) => `${i.path.join('.')} ${i.message}`).join('; ') });
+        rejected.push({
+          candidate: cid,
+          file,
+          reason:
+            'schema: ' +
+            parsed.error.issues
+              .slice(0, 3)
+              .map((i) => `${i.path.join('.')} ${i.message}`)
+              .join('; '),
+        });
         continue;
       }
       const raw = parsed.data;
       if (excluded.has(raw.candidate_id)) {
-        rejected.push({ candidate: raw.candidate_id, file, reason: 'curatela: ' + excluded.get(raw.candidate_id) });
+        rejected.push({
+          candidate: raw.candidate_id,
+          file,
+          reason: 'curatela: ' + excluded.get(raw.candidate_id),
+        });
         continue;
       }
       if (raw.source.verification === 'not_accessible') {
@@ -298,7 +331,11 @@ function build(): void {
   const drop = new Set(findings.filter((f) => f.kind !== 'semantic').map((f) => f.b));
   for (const f of findings.filter((x) => x.kind !== 'semantic')) {
     const a = accepted.find((x) => x.id === f.b);
-    rejected.push({ candidate: a?.raw.candidate_id ?? f.b, file: '-', reason: `${f.kind} con ${f.a} (${f.detail})` });
+    rejected.push({
+      candidate: a?.raw.candidate_id ?? f.b,
+      file: '-',
+      reason: `${f.kind} con ${f.a} (${f.detail})`,
+    });
   }
 
   // Numerazione editoriale stabile: i numeri già assegnati non cambiano mai.
@@ -313,16 +350,54 @@ function build(): void {
   recipes.sort((x, y) => x.number - y.number);
 
   const body = JSON.stringify(recipes);
-  const catalog = { version: parseInt(shortHash(body, 6), 36), generatedAt: new Date().toISOString().slice(0, 10), recipes };
+  const catalog = {
+    version: parseInt(shortHash(body, 6), 36),
+    generatedAt: new Date().toISOString().slice(0, 10),
+    recipes,
+  };
   const prev = readJson<{ version?: number; generatedAt?: string }>(join(DATA, 'recipes.json'), {});
   if (prev.version === catalog.version && prev.generatedAt) catalog.generatedAt = prev.generatedAt;
 
   writeFileSync(join(DATA, 'recipes.json'), JSON.stringify(catalog, null, 1) + '\n');
   writeFileSync(join(DATA, 'numbering.json'), JSON.stringify(numbering, null, 1) + '\n');
 
-  const header = ['number', 'id', 'title', 'url', 'platform', 'domain', 'publication', 'author', 'author_key', 'verification', 'content_basis', 'verified_at', 'evidence', 'missing_info', 'estimated'];
+  const header = [
+    'number',
+    'id',
+    'title',
+    'url',
+    'platform',
+    'domain',
+    'publication',
+    'author',
+    'author_key',
+    'verification',
+    'content_basis',
+    'verified_at',
+    'evidence',
+    'missing_info',
+    'estimated',
+  ];
   const rows = recipes.map((r) =>
-    [r.number, r.id, r.title, r.source.url, r.source.platform, r.source.domain, r.source.publication, r.source.author, r.source.authorKey, r.source.verification, r.source.contentBasis, r.source.verifiedAt, r.source.evidence, r.source.missingInfo ?? '', r.editorial.estimated].map(csvCell).join(','),
+    [
+      r.number,
+      r.id,
+      r.title,
+      r.source.url,
+      r.source.platform,
+      r.source.domain,
+      r.source.publication,
+      r.source.author,
+      r.source.authorKey,
+      r.source.verification,
+      r.source.contentBasis,
+      r.source.verifiedAt,
+      r.source.evidence,
+      r.source.missingInfo ?? '',
+      r.editorial.estimated,
+    ]
+      .map(csvCell)
+      .join(','),
   );
   writeFileSync(join(DATA, 'sources.csv'), [header.join(','), ...rows].join('\n') + '\n');
 
@@ -346,19 +421,44 @@ function build(): void {
       { file: 'public/favicon.svg', origin: 'originale', generator: 'scripts/generate-brand-assets.ts' },
       { file: 'public/icons/*', origin: 'originale', generator: 'scripts/generate-brand-assets.ts' },
       { file: 'src/assets/fonts/archivo-*.woff2', origin: 'Archivo — Omnibus-Type', license: 'SIL OFL 1.1' },
-      { file: 'src/assets/fonts/ibm-plex-mono-*.woff2', origin: 'IBM Plex Mono — IBM', license: 'SIL OFL 1.1' },
+      {
+        file: 'src/assets/fonts/ibm-plex-mono-*.woff2',
+        origin: 'IBM Plex Mono — IBM',
+        license: 'SIL OFL 1.1',
+      },
     ],
   };
   writeFileSync(join(DATA, 'assets_manifest.json'), JSON.stringify(manifest, null, 1) + '\n');
 
   const usedIngredients = new Map<string, number>();
-  for (const r of recipes) for (const i of r.ingredients) usedIngredients.set(normalizeIngredient(i.name), (usedIngredients.get(normalizeIngredient(i.name)) ?? 0) + 1);
+  for (const r of recipes)
+    for (const i of r.ingredients)
+      usedIngredients.set(
+        normalizeIngredient(i.name),
+        (usedIngredients.get(normalizeIngredient(i.name)) ?? 0) + 1,
+      );
 
   writeFileSync(
     join(DATA, 'build-log.json'),
-    JSON.stringify({ candidates, accepted: recipes.length, map: Object.fromEntries(accepted.filter((a) => !drop.has(a.id)).map((a) => [a.raw.candidate_id, a.id])), rejected, issues, findings, files }, null, 1) + '\n',
+    JSON.stringify(
+      {
+        candidates,
+        accepted: recipes.length,
+        map: Object.fromEntries(
+          accepted.filter((a) => !drop.has(a.id)).map((a) => [a.raw.candidate_id, a.id]),
+        ),
+        rejected,
+        issues,
+        findings,
+        files,
+      },
+      null,
+      1,
+    ) + '\n',
   );
-  console.log(`candidati ${candidates} · in catalogo ${recipes.length} · esclusi ${rejected.length} · segnalazioni ${issues.length} · possibili duplicati semantici ${findings.filter((f) => f.kind === 'semantic').length}`);
+  console.log(
+    `candidati ${candidates} · in catalogo ${recipes.length} · esclusi ${rejected.length} · segnalazioni ${issues.length} · possibili duplicati semantici ${findings.filter((f) => f.kind === 'semantic').length}`,
+  );
 }
 
 if (process.argv.includes('--check')) check();

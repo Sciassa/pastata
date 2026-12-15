@@ -1277,31 +1277,32 @@ textarea.input {
   border: 0;
   border-right: 1px solid var(--c-line);
   background: transparent;
-  display: grid;
-  place-items: center;
+  color: var(--c-ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
   padding: 0 2px;
+  transition: background-color var(--dur-ui) var(--ease-out);
 }
 .scale__opt:last-child {
   border-right: 0;
 }
-.scale__opt .stars {
-  gap: 0;
+.scale__num {
+  font-family: var(--f-mono);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
 }
-.scale__opt .star {
-  width: 9px;
-  height: 9px;
+.scale__star {
+  fill: currentColor;
+}
+.scale__opt.is-range {
+  background: var(--c-well);
 }
 .scale__opt.is-on {
   background: var(--c-ink);
+  color: var(--c-bg);
 }
-.scale__opt.is-on .star--on {
-  fill: var(--c-bg);
-  stroke: var(--c-bg);
-}
-.scale__opt.is-on .star:not(.star--on) {
-  stroke: var(--c-ink-3);
-}
-
 /* ---------- catalogo ---------- */
 .catalog__layout {
   display: grid;
@@ -1885,7 +1886,10 @@ textarea.input {
 @media (min-width: 900px) {
   .draw__layout {
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    align-items: start;
+    align-items: stretch;
+  }
+  .draw__result {
+    display: grid;
   }
   .draw__filters {
     grid-column: 1 / -1;
@@ -1895,6 +1899,7 @@ textarea.input {
   display: grid;
   gap: var(--s-4);
   justify-items: stretch;
+  align-content: start;
 }
 .display {
   position: relative;

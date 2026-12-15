@@ -1,0 +1,1678 @@
+[
+  {
+    "candidate_id": "B5-01",
+    "title_it": "Älplermagronen: pasta e patate svizzere con formaggio d'alpeggio e cipolle dorate",
+    "title_original": "Älplermagronen",
+    "description_it": "Piatto delle baite svizzere: patate a cubetti e pasta corta lessate nella stessa pentola, legate con panna e formaggio d'alpeggio, coperte da cipolle stufate nel burro. Tradizione vuole una cucchiaiata di composta di mele accanto.",
+    "source": {
+      "url": "https://culturecheesemag.com/recipes/alplermagronen/",
+      "platform": "website",
+      "domain": "culturecheesemag.com",
+      "publication": "culture: the word on cheese",
+      "author": "Redazione culture",
+      "author_key": "culture-cheese-mag",
+      "verification": "search_indexed",
+      "verified_at": "2026-12-15",
+      "evidence": "Pagina non leggibile dallo strumento di fetch della sessione; dati dai risultati di ricerca. Visti: dosi per 8; 2 libbre di patate Yukon Gold pelate a cubetti da 1 cm, 1 libbra di mezzi rigatoni, 4 tazze (1 libbra) di Appenzeller grattugiato, panna, noce moscata, sale; cipolle caramellate con 2 cipolle gialle affettate e burro; servizio con erba cipollina e composta di mele. Procedimento in sintesi: patate lessate, pasta aggiunta nella stessa acqua, scolate e rimesse in pentola con panna e formaggio fino a salsa densa.",
+      "missing_info": "Quantità di panna e burro non viste; tempi non visti."
+    },
+    "cuisine": "internazionale",
+    "region": "Svizzera",
+    "category": "formaggi",
+    "tags": [
+      "vegetariana",
+      "invernale",
+      "one-pot"
+    ],
+    "pasta_shape": "mezze-maniche",
+    "pasta_alternatives": [
+      "maccheroni",
+      "penne",
+      "rigatoni"
+    ],
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "mezze maniche o maccheroni",
+        "qty": 160,
+        "unit": "g",
+        "group": "pasta",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "patate a pasta gialla",
+        "qty": 200,
+        "unit": "g",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false,
+        "note": "pelate, a cubetti di 1 cm"
+      },
+      {
+        "name": "formaggio d'alpeggio grattugiato (Appenzeller, Gruyère o Fontina)",
+        "qty": 90,
+        "unit": "g",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "panna fresca",
+        "qty": 100,
+        "unit": "ml",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "cipolla dorata",
+        "qty": 1,
+        "unit": "pz",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false,
+        "note": "affettata sottile"
+      },
+      {
+        "name": "burro",
+        "qty": 20,
+        "unit": "g",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "noce moscata",
+        "qty": 1,
+        "unit": "pizzico",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "erba cipollina",
+        "qty": 1,
+        "unit": "ciuffo",
+        "group": "guarnizione",
+        "essential": false,
+        "optional": true,
+        "pantry": false
+      },
+      {
+        "name": "composta di mele senza zucchero",
+        "qty": 4,
+        "unit": "cucchiaio",
+        "group": "guarnizione",
+        "essential": false,
+        "optional": true,
+        "pantry": false,
+        "note": "servita a parte, come in Svizzera"
+      },
+      {
+        "name": "sale",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      }
+    ],
+    "prep_min": 8,
+    "cook_min": 25,
+    "total_min": 35,
+    "cost_rating": 2,
+    "complexity_rating": 2,
+    "steps": [
+      {
+        "text": "Metti sul fuoco una pentola d'acqua. Intanto pela le patate e tagliale a cubetti regolari di circa 1 cm; affetta sottile la cipolla.",
+        "minutes": 8,
+        "timer_min": null,
+        "technique": "chop"
+      },
+      {
+        "text": "In una padella sciogli il burro a fiamma medio-bassa, unisci la cipolla con un pizzico di sale e lasciala stufare mescolando ogni tanto finché è morbida e ben dorata.",
+        "minutes": 20,
+        "timer_min": 20,
+        "technique": "saute"
+      },
+      {
+        "text": "Quando l'acqua bolle salala e cala le patate. Dopo 4 minuti aggiungi la pasta e cuoci insieme per il tempo indicato sulla confezione, finché pasta e patate sono tenere.",
+        "minutes": 15,
+        "timer_min": 15,
+        "technique": "boil"
+      },
+      {
+        "text": "Tieni da parte un mestolo d'acqua di cottura, poi scola pasta e patate e rimettile subito nella pentola calda.",
+        "minutes": 1,
+        "timer_min": null,
+        "technique": "drain"
+      },
+      {
+        "text": "A fuoco basso versa la panna, aggiungi il formaggio a manciate e la noce moscata, mescolando finché si forma una salsa densa che avvolge tutto. Se serve, allunga con poca acqua di cottura.",
+        "minutes": 3,
+        "timer_min": null,
+        "technique": "toss"
+      },
+      {
+        "text": "Distribuisci nei piatti, copri con le cipolle dorate e l'erba cipollina tagliuzzata. Servi la composta di mele a parte, da alternare ai bocconi.",
+        "minutes": 1,
+        "timer_min": null,
+        "technique": "plate"
+      }
+    ],
+    "substitutions": [
+      "Appenzeller → Fontina o Gruyère, che fondono altrettanto bene",
+      "Composta di mele → mela cotta in padella con un goccio d'acqua",
+      "Panna → latte intero con un cucchiaino di farina, per una salsa più leggera"
+    ],
+    "mistakes": [
+      "Calare pasta e patate insieme: le patate restano crude o la pasta scuoce",
+      "Aggiungere il formaggio a fiamma alta: fila e si separa dal grasso",
+      "Cuocere le cipolle in fretta a fuoco vivo: bruciano invece di diventare dolci"
+    ],
+    "food_safety": [],
+    "allergens": [
+      "glutine",
+      "latte"
+    ],
+    "equipment": [
+      "pentola",
+      "padella",
+      "grattugia"
+    ],
+    "pairing": {
+      "wine": {
+        "style": "Bianco alpino secco (es. Chasselas o Müller-Thurgau)",
+        "why": "L'acidità netta pulisce la bocca dalla panna e dal formaggio fuso senza sovrastare la dolcezza della cipolla."
+      },
+      "beer": {
+        "style": "Helles bavarese",
+        "why": "Corpo leggero e carbonazione viva sgrassano un piatto ricco; il maltato morbido accompagna patate e cipolla."
+      },
+      "soft": {
+        "style": "Succo di mela torbido allungato con acqua frizzante",
+        "why": "Richiama la composta di mele e la sua acidità bilancia la grassezza del formaggio."
+      }
+    },
+    "adapted": "Dosi scalate da 8 a 2 persone e arrotondate; quantità di panna e burro stimate perché non visibili nei risultati di ricerca; tempi totali stimati includendo l'ebollizione e la stufatura delle cipolle in parallelo. Formaggio alternativo indicato per la reperibilità in Italia.",
+    "visual": {
+      "sauce": "crema",
+      "hero": [
+        "cheese",
+        "potato",
+        "onion"
+      ]
+    }
+  },
+  {
+    "candidate_id": "B5-02",
+    "title_it": "Túrós csusza: pasta ungherese con formaggio fresco, panna acida e pancetta croccante",
+    "title_original": "Cottage Cheese Noodles (Túrós csusza)",
+    "description_it": "Piatto di casa ungherese: pasta all'uovo condita con il grasso della pancetta affumicata, formaggio fresco a grana grossa e panna acida, finita con i ciccioli croccanti. Si fa con quello che c'è in frigo e ha un gusto acidulo e affumicato.",
+    "source": {
+      "url": "https://www.offbeatbudapest.com/hungarian-food-recipes/cottage-cheese-noodles-turos-csusza/",
+      "platform": "website",
+      "domain": "offbeatbudapest.com",
+      "publication": "Offbeat Budapest",
+      "author": "Offbeat Budapest",
+      "author_key": "offbeat-budapest",
+      "verification": "search_indexed",
+      "verified_at": "2026-12-15",
+      "evidence": "Pagina non leggibile direttamente; dati dai risultati di ricerca. Visti negli estratti: circa 225 g di pancetta di maiale affumicata o bacon, 500 g di túró o fiocchi di latte asciutti, 400 g di panna acida; pasta all'uovo come base, pancetta resa croccante e usata in superficie.",
+      "missing_info": "Peso della pasta, porzioni, tempi e passaggi dettagliati non visti."
+    },
+    "cuisine": "internazionale",
+    "region": "Ungheria",
+    "category": "formaggi",
+    "tags": [
+      "veloce",
+      "invernale"
+    ],
+    "pasta_shape": "tagliatelle",
+    "pasta_alternatives": [
+      "pappardelle",
+      "farfalle"
+    ],
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "tagliatelle all'uovo secche",
+        "qty": 180,
+        "unit": "g",
+        "group": "pasta",
+        "essential": true,
+        "optional": false,
+        "pantry": false,
+        "note": "spezzate in pezzi di 4-5 cm"
+      },
+      {
+        "name": "pancetta affumicata a dadini",
+        "qty": 80,
+        "unit": "g",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "quark o ricotta vaccina ben asciutta",
+        "qty": 200,
+        "unit": "g",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false,
+        "note": "al posto del túró ungherese"
+      },
+      {
+        "name": "panna acida",
+        "qty": 150,
+        "unit": "g",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "aneto o erba cipollina",
+        "qty": 1,
+        "unit": "ciuffo",
+        "group": "guarnizione",
+        "essential": false,
+        "optional": true,
+        "pantry": false
+      },
+      {
+        "name": "pepe nero",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "sale",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      }
+    ],
+    "prep_min": 5,
+    "cook_min": 12,
+    "total_min": 20,
+    "cost_rating": 2,
+    "complexity_rating": 2,
+    "steps": [
+      {
+        "text": "Porta a bollore una pentola d'acqua e salala con moderazione: pancetta e formaggio sono già sapidi.",
+        "minutes": 8,
+        "timer_min": null,
+        "technique": "salt-water"
+      },
+      {
+        "text": "Metti i dadini di pancetta in una padella fredda, accendi a fiamma media e lasciali sciogliere e dorare finché sono croccanti. Toglili con una schiumarola e tieni il grasso in padella.",
+        "minutes": 8,
+        "timer_min": 8,
+        "technique": "crisp"
+      },
+      {
+        "text": "Spezza le tagliatelle in pezzi corti e cuocile al dente.",
+        "minutes": 7,
+        "timer_min": 7,
+        "technique": "boil"
+      },
+      {
+        "text": "Scola la pasta senza asciugarla troppo e saltala per un minuto nel grasso della pancetta, a fuoco basso.",
+        "minutes": 1,
+        "timer_min": null,
+        "technique": "toss"
+      },
+      {
+        "text": "Spegni il fuoco, sbriciola dentro il formaggio fresco e mescola appena perché si scaldi senza sciogliersi del tutto.",
+        "minutes": 1,
+        "timer_min": null,
+        "technique": "mix"
+      },
+      {
+        "text": "Servi con una cucchiaiata abbondante di panna acida sopra, i ciccioli di pancetta, pepe macinato al momento ed erbe tritate.",
+        "minutes": 1,
+        "timer_min": null,
+        "technique": "plate"
+      }
+    ],
+    "substitutions": [
+      "Quark o ricotta → fiocchi di latte scolati bene in un colino",
+      "Panna acida → yogurt greco intero con qualche goccia di limone",
+      "Pancetta → guanciale, più grasso e dolce"
+    ],
+    "mistakes": [
+      "Usare ricotta molto umida: il condimento diventa acquoso invece che granuloso",
+      "Rimettere la pasta sul fuoco dopo il formaggio: si scioglie e perde la consistenza tipica",
+      "Salare l'acqua come al solito: il piatto diventa troppo sapido"
+    ],
+    "food_safety": [],
+    "allergens": [
+      "glutine",
+      "uova",
+      "latte"
+    ],
+    "equipment": [
+      "pentola",
+      "padella",
+      "schiumarola"
+    ],
+    "pairing": {
+      "wine": {
+        "style": "Bianco ungherese secco e minerale (es. Furmint secco)",
+        "why": "Acidità alta e note fumé reggono il grasso della pancetta e richiamano l'acidità della panna acida."
+      },
+      "beer": {
+        "style": "Lager ceca (Bohemian Pilsner)",
+        "why": "Amaro di luppolo e bollicine fini tagliano la componente grassa e salata dei ciccioli."
+      },
+      "soft": {
+        "style": "Acqua frizzante con cetriolo a fette",
+        "why": "Freschezza vegetale e bollicine alleggeriscono un piatto ricco di latticini."
+      }
+    },
+    "adapted": "Ricostruzione editoriale: peso della pasta e procedimento dettagliato non visti, quantità scalate a 2 persone in proporzione a quelle visibili (pancetta, formaggio, panna acida) e ridotte per un piatto unico equilibrato. Túró sostituito con quark o ricotta asciutta per la reperibilità in Italia; tempi stimati.",
+    "visual": {
+      "sauce": "bianco",
+      "hero": [
+        "ricotta",
+        "cured-meat",
+        "cream"
+      ]
+    }
+  },
+  {
+    "candidate_id": "B5-03",
+    "title_it": "Pappardelle al gorgonzola con pere al rosmarino e noci",
+    "title_original": "Pasta gorgonzola e pere",
+    "description_it": "Gorgonzola sciolto in padella con l'acqua di cottura, pere Williams rosolate con rosmarino e noci spezzate sopra. Un accostamento classico da tagliere portato nel piatto di pasta.",
+    "source": {
+      "url": "https://blog.giallozafferano.it/allacciateilgrembiule/pasta-gorgonzola-e-pere/",
+      "platform": "website",
+      "domain": "blog.giallozafferano.it",
+      "publication": "Allacciate il grembiule (blog su GialloZafferano)",
+      "author": "Allacciate il grembiule",
+      "author_key": "allacciateilgrembiule",
+      "verification": "search_indexed",
+      "verified_at": "2026-12-15",
+      "evidence": "Dati dai risultati di ricerca. Visti: difficoltà facile, costo economico, preparazione 15 min, cottura 20 min, dosi per 4; ingredienti visibili 300 g di pappardelle (o altra pasta secca), 2 pere Williams, sale grosso, rosmarino, noci; procedimento in sintesi: pasta scolata direttamente in padella con la salsa e servita con pere cotte in padella e noci sbriciolate.",
+      "missing_info": "Quantità di gorgonzola e grasso di cottura delle pere non viste nell'estratto."
+    },
+    "cuisine": "italiana",
+    "category": "formaggi",
+    "tags": [
+      "vegetariana",
+      "invernale"
+    ],
+    "pasta_shape": "pappardelle",
+    "pasta_alternatives": [
+      "tagliatelle",
+      "fettuccine",
+      "rigatoni"
+    ],
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "pappardelle secche",
+        "qty": 160,
+        "unit": "g",
+        "group": "pasta",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "gorgonzola dolce",
+        "qty": 100,
+        "unit": "g",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "pera Williams soda",
+        "qty": 1,
+        "unit": "pz",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "gherigli di noci",
+        "qty": 20,
+        "unit": "g",
+        "group": "guarnizione",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "rosmarino",
+        "qty": 1,
+        "unit": "rametto",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "burro",
+        "qty": 10,
+        "unit": "g",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "pepe nero",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "sale grosso",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      }
+    ],
+    "prep_min": 5,
+    "cook_min": 12,
+    "total_min": 20,
+    "cost_rating": 2,
+    "complexity_rating": 2,
+    "steps": [
+      {
+        "text": "Metti a bollire l'acqua e salala. Taglia la pera a spicchi sottili lasciando la buccia, spezza grossolanamente le noci.",
+        "minutes": 5,
+        "timer_min": null,
+        "technique": "chop"
+      },
+      {
+        "text": "In una padella sciogli il burro con il rosmarino, unisci gli spicchi di pera e rosolali a fiamma media per 3-4 minuti, girandoli una volta: devono dorare ma restare compatti. Mettili da parte.",
+        "minutes": 4,
+        "timer_min": 4,
+        "technique": "saute"
+      },
+      {
+        "text": "Cuoci le pappardelle al dente.",
+        "minutes": 8,
+        "timer_min": 8,
+        "technique": "boil"
+      },
+      {
+        "text": "Nella stessa padella, a fuoco basso, sciogli il gorgonzola a pezzetti con un mestolo d'acqua di cottura finché ottieni una crema liscia.",
+        "minutes": 3,
+        "timer_min": null,
+        "technique": "emulsify"
+      },
+      {
+        "text": "Scola le pappardelle direttamente nella padella e mescola con delicatezza per un minuto, allungando con altra acqua se la crema si addensa troppo.",
+        "minutes": 1,
+        "timer_min": null,
+        "technique": "toss"
+      },
+      {
+        "text": "Impiatta e completa con le pere, le noci e una macinata di pepe.",
+        "minutes": 1,
+        "timer_min": null,
+        "technique": "plate"
+      }
+    ],
+    "substitutions": [
+      "Gorgonzola dolce → taleggio a dadini, più delicato",
+      "Noci → nocciole tostate",
+      "Pera → mela renetta, più acidula"
+    ],
+    "mistakes": [
+      "Usare una pera troppo matura: si sfalda in padella",
+      "Far bollire il gorgonzola: si separa e diventa granuloso"
+    ],
+    "food_safety": [],
+    "allergens": [
+      "glutine",
+      "latte",
+      "frutta-a-guscio"
+    ],
+    "equipment": [
+      "pentola",
+      "padella"
+    ],
+    "pairing": {
+      "wine": {
+        "style": "Bianco aromatico con lieve residuo (es. Gewürztraminer)",
+        "why": "Il frutto maturo e la morbidezza tengono testa all'erborinato e si legano alla dolcezza della pera."
+      },
+      "beer": {
+        "style": "Belgian Dubbel",
+        "why": "Malto caramellato e note di frutta secca richiamano le noci e reggono la sapidità del gorgonzola."
+      },
+      "soft": {
+        "style": "Succo di pera non zuccherato con acqua tonica",
+        "why": "L'amaro della tonica bilancia la grassezza del formaggio, la pera fa da ponte con il piatto."
+      }
+    },
+    "adapted": "Dosi scalate da 4 a 2. Quantità di gorgonzola e uso del burro per le pere stimati con giudizio editoriale perché non visibili nell'estratto; passaggi ricostruiti dalla sintesi del procedimento.",
+    "visual": {
+      "sauce": "crema",
+      "hero": [
+        "cheese",
+        "walnut",
+        "herbs"
+      ]
+    }
+  },
+  {
+    "candidate_id": "B5-04",
+    "title_it": "Tallarines verdes: spaghetti peruviani al pesto di spinaci, basilico e formaggio fresco",
+    "title_original": "Peruvian-style spaghetti pesto (Tallarines verdes)",
+    "description_it": "La versione peruviana del pesto: spinaci e basilico frullati con cipolla appassita, latte evaporato, noci e formaggio fresco. Più dolce e cremosa del pesto ligure, di un verde intenso.",
+    "source": {
+      "url": "https://www.sbs.com.au/food/recipe/peruvian-style-spaghetti-pesto-tallarines-verdes/52p9ot8l8",
+      "platform": "website",
+      "domain": "sbs.com.au",
+      "publication": "SBS Food",
+      "author": "SBS Food",
+      "author_key": "sbs-food",
+      "verification": "search_indexed",
+      "verified_at": "2026-12-15",
+      "evidence": "Pagina non leggibile dallo strumento di fetch; dati dai risultati di ricerca. Visti: 400 g di spaghetti, 200 g di spinaci novelli, 3 tazze di foglie di basilico, 125 ml di latte evaporato, 25 g di noci tostate, 150 g di queso fresco o feta, 60 ml di olio d'oliva, 1 cipolla affettata, 2 spicchi d'aglio; procedimento: cipolla e aglio appassiti e raffreddati, frullati con il resto, pasta condita con la salsa e acqua di cottura.",
+      "missing_info": "Numero di porzioni e tempi non visti negli estratti (dosi compatibili con 4 persone)."
+    },
+    "cuisine": "internazionale",
+    "region": "Perù",
+    "category": "pesto-salse-verdi",
+    "tags": [
+      "vegetariana",
+      "fresca"
+    ],
+    "pasta_shape": "spaghetti",
+    "pasta_alternatives": [
+      "linguine",
+      "fettuccine"
+    ],
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "spaghetti",
+        "qty": 180,
+        "unit": "g",
+        "group": "pasta",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "spinaci novelli",
+        "qty": 100,
+        "unit": "g",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "basilico fresco",
+        "qty": 30,
+        "unit": "g",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false,
+        "note": "solo foglie"
+      },
+      {
+        "name": "latte evaporato non zuccherato",
+        "qty": 60,
+        "unit": "ml",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "feta o primo sale",
+        "qty": 70,
+        "unit": "g",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false,
+        "note": "al posto del queso fresco"
+      },
+      {
+        "name": "gherigli di noci",
+        "qty": 15,
+        "unit": "g",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "cipolla",
+        "qty": 0.5,
+        "unit": "pz",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "aglio",
+        "qty": 1,
+        "unit": "spicchio",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "olio extravergine d'oliva",
+        "qty": 2,
+        "unit": "cucchiaio",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "sale",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      }
+    ],
+    "prep_min": 8,
+    "cook_min": 10,
+    "total_min": 20,
+    "cost_rating": 2,
+    "complexity_rating": 3,
+    "steps": [
+      {
+        "text": "Metti l'acqua sul fuoco. Intanto affetta la cipolla e schiaccia l'aglio, poi falli appassire nell'olio a fiamma bassa senza colorirli.",
+        "minutes": 6,
+        "timer_min": 6,
+        "technique": "saute"
+      },
+      {
+        "text": "Togli dal fuoco e lascia intiepidire il soffritto per qualche minuto: se lo frulli bollente, le foglie si scuriscono.",
+        "minutes": 3,
+        "timer_min": null,
+        "technique": "rest"
+      },
+      {
+        "text": "Nel frullatore metti spinaci, basilico, noci, formaggio sbriciolato, latte evaporato e il soffritto con il suo olio. Frulla fino a una crema densa e liscia; assaggia e regola di sale.",
+        "minutes": 3,
+        "timer_min": null,
+        "technique": "blend"
+      },
+      {
+        "text": "Sala l'acqua e cuoci gli spaghetti al dente; prima di scolarli conserva una tazza di acqua di cottura.",
+        "minutes": 10,
+        "timer_min": 10,
+        "technique": "boil"
+      },
+      {
+        "text": "Scola la pasta, rimettila nella pentola a fuoco spento e condiscila con la salsa verde, aggiungendo acqua di cottura poco alla volta finché è vellutata.",
+        "minutes": 2,
+        "timer_min": null,
+        "technique": "toss"
+      },
+      {
+        "text": "Servi subito, con altro formaggio sbriciolato in superficie.",
+        "minutes": 1,
+        "timer_min": null,
+        "technique": "plate"
+      }
+    ],
+    "substitutions": [
+      "Latte evaporato → latte intero con un cucchiaio di panna",
+      "Feta → ricotta salata, più delicata",
+      "Noci → mandorle pelate"
+    ],
+    "mistakes": [
+      "Scaldare la salsa in padella: perde il colore e il basilico diventa amaro",
+      "Frullare troppo a lungo: la lama scalda e ossida le foglie"
+    ],
+    "food_safety": [],
+    "allergens": [
+      "glutine",
+      "latte",
+      "frutta-a-guscio"
+    ],
+    "equipment": [
+      "pentola",
+      "padella piccola",
+      "frullatore"
+    ],
+    "pairing": {
+      "wine": {
+        "style": "Sauvignon Blanc giovane",
+        "why": "Le note erbacee si sovrappongono a basilico e spinaci e l'acidità taglia la cremosità del latte evaporato."
+      },
+      "beer": {
+        "style": "Witbier",
+        "why": "Leggera, con coriandolo e scorza d'arancia che dialogano con le erbe senza coprire la salsa delicata."
+      },
+      "soft": {
+        "style": "Limonata poco zuccherata",
+        "why": "L'acidità del limone ravviva il verde e alleggerisce formaggio e latte."
+      }
+    },
+    "adapted": "Dosi scalate a 2 persone dalle quantità viste (presumibilmente per 4); queso fresco sostituito con feta o primo sale per la reperibilità in Italia; tempi stimati includendo l'ebollizione dell'acqua.",
+    "visual": {
+      "sauce": "verde",
+      "hero": [
+        "greens",
+        "basil",
+        "cheese"
+      ]
+    }
+  },
+  {
+    "candidate_id": "B5-05",
+    "title_it": "Busiate al pesto alla trapanese con pomodoro, mandorle e basilico",
+    "title_original": "Busiate alla trapanese: la ricetta del piatto autentico siciliano",
+    "description_it": "Pesto crudo di Trapani: pomodori maturi, mandorle, aglio e basilico pestati insieme, pecorino e olio solo alla fine. Un condimento estivo senza fuochi, a parte l'acqua della pasta.",
+    "source": {
+      "url": "https://www.scattidigusto.it/ricette/busiate-alla-trapanese-la-ricetta-del-piatto-autentico-siciliano/",
+      "platform": "website",
+      "domain": "scattidigusto.it",
+      "publication": "Scatti di Gusto",
+      "author": "Redazione Scatti di Gusto",
+      "author_key": "scattidigusto",
+      "verification": "search_indexed",
+      "verified_at": "2026-12-15",
+      "evidence": "Dati dai risultati di ricerca. Visti: presentazione come ricetta autentica siciliana, 60 min di preparazione e 5 di cottura (riferiti alle busiate fresche fatte in casa); ingredienti citati pomodori, mandorle, basilico, pecorino, olio, sale, pepe facoltativo; indicazione di aggiungere pecorino e un filo d'olio solo alla fine, qualunque sia il metodo (mortaio o frullatore).",
+      "missing_info": "Quantità non viste nell'estratto; presenza dell'aglio non confermata per questa pagina."
+    },
+    "cuisine": "italiana-regionale",
+    "region": "Sicilia",
+    "category": "pesto-salse-verdi",
+    "tags": [
+      "vegetariana",
+      "estiva",
+      "fresca"
+    ],
+    "pasta_shape": "casarecce",
+    "pasta_alternatives": [
+      "fusilli",
+      "trofie",
+      "spaghetti"
+    ],
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "busiate secche (o casarecce)",
+        "qty": 180,
+        "unit": "g",
+        "group": "pasta",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "pomodorini maturi",
+        "qty": 200,
+        "unit": "g",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "mandorle pelate",
+        "qty": 35,
+        "unit": "g",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "basilico fresco",
+        "qty": 1,
+        "unit": "manciata",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "pecorino siciliano grattugiato",
+        "qty": 25,
+        "unit": "g",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "aglio",
+        "qty": 1,
+        "unit": "spicchio",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "olio extravergine d'oliva",
+        "qty": 3,
+        "unit": "cucchiaio",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "sale",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "pepe nero",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "essential": false,
+        "optional": true,
+        "pantry": true
+      }
+    ],
+    "prep_min": 10,
+    "cook_min": 14,
+    "total_min": 25,
+    "cost_rating": 2,
+    "complexity_rating": 3,
+    "steps": [
+      {
+        "text": "Metti l'acqua sul fuoco. Lava i pomodorini, tagliali a metà ed elimina i semi più acquosi.",
+        "minutes": 5,
+        "timer_min": null,
+        "technique": "chop"
+      },
+      {
+        "text": "Nel mortaio o nel mixer trita le mandorle con l'aglio e un pizzico di sale fino a una granella fine, poi aggiungi il basilico e lavora ancora.",
+        "minutes": 4,
+        "timer_min": null,
+        "technique": "blend"
+      },
+      {
+        "text": "Unisci i pomodorini e pesta o frulla a impulsi brevi: deve restare un pesto rustico, non una passata. Trasferiscilo nella zuppiera.",
+        "minutes": 2,
+        "timer_min": null,
+        "technique": "blend"
+      },
+      {
+        "text": "Sala l'acqua e cuoci le busiate secche per il tempo indicato, di solito 12-15 minuti.",
+        "minutes": 14,
+        "timer_min": 14,
+        "technique": "boil"
+      },
+      {
+        "text": "Scola la pasta tenendo da parte un po' d'acqua e condiscila nella zuppiera con il pesto, allungando con un cucchiaio d'acqua di cottura se serve.",
+        "minutes": 1,
+        "timer_min": null,
+        "technique": "toss"
+      },
+      {
+        "text": "Solo alla fine aggiungi il pecorino e un filo d'olio crudo, mescola e servi con una macinata di pepe se ti piace.",
+        "minutes": 1,
+        "timer_min": null,
+        "technique": "plate"
+      }
+    ],
+    "substitutions": [
+      "Busiate → casarecce o fusilli lunghi",
+      "Pecorino siciliano → pecorino romano, usandone meno perché più salato",
+      "Pomodorini freschi → pomodori secchi sott'olio per un pesto più intenso, fuori stagione"
+    ],
+    "mistakes": [
+      "Frullare a lungo i pomodori: il pesto diventa liquido e rosa",
+      "Mettere il pecorino nel pesto prima di condire: perde profumo e si impasta"
+    ],
+    "food_safety": [],
+    "allergens": [
+      "glutine",
+      "latte",
+      "frutta-a-guscio"
+    ],
+    "equipment": [
+      "pentola",
+      "mortaio o mixer",
+      "zuppiera"
+    ],
+    "pairing": {
+      "wine": {
+        "style": "Grillo siciliano",
+        "why": "Sapidità e note agrumate accompagnano pomodoro crudo e basilico; il corpo medio regge la mandorla."
+      },
+      "beer": {
+        "style": "Blanche al limone",
+        "why": "Leggerezza e note citriche esaltano il pomodoro fresco senza appesantire un piatto crudo."
+      },
+      "soft": {
+        "style": "Acqua frizzante con basilico e scorza di limone",
+        "why": "Ripete i profumi del pesto e pulisce il palato dal pecorino."
+      }
+    },
+    "adapted": "Quantità stimate con giudizio editoriale per 2 persone (non visibili nell'estratto); aglio aggiunto secondo la versione tradizionale trapanese; usate busiate secche invece di fresche, con tempi totali ricalcolati. Formato registrato come casarecce perché le busiate non sono nell'elenco dei formati.",
+    "visual": {
+      "sauce": "rosa",
+      "hero": [
+        "cherry-tomato",
+        "nut",
+        "basil"
+      ]
+    }
+  },
+  {
+    "candidate_id": "B5-06",
+    "title_it": "Spaghetti alla salsa di noci ligure",
+    "title_original": "Pasta con salsa di noci ricetta ligure",
+    "description_it": "La salsa genovese dei giorni di magro: noci e pinoli frullati con mollica ammorbidita nel latte e un filo d'olio, senza cottura. Cremosa e un po' tannica, si prepara mentre l'acqua bolle.",
+    "source": {
+      "url": "https://blog.giallozafferano.it/ilchiccodimais/pasta-con-salsa-di-noci-ricetta-ligure/",
+      "platform": "website",
+      "domain": "blog.giallozafferano.it",
+      "publication": "Il chicco di mais (blog su GialloZafferano)",
+      "author": "Il chicco di mais",
+      "author_key": "ilchiccodimais",
+      "verification": "search_indexed",
+      "verified_at": "2026-12-15",
+      "evidence": "Dati dai risultati di ricerca. Visti: difficoltà molto facile, costo economico, preparazione 5 min, cottura 10 min, 4 porzioni; ingredienti 360 g di spaghetti (o altra pasta), 200 g di gherigli di noci, 60 g di pinoli, 40 g di mollica di pane; servizio immediato con parmigiano grattugiato o pepe.",
+      "missing_info": "L'estratto non mostra i liquidi (latte, olio), l'eventuale aglio né i passaggi."
+    },
+    "cuisine": "italiana-regionale",
+    "region": "Liguria",
+    "category": "pesto-salse-verdi",
+    "tags": [
+      "vegetariana",
+      "veloce",
+      "invernale"
+    ],
+    "pasta_shape": "spaghetti",
+    "pasta_alternatives": [
+      "trofie",
+      "linguine",
+      "fusilli"
+    ],
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "spaghetti",
+        "qty": 180,
+        "unit": "g",
+        "group": "pasta",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "gherigli di noci",
+        "qty": 80,
+        "unit": "g",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "pinoli",
+        "qty": 20,
+        "unit": "g",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "mollica di pane raffermo",
+        "qty": 20,
+        "unit": "g",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "latte intero",
+        "qty": 80,
+        "unit": "ml",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "olio extravergine d'oliva delicato",
+        "qty": 2,
+        "unit": "cucchiaio",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "aglio",
+        "qty": 0.5,
+        "unit": "spicchio",
+        "group": "dispensa",
+        "essential": false,
+        "optional": true,
+        "pantry": true
+      },
+      {
+        "name": "parmigiano reggiano grattugiato",
+        "qty": 20,
+        "unit": "g",
+        "group": "guarnizione",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "sale",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "pepe nero",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "essential": false,
+        "optional": true,
+        "pantry": true
+      }
+    ],
+    "prep_min": 5,
+    "cook_min": 10,
+    "total_min": 18,
+    "cost_rating": 3,
+    "complexity_rating": 2,
+    "steps": [
+      {
+        "text": "Metti l'acqua sul fuoco. Intanto sbriciola la mollica in una ciotola e coprila con il latte perché si ammorbidisca.",
+        "minutes": 5,
+        "timer_min": null,
+        "technique": "mix"
+      },
+      {
+        "text": "Nel mixer metti noci, pinoli, l'aglio se lo usi, la mollica strizzata leggermente e un pizzico di sale. Frulla a impulsi aggiungendo il latte rimasto e l'olio a filo, fino a una crema densa ma non del tutto liscia.",
+        "minutes": 4,
+        "timer_min": null,
+        "technique": "blend"
+      },
+      {
+        "text": "Sala l'acqua e cuoci gli spaghetti al dente.",
+        "minutes": 10,
+        "timer_min": 10,
+        "technique": "boil"
+      },
+      {
+        "text": "Trasferisci la salsa in una ciotola capiente e diluiscila con 3-4 cucchiai di acqua di cottura calda, mescolando finché diventa morbida.",
+        "minutes": 1,
+        "timer_min": null,
+        "technique": "emulsify"
+      },
+      {
+        "text": "Scola la pasta, condiscila nella ciotola mescolando bene e servi subito con parmigiano grattugiato e, a piacere, pepe nero.",
+        "minutes": 2,
+        "timer_min": null,
+        "technique": "toss"
+      }
+    ],
+    "substitutions": [
+      "Pinoli → altre noci, per una salsa più economica",
+      "Latte → acqua di cottura, per una versione più asciutta",
+      "Parmigiano → lievito alimentare in scaglie e latte vegetale, per una versione vegana"
+    ],
+    "mistakes": [
+      "Frullare a lungo e ad alta velocità: le noci scaldano, rilasciano olio e la salsa diventa amara",
+      "Usare noci vecchie o rancide: il difetto si sente subito, senza cottura che lo copra"
+    ],
+    "food_safety": [],
+    "allergens": [
+      "glutine",
+      "latte",
+      "frutta-a-guscio"
+    ],
+    "equipment": [
+      "pentola",
+      "mixer",
+      "ciotola"
+    ],
+    "pairing": {
+      "wine": {
+        "style": "Bianco ligure di medio corpo (es. Pigato)",
+        "why": "Sapidità e leggera nota amarognola accompagnano la tannicità delle noci; il corpo regge la crema."
+      },
+      "beer": {
+        "style": "Brown ale inglese",
+        "why": "Le note di nocciola e pane tostato riprendono la frutta secca e la mollica."
+      },
+      "soft": {
+        "style": "Tè nero freddo non zuccherato",
+        "why": "Il tannino del tè dialoga con quello delle noci e asciuga la bocca dalla parte grassa."
+      }
+    },
+    "adapted": "Dosi scalate da 4 a 2 e noci ridotte rispetto alla proporzione della fonte per un condimento meno pesante; latte, olio e aglio aggiunti con giudizio editoriale secondo la tradizione ligure perché non visibili nell'estratto; passaggi ricostruiti; tempi totali stimati includendo l'ebollizione.",
+    "visual": {
+      "sauce": "crema",
+      "hero": [
+        "walnut",
+        "breadcrumb",
+        "cheese"
+      ]
+    }
+  },
+  {
+    "candidate_id": "B5-07",
+    "title_it": "Tagliatelle piccanti con 'nduja, verza al limone e pangrattato",
+    "title_original": "Nduja & spring greens pasta",
+    "description_it": "Un fondo di scalogno, 'nduja e concentrato di pomodoro, verza appassita con succo di limone e una pioggia di pangrattato tostato. Piccante, verde e croccante con pochi ingredienti.",
+    "source": {
+      "url": "https://bbcgoodfoodme.com/recipes/nduja-spring-greens-pasta",
+      "platform": "website",
+      "domain": "bbcgoodfoodme.com",
+      "publication": "BBC Good Food Middle East",
+      "author": "BBC Good Food",
+      "author_key": "bbc-good-food",
+      "verification": "search_indexed",
+      "verified_at": "2026-12-15",
+      "evidence": "Dati dai risultati di ricerca. Visti: dosi per 2, preparazione 15 min, cottura 25 min; 200 g di pasta lunga (consigliate tagliatelle), 3 cucchiai d'olio d'oliva, 2 scalogni banana piccoli, 3 spicchi d'aglio, 20 g di 'nduja, 2 cucchiai di concentrato di pomodoro, 200 g di spring greens tagliati fini, mezzo limone, 25 g di pangrattato, prezzemolo tritato, 15 g di parmigiano; procedimento in sintesi: verdure appassite con succo di limone e un goccio d'acqua, pasta unita, pangrattato sparso sopra.",
+      "missing_info": "Testo completo dei passaggi non visto; ordine esatto delle operazioni ricostruito."
+    },
+    "cuisine": "italiana",
+    "category": "speziate",
+    "tags": [
+      "piccante",
+      "croccante",
+      "invernale"
+    ],
+    "pasta_shape": "tagliatelle",
+    "pasta_alternatives": [
+      "linguine",
+      "spaghetti",
+      "orecchiette"
+    ],
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "tagliatelle secche",
+        "qty": 180,
+        "unit": "g",
+        "group": "pasta",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "'nduja",
+        "qty": 30,
+        "unit": "g",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "verza o cavolo cappuccio tenero",
+        "qty": 200,
+        "unit": "g",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false,
+        "note": "a listarelle sottili"
+      },
+      {
+        "name": "concentrato di pomodoro",
+        "qty": 2,
+        "unit": "cucchiaio",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "scalogno",
+        "qty": 2,
+        "unit": "pz",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "aglio",
+        "qty": 2,
+        "unit": "spicchio",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "limone",
+        "qty": 0.5,
+        "unit": "pz",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "pangrattato",
+        "qty": 25,
+        "unit": "g",
+        "group": "guarnizione",
+        "essential": true,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "prezzemolo tritato",
+        "qty": 1,
+        "unit": "ciuffo",
+        "group": "guarnizione",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "parmigiano reggiano grattugiato",
+        "qty": 15,
+        "unit": "g",
+        "group": "guarnizione",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "olio extravergine d'oliva",
+        "qty": 3,
+        "unit": "cucchiaio",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "sale",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      }
+    ],
+    "prep_min": 10,
+    "cook_min": 18,
+    "total_min": 30,
+    "cost_rating": 2,
+    "complexity_rating": 3,
+    "steps": [
+      {
+        "text": "Metti l'acqua sul fuoco. Affetta sottili scalogni e aglio, taglia la verza a listarelle e trita il prezzemolo.",
+        "minutes": 8,
+        "timer_min": null,
+        "technique": "chop"
+      },
+      {
+        "text": "In una padella larga tosta il pangrattato con un cucchiaio d'olio a fiamma media, mescolando, finché è dorato. Spegni, unisci metà prezzemolo e trasferiscilo in una ciotola.",
+        "minutes": 3,
+        "timer_min": 3,
+        "technique": "toast"
+      },
+      {
+        "text": "Nella stessa padella scalda l'olio rimasto e appassisci scalogno e aglio a fiamma dolce. Aggiungi la 'nduja e il concentrato e fai sciogliere schiacciando con il cucchiaio per un paio di minuti.",
+        "minutes": 7,
+        "timer_min": null,
+        "technique": "saute"
+      },
+      {
+        "text": "Sala l'acqua e cuoci le tagliatelle al dente.",
+        "minutes": 9,
+        "timer_min": 9,
+        "technique": "boil"
+      },
+      {
+        "text": "Mentre la pasta cuoce, unisci la verza al fondo di 'nduja con il succo di mezzo limone e un goccio d'acqua; copri e lascia appassire 4-5 minuti, finché è tenera ma ancora verde.",
+        "minutes": 5,
+        "timer_min": 5,
+        "technique": "simmer"
+      },
+      {
+        "text": "Scola le tagliatelle nella padella con un mestolino d'acqua di cottura e salta finché il sugo le lega.",
+        "minutes": 1,
+        "timer_min": null,
+        "technique": "toss"
+      },
+      {
+        "text": "Impiatta, completa con il pangrattato al prezzemolo e il parmigiano.",
+        "minutes": 1,
+        "timer_min": null,
+        "technique": "plate"
+      }
+    ],
+    "substitutions": [
+      "Verza → cime di rapa o cavolo nero",
+      "'Nduja → salame piccante sbriciolato con un pizzico di peperoncino",
+      "Parmigiano → pecorino per un finale più sapido"
+    ],
+    "mistakes": [
+      "Tostare il pangrattato a fuoco alto: brucia in pochi secondi",
+      "Cuocere la verza troppo a lungo: diventa grigia e perde il contrasto con il piccante"
+    ],
+    "food_safety": [],
+    "allergens": [
+      "glutine",
+      "latte"
+    ],
+    "equipment": [
+      "pentola",
+      "padella larga con coperchio"
+    ],
+    "pairing": {
+      "wine": {
+        "style": "Rosso calabrese giovane e fresco (es. Cirò rosso servito fresco)",
+        "why": "Frutto rosso e tannino morbido reggono la 'nduja; servito fresco non amplifica il piccante."
+      },
+      "beer": {
+        "style": "Amber lager",
+        "why": "Il malto leggermente caramellato smorza il peperoncino e richiama il pangrattato tostato."
+      },
+      "soft": {
+        "style": "Kefir d'acqua o ginger ale poco dolce",
+        "why": "Bollicine e lieve dolcezza attenuano il bruciore della 'nduja."
+      }
+    },
+    "adapted": "Spring greens sostituiti con verza o cavolo cappuccio tenero, più facili da trovare in Italia; 'nduja leggermente aumentata rispetto ai 20 g visti; un aglio in meno; ordine dei passaggi ricostruito dalla sintesi. Il totale della fonte (40 min) è stato ricalcolato in 30 min reali sovrapponendo preparazione ed ebollizione.",
+    "visual": {
+      "sauce": "arancio",
+      "hero": [
+        "chili",
+        "greens",
+        "breadcrumb",
+        "lemon"
+      ]
+    }
+  },
+  {
+    "candidate_id": "B5-08",
+    "title_it": "Espagueti rojo: spaghetti messicani al pomodoro, chipotle e panna",
+    "title_original": "Espagueti rojo mexicano, una receta de pasta cremosa y picante muy tradicional",
+    "description_it": "Spaghetti cotti in acqua profumata con cipolla, aglio, alloro e brodo, poi conditi con una salsa frullata di pomodoro e chipotle legata con panna. Rosa, cremosa e affumicata, si finisce con formaggio fresco sbriciolato.",
+    "source": {
+      "url": "https://www.directoalpaladar.com/recetas-de-pasta/espagueti-rojo-mexicano-receta-pasta-cremosa-picante-muy-tradicional",
+      "platform": "website",
+      "domain": "directoalpaladar.com",
+      "publication": "Directo al Paladar",
+      "author": "Redazione Directo al Paladar",
+      "author_key": "directo-al-paladar",
+      "verification": "search_indexed",
+      "verified_at": "2026-12-15",
+      "evidence": "Dati dai risultati di ricerca. Visti: versione per 2 persone con 300 g di spaghetti, 100 ml di panna da cucina, queso fresco o feta per servire, sale; chipotle come fonte del piccante; pasta lessata in acqua con brodo di pollo, cipolla, aglio e alloro.",
+      "missing_info": "Quantità di pomodoro, chipotle e formaggio non viste; tempi non visti."
+    },
+    "cuisine": "messicana",
+    "category": "speziate",
+    "tags": [
+      "piccante"
+    ],
+    "pasta_shape": "spaghetti",
+    "pasta_alternatives": [
+      "linguine",
+      "bucatini"
+    ],
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "spaghetti",
+        "qty": 180,
+        "unit": "g",
+        "group": "pasta",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "pomodori maturi o polpa di pomodoro",
+        "qty": 300,
+        "unit": "g",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "chipotle in adobo",
+        "qty": 1,
+        "unit": "pz",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false,
+        "note": "con un cucchiaino della sua salsa; regola in base al piccante"
+      },
+      {
+        "name": "panna da cucina",
+        "qty": 100,
+        "unit": "ml",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "feta o primo sale",
+        "qty": 50,
+        "unit": "g",
+        "group": "guarnizione",
+        "essential": false,
+        "optional": false,
+        "pantry": false,
+        "note": "al posto del queso fresco"
+      },
+      {
+        "name": "cipolla",
+        "qty": 0.5,
+        "unit": "pz",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "aglio",
+        "qty": 2,
+        "unit": "spicchio",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "alloro",
+        "qty": 1,
+        "unit": "foglia",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "dado o brodo di pollo",
+        "qty": 0.5,
+        "unit": "pz",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true,
+        "note": "verifica l'etichetta: spesso contiene sedano"
+      },
+      {
+        "name": "olio extravergine d'oliva",
+        "qty": 1,
+        "unit": "cucchiaio",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      },
+      {
+        "name": "coriandolo fresco o prezzemolo",
+        "qty": 1,
+        "unit": "ciuffo",
+        "group": "guarnizione",
+        "essential": false,
+        "optional": true,
+        "pantry": false
+      },
+      {
+        "name": "sale",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true
+      }
+    ],
+    "prep_min": 8,
+    "cook_min": 15,
+    "total_min": 25,
+    "cost_rating": 2,
+    "complexity_rating": 3,
+    "steps": [
+      {
+        "text": "Metti sul fuoco una pentola d'acqua con mezzo dado, un quarto di cipolla, uno spicchio d'aglio schiacciato e l'alloro. Al bollore sala con moderazione.",
+        "minutes": 8,
+        "timer_min": null,
+        "technique": "salt-water"
+      },
+      {
+        "text": "Nel frullatore metti i pomodori a pezzi, il chipotle con un po' della sua salsa, la cipolla e l'aglio rimasti. Frulla fino a una salsa liscia.",
+        "minutes": 3,
+        "timer_min": null,
+        "technique": "blend"
+      },
+      {
+        "text": "Scalda l'olio in una padella larga, versa la salsa e falla cuocere a fuoco medio 8-10 minuti, mescolando, finché si addensa e perde il sapore di crudo.",
+        "minutes": 10,
+        "timer_min": 10,
+        "technique": "simmer"
+      },
+      {
+        "text": "Togli cipolla, aglio e alloro dall'acqua e cuoci gli spaghetti al dente.",
+        "minutes": 10,
+        "timer_min": 10,
+        "technique": "boil"
+      },
+      {
+        "text": "Abbassa la fiamma sotto la salsa, unisci la panna e mescola finché il colore diventa rosato; assaggia e regola di sale.",
+        "minutes": 2,
+        "timer_min": null,
+        "technique": "simmer"
+      },
+      {
+        "text": "Scola gli spaghetti nella padella e saltali per un minuto con un goccio dell'acqua aromatica, finché la salsa li avvolge.",
+        "minutes": 1,
+        "timer_min": null,
+        "technique": "toss"
+      },
+      {
+        "text": "Servi con il formaggio sbriciolato e, se ti piace, coriandolo o prezzemolo tritati.",
+        "minutes": 1,
+        "timer_min": null,
+        "technique": "plate"
+      }
+    ],
+    "substitutions": [
+      "Chipotle in adobo → mezzo cucchiaino di paprika affumicata e un pizzico di peperoncino",
+      "Panna → yogurt greco aggiunto a fuoco spento",
+      "Feta → cotija, se lo trovi"
+    ],
+    "mistakes": [
+      "Aggiungere la panna con la salsa in pieno bollore: può separarsi",
+      "Salare l'acqua come al solito: il dado è già salato",
+      "Mettere tutto il chipotle subito: il piccante varia molto, meglio aggiungerlo per gradi"
+    ],
+    "food_safety": [],
+    "allergens": [
+      "glutine",
+      "latte",
+      "sedano"
+    ],
+    "equipment": [
+      "pentola",
+      "padella larga",
+      "frullatore"
+    ],
+    "pairing": {
+      "wine": {
+        "style": "Rosato fruttato servito fresco",
+        "why": "Frutto e freschezza bilanciano l'affumicato del chipotle e reggono la panna senza tannini che accentuino il piccante."
+      },
+      "beer": {
+        "style": "Vienna lager messicana",
+        "why": "Malto morbido e corpo medio accompagnano pomodoro e panna e smorzano il calore del peperoncino."
+      },
+      "soft": {
+        "style": "Agua de jamaica (infuso freddo di ibisco) poco zuccherata",
+        "why": "L'acidità fruttata dell'ibisco rinfresca e taglia la cremosità della salsa."
+      }
+    },
+    "adapted": "Spaghetti ridotti da 300 a 180 g per 2 persone; quantità di pomodoro, chipotle e formaggio stimate con giudizio editoriale perché non visibili; queso fresco sostituito con feta o primo sale; passaggi ricostruiti dalla sintesi; tempi stimati.",
+    "visual": {
+      "sauce": "rosa",
+      "hero": [
+        "tomato",
+        "chili",
+        "cream"
+      ]
+    }
+  }
+]
