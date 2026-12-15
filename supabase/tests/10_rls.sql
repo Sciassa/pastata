@@ -59,7 +59,7 @@ select pg_temp.expect_rows($q$ select 1 where public.claim_invite() = 'owner' $q
 select pg_temp.expect_rows($q$ select 1 where public.is_owner() $q$, 1, 'seppia: è owner');
 insert into public.invites (email, role, invited_by) values ('pietro@example.com', 'member', auth.uid());
 insert into public.invites (email, role, invited_by) values ('collab@example.com', 'collaborator', auth.uid());
-insert into public.diary_entries (number, custom_title, participants) values (1, 'Pastata #001', '{Seppia,Pietro}');
+insert into public.diary_entries (number, participants) values (1, '{}'); -- ricetta ignota: ammesso
 insert into public.recipes (id, origin, status, data, updated_by) values ('ricetta-nuova', 'custom', 'active', '{"title":"x"}', auth.uid());
 select pg_temp.expect_fail($q$ delete from public.members where user_id = auth.uid() $q$, 'seppia: non può rimuovere l''ultimo owner');
 select pg_temp.expect_fail($q$ update public.members set role = 'member' where user_id = auth.uid() $q$, 'seppia: non può retrocedere l''ultimo owner');

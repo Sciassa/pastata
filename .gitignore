@@ -35,3 +35,4 @@ supabase/.branches/
 !.vscode/extensions.json
 dist-e2e
 test-results/
+print/*.html

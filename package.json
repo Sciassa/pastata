@@ -22,7 +22,7 @@
     "catalog:check": "tsx scripts/build-catalog.ts --check",
     "catalog:report": "tsx scripts/data-quality-report.ts",
     "brand:assets": "tsx scripts/generate-brand-assets.mts",
-    "print:postcard": "tsx scripts/generate-print.ts",
+    "print:postcard": "tsx scripts/generate-print.mts",
     "import:pastata-001": "tsx scripts/import-private-photo.ts"
   },
   "dependencies": {
@@ -42,6 +42,7 @@
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.15",
     "@types/node": "^22.20.8",
+    "@types/qrcode": "^1.5.6",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
@@ -50,6 +51,7 @@
     "globals": "^17.15.0",
     "jsdom": "^31.3.0",
     "prettier": "^3.10.3",
+    "qrcode": "^1.5.4",
     "sharp": "^0.35.6",
     "tsx": "^4.23.16",
     "typescript": "~6.0",
