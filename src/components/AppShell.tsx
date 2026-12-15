@@ -6,6 +6,7 @@ import { Sheet } from './Sheet';
 import { useAuth } from '@/state/auth';
 import { useCatalog } from '@/state/catalog';
 import { UpdatePrompt } from './UpdatePrompt';
+import { DemoBanner } from './DemoBanner';
 
 const ICON = { size: 24, strokeWidth: 1.9, 'aria-hidden': true } as const;
 
@@ -107,6 +108,7 @@ export function AppShell() {
       <a className="skip-link" href="#main">
         Vai al contenuto
       </a>
+      {__DEMO__ && !immersive && <DemoBanner />}
       {!immersive && (
         <header className="topbar">
           <div className="topbar__inner">

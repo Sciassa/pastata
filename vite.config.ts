@@ -36,21 +36,71 @@ function staticShell(base: string): Plugin {
   return { name: 'pastata-static-shell', transformIndexHtml: (html) => html.replace('<div id="root"></div>', shell) };
 }
 
+/**
+ * Solo demo. GitHub Pages non applica public/_headers: la CSP va in un meta tag, senza alcun host esterno
+ * (connect-src 'self' impedisce anche per errore qualsiasi chiamata a Supabase). noindex: la demo non va nei motori.
+ * frame-ancestors non vale nei meta tag: su GitHub Pages l'incorniciamento non si può bloccare (documentato).
+ */
+function demoHtml(): Plugin {
+  const csp = [
+    "default-src 'self'",
+    "script-src 'self'",
+    "style-src 'self'",
+    "img-src 'self' data: blob:",
+    "font-src 'self'",
+    "connect-src 'self'",
+    "media-src 'none'",
+    "object-src 'none'",
+    "frame-src 'none'",
+    "base-uri 'self'",
+    "form-action 'self'",
+    "manifest-src 'self'",
+    "worker-src 'self'",
+  ].join('; ');
+  // GitHub Pages risponde 404 ai percorsi "veri" (/pastata/ricette/...): li porta all'indirizzo con # equivalente.
+  const notFound = `<!doctype html><html lang="it"><head><meta charset="UTF-8" /><meta http-equiv="Content-Security-Policy" content="${csp}" /><meta name="robots" content="noindex, nofollow" /><title>PASTATA?! — demo</title><script src="/pastata/404.js"></script></head><body><p><a href="/pastata/">Apri PASTATA?!</a></p></body></html>`;
+  const redirect = `(function(){var b='/pastata/',p=location.pathname;location.replace(p.indexOf(b)===0&&p.length>b.length?b+'#/'+p.slice(b.length).replace(/^\\/+/,'')+location.search:b);})();`;
+  return {
+    name: 'pastata-demo-html',
+    generateBundle() {
+      this.emitFile({ type: 'asset', fileName: '404.html', source: notFound });
+      this.emitFile({ type: 'asset', fileName: '404.js', source: redirect });
+    },
+    transformIndexHtml: (html) =>
+      html
+        .replace('<meta charset="UTF-8" />', `<meta charset="UTF-8" />\n    <meta http-equiv="Content-Security-Policy" content="${csp}" />\n    <meta name="robots" content="noindex, nofollow" />`)
+        .replace('<title>PASTATA?!</title>', '<title>PASTATA?! — demo</title>'),
+  };
+}
+
 export default defineConfig(({ mode, command }) => {
   const env = loadEnv(mode, process.cwd(), 'VITE_');
   const e2eBackend = env.VITE_E2E_MEMORY_BACKEND === 'true';
   if (command === 'build' && mode === 'production' && e2eBackend) {
     throw new Error('VITE_E2E_MEMORY_BACKEND non può essere attivo in un build di produzione.');
   }
+  // Tre modi: live (predefinito, Supabase), demo (tutto nel browser, GitHub Pages), e2e (backend in memoria per i test).
+  const appMode = env.VITE_APP_MODE || 'live';
+  if (appMode !== 'live' && appMode !== 'demo') throw new Error(`VITE_APP_MODE deve essere "live" o "demo", non "${appMode}".`);
+  const isDemo = appMode === 'demo';
+  if (isDemo && (env.VITE_SUPABASE_URL || env.VITE_SUPABASE_PUBLISHABLE_KEY)) {
+    throw new Error('Il build demo non deve contenere variabili Supabase: toglile da .env.demo e dall\'ambiente.');
+  }
+  if (isDemo && e2eBackend) throw new Error('Demo e backend di test in memoria non si combinano.');
 
+  // La demo vive su GitHub Pages in un sottopercorso (https://<utente>.github.io/pastata/).
+  const base = isDemo ? '/pastata/' : '/';
   return {
+    base,
+    define: { __DEMO__: JSON.stringify(isDemo) },
     resolve: {
       alias: {
         '@': fileURLToPath(new URL('./src', import.meta.url)),
         '@data': fileURLToPath(new URL('./data', import.meta.url)),
       },
     },
-    preview: { headers: previewHeaders() },
+    // La demo in anteprima si comporta come GitHub Pages: nessun header, solo la CSP nel meta tag.
+    preview: { headers: isDemo ? {} : previewHeaders() },
     build: {
       target: 'es2022',
       sourcemap: false,
@@ -69,42 +119,45 @@ export default defineConfig(({ mode, command }) => {
     },
     plugins: [
       react(),
-      staticShell('/'),
+      staticShell(base),
+      isDemo && demoHtml(),
       VitePWA({
         registerType: 'prompt',
         injectRegister: false,
         includeAssets: ['favicon.svg', 'favicon.ico', 'apple-touch-icon.png', 'theme-init.js'],
         manifest: {
-          id: '/',
-          name: 'PASTATA?!',
+          // id, scope e cache diversi tra demo e live: le due app installate non si mescolano mai.
+          id: base,
+          name: isDemo ? 'PASTATA?! demo' : 'PASTATA?!',
           short_name: 'PASTATA?!',
-          description: 'Il ricettario di pastate di Seppia.',
+          description: isDemo ? 'Versione di prova di PASTATA?!: i dati restano sul dispositivo.' : 'Il ricettario di pastate di Seppia.',
           lang: 'it',
           dir: 'ltr',
-          start_url: '/',
-          scope: '/',
+          start_url: base,
+          scope: base,
           display: 'standalone',
           orientation: 'any',
           background_color: '#F9F6F1',
           theme_color: '#E50914',
           categories: ['food', 'lifestyle'],
           icons: [
-            { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
-            { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
-            { src: '/icons/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
-            { src: '/icons/icon-maskable-192.png', sizes: '192x192', type: 'image/png', purpose: 'maskable' },
+            { src: `${base}icons/icon-192.png`, sizes: '192x192', type: 'image/png', purpose: 'any' },
+            { src: `${base}icons/icon-512.png`, sizes: '512x512', type: 'image/png', purpose: 'any' },
+            { src: `${base}icons/icon-maskable-512.png`, sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+            { src: `${base}icons/icon-maskable-192.png`, sizes: '192x192', type: 'image/png', purpose: 'maskable' },
           ],
           shortcuts: [
-            { name: 'Estrai una pastata', short_name: 'Estrai', url: '/estrai' },
-            { name: 'Lista della spesa', short_name: 'Spesa', url: '/spesa' },
+            { name: 'Estrai una pastata', short_name: 'Estrai', url: isDemo ? `${base}#/estrai` : '/estrai' },
+            { name: 'Lista della spesa', short_name: 'Spesa', url: isDemo ? `${base}#/spesa` : '/spesa' },
           ],
         },
         workbox: {
           globPatterns: ['**/*.{js,css,html,svg,png,woff2,webmanifest}'],
           globIgnores: ['**/print/**', '**/icons/source/**'],
           maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
-          navigateFallback: '/index.html',
-          navigateFallbackDenylist: [/^\/auth\//, /^\/api\//],
+          cacheId: isDemo ? 'pastata-demo' : 'pastata',
+          navigateFallback: `${base}index.html`,
+          navigateFallbackDenylist: isDemo ? [] : [/^\/auth\//, /^\/api\//],
           cleanupOutdatedCaches: true,
           // Nessun runtime caching per Supabase: dati personali, token e foto private non entrano nella cache del SW.
           runtimeCaching: [],

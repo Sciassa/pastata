@@ -1,4 +1,4 @@
-import { createBrowserRouter, type RouteObject } from 'react-router';
+import { createBrowserRouter, createHashRouter, type RouteObject } from 'react-router';
 import { AppShell } from './components/AppShell';
 import { RouteError } from './pages/RouteError';
 import HomePage from './pages/Home';
@@ -32,9 +32,12 @@ const routes: RouteObject[] = [
       { path: 'regalo', lazy: lazy(() => import('./pages/Gift')) },
       { path: 'profilo', lazy: lazy(() => import('./pages/Profile')) },
       { path: 'auth/callback', lazy: lazy(() => import('./pages/AuthCallback')) },
+      // Solo nel build demo: nel build live la route non esiste e la pagina non entra nel bundle.
+      ...(__DEMO__ ? [{ path: 'demo', lazy: lazy(() => import('./pages/Demo')) }] : []),
       { path: '*', lazy: lazy(() => import('./pages/NotFound')) },
     ],
   },
 ];
 
-export const router = createBrowserRouter(routes);
+// Demo su GitHub Pages: niente riscritture lato server, quindi gli indirizzi stanno dopo il # (deep link sempre validi).
+export const router = __DEMO__ ? createHashRouter(routes) : createBrowserRouter(routes);

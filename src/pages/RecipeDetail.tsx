@@ -1,3 +1,4 @@
+import { appUrl } from '@/lib/env';
 import { useMemo } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
 import { Bookmark, Check, ChefHat, ExternalLink, Heart, Minus, Pencil, Plus, Share2, ShoppingBasket } from 'lucide-react';
@@ -40,7 +41,7 @@ function related(all: Recipe[], r: Recipe): Recipe[] {
 }
 
 export function shareRecipe(r: Recipe, toast: ReturnType<typeof useToast>) {
-  const url = `${location.origin}/ricette/${r.slug}`;
+  const url = appUrl(`/ricette/${r.slug}`);
   const data = { title: `${r.title} — PASTATA?!`, text: `Pastata n. ${r.number}: ${r.title}`, url };
   if (navigator.share) {
     navigator.share(data).catch(() => {});

@@ -3,6 +3,7 @@ import type { Recipe } from '@/domain/schema';
 import { getBackend } from '@/lib/backend';
 import { applyCategoryLabels } from '@/domain/settings';
 import type { SettingKey } from '@/lib/backend/types';
+import type { RecipeRow } from '@/domain/reconcile';
 // Import statico: il catalogo è un chunk a parte scaricato in parallelo al codice (modulepreload) ed è pronto al primo
 // disegno, senza scheletri che poi spostano la pagina. Il service worker lo precarica: consultabile anche offline.
 import catalogData from '@data/recipes.json';
@@ -27,6 +28,34 @@ const Ctx = createContext<CatalogValue | null>(null);
 const STATIC_RECIPES = (catalogData as unknown as { recipes: Recipe[] }).recipes;
 export function loadStaticCatalog(): Promise<Recipe[]> {
   return Promise.resolve(STATIC_RECIPES);
+}
+
+/**
+ * Ultime righe ricevute dal backend (dati pubblici: modifiche, archiviazioni, tombstone).
+ * Se il server non risponde, il catalogo si riconcilia con queste: le ricette archiviate o eliminate
+ * non ricompaiono offline. Namespace separato per demo e live.
+ */
+const ROWS_KEY = `pastata:${__DEMO__ ? 'demo' : 'live'}:recipe-rows:v1`;
+function readCachedRows(): RecipeRow[] | null {
+  try {
+    const raw = localStorage.getItem(ROWS_KEY);
+    const v = raw ? (JSON.parse(raw) as unknown) : null;
+    return Array.isArray(v) ? (v as RecipeRow[]) : null;
+  } catch {
+    return null;
+  }
+}
+function writeCachedRows(rows: RecipeRow[]) {
+  try {
+    localStorage.setItem(ROWS_KEY, JSON.stringify(rows));
+  } catch {
+    // Spazio esaurito: si tengono almeno i soli stati (senza dati) per non far riapparire ciò che è stato tolto.
+    try {
+      localStorage.setItem(ROWS_KEY, JSON.stringify(rows.filter((r) => r.status !== 'active').map((r) => ({ ...r, data: null }))));
+    } catch {
+      /* ignora */
+    }
+  }
 }
 
 export function CatalogProvider({ children }: { children: ReactNode }) {
@@ -62,8 +91,20 @@ export function CatalogProvider({ children }: { children: ReactNode }) {
       applyCategoryLabels((s as Record<string, unknown>).categories);
       setSettings(s);
       setSync('synced');
+      writeCachedRows(rows);
     } catch {
-      // Backend in pausa o irraggiungibile: il catalogo statico resta pienamente usabile.
+      // Backend in pausa o irraggiungibile: il catalogo statico resta usabile, con le ultime modifiche note.
+      const cached = readCachedRows();
+      if (cached) {
+        try {
+          const { reconcile } = await import('@/domain/reconcile');
+          const res = reconcile(base, cached);
+          setRecipes(res.recipes);
+          setArchived(res.archived);
+        } catch {
+          /* resta il catalogo statico */
+        }
+      }
       setSync('unavailable');
     }
   }, []);

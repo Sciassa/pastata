@@ -341,6 +341,11 @@ function Form({ existing }: { existing?: DiaryEntry }) {
 
       <fieldset className="field">
         <legend>Foto</legend>
+        {__DEMO__ && (
+          <p className="callout t-small">
+            Versione demo: le foto restano solo in questo browser e si perdono se ne cancelli i dati. Meglio usare foto di prova, non foto personali.
+          </p>
+        )}
         {existing && existing.photos.length > 0 && (
           <div className="thumbs">
             {existing.photos.map((p) => (

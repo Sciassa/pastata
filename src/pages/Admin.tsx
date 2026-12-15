@@ -338,7 +338,7 @@ function AccessTab() {
         <h2 className="t-h3">Invita</h2>
         <p className="t-small t-muted">L'invito vale per l'indirizzo Google indicato: al primo accesso con quell'account il ruolo viene assegnato.</p>
         <div className="field-grid">
-          <input aria-label="Email da invitare" className="input" type="email" inputMode="email" autoComplete="off" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="nome@gmail.com" />
+          <input aria-label="Email da invitare" className="input" type="email" inputMode="email" autoComplete="off" value={email} onChange={(e) => setEmail(e.target.value)} placeholder={__DEMO__ ? 'nome@demo.invalid' : 'indirizzo dell\u2019account Google'} />
           <select aria-label="Ruolo" className="input input--short" value={newRole} onChange={(e) => setNewRole(e.target.value as Role)}>
             <option value="member">Membro</option>
             <option value="collaborator">Collaboratore</option>

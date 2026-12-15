@@ -79,3 +79,9 @@ for (const [w, h] of [
     }
   });
 }
+
+test('build live: la pagina della demo non esiste e non c\'è banner demo', async ({ page }) => {
+  await page.goto('/demo');
+  await expect(page.getByRole('heading', { name: 'Questa pagina non esiste' })).toBeVisible();
+  await expect(page.getByText(/Modalità demo/i)).toHaveCount(0);
+});

@@ -21,6 +21,11 @@ const noneBackend: Backend = new Proxy({ kind: 'none' } as Backend, {
 let instance: Promise<Backend> | null = null;
 export function getBackend(): Promise<Backend> {
   instance ??= (async () => {
+    // __DEMO__ è sostituito con true/false al build: nel build live questo ramo e demo.ts spariscono dal bundle.
+    if (__DEMO__) {
+      const { createDemoBackend } = await import('./demo');
+      return createDemoBackend();
+    }
     // Confronto letterale: nel build di produzione il ramo viene eliminato e memory.ts non entra nel bundle.
     if (import.meta.env.VITE_E2E_MEMORY_BACKEND === 'true') {
       const { createMemoryBackend } = await import('./memory');

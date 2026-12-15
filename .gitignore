@@ -22,6 +22,7 @@ private/
 .env.*
 !.env.example
 !.env.e2e
+!.env.demo
 *.pem
 *.key
 supabase/.temp/
@@ -34,6 +35,7 @@ supabase/.branches/
 .vscode/*
 !.vscode/extensions.json
 dist-e2e
+dist-demo
 test-results/
 print/*.html
 plates-preview.png

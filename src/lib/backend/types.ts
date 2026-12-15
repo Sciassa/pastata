@@ -78,7 +78,9 @@ export class BackendError extends Error {
 }
 
 export interface Backend {
-  readonly kind: 'supabase' | 'memory' | 'none';
+  readonly kind: 'supabase' | 'memory' | 'none' | 'demo';
+  /** Solo nel build demo: persone di prova, esportazione, importazione, azzeramento. */
+  readonly demo?: import('./demo').DemoControls;
   getUser(): Promise<SessionUser | null>;
   onAuthChange(cb: (user: SessionUser | null) => void): () => void;
   signInWithGoogle(next: string): Promise<void>;

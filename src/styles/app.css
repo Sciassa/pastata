@@ -3476,3 +3476,124 @@ a.timeline__what:hover {
     padding: var(--s-4);
   }
 }
+
+/* ---------- Demo ---------- */
+.demo-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 10px;
+  padding: 6px var(--margin);
+  padding-top: max(6px, env(safe-area-inset-top));
+  background: var(--c-pasta);
+  color: #161616;
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  text-align: center;
+}
+.demo-banner strong {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 800;
+}
+.demo-banner__link {
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+}
+.demo-page .prose {
+  max-width: 40rem;
+}
+.demo-block {
+  margin-top: var(--s-6);
+  display: grid;
+  gap: var(--s-3);
+  justify-items: start;
+}
+.persona-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: var(--s-2);
+  width: 100%;
+}
+.persona {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--s-2) var(--s-3);
+  align-items: center;
+  background: var(--c-surface);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-lg);
+  padding: var(--s-3);
+}
+.persona.is-on {
+  border-color: var(--c-red);
+  box-shadow: inset 0 0 0 1px var(--c-red);
+}
+.persona__mascot {
+  width: 64px;
+  height: auto;
+}
+.persona__mascot--icon {
+  display: grid;
+  place-items: center;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--c-well);
+  color: var(--c-ink-2);
+}
+.persona__name {
+  margin: 0;
+  font-weight: 800;
+  font-style: italic;
+  font-size: 1.125rem;
+}
+.persona__text p + p {
+  margin-top: 2px;
+}
+.persona > .btn,
+.persona__now {
+  grid-column: 1 / -1;
+  justify-self: stretch;
+}
+.persona__now {
+  text-align: center;
+  font-weight: 700;
+  color: var(--c-red);
+  padding: var(--s-1);
+}
+.demo-actions {
+  display: grid;
+  gap: var(--s-3);
+  width: 100%;
+}
+.demo-actions .callout {
+  justify-items: start;
+  align-content: start;
+}
+.confirm {
+  border-left: 4px solid var(--c-red);
+  padding-left: var(--s-2);
+}
+@media (min-width: 720px) {
+  .persona {
+    grid-template-columns: auto 1fr auto;
+  }
+  .persona > .btn,
+  .persona__now {
+    grid-column: auto;
+    justify-self: end;
+  }
+}
+@media (min-width: 1024px) {
+  .demo-actions {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

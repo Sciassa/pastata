@@ -6,9 +6,16 @@ import { EmptyState, ErrorState, Loading } from './States';
 
 /** Login reale con Google (Supabase Auth). Nessun login simulato in produzione. */
 export function SignInButton({ next, className = 'btn btn--ink' }: { next?: string; className?: string }) {
-  const { signIn } = useAuth();
+  const { signIn, backend } = useAuth();
   const toast = useToast();
   const loc = useLocation();
+  // Demo: nessun login Google, nemmeno finto. Si sceglie una persona di prova, dichiarata come tale.
+  if (__DEMO__ && backend?.kind === 'demo')
+    return (
+      <Link to={`/demo?next=${encodeURIComponent(next ?? loc.pathname + loc.search)}`} className={className}>
+        Entra nella versione demo
+      </Link>
+    );
   return (
     <button
       type="button"

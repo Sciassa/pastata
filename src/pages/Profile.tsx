@@ -91,6 +91,11 @@ function Account() {
               </button>
             </form>
           )}
+          {__DEMO__ && (
+            <p className="t-small t-muted">
+              Persona di prova della demo. <Link to="/demo">Cambia persona o gestisci i dati</Link>
+            </p>
+          )}
           {role && role !== 'member' && (
             <p>
               <Link to="/admin" className="btn btn--ink">
