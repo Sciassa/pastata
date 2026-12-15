@@ -116,7 +116,7 @@ const ALLERGEN_RULES: Array<[RegExp, (typeof ALLERGENS)[number]]> = [
     /\b(?:parmigiano|pecorino|grana|mozzarella|burrata|ricotta|stracciatella|provola|scamorza|fontina|gorgonzola|taleggio|feta|mascarpone|formaggio(?! (?:vegetale|vegano|di anacardi))|cheddar|burro(?! (?:di arachidi|di cacao|vegetale|di anacardi|di mandorle))|panna(?! (?:vegetale|di soia|di avena|di cocco))|latte(?! (?:di cocco|di soia|di avena|di mandorl|di riso|vegetale))|yogurt(?! (?:di soia|vegetale|di cocco))|stracchino|caciocavallo|halloumi|robiola|ghee)/,
     'latte',
   ],
-  [/\b(?:uov|tuorl|tagliatelle|pappardelle|fettuccine|maionese)/, 'uova'],
+  [/\b(?:uov|tuorl|(?:tagliatelle|pappardelle|fettuccine)(?! di semola)|maionese)/, 'uova'],
   [
     /\b(?:acciug|tonno|salmone|sgombro|sarde|bottarga|baccala|pesce|colatura|fish sauce|salsa di pesce|katsuobushi|dashi)/,
     'pesce',
@@ -158,6 +158,15 @@ interface ReviewPatch {
   category?: Raw['category'];
   visual?: Raw['visual'];
   adapted_append?: string;
+  pasta_shape?: Raw['pasta_shape'];
+  pasta_alternatives?: Raw['pasta_alternatives'];
+  /** Nuova evidenza della fonte (sostituisce la precedente, che resta nel log di build). */
+  source_evidence?: string;
+  /** Fonte alternativa consultabile: la precedente resta tracciata nell'evidenza. */
+  source_url?: string;
+  source_publication?: string;
+  source_author?: string;
+  source_verified_at?: string;
 }
 
 function applyReview(raw: Raw, patch: ReviewPatch | undefined, issues: Issue[]): Raw {
@@ -183,8 +192,22 @@ function applyReview(raw: Raw, patch: ReviewPatch | undefined, issues: Issue[]):
   const simple = [
     'title_it', 'description_it', 'steps', 'prep_min', 'cook_min', 'total_min', 'active_min', 'complexity_rating',
     'complexity_why', 'substitutions', 'mistakes', 'food_safety', 'equipment', 'pairing', 'tags', 'category', 'visual',
+    'pasta_shape', 'pasta_alternatives',
   ] as const;
   for (const k of simple) if (patch[k] !== undefined) (r as Record<string, unknown>)[k] = patch[k];
+  if (patch.source_url && patch.source_url !== r.source.url) {
+    const prev = r.source.url;
+    r.source.url = patch.source_url;
+    r.source.domain = new URL(patch.source_url).hostname.replace(/^www\./, '');
+    r.source.evidence = `${r.source.evidence} [Fonte precedente: ${prev}]`;
+  }
+  if (patch.source_publication) r.source.publication = patch.source_publication;
+  if (patch.source_author) r.source.author = patch.source_author;
+  if (patch.source_evidence) {
+    const prevNote = r.source.evidence.match(/\[Fonte precedente: [^\]]+\]/)?.[0];
+    r.source.evidence = patch.source_evidence.trim() + (prevNote ? ' ' + prevNote : '');
+  }
+  if (patch.source_verified_at) r.source.verified_at = patch.source_verified_at;
   if (patch.adapted_append) r.adapted = `${r.adapted.trim()} ${patch.adapted_append.trim()}`.trim();
   const changed = Object.keys(patch).filter((k) => k !== 'note');
   if (changed.length) fix(`${changed.join(', ')}${patch.note ? ' — ' + patch.note : ''}`);
