@@ -1,0 +1,65 @@
+# Pubblica la VERSIONE DEMO su GitHub Pages (https://<utente>.github.io/pastata/).
+# - Parte solo da push sul branch restyle-demo (o a mano): nessun altro branch viene pubblicato.
+# - Nessun segreto, nessun token personale: usa solo il GITHUB_TOKEN con i permessi minimi qui sotto.
+# - Il build demo si ferma se trova variabili Supabase; check-build blocca foto, segreti e codice Supabase.
+# - La versione live (Supabase) NON si pubblica da qui.
+name: Demo su GitHub Pages
+
+on:
+  push:
+    branches: [restyle-demo]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-demo
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Controlli di base
+        run: |
+          npm run catalog:check
+          npx tsc -b
+          npx vitest run
+      - name: Build demo (con controllo di foto, segreti e Supabase)
+        run: npm run build:demo
+        env:
+          # vuote apposta: se qualcuno le aggiungesse al repository, il build demo si fermerebbe
+          VITE_SUPABASE_URL: ''
+          VITE_SUPABASE_PUBLISHABLE_KEY: ''
+      - name: Nessun file privato nel repository pubblicato
+        run: |
+          if git ls-files | grep -iE '(^|/)private/|\.(jpe?g|heic)$|whatsapp'; then
+            echo "File privati o foto JPEG tracciati in git: pubblicazione fermata." && exit 1
+          fi
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist-demo
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
