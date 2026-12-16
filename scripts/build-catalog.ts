@@ -491,6 +491,9 @@ function build(): void {
   const initial = new Set(plan.initial_candidates);
   const archivedOut: Array<{ raw: Raw; rec: Omit<Recipe, 'id' | 'slug' | 'number'>; id: string }> = [];
   const auditLog: Record<string, { status: string; decision: string; hash: string; outcome: string }> = {};
+  // Approvazioni dell'owner portate nel repository dalla pubblicazione mensile (scripts/catalog/publish-approved.mts).
+  const approvals = readJson<Record<string, { hash: string; approvedAt: string; revoked?: string }>>(join(DATA, 'catalog-approvals.json'), {});
+  const queueOut: Array<Record<string, unknown>> = [];
   // --dry --review <file>: prova un file di patch aggiuntivo senza scrivere nulla (per revisioni a blocchi).
   const extraIdx = process.argv.indexOf('--review');
   if (extraIdx > 0) Object.assign(review, readJson<Record<string, ReviewPatch>>(process.argv[extraIdx + 1]!, {}));
@@ -515,10 +518,34 @@ function build(): void {
       if (cidRaw) seen.add(cidRaw);
       const audit = cidRaw ? audits.get(cidRaw) : undefined;
       if (staged) {
-        const ok = audit && PUBLISHABLE_NEW.has(audit.status) && audit.decision === 'publish';
-        if (cidRaw && audit) auditLog[cidRaw] = { status: audit.status, decision: audit.decision, hash: audit.hash, outcome: ok ? 'pubblicata' : 'non pubblicata' };
-        if (!ok) continue; // candidata M06 senza audit superato: resta in staging, non è un "escluso"
-        if (!initial.has(cidRaw!) && !audit.reason)
+        const appr = cidRaw ? approvals[cidRaw] : undefined;
+        const ownerApproved = Boolean(audit && appr && !appr.revoked && appr.hash === audit.hash && audit.status === 'verified' && audit.decision !== 'reject');
+        const ok = Boolean(audit && PUBLISHABLE_NEW.has(audit.status) && (audit.decision === 'publish' || ownerApproved));
+        if (cidRaw && audit)
+          auditLog[cidRaw] = { status: audit.status, decision: audit.decision, hash: audit.hash, outcome: ok ? (ownerApproved ? 'pubblicata (approvata dall\'owner)' : 'pubblicata') : 'non pubblicata' };
+        if (!ok) {
+          // Candidata non attiva: va nella coda dell'owner (riserve verificate approvabili, le altre in attesa di audit).
+          const it = item as Raw;
+          if (audit?.decision !== 'reject')
+            queueOut.push({
+              id: cidRaw,
+              title: it.title_it,
+              description: it.description_it,
+              url: it.source?.url,
+              domain: it.source?.domain,
+              author: it.source?.author,
+              cuisine: it.cuisine,
+              shape: it.pasta_shape,
+              servings: (audit?.patch as { servings?: number } | undefined)?.servings ?? it.servings,
+              totalMin: (audit?.patch as { total_min?: number } | undefined)?.total_min ?? it.total_min,
+              ingredients: (((audit?.patch as { ingredients?: Raw['ingredients'] } | undefined)?.ingredients ?? it.ingredients) || []).map((i) => i.name).slice(0, 14),
+              role: initial.has(cidRaw!) ? 'iniziale' : 'riserva',
+              audit: audit ? { status: audit.status, decision: audit.decision, hash: audit.hash, findings: audit.findings.slice(0, 6), reason: audit.reason ?? null } : null,
+              approvable: Boolean(audit && audit.status === 'verified'),
+            });
+          continue;
+        }
+        if (!initial.has(cidRaw!) && !audit!.reason && !ownerApproved)
           throw new Error(`${cidRaw}: riserva promossa senza motivazione (campo reason dell'audit)`);
       }
       candidates++;
@@ -655,6 +682,11 @@ function build(): void {
     if (from && to && recipes.some((r) => r.id === to)) aliases[from] = to;
   }
   writeFileSync(join(DATA, 'aliases.json'), JSON.stringify(aliases, null, 1) + '\n');
+  // Coda dell'owner: candidate non attive con esito dell'audit e impronta da approvare (nessun testo integrale).
+  writeFileSync(
+    join(DATA, 'queue', 'candidates.json'),
+    JSON.stringify({ note: 'Candidate non pubblicate. Approvabili solo se verificate; l\'approvazione vale per l\'impronta indicata.', maxActive: plan.max_active_count, active, items: queueOut }, null, 1) + '\n',
+  );
   // Costi in euro: solo per la redazione, mai importati dall'app.
   writeFileSync(
     join(DATA, 'cost-report.json'),

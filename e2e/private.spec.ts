@@ -65,14 +65,39 @@ test('hall of fame: vuota senza dati, niente numeri inventati', async ({ page })
 test('pannello: un membro non ha accesso', async ({ page }) => {
   await fresh(page, '/admin');
   await loginAs(page, 'membro@example.com', 'member');
-  await expect(page.getByText('Il pannello è per proprietario e collaboratori')).toBeVisible();
+  await expect(page.getByText('Il pannello è della proprietaria')).toBeVisible();
 });
 
-test('pannello: il collaboratore modifica ricette ma non vede gli accessi', async ({ page }) => {
+// M07: il collaboratore non modifica più il catalogo (anche le RLS lo impediscono): propone, la proprietaria decide.
+test('pannello: il collaboratore non modifica il catalogo, propone una ricetta', async ({ page }) => {
   await fresh(page, '/admin');
-  await loginAs(page, 'collab@example.com', 'collaborator');
-  await expect(page.getByRole('tab', { name: 'Ricette' })).toBeVisible();
-  await expect(page.getByRole('tab', { name: 'Accessi' })).toHaveCount(0);
+  await loginAs(page, 'collab@example.com', 'collaborator', 'Collab');
+  await expect(page.getByText('Il pannello è della proprietaria')).toBeVisible();
+  await expect(page.getByRole('tab', { name: 'Ricette' })).toHaveCount(0);
+  await page.goto('/admin/ricette/nuova');
+  await expect(page.getByText('Il catalogo lo modifica la proprietaria')).toBeVisible();
+
+  await page.goto('/profilo');
+  await page.getByLabel('Nome della ricetta').fill('Pasta vista su un reel');
+  await page.getByLabel('Link (facoltativo)').fill('javascript:alert(1)');
+  await expect(page.getByRole('button', { name: 'Invia la proposta' })).toBeDisabled();
+  await page.getByLabel('Link (facoltativo)').fill('https://example.com/pasta-reel');
+  await page.getByRole('button', { name: 'Invia la proposta' }).click();
+  await expect(page.getByText('Pasta vista su un reel — inviata')).toBeVisible();
+
+  await loginAs(page, 'owner@example.com', 'owner', 'Owner');
+  await page.goto('/admin?tab=proposte');
+  await expect(page.getByRole('heading', { name: 'Pasta vista su un reel' })).toBeVisible();
+  await page.getByLabel('Esito').selectOption('rejected');
+  await expect(page.getByLabel('Esito')).toHaveValue('rejected');
+});
+
+test('pannello: la proprietaria vede la coda delle candidate con le novità dai siti', async ({ page }) => {
+  await fresh(page, '/admin?tab=coda');
+  await loginAs(page, 'owner@example.com', 'owner', 'Owner');
+  await expect(page.getByText(/In catalogo \d+ ricette, massimo 215/)).toBeVisible();
+  await page.getByRole('radio', { name: 'Novità dai siti' }).click();
+  await expect(page.getByRole('link', { name: 'Aggiungi a mano' }).first()).toBeVisible();
 });
 
 test('pannello: il proprietario archivia una ricetta, invita, esporta', async ({ page }) => {

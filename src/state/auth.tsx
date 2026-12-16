@@ -12,7 +12,7 @@ interface AuthValue {
   signIn: (next?: string) => Promise<void>;
   signOut: () => Promise<void>;
   refreshRole: () => Promise<void>;
-  can: (what: 'diary' | 'editRecipes' | 'deleteRecipes' | 'manageAccess' | 'settings') => boolean;
+  can: (what: 'diary' | 'editDiary' | 'propose' | 'editRecipes' | 'deleteRecipes' | 'manageAccess' | 'settings') => boolean;
 }
 
 const Ctx = createContext<AuthValue | null>(null);
@@ -98,8 +98,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       refreshRole,
       can: (what) => {
         if (!role) return false;
-        if (what === 'diary') return true;
-        if (what === 'editRecipes') return role === 'collaborator' || role === 'owner';
+        if (what === 'diary' || what === 'propose') return true;
+        // Il collaboratore corregge il diario di tutti; il catalogo ufficiale è solo dell'owner (M07, anche nelle RLS).
+        if (what === 'editDiary') return role === 'collaborator' || role === 'owner';
         return role === 'owner';
       },
     }),

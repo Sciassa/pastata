@@ -122,16 +122,50 @@ select pg_temp.expect_fail($q$ select public.claim_invite() $q$, 'anon: claim_in
 select pg_temp.expect_rows($q$ select * from public.site_settings where key in ('story', 'dedication') $q$, 0, 'anon: storia e dedica invisibili');
 reset role;
 
--- 6. Collaboratore: modifica ricette, non elimina (tombstone riservato all'owner), non gestisce accessi
+-- 6. Collaboratore: corregge il diario, ma il catalogo ufficiale è solo dell'owner (M07: prima poteva modificarlo)
 select pg_temp.as_user('00000000-0000-0000-0000-00000000000d', 'collab@example.com');
 select pg_temp.expect_rows($q$ select 1 where public.claim_invite() = 'collaborator' $q$, 1, 'collab: diventa collaborator');
-insert into public.recipes (id, origin, status, data, updated_by) values ('override-1', 'catalog', 'active', '{"title":"y"}', auth.uid());
+select pg_temp.expect_fail($q$ insert into public.recipes (id, origin, status, data, updated_by) values ('override-1', 'catalog', 'active', '{"title":"y"}', auth.uid()) $q$, 'collab: non modifica il catalogo ufficiale (M07)');
+select pg_temp.expect_rows($q$ update public.recipes set data = '{"title":"z"}', updated_by = auth.uid() where id = 'ricetta-nuova' returning 1 $q$, 0, 'collab: non riscrive una ricetta esistente (M07)');
 select pg_temp.expect_fail($q$ insert into public.recipes (id, origin, status, updated_by) values ('del-1', 'catalog', 'deleted', auth.uid()) $q$, 'collab: tombstone riservato all''owner');
 select pg_temp.expect_fail($q$ insert into public.recipes (id, origin, status, data, updated_by) values ('spoof', 'custom', 'active', '{}', '00000000-0000-0000-0000-00000000000a') $q$, 'collab: non firma a nome di altri');
 select pg_temp.expect_rows($q$ update public.diary_entries set notes = 'corretto' where number = 2 returning 1 $q$, 1, 'collab: corregge voci del diario');
 select pg_temp.expect_rows($q$ delete from public.members where user_id <> auth.uid() returning 1 $q$, 0, 'collab: non rimuove membri');
 select pg_temp.expect_fail($q$ update public.diary_entries set created_by = auth.uid() where number = 2 $q$, 'collab: non si appropria di una voce altrui');
 select pg_temp.expect_fail($q$ insert into public.site_settings (key, value) values ('story', '{}') on conflict (key) do update set value = excluded.value $q$, 'collab: storia riservata all''owner');
+reset role;
+
+-- 6b. Proposte di ricette (M07): i membri propongono, solo l'owner decide; nessuno vede le proposte altrui
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000d', 'collab@example.com');
+select pg_temp.expect_rows($q$ insert into public.recipe_proposals (title, source_url, note) values ('Pasta di collab', 'https://example.com/r', 'da provare') returning 1 $q$, 1, 'collab: propone una ricetta');
+select pg_temp.expect_fail($q$ insert into public.recipe_proposals (title, status) values ('Già approvata', 'accepted') $q$, 'collab: non si auto-approva la proposta');
+select pg_temp.expect_fail($q$ insert into public.recipe_proposals (title, created_by) values ('A nome di altri', '00000000-0000-0000-0000-00000000000a') $q$, 'collab: non propone a nome di altri');
+select pg_temp.expect_rows($q$ update public.recipe_proposals set status = 'accepted' returning 1 $q$, 0, 'collab: non cambia l''esito');
+select pg_temp.expect_fail($q$ insert into public.recipe_proposals (title, source_url) values ('Link strano', 'javascript:alert(1)') $q$, 'collab: link solo https');
+reset role;
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000b', 'pietro@example.com');
+select pg_temp.expect_rows($q$ insert into public.recipe_proposals (title) values ('Pasta di Pietro') returning 1 $q$, 1, 'pietro (member): propone una ricetta');
+select pg_temp.expect_rows($q$ select * from public.recipe_proposals $q$, 1, 'pietro: vede solo la propria proposta');
+select pg_temp.expect_rows($q$ delete from public.recipe_proposals where title = 'Pasta di collab' returning 1 $q$, 0, 'pietro: non cancella proposte altrui');
+select pg_temp.expect_fail($q$ insert into public.catalog_decisions (candidate_id, hash, decision) values ('M4-EXT-025', 'abcd1234', 'approve') $q$, 'pietro: non approva candidate del catalogo');
+reset role;
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000c', 'estraneo@example.com');
+select pg_temp.expect_fail($q$ insert into public.recipe_proposals (title) values ('Spam') $q$, 'estraneo: non propone');
+select pg_temp.expect_rows($q$ select * from public.recipe_proposals $q$, 0, 'estraneo: proposte invisibili');
+reset role;
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000a', 'seppia@example.com');
+select pg_temp.expect_rows($q$ select * from public.recipe_proposals $q$, 2, 'seppia (owner): vede tutte le proposte');
+select pg_temp.expect_rows($q$ update public.recipe_proposals set status = 'rejected', owner_note = 'già in catalogo', reviewed_by = auth.uid(), reviewed_at = now() where title = 'Pasta di Pietro' returning 1 $q$, 1, 'seppia: decide una proposta');
+select pg_temp.expect_fail($q$ update public.recipe_proposals set title = 'Riscritta' where title = 'Pasta di collab' $q$, 'seppia: non riscrive il testo di chi propone');
+select pg_temp.expect_rows($q$ insert into public.catalog_decisions (candidate_id, hash, decision) values ('M4-EXT-025', 'abcd1234', 'approve') returning 1 $q$, 1, 'seppia: approva una candidata a un''impronta precisa');
+select pg_temp.expect_fail($q$ insert into public.catalog_decisions (candidate_id, hash, decision, decided_by) values ('M4-EXT-026', 'abcd1234', 'approve', '00000000-0000-0000-0000-00000000000d') $q$, 'seppia: non firma a nome di altri');
+select pg_temp.expect_rows($q$ insert into public.recipes (id, origin, status, data, updated_by) values ('override-2', 'catalog', 'archived', null, auth.uid()) returning 1 $q$, 1, 'seppia: archivia una ricetta del catalogo');
+reset role;
+select pg_temp.as_anon();
+select pg_temp.expect_rows($q$ select candidate_id, hash, decision, decided_at from public.catalog_decisions $q$, 1, 'anon (CI): legge le decisioni pubblicabili');
+select pg_temp.expect_fail($q$ select decided_by from public.catalog_decisions $q$, 'anon: non vede chi ha deciso');
+select pg_temp.expect_fail($q$ insert into public.catalog_decisions (candidate_id, hash, decision) values ('X', 'abcd', 'approve') $q$, 'anon: non approva');
+select pg_temp.expect_fail($q$ select * from public.recipe_proposals $q$, 'anon: proposte inaccessibili');
 reset role;
 
 -- 7. Seppia rimuove Pietro: Pietro perde subito l'accesso
@@ -153,6 +187,7 @@ select pg_temp.expect_rows($q$ select 1 from t_before where entries > 0 $q$, 1, 
 delete from auth.users where id = '00000000-0000-0000-0000-00000000000b';
 select pg_temp.expect_rows($q$ select 1 from public.diary_entries e, t_before t where e.created_by is null having count(*) = max(t.entries) $q$, 1, 'account cancellato: le sue voci restano, senza autore');
 select pg_temp.expect_rows($q$ select 1 from public.diary_ratings r, t_before t where r.created_by is null having count(*) = max(t.ratings) $q$, 1, 'account cancellato: i suoi voti restano, senza autore');
+select pg_temp.expect_rows($q$ select 1 from public.recipe_proposals where title = 'Pasta di Pietro' and created_by is null $q$, 1, 'account cancellato: la sua proposta resta, senza autore');
 
 rollback;
 \echo 'TUTTI I TEST RLS SUPERATI'

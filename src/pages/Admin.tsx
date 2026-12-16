@@ -13,8 +13,9 @@ import { Confirm } from '@/components/Sheet';
 import { EmptyState, ErrorState, Loading } from '@/components/States';
 import { pad3 } from '@/components/Brand';
 import { usePageTitle } from '@/lib/usePageTitle';
+import { ProposalsTab, QueueTab } from './admin/Queue';
 
-type Tab = 'ricette' | 'contenuti' | 'accessi' | 'dati';
+type Tab = 'ricette' | 'coda' | 'proposte' | 'contenuti' | 'accessi' | 'dati';
 
 export default function Admin() {
   usePageTitle('Pannello', { noindex: true });
@@ -34,12 +35,23 @@ function Panel() {
   const { can, role } = useAuth();
   const [params, setParams] = useSearchParams();
   const owner = can('settings');
-  const tabs: Array<[Tab, string]> = [['ricette', 'Ricette'], ...(owner ? ([['contenuti', 'Contenuti'], ['accessi', 'Accessi'], ['dati', 'Dati e backup']] as Array<[Tab, string]>) : [])];
+  const tabs: Array<[Tab, string]> = [
+    ['ricette', 'Ricette'],
+    ['coda', 'Candidate'],
+    ['proposte', 'Proposte'],
+    ['contenuti', 'Contenuti'],
+    ['accessi', 'Accessi'],
+    ['dati', 'Dati e backup'],
+  ];
   const tab = (tabs.find(([k]) => k === params.get('tab'))?.[0] ?? 'ricette') as Tab;
-  if (!can('editRecipes'))
+  // M07: il pannello (catalogo, coda, accessi) è solo della proprietaria; gli altri propongono dal profilo.
+  if (!owner)
     return (
-      <EmptyState title="Il pannello è per proprietario e collaboratori" pose="scimmia">
-        <p>Il tuo ruolo è {role ? ROLE_LABELS[role].toLowerCase() : 'nessuno'}: puoi usare diario e raccolte.</p>
+      <EmptyState title="Il pannello è della proprietaria" pose="scimmia">
+        <p>
+          Il tuo ruolo è {role ? ROLE_LABELS[role].toLowerCase() : 'nessuno'}: puoi usare diario e raccolte, e{' '}
+          <Link to="/profilo#proponi">proporre una ricetta</Link>.
+        </p>
       </EmptyState>
     );
   return (
@@ -54,6 +66,8 @@ function Panel() {
       </div>
       <div role="tabpanel" id={`panel-${tab}`} aria-labelledby={`tab-${tab}`} className="tabpanel">
         {tab === 'ricette' && <RecipesTab />}
+        {tab === 'coda' && <QueueTab />}
+        {tab === 'proposte' && <ProposalsTab />}
         {tab === 'contenuti' && owner && <ContentTab />}
         {tab === 'accessi' && owner && <AccessTab />}
         {tab === 'dati' && owner && <DataTab />}
@@ -331,7 +345,7 @@ function AccessTab() {
             </li>
           ))}
         </ul>
-        <p className="t-small t-faint">Membro: diario e raccolte. Collaboratore: anche modifica delle ricette. Proprietario: tutto, compresi accessi e dati.</p>
+        <p className="t-small t-faint">Membro: diario, raccolte e proposte di ricette. Collaboratore: anche correzione delle voci del diario di tutti. Proprietario: catalogo, candidate, accessi e dati.</p>
       </section>
 
       <section className="form">

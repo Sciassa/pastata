@@ -339,5 +339,59 @@ export function createSupabaseBackend(): Backend {
       const { error } = await sb.from('invites').delete().eq('email', email);
       if (error) fail(error);
     },
+
+    async listProposals() {
+      const sb = await getClient();
+      const { data, error } = await sb
+        .from('recipe_proposals')
+        .select('id,created_at,created_by,title,source_url,note,status,owner_note')
+        .order('created_at', { ascending: false })
+        .limit(500);
+      if (error) fail(error);
+      return (data ?? []).map((p) => ({
+        id: p.id,
+        createdAt: p.created_at,
+        createdBy: p.created_by,
+        title: p.title,
+        sourceUrl: p.source_url,
+        note: p.note,
+        status: p.status,
+        ownerNote: p.owner_note,
+      }));
+    },
+    async submitProposal(p) {
+      const sb = await getClient();
+      const { data: u } = await sb.auth.getUser();
+      const { error } = await sb.from('recipe_proposals').insert({ title: p.title, source_url: p.sourceUrl, note: p.note, created_by: u.user?.id });
+      if (error) fail(error);
+    },
+    async reviewProposal(id, status, ownerNote) {
+      const sb = await getClient();
+      const { data: u } = await sb.auth.getUser();
+      const { error } = await sb
+        .from('recipe_proposals')
+        .update({ status, owner_note: ownerNote, reviewed_by: u.user?.id, reviewed_at: new Date().toISOString() })
+        .eq('id', id);
+      if (error) fail(error);
+    },
+    async deleteProposal(id) {
+      const sb = await getClient();
+      const { error } = await sb.from('recipe_proposals').delete().eq('id', id);
+      if (error) fail(error);
+    },
+    async listCatalogDecisions() {
+      const sb = await getClient();
+      const { data, error } = await sb.from('catalog_decisions').select('candidate_id,hash,decision,decided_at,note').order('decided_at');
+      if (error) fail(error);
+      return (data ?? []).map((d) => ({ candidateId: d.candidate_id, hash: d.hash, decision: d.decision, decidedAt: d.decided_at, note: d.note }));
+    },
+    async decideCandidate(candidateId, hash, decision, note) {
+      const sb = await getClient();
+      const { data: u } = await sb.auth.getUser();
+      const { error } = await sb
+        .from('catalog_decisions')
+        .upsert({ candidate_id: candidateId, hash, decision, note, decided_by: u.user?.id, decided_at: new Date().toISOString() });
+      if (error) fail(error);
+    },
   };
 }

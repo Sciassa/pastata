@@ -3745,3 +3745,57 @@ a.timeline__what:hover {
   text-decoration: underline;
   text-underline-offset: 2px;
 }
+
+/* Pannello: coda del catalogo e proposte (M07). */
+.btn--sm {
+  min-height: 36px;
+  padding: 0 var(--s-3);
+  font-size: var(--t-small);
+}
+@media (pointer: coarse) {
+  .btn--sm {
+    min-height: var(--tap);
+  }
+}
+.queue-list {
+  display: grid;
+  gap: var(--s-3);
+  margin-top: var(--s-4);
+}
+.queue-card {
+  display: grid;
+  gap: var(--s-2);
+  padding: var(--s-4);
+  border: 1.5px solid var(--c-line);
+  border-radius: var(--r-md);
+  background: var(--c-surface);
+}
+.queue-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-2);
+}
+.queue-card__notes {
+  padding-left: 1.1rem;
+  list-style: disc;
+}
+.queue-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+}
+.queue-card__hash {
+  margin-left: auto;
+  font-size: 0.75rem;
+}
+.queue-row {
+  flex-wrap: wrap;
+}
+.proposals-mine {
+  margin-top: var(--s-3);
+  padding-left: 1.1rem;
+  list-style: disc;
+}

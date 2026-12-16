@@ -64,6 +64,28 @@ export interface Invite {
   acceptedAt: string | null;
 }
 
+/** Proposta di ricetta di un membro (M07): staging, decide solo l'owner. */
+export interface Proposal {
+  id: string;
+  createdAt: string;
+  createdBy: string | null;
+  title: string;
+  sourceUrl: string | null;
+  note: string | null;
+  status: 'pending' | 'reviewing' | 'accepted' | 'rejected';
+  ownerNote: string | null;
+}
+export type ProposalInput = Pick<Proposal, 'title' | 'sourceUrl' | 'note'>;
+
+/** Decisione dell'owner su una candidata della coda, legata all'impronta esatta dei suoi dati. */
+export interface CatalogDecision {
+  candidateId: string;
+  hash: string;
+  decision: 'approve' | 'reject';
+  decidedAt: string;
+  note: string | null;
+}
+
 export type SettingKey = 'dedication' | 'categories' | 'featured' | 'profile' | 'story';
 /** Impostazioni leggibili solo dai membri (come in RLS: settings_public_read). */
 export const PRIVATE_SETTINGS: readonly SettingKey[] = ['dedication', 'story'];
@@ -113,4 +135,12 @@ export interface Backend {
   listInvites(): Promise<Invite[]>;
   createInvite(email: string, role: Role): Promise<void>;
   deleteInvite(email: string): Promise<void>;
+
+  /** M07: proposte (i membri propongono, l'owner decide) e decisioni sulle candidate del catalogo. */
+  listProposals(): Promise<Proposal[]>;
+  submitProposal(p: ProposalInput): Promise<void>;
+  reviewProposal(id: string, status: Proposal['status'], ownerNote: string | null): Promise<void>;
+  deleteProposal(id: string): Promise<void>;
+  listCatalogDecisions(): Promise<CatalogDecision[]>;
+  decideCandidate(candidateId: string, hash: string, decision: CatalogDecision['decision'], note: string | null): Promise<void>;
 }

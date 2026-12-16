@@ -1,0 +1,74 @@
+# Catalogo vivo — pubblicazione mensile delle sole ricette approvate dall'owner nell'app.
+# - Il primo giorno del mese alle 05:43 UTC; avvio manuale con lo stesso controllo (Run workflow).
+# - Legge le approvazioni con la chiave PUBBLICA di Supabase (variabili del repository SUPABASE_URL e
+#   SUPABASE_ANON_KEY, non segreti): le RLS mostrano all'anonimo solo id, impronta, esito e data, e solo l'owner può
+#   approvare. Se le variabili mancano: nessuna operazione.
+# - Pubblica una candidata solo se audit "verified" e impronta approvata = impronta attuale. Zero approvazioni: no-op.
+# - Prima del commit: rigenera il catalogo e passa controlli, typecheck, test e build. Se qualcosa fallisce non
+#   pubblica nulla e resta l'ultimo catalogo valido.
+# - Rollback: Run workflow con "rollback" = id della pubblicazione (data/releases.json). Le ricette tornano fuori dal
+#   catalogo attivo ma restano risolvibili da diario e preferiti.
+name: 'Catalogo: pubblicazione mensile'
+
+on:
+  schedule:
+    - cron: '43 5 1 * *'
+  workflow_dispatch:
+    inputs:
+      rollback:
+        description: 'Id della pubblicazione da ritirare (vuoto = pubblicazione normale)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: catalog-queue
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - id: select
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}
+          ROLLBACK: ${{ github.event.inputs.rollback }}
+        run: |
+          if [ -n "$ROLLBACK" ]; then npx tsx scripts/catalog/publish-approved.mts --rollback "$ROLLBACK"
+          else npx tsx scripts/catalog/publish-approved.mts; fi
+      - name: Rigenera e controlla il catalogo
+        if: steps.select.outputs.changed == 'true'
+        run: |
+          npm run catalog:build
+          npm run catalog:check
+          npx tsc -b
+          npx vitest run
+          npm run build:demo
+        env:
+          VITE_SUPABASE_URL: ''
+          VITE_SUPABASE_PUBLISHABLE_KEY: ''
+      - name: Commit atomico della pubblicazione
+        if: steps.select.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          git commit -m "catalogo: pubblicazione ${{ steps.select.outputs.release || github.event.inputs.rollback }}"
+          git push
+      - name: Aggiorna la demo (un push del bot non avvia da solo gli altri workflow)
+        if: steps.select.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy-demo.yml --ref main

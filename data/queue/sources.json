@@ -1,0 +1,12 @@
+[
+ { "name": "GialloZafferano", "feed": "https://www.giallozafferano.it/feed" },
+ { "name": "La Cucina Italiana", "feed": "https://www.lacucinaitaliana.it/feed/rss" },
+ { "name": "Cookist", "feed": "https://www.cookist.it/feed/" },
+ { "name": "Misya", "feed": "https://www.misya.info/feed" },
+ { "name": "Ricette della nonna", "feed": "https://www.ricettedellanonna.net/feed/" },
+ { "name": "RecipeTin Eats", "feed": "https://www.recipetineats.com/feed/" },
+ { "name": "Budget Bytes", "feed": "https://www.budgetbytes.com/feed/" },
+ { "name": "Just One Cookbook", "feed": "https://www.justonecookbook.com/feed/" },
+ { "name": "Hot Thai Kitchen", "feed": "https://hot-thai-kitchen.com/feed/" },
+ { "name": "Spain on a Fork", "feed": "https://spainonafork.com/feed/" }
+]

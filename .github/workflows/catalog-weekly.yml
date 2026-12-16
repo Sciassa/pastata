@@ -1,0 +1,41 @@
+# Catalogo vivo — scoperta settimanale di nuove ricette di pasta dai feed RSS pubblici in data/queue/sources.json.
+# - Ogni lunedì alle 05:17 UTC (06:17 / 07:17 in Italia). Se GitHub ritarda o salta un'esecuzione, la successiva
+#   recupera: la coda si deduplica per URL. Avvio manuale: Actions → "Catalogo: scoperta settimanale" → Run workflow.
+# - NON pubblica ricette: aggiorna solo data/queue/discovered.json (titoli e link da valutare nel pannello dell'owner).
+# - Nessun segreto. Permessi minimi: scrittura dei contenuti solo per il commit della coda.
+name: 'Catalogo: scoperta settimanale'
+
+on:
+  schedule:
+    - cron: '17 5 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: catalog-queue
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - id: discover
+        run: npx tsx scripts/catalog/discover.mts
+      - name: Commit della coda (solo se cambiata)
+        if: steps.discover.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/queue/discovered.json
+          git commit -m "catalogo: nuove candidate da valutare (scoperta settimanale)"
+          git push

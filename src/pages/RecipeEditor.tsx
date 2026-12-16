@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
 import { ArrowLeft, ArrowRight, Plus, Trash2, ChevronUp, ChevronDown } from 'lucide-react';
 import { useCatalog } from '@/state/catalog';
 import { useAuth } from '@/state/auth';
@@ -113,15 +113,29 @@ export default function RecipeEditor() {
 function Gatekeeper({ id }: { id?: string }) {
   const { can } = useAuth();
   const { byId, recipes, archived } = useCatalog();
+  const [params] = useSearchParams();
   if (!can('editRecipes'))
     return (
-      <EmptyState title="Serve il ruolo di collaboratore o proprietario" pose="scimmia">
-        <p>Il proprietario può cambiarti ruolo dal pannello, sezione Accessi.</p>
+      <EmptyState title="Il catalogo lo modifica la proprietaria" pose="scimmia">
+        <p>
+          Hai una ricetta da suggerire? <Link to="/profilo#proponi">Proponila dal profilo</Link>: arriva nel pannello della proprietaria.
+        </p>
       </EmptyState>
     );
   const existing = id ? byId.get(id) : undefined;
   if (id && !existing) return <EmptyState title="Ricetta non trovata" action={<Link to="/admin" className="btn btn--ink">Pannello</Link>} />;
-  return <Wizard key={id ?? 'new'} initial={existing ?? blank(nextNumber([...recipes, ...archived]))} isNew={!existing} />;
+  // ?fonte=… dalla coda del catalogo o da una proposta: precompila solo il link (il resto si scrive a mano).
+  const fonte = params.get('fonte');
+  const fresh = blank(nextNumber([...recipes, ...archived]));
+  if (!existing && fonte && /^https:\/\/\S+$/.test(fonte)) {
+    fresh.source.url = fonte.slice(0, 500);
+    try {
+      fresh.source.domain = new URL(fonte).hostname.replace(/^www\./, '');
+    } catch {
+      /* link non valido: resta vuoto */
+    }
+  }
+  return <Wizard key={id ?? 'new'} initial={existing ?? fresh} isNew={!existing} />;
 }
 
 function Wizard({ initial, isNew }: { initial: Recipe; isNew: boolean }) {
