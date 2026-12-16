@@ -1,5 +1,5 @@
 {
- "version": 26518714,
+ "version": 923333082,
  "generatedAt": "2026-12-16",
  "recipes": [
   {
@@ -498,7 +498,7 @@
     ]
    },
    "editorial": {
-    "adapted": "Dosi e procedimento letti sulla fonte il 16.12.2026 (dosi originali per 4); passaggi riscritti con parole nostre.",
+    "adapted": "Dosi e procedimento letti sulla fonte il 16.12.2026 (quantità della fonte; la fonte non dichiara le porzioni: 4 è una stima di PASTATA?!: 500 g di orecchiette fresche / 125 g = 4 porzioni); passaggi riscritti con parole nostre.",
     "estimated": false,
     "complexityWhy": "Sarde da pulire, mollica da tostare, arancia da pelare a vivo e sugo da coordinare con la pasta: diverse lavorazioni insieme."
    },
@@ -523,6 +523,7 @@
     "status": "verified",
     "reviewedAt": "2026-12-16",
     "sourceServings": 4,
+    "servingsEstimated": true,
     "hash": "00015uydfl"
    }
   },
@@ -3778,7 +3779,7 @@
     ]
    },
    "editorial": {
-    "adapted": "Dosi e procedimento letti sulla fonte il 16.12.2026 (dosi originali per 3); passaggi riscritti con parole nostre.",
+    "adapted": "Dosi e procedimento letti sulla fonte il 16.12.2026 (quantità della fonte; la fonte non dichiara le porzioni: 3 è una stima di PASTATA?!: 250 g di spaghetti / 100 g = 2,5, arrotondato a 3 porzioni); passaggi riscritti con parole nostre.",
     "estimated": false,
     "complexityWhy": "Tre fuochi da coordinare (pasta, friarielli stufati, salsiccia da rendere croccante), con tecniche di base."
    },
@@ -3798,6 +3799,7 @@
     "status": "verified",
     "reviewedAt": "2026-12-16",
     "sourceServings": 3,
+    "servingsEstimated": true,
     "hash": "0000p8bcpv"
    }
   },
@@ -6128,7 +6130,7 @@
     ]
    },
    "editorial": {
-    "adapted": "Dosi e procedimento letti sulla fonte il 16.12.2026 (dosi originali per 3); passaggi riscritti con parole nostre.",
+    "adapted": "Dosi e procedimento letti sulla fonte il 16.12.2026 (quantità della fonte; la fonte non dichiara le porzioni: 3 è una stima di PASTATA?!: 300 g di rigatoni / 100 g = 3 porzioni (prima 4 stimate)); passaggi riscritti con parole nostre.",
     "estimated": false,
     "complexityWhy": "Frittura delle melanzane in due riprese mentre sobbolle il sugo e cuoce la pasta: tre preparazioni da seguire insieme."
    },
@@ -6142,6 +6144,7 @@
     "status": "verified",
     "reviewedAt": "2026-12-16",
     "sourceServings": 3,
+    "servingsEstimated": true,
     "hash": "0000h8p8c5"
    }
   },
@@ -6346,7 +6349,7 @@
     ]
    },
    "editorial": {
-    "adapted": "Dosi e procedimento letti sulla fonte il 16.12.2026 (dosi originali per 2); passaggi riscritti con parole nostre.",
+    "adapted": "Dosi e procedimento letti sulla fonte il 16.12.2026 (quantità della fonte; la fonte non dichiara le porzioni: 2 è una stima di PASTATA?!: 200 g di spaghetti / 100 g = 2 porzioni); passaggi riscritti con parole nostre.",
     "estimated": false,
     "complexityWhy": "Acciughe da sciogliere a fuoco dolce e fettine di topinambur da cuocere piano finché tenere: tecniche di base."
    },
@@ -6366,6 +6369,7 @@
     "status": "verified",
     "reviewedAt": "2026-12-16",
     "sourceServings": 2,
+    "servingsEstimated": true,
     "hash": "0000te95hm"
    }
   },
@@ -10003,7 +10007,7 @@
     ]
    },
    "editorial": {
-    "adapted": "Dosi e procedimento letti sulla fonte il 16.12.2026 (dosi originali per 2); passaggi riscritti con parole nostre.",
+    "adapted": "Dosi e procedimento letti sulla fonte il 16.12.2026 (quantità della fonte; la fonte non dichiara le porzioni: 2 è una stima di PASTATA?!: mezza libbra di pasta (227 g) / 100 g = 2 porzioni); passaggi riscritti con parole nostre.",
     "estimated": false,
     "complexityWhy": "Pangrattato da tostare e acciughe da sciogliere a fuoco basso mentre cuoce la pasta: due operazioni semplici."
    },
@@ -10017,6 +10021,7 @@
     "status": "verified",
     "reviewedAt": "2026-12-16",
     "sourceServings": 2,
+    "servingsEstimated": true,
     "hash": "0001dezmxb"
    }
   },
@@ -22402,7 +22407,7 @@
     ]
    },
    "editorial": {
-    "adapted": "Dosi e procedimento letti sulla fonte il 16.12.2026 (dosi originali per 3); passaggi riscritti con parole nostre.",
+    "adapted": "Dosi e procedimento letti sulla fonte il 16.12.2026 (quantità della fonte; la fonte non dichiara le porzioni: 3 è una stima di PASTATA?!: 320 g di spaghetti / 100 g = 3,2, arrotondato a 3 porzioni (prima 4 stimate)); passaggi riscritti con parole nostre.",
     "estimated": false,
     "complexityWhy": "Pasta scottata e finita nel vino ridotto: va solo seguito il liquido."
    },
@@ -22416,6 +22421,7 @@
     "status": "verified",
     "reviewedAt": "2026-12-16",
     "sourceServings": 3,
+    "servingsEstimated": true,
     "hash": "0001o8ie4y"
    }
   },
@@ -22941,7 +22947,7 @@
     ]
    },
    "editorial": {
-    "adapted": "Dosi e procedimento letti sulla fonte il 16.12.2026 (dosi originali per 2); passaggi riscritti con parole nostre.",
+    "adapted": "Dosi e procedimento letti sulla fonte il 16.12.2026 (quantità della fonte; la fonte non dichiara le porzioni: 2 è una stima di PASTATA?!: mezza libbra di orecchiette (226,8 g) / 100 g = 2 porzioni (prima 4 stimate)); passaggi riscritti con parole nostre.",
     "estimated": false,
     "complexityWhy": "Panko tostato per primo, poi sugo di ceci e pomodoro nella stessa padella e pasta in parallelo: passaggi normali e tolleranti."
    },
@@ -22966,6 +22972,7 @@
     "status": "verified",
     "reviewedAt": "2026-12-16",
     "sourceServings": 2,
+    "servingsEstimated": true,
     "hash": "00007d5zz7"
    }
   },
@@ -25291,7 +25298,7 @@
     ]
    },
    "editorial": {
-    "adapted": "Dosi e procedimento letti sulla fonte il 16.12.2026 (dosi originali per 2); passaggi riscritti con parole nostre.",
+    "adapted": "Dosi e procedimento letti sulla fonte il 16.12.2026 (quantità della fonte; la fonte non dichiara le porzioni: 2 è una stima di PASTATA?!: 6 oz di pasta (170,1 g) / 100 g = 1,7, arrotondato a 2 porzioni (prima 4 stimate)); passaggi riscritti con parole nostre.",
     "estimated": false,
     "complexityWhy": "Molti tagli a coltello e pasta raffreddata sotto l'acqua, senza cotture delicate: semplice, alta tolleranza agli errori."
    },
@@ -25311,6 +25318,7 @@
     "status": "verified",
     "reviewedAt": "2026-12-16",
     "sourceServings": 2,
+    "servingsEstimated": true,
     "hash": "0000i4hbok"
    }
   },
@@ -47029,7 +47037,7 @@
     ]
    },
    "editorial": {
-    "adapted": "Dosi e procedimento letti sulla fonte il 16.12.2026 (dosi originali per 3); passaggi riscritti con parole nostre.",
+    "adapted": "Dosi e procedimento letti sulla fonte il 16.12.2026 (quantità della fonte; la fonte non dichiara le porzioni: 3 è una stima di PASTATA?!: 300 g di penne / 100 g = 3 porzioni); passaggi riscritti con parole nostre.",
     "estimated": false,
     "complexityWhy": "Sugo di pomodoro cotto e aglio da non bruciare; tecnica comune e tollerante."
    },
@@ -47043,6 +47051,7 @@
     "status": "verified",
     "reviewedAt": "2026-12-16",
     "sourceServings": 3,
+    "servingsEstimated": true,
     "hash": "000001kvtsk6"
    }
   },
@@ -47950,7 +47959,7 @@
     ]
    },
    "editorial": {
-    "adapted": "Dosi e procedimento letti sulla fonte il 16.12.2026 (dosi originali per 4); passaggi riscritti con parole nostre.",
+    "adapted": "Dosi e procedimento letti sulla fonte il 16.12.2026 (quantità della fonte; la fonte non dichiara le porzioni: 4 è una stima di PASTATA?!: 400 g di pasta secca / 100 g = 4 porzioni); passaggi riscritti con parole nostre.",
     "estimated": false,
     "complexityWhy": "Salmone a cubetti scottato brevemente, pasta e fondo in parallelo."
    },
@@ -47964,6 +47973,7 @@
     "status": "verified",
     "reviewedAt": "2026-12-16",
     "sourceServings": 4,
+    "servingsEstimated": true,
     "hash": "0000017mcltb"
    }
   },
@@ -48887,7 +48897,7 @@
     ]
    },
    "editorial": {
-    "adapted": "Dosi e procedimento letti sulla fonte il 16.12.2026 (dosi originali per 4); passaggi riscritti con parole nostre.",
+    "adapted": "Dosi e procedimento letti sulla fonte il 16.12.2026 (quantità della fonte; la fonte non dichiara le porzioni: 4 è una stima di PASTATA?!: 350-400 g di pasta secca / 100 g = 4 porzioni (3,5 e 4 arrotondano entrambi a 4)); passaggi riscritti con parole nostre.",
     "estimated": false,
     "complexityWhy": "Formatura delle polpette, cottura completa e coordinazione con il sugo."
    },
@@ -48901,6 +48911,7 @@
     "status": "verified",
     "reviewedAt": "2026-12-16",
     "sourceServings": 4,
+    "servingsEstimated": true,
     "hash": "000000zi6t7z"
    }
   },
@@ -49302,7 +49313,7 @@
     ]
    },
    "editorial": {
-    "adapted": "Dosi e procedimento letti sulla fonte il 16.12.2026 (dosi originali per 3); passaggi riscritti con parole nostre.",
+    "adapted": "Dosi e procedimento letti sulla fonte il 16.12.2026 (quantità della fonte; la fonte non dichiara le porzioni: 3 è una stima di PASTATA?!: 250 g di pasta secca / 100 g = 3 porzioni (2,5 arrotondato per eccesso); il campo «Persone» della fonte è vuoto); passaggi riscritti con parole nostre.",
     "estimated": false,
     "complexityWhy": "Fave cotte e legatura del pecorino a fiamma spenta."
    },
@@ -49316,6 +49327,7 @@
     "status": "verified",
     "reviewedAt": "2026-12-16",
     "sourceServings": 3,
+    "servingsEstimated": true,
     "hash": "000000sk5kz0"
    }
   },
@@ -49987,7 +49999,7 @@
     ]
    },
    "editorial": {
-    "adapted": "Dosi e procedimento letti sulla fonte il 16.12.2026 (dosi originali per 3); passaggi riscritti con parole nostre.",
+    "adapted": "Dosi e procedimento letti sulla fonte il 16.12.2026 (quantità della fonte; la fonte non dichiara le porzioni: 3 è una stima di PASTATA?!: 260 g di pasta secca / 100 g = 3 porzioni (2,6 arrotondato)); passaggi riscritti con parole nostre.",
     "estimated": false,
     "complexityWhy": "Salsiccia rosolata e legumi già cotti; condimento in una casseruola."
    },
@@ -50001,6 +50013,7 @@
     "status": "verified",
     "reviewedAt": "2026-12-16",
     "sourceServings": 3,
+    "servingsEstimated": true,
     "hash": "000001ivy63m"
    }
   },
@@ -53456,7 +53469,7 @@
     ]
    },
    "editorial": {
-    "adapted": "Dosi e procedimento letti sulla fonte il 16.12.2026 (dosi originali per 3); passaggi riscritti con parole nostre.",
+    "adapted": "Dosi e procedimento letti sulla fonte il 16.12.2026 (quantità della fonte; la fonte non dichiara le porzioni: 3 è una stima di PASTATA?!: 320 g di pasta secca / 100 g = 3 porzioni (3,2 arrotondato)); passaggi riscritti con parole nostre.",
     "estimated": false,
     "complexityWhy": "Pangrattato tostato e bottarga aggiunta a calore moderato."
    },
@@ -53470,6 +53483,7 @@
     "status": "verified",
     "reviewedAt": "2026-12-16",
     "sourceServings": 3,
+    "servingsEstimated": true,
     "hash": "000000qu3hk7"
    }
   },
@@ -54473,7 +54487,7 @@
     ]
    },
    "editorial": {
-    "adapted": "Dosi e procedimento letti sulla fonte il 16.12.2026 (dosi originali per 4); passaggi riscritti con parole nostre.",
+    "adapted": "Dosi e procedimento letti sulla fonte il 16.12.2026 (quantità della fonte; la fonte non dichiara le porzioni: 4 è una stima di PASTATA?!: 350 g di pasta secca / 100 g = 4 porzioni (3,5 arrotondato per eccesso)); passaggi riscritti con parole nostre.",
     "estimated": false,
     "complexityWhy": "Calamari e piselli nel sugo, pasta lessata in parallelo."
    },
@@ -54487,6 +54501,7 @@
     "status": "verified",
     "reviewedAt": "2026-12-16",
     "sourceServings": 4,
+    "servingsEstimated": true,
     "hash": "000001c31y8z"
    }
   },
@@ -54696,7 +54711,7 @@
     ]
    },
    "editorial": {
-    "adapted": "Dosi e procedimento letti sulla fonte il 16.12.2026 (dosi originali per 3); passaggi riscritti con parole nostre.",
+    "adapted": "Dosi e procedimento letti sulla fonte il 16.12.2026 (quantità della fonte; la fonte non dichiara le porzioni: 3 è una stima di PASTATA?!: 320 g di pasta secca / 100 g = 3 porzioni (3,2 arrotondato)); passaggi riscritti con parole nostre.",
     "estimated": false,
     "complexityWhy": "Asparagi tostati e stufati, zafferano alla fine: una padella e la pasta in parallelo."
    },
@@ -54710,6 +54725,7 @@
     "status": "verified",
     "reviewedAt": "2026-12-16",
     "sourceServings": 3,
+    "servingsEstimated": true,
     "hash": "000000jqyzt2"
    }
   },
@@ -54922,7 +54938,7 @@
     ]
    },
    "editorial": {
-    "adapted": "Dosi e procedimento letti sulla fonte il 16.12.2026 (dosi originali per 2); passaggi riscritti con parole nostre.",
+    "adapted": "Dosi e procedimento letti sulla fonte il 16.12.2026 (quantità della fonte; la fonte non dichiara le porzioni: 2 è una stima di PASTATA?!: 160 g di pasta secca / 100 g = 2 porzioni (1,6 arrotondato)); passaggi riscritti con parole nostre.",
     "estimated": false,
     "complexityWhy": "Ceci frullati e baccalà cotto delicatamente; serve pesce già dissalato."
    },
@@ -54936,6 +54952,7 @@
     "status": "verified",
     "reviewedAt": "2026-12-16",
     "sourceServings": 2,
+    "servingsEstimated": true,
     "hash": "000000bm84yp"
    }
   },
@@ -55169,7 +55186,7 @@
     ]
    },
    "editorial": {
-    "adapted": "Dosi e procedimento letti sulla fonte il 16.12.2026 (dosi originali per 3); passaggi riscritti con parole nostre.",
+    "adapted": "Dosi e procedimento letti sulla fonte il 16.12.2026 (quantità della fonte; la fonte non dichiara le porzioni: 3 è una stima di PASTATA?!: 320 g di pasta secca / 100 g = 3 porzioni (3,2 arrotondato)); passaggi riscritti con parole nostre.",
     "estimated": false,
     "complexityWhy": "Pomodorini sbollentati, sugo in parte frullato e mantecatura a fuoco spento."
    },
@@ -55183,6 +55200,7 @@
     "status": "verified",
     "reviewedAt": "2026-12-16",
     "sourceServings": 3,
+    "servingsEstimated": true,
     "hash": "0000000s07q8"
    }
   },
@@ -55607,7 +55625,7 @@
     ]
    },
    "editorial": {
-    "adapted": "Dosi e procedimento letti sulla fonte il 16.12.2026 (dosi originali per 3); passaggi riscritti con parole nostre.",
+    "adapted": "Dosi e procedimento letti sulla fonte il 16.12.2026 (quantità della fonte; la fonte non dichiara le porzioni: 3 è una stima di PASTATA?!: 320 g di pasta secca / 100 g = 3 porzioni (3,2 arrotondato)); passaggi riscritti con parole nostre.",
     "estimated": false,
     "complexityWhy": "Cipolla stufata e frullata, pancetta resa croccante separatamente."
    },
@@ -55621,6 +55639,7 @@
     "status": "verified",
     "reviewedAt": "2026-12-16",
     "sourceServings": 3,
+    "servingsEstimated": true,
     "hash": "000000rxyr4i"
    }
   },
@@ -55839,7 +55858,7 @@
     ]
    },
    "editorial": {
-    "adapted": "Dosi e procedimento letti su una fonte alternativa il 16.12.2026 (dosi originali per 3); passaggi riscritti con parole nostre.",
+    "adapted": "Dosi e procedimento letti su una fonte alternativa il 16.12.2026 (quantità della fonte; la fonte non dichiara le porzioni: 3 è una stima di PASTATA?!: 300 g di pasta secca / 100 g = 3 porzioni); passaggi riscritti con parole nostre.",
     "estimated": false,
     "complexityWhy": "Sugo di pomodorini cotto in padella con sardine già cotte; attività semplice."
    },
@@ -55853,6 +55872,7 @@
     "status": "verified",
     "reviewedAt": "2026-12-16",
     "sourceServings": 3,
+    "servingsEstimated": true,
     "hash": "000001jcimov"
    }
   },
@@ -57013,7 +57033,7 @@
     ]
    },
    "editorial": {
-    "adapted": "Dosi e procedimento letti sulla fonte il 16.12.2026 (dosi originali per 1); passaggi riscritti con parole nostre.",
+    "adapted": "Dosi e procedimento letti sulla fonte il 16.12.2026 (quantità della fonte; la fonte non dichiara le porzioni: 1 è una stima di PASTATA?!: le dosi (100 g di farina, 1 uovo, 1 tuorlo) fanno un solo raviolone ripieno di un tuorlo = 1 porzione); passaggi riscritti con parole nostre.",
     "estimated": false,
     "complexityWhy": "Sfoglia fine fatta a mano, un tuorlo intero da non rompere, chiusura senz'aria e cottura di soli tre minuti: un errore non si recupera."
    },
@@ -57027,6 +57047,7 @@
     "status": "verified",
     "reviewedAt": "2026-12-16",
     "sourceServings": 1,
+    "servingsEstimated": true,
     "hash": "000000lyx168"
    }
   },

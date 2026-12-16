@@ -71,20 +71,39 @@ select pg_temp.expect_rows($q$ select 1 where public.is_owner() $q$, 1, 'seppia:
 insert into public.invites (email, role, invited_by) values ('pietro@example.com', 'member', auth.uid());
 insert into public.invites (email, role, invited_by) values ('collab@example.com', 'collaborator', auth.uid());
 insert into public.diary_entries (number, participants) values (1, '{}'); -- ricetta ignota: ammesso
+-- M08: senza elenco delle statiche (limiti non sincronizzati) nessuna nuova attivazione passa
+select pg_temp.expect_fail($q$ insert into public.recipes (id, origin, status, data, updated_by) values ('ricetta-nuova', 'custom', 'active', '{"title":"Pasta nuova","ingredients":[{"name":"pasta"}],"steps":[{"text":"cuoci"}],"servings":2}', auth.uid()) $q$, 'seppia: limiti non sincronizzati, nuova ricetta rifiutata');
+-- l'app della proprietaria sincronizza 213 statiche attive (s-1 … s-213)
+update public.site_settings set value = jsonb_build_object('staticIds', (select jsonb_agg('s-' || g) from generate_series(1, 213) g)), updated_by = auth.uid() where key = 'catalog_limits';
 insert into public.recipes (id, origin, status, data, updated_by) values ('ricetta-nuova', 'custom', 'active', '{"title":"Pasta nuova","ingredients":[{"name":"pasta"}],"steps":[{"text":"cuoci"}],"servings":2}', auth.uid());
 -- M08: forma minima della ricetta e tetto di 215 attive (statiche + nuove)
 select pg_temp.expect_fail($q$ insert into public.recipes (id, origin, status, data, updated_by) values ('vuota', 'custom', 'active', '{"title":"x"}', auth.uid()) $q$, 'seppia: ricetta senza ingredienti né passaggi rifiutata');
 select pg_temp.expect_fail($q$ insert into public.recipes (id, origin, status, data, updated_by) values ('porz', 'custom', 'active', '{"title":"Pasta","ingredients":[1],"steps":[1],"servings":0}', auth.uid()) $q$, 'seppia: porzioni fuori intervallo rifiutate');
 select pg_temp.expect_rows($q$ select 1 from public.site_settings where key = 'catalog_limits' $q$, 1, 'seppia: limite del catalogo presente');
-update public.site_settings set value = '{"staticActive": 213}', updated_by = auth.uid() where key = 'catalog_limits';
+-- 213 statiche + ricetta-nuova + nuova-2 = 215: pieno
 insert into public.recipes (id, origin, status, data, updated_by) values ('nuova-2', 'custom', 'active', '{"title":"Pasta due","ingredients":[1],"steps":[1],"servings":2}', auth.uid());
 select pg_temp.expect_fail($q$ insert into public.recipes (id, origin, status, data, updated_by) values ('nuova-3', 'custom', 'active', '{"title":"Pasta tre","ingredients":[1],"steps":[1],"servings":2}', auth.uid()) $q$, 'seppia: oltre 215 attive rifiutata (213 statiche + 2 nuove)');
+-- modificare una statica già attiva non occupa un posto nuovo, nemmeno a catalogo pieno
+insert into public.recipes (id, origin, status, data, updated_by) values ('s-5', 'catalog', 'active', '{"title":"Statica cinque","ingredients":[1],"steps":[1],"servings":2}', auth.uid());
 insert into public.recipes (id, origin, status, data, updated_by) values ('nuova-3', 'custom', 'archived', '{"title":"Pasta tre","ingredients":[1],"steps":[1],"servings":2}', auth.uid());
 select pg_temp.expect_fail($q$ update public.recipes set status = 'active', updated_by = auth.uid() where id = 'nuova-3' $q$, 'seppia: riattivare oltre il tetto è rifiutato');
+-- archiviare una nuova libera un posto
 update public.recipes set status = 'archived', updated_by = auth.uid() where id = 'nuova-2';
 update public.recipes set status = 'active', updated_by = auth.uid() where id = 'nuova-3';
-select pg_temp.expect_rows($q$ select 1 from public.recipes where origin = 'custom' and status = 'active' $q$, 2, 'seppia: liberato un posto, la riattivazione passa');
-update public.site_settings set value = '{"staticActive": 210}', updated_by = auth.uid() where key = 'catalog_limits';
+select pg_temp.expect_rows($q$ select 1 from public.recipes where origin = 'custom' and status = 'active' $q$, 2, 'seppia: archiviata una nuova, la riattivazione passa');
+-- archiviare una statica libera un posto
+select pg_temp.expect_fail($q$ update public.recipes set status = 'active', updated_by = auth.uid() where id = 'nuova-2' $q$, 'seppia: di nuovo pieno');
+insert into public.recipes (id, origin, status, data, updated_by) values ('s-1', 'catalog', 'archived', null, auth.uid());
+update public.recipes set status = 'active', updated_by = auth.uid() where id = 'nuova-2';
+select pg_temp.expect_rows($q$ select 1 from public.recipes where origin = 'custom' and status = 'active' $q$, 3, 'seppia: archiviata una statica, si libera un posto');
+-- riattivare la statica ora occupa un posto: a catalogo pieno è rifiutato
+select pg_temp.expect_fail($q$ update public.recipes set status = 'active', updated_by = auth.uid() where id = 's-1' $q$, 'seppia: riattivare una statica oltre il tetto è rifiutato');
+-- eliminare una statica (tombstone) libera un posto: la statica archiviata rientra
+insert into public.recipes (id, origin, status, data, updated_by) values ('s-2', 'catalog', 'deleted', null, auth.uid());
+update public.recipes set status = 'active', updated_by = auth.uid() where id = 's-1';
+select pg_temp.expect_rows($q$ select 1 from public.recipes where id = 's-1' and status = 'active' $q$, 1, 'seppia: eliminata una statica, la riattivazione passa');
+-- pulizia: torna allo stato con una sola ricetta nuova attiva
+delete from public.recipes where id in ('nuova-2', 'nuova-3', 's-1', 's-2', 's-5');
 insert into public.site_settings (key, value) values ('story', '{"text":"storia"}');
 select pg_temp.expect_fail($q$ insert into public.site_settings (key, value) values ('segreto', '{}') $q$, 'seppia: chiave impostazione sconosciuta');
 select pg_temp.expect_fail($q$ delete from public.members where user_id = auth.uid() $q$, 'seppia: non può rimuovere l''ultimo owner');
@@ -125,7 +144,7 @@ reset role;
 
 -- 5. Anonimo: catalogo sì, tutto il resto no
 select pg_temp.as_anon();
-select pg_temp.expect_rows($q$ select * from public.recipes $q$, 3, 'anon: legge le ricette pubbliche');
+select pg_temp.expect_rows($q$ select * from public.recipes $q$, 1, 'anon: legge le ricette pubbliche');
 select pg_temp.expect_fail($q$ select * from public.diary_entries $q$, 'anon: diario');
 select pg_temp.expect_fail($q$ select * from public.diary_photos $q$, 'anon: foto');
 select pg_temp.expect_fail($q$ select * from public.members $q$, 'anon: membri');
@@ -205,7 +224,7 @@ select pg_temp.expect_rows($q$ select 1 from public.recipe_proposals where title
 -- 9. L'anonimo (pubblicazione mensile in CI) legge il limite del catalogo ma non lo scrive
 select pg_temp.as_anon();
 select pg_temp.expect_rows($q$ select 1 from public.site_settings where key = 'catalog_limits' $q$, 1, 'anon: legge il limite del catalogo');
-select pg_temp.expect_fail($q$ update public.site_settings set value = '{"staticActive":0}' where key = 'catalog_limits' returning 1 $q$, 'anon: non cambia il limite');
+select pg_temp.expect_fail($q$ update public.site_settings set value = '{"staticIds":[]}' where key = 'catalog_limits' returning 1 $q$, 'anon: non cambia il limite');
 reset role;
 
 rollback;

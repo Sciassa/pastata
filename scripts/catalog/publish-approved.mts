@@ -12,10 +12,11 @@
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { countActive, MAX_ACTIVE_RECIPES, type RecipeRow } from '../../src/domain/reconcile';
 import { selectApprovals, type Approval, type QueueCandidate, type RemoteDecision } from './lib';
 
 const ROOT = process.cwd();
-const MAX_ACTIVE = 215;
+const MAX_ACTIVE = MAX_ACTIVE_RECIPES;
 const DATA = join(ROOT, 'data');
 const readJson = <T,>(p: string, f: T): T => (existsSync(p) ? (JSON.parse(readFileSync(p, 'utf8')) as T) : f);
 const out = (k: string, v: string) => process.env.GITHUB_OUTPUT && writeFileSync(process.env.GITHUB_OUTPUT, `${k}=${v}\n`, { flag: 'a' });
@@ -65,16 +66,20 @@ async function main() {
   if (!res.ok) throw new Error(`decisioni non leggibili: HTTP ${res.status} (nessuna modifica)`);
   const decisions = (await res.json()) as RemoteDecision[];
   const queue = readJson<{ items: QueueCandidate[] }>(join(DATA, 'queue', 'candidates.json'), { items: [] });
-  // Tetto di 215 attive contando anche le ricette nuove aggiunte dal pannello (tabella recipes, lettura pubblica).
-  const staticActive = readJson<{ recipes: Array<{ status: string }> }>(join(DATA, 'recipes.json'), { recipes: [] }).recipes.filter((r) => r.status === 'active').length;
-  const cres = await fetch(`${url.replace(/\/$/, '')}/rest/v1/recipes?select=id&origin=eq.custom&status=eq.active`, {
+  // Tetto di 215 attive, contato come l'app e il trigger del database (countActive): statiche attive non archiviate
+  // né eliminate dal pannello, più le ricette nuove attive. La tabella recipes è leggibile con la chiave pubblica.
+  const staticIds = readJson<{ recipes: Array<{ id: string; status: string }> }>(join(DATA, 'recipes.json'), { recipes: [] })
+    .recipes.filter((r) => r.status === 'active')
+    .map((r) => r.id);
+  const cres = await fetch(`${url.replace(/\/$/, '')}/rest/v1/recipes?select=id,origin,status`, {
     headers: { apikey: key, authorization: `Bearer ${key}` },
     signal: AbortSignal.timeout(20000),
   });
   if (!cres.ok) throw new Error(`ricette del pannello non leggibili: HTTP ${cres.status} (nessuna modifica)`);
-  const customActive = ((await cres.json()) as unknown[]).length;
-  const freeSlots = Math.max(0, MAX_ACTIVE - staticActive - customActive);
-  console.log(`posti liberi: ${freeSlots} (statiche ${staticActive}, nuove dal pannello ${customActive}, tetto ${MAX_ACTIVE})`);
+  const rows = (await cres.json()) as RecipeRow[];
+  const active = countActive(staticIds, rows);
+  const freeSlots = Math.max(0, MAX_ACTIVE - active);
+  console.log(`posti liberi: ${freeSlots} (attive ${active}, tetto ${MAX_ACTIVE})`);
   const { approvals: next, added, stale, skipped, waiting } = selectApprovals(decisions, queue.items, approvals, freeSlots);
   for (const id of waiting) console.log(`${id}: approvata, ma il catalogo è pieno: entrerà quando si libera un posto`);
   for (const id of stale) console.log(`approvazione scaduta per ${id}: i dati sono cambiati dopo l'approvazione, serve una nuova approvazione`);

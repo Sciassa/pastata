@@ -1,8 +1,10 @@
 -- M08: tetto del catalogo e validazione delle ricette scritte nel database.
--- 1. Il tetto di 215 ricette attive vale per catalogo statico + ricette nuove aggiunte dal pannello.
---    Il numero delle statiche attive lo scrive l'app dell'owner in site_settings('catalog_limits'): è leggibile anche
---    dall'anonimo, così la pubblicazione mensile (CI, chiave pubblica) sa quanti posti restano.
---    Il controllo è in un trigger con lock consultivo: due inserimenti contemporanei non superano il tetto.
+-- 1. Il tetto di 215 ricette attive vale per catalogo statico + ricette nuove aggiunte dal pannello, contate come
+--    nell'app (countActive in src/domain/reconcile.ts): statiche attive non archiviate né eliminate da una riga di
+--    questa tabella, più le nuove (origin custom) attive. Archiviare o eliminare libera un posto; riattivare lo occupa.
+--    L'elenco delle statiche attive (staticIds) lo scrive l'app della proprietaria in site_settings('catalog_limits')
+--    quando apre il pannello e prima di ogni salvataggio che attiva una ricetta; senza elenco nessuna nuova attivazione
+--    passa. Il trigger prende un lock consultivo: due scritture contemporanee non superano il tetto.
 -- 2. Una ricetta scritta nel database deve avere la forma minima di una ricetta (titolo, ingredienti, passaggi,
 --    porzioni): una scrittura diretta via API non può mettere in catalogo un record vuoto o malformato.
 -- Migrazione additiva: non tocca dati esistenti.
@@ -15,8 +17,8 @@ drop policy if exists settings_public_read on public.site_settings;
 create policy settings_public_read on public.site_settings for select to anon, authenticated
   using (key in ('categories', 'featured', 'profile', 'catalog_limits') or public.is_member());
 
--- Valore iniziale prudente: lo aggiorna l'app dell'owner con il numero reale del catalogo pubblicato.
-insert into public.site_settings (key, value) values ('catalog_limits', '{"staticActive": 210}')
+-- Vuoto finché l'app della proprietaria non lo sincronizza (fino ad allora il trigger rifiuta nuove attivazioni).
+insert into public.site_settings (key, value) values ('catalog_limits', '{}')
   on conflict (key) do nothing;
 
 create or replace function public.catalog_max_active() returns int language sql immutable as $$ select 215 $$;
@@ -24,8 +26,10 @@ create or replace function public.catalog_max_active() returns int language sql 
 create or replace function public.recipes_guard() returns trigger
 language plpgsql security definer set search_path = public as $$
 declare
-  static_active int;
-  custom_active int;
+  lim jsonb;
+  ids text[];
+  is_static boolean;
+  occupied int;
 begin
   -- Forma minima di una ricetta (solo righe con dati: i tombstone e i cambi di stato hanno data null).
   if new.data is not null then
@@ -39,18 +43,33 @@ begin
     end if;
   end if;
 
-  -- Tetto: conta solo quando una ricetta nuova diventa attiva.
-  if new.origin = 'custom' and new.status = 'active'
-     and (tg_op = 'INSERT' or old.status is distinct from 'active' or old.origin is distinct from 'custom') then
+  -- Tetto: si controlla solo quando la riga diventa attiva (inserimento o cambio di stato/origine).
+  if new.status = 'active'
+     and (tg_op = 'INSERT' or old.status is distinct from 'active' or old.origin is distinct from new.origin) then
     perform pg_advisory_xact_lock(hashtext('pastata:catalog_cap'));
-    select coalesce((value->>'staticActive')::int, 0) into static_active
-      from public.site_settings where key = 'catalog_limits';
-    select count(*) into custom_active from public.recipes
-      where origin = 'custom' and status = 'active' and id <> new.id;
-    if coalesce(static_active, 0) + custom_active + 1 > public.catalog_max_active() then
-      raise exception 'catalogo pieno: al massimo % ricette attive (statiche %, nuove %)',
-        public.catalog_max_active(), coalesce(static_active, 0), custom_active
+    select value->'staticIds' into lim from public.site_settings where key = 'catalog_limits';
+    if lim is null or jsonb_typeof(lim) <> 'array' then
+      -- Senza elenco solo la modifica di una ricetta statica già attiva (primo override) è ammessa.
+      if tg_op = 'INSERT' and new.origin = 'catalog' then return new; end if;
+      raise exception 'limiti del catalogo non sincronizzati: apri il pannello e riprova'
         using errcode = 'check_violation';
+    end if;
+    ids := array(select jsonb_array_elements_text(lim));
+    is_static := new.id = any(ids);
+    -- Occupa un posto: una nuova con id non statico, oppure una statica. Il primo override di una statica attiva
+    -- (inserimento origin catalog) la modifica soltanto: il suo posto è già contato.
+    if (new.origin = 'custom' and not is_static) or (new.origin = 'catalog' and is_static and tg_op = 'UPDATE') then
+      select
+        (select count(*) from unnest(ids) as s(id)
+           where s.id <> new.id
+             and not exists (select 1 from public.recipes r where r.id = s.id and r.status <> 'active'))
+        + (select count(*) from public.recipes r
+           where r.origin = 'custom' and r.status = 'active' and r.id <> new.id and not (r.id = any(ids)))
+        into occupied;
+      if occupied + 1 > public.catalog_max_active() then
+        raise exception 'catalogo pieno: al massimo % ricette attive (già attive %)', public.catalog_max_active(), occupied
+          using errcode = 'check_violation';
+      end if;
     end if;
   end if;
   return new;

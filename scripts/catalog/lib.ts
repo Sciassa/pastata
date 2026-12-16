@@ -178,3 +178,36 @@ export function stagedOutcome(
   if (a && a.status === 'verified' && (a.decision === 'publish' || ownerApproved)) return { outcome: 'active', ownerApproved };
   return { outcome: approval ? 'archived' : 'queue', ownerApproved };
 }
+
+/**
+ * Quantità assolute scritte in un passaggio: non seguirebbero lo slider delle persone. Pesi e volumi (tranne l'acqua),
+ * pezzi contati (uova, tuorli, spicchi, dadi) e cucchiai "di" un ingrediente (non il cucchiaio di legno).
+ */
+export function stepQuantities(text: string): string[] {
+  const out: string[] = [];
+  const m = text.match(/\b\d+(?:[.,]\d+)?\s?(?:g|kg|ml|l|cl|dl|grammi|litri?)\b(?!\s*(?:di\s|d['’])acqua)/i);
+  if (m) out.push(m[0]);
+  const c = text.match(/\b(?:\d+|due|tre|quattro|cinque|sei|otto|uno|una|un)\s+(?:uova|uovo|tuorli|tuorlo|albumi|spicchi|spicchio|dadi|dado|cucchiai(?:ni)?\s+di|cucchiaio\s+di|cucchiaino\s+di)\b(?!\s*legno)/i);
+  if (c) out.push(c[0]);
+  return out;
+}
+
+/**
+ * Requisiti di una ricetta attiva del catalogo statico (M08), usati da `catalog:check`:
+ * record di audit presente e `verified`, nessuna quantità assoluta nei passaggi. Restituisce il problema o null.
+ */
+export function activeRecipeProblem(r: { id: string; audit?: { status: string } | null; steps: ReadonlyArray<{ text: string }> }): string | null {
+  if (!r.audit) return `ricetta attiva senza audit ${r.id}`;
+  if (r.audit.status !== 'verified') return `ricetta attiva non verificata ${r.id} (${r.audit.status})`;
+  for (const [k, st] of r.steps.entries()) {
+    const q = stepQuantities(st.text)[0];
+    if (q) return `${r.id}: passaggio ${k + 1} con quantità assoluta "${q}" (non segue le persone)`;
+  }
+  return null;
+}
+
+/** Porzioni dedotte (conversione C2): la fonte dà le quantità ma non dichiara per quante persone. */
+export function servingsEstimated(a: { findings: readonly string[] }): boolean {
+  return a.findings.some((f) => /\bC2\b/.test(f) && /non dichiara le porzioni/i.test(f));
+}
+

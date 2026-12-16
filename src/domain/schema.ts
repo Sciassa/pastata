@@ -135,6 +135,11 @@ export const RecipeSchema = z.object({
       reviewedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
       /** Porzioni dichiarate dalla fonte; le dosi salvate sono quelle della fonte per queste porzioni. */
       sourceServings: z.number().int().min(1).max(24).nullable(),
+      /**
+       * M08: la fonte non dichiara le porzioni; `sourceServings` è una stima editoriale documentata
+       * (pasta secca / 100 g, fresca / 125 g). Le quantità restano quelle della fonte.
+       */
+      servingsEstimated: z.boolean().optional(),
       hash: z.string().max(20),
     })
     .optional(),

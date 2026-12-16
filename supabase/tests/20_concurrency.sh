@@ -4,7 +4,7 @@
 # Chiamato da run.sh con $PSQL già configurato (connessione al Postgres effimero dei test).
 set -euo pipefail
 PSQL="$1"
-$PSQL -c "update public.site_settings set value = '{\"staticActive\": 214}' where key = 'catalog_limits';
+$PSQL -c "update public.site_settings set value = jsonb_build_object('staticIds', (select jsonb_agg('s-' || g) from generate_series(1, 214) g)) where key = 'catalog_limits';
           delete from public.recipes where origin = 'custom';"
 ins() {
   $PSQL -c "begin;
@@ -20,7 +20,7 @@ okA=0; okB=0
 wait $A && okA=1 || true
 wait $B && okB=1 || true
 n=$($PSQL -c "select count(*) from public.recipes where origin = 'custom' and status = 'active'")
-$PSQL -c "update public.site_settings set value = '{\"staticActive\": 210}' where key = 'catalog_limits';
+$PSQL -c "update public.site_settings set value = '{}' where key = 'catalog_limits';
           delete from public.recipes where id like 'conc-%';"
 if [ "$n" = "1" ] && [ $((okA + okB)) = "1" ] && grep -q "catalogo pieno" "$T/a" "$T/b"; then
   echo "OK   concorrenza: due inserimenti con un solo posto, ne passa uno (215 rispettato)"

@@ -92,6 +92,23 @@ export function reconcile(staticRecipes: Recipe[], rows: RecipeRow[], opts: Reco
   return { recipes, archived, invalid };
 }
 
+/**
+ * Conteggio delle ricette attive, identico a quello del trigger `recipes_guard` nel database (M08):
+ * statiche attive non archiviate né eliminate da una riga del database, più le nuove (`custom`) attive.
+ * Archiviare o eliminare una ricetta, statica o nuova, libera un posto.
+ */
+export function countActive(
+  staticActiveIds: Iterable<string>,
+  rows: ReadonlyArray<Pick<RecipeRow, 'id' | 'origin' | 'status'>>,
+): number {
+  const ids = new Set(staticActiveIds);
+  const off = new Set(rows.filter((r) => r.status !== 'active').map((r) => r.id));
+  let n = 0;
+  for (const id of ids) if (!off.has(id)) n++;
+  for (const r of rows) if (r.origin === 'custom' && r.status === 'active' && !ids.has(r.id)) n++;
+  return n;
+}
+
 export function nextNumber(all: Recipe[]): number {
   return all.reduce((m, r) => Math.max(m, r.number), 0) + 1;
 }

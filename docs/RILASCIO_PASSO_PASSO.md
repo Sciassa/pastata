@@ -30,7 +30,7 @@ tuoi da trasferire dopo il 22 (strada B). Il resto della lista vale per entrambe
    - poi il comando reale con `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` e `OWNER_EMAIL` solo nella shell.
      L'owner indicato deve aver già fatto un accesso.
 8. **Verifiche** (§5, 15 min) con due account Google, uno invitato e uno no: login, diario privato, foto che non si
-   apre dall'account non invitato, logout. Apri il pannello da owner una volta: allinea il tetto di 215 ricette.
+   apre dall'account non invitato, logout. Apri il pannello da owner una volta: comunica al database le ricette statiche (tetto di 215); prima di farlo il database rifiuta ricette nuove.
 9. **Primo backup**: *Pannello → Dati e backup → Scarica backup* e
    `npm run backup:photos -- export private/backup-foto-2026-12-17`, poi `verify`. Copia tutto fuori dal repository.
 10. **Catalogo mensile** (`OWNER_HANDOVER.md`): nel repository GitHub, *Settings → Secrets and variables → Actions →

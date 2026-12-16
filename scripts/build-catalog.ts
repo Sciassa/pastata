@@ -6,7 +6,7 @@
  * `--check`: verifica soltanto che data/recipes.json rispetti lo schema e le regole (usato da `npm run build`).
  */
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
-import { candidateVersionHash, stagedOutcome } from './catalog/lib';
+import { activeRecipeProblem, candidateVersionHash, servingsEstimated, stagedOutcome, stepQuantities } from './catalog/lib';
 import { join } from 'node:path';
 import { z } from 'zod';
 import {
@@ -25,6 +25,7 @@ import {
 } from '../src/domain/schema';
 import { speedFromMinutes } from '../src/domain/ratings';
 import { classifyAvailability } from '../src/domain/availability';
+import { MAX_ACTIVE_RECIPES } from '../src/domain/reconcile';
 import { costStars, firstShoppingCost, ingredientCost } from './lib/prices';
 import { dietFlags, normalizeIngredient } from '../src/domain/ingredients';
 import { findDuplicates, type DedupFinding } from '../src/domain/dedup';
@@ -416,19 +417,6 @@ function csvCell(v: unknown): string {
   return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 }
 
-/**
- * Quantità assolute scritte in un passaggio: non seguirebbero lo slider delle persone. Pesi e volumi (tranne l'acqua),
- * pezzi contati (uova, tuorli, spicchi, dadi) e cucchiai "di" un ingrediente (non il cucchiaio di legno).
- */
-function stepQuantities(text: string): string[] {
-  const out: string[] = [];
-  const m = text.match(/\b\d+(?:[.,]\d+)?\s?(?:g|kg|ml|l|cl|dl|grammi|litri?)\b(?!\s*(?:di\s|d['’])acqua)/i);
-  if (m) out.push(m[0]);
-  const c = text.match(/\b(?:\d+|due|tre|quattro|cinque|sei|otto|uno|una|un)\s+(?:uova|uovo|tuorli|tuorlo|albumi|spicchi|spicchio|dadi|dado|cucchiai(?:ni)?\s+di|cucchiaio\s+di|cucchiaino\s+di)\b(?!\s*legno)/i);
-  if (c) out.push(c[0]);
-  return out;
-}
-
 function check(): void {
   const catalog = CatalogSchema.parse(JSON.parse(readFileSync(join(DATA, 'recipes.json'), 'utf8')));
   const ids = new Set<string>();
@@ -443,13 +431,12 @@ function check(): void {
     if (JSON.stringify(r.availability) !== JSON.stringify(classifyAvailability(r.ingredients)))
       throw new Error(`reperibilità non aggiornata ${r.id}: rigenera con npm run catalog:build`);
     if (r.status !== 'active') continue;
-    // M08: nel catalogo definitivo ogni ricetta attiva è verificata sulla fonte e scala con lo slider.
-    if (r.audit && r.audit.status !== 'verified') throw new Error(`ricetta attiva non verificata ${r.id} (${r.audit.status})`);
-    for (const [k, st] of r.steps.entries())
-      for (const q of stepQuantities(st.text)) throw new Error(`${r.id}: passaggio ${k + 1} con quantità assoluta "${q}" (non segue le persone)`);
+    // M08: nel catalogo definitivo ogni ricetta attiva ha un audit verificato sulla fonte e scala con lo slider.
+    const problem = activeRecipeProblem(r);
+    if (problem) throw new Error(problem);
   }
   const active = catalog.recipes.filter((r) => r.status === 'active').length;
-  if (active > 215) throw new Error(`troppe ricette attive: ${active} (massimo 215)`);
+  if (active > MAX_ACTIVE_RECIPES) throw new Error(`troppe ricette attive: ${active} (massimo ${MAX_ACTIVE_RECIPES})`);
   console.log(`catalogo valido: ${catalog.recipes.length} ricette (${active} attive)`);
 }
 
@@ -487,9 +474,21 @@ function loadAudits(): Map<string, Audit & { hash: string }> {
 }
 
 /** Nota di adattamento visibile nella scheda, ricavata dall'audit (mai dai testi della fonte). */
+/** Il calcolo dichiarato nel finding C2 (es. "250 g di spaghetti / 100 g = 2,5, arrotondato a 3 porzioni"). */
+function servingsCalc(a: Audit): string {
+  const f = a.findings.find((x) => /\bC2\b/.test(x) && /non dichiara le porzioni/i.test(x)) ?? '';
+  const m = /non dichiara le porzioni[^;]*;\s*([^.]*(?:\.\d[^.]*)*)/i.exec(f);
+  const calc = m?.[1]?.replace(/\s*\(C2\)\s*/g, ' ').trim();
+  return calc ? `: ${calc}` : '';
+}
+
 function auditEditorial(a: Audit): { adapted: string; estimated: boolean } {
   const where = a.source_read === 'alt' ? 'su una fonte alternativa' : 'sulla fonte';
-  const per = a.source_servings ? ` (dosi originali per ${a.source_servings})` : '';
+  const per = !a.source_servings
+    ? ''
+    : servingsEstimated(a)
+      ? ` (quantità della fonte; la fonte non dichiara le porzioni: ${a.source_servings} è una stima di PASTATA?!${servingsCalc(a)})`
+      : ` (dosi originali per ${a.source_servings})`;
   const base = `Dosi e procedimento letti ${where} il ${a.reviewed_at.split('-').reverse().join('.')}${per}; passaggi riscritti con parole nostre.`;
   if (a.status === 'verified') return { adapted: base, estimated: false };
   const estimates = a.findings.filter((f) => /stim|conver|non dichiar|assente|manca|non indica/i.test(f)).slice(0, 2);
@@ -623,7 +622,7 @@ function build(): void {
       }
       const rec = mapRaw(raw, issues, (curation.titleOnly ?? []).includes(raw.candidate_id) && !(audit && audit.source_read !== 'none'));
       if (audit) {
-        rec.audit = { status: audit.status, reviewedAt: audit.reviewed_at, sourceServings: audit.source_servings, hash: versionHash ?? audit.hash };
+        rec.audit = { status: audit.status, reviewedAt: audit.reviewed_at, sourceServings: audit.source_servings, ...(servingsEstimated(audit) ? { servingsEstimated: true } : {}), hash: versionHash ?? audit.hash };
         if (audit.source_read !== 'none') {
           rec.source.contentBasis = 'page';
           // La nota di adattamento precedente parlava di dosi stimate dai risultati di ricerca: dopo la lettura della

@@ -37,7 +37,7 @@ richiede i passaggi qui sotto. Ogni voce dice se è **chiusa** (con la prova), *
 - [ ] Foto #001 nello storage privato con `npm run import:pastata-001` (§4). Mai nel repository né nella demo.
 - [ ] Primo backup delle foto con `npm run backup:photos -- export private/…` e `verify` (§7), copia fuori dal repository.
 - [ ] Variabili del repository GitHub `SUPABASE_URL` e `SUPABASE_ANON_KEY` (chiave publishable) per il workflow mensile; nessuna `service_role` nei workflow.
-- [ ] Aprire il pannello una volta da owner: sincronizza `catalog_limits` con il numero di ricette statiche (serve al tetto di 215).
+- [ ] Aprire il pannello una volta da owner: sincronizza `catalog_limits.staticIds` con le ricette statiche attive. Finché non è fatto, il database rifiuta nuove ricette (tetto di 215).
 
 ## D. Prima di pubblicare
 

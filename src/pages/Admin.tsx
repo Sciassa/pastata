@@ -13,6 +13,7 @@ import { Confirm } from '@/components/Sheet';
 import { EmptyState, ErrorState, Loading } from '@/components/States';
 import { pad3 } from '@/components/Brand';
 import { usePageTitle } from '@/lib/usePageTitle';
+import { syncCatalogLimits } from '@/lib/catalogLimits';
 import { ProposalsTab, QueueTab } from './admin/Queue';
 
 type Tab = 'ricette' | 'coda' | 'proposte' | 'contenuti' | 'accessi' | 'dati';
@@ -36,18 +37,11 @@ function Panel() {
   const { staticRecipes, ready } = useCatalog();
   const [params, setParams] = useSearchParams();
   const owner = can('settings');
-  // M08: il database conosce il tetto (215) ma non il catalogo statico: l'app della proprietaria gli comunica quante
-  // statiche sono attive, così il trigger e la pubblicazione mensile sanno quanti posti restano.
+  // M08: il database conosce il tetto (215) ma non il catalogo statico: l'app della proprietaria gli comunica quali
+  // statiche sono attive, così il trigger e la pubblicazione mensile contano come l'app (vedi countActive).
   useEffect(() => {
     if (!owner || !backend || !ready || !staticRecipes.length) return;
-    const n = staticRecipes.length;
-    void backend
-      .getSettings()
-      .then((s) => {
-        const cur = (s as Record<string, { staticActive?: number } | undefined>).catalog_limits?.staticActive;
-        if (cur !== n) return backend.setSetting('catalog_limits', { staticActive: n });
-      })
-      .catch(() => undefined);
+    void syncCatalogLimits(backend, staticRecipes).catch(() => undefined);
   }, [owner, backend, ready, staticRecipes]);
   const tabs: Array<[Tab, string]> = [
     ['ricette', 'Ricette'],
@@ -106,6 +100,7 @@ function RecipesTab() {
 
   const setStatus = async (r: Recipe, status: 'active' | 'archived' | 'deleted') => {
     try {
+      if (status === 'active') await syncCatalogLimits(backend!, staticRecipes);
       await backend!.upsertRecipe({ id: r.id, status, origin: isStatic(r.id) ? 'catalog' : 'custom', data: isStatic(r.id) && status === 'deleted' ? null : r });
       await reload();
       toast.show(status === 'archived' ? 'Archiviata: non compare più in catalogo ed estrazione.' : status === 'deleted' ? 'Ricetta eliminata.' : 'Ripristinata.');

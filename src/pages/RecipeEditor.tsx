@@ -31,6 +31,7 @@ import { ChipToggle } from '@/components/Filters';
 import { RecipeVisual } from '@/components/RecipeVisual';
 import { EmptyState } from '@/components/States';
 import { usePageTitle } from '@/lib/usePageTitle';
+import { syncCatalogLimits } from '@/lib/catalogLimits';
 
 const STEPS = ['Fonte', 'Base', 'Ingredienti', 'Procedimento', 'Valutazioni', 'Controllo'] as const;
 const lines = (s: string) => s.split('\n').map((x) => x.trim()).filter(Boolean);
@@ -203,6 +204,7 @@ function Wizard({ initial, isNew }: { initial: Recipe; isNew: boolean }) {
     if (!check.success || !backend || full) return;
     setSaving(true);
     try {
+      await syncCatalogLimits(backend, staticRecipes);
       await backend.upsertRecipe({ id: final.id, status: 'active', origin: staticRecipes.some((x) => x.id === final.id) ? 'catalog' : 'custom', data: check.data });
       await reload();
       toast.show(isNew ? 'Ricetta aggiunta al catalogo.' : 'Ricetta aggiornata.');

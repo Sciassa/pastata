@@ -8,7 +8,7 @@ import { aggregate, shoppingText } from './shopping';
 import { matchPantry } from './pantry';
 import { normalizeIngredient, dietFlags, shoppingCategory } from './ingredients';
 import { findDuplicates } from './dedup';
-import { reconcile } from './reconcile';
+import { countActive, reconcile } from './reconcile';
 import { canonicalUrl, slugify, shortHash } from './text';
 import { CATEGORIES, DIETS, type Ingredient } from './schema';
 import { DEFAULT_STORY, readStory, storyParts } from './settings';
@@ -367,5 +367,31 @@ describe('reperibilità', () => {
     const f = { ...EMPTY_FILTERS, availMax: 'B' as const };
     expect(applyFilters([plain, exotic], f)).toEqual([plain]);
     expect(paramsToFilters(filtersToParams(f), { categories: [], diets: [] }).availMax).toBe('B');
+  });
+});
+
+describe('tetto di 215: conteggio unico di app, database e pubblicazione (M08)', () => {
+  const S = ['s1', 's2', 's3'];
+  const row = (id: string, origin: 'catalog' | 'custom', status: 'active' | 'archived' | 'deleted') => ({ id, origin, status });
+  it('conta statiche attive e nuove attive', () => {
+    expect(countActive(S, [])).toBe(3);
+    expect(countActive(S, [row('n1', 'custom', 'active'), row('n2', 'custom', 'archived')])).toBe(4);
+  });
+  it('archiviare o eliminare una statica libera un posto; modificarla no', () => {
+    expect(countActive(S, [row('s1', 'catalog', 'archived')])).toBe(2);
+    expect(countActive(S, [row('s2', 'catalog', 'deleted')])).toBe(2);
+    expect(countActive(S, [row('s3', 'catalog', 'active')])).toBe(3);
+  });
+  it('archiviare una nuova libera un posto; una nuova con id statico non conta due volte', () => {
+    expect(countActive(S, [row('n1', 'custom', 'archived')])).toBe(3);
+    expect(countActive(S, [row('s1', 'custom', 'active')])).toBe(3);
+  });
+  it('coincide con il catalogo riconciliato dell’app', () => {
+    const stat = S.map((id, i) => makeRecipe({ id, slug: id, number: i + 1 }));
+    const rows = [
+      { ...row('s1', 'catalog', 'archived'), data: null, updated_at: '2026-12-16T10:00:00Z' },
+      { ...row('n1', 'custom', 'active'), data: { ...makeRecipe({ id: 'n1', slug: 'n1', number: 9 }) }, updated_at: '2026-12-16T11:00:00Z' },
+    ];
+    expect(reconcile(stat, rows).recipes.length).toBe(countActive(S, rows));
   });
 });

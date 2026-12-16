@@ -242,7 +242,10 @@ function Detail({ recipe: r, all }: { recipe: Recipe; all: Recipe[] }) {
             />
           </label>
           <p className="t-small t-faint">
-            {servings === r.servings ? 'Sono le dosi originali della ricetta.' : `Ricalcolate dalle dosi originali (per ${r.servings}).`}{' '}
+            {r.audit?.servingsEstimated
+              ? `Quantità della fonte; le porzioni (${r.servings}) sono una nostra stima, perché la fonte non le dichiara. `
+              : ''}
+            {servings === r.servings ? 'Sono le dosi originali della ricetta.' : `Ricalcolate dalle dosi originali (per ${r.servings}${r.audit?.servingsEstimated ? ', stimate' : ''}).`}{' '}
             Sale, pepe e “q.b.” restano a occhio; tempi e temperature non cambiano.
           </p>
           {notes.map((n) => (
@@ -398,7 +401,7 @@ function Detail({ recipe: r, all }: { recipe: Recipe; all: Recipe[] }) {
         </p>
         {r.editorial.adapted && <p className="t-small t-muted">Adattamento: {r.editorial.adapted}</p>}
         <p className="t-small t-faint">
-          Testo riscritto da PASTATA?!; dosi originali per {r.servings} {r.servings === 1 ? 'porzione' : 'porzioni'}{r.editorial.estimated ? ', tempi e quantità in parte stimati' : ''}. Fonte controllata il{' '}
+          Testo riscritto da PASTATA?!; dosi originali per {r.servings} {r.servings === 1 ? 'porzione' : 'porzioni'}{r.audit?.servingsEstimated ? ' (porzioni stimate da noi, la fonte non le dichiara)' : ''}{r.editorial.estimated ? ', tempi e quantità in parte stimati' : ''}. Fonte controllata il{' '}
           <span className="t-data">{r.source.verifiedAt.split('-').reverse().join('.')}</span>.
         </p>
       </section>

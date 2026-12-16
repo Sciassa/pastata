@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { candidateVersionHash, isPastaTitle, mergeDiscovered, parseFeed, selectApprovals, stagedOutcome, type RemoteDecision } from './lib';
+import { activeRecipeProblem, servingsEstimated } from './lib';
 
 describe('catalogo vivo: scoperta', () => {
   const rss = `<?xml version="1.0"?><rss><channel>
@@ -106,5 +107,46 @@ describe('catalogo vivo: tetto, impronta completa, rollback (M08)', () => {
     expect(stagedOutcome(audit, undefined, h).outcome).toBe('queue');
     expect(stagedOutcome({ ...audit, status: 'needs_review' }, { hash: h, approvedAt: '2026-12-10' }, h).outcome).toBe('archived');
     expect(stagedOutcome({ ...audit, decision: 'publish' }, undefined, h).outcome).toBe('active');
+  });
+});
+
+describe('catalog:check, requisiti di una ricetta attiva (M08)', () => {
+  const steps = [{ text: 'Cuoci la pasta in acqua salata.' }];
+  it('fallisce senza record di audit', () => {
+    expect(activeRecipeProblem({ id: 'x', steps })).toMatch(/senza audit/);
+    expect(activeRecipeProblem({ id: 'x', audit: null, steps })).toMatch(/senza audit/);
+  });
+  it('fallisce con audit non verificato', () => {
+    expect(activeRecipeProblem({ id: 'x', audit: { status: 'corrected_pending_review' }, steps })).toMatch(/non verificata/);
+  });
+  it('fallisce con una dose assoluta nei passaggi', () => {
+    expect(activeRecipeProblem({ id: 'x', audit: { status: 'verified' }, steps: [{ text: 'Aggiungi 200 g di panna.' }] })).toMatch(/quantità assoluta/);
+  });
+  it('passa con audit verificato e passaggi senza dosi', () => {
+    expect(activeRecipeProblem({ id: 'x', audit: { status: 'verified' }, steps })).toBeNull();
+  });
+});
+
+describe('porzioni stimate (C2)', () => {
+  it('riconosce solo le porzioni dedotte, non quelle dichiarate', () => {
+    expect(servingsEstimated({ findings: ['Conversione documentata (C2): la fonte non dichiara le porzioni; 250 g / 100 g = 3 porzioni.'] })).toBe(true);
+    expect(servingsEstimated({ findings: ['Conversione documentata: la fonte non dichiara le porzioni; 300 g / 100 g = 3 porzioni (C2).'] })).toBe(true);
+    expect(servingsEstimated({ findings: ['Proporzioni stimate per 2 sostituite con quelle della fonte per 4.'] })).toBe(false);
+    expect(servingsEstimated({ findings: ['Conversione documentata (C1): 1 cup di parmigiano = 100 g.'] })).toBe(false);
+  });
+});
+
+describe('catalogo generato: porzioni stimate dichiarate (M08)', () => {
+  it('le ricette con porzioni dedotte lo dicono, quelle dichiarate no', async () => {
+    const { readFileSync } = await import('node:fs');
+    const { join } = await import('node:path');
+    const cat = JSON.parse(readFileSync(join(process.cwd(), 'data', 'recipes.json'), 'utf8')) as {
+      recipes: Array<{ status: string; audit?: { servingsEstimated?: boolean }; editorial: { adapted: string } }>;
+    };
+    const est = cat.recipes.filter((r) => r.audit?.servingsEstimated);
+    expect(est.length).toBeGreaterThan(0);
+    for (const r of est) expect(r.editorial.adapted).toMatch(/non dichiara le porzioni/);
+    for (const r of cat.recipes.filter((x) => x.status === 'active' && !x.audit?.servingsEstimated))
+      expect(r.editorial.adapted).not.toMatch(/stima di PASTATA/);
   });
 });
