@@ -150,7 +150,8 @@ export function CatalogProvider({ children }: { children: ReactNode }) {
       // Zod (validazione delle righe remote) arriva solo qui, dopo il primo disegno.
       const { reconcile } = await import('@/domain/reconcile');
       const res = reconcile(base, rows, { staticArchivedIds: new Set(cachedArchived.map((r) => r.id)) });
-      setDynamic({ recipes: res.recipes, archived: res.archived });
+      // Nessuna riga nel backend: resta il catalogo statico (stessi array), nessun ridisegno delle pagine.
+      setDynamic(rows.length ? { recipes: res.recipes, archived: res.archived } : null);
       applyCategoryLabels((s as Record<string, unknown>).categories);
       setSettings(s);
       setSync('synced');

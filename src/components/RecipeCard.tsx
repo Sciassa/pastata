@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { Link } from 'react-router';
 import { Heart } from 'lucide-react';
 import type { Recipe } from '@/domain/schema';
@@ -16,23 +17,31 @@ export function Minutes({ m }: { m: number }) {
   );
 }
 
-export function RecipeCard({ recipe, variant = 'label', eager = false }: { recipe: Recipe; variant?: 'label' | 'row'; eager?: boolean }) {
+/** Cuore dei preferiti: è l'unica parte della card che dipende dalle raccolte, così un cambio non ridisegna tutte le card. */
+function FavButton({ id, title }: { id: string; title: string }) {
   const { has, toggle } = useCollections();
-  const fav = has('favorite', recipe.id);
+  const fav = has('favorite', id);
+  return (
+    <button
+      type="button"
+      className={`card__fav ${fav ? 'is-on' : ''}`}
+      aria-pressed={fav}
+      aria-label={fav ? `Togli ${title} dai preferiti` : `Aggiungi ${title} ai preferiti`}
+      onClick={() => void toggle('favorite', id)}
+    >
+      <Heart size={18} strokeWidth={1.75} fill={fav ? 'currentColor' : 'none'} aria-hidden="true" />
+    </button>
+  );
+}
+
+// M08: memo, la stessa ricetta (stesso oggetto) non si ridisegna quando il catalogo si riconcilia o i filtri cambiano.
+export const RecipeCard = memo(function RecipeCard({ recipe, variant = 'label', eager = false }: { recipe: Recipe; variant?: 'label' | 'row'; eager?: boolean }) {
   const veg = recipe.diets.includes('vegana') ? 'Vegana' : recipe.diets.includes('vegetariana') ? 'Vegetariana' : null;
   return (
     <article className={`card card--${variant}`}>
       <div className="card__visual">
         <RecipeVisual recipe={recipe} eager={eager} decorative />
-        <button
-          type="button"
-          className={`card__fav ${fav ? 'is-on' : ''}`}
-          aria-pressed={fav}
-          aria-label={fav ? `Togli ${recipe.title} dai preferiti` : `Aggiungi ${recipe.title} ai preferiti`}
-          onClick={() => void toggle('favorite', recipe.id)}
-        >
-          <Heart size={18} strokeWidth={1.75} fill={fav ? 'currentColor' : 'none'} aria-hidden="true" />
-        </button>
+        <FavButton id={recipe.id} title={recipe.title} />
       </div>
       <div className="card__body">
         <div className="card__meta">
@@ -62,4 +71,4 @@ export function RecipeCard({ recipe, variant = 'label', eager = false }: { recip
       </div>
     </article>
   );
-}
+});

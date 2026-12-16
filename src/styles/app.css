@@ -3799,3 +3799,11 @@ a.timeline__what:hover {
   padding-left: 1.1rem;
   list-style: disc;
 }
+
+/* Guscio statico della home (index.html): visibile solo sulla home prima che React prenda il posto di #root. */
+.shell-home {
+  display: none;
+}
+.is-home .shell-home {
+  display: block;
+}
