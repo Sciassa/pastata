@@ -1,0 +1,417 @@
+{
+ "candidate_id": "M6-EXT-009",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "page",
+ "source_url": "https://cucinaregionaleitaliana.it/fuori-menu/spaghetti-allo-scoglio-fuori-menu/",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 4 (360 g di spaghetti, 4 scampi, 12 gamberi grossi, 300 g di gamberetti, 500 g di calamari, 800 g di cozze e vongole, 300 g di rana pescatrice, 300-400 g di pomodorini); fumetto da 1 l ridotto a 300 ml con scala byBatch",
+  "tempi": "non dichiarati: spurgo 2 h in parallelo a pulizia e fumetto (45-60 min + riduzione), poi molluschi, sugo 15 + 15 min e pasta risottata: circa 200",
+  "passaggi": "metodo della fonte, con tempi d'ingresso di crostacei e molluschi scalati",
+  "sicurezza": "molluschi vivi spurgati: scartare quelli aperti prima e chiusi dopo la cottura; crostacei e pesce cotti",
+  "allergeni": "glutine, crostacei, molluschi, pesce, sedano, solfiti, latte (burro del fumetto)"
+ },
+ "findings": [
+  "Fonte letta come pagina (Cucina Regionale Italiana, 4 persone): la scheda dell'app (dosi per 2, fumetto rapido di 20 min con soli carapaci, senza rana pescatrice) è stata sostituita con la ricetta della fonte.",
+  "Il fumetto della fonte cuoce 45-60 min e si riduce da 1 l a circa 300 ml; spurgo di 2 ore incluso nel totale (75 → 200 min).",
+  "Vino: mezzo bicchiere per aprire i molluschi secondo la lista ingredienti (il procedimento dice un bicchiere), un bicchiere nel fumetto.",
+  "Aggiunti rana pescatrice, scampi interi, scorza di limone e peperoncino facoltativo della fonte."
+ ],
+ "decision": "publish",
+ "patch": {
+  "allergens": [
+   "glutine",
+   "latte",
+   "pesce",
+   "crostacei",
+   "molluschi",
+   "sedano",
+   "solfiti"
+  ],
+  "food_safety": [
+   "Spurga cozze e vongole e scarta quelle aperte prima della cottura e quelle rimaste chiuse dopo; mantieni crostacei e molluschi al freddo fino all'uso e cuocili completamente."
+  ],
+  "equipment": [
+   "contenitore per lo spurgo",
+   "pentola per il fumetto",
+   "colino a maglia fine",
+   "padella con coperchio",
+   "saltapasta",
+   "pentola"
+  ],
+  "ingredients": [
+   {
+    "name": "spaghetti",
+    "qty": 360,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "note": "o linguine",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "scampi",
+    "qty": 4,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": true,
+    "scale": "byPiece",
+    "note": "o gamberoni; uno per persona, interi",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "gamberi grossi",
+    "qty": 12,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": true,
+    "note": "gamberoni o mazzancolle",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "gamberetti o canocchie",
+    "qty": 300,
+    "unit": "g",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "calamari",
+    "qty": 500,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "note": "anche con seppie o seppioline",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "cozze e vongole",
+    "qty": 800,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "rana pescatrice",
+    "qty": 300,
+    "unit": "g",
+    "group": "condimento",
+    "note": "o filetto di merluzzo",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "pomodorini",
+    "qty": 300,
+    "qty_max": 400,
+    "unit": "g",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "vino bianco secco",
+    "qty": 0.5,
+    "unit": "bicchiere",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "aglio",
+    "qty": 4,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "peperoncino",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "optional": true,
+    "essential": false
+   },
+   {
+    "name": "prezzemolo tritato",
+    "qty": null,
+    "unit": "qb",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "scorza di limone grattugiata",
+    "qty": null,
+    "unit": "qb",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "anche per lo spurgo: 22 g per litro d'acqua",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pepe",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "porri",
+    "qty": 2,
+    "unit": "pz",
+    "group": "condimento",
+    "component": "fumetto",
+    "scale": "byBatch",
+    "note": "o cipolle",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sedano",
+    "qty": 1,
+    "unit": "pz",
+    "group": "condimento",
+    "component": "fumetto",
+    "scale": "byBatch",
+    "note": "un gambo",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "carota",
+    "qty": 1,
+    "unit": "pz",
+    "group": "condimento",
+    "component": "fumetto",
+    "scale": "byBatch",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "gambi di prezzemolo",
+    "qty": 1,
+    "unit": "ciuffo",
+    "group": "condimento",
+    "component": "fumetto",
+    "scale": "byBatch",
+    "note": "un mazzetto",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "aglio per il fumetto",
+    "qty": 2,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "pantry": true,
+    "component": "fumetto",
+    "scale": "byBatch",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "alloro",
+    "qty": 1,
+    "unit": "foglia",
+    "group": "dispensa",
+    "pantry": true,
+    "component": "fumetto",
+    "scale": "byBatch",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pepe bianco in grani",
+    "qty": 1,
+    "unit": "manciata",
+    "group": "dispensa",
+    "pantry": true,
+    "component": "fumetto",
+    "scale": "byBatch",
+    "note": "una manciatina",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pomodoro",
+    "qty": 1,
+    "unit": "pz",
+    "group": "condimento",
+    "component": "fumetto",
+    "scale": "byBatch",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "burro",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "component": "fumetto",
+    "note": "una noce",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "vino bianco secco per il fumetto",
+    "qty": 1,
+    "unit": "bicchiere",
+    "group": "condimento",
+    "component": "fumetto",
+    "scale": "byBatch",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "lische e scarti di pesce",
+    "qty": null,
+    "unit": "qb",
+    "group": "condimento",
+    "component": "fumetto",
+    "note": "oppure una o due gallinelle",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Metti cozze e vongole a spurgare circa 2 ore in abbondante acqua fredda salata come acqua di mare (vedi la nota sul sale), cambiandola se compare sabbia; batti le vongole e scarta quelle morte o piene di sabbia.",
+    "minutes": 120,
+    "timer_min": 120,
+    "technique": "rest"
+   },
+   {
+    "text": "Intanto pulisci i gamberi togliendo testa, carapace, coda e filo intestinale, e così gli altri crostacei, lasciando interi gli scampi; tieni da parte teste e carapaci. Taglia a pezzi non piccoli la rana pescatrice e a strisce o anelli i calamari, conservando gli scarti.",
+    "minutes": 30,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "Per il fumetto lava bene scarti e carapaci togliendo le parti sanguinolente e gli occhi; rosola nel burro porri, sedano e carota a tocchetti con gli scarti, aggiungi gli altri ingredienti del fumetto (aglio, gambi di prezzemolo, alloro, pepe bianco, pomodoro, vino e lische), copri d'acqua e porta a bollore.",
+    "minutes": 15,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Abbassa la fiamma e sobbolli 45-60 minuti, meglio coperto, schiumando quando serve.",
+    "minutes": 55,
+    "timer_min": 45,
+    "technique": "simmer"
+   },
+   {
+    "text": "Filtra il fumetto, rimettilo sul fuoco scoperto e riducilo a circa un terzo; filtralo ancora con un colino a maglia fine e tienilo da parte.",
+    "minutes": 25,
+    "timer_min": null,
+    "technique": "simmer"
+   },
+   {
+    "text": "Pulisci le cozze con paglietta e coltello togliendo il bisso e sciacquale; preleva le vongole dall'acqua con le mani o una schiumarola, senza raccogliere la sabbia.",
+    "minutes": 15,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "In una padella scalda un po' d'olio con metà dell'aglio, qualche gambo di prezzemolo e, se vuoi, peperoncino; unisci cozze e vongole, alza la fiamma, bagna con il vino, copri e cuoci a fuoco vivace circa 2 minuti, togliendo i molluschi man mano che si aprono. Scarta quelli rimasti chiusi, elimina parte dei gusci e tienili coperti con un po' del loro liquido; filtra il fondo con un colino finissimo.",
+    "minutes": 8,
+    "timer_min": null,
+    "technique": "simmer"
+   },
+   {
+    "text": "In una saltapasta scalda a fuoco basso un po' d'olio con il resto dell'aglio a fettine e peperoncino a piacere; aggiungi i calamari, salali leggermente e rosolali a fuoco vivace qualche minuto senza bruciare l'aglio. Metti a scaldare l'acqua per la pasta.",
+    "minutes": 5,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Versa il fumetto e il liquido filtrato dei molluschi; alla ripresa del bollore cuoci a fuoco moderato, meglio coperto, circa 15 minuti.",
+    "minutes": 15,
+    "timer_min": 15,
+    "technique": "simmer"
+   },
+   {
+    "text": "Aggiungi i pomodorini tagliati a metà o in quarti, sala leggermente, riporta a bollore e cuoci a fuoco moderato circa 15 minuti.",
+    "minutes": 15,
+    "timer_min": 15,
+    "technique": "simmer"
+   },
+   {
+    "text": "Butta gli spaghetti in abbondante acqua bollente salata e contemporaneamente unisci al sugo la rana pescatrice, alzando un po' la fiamma.",
+    "minutes": 5,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "A metà del tempo di cottura scola gli spaghetti nella padella e saltali a fuoco vivace mescolando di continuo perché rilascino amido, aggiungendo acqua di cottura se il sugo asciuga; regola di sale.",
+    "minutes": 4,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "Due minuti prima del dente unisci scampi e gamberi grossi, un minuto prima i gamberetti, le cozze e le vongole; pepa e aggiungi abbondante prezzemolo.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "Spegni, aggiungi un filo d'olio e manteca 30-40 secondi; copri e lascia riposare 2 minuti, poi completa con altro prezzemolo, pepe, un filo d'olio a crudo e scorza di limone grattugiata.",
+    "minutes": 3,
+    "timer_min": 2,
+    "technique": "plate"
+   }
+  ],
+  "prep_min": 60,
+  "cook_min": 140,
+  "total_min": 200,
+  "active_min": 110,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://cucinaregionaleitaliana.it/fuori-menu/spaghetti-allo-scoglio-fuori-menu/"
+ }
+}

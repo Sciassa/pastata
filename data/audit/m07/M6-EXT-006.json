@@ -1,0 +1,20 @@
+{
+ "candidate_id": "M6-EXT-006",
+ "status": "needs_review",
+ "reviewed_at": "2026-12-16",
+ "source_read": "none",
+ "source_url": "https://www.comune.morgongiori.or.it/vivere-il-comune/territorio/lorighittas/",
+ "source_servings": null,
+ "checks": {
+  "quantità": "non verificabili",
+  "passaggi": "tecnica dell'intreccio non confrontabile con la fonte"
+ },
+ "findings": [
+  "Fonte principale (Comune di Morgongiori) non letta; fonte alternativa Conad respinta (403).",
+  "Da distinguere in revisione: tecnica dell'anello a due fili ritorti dal Comune, quantità dalla scheda Conad.",
+  "Ricerca web non disponibile in questa sessione."
+ ],
+ "decision": "reserve",
+ "reason": "Né la pagina del Comune di Morgongiori (tecnica) né la scheda Conad (quantità) sono leggibili nella cache (risposta vuota e 403): tecnica e dosi non verificabili.",
+ "patch": {}
+}

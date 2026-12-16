@@ -1,0 +1,192 @@
+{
+ "candidate_id": "M6-EXT-010",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://blog.giallozafferano.it/lacucinadiliberte/cannelloni-ricotta-e-spinaci/",
+ "source_servings": 5,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 5 (15 fogli di pasta fresca, ricotta 500, spinaci 400, parmigiano 100 di cui 80 g nel ripieno, 1 uovo, 600 ml di besciamella)",
+  "tempi": "fonte 40 di cottura/50 totali: con spinaci, raffreddamento, scottatura delle 15 sfoglie e farcitura realistico 85",
+  "passaggi": "metodo della fonte con sfoglie e besciamella già pronte",
+  "sicurezza": "ripieno con uovo crudo tenuto in frigo e cotto in forno (71 °C al centro)",
+  "allergeni": "glutine, uova, latte"
+ },
+ "findings": [
+  "La fonte usa sfoglie all'uovo e besciamella già pronte (suggerendo di farle in casa a parte): tolti impasto e besciamella fatti in casa dell'app, che non sono descritti dalla fonte.",
+  "Ricotta, spinaci e parmigiano nella lista della fonte senza unità: grammi, coerenti con gli '80 g di parmigiano' del procedimento.",
+  "Dosi per 2 della scheda sostituite con quelle della fonte per 5.",
+  "Complessità 4 → 3 con sfoglie e besciamella pronte; forno 20 min come nella fonte."
+ ],
+ "decision": "publish",
+ "patch": {
+  "title_it": "Cannelloni ricotta e spinaci con sfoglie fresche e besciamella",
+  "description_it": "Sfoglie all'uovo fresche scottate, farcite di ricotta e spinaci, arrotolate e gratinate in forno con besciamella e parmigiano.",
+  "complexity_rating": 3,
+  "complexity_why": "Sfoglie da scottare una a una, ripieno asciutto, arrotolamento e gratinatura.",
+  "equipment": [
+   "padella",
+   "pentola",
+   "canovacci",
+   "teglia",
+   "forno"
+  ],
+  "substitutions": [
+   "Sfoglia e besciamella fatte in casa, come suggerisce la fonte: tempi e difficoltà aumentano."
+  ],
+  "ingredients": [
+   {
+    "name": "fogli di pasta all'uovo fresca",
+    "qty": 15,
+    "unit": "pz",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "ricotta vaccina",
+    "qty": 500,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "component": "ripieno",
+    "note": "ben sgocciolata",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "spinaci freschi",
+    "qty": 400,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "component": "ripieno",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "Parmigiano Reggiano grattugiato",
+    "qty": 100,
+    "unit": "g",
+    "group": "condimento",
+    "note": "80 g nel ripieno, il resto in superficie",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "uovo",
+    "qty": 1,
+    "unit": "pz",
+    "group": "condimento",
+    "component": "ripieno",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "noce moscata",
+    "qty": 1,
+    "unit": "pizzico",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pepe",
+    "qty": 1,
+    "unit": "pizzico",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "un pizzico per gli spinaci e uno per il ripieno, più quello per l'acqua",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "besciamella pronta",
+    "qty": 600,
+    "unit": "ml",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio di oliva",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "burro",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 5,
+  "steps": [
+   {
+    "text": "Lava e sgocciola gli spinaci e lasciali appassire in padella con l'olio e un pizzico di sale; falli raffreddare.",
+    "minutes": 15,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Trita finemente gli spinaci al coltello e mescolali in una ciotola con la ricotta, l'uovo, la parte di parmigiano per il ripieno, pepe, un pizzico di sale e noce moscata; copri e metti in frigorifero.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "mix"
+   },
+   {
+    "text": "Porta a bollore l'acqua salata e scotta per pochi secondi le sfoglie, poche alla volta; raffreddale in acqua fredda e stendile senza sovrapporle su canovacci inumiditi. Accendi il forno statico a 180 °C.",
+    "minutes": 20,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "Farcisci ogni sfoglia con una parte del ripieno e arrotolala a cannellone.",
+    "minutes": 15,
+    "timer_min": null,
+    "technique": "shape"
+   },
+   {
+    "text": "Stendi un velo di besciamella sul fondo di una teglia, disponi i cannelloni e coprili con il resto della besciamella, qualche fiocchetto di burro e il parmigiano rimasto.",
+    "minutes": 5,
+    "timer_min": null,
+    "technique": "plate"
+   },
+   {
+    "text": "Inforna a 180 °C per circa 20 minuti e servi i cannelloni caldi o tiepidi.",
+    "minutes": 20,
+    "timer_min": 20,
+    "technique": "bake"
+   }
+  ],
+  "prep_min": 60,
+  "cook_min": 25,
+  "total_min": 85,
+  "active_min": 60,
+  "source_total_min": 50,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://blog.giallozafferano.it/lacucinadiliberte/cannelloni-ricotta-e-spinaci/"
+ }
+}

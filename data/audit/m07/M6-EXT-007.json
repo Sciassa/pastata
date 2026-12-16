@@ -1,0 +1,24 @@
+{
+ "candidate_id": "M6-EXT-007",
+ "status": "needs_review",
+ "reviewed_at": "2026-12-16",
+ "source_read": "page",
+ "source_url": "https://www.bolognawelcome.com/it/altro/ricette-e-prodotti-tipici/lasagne-verdi-alla-bolognese",
+ "source_servings": null,
+ "checks": {
+  "quantità": "fonte per 8: ragù 1 kg, Parmigiano 400 g, besciamella con 100 g di farina, 1 l di latte, burro circa 200 g, sfoglia verde con 700 g di farina, 3 uova, 350 g di spinaci lessati",
+  "passaggi": "descritto solo il montaggio (almeno 6 strati) e il forno a 180 °C per 25-30 min, riposo 5 min"
+ },
+ "findings": [
+  "Fonte letta come pagina: ricetta dell'Accademia Italiana della Cucina per 8 persone.",
+  "Le dosi dell'app per 2 (160 g di farina, 1 uovo, ragù fatto in casa con 180 g di macinato) non sono della fonte.",
+  "Il ragù è un ingrediente pronto nella fonte; la sfoglia e la besciamella non sono descritte; il burro serve sia per la besciamella sia per i fiocchetti senza ripartizione."
+ ],
+ "decision": "reserve",
+ "reason": "La ricetta depositata (Bologna Welcome, 8 persone) dà solo le dosi di sfoglia verde e besciamella senza descriverne la preparazione, usa 1 kg di ragù già pronto e un panetto di burro da ripartire: completare il metodo richiederebbe passaggi non giustificati dalla fonte.",
+ "patch": {
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://www.bolognawelcome.com/it/altro/ricette-e-prodotti-tipici/lasagne-verdi-alla-bolognese"
+ }
+}

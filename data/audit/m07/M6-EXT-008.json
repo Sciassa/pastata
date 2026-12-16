@@ -1,0 +1,185 @@
+{
+ "candidate_id": "M6-EXT-008",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://blog.giallozafferano.it/letortedigessica/anelletti-alla-siciliana-con-melanzane/",
+ "source_servings": 5,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 5 (500 g di anelletti, 600 g di ragù pronto, 5 melanzane grandi, 100 g di cotto, 150 g di caciocavallo, 50 g di Grana, 2 uova sode)",
+  "tempi": "fonte 60/25; con 30 min di spurgo, frittura di 5 melanzane, pasta, forno e riposo: 150",
+  "passaggi": "melanzane salate e fritte, stampo a ciambella col pangrattato, anelletti al dente conditi, strati con uova e caciocavallo, forno 190 °C ventilato 25 min, sformatura",
+  "sicurezza": "frittura con poche fette alla volta; uova sode ben cotte",
+  "allergeni": "glutine, uova, latte, sedano (possibile nel ragù)"
+ },
+ "findings": [
+  "Dosi per 2 della scheda sostituite con quelle della fonte per 5.",
+  "Il ragù è un ingrediente già pronto nella fonte (che rimanda a una sua ricetta): tolti macinato, passata, soffritto e piselli inventati dall'app.",
+  "Il caciocavallo è in lista ma non nei passaggi della fonte; l'introduzione lo colloca nel ripieno ('caciocavallo filante') insieme alle uova sode.",
+  "Inclusi i 30 min di spurgo delle melanzane e la frittura di 5 melanzane grandi: totale realistico 150 min (fonte 60 + 25)."
+ ],
+ "decision": "publish",
+ "patch": {
+  "complexity_why": "Frittura delle melanzane, rivestimento dello stampo, montaggio a strati e sformatura senza rotture.",
+  "equipment": [
+   "scolapasta",
+   "padella per friggere",
+   "pentola",
+   "stampo a ciambella",
+   "forno"
+  ],
+  "food_safety": [
+   "Friggi poche fette alla volta senza riempire troppo la padella; usa uova sode ben cotte."
+  ],
+  "ingredients": [
+   {
+    "name": "anelletti siciliani",
+    "qty": 500,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "ragù alla siciliana già pronto",
+    "qty": 600,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "note": "con piselli",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "melanzane ovali nere",
+    "qty": 5,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": true,
+    "note": "grandi",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "prosciutto cotto",
+    "qty": 100,
+    "unit": "g",
+    "group": "condimento",
+    "note": "tritato",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "caciocavallo",
+    "qty": 150,
+    "unit": "g",
+    "group": "condimento",
+    "note": "o provola dolce, a cubetti",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "Grana Padano grattugiato",
+    "qty": 50,
+    "unit": "g",
+    "group": "condimento",
+    "note": "più quello per la superficie",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "uova sode",
+    "qty": 2,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "pangrattato",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "olio di semi per friggere",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "scale": "asNeeded",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 5,
+  "steps": [
+   {
+    "text": "Lava le melanzane, tagliale a fette non troppo sottili e disponile a strati in uno scolapasta, salando ogni strato; lasciale riposare circa 30 minuti.",
+    "minutes": 40,
+    "timer_min": 30,
+    "technique": "rest"
+   },
+   {
+    "text": "Strizza le fette tra le mani e friggile poche alla volta in abbondante olio di semi caldo, finché sono dorate sui due lati; scolale su carta assorbente.",
+    "minutes": 35,
+    "timer_min": null,
+    "technique": "fry"
+   },
+   {
+    "text": "Ungi generosamente uno stampo a ciambella, cospargilo di pangrattato e rivestilo completamente di melanzane leggermente sovrapposte, sul fondo, sui bordi e attorno al centro. Accendi il forno ventilato a 190 °C.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "plate"
+   },
+   {
+    "text": "Cuoci gli anelletti in abbondante acqua salata e scolali un minuto prima del dente; condiscili in una ciotola con buona parte del ragù, una generosa manciata di Grana e il prosciutto tritato.",
+    "minutes": 20,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "Versa nello stampo una prima parte di anelletti, poi qualche cucchiaio di ragù, altro Grana, le uova sode a pezzetti e il caciocavallo a cubetti; copri con il resto della pasta e una spolverata di Grana, ripiega le melanzane verso l'interno e aggiungine altre sopra per sigillare.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "plate"
+   },
+   {
+    "text": "Cuoci in forno ventilato a 190 °C per circa 25 minuti, finché la superficie è dorata e il ripieno filante.",
+    "minutes": 25,
+    "timer_min": 25,
+    "technique": "bake"
+   },
+   {
+    "text": "Lascia riposare qualche minuto perché si compatti, poi capovolgi delicatamente il timballo su un piatto da portata e servilo caldo.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "rest"
+   }
+  ],
+  "prep_min": 95,
+  "cook_min": 55,
+  "total_min": 150,
+  "active_min": 95,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://blog.giallozafferano.it/letortedigessica/anelletti-alla-siciliana-con-melanzane/"
+ }
+}

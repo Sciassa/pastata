@@ -1,0 +1,191 @@
+{
+ "candidate_id": "M6-EXT-005",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://www.sainsburysmagazine.co.uk/recipes/mains/biang-biang-noodles",
+ "source_servings": 2,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 2 (300 g di farina, mezzo cucchiaino di sale, fino a 140 ml d'acqua, 1 cucchiaio di olio di semi e 1 di olio piccante, 4 cipollotti, 2 spicchi d'aglio)",
+  "tempi": "fonte 55 min 'più i riposi' (20 + 20 + 60): totale 155, attivi 55",
+  "passaggi": "impasto, due riposi da 20 min, cilindretti oliati a riposo 1 ora, stesura con la bacchetta, tiratura e battitura, cottura 2-3 min, olio quasi fumante",
+  "sicurezza": "olio caldo versato in ciotole stabili e resistenti al calore",
+  "allergeni": "glutine, soia"
+ },
+ "findings": [
+  "La scheda dell'app aveva 250 g di farina, cavolo cinese, aceto di riso e peperoncino in fiocchi non presenti nella fonte: sostituita con la ricetta Sainsbury's Magazine per 2.",
+  "Noodles tirati a mano come nella fonte (non confezionati); i riposi 20 + 20 + 60 min sono nel totale (125 → 155).",
+  "Pezzi modellati a cilindretti di circa 6 x 3 cm (12 nella dose base), ciascuno tirato e diviso in due noodles."
+ ],
+ "decision": "publish",
+ "patch": {
+  "equipment": [
+   "ciotola capiente",
+   "piano di lavoro",
+   "bacchetta cinese",
+   "pentola",
+   "pentolino",
+   "ciotole resistenti al calore"
+  ],
+  "substitutions": [
+   "Con noodles acquistati la ricetta diventa una variante di livello 2, non la stessa preparazione."
+  ],
+  "ingredients": [
+   {
+    "name": "farina 00",
+    "qty": 300,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "component": "impasto",
+    "note": "più poca per spolverare",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sale fino",
+    "qty": 0.5,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "component": "impasto",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "acqua a temperatura ambiente",
+    "qty": 140,
+    "unit": "ml",
+    "group": "pasta",
+    "component": "impasto",
+    "note": "fino a; aggiungila poco alla volta",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio di semi",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "più quello per ungere",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "olio piccante cinese",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": true,
+    "note": "o a gusto",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "cipollotti",
+    "qty": 4,
+    "unit": "pz",
+    "group": "condimento",
+    "note": "affettati fini",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "aglio",
+    "qty": 2,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "schiacciati",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "salsa di soia",
+    "qty": null,
+    "unit": "qb",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sale per l'acqua",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 2,
+  "steps": [
+   {
+    "text": "In una ciotola capiente mescola farina e sale, poi aggiungi poco alla volta l'acqua a temperatura ambiente, mescolando, finché l'impasto si compatta.",
+    "minutes": 5,
+    "timer_min": null,
+    "technique": "mix"
+   },
+   {
+    "text": "Sul piano leggermente infarinato impasta 8-10 minuti, finché l'impasto è sodo ma liscio; coprilo e lascialo riposare 20 minuti.",
+    "minutes": 30,
+    "timer_min": 20,
+    "technique": "knead"
+   },
+   {
+    "text": "Impasta ancora un paio di minuti, copri e lascia riposare altri 20 minuti.",
+    "minutes": 22,
+    "timer_min": 20,
+    "technique": "knead"
+   },
+   {
+    "text": "Dividi l'impasto in pezzi uguali e modella ciascuno a cilindretto di circa 6 x 3 cm; mettili su un piatto unto, spennellali d'olio, copri e lascia riposare 1 ora.",
+    "minutes": 65,
+    "timer_min": 60,
+    "technique": "rest"
+   },
+   {
+    "text": "Uno alla volta appiattisci e stendi ogni cilindretto in un rettangolo lungo quanto una bacchetta; premi la bacchetta lungo il centro per segnare un solco.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "roll"
+   },
+   {
+    "text": "Prendi le estremità e tira delicatamente la pasta facendola oscillare, così che il centro sbatta sul piano, finché il nastro è lungo circa 50 cm e spesso 1 mm; separalo in due lungo il solco e tieni i noodles distesi su un piano infarinato.",
+    "minutes": 20,
+    "timer_min": null,
+    "technique": "shape"
+   },
+   {
+    "text": "Porta a bollore abbondante acqua salata e metti l'olio di semi e l'olio piccante in un pentolino.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "Cuoci i noodles 2-3 minuti, mescolando, finché salgono a galla; scolali e dividili in due ciotole calde con i cipollotti e l'aglio.",
+    "minutes": 3,
+    "timer_min": 3,
+    "technique": "boil"
+   },
+   {
+    "text": "Scalda gli oli finché quasi fumano e versali con cautela sui noodles; mescola, condisci con salsa di soia e servi.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "prep_min": 145,
+  "cook_min": 10,
+  "total_min": 155,
+  "active_min": 55,
+  "source_total_min": 55,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://www.sainsburysmagazine.co.uk/recipes/mains/biang-biang-noodles"
+ }
+}
