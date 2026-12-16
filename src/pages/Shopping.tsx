@@ -7,7 +7,7 @@ import { useStore } from '@/state/storage';
 import { useToast } from '@/state/toast';
 import { aggregate, groupByCategory, shoppingText, type ShoppingItem } from '@/domain/shopping';
 import { shoppingCategory } from '@/domain/ingredients';
-import { formatQuantity } from '@/domain/scaling';
+import { clampServings, formatQuantity, SERVINGS_MAX } from '@/domain/scaling';
 import { fold } from '@/domain/text';
 import { RecipeNumber } from '@/components/Brand';
 import { Confirm } from '@/components/Sheet';
@@ -39,7 +39,7 @@ export default function Shopping() {
       it.manual ? { ...st, manual: st.manual.filter((m) => m.key !== it.key) } : { ...st, removed: [...st.removed, it.key], checked: st.checked.filter((k) => k !== it.key) },
     );
   const setServings = (recipeId: string, n: number) =>
-    shoppingStore.set((st) => ({ ...st, sources: st.sources.map((x) => (x.recipeId === recipeId ? { ...x, servings: Math.min(12, Math.max(1, n)) } : x)) }));
+    shoppingStore.set((st) => ({ ...st, sources: st.sources.map((x) => (x.recipeId === recipeId ? { ...x, servings: clampServings(n) } : x)) }));
   const removeSource = (recipeId: string) => shoppingStore.set((st) => ({ ...st, sources: st.sources.filter((x) => x.recipeId !== recipeId) }));
 
   const addManual = () => {
@@ -144,7 +144,7 @@ export default function Shopping() {
                           <Minus size={14} aria-hidden="true" />
                         </button>
                         <output className="t-data">{src.servings}</output>
-                        <button type="button" className="icon-btn icon-btn--sm" aria-label="Più" disabled={src.servings >= 12} onClick={() => setServings(r.id, src.servings + 1)}>
+                        <button type="button" className="icon-btn icon-btn--sm" aria-label="Più" disabled={src.servings >= SERVINGS_MAX} onClick={() => setServings(r.id, src.servings + 1)}>
                           <Plus size={14} aria-hidden="true" />
                         </button>
                       </div>

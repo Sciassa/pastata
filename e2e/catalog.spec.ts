@@ -48,8 +48,8 @@ test('dettaglio: porzioni dinamiche, preferiti, spesa', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Mezze maniche ricotta');
   const pasta = page.locator('.ing').filter({ hasText: 'mezze maniche rigate' }).locator('.ing__qty');
   await expect(pasta).toHaveText('160 g');
-  await page.getByRole('button', { name: 'Una porzione in più' }).click();
-  await page.getByRole('button', { name: 'Una porzione in più' }).click();
+  await page.getByRole('button', { name: 'Una persona in più' }).click();
+  await page.getByRole('button', { name: 'Una persona in più' }).click();
   await expect(page.getByText('4 persone')).toBeVisible();
   await expect(pasta).toHaveText('320 g');
   await expect(page).toHaveURL(/porzioni=4/);

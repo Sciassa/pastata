@@ -33,7 +33,8 @@ export function aggregate(recipes: Recipe[], sources: ShoppingSource[]): Shoppin
       const norm = normalizeIngredient(ing.name);
       if (norm === 'acqua di cottura' || norm === 'acqua') continue;
       const [unit, mul] = BASE[ing.unit] ?? [ing.unit, 1];
-      const qty = ing.qty === null ? null : ing.qty * mul;
+      // Intervalli ("2–3 cucchiai"): per la spesa conta l'estremo alto.
+      const qty = ing.qty === null ? null : (ing.qtyMax ?? ing.qty) * mul;
       const summable = qty !== null && unit !== 'qb' && unit !== 'pizzico';
       const key = `${norm}|${summable ? unit : 'qb'}`;
       const prev = map.get(key);

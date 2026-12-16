@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { makeRecipe } from '@/test/fixtures';
-import { scaleIngredients, formatQuantity, formatNumber } from './scaling';
+import { scaleIngredients, formatQuantity, formatNumber, scalingNotes, servingsFromParam } from './scaling';
 import { speedFromMinutes, ratingLabel } from './ratings';
 import { applyFilters, EMPTY_FILTERS, filtersToParams, paramsToFilters, searchScore } from './filters';
 import { drawRecipe, seeded } from './draw';
@@ -10,44 +10,65 @@ import { normalizeIngredient, dietFlags, shoppingCategory } from './ingredients'
 import { findDuplicates } from './dedup';
 import { reconcile } from './reconcile';
 import { canonicalUrl, slugify, shortHash } from './text';
-import { CATEGORIES, DIETS } from './schema';
+import { CATEGORIES, DIETS, type Ingredient } from './schema';
 import { DEFAULT_STORY, readStory, storyParts } from './settings';
 import { classifyAvailability } from './availability';
 
-describe('porzioni', () => {
-  const r = makeRecipe();
-  it('scala linearmente grammi e arrotonda in modo da cucina', () => {
-    const s = scaleIngredients(r.ingredients, 2, 3);
-    expect(s[0]!.qty).toBe(270);
-    expect(s[1]!.qty).toBe(380); // 375 → 380
+describe('porzioni (M07: lineare dalla base, arrotondato solo a video)', () => {
+  const ing = (name: string, qty: number | null, unit: Ingredient['unit'], extra: Partial<Ingredient> = {}): Ingredient => ({
+    name, qty, unit, group: 'condimento', essential: false, optional: false, pantry: false, ...extra,
   });
-  it('non tocca il q.b. e non scende sotto 1 spicchio', () => {
-    const s = scaleIngredients(r.ingredients, 2, 1);
-    expect(s[3]!.qty).toBeNull();
+  // Pasta alla cenere, dosi della fonte per 4.
+  const cenere = [ing('penne', 350, 'g', { group: 'pasta' }), ing('gorgonzola dolce', 150, 'g'), ing('olive nere', 40, 'g'), ing('panna fresca', 150, 'g'), ing('sale', null, 'qb')];
+  const show = (servings: number) => scaleIngredients(cenere, 4, servings).slice(0, 4).map((i) => formatQuantity(i.qty, i.unit));
+  it('tabella della pasta alla cenere: 1, 2, 3, 4, 6 persone', () => {
+    expect(show(1)).toEqual(['87,5 g', '37,5 g', '10 g', '37,5 g']);
+    expect(show(2)).toEqual(['175 g', '75 g', '20 g', '75 g']);
+    expect(show(3)).toEqual(['262,5 g', '112,5 g', '30 g', '112,5 g']);
+    expect(show(4)).toEqual(['350 g', '150 g', '40 g', '150 g']);
+    expect(show(6)).toEqual(['525 g', '225 g', '60 g', '225 g']);
+  });
+  it('2 → 1 → 8 → 2 torna esattamente alla base: si calcola sempre dalla fonte', () => {
+    let view = scaleIngredients(cenere, 4, 2);
+    for (const n of [1, 8, 2]) view = scaleIngredients(cenere, 4, n);
+    expect(view.map((i) => i.qty)).toEqual([175, 75, 20, 75, null]);
+    expect(scaleIngredients(cenere, 4, 4)).toEqual(cenere);
+  });
+  it('q.b., pizzichi e acqua di cottura non cambiano; unità, note e facoltativi restano', () => {
+    const list = [ing('sale', null, 'qb'), ing('noce moscata', 1, 'pizzico'), ing('acqua di cottura', 1, 'bicchiere', { scale: 'asNeeded' }), ing('pinoli', 20, 'g', { optional: true, note: 'tostati' })];
+    const s = scaleIngredients(list, 2, 6);
+    expect(s[0]!.qty).toBeNull();
+    expect(s[1]!.qty).toBe(1);
     expect(s[2]!.qty).toBe(1);
+    expect(s[3]).toMatchObject({ qty: 60, unit: 'g', optional: true, note: 'tostati' });
   });
-  it('le spezie in cucchiaini crescono meno che linearmente', () => {
-    const [x] = scaleIngredients(
-      [{ name: 'paprika', qty: 1, unit: 'cucchiaino', group: 'dispensa', essential: false, optional: false, pantry: true }],
-      2,
-      4,
-    );
-    expect(x!.qty).toBe(2); // 1.75 → 2 (al mezzo)
-    const [y] = scaleIngredients(
-      [{ name: 'paprika', qty: 1, unit: 'cucchiaino', group: 'dispensa', essential: false, optional: false, pantry: true }],
-      2,
-      3,
-    );
-    expect(y!.qty).toBe(1.5);
+  it('intervalli: entrambi gli estremi si scalano', () => {
+    const [x] = scaleIngredients([ing('olio', 2, 'cucchiaio', { qtyMax: 3 })], 2, 4);
+    expect(x).toMatchObject({ qty: 4, qtyMax: 6 });
+    expect(formatQuantity(x!.qty, x!.unit, x!.qtyMax)).toBe('4–6 cucchiai');
   });
-  it('formatta frazioni e plurali', () => {
-    expect(formatNumber(1.5)).toBe('1 ½');
-    expect(formatNumber(0.25)).toBe('¼');
+  it('mezzi spicchi, mezze uova e cucchiaini frazionari si mostrano come frazioni', () => {
+    const s = scaleIngredients([ing('aglio', 1, 'spicchio'), ing('uova', 1, 'pz'), ing('paprika', 1, 'cucchiaino')], 4, 2);
+    expect(s.map((i) => formatQuantity(i.qty, i.unit))).toEqual(['½ spicchio', '½', '½ cucchiaino']);
     expect(formatQuantity(1.5, 'cucchiaio')).toBe('1 ½ cucchiai');
-    expect(formatQuantity(1, 'spicchio')).toBe('1 spicchio');
-    expect(formatQuantity(null, 'qb')).toBe('q.b.');
-    expect(formatQuantity(1200, 'g')).toBe('1 kg'.replace('1', '1,2'));
+  });
+  it('un tuorlo per raviolone resta intero (politica per pezzo)', () => {
+    const list = [ing('tuorli', 4, 'pz', { scale: 'byPiece' }), ing('farina 00', 400, 'g', { scale: 'byBatch', component: 'impasto' })];
+    const s = scaleIngredients(list, 4, 3);
+    expect(s[0]!.qty).toBe(3);
+    expect(scaleIngredients(list, 4, 1)[0]!.qty).toBe(1);
+    expect(s[1]!.qty).toBe(300); // impasto: proporzionale, idratazione invariata
+    expect(scalingNotes(list, 4, 8).join(' ')).toMatch(/lotti/);
+  });
+  it('farine e pesi piccoli con precisione al decimo', () => {
+    expect(formatQuantity(7.25, 'g')).toBe('7,3 g');
+    expect(formatQuantity(1200, 'g')).toBe('1,2 kg');
     expect(formatQuantity(3, 'pz')).toBe('3');
+    expect(formatQuantity(null, 'qb')).toBe('q.b.');
+    expect(formatNumber(0.25)).toBe('¼');
+  });
+  it('persone: 1–8, default 2', () => {
+    expect([null, '0', '1', '5', '8', '12', 'abc'].map(servingsFromParam)).toEqual([2, 2, 1, 5, 8, 8, 2]);
   });
 });
 

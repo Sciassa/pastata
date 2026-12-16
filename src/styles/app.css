@@ -1993,6 +1993,17 @@ textarea.input {
 .stepper--sm {
   border-color: var(--c-line);
 }
+/* Slider persone (M07): stesso valore dei pulsanti ±, area tattile ampia. */
+.servings-slider {
+  display: block;
+  margin-block: var(--s-2) var(--s-1);
+}
+.servings-slider input {
+  width: 100%;
+  min-height: 44px;
+  accent-color: var(--c-red);
+  cursor: pointer;
+}
 .stepper--sm output {
   min-width: 1.5rem;
   text-align: center;
@@ -3708,4 +3719,29 @@ a.timeline__what:hover {
 .grid-cards__more {
   grid-column: 1 / -1;
   height: 1px;
+}
+
+/* Guida alla pastata (M07): testo lungo, misura di lettura comoda. */
+.guide {
+  max-width: 46rem;
+}
+.guide__block {
+  margin-block: var(--s-6);
+}
+.guide__block h2 {
+  margin-bottom: var(--s-2);
+}
+.guide__block p + p {
+  margin-top: var(--s-2);
+}
+.guide__list {
+  display: grid;
+  gap: var(--s-2);
+  padding-left: 1.2rem;
+  list-style: disc;
+}
+.guide a {
+  color: var(--c-red-text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }

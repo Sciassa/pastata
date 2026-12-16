@@ -22,6 +22,7 @@ const NAV = [
 const MORE = [
   { to: '/la-nostra-storia', label: 'La nostra storia' },
   { to: '/in-casa', label: 'Cosa abbiamo in casa?' },
+  { to: '/guida', label: 'Guida alla pastata' },
   { to: '/ricette?raccolta=favorite', label: 'Preferite' },
   { to: '/hall-of-fame', label: 'Hall of Fame' },
   { to: '/profilo', label: 'Profilo e impostazioni' },
