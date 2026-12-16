@@ -86,7 +86,7 @@ export interface CatalogDecision {
   note: string | null;
 }
 
-export type SettingKey = 'dedication' | 'categories' | 'featured' | 'profile' | 'story';
+export type SettingKey = 'dedication' | 'categories' | 'featured' | 'profile' | 'story' | 'catalog_limits';
 /** Impostazioni leggibili solo dai membri (come in RLS: settings_public_read). */
 export const PRIVATE_SETTINGS: readonly SettingKey[] = ['dedication', 'story'];
 

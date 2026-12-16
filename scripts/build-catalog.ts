@@ -6,6 +6,7 @@
  * `--check`: verifica soltanto che data/recipes.json rispetti lo schema e le regole (usato da `npm run build`).
  */
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
+import { candidateVersionHash, stagedOutcome } from './catalog/lib';
 import { join } from 'node:path';
 import { z } from 'zod';
 import {
@@ -482,8 +483,7 @@ function auditEvidence(a: Audit): string {
   return `Audit M07 del ${a.reviewed_at}: ${how}${a.source_servings ? `, ${a.source_servings} porzioni dichiarate o stimate` : ''}.`;
 }
 
-/** Audit superato: le nuove entrano solo se verificate; le storiche anche se corrette e in attesa dell'ultima occhiata. */
-const PUBLISHABLE_NEW = new Set(['verified']);
+/** Audit superato: le nuove entrano solo se verificate (vedi stagedOutcome); le storiche anche se corrette e in attesa dell'ultima occhiata. */
 const PUBLISHABLE_BASELINE = new Set(['verified', 'corrected_pending_review']);
 
 function build(): void {
@@ -533,10 +533,14 @@ function build(): void {
       if (cidRaw && seen.has(cidRaw)) throw new Error(`candidate_id ripetuto ${cidRaw} (${file}): import non idempotente`);
       if (cidRaw) seen.add(cidRaw);
       const audit = cidRaw ? audits.get(cidRaw) : undefined;
+      // M08: l'impronta di approvazione copre l'intera versione pubblicabile: record grezzo della candidata, eventuale
+      // revisione e audit completo (esito, fonte, porzioni, correzioni, rilievi). Cambia una virgola → serve nuova approvazione.
+      const versionHash = staged && cidRaw && audit ? candidateVersionHash(item, review[cidRaw], audit) : null;
+      let archiveOnly = false;
       if (staged) {
         const appr = cidRaw ? approvals[cidRaw] : undefined;
-        const ownerApproved = Boolean(audit && appr && !appr.revoked && appr.hash === audit.hash && audit.status === 'verified' && audit.decision !== 'reject');
-        const ok = Boolean(audit && PUBLISHABLE_NEW.has(audit.status) && (audit.decision === 'publish' || ownerApproved));
+        const { outcome, ownerApproved } = stagedOutcome(audit, appr, versionHash);
+        const ok = outcome === 'active';
         if (cidRaw && audit)
           auditLog[cidRaw] = { status: audit.status, decision: audit.decision, hash: audit.hash, outcome: ok ? (ownerApproved ? 'pubblicata (approvata dall\'owner)' : 'pubblicata') : 'non pubblicata' };
         if (!ok) {
@@ -556,12 +560,15 @@ function build(): void {
               totalMin: (audit?.patch as { total_min?: number } | undefined)?.total_min ?? it.total_min,
               ingredients: (((audit?.patch as { ingredients?: Raw['ingredients'] } | undefined)?.ingredients ?? it.ingredients) || []).map((i) => i.name).slice(0, 14),
               role: initial.has(cidRaw!) ? 'iniziale' : 'riserva',
-              audit: audit ? { status: audit.status, decision: audit.decision, hash: audit.hash, findings: audit.findings.slice(0, 6), reason: audit.reason ?? null } : null,
+              audit: audit ? { status: audit.status, decision: audit.decision, hash: versionHash, findings: audit.findings.slice(0, 6), reason: audit.reason ?? null } : null,
               approvable: Boolean(audit && audit.status === 'verified'),
             });
-          continue;
+          // Già pubblicata e poi ritirata (rollback) o cambiata dopo l'approvazione: esce dal catalogo attivo ma resta
+          // nel dataset come archiviata, così diario e preferiti che la citano la ritrovano.
+          if (outcome === 'queue') continue;
+          archiveOnly = true;
         }
-        if (!initial.has(cidRaw!) && !audit!.reason && !ownerApproved)
+        if (!archiveOnly && !initial.has(cidRaw!) && !audit!.reason && !ownerApproved)
           throw new Error(`${cidRaw}: riserva promossa senza motivazione (campo reason dell'audit)`);
       }
       candidates++;
@@ -596,7 +603,7 @@ function build(): void {
       }
       const rec = mapRaw(raw, issues, (curation.titleOnly ?? []).includes(raw.candidate_id) && !(audit && audit.source_read !== 'none'));
       if (audit) {
-        rec.audit = { status: audit.status, reviewedAt: audit.reviewed_at, sourceServings: audit.source_servings, hash: audit.hash };
+        rec.audit = { status: audit.status, reviewedAt: audit.reviewed_at, sourceServings: audit.source_servings, hash: versionHash ?? audit.hash };
         if (audit.source_read !== 'none') {
           rec.source.contentBasis = 'page';
           // La nota di adattamento precedente parlava di dosi stimate dai risultati di ricerca: dopo la lettura della
@@ -607,6 +614,10 @@ function build(): void {
         }
       }
       const id = (ids[raw.candidate_id] ??= `${slugify(rec.title, 48)}-${shortHash(rec.source.url, 4)}`);
+      if (archiveOnly) {
+        archivedOut.push({ raw, rec: { ...rec, status: 'archived' }, id });
+        continue;
+      }
       if (audit && !staged) {
         const ok = PUBLISHABLE_BASELINE.has(audit.status) && audit.decision === 'publish';
         auditLog[raw.candidate_id] = { status: audit.status, decision: audit.decision, hash: audit.hash, outcome: ok ? 'pubblicata' : 'archiviata' };

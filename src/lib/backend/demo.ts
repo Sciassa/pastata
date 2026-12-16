@@ -169,7 +169,7 @@ const ExportSchema = z.object({
   }),
   photos: z.array(z.object({ path: z.string().regex(PHOTO_PATH), dataUrl: z.string() })).max(5000),
 });
-const SETTING_KEYS: readonly SettingKey[] = ['dedication', 'categories', 'featured', 'profile', 'story'];
+const SETTING_KEYS: readonly SettingKey[] = ['dedication', 'categories', 'featured', 'profile', 'story', 'catalog_limits'];
 
 export interface DemoControls {
   readonly personas: readonly DemoPersona[];

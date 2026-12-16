@@ -1,170 +1,170 @@
 {
- "candidate_id": "M4-EXT-028",
- "status": "verified",
- "reviewed_at": "2026-12-16",
- "source_read": "page",
- "source_url": "https://www.kikkoman.com/en/cookbook/recipe/00000660.html",
- "source_servings": 2,
- "checks": {
-  "quantità": "dalla fonte per 2: 540 g udon bolliti, 80 g maiale, mezza cipolla, 300 ml dashi, 2,5 cucchiai di soia, 2 di mirin, 1/2 cucchiaio di curry, 1 di fecola, 2 d'acqua",
-  "tempi": "non dichiarati: brodo 5 min più addensatura, udon scaldati in parallelo",
-  "passaggi": "metodo della fonte: brodo di dashi con soia e mirin, curry e fecola per addensare, udon a parte",
-  "sicurezza": "maiale cotto nel brodo",
-  "allergeni": "glutine, soia, pesce (dashi)"
- },
- "findings": [
-  "La versione precedente usava spaghetti, brodo vegetale e zucchero al posto di udon, dashi e mirin: lista rifatta dalla fonte (2 persone).",
-  "Curry e fecola stemperati in acqua e uniti al brodo, come nella fonte."
- ],
- "decision": "reserve",
- "reason": "riserva: verificata sulla fonte (udon), non necessaria ora",
- "patch": {
-  "title_it": "Udon in brodo al curry con maiale",
-  "pasta_shape": "udon",
-  "pasta_alternatives": [
-   "spaghetti"
+  "candidate_id": "M4-EXT-028",
+  "status": "verified",
+  "reviewed_at": "2026-12-16",
+  "source_read": "page",
+  "source_url": "https://www.kikkoman.com/en/cookbook/recipe/00000660.html",
+  "source_servings": 2,
+  "checks": {
+    "quantità": "dalla fonte per 2: 540 g udon bolliti, 80 g maiale, mezza cipolla, 300 ml dashi, 2,5 cucchiai di soia, 2 di mirin, 1/2 cucchiaio di curry, 1 di fecola, 2 d'acqua",
+    "tempi": "non dichiarati: brodo 5 min più addensatura, udon scaldati in parallelo",
+    "passaggi": "metodo della fonte: brodo di dashi con soia e mirin, curry e fecola per addensare, udon a parte",
+    "sicurezza": "maiale cotto nel brodo",
+    "allergeni": "glutine, soia, pesce (dashi)"
+  },
+  "findings": [
+    "La versione precedente usava spaghetti, brodo vegetale e zucchero al posto di udon, dashi e mirin: lista rifatta dalla fonte (2 persone).",
+    "Curry e fecola stemperati in acqua e uniti al brodo, come nella fonte."
   ],
-  "allergens": [
-   "glutine",
-   "soia",
-   "pesce"
-  ],
-  "ingredients": [
-   {
-    "name": "udon già bolliti",
-    "qty": 540,
-    "unit": "g",
-    "group": "pasta",
-    "essential": true,
-    "note": "2 confezioni",
-    "optional": false,
-    "pantry": false
-   },
-   {
-    "name": "maiale a fettine sottili",
-    "qty": 80,
-    "unit": "g",
-    "group": "condimento",
-    "essential": true,
-    "optional": false,
-    "pantry": false
-   },
-   {
-    "name": "cipolla",
-    "qty": 0.5,
-    "unit": "pz",
-    "group": "condimento",
-    "essential": false,
-    "optional": false,
-    "pantry": false
-   },
-   {
-    "name": "dashi",
-    "qty": 300,
-    "unit": "ml",
-    "group": "condimento",
-    "essential": true,
-    "note": "brodo di bonito",
-    "optional": false,
-    "pantry": false
-   },
-   {
-    "name": "salsa di soia",
-    "qty": 2.5,
-    "unit": "cucchiaio",
-    "group": "condimento",
-    "essential": false,
-    "optional": false,
-    "pantry": false
-   },
-   {
-    "name": "mirin",
-    "qty": 2,
-    "unit": "cucchiaio",
-    "group": "condimento",
-    "essential": false,
-    "optional": false,
-    "pantry": false
-   },
-   {
-    "name": "curry in polvere",
-    "qty": 0.5,
-    "unit": "cucchiaio",
-    "group": "condimento",
-    "essential": true,
-    "component": "addensante",
-    "optional": false,
-    "pantry": false
-   },
-   {
-    "name": "fecola di patate",
-    "qty": 1,
-    "unit": "cucchiaio",
-    "group": "dispensa",
-    "pantry": true,
-    "component": "addensante",
-    "essential": false,
-    "optional": false
-   },
-   {
-    "name": "acqua",
-    "qty": 2,
-    "unit": "cucchiaio",
-    "group": "dispensa",
-    "pantry": true,
-    "component": "addensante",
-    "essential": false,
-    "optional": false
-   },
-   {
-    "name": "cipollotto",
-    "qty": 1,
-    "unit": "pz",
-    "group": "guarnizione",
-    "note": "tritato",
-    "essential": false,
-    "optional": false,
-    "pantry": false
-   }
-  ],
-  "servings": 2,
-  "steps": [
-   {
-    "text": "Affetta la cipolla un po' più spessa del solito, taglia il maiale a bocconi e trita il cipollotto. Metti a bollire l'acqua per gli udon.",
-    "minutes": 5,
-    "timer_min": null,
-    "technique": "chop"
-   },
-   {
-    "text": "Porta a bollore il dashi, aggiungi salsa di soia, mirin, cipolla e maiale e fai sobbollire 5 minuti.",
-    "minutes": 8,
-    "timer_min": 5,
-    "technique": "simmer"
-   },
-   {
-    "text": "Mescola il curry con la fecola e l'acqua, versalo nel brodo mescolando e riporta a bollore perché si addensi.",
-    "minutes": 2,
-    "timer_min": null,
-    "technique": "whisk"
-   },
-   {
-    "text": "Scalda gli udon in acqua bollente, scolali e mettili nelle ciotole.",
-    "minutes": 3,
-    "timer_min": null,
-    "technique": "boil"
-   },
-   {
-    "text": "Versa il brodo al curry sugli udon e cospargi con il cipollotto.",
-    "minutes": 1,
-    "timer_min": null,
-    "technique": "plate"
-   }
-  ],
-  "prep_min": 5,
-  "cook_min": 15,
-  "total_min": 20,
-  "source_verification": "fetched",
-  "source_verified_at": "2026-12-16",
-  "source_url": "https://www.kikkoman.com/en/cookbook/recipe/00000660.html"
- }
+  "decision": "publish",
+  "reason": "Rilascio approvato da Pietro nella revisione del 16.12 (candidata già verificata sulla fonte).",
+  "patch": {
+    "title_it": "Udon in brodo al curry con maiale",
+    "pasta_shape": "udon",
+    "pasta_alternatives": [
+      "spaghetti"
+    ],
+    "allergens": [
+      "glutine",
+      "soia",
+      "pesce"
+    ],
+    "ingredients": [
+      {
+        "name": "udon già bolliti",
+        "qty": 540,
+        "unit": "g",
+        "group": "pasta",
+        "essential": true,
+        "note": "2 confezioni",
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "maiale a fettine sottili",
+        "qty": 80,
+        "unit": "g",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "cipolla",
+        "qty": 0.5,
+        "unit": "pz",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "dashi",
+        "qty": 300,
+        "unit": "ml",
+        "group": "condimento",
+        "essential": true,
+        "note": "brodo di bonito",
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "salsa di soia",
+        "qty": 2.5,
+        "unit": "cucchiaio",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "mirin",
+        "qty": 2,
+        "unit": "cucchiaio",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "curry in polvere",
+        "qty": 0.5,
+        "unit": "cucchiaio",
+        "group": "condimento",
+        "essential": true,
+        "component": "addensante",
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "fecola di patate",
+        "qty": 1,
+        "unit": "cucchiaio",
+        "group": "dispensa",
+        "pantry": true,
+        "component": "addensante",
+        "essential": false,
+        "optional": false
+      },
+      {
+        "name": "acqua",
+        "qty": 2,
+        "unit": "cucchiaio",
+        "group": "dispensa",
+        "pantry": true,
+        "component": "addensante",
+        "essential": false,
+        "optional": false
+      },
+      {
+        "name": "cipollotto",
+        "qty": 1,
+        "unit": "pz",
+        "group": "guarnizione",
+        "note": "tritato",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      }
+    ],
+    "servings": 2,
+    "steps": [
+      {
+        "text": "Affetta la cipolla un po' più spessa del solito, taglia il maiale a bocconi e trita il cipollotto. Metti a bollire l'acqua per gli udon.",
+        "minutes": 5,
+        "timer_min": null,
+        "technique": "chop"
+      },
+      {
+        "text": "Porta a bollore il dashi, aggiungi salsa di soia, mirin, cipolla e maiale e fai sobbollire 5 minuti.",
+        "minutes": 8,
+        "timer_min": 5,
+        "technique": "simmer"
+      },
+      {
+        "text": "Mescola il curry con la fecola e l'acqua, versalo nel brodo mescolando e riporta a bollore perché si addensi.",
+        "minutes": 2,
+        "timer_min": null,
+        "technique": "whisk"
+      },
+      {
+        "text": "Scalda gli udon in acqua bollente, scolali e mettili nelle ciotole.",
+        "minutes": 3,
+        "timer_min": null,
+        "technique": "boil"
+      },
+      {
+        "text": "Versa il brodo al curry sugli udon e cospargi con il cipollotto.",
+        "minutes": 1,
+        "timer_min": null,
+        "technique": "plate"
+      }
+    ],
+    "prep_min": 5,
+    "cook_min": 15,
+    "total_min": 20,
+    "source_verification": "fetched",
+    "source_verified_at": "2026-12-16",
+    "source_url": "https://www.kikkoman.com/en/cookbook/recipe/00000660.html"
+  }
 }

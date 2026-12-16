@@ -1,161 +1,161 @@
 {
- "candidate_id": "M5-EXT-028",
- "status": "verified",
- "reviewed_at": "2026-12-16",
- "source_read": "page",
- "source_url": "https://blog.giallozafferano.it/studentiaifornelli/pasta-con-crema-di-zucca-e-funghi/",
- "source_servings": 2,
- "checks": {
-  "quantità": "dalla fonte per 2: 160 g pasta corta, 15 g porcini secchi, 50 g speck, 150-200 g zucca, 1 carota piccola, 1 spicchio; cipolla facoltativa",
-  "tempi": "non dichiarati: zucca 20 min, porcini in ammollo in parallelo: 40",
-  "passaggi": "metodo della fonte: crema di zucca e carota frullata col prezzemolo, porcini secchi reidratati e cotti con lo speck",
-  "sicurezza": "funghi cotti",
-  "allergeni": "glutine"
- },
- "findings": [
-  "Pagina senza JSON-LD: ingredienti trascritti (2 persone).",
-  "Porcini secchi 15 g (prima 120 g surgelati), speck 50 g, zucca 150-200 g come nella fonte.",
-  "Pasta corta della fonte: fusilli al posto delle tagliatelle all'uovo; titolo aggiornato.",
-  "Lo speck cuoce con i porcini, non dorato a parte."
- ],
- "decision": "reserve",
- "reason": "riserva: verificata sulla fonte, non necessaria ora",
- "patch": {
-  "title_it": "Fusilli con crema di zucca, porcini e speck",
-  "pasta_shape": "fusilli",
-  "ingredients": [
-   {
-    "name": "fusilli",
-    "qty": 160,
-    "unit": "g",
-    "group": "pasta",
-    "essential": true,
-    "note": "nella fonte pasta corta a scelta",
-    "optional": false,
-    "pantry": false
-   },
-   {
-    "name": "zucca pulita",
-    "qty": 150,
-    "qty_max": 200,
-    "unit": "g",
-    "group": "condimento",
-    "essential": true,
-    "optional": false,
-    "pantry": false
-   },
-   {
-    "name": "funghi porcini secchi",
-    "qty": 15,
-    "unit": "g",
-    "group": "condimento",
-    "essential": true,
-    "optional": false,
-    "pantry": false
-   },
-   {
-    "name": "speck a dadini",
-    "qty": 50,
-    "unit": "g",
-    "group": "condimento",
-    "essential": false,
-    "optional": false,
-    "pantry": false
-   },
-   {
-    "name": "carota",
-    "qty": 1,
-    "unit": "pz",
-    "group": "condimento",
-    "note": "piccola",
-    "essential": false,
-    "optional": false,
-    "pantry": false
-   },
-   {
-    "name": "cipolla bianca",
-    "qty": null,
-    "unit": "qb",
-    "group": "condimento",
-    "optional": true,
-    "essential": false,
-    "pantry": false
-   },
-   {
-    "name": "prezzemolo",
-    "qty": null,
-    "unit": "qb",
-    "group": "condimento",
-    "essential": false,
-    "optional": false,
-    "pantry": false
-   },
-   {
-    "name": "aglio",
-    "qty": 1,
-    "unit": "spicchio",
-    "group": "dispensa",
-    "pantry": true,
-    "essential": false,
-    "optional": false
-   },
-   {
-    "name": "olio extravergine d'oliva",
-    "qty": null,
-    "unit": "qb",
-    "group": "dispensa",
-    "pantry": true,
-    "essential": false,
-    "optional": false
-   },
-   {
-    "name": "sale",
-    "qty": null,
-    "unit": "qb",
-    "group": "dispensa",
-    "pantry": true,
-    "essential": false,
-    "optional": false
-   }
+  "candidate_id": "M5-EXT-028",
+  "status": "verified",
+  "reviewed_at": "2026-12-16",
+  "source_read": "page",
+  "source_url": "https://blog.giallozafferano.it/studentiaifornelli/pasta-con-crema-di-zucca-e-funghi/",
+  "source_servings": 2,
+  "checks": {
+    "quantità": "dalla fonte per 2: 160 g pasta corta, 15 g porcini secchi, 50 g speck, 150-200 g zucca, 1 carota piccola, 1 spicchio; cipolla facoltativa",
+    "tempi": "non dichiarati: zucca 20 min, porcini in ammollo in parallelo: 40",
+    "passaggi": "metodo della fonte: crema di zucca e carota frullata col prezzemolo, porcini secchi reidratati e cotti con lo speck",
+    "sicurezza": "funghi cotti",
+    "allergeni": "glutine"
+  },
+  "findings": [
+    "Pagina senza JSON-LD: ingredienti trascritti (2 persone).",
+    "Porcini secchi 15 g (prima 120 g surgelati), speck 50 g, zucca 150-200 g come nella fonte.",
+    "Pasta corta della fonte: fusilli al posto delle tagliatelle all'uovo; titolo aggiornato.",
+    "Lo speck cuoce con i porcini, non dorato a parte."
   ],
-  "servings": 2,
-  "steps": [
-   {
-    "text": "Metti in ammollo i porcini secchi per 15-20 minuti. Sbuccia la zucca, togli i semi e tagliala a dadini; pela e taglia a pezzetti la carota e affetta poca cipolla.",
-    "minutes": 10,
-    "timer_min": null,
-    "technique": "chop"
-   },
-   {
-    "text": "Metti zucca, carota e cipolla in un pentolino con un filo d'olio e il sale, copri con un paio di dita d'acqua e cuoci finché la zucca è morbida. Metti a bollire l'acqua salata per la pasta.",
-    "minutes": 20,
-    "timer_min": null,
-    "technique": "simmer"
-   },
-   {
-    "text": "Frulla le verdure con il frullatore a immersione e aggiungi il prezzemolo. Intanto cuoci i fusilli.",
-    "minutes": 3,
-    "timer_min": null,
-    "technique": "blend"
-   },
-   {
-    "text": "Strizza i porcini e filtra la loro acqua con un colino fine. Scalda l'olio con l'aglio, rosola i porcini, aggiungi un po' della loro acqua e continua la cottura; unisci lo speck e cuoci insieme.",
-    "minutes": 8,
-    "timer_min": null,
-    "technique": "saute"
-   },
-   {
-    "text": "Scola la pasta, condiscila con la crema di zucca e i porcini e manteca per qualche minuto prima di servire.",
-    "minutes": 2,
-    "timer_min": null,
-    "technique": "toss"
-   }
-  ],
-  "prep_min": 10,
-  "cook_min": 30,
-  "total_min": 40,
-  "source_verification": "fetched",
-  "source_verified_at": "2026-12-16",
-  "source_url": "https://blog.giallozafferano.it/studentiaifornelli/pasta-con-crema-di-zucca-e-funghi/"
- }
+  "decision": "publish",
+  "reason": "Rilascio approvato da Pietro nella revisione del 16.12 (candidata già verificata sulla fonte).",
+  "patch": {
+    "title_it": "Fusilli con crema di zucca, porcini e speck",
+    "pasta_shape": "fusilli",
+    "ingredients": [
+      {
+        "name": "fusilli",
+        "qty": 160,
+        "unit": "g",
+        "group": "pasta",
+        "essential": true,
+        "note": "nella fonte pasta corta a scelta",
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "zucca pulita",
+        "qty": 150,
+        "qty_max": 200,
+        "unit": "g",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "funghi porcini secchi",
+        "qty": 15,
+        "unit": "g",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "speck a dadini",
+        "qty": 50,
+        "unit": "g",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "carota",
+        "qty": 1,
+        "unit": "pz",
+        "group": "condimento",
+        "note": "piccola",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "cipolla bianca",
+        "qty": null,
+        "unit": "qb",
+        "group": "condimento",
+        "optional": true,
+        "essential": false,
+        "pantry": false
+      },
+      {
+        "name": "prezzemolo",
+        "qty": null,
+        "unit": "qb",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "aglio",
+        "qty": 1,
+        "unit": "spicchio",
+        "group": "dispensa",
+        "pantry": true,
+        "essential": false,
+        "optional": false
+      },
+      {
+        "name": "olio extravergine d'oliva",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "pantry": true,
+        "essential": false,
+        "optional": false
+      },
+      {
+        "name": "sale",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "pantry": true,
+        "essential": false,
+        "optional": false
+      }
+    ],
+    "servings": 2,
+    "steps": [
+      {
+        "text": "Metti in ammollo i porcini secchi per 15-20 minuti. Sbuccia la zucca, togli i semi e tagliala a dadini; pela e taglia a pezzetti la carota e affetta poca cipolla.",
+        "minutes": 10,
+        "timer_min": null,
+        "technique": "chop"
+      },
+      {
+        "text": "Metti zucca, carota e cipolla in un pentolino con un filo d'olio e il sale, copri con un paio di dita d'acqua e cuoci finché la zucca è morbida. Metti a bollire l'acqua salata per la pasta.",
+        "minutes": 20,
+        "timer_min": null,
+        "technique": "simmer"
+      },
+      {
+        "text": "Frulla le verdure con il frullatore a immersione e aggiungi il prezzemolo. Intanto cuoci i fusilli.",
+        "minutes": 3,
+        "timer_min": null,
+        "technique": "blend"
+      },
+      {
+        "text": "Strizza i porcini e filtra la loro acqua con un colino fine. Scalda l'olio con l'aglio, rosola i porcini, aggiungi un po' della loro acqua e continua la cottura; unisci lo speck e cuoci insieme.",
+        "minutes": 8,
+        "timer_min": null,
+        "technique": "saute"
+      },
+      {
+        "text": "Scola la pasta, condiscila con la crema di zucca e i porcini e manteca per qualche minuto prima di servire.",
+        "minutes": 2,
+        "timer_min": null,
+        "technique": "toss"
+      }
+    ],
+    "prep_min": 10,
+    "cook_min": 30,
+    "total_min": 40,
+    "source_verification": "fetched",
+    "source_verified_at": "2026-12-16",
+    "source_url": "https://blog.giallozafferano.it/studentiaifornelli/pasta-con-crema-di-zucca-e-funghi/"
+  }
 }

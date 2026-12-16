@@ -32,9 +32,23 @@ export default function Admin() {
 }
 
 function Panel() {
-  const { can, role } = useAuth();
+  const { can, role, backend } = useAuth();
+  const { staticRecipes, ready } = useCatalog();
   const [params, setParams] = useSearchParams();
   const owner = can('settings');
+  // M08: il database conosce il tetto (215) ma non il catalogo statico: l'app della proprietaria gli comunica quante
+  // statiche sono attive, così il trigger e la pubblicazione mensile sanno quanti posti restano.
+  useEffect(() => {
+    if (!owner || !backend || !ready || !staticRecipes.length) return;
+    const n = staticRecipes.length;
+    void backend
+      .getSettings()
+      .then((s) => {
+        const cur = (s as Record<string, { staticActive?: number } | undefined>).catalog_limits?.staticActive;
+        if (cur !== n) return backend.setSetting('catalog_limits', { staticActive: n });
+      })
+      .catch(() => undefined);
+  }, [owner, backend, ready, staticRecipes]);
   const tabs: Array<[Tab, string]> = [
     ['ricette', 'Ricette'],
     ['coda', 'Candidate'],

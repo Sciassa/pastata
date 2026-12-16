@@ -14,3 +14,4 @@ PSQL="psql -h $TMP -p $PORT -U postgres -d postgres -v ON_ERROR_STOP=1 -q -t -A"
 $PSQL -f supabase/tests/00_shim.sql
 for f in supabase/migrations/*.sql; do PGOPTIONS="-c client_min_messages=warning" $PSQL -f "$f"; done
 $PSQL -f supabase/tests/10_rls.sql 2>&1 | sed 's/^psql:[^ ]* NOTICE:  //' | grep -v '^$'
+bash supabase/tests/20_concurrency.sh "$PSQL"

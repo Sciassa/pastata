@@ -272,6 +272,34 @@ describe('riconciliazione catalogo statico ↔ backend', () => {
     expect(arch.recipes).toEqual([]);
     expect(arch.archived[0]!.id).toBe(a.id);
   });
+  it('una scrittura diretta non pubblica candidate, non riattiva archiviate, non supera il tetto (M08)', () => {
+    const arch = makeRecipe({ id: 'archiviata', number: 600 });
+    const res = reconcile(
+      [a],
+      [
+        { id: 'candidata-coda', status: 'active', origin: 'catalog', data: makeRecipe({ id: 'candidata-coda', number: 601 }), updated_at: '1' },
+        { id: 'archiviata', status: 'active', origin: 'catalog', data: arch, updated_at: '2' },
+        { id: a.id, status: 'active', origin: 'custom', data: { ...a, title: 'Furto di id' }, updated_at: '3' },
+      ],
+      { staticArchivedIds: new Set(['archiviata']) },
+    );
+    expect(res.recipes.map((r) => r.id)).toEqual([a.id]);
+    expect(res.recipes[0]!.title).toBe(a.title);
+    expect(res.archived.map((r) => r.id)).toEqual(['archiviata']);
+    expect(res.invalid).toEqual(['candidata-coda', a.id]);
+    const n1 = makeRecipe({ id: 'n1', number: 701 });
+    const n2 = makeRecipe({ id: 'n2', number: 702 });
+    const cap = reconcile(
+      [a, b],
+      [
+        { id: 'n2', status: 'active', origin: 'custom', data: n2, updated_at: '2026-12-02' },
+        { id: 'n1', status: 'active', origin: 'custom', data: n1, updated_at: '2026-12-01' },
+      ],
+      { max: 3 },
+    );
+    expect(cap.recipes.map((r) => r.id)).toEqual([a.id, b.id, 'n1']);
+    expect(cap.archived.map((r) => r.id)).toEqual(['n2']);
+  });
   it('ricalcola la velocità delle righe salvate con la scala precedente', () => {
     const old = makeRecipe({ id: 'vecchia', number: 501 });
     const saved = { ...old, times: { ...old.times, total: 18 }, ratings: { ...old.ratings, speed: 3 } };

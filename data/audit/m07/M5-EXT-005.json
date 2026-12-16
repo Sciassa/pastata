@@ -1,147 +1,147 @@
 {
- "candidate_id": "M5-EXT-005",
- "status": "verified",
- "reviewed_at": "2026-12-16",
- "source_read": "jsonld",
- "source_url": "https://blog.giallozafferano.it/cottoinunclick/ricetta-pasta-con-cavolo-viola-e-caprino/",
- "source_servings": 2,
- "checks": {
-  "quantità": "dalla fonte per 2: 160 g pasta integrale, 200 g cavolo viola, 80 g caprino, mezzo scalogno, 10 g succo di limone",
-  "tempi": "fonte 10+10, ma il cavolo stufa 15 min prima della pasta: 40",
-  "passaggi": "metodo della fonte: cavolo stufato coperto, frullato con limone, caprino emulsionato a fuoco spento",
-  "sicurezza": "nessun rischio particolare",
-  "allergeni": "glutine, latte, frutta a guscio (pinoli facoltativi)"
- },
- "findings": [
-  "Dosi già della fonte (2 persone); pasta integrale come nella fonte.",
-  "Aggiunti sale e pepe della fonte; succo di limone 10 g.",
-  "Tempi della fonte (20 min) incompatibili con i 15 min di stufatura: 40."
- ],
- "decision": "reserve",
- "reason": "riserva: verificata sulla fonte, non necessaria ora",
- "patch": {
-  "ingredients": [
-   {
-    "name": "fusilli integrali",
-    "group": "pasta",
-    "essential": true,
-    "optional": false,
-    "pantry": false,
-    "qty": 160,
-    "unit": "g"
-   },
-   {
-    "name": "cavolo cappuccio viola",
-    "group": "condimento",
-    "essential": true,
-    "optional": false,
-    "pantry": false,
-    "qty": 200,
-    "unit": "g"
-   },
-   {
-    "name": "caprino fresco",
-    "group": "condimento",
-    "essential": true,
-    "optional": false,
-    "pantry": false,
-    "qty": 80,
-    "unit": "g"
-   },
-   {
-    "name": "scalogno",
-    "group": "condimento",
-    "essential": true,
-    "optional": false,
-    "pantry": false,
-    "qty": 0.5,
-    "unit": "pz"
-   },
-   {
-    "name": "succo di limone",
-    "group": "condimento",
-    "essential": true,
-    "optional": false,
-    "pantry": false,
-    "qty": 10,
-    "unit": "g"
-   },
-   {
-    "name": "pinoli",
-    "group": "condimento",
-    "essential": false,
-    "optional": true,
-    "pantry": false,
-    "qty": null,
-    "unit": "qb",
-    "note": "tostati, a piacere"
-   },
-   {
-    "name": "olio extravergine d'oliva",
-    "group": "dispensa",
-    "essential": false,
-    "optional": false,
-    "pantry": true,
-    "qty": null,
-    "unit": "qb"
-   },
-   {
-    "name": "sale",
-    "qty": null,
-    "unit": "qb",
-    "group": "dispensa",
-    "pantry": true,
-    "essential": false,
-    "optional": false
-   },
-   {
-    "name": "pepe nero",
-    "qty": null,
-    "unit": "qb",
-    "group": "dispensa",
-    "pantry": true,
-    "essential": false,
-    "optional": false
-   }
+  "candidate_id": "M5-EXT-005",
+  "status": "verified",
+  "reviewed_at": "2026-12-16",
+  "source_read": "jsonld",
+  "source_url": "https://blog.giallozafferano.it/cottoinunclick/ricetta-pasta-con-cavolo-viola-e-caprino/",
+  "source_servings": 2,
+  "checks": {
+    "quantità": "dalla fonte per 2: 160 g pasta integrale, 200 g cavolo viola, 80 g caprino, mezzo scalogno, 10 g succo di limone",
+    "tempi": "fonte 10+10, ma il cavolo stufa 15 min prima della pasta: 40",
+    "passaggi": "metodo della fonte: cavolo stufato coperto, frullato con limone, caprino emulsionato a fuoco spento",
+    "sicurezza": "nessun rischio particolare",
+    "allergeni": "glutine, latte, frutta a guscio (pinoli facoltativi)"
+  },
+  "findings": [
+    "Dosi già della fonte (2 persone); pasta integrale come nella fonte.",
+    "Aggiunti sale e pepe della fonte; succo di limone 10 g.",
+    "Tempi della fonte (20 min) incompatibili con i 15 min di stufatura: 40."
   ],
-  "servings": 2,
-  "steps": [
-   {
-    "text": "Lava il cavolo e taglialo a striscioline sottili togliendo la parte centrale dura; trita finemente lo scalogno.",
-    "minutes": 8,
-    "timer_min": null,
-    "technique": "chop"
-   },
-   {
-    "text": "Soffriggi leggermente lo scalogno in padella con un filo d'olio, aggiungi il cavolo, regola di sale e pepe e lascia insaporire un paio di minuti.",
-    "minutes": 3,
-    "timer_min": null,
-    "technique": "saute"
-   },
-   {
-    "text": "Aggiungi un piccolo mestolo d'acqua calda, copri e cuoci a fuoco medio-basso circa 15 minuti, finché il cavolo è morbido. Intanto porta a bollore l'acqua salata.",
-    "minutes": 15,
-    "timer_min": 15,
-    "technique": "simmer"
-   },
-   {
-    "text": "Frulla il cavolo con il succo di limone fino a una crema liscia, con un goccio d'acqua calda se serve. Cuoci i fusilli ben al dente, tenendo da parte un mestolo d'acqua di cottura.",
-    "minutes": 11,
-    "timer_min": 11,
-    "technique": "boil"
-   },
-   {
-    "text": "Versa la crema nella padella a fuoco minimo, aggiungi pasta, acqua di cottura e caprino e, a fuoco spento, mescola energicamente finché il formaggio si scioglie. Servi con pepe nero e, se ti piacciono, pinoli tostati.",
-    "minutes": 2,
-    "timer_min": null,
-    "technique": "emulsify"
-   }
-  ],
-  "prep_min": 10,
-  "cook_min": 30,
-  "total_min": 40,
-  "source_verification": "fetched",
-  "source_verified_at": "2026-12-16",
-  "source_url": "https://blog.giallozafferano.it/cottoinunclick/ricetta-pasta-con-cavolo-viola-e-caprino/"
- }
+  "decision": "publish",
+  "reason": "Rilascio approvato da Pietro nella revisione del 16.12 (candidata già verificata sulla fonte).",
+  "patch": {
+    "ingredients": [
+      {
+        "name": "fusilli integrali",
+        "group": "pasta",
+        "essential": true,
+        "optional": false,
+        "pantry": false,
+        "qty": 160,
+        "unit": "g"
+      },
+      {
+        "name": "cavolo cappuccio viola",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false,
+        "qty": 200,
+        "unit": "g"
+      },
+      {
+        "name": "caprino fresco",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false,
+        "qty": 80,
+        "unit": "g"
+      },
+      {
+        "name": "scalogno",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false,
+        "qty": 0.5,
+        "unit": "pz"
+      },
+      {
+        "name": "succo di limone",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false,
+        "qty": 10,
+        "unit": "g"
+      },
+      {
+        "name": "pinoli",
+        "group": "condimento",
+        "essential": false,
+        "optional": true,
+        "pantry": false,
+        "qty": null,
+        "unit": "qb",
+        "note": "tostati, a piacere"
+      },
+      {
+        "name": "olio extravergine d'oliva",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true,
+        "qty": null,
+        "unit": "qb"
+      },
+      {
+        "name": "sale",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "pantry": true,
+        "essential": false,
+        "optional": false
+      },
+      {
+        "name": "pepe nero",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "pantry": true,
+        "essential": false,
+        "optional": false
+      }
+    ],
+    "servings": 2,
+    "steps": [
+      {
+        "text": "Lava il cavolo e taglialo a striscioline sottili togliendo la parte centrale dura; trita finemente lo scalogno.",
+        "minutes": 8,
+        "timer_min": null,
+        "technique": "chop"
+      },
+      {
+        "text": "Soffriggi leggermente lo scalogno in padella con un filo d'olio, aggiungi il cavolo, regola di sale e pepe e lascia insaporire un paio di minuti.",
+        "minutes": 3,
+        "timer_min": null,
+        "technique": "saute"
+      },
+      {
+        "text": "Aggiungi un piccolo mestolo d'acqua calda, copri e cuoci a fuoco medio-basso circa 15 minuti, finché il cavolo è morbido. Intanto porta a bollore l'acqua salata.",
+        "minutes": 15,
+        "timer_min": 15,
+        "technique": "simmer"
+      },
+      {
+        "text": "Frulla il cavolo con il succo di limone fino a una crema liscia, con un goccio d'acqua calda se serve. Cuoci i fusilli ben al dente, tenendo da parte un mestolo d'acqua di cottura.",
+        "minutes": 11,
+        "timer_min": 11,
+        "technique": "boil"
+      },
+      {
+        "text": "Versa la crema nella padella a fuoco minimo, aggiungi pasta, acqua di cottura e caprino e, a fuoco spento, mescola energicamente finché il formaggio si scioglie. Servi con pepe nero e, se ti piacciono, pinoli tostati.",
+        "minutes": 2,
+        "timer_min": null,
+        "technique": "emulsify"
+      }
+    ],
+    "prep_min": 10,
+    "cook_min": 30,
+    "total_min": 40,
+    "source_verification": "fetched",
+    "source_verified_at": "2026-12-16",
+    "source_url": "https://blog.giallozafferano.it/cottoinunclick/ricetta-pasta-con-cavolo-viola-e-caprino/"
+  }
 }

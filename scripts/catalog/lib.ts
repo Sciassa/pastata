@@ -2,7 +2,7 @@
  * Catalogo vivo (M07): funzioni pure condivise da scoperta settimanale, pubblicazione mensile e test.
  * Nessuna rete qui: solo parsing, deduplica e regole di pubblicazione.
  */
-import { canonicalUrl } from '../../src/domain/text';
+import { canonicalUrl, shortHash } from '../../src/domain/text';
 
 export interface FeedItem {
   title: string;
@@ -106,7 +106,9 @@ export function selectApprovals(
   decisions: RemoteDecision[],
   candidates: QueueCandidate[],
   current: Record<string, Approval>,
-): { approvals: Record<string, Approval>; added: string[]; stale: string[]; skipped: string[] } {
+  /** Posti liberi sotto il tetto di 215 (statiche + nuove dal pannello): le approvazioni in più aspettano il mese dopo. */
+  freeSlots = Infinity,
+): { approvals: Record<string, Approval>; added: string[]; stale: string[]; skipped: string[]; waiting: string[] } {
   const byId = new Map(candidates.map((c) => [c.id, c]));
   const latest = new Map<string, RemoteDecision>();
   for (const d of [...decisions].sort((a, b) => a.decided_at.localeCompare(b.decided_at))) latest.set(d.candidate_id, d);
@@ -114,6 +116,7 @@ export function selectApprovals(
   const added: string[] = [];
   const stale: string[] = [];
   const skipped: string[] = [];
+  const waiting: string[] = [];
   for (const [id, d] of latest) {
     if (d.decision !== 'approve') continue;
     const c = byId.get(id);
@@ -131,8 +134,47 @@ export function selectApprovals(
     }
     const prev = approvals[id];
     if (prev && prev.hash === d.hash) continue; // già pubblicata, oppure ritirata: non si ripubblica
+    if (added.length >= freeSlots) {
+      waiting.push(id); // catalogo pieno: resta approvata nel database, entra quando si libera un posto
+      continue;
+    }
     approvals[id] = { hash: d.hash, approvedAt: d.decided_at.slice(0, 10) };
     added.push(id);
   }
-  return { approvals, added, stale, skipped };
+  return { approvals, added, stale, skipped, waiting };
+}
+
+/** Audit come lo legge la pipeline (sottoinsieme usato per impronta ed esito). */
+export interface StagedAudit {
+  status: string;
+  decision: string;
+  source_url?: string;
+  source_servings: number | null;
+  patch: Record<string, unknown>;
+  findings: string[];
+}
+
+/**
+ * Impronta dell'intera versione pubblicabile di una candidata: record grezzo, revisione e audit completo.
+ * L'approvazione dell'owner vale solo per questa impronta.
+ */
+export function candidateVersionHash(raw: unknown, review: unknown, a: StagedAudit): string {
+  return shortHash(
+    JSON.stringify({ raw, review: review ?? null, audit: { s: a.status, d: a.decision, u: a.source_url, n: a.source_servings, p: a.patch, f: a.findings } }),
+    12,
+  );
+}
+
+/**
+ * Esito di una candidata della coda: attiva (pubblicata), archiviata (era pubblicata, poi ritirata o cambiata dopo
+ * l'approvazione: resta consultabile da diario e preferiti) oppure solo in coda.
+ */
+export function stagedOutcome(
+  a: StagedAudit | undefined,
+  approval: Approval | undefined,
+  versionHash: string | null,
+): { outcome: 'active' | 'archived' | 'queue'; ownerApproved: boolean } {
+  const ownerApproved = Boolean(a && approval && !approval.revoked && approval.hash === versionHash && a.status === 'verified' && a.decision !== 'reject');
+  if (a && a.status === 'verified' && (a.decision === 'publish' || ownerApproved)) return { outcome: 'active', ownerApproved };
+  return { outcome: approval ? 'archived' : 'queue', ownerApproved };
 }

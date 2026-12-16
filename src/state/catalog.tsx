@@ -149,7 +149,7 @@ export function CatalogProvider({ children }: { children: ReactNode }) {
       const [rows, s] = await Promise.all([b.listRecipeRows(), b.getSettings().catch(() => ({}))]);
       // Zod (validazione delle righe remote) arriva solo qui, dopo il primo disegno.
       const { reconcile } = await import('@/domain/reconcile');
-      const res = reconcile(base, rows);
+      const res = reconcile(base, rows, { staticArchivedIds: new Set(cachedArchived.map((r) => r.id)) });
       setDynamic({ recipes: res.recipes, archived: res.archived });
       applyCategoryLabels((s as Record<string, unknown>).categories);
       setSettings(s);
@@ -161,7 +161,7 @@ export function CatalogProvider({ children }: { children: ReactNode }) {
       if (cachedRows) {
         try {
           const { reconcile } = await import('@/domain/reconcile');
-          const res = reconcile(base, cachedRows);
+          const res = reconcile(base, cachedRows, { staticArchivedIds: new Set(cachedArchived.map((r) => r.id)) });
           setDynamic({ recipes: res.recipes, archived: res.archived });
         } catch {
           /* resta il catalogo statico */

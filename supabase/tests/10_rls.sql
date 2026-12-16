@@ -71,7 +71,20 @@ select pg_temp.expect_rows($q$ select 1 where public.is_owner() $q$, 1, 'seppia:
 insert into public.invites (email, role, invited_by) values ('pietro@example.com', 'member', auth.uid());
 insert into public.invites (email, role, invited_by) values ('collab@example.com', 'collaborator', auth.uid());
 insert into public.diary_entries (number, participants) values (1, '{}'); -- ricetta ignota: ammesso
-insert into public.recipes (id, origin, status, data, updated_by) values ('ricetta-nuova', 'custom', 'active', '{"title":"x"}', auth.uid());
+insert into public.recipes (id, origin, status, data, updated_by) values ('ricetta-nuova', 'custom', 'active', '{"title":"Pasta nuova","ingredients":[{"name":"pasta"}],"steps":[{"text":"cuoci"}],"servings":2}', auth.uid());
+-- M08: forma minima della ricetta e tetto di 215 attive (statiche + nuove)
+select pg_temp.expect_fail($q$ insert into public.recipes (id, origin, status, data, updated_by) values ('vuota', 'custom', 'active', '{"title":"x"}', auth.uid()) $q$, 'seppia: ricetta senza ingredienti né passaggi rifiutata');
+select pg_temp.expect_fail($q$ insert into public.recipes (id, origin, status, data, updated_by) values ('porz', 'custom', 'active', '{"title":"Pasta","ingredients":[1],"steps":[1],"servings":0}', auth.uid()) $q$, 'seppia: porzioni fuori intervallo rifiutate');
+select pg_temp.expect_rows($q$ select 1 from public.site_settings where key = 'catalog_limits' $q$, 1, 'seppia: limite del catalogo presente');
+update public.site_settings set value = '{"staticActive": 213}', updated_by = auth.uid() where key = 'catalog_limits';
+insert into public.recipes (id, origin, status, data, updated_by) values ('nuova-2', 'custom', 'active', '{"title":"Pasta due","ingredients":[1],"steps":[1],"servings":2}', auth.uid());
+select pg_temp.expect_fail($q$ insert into public.recipes (id, origin, status, data, updated_by) values ('nuova-3', 'custom', 'active', '{"title":"Pasta tre","ingredients":[1],"steps":[1],"servings":2}', auth.uid()) $q$, 'seppia: oltre 215 attive rifiutata (213 statiche + 2 nuove)');
+insert into public.recipes (id, origin, status, data, updated_by) values ('nuova-3', 'custom', 'archived', '{"title":"Pasta tre","ingredients":[1],"steps":[1],"servings":2}', auth.uid());
+select pg_temp.expect_fail($q$ update public.recipes set status = 'active', updated_by = auth.uid() where id = 'nuova-3' $q$, 'seppia: riattivare oltre il tetto è rifiutato');
+update public.recipes set status = 'archived', updated_by = auth.uid() where id = 'nuova-2';
+update public.recipes set status = 'active', updated_by = auth.uid() where id = 'nuova-3';
+select pg_temp.expect_rows($q$ select 1 from public.recipes where origin = 'custom' and status = 'active' $q$, 2, 'seppia: liberato un posto, la riattivazione passa');
+update public.site_settings set value = '{"staticActive": 210}', updated_by = auth.uid() where key = 'catalog_limits';
 insert into public.site_settings (key, value) values ('story', '{"text":"storia"}');
 select pg_temp.expect_fail($q$ insert into public.site_settings (key, value) values ('segreto', '{}') $q$, 'seppia: chiave impostazione sconosciuta');
 select pg_temp.expect_fail($q$ delete from public.members where user_id = auth.uid() $q$, 'seppia: non può rimuovere l''ultimo owner');
@@ -112,7 +125,7 @@ reset role;
 
 -- 5. Anonimo: catalogo sì, tutto il resto no
 select pg_temp.as_anon();
-select pg_temp.expect_rows($q$ select * from public.recipes $q$, 1, 'anon: legge le ricette pubbliche');
+select pg_temp.expect_rows($q$ select * from public.recipes $q$, 3, 'anon: legge le ricette pubbliche');
 select pg_temp.expect_fail($q$ select * from public.diary_entries $q$, 'anon: diario');
 select pg_temp.expect_fail($q$ select * from public.diary_photos $q$, 'anon: foto');
 select pg_temp.expect_fail($q$ select * from public.members $q$, 'anon: membri');
@@ -188,6 +201,12 @@ delete from auth.users where id = '00000000-0000-0000-0000-00000000000b';
 select pg_temp.expect_rows($q$ select 1 from public.diary_entries e, t_before t where e.created_by is null having count(*) = max(t.entries) $q$, 1, 'account cancellato: le sue voci restano, senza autore');
 select pg_temp.expect_rows($q$ select 1 from public.diary_ratings r, t_before t where r.created_by is null having count(*) = max(t.ratings) $q$, 1, 'account cancellato: i suoi voti restano, senza autore');
 select pg_temp.expect_rows($q$ select 1 from public.recipe_proposals where title = 'Pasta di Pietro' and created_by is null $q$, 1, 'account cancellato: la sua proposta resta, senza autore');
+
+-- 9. L'anonimo (pubblicazione mensile in CI) legge il limite del catalogo ma non lo scrive
+select pg_temp.as_anon();
+select pg_temp.expect_rows($q$ select 1 from public.site_settings where key = 'catalog_limits' $q$, 1, 'anon: legge il limite del catalogo');
+select pg_temp.expect_fail($q$ update public.site_settings set value = '{"staticActive":0}' where key = 'catalog_limits' returning 1 $q$, 'anon: non cambia il limite');
+reset role;
 
 rollback;
 \echo 'TUTTI I TEST RLS SUPERATI'

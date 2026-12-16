@@ -2,7 +2,9 @@
 # - Ogni lunedì alle 05:17 UTC (06:17 / 07:17 in Italia). Se GitHub ritarda o salta un'esecuzione, la successiva
 #   recupera: la coda si deduplica per URL. Avvio manuale: Actions → "Catalogo: scoperta settimanale" → Run workflow.
 # - NON pubblica ricette: aggiorna solo data/queue/discovered.json (titoli e link da valutare nel pannello dell'owner).
-# - Nessun segreto. Permessi minimi: scrittura dei contenuti solo per il commit della coda.
+# - Nessun segreto. Permessi minimi: scrittura dei contenuti per il commit della coda, actions per avviare il deploy.
+# - Un push fatto con GITHUB_TOKEN non avvia altri workflow: per questo il deploy della demo si avvia esplicitamente,
+#   così le novità compaiono nel pannello online. Cloudflare Pages (versione vera) ricostruisce da solo a ogni push.
 name: 'Catalogo: scoperta settimanale'
 
 on:
@@ -12,6 +14,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: catalog-queue
@@ -39,3 +42,8 @@ jobs:
           git add data/queue/discovered.json
           git commit -m "catalogo: nuove candidate da valutare (scoperta settimanale)"
           git push
+      - name: Deploy della demo con la coda aggiornata
+        if: steps.discover.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy-demo.yml --ref main

@@ -1,138 +1,138 @@
 {
- "candidate_id": "M4-EXT-025",
- "status": "verified",
- "reviewed_at": "2026-12-16",
- "source_read": "jsonld",
- "source_url": "https://rittyento.hu/en/recept/kaposztas-teszta-recept/",
- "source_servings": 4,
- "checks": {
-  "quantità": "dalla fonte per 4: 400 g pasta all'uovo larga, 1 kg di cavolo, 2 cipolle, 50 g burro, 1 cucchiaino di zucchero",
-  "tempi": "fonte 25+50 = 75: stufatura lunga del cavolo",
-  "passaggi": "metodo della fonte: pasta lessata e raffreddata, cavolo stufato coperto e poi caramellato con lo zucchero",
-  "sicurezza": "nessun rischio particolare",
-  "allergeni": "glutine, uova, latte"
- },
- "findings": [
-  "Dosi precedenti (800 g cavolo, 140 g cipolla, 40 g burro) sostituite con quelle della fonte per 4; cavolo 1 kg.",
-  "Lo zucchero va alla fine per caramellare, non con la cipolla; pasta raffreddata sotto l'acqua come nella fonte.",
-  "Totale 40 → 75 min, come la fonte (stufatura del cavolo)."
- ],
- "decision": "reserve",
- "reason": "riserva: verificata sulla fonte, non necessaria ora (tetto di 215)",
- "patch": {
-  "ingredients": [
-   {
-    "name": "tagliatelle secche all’uovo",
-    "qty": 400,
-    "unit": "g",
-    "group": "pasta",
-    "essential": true,
-    "note": "larghe",
-    "optional": false,
-    "pantry": false
-   },
-   {
-    "name": "cavolo cappuccio",
-    "qty": 1000,
-    "unit": "g",
-    "group": "condimento",
-    "essential": true,
-    "note": "tagliato finemente",
-    "optional": false,
-    "pantry": false
-   },
-   {
-    "name": "cipolle",
-    "qty": 2,
-    "unit": "pz",
-    "group": "condimento",
-    "essential": false,
-    "optional": false,
-    "pantry": false
-   },
-   {
-    "name": "burro",
-    "qty": 50,
-    "unit": "g",
-    "group": "condimento",
-    "essential": false,
-    "optional": false,
-    "pantry": false
-   },
-   {
-    "name": "zucchero",
-    "qty": 1,
-    "unit": "cucchiaino",
-    "group": "dispensa",
-    "pantry": true,
-    "essential": false,
-    "optional": false
-   },
-   {
-    "name": "sale",
-    "qty": null,
-    "unit": "qb",
-    "group": "dispensa",
-    "pantry": true,
-    "essential": false,
-    "optional": false
-   },
-   {
-    "name": "pepe nero",
-    "qty": null,
-    "unit": "qb",
-    "group": "dispensa",
-    "pantry": true,
-    "essential": false,
-    "optional": false
-   }
+  "candidate_id": "M4-EXT-025",
+  "status": "verified",
+  "reviewed_at": "2026-12-16",
+  "source_read": "jsonld",
+  "source_url": "https://rittyento.hu/en/recept/kaposztas-teszta-recept/",
+  "source_servings": 4,
+  "checks": {
+    "quantità": "dalla fonte per 4: 400 g pasta all'uovo larga, 1 kg di cavolo, 2 cipolle, 50 g burro, 1 cucchiaino di zucchero",
+    "tempi": "fonte 25+50 = 75: stufatura lunga del cavolo",
+    "passaggi": "metodo della fonte: pasta lessata e raffreddata, cavolo stufato coperto e poi caramellato con lo zucchero",
+    "sicurezza": "nessun rischio particolare",
+    "allergeni": "glutine, uova, latte"
+  },
+  "findings": [
+    "Dosi precedenti (800 g cavolo, 140 g cipolla, 40 g burro) sostituite con quelle della fonte per 4; cavolo 1 kg.",
+    "Lo zucchero va alla fine per caramellare, non con la cipolla; pasta raffreddata sotto l'acqua come nella fonte.",
+    "Totale 40 → 75 min, come la fonte (stufatura del cavolo)."
   ],
-  "servings": 4,
-  "steps": [
-   {
-    "text": "Metti a bollire l'acqua salata; taglia finemente il cavolo e trita le cipolle.",
-    "minutes": 15,
-    "timer_min": null,
-    "technique": "chop"
-   },
-   {
-    "text": "Cuoci le tagliatelle al dente, scolale e passale sotto l'acqua fredda perché non si attacchino.",
-    "minutes": 10,
-    "timer_min": 10,
-    "technique": "boil"
-   },
-   {
-    "text": "Fai appassire le cipolle nel burro finché sono trasparenti.",
-    "minutes": 5,
-    "timer_min": null,
-    "technique": "saute"
-   },
-   {
-    "text": "Aggiungi il cavolo, sala e pepa e stufalo a fuoco medio con il coperchio, mescolando ogni tanto, finché è morbido.",
-    "minutes": 35,
-    "timer_min": 35,
-    "technique": "simmer"
-   },
-   {
-    "text": "Cospargi il cavolo con lo zucchero e continua a cuocere finché si caramella leggermente.",
-    "minutes": 8,
-    "timer_min": null,
-    "technique": "saute"
-   },
-   {
-    "text": "Unisci le tagliatelle, mescola bene e regola di sale e pepe; servi caldo.",
-    "minutes": 2,
-    "timer_min": null,
-    "technique": "toss"
-   }
-  ],
-  "prep_min": 25,
-  "cook_min": 50,
-  "total_min": 75,
-  "active_min": 35,
-  "source_total_min": 75,
-  "source_verification": "fetched",
-  "source_verified_at": "2026-12-16",
-  "source_url": "https://rittyento.hu/en/recept/kaposztas-teszta-recept/"
- }
+  "decision": "publish",
+  "reason": "Rilascio approvato da Pietro nella revisione del 16.12 (candidata già verificata sulla fonte).",
+  "patch": {
+    "ingredients": [
+      {
+        "name": "tagliatelle secche all’uovo",
+        "qty": 400,
+        "unit": "g",
+        "group": "pasta",
+        "essential": true,
+        "note": "larghe",
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "cavolo cappuccio",
+        "qty": 1000,
+        "unit": "g",
+        "group": "condimento",
+        "essential": true,
+        "note": "tagliato finemente",
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "cipolle",
+        "qty": 2,
+        "unit": "pz",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "burro",
+        "qty": 50,
+        "unit": "g",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "zucchero",
+        "qty": 1,
+        "unit": "cucchiaino",
+        "group": "dispensa",
+        "pantry": true,
+        "essential": false,
+        "optional": false
+      },
+      {
+        "name": "sale",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "pantry": true,
+        "essential": false,
+        "optional": false
+      },
+      {
+        "name": "pepe nero",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "pantry": true,
+        "essential": false,
+        "optional": false
+      }
+    ],
+    "servings": 4,
+    "steps": [
+      {
+        "text": "Metti a bollire l'acqua salata; taglia finemente il cavolo e trita le cipolle.",
+        "minutes": 15,
+        "timer_min": null,
+        "technique": "chop"
+      },
+      {
+        "text": "Cuoci le tagliatelle al dente, scolale e passale sotto l'acqua fredda perché non si attacchino.",
+        "minutes": 10,
+        "timer_min": 10,
+        "technique": "boil"
+      },
+      {
+        "text": "Fai appassire le cipolle nel burro finché sono trasparenti.",
+        "minutes": 5,
+        "timer_min": null,
+        "technique": "saute"
+      },
+      {
+        "text": "Aggiungi il cavolo, sala e pepa e stufalo a fuoco medio con il coperchio, mescolando ogni tanto, finché è morbido.",
+        "minutes": 35,
+        "timer_min": 35,
+        "technique": "simmer"
+      },
+      {
+        "text": "Cospargi il cavolo con lo zucchero e continua a cuocere finché si caramella leggermente.",
+        "minutes": 8,
+        "timer_min": null,
+        "technique": "saute"
+      },
+      {
+        "text": "Unisci le tagliatelle, mescola bene e regola di sale e pepe; servi caldo.",
+        "minutes": 2,
+        "timer_min": null,
+        "technique": "toss"
+      }
+    ],
+    "prep_min": 25,
+    "cook_min": 50,
+    "total_min": 75,
+    "active_min": 35,
+    "source_total_min": 75,
+    "source_verification": "fetched",
+    "source_verified_at": "2026-12-16",
+    "source_url": "https://rittyento.hu/en/recept/kaposztas-teszta-recept/"
+  }
 }

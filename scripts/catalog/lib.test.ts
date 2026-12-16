@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isPastaTitle, mergeDiscovered, parseFeed, selectApprovals, type RemoteDecision } from './lib';
+import { candidateVersionHash, isPastaTitle, mergeDiscovered, parseFeed, selectApprovals, stagedOutcome, type RemoteDecision } from './lib';
 
 describe('catalogo vivo: scoperta', () => {
   const rss = `<?xml version="1.0"?><rss><channel>
@@ -72,5 +72,39 @@ describe('catalogo vivo: pubblicazione delle sole approvazioni valide', () => {
     expect(selectApprovals([d('A', 'aaaa1111', 'approve')], cand, first.approvals).added).toEqual([]);
     const revoked = { A: { ...first.approvals.A!, revoked: '2026-12-20' } };
     expect(selectApprovals([d('A', 'aaaa1111', 'approve')], cand, revoked).added).toEqual([]);
+  });
+});
+
+describe('catalogo vivo: tetto, impronta completa, rollback (M08)', () => {
+  const cand = [
+    { id: 'A', audit: { status: 'verified', hash: 'aaaa1111' } },
+    { id: 'B', audit: { status: 'verified', hash: 'bbbb2222' } },
+  ];
+  const d = (candidate_id: string, hash: string): RemoteDecision => ({ candidate_id, hash, decision: 'approve', decided_at: '2026-12-10T10:00:00Z' });
+  it('con un solo posto libero ne entra una, l\'altra aspetta (approvazione conservata nel database)', () => {
+    const r = selectApprovals([d('A', 'aaaa1111'), d('B', 'bbbb2222')], cand, {}, 1);
+    expect(r.added).toEqual(['A']);
+    expect(r.waiting).toEqual(['B']);
+    expect(r.approvals.B).toBeUndefined();
+    expect(selectApprovals([d('A', 'aaaa1111')], cand, {}, 0).added).toEqual([]);
+  });
+  const audit = { status: 'verified', decision: 'reserve', source_url: 'https://x.it/r', source_servings: 4, patch: { total_min: 25 }, findings: ['ok'] };
+  const raw = { candidate_id: 'M9', title_it: 'Pasta', ingredients: [{ name: 'pasta', qty: 320 }] };
+  it('l\'impronta cambia se cambia qualsiasi parte della versione: grezzo, revisione, patch, rilievi', () => {
+    const h = candidateVersionHash(raw, undefined, audit);
+    expect(candidateVersionHash(structuredClone(raw), null, structuredClone(audit))).toBe(h);
+    expect(candidateVersionHash({ ...raw, ingredients: [{ name: 'pasta', qty: 350 }] }, undefined, audit)).not.toBe(h);
+    expect(candidateVersionHash(raw, { title_it: 'Altro' }, audit)).not.toBe(h);
+    expect(candidateVersionHash(raw, undefined, { ...audit, patch: { total_min: 20 } })).not.toBe(h);
+    expect(candidateVersionHash(raw, undefined, { ...audit, findings: ['altro'] })).not.toBe(h);
+  });
+  it('approvata con l\'impronta giusta: attiva; ritirata o cambiata dopo: archiviata, non sparisce; mai vista: in coda', () => {
+    const h = candidateVersionHash(raw, undefined, audit);
+    expect(stagedOutcome(audit, { hash: h, approvedAt: '2026-12-10' }, h).outcome).toBe('active');
+    expect(stagedOutcome(audit, { hash: h, approvedAt: '2026-12-10', revoked: '2026-12-20' }, h).outcome).toBe('archived');
+    expect(stagedOutcome(audit, { hash: h, approvedAt: '2026-12-10' }, 'cambiata').outcome).toBe('archived');
+    expect(stagedOutcome(audit, undefined, h).outcome).toBe('queue');
+    expect(stagedOutcome({ ...audit, status: 'needs_review' }, { hash: h, approvedAt: '2026-12-10' }, h).outcome).toBe('archived');
+    expect(stagedOutcome({ ...audit, decision: 'publish' }, undefined, h).outcome).toBe('active');
   });
 });
