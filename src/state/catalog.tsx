@@ -30,6 +30,8 @@ const EMPTY: Recipe[] = [];
  * precarica il chunk: consultabile anche offline.
  */
 let cached: Recipe[] | null = null;
+/** Ricette uscite dal catalogo dopo l'audit: non si mostrano, ma diario e preferiti che le citano le ritrovano. */
+let cachedArchived: Recipe[] = [];
 let pending: Promise<Recipe[]> | null = null;
 const listeners = new Set<() => void>();
 
@@ -37,7 +39,9 @@ export function loadStaticCatalog(): Promise<Recipe[]> {
   if (cached) return Promise.resolve(cached);
   pending ??= import('@data/recipes.json').then(
     (m) => {
-      cached = (m.default as unknown as { recipes: Recipe[] }).recipes;
+      const all = (m.default as unknown as { recipes: Recipe[] }).recipes;
+      cached = all.filter((r) => r.status !== 'archived');
+      cachedArchived = all.filter((r) => r.status === 'archived');
       listeners.forEach((l) => l());
       return cached;
     },
@@ -96,7 +100,14 @@ export function CatalogProvider({ children }: { children: ReactNode }) {
   const [dynamic, setDynamic] = useState<{ recipes: Recipe[]; archived: Recipe[] } | null>(null);
   const staticRecipes = useMemo(() => base ?? [], [base]);
   const recipes = dynamic?.recipes ?? staticRecipes;
-  const archived = dynamic?.archived ?? EMPTY;
+  const dynArchived = dynamic?.archived ?? EMPTY;
+  const archived = useMemo(() => {
+    if (!cachedArchived.length) return dynArchived;
+    const ids = new Set(dynArchived.map((r) => r.id));
+    const active = new Set((dynamic?.recipes ?? EMPTY).map((r) => r.id));
+    // Una ricetta archiviata dal catalogo statico ma riattivata dall'owner resta attiva.
+    return [...dynArchived, ...cachedArchived.filter((r) => !ids.has(r.id) && !active.has(r.id))];
+  }, [dynArchived, dynamic, base]); // eslint-disable-line react-hooks/exhaustive-deps
   const ready = base !== null;
   const [error, setError] = useState<string | null>(null);
   const [sync, setSync] = useState<SyncState>('static');

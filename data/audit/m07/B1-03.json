@@ -1,0 +1,170 @@
+{
+ "candidate_id": "B1-03",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://salepepe.it/ricette/primi/pasta-secca/maccheroni-o-mezze-maniche/mezze-maniche-con-patate-ricetta",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 4 (250 g di pasta)",
+  "tempi": "fonte 20+15; infusione dell'olio 30 min prima: totale realistico 40",
+  "passaggi": "infusione esplicita, patate in acqua fredda",
+  "allergeni": "glutine, latte"
+ },
+ "findings": [
+  "Infusione di 30 minuti mancava dal tempo totale (24 min): totale 40.",
+  "Pasta 250 g per 4 come da fonte (porzioni leggere).",
+  "Olio mezzo decilitro, limone: solo scorza di metà."
+ ],
+ "decision": "publish",
+ "patch": {
+  "ingredients": [
+   {
+    "name": "mezze maniche",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 250,
+    "unit": "g"
+   },
+   {
+    "name": "patate a pasta gialla",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "note": "a cubetti di circa 1 cm",
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "name": "erba cipollina",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false,
+    "qty": 10,
+    "unit": "g"
+   },
+   {
+    "name": "maggiorana fresca",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false,
+    "qty": 3,
+    "unit": "rametto"
+   },
+   {
+    "name": "timo fresco",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false,
+    "qty": 4,
+    "unit": "rametto"
+   },
+   {
+    "name": "limone non trattato",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false,
+    "note": "solo la scorza grattugiata",
+    "qty": 0.5,
+    "unit": "pz"
+   },
+   {
+    "name": "Fiore Sardo",
+    "group": "guarnizione",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 40,
+    "unit": "g"
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "group": "dispensa",
+    "essential": true,
+    "optional": false,
+    "pantry": true,
+    "qty": 50,
+    "unit": "ml",
+    "note": "mezzo decilitro"
+   },
+   {
+    "name": "pepe nero in grani",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "note": "grani pestati al mortaio",
+    "qty": 5,
+    "unit": "pz"
+   },
+   {
+    "name": "sale",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb"
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Porta a bollore abbondante acqua in una pentola capiente e salala.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "Trita erba cipollina, maggiorana e timo e mettili in una ciotola capiente con l'olio e la scorza grattugiata del limone; lascia insaporire l'olio per 30 minuti.",
+    "minutes": 30,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "Intanto pela le patate, tagliale a cubetti di circa 1 cm e tienile in acqua fredda perché non anneriscano.",
+    "minutes": 4,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "Cala patate e mezze maniche insieme nell'acqua bollente e cuoci per il tempo della pasta, fino a quando è al dente.",
+    "minutes": 12,
+    "timer_min": 12,
+    "technique": "boil"
+   },
+   {
+    "text": "Pesta i grani di pepe nel mortaio e riduci il Fiore Sardo in scaglie sottili con un pelapatate.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "grate"
+   },
+   {
+    "text": "Scola pasta e patate tenendo da parte un po' d'acqua di cottura, versale nella ciotola con l'olio alle erbe, aggiungi il pepe e mescola bene, allungando con poca acqua se il condimento resta asciutto.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "Completa con le scaglie di formaggio e servi.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "prep_min": 20,
+  "cook_min": 15,
+  "total_min": 40,
+  "active_min": 20,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://salepepe.it/ricette/primi/pasta-secca/maccheroni-o-mezze-maniche/mezze-maniche-con-patate-ricetta"
+ }
+}

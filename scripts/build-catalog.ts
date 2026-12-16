@@ -43,6 +43,12 @@ const RawIngredient = z.object({
   optional: z.boolean().optional().default(false),
   pantry: z.boolean().optional().default(false),
   note: z.string().optional(),
+  /** Estremo superiore di un intervallo della fonte ("2–3 cucchiai"). */
+  qty_max: z.number().positive().optional(),
+  /** Politica di scala per persone (M07); default dedotto dall'unità. */
+  scale: z.enum(['proportional', 'toTaste', 'byPiece', 'byBatch', 'asNeeded']).optional(),
+  /** Componente della ricetta in più parti (impasto, ripieno, salsa…). */
+  component: z.string().max(40).optional(),
 });
 const RawStep = z.object({
   text: z.string().min(1),
@@ -74,7 +80,7 @@ const RawRecipe = z.object({
   tags: z.array(z.string()).default([]),
   pasta_shape: z.enum(PASTA_SHAPES),
   pasta_alternatives: z.array(z.enum(PASTA_SHAPES)).default([]),
-  servings: z.number().int(),
+  servings: z.number().int().min(1).max(24),
   ingredients: z.array(RawIngredient).min(2),
   prep_min: z.number(),
   cook_min: z.number(),
@@ -169,13 +175,24 @@ interface ReviewPatch {
   source_publication?: string;
   source_author?: string;
   source_verified_at?: string;
+  source_verification?: Raw['source']['verification'];
+  /** M07: porzioni della fonte (le dosi salvate sono quelle della fonte, scalate solo a video). */
+  servings?: number;
+  /** M07: lista ingredienti completa, trascritta dalla fonte (sostituisce quella precedente). */
+  ingredients?: Raw['ingredients'];
+  cuisine?: Raw['cuisine'];
+  region?: string;
+  allergens?: Raw['allergens'];
+  title_original?: string;
+  source_total_min?: number;
 }
 
-function applyReview(raw: Raw, patch: ReviewPatch | undefined, issues: Issue[]): Raw {
+function applyReview(raw: Raw, patch: ReviewPatch | undefined, issues: Issue[], label = 'revisione M04'): Raw {
   if (!patch) return raw;
-  const fix = (message: string) => issues.push({ candidate: raw.candidate_id, level: 'fixed', message: 'revisione M04: ' + message });
+  const fix = (message: string) => issues.push({ candidate: raw.candidate_id, level: 'fixed', message: `${label}: ` + message });
   const r: Raw = structuredClone(raw);
   const byName = (n: string) => r.ingredients.find((i) => i.name === n);
+  if (patch.ingredients) r.ingredients = structuredClone(patch.ingredients);
   for (const [n, q] of Object.entries(patch.ingredients_qty ?? {})) {
     const ing = byName(n);
     if (!ing) throw new Error(`${raw.candidate_id}: ingrediente da correggere non trovato "${n}"`);
@@ -194,7 +211,7 @@ function applyReview(raw: Raw, patch: ReviewPatch | undefined, issues: Issue[]):
   const simple = [
     'title_it', 'description_it', 'steps', 'prep_min', 'cook_min', 'total_min', 'active_min', 'complexity_rating',
     'complexity_why', 'substitutions', 'mistakes', 'food_safety', 'equipment', 'pairing', 'tags', 'category', 'visual',
-    'pasta_shape', 'pasta_alternatives',
+    'pasta_shape', 'pasta_alternatives', 'servings', 'cuisine', 'region', 'allergens', 'title_original', 'source_total_min',
   ] as const;
   for (const k of simple) if (patch[k] !== undefined) (r as Record<string, unknown>)[k] = patch[k];
   if (patch.source_url && patch.source_url !== r.source.url) {
@@ -210,6 +227,7 @@ function applyReview(raw: Raw, patch: ReviewPatch | undefined, issues: Issue[]):
     r.source.evidence = patch.source_evidence.trim() + (prevNote ? ' ' + prevNote : '');
   }
   if (patch.source_verified_at) r.source.verified_at = patch.source_verified_at;
+  if (patch.source_verification) r.source.verification = patch.source_verification;
   if (patch.substitutions_append) r.substitutions = [...(r.substitutions ?? []), ...patch.substitutions_append];
   if (patch.adapted_append) r.adapted = `${r.adapted.trim()} ${patch.adapted_append.trim()}`.trim();
   const changed = Object.keys(patch).filter((k) => k !== 'note');
@@ -315,8 +333,11 @@ function mapRaw(r: Raw, issues: Issue[], titleOnly: boolean): Omit<Recipe, 'id' 
     warn('nessun passaggio esplicito di cottura della pasta');
   }
 
-  const scaledNote = r.servings !== 2 ? ` Dosi riportate per ${r.servings} persone.` : '';
-  if (r.servings !== 2) warn(`porzioni base ${r.servings} invece di 2`);
+  // Le dosi stanno negli ingredienti: un numero con unità nei passaggi non seguirebbe lo slider delle persone.
+  for (const [k, s] of r.steps.entries()) {
+    const m = s.text.match(/\b\d+(?:[.,]\d+)?\s?(?:g|kg|ml|l|cl|dl|grammi|litri?)\b(?!\s*(?:di\s|d['’])acqua)/i);
+    if (m) warn(`passaggio ${k + 1}: quantità scritta nel testo ("${m[0]}"): non segue le persone`);
+  }
 
   const estimated = r.source.verification !== 'fetched' || /stim|ricostru|editorial/i.test(r.adapted);
 
@@ -343,6 +364,9 @@ function mapRaw(r: Raw, issues: Issue[], titleOnly: boolean): Omit<Recipe, 'id' 
       optional: i.optional,
       pantry: i.pantry,
       ...(i.note ? { note: i.note.trim() } : {}),
+      ...(i.qty_max && i.unit !== 'qb' ? { qtyMax: i.qty_max } : {}),
+      ...(i.scale ? { scale: i.scale } : {}),
+      ...(i.component ? { component: i.component.trim() } : {}),
     })),
     times: {
       prep: r.prep_min,
@@ -374,7 +398,7 @@ function mapRaw(r: Raw, issues: Issue[], titleOnly: boolean): Omit<Recipe, 'id' 
     },
     visual: { kind: 'illustration', sauce: r.visual.sauce, hero: r.visual.hero },
     editorial: {
-      adapted: (r.adapted + scaledNote).trim(),
+      adapted: r.adapted.trim(),
       estimated,
       ...(r.complexity_why ? { complexityWhy: r.complexity_why.trim() } : {}),
     },
@@ -409,6 +433,43 @@ function check(): void {
   console.log(`catalogo valido: ${catalog.recipes.length} ricette`);
 }
 
+// ---------- audit M07: un record per ricetta in data/audit/m07/<candidate_id>.json ----------
+const AuditRecord = z.object({
+  candidate_id: z.string(),
+  status: z.enum(['verified', 'corrected_pending_review', 'needs_review', 'blocked']),
+  reviewed_at: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  /** Come è stata letta la fonte: pagina con dati strutturati, solo testo, fonte alternativa, non letta. */
+  source_read: z.enum(['jsonld', 'page', 'alt', 'none']),
+  source_url: z.string().url().optional(),
+  source_servings: z.number().int().min(1).max(24).nullable(),
+  /** Esito dei controlli (quantità, tempi, passaggi, sicurezza, allergeni, rating, visual). */
+  checks: z.record(z.string(), z.string()).default({}),
+  findings: z.array(z.string()).default([]),
+  /** publish: in catalogo · archive: fuori (riferimenti salvati restano) · reserve: candidata non attiva · reject: scartata */
+  decision: z.enum(['publish', 'archive', 'reserve', 'reject']),
+  reason: z.string().optional(),
+  patch: z.record(z.string(), z.unknown()).default({}),
+});
+type Audit = z.infer<typeof AuditRecord>;
+
+function loadAudits(): Map<string, Audit & { hash: string }> {
+  const dir = join(DATA, 'audit', 'm07');
+  const out = new Map<string, Audit & { hash: string }>();
+  if (!existsSync(dir)) return out;
+  for (const f of readdirSync(dir).filter((x) => x.endsWith('.json')).sort()) {
+    const a = AuditRecord.parse(JSON.parse(readFileSync(join(dir, f), 'utf8')));
+    if (f !== `${a.candidate_id}.json`) throw new Error(`audit ${f}: candidate_id ${a.candidate_id} non coincide col nome del file`);
+    // L'impronta lega l'esito alla versione esatta di dati e correzioni: cambia se cambia una virgola.
+    const hash = shortHash(JSON.stringify({ s: a.status, d: a.decision, u: a.source_url, n: a.source_servings, p: a.patch }), 10);
+    out.set(a.candidate_id, { ...a, hash });
+  }
+  return out;
+}
+
+/** Audit superato: le nuove entrano solo se verificate; le storiche anche se corrette e in attesa dell'ultima occhiata. */
+const PUBLISHABLE_NEW = new Set(['verified']);
+const PUBLISHABLE_BASELINE = new Set(['verified', 'corrected_pending_review']);
+
 function build(): void {
   const rawDir = join(DATA, 'raw');
   const files = readdirSync(rawDir)
@@ -420,6 +481,16 @@ function build(): void {
   // ID stabili (M04): una volta assegnato, l'id di un candidato non cambia anche se cambiano titolo o URL.
   const ids = readJson<Record<string, string>>(join(DATA, 'ids.json'), {});
   const review = readJson<Record<string, ReviewPatch>>(join(DATA, 'review-m4.json'), {});
+  const audits = loadAudits();
+  // Pacchetto M06 (data/staging): import idempotente per candidate_id, mai pubblicato senza audit superato.
+  const STAGED = join(DATA, 'staging', 'm06', 'candidati-141.json');
+  const plan = readJson<{ initial_candidates: string[]; max_active_count: number }>(
+    join(DATA, 'staging', 'm06', 'piano-catalogo.json'),
+    { initial_candidates: [], max_active_count: 215 },
+  );
+  const initial = new Set(plan.initial_candidates);
+  const archivedOut: Array<{ raw: Raw; rec: Omit<Recipe, 'id' | 'slug' | 'number'>; id: string }> = [];
+  const auditLog: Record<string, { status: string; decision: string; hash: string; outcome: string }> = {};
   // --dry --review <file>: prova un file di patch aggiuntivo senza scrivere nulla (per revisioni a blocchi).
   const extraIdx = process.argv.indexOf('--review');
   if (extraIdx > 0) Object.assign(review, readJson<Record<string, ReviewPatch>>(process.argv[extraIdx + 1]!, {}));
@@ -434,9 +505,22 @@ function build(): void {
   // --dry --raw <file>: prova un file di ricette nuove (formato dei batch) insieme al catalogo, senza scrivere nulla.
   const rawIdx = process.argv.indexOf('--raw');
   const extraRaw = DRY && rawIdx > 0 ? [process.argv[rawIdx + 1]!] : [];
-  for (const file of [...files, ...extraRaw]) {
+  const seen = new Set<string>();
+  for (const file of [...files, ...extraRaw, ...(existsSync(STAGED) ? [STAGED] : [])]) {
+    const staged = file === STAGED;
     const arr = JSON.parse(readFileSync(file.includes('/') ? file : join(rawDir, file), 'utf8')) as unknown[];
     for (const item of arr) {
+      const cidRaw = (item as { candidate_id?: string }).candidate_id;
+      if (cidRaw && seen.has(cidRaw)) throw new Error(`candidate_id ripetuto ${cidRaw} (${file}): import non idempotente`);
+      if (cidRaw) seen.add(cidRaw);
+      const audit = cidRaw ? audits.get(cidRaw) : undefined;
+      if (staged) {
+        const ok = audit && PUBLISHABLE_NEW.has(audit.status) && audit.decision === 'publish';
+        if (cidRaw && audit) auditLog[cidRaw] = { status: audit.status, decision: audit.decision, hash: audit.hash, outcome: ok ? 'pubblicata' : 'non pubblicata' };
+        if (!ok) continue; // candidata M06 senza audit superato: resta in staging, non è un "escluso"
+        if (!initial.has(cidRaw!) && !audit.reason)
+          throw new Error(`${cidRaw}: riserva promossa senza motivazione (campo reason dell'audit)`);
+      }
       candidates++;
       const parsed = RawRecipe.safeParse(item);
       const cid = (item as { candidate_id?: string }).candidate_id ?? '?';
@@ -453,7 +537,8 @@ function build(): void {
         });
         continue;
       }
-      const raw = applyReview(parsed.data, review[parsed.data.candidate_id], issues);
+      let raw = applyReview(parsed.data, review[parsed.data.candidate_id], issues);
+      if (audit) raw = applyReview(raw, audit.patch as ReviewPatch, issues, 'audit M07');
       if (excluded.has(raw.candidate_id)) {
         rejected.push({
           candidate: raw.candidate_id,
@@ -466,8 +551,21 @@ function build(): void {
         rejected.push({ candidate: raw.candidate_id, file, reason: 'fonte non accessibile' });
         continue;
       }
-      const rec = mapRaw(raw, issues, (curation.titleOnly ?? []).includes(raw.candidate_id));
+      const rec = mapRaw(raw, issues, (curation.titleOnly ?? []).includes(raw.candidate_id) && !(audit && audit.source_read !== 'none'));
+      if (audit) {
+        rec.audit = { status: audit.status, reviewedAt: audit.reviewed_at, sourceServings: audit.source_servings, hash: audit.hash };
+        if (audit.source_read === 'jsonld' || audit.source_read === 'page' || audit.source_read === 'alt') rec.source.contentBasis = 'page';
+      }
       const id = (ids[raw.candidate_id] ??= `${slugify(rec.title, 48)}-${shortHash(rec.source.url, 4)}`);
+      if (audit && !staged) {
+        const ok = PUBLISHABLE_BASELINE.has(audit.status) && audit.decision === 'publish';
+        auditLog[raw.candidate_id] = { status: audit.status, decision: audit.decision, hash: audit.hash, outcome: ok ? 'pubblicata' : 'archiviata' };
+        if (!ok) {
+          // Fuori dal catalogo attivo ma ancora risolvibile: diario e preferiti che la citano non si rompono.
+          archivedOut.push({ raw, rec: { ...rec, status: 'archived' }, id });
+          continue;
+        }
+      }
       const c = costOf(raw);
       costReport[raw.candidate_id] = {
         id,
@@ -515,6 +613,12 @@ function build(): void {
     const recipe = RecipeSchema.parse({ ...a.rec, id: a.id, slug: a.id, number: numbering[a.id] });
     recipes.push(recipe);
   }
+  const active = recipes.length;
+  if (active > plan.max_active_count) throw new Error(`catalogo attivo ${active} oltre il massimo ${plan.max_active_count}`);
+  for (const a of archivedOut) {
+    if (!numbering[a.id]) numbering[a.id] = next++;
+    recipes.push(RecipeSchema.parse({ ...a.rec, id: a.id, slug: a.id, number: numbering[a.id] }));
+  }
   recipes.sort((x, y) => x.number - y.number);
 
   const body = JSON.stringify(recipes);
@@ -527,7 +631,8 @@ function build(): void {
   if (prev.version === catalog.version && prev.generatedAt) catalog.generatedAt = prev.generatedAt;
 
   if (DRY) {
-    const touched = new Set(Object.keys(review));
+    const onlyIdx = process.argv.indexOf('--only');
+    const touched = new Set(onlyIdx > 0 ? process.argv[onlyIdx + 1]!.split(',') : Object.keys(review));
     if (extraRaw.length)
       for (const it of JSON.parse(readFileSync(extraRaw[0]!, 'utf8')) as Array<{ candidate_id?: string }>)
         if (it.candidate_id) touched.add(it.candidate_id);
@@ -642,6 +747,7 @@ function build(): void {
           accepted.filter((a) => !drop.has(a.id)).map((a) => [a.raw.candidate_id, a.id]),
         ),
         rejected,
+        audit: auditLog,
         issues,
         findings,
         files,
@@ -651,7 +757,7 @@ function build(): void {
     ) + '\n',
   );
   console.log(
-    `candidati ${candidates} · in catalogo ${recipes.length} · esclusi ${rejected.length} · segnalazioni ${issues.length} · possibili duplicati semantici ${findings.filter((f) => f.kind === 'semantic').length}`,
+    `candidati ${candidates} · in catalogo ${active} (+${recipes.length - active} archiviate) · audit ${Object.keys(auditLog).length} · esclusi ${rejected.length} · segnalazioni ${issues.length} · possibili duplicati semantici ${findings.filter((f) => f.kind === 'semantic').length}`,
   );
 }
 
