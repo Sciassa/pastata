@@ -434,7 +434,13 @@ ${table(
   priceBasis.map(([k, v]) => [k, v]),
 )}
 
-Nessun prezzo è misurato a scaffale: i siti dei supermercati non erano raggiungibili dalla rete della sessione. Le stime sono dichiarate come tali.
+${(() => {
+  const cr = read<{ recipes: Record<string, { basis: string }> }>('data/cost-report.json').recipes;
+  const act = new Set(recipes.map((r) => r.id));
+  const rows = Object.values(cr).filter((x) => act.has((x as unknown as { id: string }).id));
+  const misto = rows.filter((x) => x.basis === 'misto').length;
+  return `Prezzi **misurati** (basis \`misurato\`): rilevati a scaffale sul catalogo online di un supermercato italiano, con negozio, URL del prodotto e data nel listino. Gli altri sono **stime** dichiarate. Ricette il cui costo usa almeno un prezzo misurato: **${misto}** su ${rows.length}; le restanti ${rows.length - misto} si basano solo su stime. Il negozio misurato è un discount: i suoi prezzi stanno sotto la media di un supermercato di fascia media, quindi le stelle del costo sono leggermente ottimistiche. Frutta e verdura fresche, Parmigiano, pepe e aceto restano stime (non presenti nel catalogo online usato).`;
+})()}
 
 ### Accorpamenti
 

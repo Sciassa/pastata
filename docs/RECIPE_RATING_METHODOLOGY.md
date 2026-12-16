@@ -8,6 +8,10 @@ realmente cucinate, che vivono nel Diario.
 Tre dimensioni, sempre da 1 a 5 stelle, sempre accompagnate da un'etichetta testuale.
 Nessun prezzo in euro, in nessun punto del prodotto.
 
+Dalla milestone 08 il listino distingue i prezzi **misurati** (`basis: 'misurato'`: negozio, URL del prodotto, data
+del rilievo) dalle **stime** (`basis: 'stima'`). 30 voci sono misurate sul catalogo online di un discount; il
+report qualità dice quante ricette usano almeno un prezzo misurato.
+
 ## Costo — 1 = più economica
 
 Dalla milestone 04 le stelle del costo sono **calcolate**, non assegnate a occhio, così sono confrontabili tra ricette.

@@ -245,11 +245,11 @@ Minimo 18 min · mediana 30 min · massimo 600 min.
 
 | Stelle | Costo | Velocità | Complessità |
 | --- | --- | --- | --- |
-| ★ | 105 | 53 | 17 |
-| ★★ | 68 | 47 | 130 |
-| ★★★ | 30 | 44 | 52 |
-| ★★★★ | 7 | 59 | 8 |
-| ★★★★★ | 3 | 10 | 6 |
+| ★ | 122 | 53 | 17 |
+| ★★ | 61 | 47 | 130 |
+| ★★★ | 21 | 44 | 52 |
+| ★★★★ | 8 | 59 | 8 |
+| ★★★★★ | 1 | 10 | 6 |
 
 ### Cucina, formato, diete
 
@@ -417,7 +417,7 @@ Baseline: catalogo al commit `edd0588` (108 ricette). Revisione senza i file di 
 | Entro 25 minuti | 70 (65%) | 69 (32%) |
 | Entro 35 minuti | 104 (96%) | 137 (64%) |
 | Tempo totale cambiato (ricette presenti prima e dopo) | — | 76 |
-| Stelle del costo cambiate | — | 44 |
+| Stelle del costo cambiate | — | 47 |
 | Stelle della velocità cambiate (anche per la nuova scala) | — | 67 |
 | Stelle della complessità cambiate | — | 22 |
 | Con motivazione della complessità | 0 | 213 |
@@ -428,11 +428,11 @@ La velocità "prima" usa la scala precedente (10/15/20/30 minuti), "dopo" la sca
 
 | Stelle | Costo prima | Costo dopo | Velocità prima | Velocità dopo | Complessità prima | Complessità dopo |
 | --- | --- | --- | --- | --- | --- | --- |
-| ★ | 22 | 105 | 20 | 53 | 10 | 17 |
-| ★★ | 68 | 68 | 46 | 47 | 57 | 130 |
-| ★★★ | 18 | 30 | 38 | 44 | 36 | 52 |
-| ★★★★ | 0 | 7 | 4 | 59 | 5 | 8 |
-| ★★★★★ | 0 | 3 | 0 | 10 | 0 | 6 |
+| ★ | 22 | 122 | 20 | 53 | 10 | 17 |
+| ★★ | 68 | 61 | 46 | 47 | 57 | 130 |
+| ★★★ | 18 | 21 | 38 | 44 | 36 | 52 |
+| ★★★★ | 0 | 8 | 4 | 59 | 5 | 8 |
+| ★★★★★ | 0 | 1 | 0 | 10 | 0 | 6 |
 
 ### Reperibilità
 
@@ -477,10 +477,10 @@ Le stelle del costo sono calcolate da `scripts/lib/prices.ts` sulle quantità pe
 
 | Base del prezzo | Voci del listino |
 | --- | --- |
-| stima | 121 |
-| fonte-indiretta | 1 |
+| stima | 92 |
+| misurato | 30 |
 
-Nessun prezzo è misurato a scaffale: i siti dei supermercati non erano raggiungibili dalla rete della sessione. Le stime sono dichiarate come tali.
+Prezzi **misurati** (basis `misurato`): rilevati a scaffale sul catalogo online di un supermercato italiano, con negozio, URL del prodotto e data nel listino. Gli altri sono **stime** dichiarate. Ricette il cui costo usa almeno un prezzo misurato: **211** su 213; le restanti 2 si basano solo su stime. Il negozio misurato è un discount: i suoi prezzi stanno sotto la media di un supermercato di fascia media, quindi le stelle del costo sono leggermente ottimistiche. Frutta e verdura fresche, Parmigiano, pepe e aceto restano stime (non presenti nel catalogo online usato).
 
 ### Accorpamenti
 
