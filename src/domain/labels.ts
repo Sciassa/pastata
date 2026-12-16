@@ -7,7 +7,8 @@ export const PASTA_LABEL: Record<PastaShape, string> = {
   strozzapreti: 'Strozzapreti', orecchiette: 'Orecchiette', farfalle: 'Farfalle', conchiglie: 'Conchiglie', lumache: 'Lumache',
   ditalini: 'Ditalini', orzo: 'Orzo (risoni)', 'gnocchetti-sardi': 'Gnocchetti sardi', tortiglioni: 'Tortiglioni', ziti: 'Ziti',
   lasagne: 'Lasagne', noodles: 'Noodles', udon: 'Udon', ramen: 'Ramen', radiatori: 'Radiatori', gemelli: 'Gemelli',
-  cavatappi: 'Cavatappi', maccheroni: 'Maccheroni',
+  cavatappi: 'Cavatappi', maccheroni: 'Maccheroni', ravioli: 'Ravioli e ravioloni', culurgiones: 'Culurgiones',
+  tortellini: 'Tortellini', agnolotti: 'Agnolotti', lorighittas: 'Lorighittas', anelletti: 'Anelletti', cannelloni: 'Cannelloni',
 };
 
 export const DIET_LABEL: Record<Diet, string> = {
@@ -32,6 +33,7 @@ export const TECHNIQUE_LABEL: Record<Technique, string> = {
   toast: 'Tostare', simmer: 'Sobbollire', blend: 'Frullare', whisk: 'Sbattere', roast: 'Arrostire', drain: 'Scolare',
   'reserve-water': "Tenere l'acqua di cottura", toss: 'Saltare in padella', emulsify: 'Mantecare', plate: 'Impiattare', rest: 'Riposare',
   marinate: 'Marinare', bake: 'Infornare', mix: 'Mescolare', zest: 'Grattugiare la scorza', crisp: 'Rendere croccante',
+  knead: 'Impastare', roll: 'Tirare la sfoglia', shape: 'Formare la pasta',
 };
 
 export const ALLERGEN_LABEL: Record<string, string> = {

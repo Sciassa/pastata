@@ -29,12 +29,23 @@ export const IngredientSchema = z.object({
   optional: z.boolean(),
   pantry: z.boolean(),
   note: z.string().max(160).optional(),
+  /** Estremo superiore di un intervallo dichiarato dalla fonte ("2–3 cucchiai"): si scala come qty. */
+  qtyMax: z.number().positive().max(5000).optional(),
+  /**
+   * Come cambia con le persone (M07). Default: proportional, oppure toTaste per "q.b." e pizzichi.
+   * byPiece: legato a un pezzo intero (un tuorlo per raviolone): si arrotonda al pezzo, mai frazioni.
+   * byBatch: dose di una preparazione a lotti (impasto, fumetto): proporzionale, con avviso sui lotti.
+   * asNeeded: acqua di cottura, olio per friggere: non si scala.
+   */
+  scale: z.enum(['proportional', 'toTaste', 'byPiece', 'byBatch', 'asNeeded']).optional(),
+  /** Componente della ricetta (impasto, ripieno, salsa…), per le ricette in più parti. */
+  component: z.string().max(40).optional(),
 });
 
 export const StepSchema = z.object({
   text: text(700),
-  minutes: z.number().min(0).max(120).nullable(),
-  timerMin: z.number().min(0.5).max(120).nullable(),
+  minutes: z.number().min(0).max(240).nullable(),
+  timerMin: z.number().min(0.5).max(240).nullable(),
   technique: z.enum(TECHNIQUES),
 });
 
@@ -68,19 +79,19 @@ export const RecipeSchema = z.object({
   cuisine: z.enum(CUISINES),
   region: z.string().max(60).optional(),
   pasta: z.object({ shape: z.enum(PASTA_SHAPES), alternatives: z.array(z.enum(PASTA_SHAPES)).max(6) }),
-  servings: z.number().int().min(1).max(12),
-  ingredients: z.array(IngredientSchema).min(2).max(30),
+  servings: z.number().int().min(1).max(24),
+  ingredients: z.array(IngredientSchema).min(2).max(45),
   times: z.object({
-    prep: z.number().min(0).max(120),
-    cook: z.number().min(0).max(180),
-    total: z.number().min(3).max(240),
+    prep: z.number().min(0).max(300),
+    cook: z.number().min(0).max(300),
+    total: z.number().min(3).max(600),
     /** Tempo attivo (mani occupate), se distinto dal totale. */
     active: z.number().min(1).max(240).optional(),
     /** Tempo totale dichiarato dalla fonte, se noto: distinto da quello adattato. */
     sourceTotal: z.number().min(1).max(600).optional(),
   }),
   ratings: z.object({ cost: rating, speed: rating, complexity: rating }),
-  steps: z.array(StepSchema).min(2).max(14),
+  steps: z.array(StepSchema).min(2).max(24),
   substitutions: z.array(text(300)).max(10),
   mistakes: z.array(text(300)).max(10),
   foodSafety: z.array(text(300)).max(6),
@@ -117,6 +128,16 @@ export const RecipeSchema = z.object({
     })
     .default({ level: 'A', adaptedLevel: 'A', special: [] }),
   status: z.enum(['active', 'archived']).default('active'),
+  /** Esito dell'audit M07 contro la fonte (data/audit/m07). Assente sulle ricette create dall'owner. */
+  audit: z
+    .object({
+      status: z.enum(['verified', 'corrected_pending_review', 'needs_review', 'blocked']),
+      reviewedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+      /** Porzioni dichiarate dalla fonte; le dosi salvate sono quelle della fonte per queste porzioni. */
+      sourceServings: z.number().int().min(1).max(24).nullable(),
+      hash: z.string().max(20),
+    })
+    .optional(),
 });
 
 export type Recipe = z.infer<typeof RecipeSchema>;

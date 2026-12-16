@@ -2,7 +2,7 @@ import type { Technique } from '@/domain/schema';
 import { TECHNIQUE_LABEL } from '@/domain/labels';
 import {
   Blend, Citrus, CookingPot, Droplets, Egg, Flame, FlameKindling, Funnel, GlassWater, Hourglass, Microwave, Popcorn,
-  RotateCw, Shredder, Slice, Soup, Thermometer, Timer, Utensils, UtensilsCrossed, Waves, Wheat, type LucideIcon,
+  RotateCw, Shredder, Hand, Layers, Shapes, Slice, Soup, Thermometer, Timer, Utensils, UtensilsCrossed, Waves, Wheat, type LucideIcon,
 } from 'lucide-react';
 
 /** Pittogrammi delle tecniche: icone a tratto (Lucide, ISC), dentro un tondo rosso tenue. */
@@ -29,6 +29,9 @@ const T: Record<Technique, LucideIcon> = {
   mix: Utensils,
   zest: Citrus,
   crisp: Popcorn,
+  knead: Hand,
+  roll: Layers,
+  shape: Shapes,
 };
 
 export function TechniqueGlyph({ technique, size = 36, className }: { technique: Technique; size?: number; className?: string }) {

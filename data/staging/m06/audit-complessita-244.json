@@ -1,0 +1,2192 @@
+{
+  "project": "PASTATA?!",
+  "date": "2026-12-15",
+  "baseline_commit": "f784fd80205ace5bfe960639ff9b5044de08186a",
+  "rubric": [
+    "1 — Elementare: pasta lessata e condimento a crudo, pronto o appena scaldato; alta tolleranza agli errori.",
+    "2 — Facile: normali tagli, rosolature, sughi semplici, cotture lente o frullature; tempi e consistenza recuperabili.",
+    "3 — Intermedia: una tecnica non banale (emulsione sensibile, frittura rapida, risottatura, wok) oppure più componenti da sincronizzare con cura.",
+    "4 — Avanzata: due o più lavorazioni tecnicamente impegnative in combinazione, gestione stretta di più cotture delicate, oppure tecnica specialistica con rischio alto di rovinare il piatto.",
+    "5 — Esperto: manualità specialistica e precisione ripetuta, lavorazione dell’impasto e formatura difficile o ripieno fragile, più fasi critiche concatenate; poco recuperabile. Non basta una mantecatura.",
+    "Valutare il procedimento effettivamente scritto, non la reputazione del piatto, il costo, il numero di ingredienti o i minuti di attesa. Il prodotto acquistato pronto non equivale al prodotto preparato da zero.",
+    "Non usare una somma automatica dei tempi o dei passaggi; le stelle sono ordinali e richiedono motivazione tecnica. Nessuna quota artificiale."
+  ],
+  "scope": "103 baseline + 131 candidati già esistenti + 10 nuovi; valutazioni editoriali, non cucina sperimentale",
+  "count": 244,
+  "distribution_active_before": {
+    "1": 24,
+    "2": 126,
+    "3": 43,
+    "4": 7,
+    "5": 0
+  },
+  "distribution_active_after": {
+    "1": 13,
+    "2": 131,
+    "3": 54,
+    "4": 6,
+    "5": 6
+  },
+  "changed_existing_total": 23,
+  "changed_existing_active": 22,
+  "ratings": [
+    {
+      "scope": "baseline",
+      "recipe_number": 1,
+      "id": "mezze-maniche-ricotta-limone-ed-erbe-ju5g",
+      "title": "Mezze maniche ricotta, limone ed erbe",
+      "before": 2,
+      "after": 2,
+      "reason": "Un olio aromatico a fuoco dolce e una crema di ricotta a crudo: l'unica attenzione è non scaldare la ricotta.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 2,
+      "id": "orecchiette-con-sarde-arancia-olive-e-mollica-j919",
+      "title": "Orecchiette con sarde, arancia, olive e mollica croccante",
+      "before": 3,
+      "after": 3,
+      "reason": "Sarde da pulire, mollica da tostare, arancia da pelare a vivo e sugo da coordinare con la pasta: diverse lavorazioni insieme.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 3,
+      "id": "mezze-maniche-e-patate-con-olio-alle-erbe-e-2gyj",
+      "title": "Mezze maniche e patate con olio alle erbe e Fiore Sardo",
+      "before": 2,
+      "after": 2,
+      "reason": "Tagli normali (patate a cubetti, erbe tritate) e una sola cottura per pasta e patate; condimento a crudo, molto tollerante.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 4,
+      "id": "spaghettoni-mollicati-con-colatura-di-alici-e-xwgv",
+      "title": "Spaghettoni mollicati con colatura di alici e prezzemolo",
+      "before": 2,
+      "after": 2,
+      "reason": "Frullare il pane e tostarlo senza bruciarlo è l'unico punto d'attenzione; il condimento è a crudo in ciotola.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 5,
+      "id": "trofie-al-pesto-di-pistacchi-robiola-e-xvnv",
+      "title": "Trofie al pesto di pistacchi, robiola e mortadella croccante",
+      "before": 2,
+      "after": 2,
+      "reason": "Pesto al frullatore, mortadella croccante in padella e crema di robiola a fuoco spento: tre gesti semplici, nessuna emulsione delicata.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 6,
+      "id": "rigatoni-zucca-salsiccia-e-robiola-o91q",
+      "title": "Rigatoni zucca, salsiccia e robiola",
+      "before": 2,
+      "after": 2,
+      "reason": "Tagli, una rosolatura e la zucca cotta coperta; la crema si ottiene schiacciando con la forchetta.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 7,
+      "id": "spaghetti-alla-nerano-con-provolone-del-monaco-ls0q",
+      "title": "Spaghetti alla Nerano con provolone del Monaco",
+      "before": 4,
+      "after": 4,
+      "reason": "Frittura delle zucchine in più riprese e mantecatura delicata del provolone: due fasi tecniche da coordinare.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 8,
+      "id": "pasta-patate-e-provola-risottata-43o0",
+      "title": "Pasta, patate e provola risottata",
+      "before": 3,
+      "after": 3,
+      "reason": "Cottura risottata da mescolare spesso e bagnare al momento giusto perché non attacchi; la provola va unita a fuoco spento.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 9,
+      "id": "orecchiette-con-cime-di-rapa-acciughe-e-g2i5",
+      "title": "Orecchiette con cime di rapa, acciughe e pangrattato tostato",
+      "before": 2,
+      "after": 2,
+      "reason": "Pulizia delle cime, pangrattato tostato e acciughe sciolte mentre pasta e verdure cuociono insieme: lavorazioni semplici e tolleranti.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 10,
+      "id": "spaghetti-aglio-olio-peperoncino-e-gamberi-8a78",
+      "title": "Spaghetti aglio, olio, peperoncino e gamberi",
+      "before": 2,
+      "after": 2,
+      "reason": "Aglio da non scurire e gamberi da cuocere 1-2 minuti: tempi brevi ma tecniche di base.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 11,
+      "id": "spaghetti-burro-acciughe-e-scorza-di-limone-n0t2",
+      "title": "Spaghetti burro, acciughe e scorza di limone",
+      "before": 2,
+      "after": 2,
+      "reason": "Acciughe sciolte nel burro e mantecatura con l'acqua di cottura: bastano fuoco basso e un po' di movimento.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 12,
+      "id": "spaghetti-aglio-e-olio-con-pomodori-secchi-e-1ro8",
+      "title": "Spaghetti aglio e olio con pomodori secchi e pangrattato dorato",
+      "before": 2,
+      "after": 2,
+      "reason": "Pangrattato da tostare senza bruciarlo e aglio da dorare appena: due attenzioni semplici.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 13,
+      "id": "ditalini-alla-mattacchiona-con-guanciale-52dr",
+      "title": "Ditalini alla mattacchiona con guanciale, pecorino e basilico",
+      "before": 3,
+      "after": 3,
+      "reason": "Guanciale da rendere croccante e crema di pecorino da mantecare a fuoco spento: serve attenzione alla temperatura, ma la crema in ciotola limita i grumi.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 14,
+      "id": "fusilli-integrali-con-hummus-agli-agrumi-fph8",
+      "title": "Fusilli integrali con hummus agli agrumi",
+      "before": 1,
+      "after": 1,
+      "reason": "Si cuoce solo la pasta; il condimento è hummus pronto mescolato a crudo con scorze e succhi di agrumi.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 15,
+      "id": "pasta-e-fagioli-lampo-con-borlotti-e-rosmarino-nixb",
+      "title": "Pasta e fagioli lampo con borlotti e rosmarino",
+      "before": 2,
+      "after": 2,
+      "reason": "Soffritto, frullatore a immersione e pasta cotta nella crema da mescolare spesso: semplice ma da sorvegliare.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 16,
+      "id": "spaghetti-con-friarielli-e-salsiccia-croccante-pshl",
+      "title": "Spaghetti con friarielli e salsiccia croccante",
+      "before": 3,
+      "after": 3,
+      "reason": "Tre fuochi da coordinare (pasta, friarielli stufati, salsiccia da rendere croccante), con tecniche di base.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 17,
+      "id": "spaghetti-con-carciofi-e-crema-dei-loro-gambi-br7k",
+      "title": "Spaghetti con carciofi e crema dei loro gambi",
+      "before": 3,
+      "after": 3,
+      "reason": "Pulire i carciofi richiede manualità; gambi da lessare e frullare e spicchi da stufare vanno coordinati con la pasta.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 18,
+      "id": "spaghetti-quadrati-con-cozze-pecorino-e-limone-k9zj",
+      "title": "Spaghetti quadrati con cozze, pecorino e limone",
+      "before": 3,
+      "after": 3,
+      "reason": "Cozze da pulire, aprire, sgusciare e filtrare, poi pasta finita nel loro liquido: diverse fasi da coordinare, nessuna tecnica delicata.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 19,
+      "id": "spaghetti-con-asparagi-uova-strapazzate-al-6jjv",
+      "title": "Spaghetti con asparagi, uova strapazzate al burro e ricotta",
+      "before": 2,
+      "after": 2,
+      "reason": "Asparagi cotti nell'acqua della pasta e uova strapazzate a fuoco dolce: serve solo non asciugare le uova.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 20,
+      "id": "spaghetti-alla-eoliana-con-tonno-pomodorini-dfxc",
+      "title": "Spaghetti alla eoliana con tonno, pomodorini, capperi e olive",
+      "before": 2,
+      "after": 2,
+      "reason": "Sugo in padella pronto mentre cuoce la pasta: tagli semplici e una cottura breve.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 21,
+      "id": "spaghetti-con-piselli-pomodoro-ed-erbe-vl8n",
+      "title": "Spaghetti con piselli, pomodoro ed erbe",
+      "before": 1,
+      "after": 2,
+      "reason": "Sugo cotto in padella con piselli e pomodoro; attività semplice, non un mero condimento a crudo.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 22,
+      "id": "pasta-e-cavolfiore-risottata-con-pecorino-yy4z",
+      "title": "Pasta e cavolfiore risottata con pecorino",
+      "before": 3,
+      "after": 3,
+      "reason": "Cottura risottata da seguire mescolando spesso e aggiungendo acqua al momento giusto; pecorino da mantecare fuori dal fuoco.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 23,
+      "id": "pasta-e-ceci-al-rosmarino-in-una-sola-pentola-8f1a",
+      "title": "Pasta e ceci al rosmarino in una sola pentola",
+      "before": 2,
+      "after": 2,
+      "reason": "Un soffritto leggero, ceci schiacciati e pasta cotta nella stessa pentola da mescolare spesso: semplice.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 24,
+      "id": "spaghetti-all-assassina-in-padella-di-ferro-wok5",
+      "title": "Spaghetti all'assassina in padella di ferro",
+      "before": 4,
+      "after": 4,
+      "reason": "Cottura diretta in ferro con crosta controllata, dosaggio progressivo del fondo e gestione della fiamma; poco margine prima che bruci.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 25,
+      "id": "casarecce-alla-caprese-con-pomodori-marinati-e-skjt",
+      "title": "Casarecce alla caprese con pomodori marinati e fiordilatte",
+      "before": 1,
+      "after": 1,
+      "reason": "Pomodori tagliati e conditi a crudo, fiordilatte a cubetti e pasta mescolata in ciotola: nessuna tecnica delicata.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 26,
+      "id": "pasta-alla-norma-con-melanzane-fritte-e-ricotta-4juv",
+      "title": "Pasta alla Norma con melanzane fritte e ricotta salata",
+      "before": 3,
+      "after": 3,
+      "reason": "Frittura delle melanzane in due riprese mentre sobbolle il sugo e cuoce la pasta: tre preparazioni da seguire insieme.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 27,
+      "id": "spaghetti-con-topinambur-aglio-e-acciughe-1m8c",
+      "title": "Spaghetti con topinambur, aglio e acciughe",
+      "before": 2,
+      "after": 2,
+      "reason": "Acciughe da sciogliere a fuoco dolce e fettine di topinambur da cuocere piano finché tenere: tecniche di base.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 28,
+      "id": "spaghetti-alla-poverella-con-uova-fritte-e-0uj7",
+      "title": "Spaghetti alla poverella con acciughe, noci e pangrattato",
+      "before": 2,
+      "after": 2,
+      "reason": "Pangrattato da tostare senza bruciarlo e acciughe da sciogliere a fuoco dolce, tutto mentre cuoce la pasta: tecniche di base.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 29,
+      "id": "spaghetti-con-peperoni-cruschi-aglio-e-mollica-35lm",
+      "title": "Spaghetti con peperoni cruschi e mollica fritta",
+      "before": 3,
+      "after": 3,
+      "reason": "La frittura dei cruschi dura pochi secondi e va seguita con attenzione: un attimo in più e diventano amari.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 30,
+      "id": "spaghetti-al-burro-di-zucchine-zz1v",
+      "title": "Spaghetti al burro di zucchine",
+      "before": 2,
+      "after": 2,
+      "reason": "Zucchine grattugiate da stufare a lungo mescolando spesso, poi una mantecatura semplice con l'acqua di cottura.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 31,
+      "id": "fettuccine-piccanti-ai-gamberi-con-acciughe-e-qf8f",
+      "title": "Fettuccine piccanti ai gamberi con acciughe e passata",
+      "before": 2,
+      "after": 2,
+      "reason": "Gamberi scottati in pochi secondi e sugo rapido in padella: tempi stretti ma tecniche di base.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 32,
+      "id": "spaghetti-al-concentrato-tostato-miele-e-feta-1bjg",
+      "title": "Spaghetti al concentrato tostato, miele e feta",
+      "before": 2,
+      "after": 2,
+      "reason": "Il concentrato va tostato a fuoco medio-basso senza bruciarlo e la salsa regolata con l'acqua di cottura.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 33,
+      "id": "ditalini-con-erbe-stufate-ceci-e-yogurt-dgx9",
+      "title": "Ditalini con erbe stufate, ceci e yogurt",
+      "before": 2,
+      "after": 2,
+      "reason": "Erbe da tritare e appassire, ceci in brodo e pasta cotta a parte; l'unica attenzione è lo yogurt fuori dal fuoco.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 34,
+      "id": "linguine-con-funghi-crudi-al-limone-aglio-e-timo-ize6",
+      "title": "Linguine con funghi crudi al limone, aglio e timo",
+      "before": 1,
+      "after": 2,
+      "reason": "Solo nella versione proposta con funghi cotti: normale cottura in padella e pasta. Se rimane il procedimento a crudo, la complessità tecnica resta 1; validare prima la sicurezza della ricetta.",
+      "conditional": true
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 35,
+      "id": "conchiglie-al-tonno-con-pomodorini-e-capperi-mi3s",
+      "title": "Conchiglie al tonno con pomodorini e capperi croccanti",
+      "before": 2,
+      "after": 2,
+      "reason": "Capperi da friggere finché croccanti e pomodorini da appassire in padella: operazioni semplici ma in sequenza.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 36,
+      "id": "fusilli-al-cavolfiore-arrosto-capperi-e-b0p6",
+      "title": "Fusilli al cavolfiore arrosto, capperi e pangrattato al limone",
+      "before": 2,
+      "after": 2,
+      "reason": "Forno, pangrattato in padella e pasta da far coincidere; ogni lavorazione è semplice e tollerante.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 37,
+      "id": "rigatoni-con-salsa-verde-di-cavolo-nero-piselli-k2oz",
+      "title": "Rigatoni con salsa verde di cavolo nero, piselli e ricotta",
+      "before": 2,
+      "after": 2,
+      "reason": "Tutto in una pentola più un frullatore: bisogna solo ricordarsi di ripescare il cavolo e aggiungere i piselli al momento giusto.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 38,
+      "id": "fettuccine-croccanti-e-morbide-con-ceci-alloro-c2hg",
+      "title": "Fettuccine croccanti e morbide con ceci, alloro e limone",
+      "before": 3,
+      "after": 3,
+      "reason": "Frittura in poco olio di una parte della pasta, ceci da far restringere e pasta fresca da lessare all'ultimo: tre cose da coordinare.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 39,
+      "id": "rigatoni-all-harissa-e-mascarpone-con-basilico-vth3",
+      "title": "Rigatoni all'harissa e mascarpone con basilico",
+      "before": 1,
+      "after": 1,
+      "reason": "La salsa si scalda in una ciotola sopra la pentola della pasta e si mescola con la pasta scolata: pochissime operazioni, nessun rischio di separazione.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 40,
+      "id": "orecchiette-in-un-unica-pentola-con-salsiccia-fhlz",
+      "title": "Orecchiette in un'unica pentola con salsiccia, asparagi, limone e basilico",
+      "before": 2,
+      "after": 2,
+      "reason": "Pasta lessata, poi salsiccia e asparagi saltati nella stessa pentola e una salsa verde frullata: fasi semplici in sequenza.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 41,
+      "id": "spaghetti-con-acciughe-aglio-limone-e-grgm",
+      "title": "Spaghetti con acciughe, aglio, limone e pangrattato croccante",
+      "before": 2,
+      "after": 2,
+      "reason": "Pangrattato da tostare e acciughe da sciogliere a fuoco basso mentre cuoce la pasta: due operazioni semplici.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 42,
+      "id": "pasta-lampo-al-pesto-di-pomodori-secchi-qxax",
+      "title": "Pasta lampo al pesto di pomodori secchi, mandorle e ricotta",
+      "before": 2,
+      "after": 2,
+      "reason": "Mandorle da tostare e un pesto frullato a crudo mentre cuoce la pasta: semplice e tollerante.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 46,
+      "id": "rigatoni-alla-zozzona-con-salsiccia-guanciale-e-2ye3",
+      "title": "Rigatoni alla zozzona con guanciale, pomodoro e tuorlo",
+      "before": 4,
+      "after": 3,
+      "reason": "Sugo e rosolatura ordinari; la sola fase delicata è l’emulsione dei tuorli con il formaggio, fuori dal fuoco.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 47,
+      "id": "rigatoni-alla-vodka-piccanti-con-gochujang-e-tqfe",
+      "title": "Rigatoni alla vodka piccanti con gochujang e guanciale",
+      "before": 3,
+      "after": 3,
+      "reason": "Guanciale croccante, base tostata da non bruciare, sfumatura con la vodka e mantecatura con panna: più fasi in sequenza da seguire con attenzione.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 48,
+      "id": "spaghetti-con-gamberi-peperoncino-e-pomodorini-xhnx",
+      "title": "Spaghetti con gamberi, peperoncino e pomodorini",
+      "before": 2,
+      "after": 2,
+      "reason": "Soffritto, gamberi rosolati un minuto per lato e pomodorini: cottura in padella semplice, con un occhio ai tempi dei gamberi.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 49,
+      "id": "pasta-alla-zuppa-di-cipolle-con-gruviera-e-elv0",
+      "title": "Pasta alla zuppa di cipolle con gruviera e porro croccante",
+      "before": 3,
+      "after": 3,
+      "reason": "Cipolle da caramellare con pazienza, porro da friggere in poco olio e gruviera da incorporare a fuoco basso: più fasi da coordinare.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 51,
+      "id": "linguine-one-pan-con-pomodorini-cipolla-e-yleo",
+      "title": "Linguine one-pan con pomodorini, cipolla e basilico",
+      "before": 1,
+      "after": 2,
+      "reason": "Cottura one-pan con regolazione dell’acqua e mescolatura frequente: semplice ma non solo assemblaggio.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 52,
+      "id": "spaghetti-piccanti-al-limone-con-pangrattato-e8ix",
+      "title": "Casarecce piccanti al limone con pangrattato croccante",
+      "before": 2,
+      "after": 2,
+      "reason": "Pangrattato da tostare e condimento all'olio legato con acqua di cottura: semplice, serve solo non bruciare il pangrattato.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 53,
+      "id": "pasta-primavera-con-zucchine-piselli-e-zmx5",
+      "title": "Pasta primavera con zucchine, mais e pomodoro",
+      "before": 2,
+      "after": 2,
+      "reason": "Verdure ammorbidite al microonde mentre cuoce la pasta, poi tutto mescolato in ciotola: tagli e poche operazioni senza tecniche delicate.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 54,
+      "id": "spaghetti-burro-e-miso-con-tonno-e-cavolo-n3rw",
+      "title": "Spaghetti burro e miso con tonno e cavolo cappuccio",
+      "before": 2,
+      "after": 2,
+      "reason": "Cavolo saltato e una salsa di burro e miso legata con acqua di cottura: operazioni semplici, il miso va solo scaldato poco.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 55,
+      "id": "spaghetti-alla-thai-kee-mao-con-manzo-e-basilico-5b6s",
+      "title": "Spaghetti alla thai \"kee mao\" con manzo e basilico",
+      "before": 2,
+      "after": 3,
+      "reason": "Il salto a fiamma viva richiede mise en place, corretta sequenza di carne e verdure e finale rapido; la tecnica non è una rosolatura lenta.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 56,
+      "id": "spaghetti-alla-filippina-con-ragu-dolce-e-c3sj",
+      "title": "Spaghetti alla filippina con ragù dolce e würstel",
+      "before": 2,
+      "after": 2,
+      "reason": "Un ragù veloce da far sobbollire mentre cuoce la pasta: rosolature e cottura in casseruola, nessuna tecnica delicata.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 57,
+      "id": "penne-masala-all-indiana-con-verdure-qgco",
+      "title": "Penne masala all'indiana con verdure",
+      "before": 2,
+      "after": 2,
+      "reason": "Soffritto di cipolla, sugo di pomodoro e verdure in padella con spezie aggiunte alla fine: operazioni semplici in sequenza.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 58,
+      "id": "spaghetti-vegani-alla-vodka-con-gochujang-e-szzz",
+      "title": "Spaghetti vegani alla vodka con gochujang e yogurt",
+      "before": 3,
+      "after": 3,
+      "reason": "Base tostata da non bruciare, sfumatura con la vodka e yogurt vegetale da incorporare a fuoco minimo perché non si separi: richiede attenzione.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 59,
+      "id": "spaghetti-al-kimchi-con-pancetta-funghi-e-kcwa",
+      "title": "Spaghetti al kimchi con pancetta, funghi e mozzarella",
+      "before": 2,
+      "after": 2,
+      "reason": "Pancetta croccante, verdure e kimchi saltati nel suo grasso e pasta legata con acqua di cottura: tutto in padella, senza passaggi delicati.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 60,
+      "id": "spaghetti-cremosi-vegani-al-miso-e-funghi-in-5gcn",
+      "title": "Spaghetti cremosi vegani al miso e funghi, in una pentola",
+      "before": 2,
+      "after": 2,
+      "reason": "Una sola pentola: funghi rosolati e pasta cotta nel liquido da tenere d'occhio; la crema di miso si lega facilmente a fuoco basso.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 61,
+      "id": "spaghetti-saltati-con-maiale-croccante-e-olio-obs7",
+      "title": "Spaghetti saltati con maiale croccante e olio di peperoncino",
+      "before": 2,
+      "after": 2,
+      "reason": "Macinato lasciato fare la crosta nel wok e poi saltato con pasta e salsa già pronta: semplice, serve solo pazienza nel non mescolare.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 62,
+      "id": "noodles-freddi-al-sesamo-con-olio-di-peperoncino-z0hq",
+      "title": "Noodles freddi al sesamo con olio di peperoncino",
+      "before": 1,
+      "after": 1,
+      "reason": "Una salsa mescolata in ciotola e noodles lessati pochi minuti: elementare, basta diluire bene la pasta di sesamo.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 63,
+      "id": "noodles-all-olio-di-cipollotto-in-stile-shanghai-6nqk",
+      "title": "Noodles all'olio di cipollotto in stile Shanghai",
+      "before": 2,
+      "after": 2,
+      "reason": "Cipollotti fritti piano in poco olio finché sono bruni, poi soia nell'olio caldo: pochi passaggi, serve solo tenere basso il fuoco.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 64,
+      "id": "fettuccine-all-aglio-in-stile-vietnamita-rq2b",
+      "title": "Fettuccine all'aglio in stile vietnamita-californiano",
+      "before": 2,
+      "after": 2,
+      "reason": "Aglio cotto piano nel burro e una salsa già mescolata da far sobbollire pochi secondi: semplice, serve solo non bruciare l'aglio.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 66,
+      "id": "spaghetti-napolitan-la-pasta-al-ketchup-dei-aj8i",
+      "title": "Spaghetti Napolitan, la pasta al ketchup dei caffè giapponesi",
+      "before": 2,
+      "after": 2,
+      "reason": "Verdure e pancetta saltate, ketchup fatto ridurre in padella e pasta saltata: passaggi semplici in sequenza.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 67,
+      "id": "fusilli-vegani-cremosi-al-limone-e-asparagi-con-zbgj",
+      "title": "Fusilli vegani cremosi al limone e asparagi con crema di tofu",
+      "before": 2,
+      "after": 2,
+      "reason": "Crema di tofu frullata a crudo e asparagi saltati mentre cuoce la pasta: un frullatore e una padella, nessuna tecnica delicata.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 68,
+      "id": "fettuccine-vegane-con-alfredo-leggera-di-qwdd",
+      "title": "Fettuccine vegane con alfredo leggera di cavolfiore",
+      "before": 2,
+      "after": 2,
+      "reason": "Cavolfiore lessato e frullato mentre cuoce la pasta: due pentole in parallelo ma nessuna tecnica delicata.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 69,
+      "id": "espagueti-verde-spaghetti-messicani-alla-crema-yylw",
+      "title": "Espagueti verde, spaghetti messicani alla crema di peperoni verdi arrostiti",
+      "before": 3,
+      "after": 3,
+      "reason": "Peperoni da abbrustolire e spellare, salsa frullata e scaldata senza bollire: più fasi da coordinare con un po' di attenzione.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 70,
+      "id": "spaghetti-mediterranei-all-olio-con-carciofini-d9cq",
+      "title": "Spaghetti mediterranei all'olio con carciofini, olive e feta",
+      "before": 1,
+      "after": 1,
+      "reason": "Olio appena profumato d'aglio e ingredienti di dispensa aggiunti a crudo: pochissime operazioni.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 71,
+      "id": "conchiglie-alla-turca-con-carne-speziata-yogurt-orc3",
+      "title": "Conchiglie alla turca con carne speziata, yogurt all'aglio e burro al peperoncino",
+      "before": 3,
+      "after": 3,
+      "reason": "Tre componenti da preparare e assemblare: sugo di carne speziato, yogurt all'aglio e burro al peperoncino da non bruciare.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 72,
+      "id": "spaghetti-greci-al-burro-nocciola-con-formaggi-i0j4",
+      "title": "Spaghetti greci al burro nocciola con formaggi secchi",
+      "before": 2,
+      "after": 3,
+      "reason": "Il burro nocciola ha una breve finestra tra doratura e bruciatura; non servono altre tecniche avanzate.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 73,
+      "id": "orzo-greco-cremoso-con-spinaci-feta-aneto-e-ox6y",
+      "title": "Orzo greco cremoso con spinaci, feta, aneto e limone",
+      "before": 2,
+      "after": 3,
+      "reason": "Risottatura con progressiva regolazione del liquido e mantenimento della consistenza; coerente con #8 e #22.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 74,
+      "id": "spaghetti-ai-gamberi-alla-portoghese-con-burro-tq6h",
+      "title": "Spaghetti ai gamberi alla portoghese con burro, limone e prezzemolo",
+      "before": 2,
+      "after": 2,
+      "reason": "Pasta e una padella veloce: gamberi scottati a fuoco vivo e salsina con acqua di cottura. Unica attenzione: non cuocere troppo i gamberi.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 76,
+      "id": "spaghetti-con-bolognese-vegana-di-lenticchie-fhj6",
+      "title": "Spaghetti con bolognese vegana di lenticchie rosse e noci",
+      "before": 2,
+      "after": 2,
+      "reason": "Ragù in casseruola con soffritto, concentrato tostato e sobbollitura lunga ma tollerante; pasta in parallelo. Nessuna tecnica delicata.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 77,
+      "id": "penne-vegane-in-salsa-rosa-di-pomodoro-e-rcve",
+      "title": "Penne vegane in salsa rosa di pomodoro e anacardi",
+      "before": 2,
+      "after": 2,
+      "reason": "Sugo di pomodoro in casseruola e una crema di anacardi al frullatore, pasta in parallelo. Operazioni semplici e tolleranti.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 78,
+      "id": "penne-in-salsa-bianca-all-indiana-con-verdure-e-o5bf",
+      "title": "Penne in salsa bianca all'indiana con verdure e peperoncino",
+      "before": 3,
+      "after": 3,
+      "reason": "Besciamella in padella (roux e latte a filo senza grumi) da coordinare con verdure saltate e pasta: tecnica che chiede attenzione.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 79,
+      "id": "spaghetti-alla-malese-con-ragu-al-curry-e-4yzh",
+      "title": "Spaghetti alla malese con ragù al curry e foglie di curry",
+      "before": 2,
+      "after": 2,
+      "reason": "Soffritto nel burro, spezie tostate e ragù con verdure sobbollito in una casseruola, pasta in parallelo. Le foglie di curry chiedono solo fiamma media.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 80,
+      "id": "macarrones-con-chorizo-alla-spagnola-og2a",
+      "title": "Macarrones con chorizo alla spagnola",
+      "before": 2,
+      "after": 2,
+      "reason": "Chorizo rosolato, sugo nel suo grasso, pasta al dente e breve gratinatura in forno: passaggi normali e tolleranti, il forno lavora da solo.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 81,
+      "id": "spaghetti-wafu-ai-gamberi-pomodorini-sake-e-soia-qb33",
+      "title": "Spaghetti wafu ai gamberi, pomodorini, sake e soia",
+      "before": 2,
+      "after": 2,
+      "reason": "Gamberi scottati e tolti, fondo con pomodorini, sake e soia, mantecatura con burro: una padella e tempi brevi da rispettare.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 82,
+      "id": "orzo-con-feta-croccante-in-padella-pomodorini-yaox",
+      "title": "Orzo con feta croccante in padella, pomodorini ed erbe",
+      "before": 3,
+      "after": 3,
+      "reason": "Panatura doppia della feta e frittura in padella da girare senza romperla, mentre cuoce l'orzo: una tecnica che chiede attenzione.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 83,
+      "id": "alplermagronen-pasta-e-patate-svizzere-con-mxnf",
+      "title": "Älplermagronen: pasta e patate svizzere con formaggio d'alpeggio e cipolle dorate",
+      "before": 2,
+      "after": 2,
+      "reason": "Cipolle stufate a lungo ma tolleranti, patate e pasta nella stessa acqua con tempi sfalsati, salsa di panna e formaggio a fuoco basso.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 84,
+      "id": "turos-csusza-pasta-ungherese-con-formaggio-wwji",
+      "title": "Túrós csusza: pasta ungherese con formaggio fresco, panna acida e pancetta croccante",
+      "before": 2,
+      "after": 2,
+      "reason": "Pancetta resa croccante in padella, pasta corta saltata nel grasso e formaggio fresco unito a fuoco spento: poche operazioni, nessuna tecnica delicata.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 85,
+      "id": "pappardelle-al-gorgonzola-con-pere-al-rosmarino-fceq",
+      "title": "Pappardelle al gorgonzola con pere al rosmarino e noci",
+      "before": 2,
+      "after": 2,
+      "reason": "Pere rosolate in padella, gorgonzola sciolto con acqua di cottura a fuoco basso e pasta saltata: operazioni semplici, serve solo non far bollire il formaggio.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 86,
+      "id": "tallarines-verdes-spaghetti-peruviani-al-pesto-qmmq",
+      "title": "Tallarines verdes: spaghetti peruviani al pesto di spinaci, basilico e formaggio fresco",
+      "before": 2,
+      "after": 2,
+      "reason": "Soffritto da far intiepidire, salsa verde al frullatore e pasta condita a fuoco spento: semplice, serve solo non scaldare troppo le foglie.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 87,
+      "id": "busiate-al-pesto-alla-trapanese-con-pomodoro-8wz6",
+      "title": "Busiate al pesto alla trapanese con pomodoro, mandorle e basilico",
+      "before": 2,
+      "after": 2,
+      "reason": "Pesto crudo al mixer o al mortaio, da pestare a impulsi senza ridurlo a passata, e pasta da condire a crudo: semplice, tollerante.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 88,
+      "id": "spaghetti-alla-salsa-di-noci-ligure-phob",
+      "title": "Spaghetti alla salsa di noci ligure",
+      "before": 2,
+      "after": 2,
+      "reason": "Salsa cruda al mixer a impulsi e diluita con acqua di cottura: poche operazioni, serve solo non scaldare le noci frullando troppo.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 89,
+      "id": "tagliatelle-piccanti-con-nduja-verza-al-limone-9y0j",
+      "title": "Tagliatelle piccanti con 'nduja, verza al limone e pangrattato",
+      "before": 2,
+      "after": 2,
+      "reason": "Pangrattato tostato, fondo di 'nduja e verza stufata nella stessa padella, pasta in parallelo: passaggi normali, attenzione solo al pangrattato.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 90,
+      "id": "espagueti-rojo-spaghetti-messicani-al-pomodoro-mjpb",
+      "title": "Espagueti rojo: spaghetti messicani al pomodoro, chipotle e panna",
+      "before": 2,
+      "after": 2,
+      "reason": "Salsa frullata e cotta in padella, panna a fiamma bassa e acqua aromatizzata per la pasta: più passaggi, ma semplici e tolleranti.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 91,
+      "id": "spaghetti-ubriachi-al-vino-rosso-alloro-e-dpqa",
+      "title": "Spaghetti ubriachi al vino rosso, alloro e parmigiano",
+      "before": 3,
+      "after": 3,
+      "reason": "Pasta finita a risotto nel vino ridotto, da sorvegliare perché non asciughi, poi mantecata fuori dal fuoco: tecnica che chiede attenzione.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 92,
+      "id": "campanelle-al-burro-nocciola-con-zucca-weiz",
+      "title": "Campanelle al burro nocciola con zucca croccante, salvia e pinoli",
+      "before": 3,
+      "after": 3,
+      "reason": "Zucca da caramellare in un solo strato, pinoli e burro nocciola da fermare al punto giusto mentre cuoce la pasta: tecniche che chiedono attenzione.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 93,
+      "id": "orecchiette-con-ceci-pomodoro-e-spinaci-e-panko-rfua",
+      "title": "Orecchiette con ceci, pomodoro e spinaci e panko croccante al limone",
+      "before": 2,
+      "after": 2,
+      "reason": "Panko tostato per primo, poi sugo di ceci e pomodoro nella stessa padella e pasta in parallelo: passaggi normali e tolleranti.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 94,
+      "id": "bucatini-con-le-sarde-a-mare-finocchietto-88j2",
+      "title": "Bucatini con le sarde a mare: finocchietto, acciughe, uvetta e pinoli",
+      "before": 3,
+      "after": 3,
+      "reason": "Più fasi da coordinare: finocchietto lessato nell'acqua che poi cuoce la pasta, condimento con acciughe sciolte e zafferano, mollica tostata a parte.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 95,
+      "id": "maccheroni-alla-marinara-russa-con-manzo-cemm",
+      "title": "Maccheroni alla marinara russa con manzo, cipolla e spezie",
+      "before": 2,
+      "after": 2,
+      "reason": "Cipolla dorata e macinato rosolato con spezie in una padella, pasta in parallelo: operazioni normali e tolleranti.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 96,
+      "id": "fusilli-con-sgombro-in-scatola-pomodorini-c3ka",
+      "title": "Fusilli con sgombro in scatola, pomodorini schiacciati e olive taggiasche",
+      "before": 2,
+      "after": 2,
+      "reason": "Sugo rustico di pomodorini in padella e sgombro unito alla fine, pasta in parallelo: poche operazioni, alta tolleranza agli errori.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 97,
+      "id": "ditalini-cacio-e-uova-al-burro-e-prezzemolo-c0r0",
+      "title": "Ditalini cacio e uova al burro e prezzemolo",
+      "before": 4,
+      "after": 3,
+      "reason": "Legatura di uova e formaggio sensibile al calore, ma il resto è una normale lessatura.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 98,
+      "id": "rasta-pasta-vegana-penne-ai-tre-peperoni-spezie-gfo3",
+      "title": "Rasta pasta vegana: penne ai tre peperoni, spezie jerk e latte di cocco",
+      "before": 2,
+      "after": 2,
+      "reason": "Peperoni saltati, spezie tostate con un po' di farina e salsa al latte di cocco sobbollita, pasta in parallelo: passaggi normali.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 99,
+      "id": "frittata-di-spaghetti-con-pancetta-e-scamorza-n0ge",
+      "title": "Frittata di spaghetti con pancetta e scamorza",
+      "before": 3,
+      "after": 3,
+      "reason": "Frittata spessa da cuocere a fiamma bassa senza bruciarla e da capovolgere con un piatto: un passaggio che chiede attenzione e un po' di manualità.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 100,
+      "id": "tagliatelle-con-piselli-schiacciati-creme-5d39",
+      "title": "Tagliatelle con piselli schiacciati, crème fraîche e prosciutto crudo strappato",
+      "before": 2,
+      "after": 2,
+      "reason": "Piselli in padella, crème fraîche sciolta con acqua di cottura e pasta saltata: poche operazioni semplici, finitura a crudo.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 101,
+      "id": "fettuccine-vegane-ai-cavoletti-di-bruxelles-mop4",
+      "title": "Fettuccine vegane ai cavoletti di Bruxelles, crema di cocco al limone e panko",
+      "before": 2,
+      "after": 2,
+      "reason": "Panko tostato, cavoletti affettati e rosolati senza affollare la padella, salsa di cocco breve: passaggi normali, pasta in parallelo.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 102,
+      "id": "insalata-di-fusilli-integrali-cannellini-e-5cvt",
+      "title": "Insalata di fusilli integrali, cannellini e verdure al chimichurri",
+      "before": 2,
+      "after": 2,
+      "reason": "Molti tagli a coltello e pasta raffreddata sotto l'acqua, senza cotture delicate: semplice, alta tolleranza agli errori.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 103,
+      "id": "tagliatelle-al-limone-di-anna-del-conte-con-7eqs",
+      "title": "Tagliatelle al limone di Anna Del Conte con burro, erbe e parmigiano",
+      "before": 2,
+      "after": 2,
+      "reason": "Burro profumato alla scorza a fuoco dolcissimo e legato con acqua di cottura: semplice, serve solo non farlo friggere.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 104,
+      "id": "spaghetti-somali-con-suugo-suqaar-ragu-lampo-di-dby0",
+      "title": "Spaghetti somali con suugo suqaar: ragù lampo di manzo allo xawaash",
+      "before": 2,
+      "after": 2,
+      "reason": "Ragù di macinato con spezie tostate e sobbollitura tollerante, pasta in parallelo: operazioni normali.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 105,
+      "id": "fettuccine-alfredo-come-all-origine-solo-burro-8wx5",
+      "title": "Fettuccine Alfredo come all'origine: solo burro e Parmigiano Reggiano",
+      "before": 4,
+      "after": 3,
+      "reason": "La mantecatura di burro, Parmigiano e acqua amidacea richiede controllo della temperatura; nessuna pasta fatta a mano o altra fase specialistica.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 106,
+      "id": "calamarata-napoletana-con-calamari-e-pomodorini-tgo6",
+      "title": "Calamarata napoletana con calamari e pomodorini",
+      "before": 3,
+      "after": 3,
+      "reason": "Calamari da scottare a fuoco vivo e tenere da parte, sugo rapido e pasta finita in padella: tempi stretti da coordinare perché il mollusco resti tenero.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 107,
+      "id": "harak-osbao-pasta-e-lenticchie-siriana-con-09gi",
+      "title": "Harak osbao: pasta e lenticchie siriana con melassa di melograno, cipolle e pane croccanti",
+      "before": 3,
+      "after": 3,
+      "reason": "Cipolle da friggere fino a croccanti senza bruciarle, pane fritto, pasta e stufato da coordinare e da assemblare all'ultimo: più lavorazioni insieme.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 108,
+      "id": "tagliatelle-alla-fondue-di-porri-panna-ed-erba-juxx",
+      "title": "Tagliatelle alla fondue di porri, panna ed erba cipollina",
+      "before": 2,
+      "after": 2,
+      "reason": "Porri ben lavati e stufati piano, panna ridotta e pasta fresca in 3 minuti: operazioni normali, serve solo fuoco dolce.",
+      "conditional": false
+    },
+    {
+      "scope": "baseline",
+      "recipe_number": 109,
+      "id": "rigatoni-con-crema-di-peperoni-robiola-e-speck-vmp4",
+      "title": "Rigatoni con crema di peperoni, robiola e speck croccante",
+      "before": 2,
+      "after": 3,
+      "reason": "Cottura e frullatura dei peperoni e speck croccante separato da coordinare con la mantecatura; la difficoltà è la sequenza, non la robiola.",
+      "conditional": false
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M4-EXT-001",
+      "title": "Pasta alla cenere con gorgonzola e olive nere",
+      "before": 1,
+      "after": 2,
+      "reason": "Panna da scaldare e formaggio da sciogliere senza bollire: cottura semplice da sorvegliare."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M4-EXT-002",
+      "title": "Rigatoni con radicchio, taleggio e noci",
+      "before": 2,
+      "after": 2,
+      "reason": "Rosolatura, sfumatura e scioglimento del formaggio richiedono attenzione ordinaria."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M4-EXT-003",
+      "title": "Mezze maniche con crema di carote e robiola",
+      "before": 2,
+      "after": 2,
+      "reason": "Verdure da ammorbidire e frullare, senza tecniche sensibili."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M4-EXT-004",
+      "title": "Fusilli rosa con barbabietola, caprino e noci",
+      "before": 1,
+      "after": 1,
+      "reason": "Salsa da frullare con barbabietola già cotta, nessun passaggio delicato."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M4-EXT-005",
+      "title": "Penne con zucchine, speck e stracchino",
+      "before": 2,
+      "after": 2,
+      "reason": "Due ingredienti da rosolare e una semplice crema fuori fuoco."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M4-EXT-006",
+      "title": "Farfalle al salmone affumicato e limone",
+      "before": 2,
+      "after": 2,
+      "reason": "Soffritto e salsa rapida, il salmone va scaldato senza asciugarlo."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M4-EXT-007",
+      "title": "Pasta al pesto di rucola e pomodorini",
+      "before": 2,
+      "after": 2,
+      "reason": "Pesto a crudo e pomodorini saltati in parallelo."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M4-EXT-008",
+      "title": "Spaghetti al tonno, limone e pistacchi",
+      "before": 2,
+      "after": 2,
+      "reason": "Condimento rapido con tostatura della granella."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M4-EXT-009",
+      "title": "Pappardelle allo stroganoff di funghi",
+      "before": 2,
+      "after": 2,
+      "reason": "Rosolatura dei funghi e salsa acidula senza bollore finale."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M4-EXT-010",
+      "title": "Linguine cremose al pollo e paprika Cajun",
+      "before": 2,
+      "after": 2,
+      "reason": "Rosolare il pollo fino a cottura completa e legare la salsa."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M4-EXT-011",
+      "title": "Conchiglie con pomodoro, uova e cipollotto stile shakshuka",
+      "before": 3,
+      "after": 3,
+      "reason": "Occorre coordinare cottura delle uova nella salsa e pasta, senza scuocere."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M4-EXT-012",
+      "title": "Rigatoni con salsiccia, cipolle e senape",
+      "before": 2,
+      "after": 2,
+      "reason": "Rosolare la salsiccia e far stufare le cipolle, senza tecniche delicate."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M4-EXT-013",
+      "title": "Rigatoni alla carbonara",
+      "before": 4,
+      "after": 3,
+      "reason": "Guanciale rosolato e una sola mantecatura sensibile di uova pastorizzate e pecorino."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M4-EXT-014",
+      "title": "Bucatini all’amatriciana",
+      "before": 2,
+      "after": 2,
+      "reason": "Il sugo deve restringersi senza bruciare il guanciale."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M4-EXT-015",
+      "title": "Bucatini cacio e pepe",
+      "before": 4,
+      "after": 3,
+      "reason": "Emulsione del pecorino con acqua amidacea e controllo del calore; unica tecnica critica."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M4-EXT-016",
+      "title": "Penne alla puttanesca con acciughe e capperi",
+      "before": 2,
+      "after": 2,
+      "reason": "Sugo di dispensa da restringere mentre cuoce la pasta."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M4-EXT-017",
+      "title": "Spaghetti allo scarpariello",
+      "before": 3,
+      "after": 3,
+      "reason": "La mantecatura dei formaggi nel pomodoro deve avvenire senza eccesso di calore."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M4-EXT-018",
+      "title": "Spaghetti alle vongole e limone",
+      "before": 3,
+      "after": 3,
+      "reason": "Apertura, filtraggio del fondo e coordinamento del salto finale richiedono cura."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M4-EXT-019",
+      "title": "Fusilli con crema di melanzane e ricotta",
+      "before": 2,
+      "after": 2,
+      "reason": "Melanzane da stufare fino a morbidezza e frullatura finale."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M4-EXT-020",
+      "title": "Mezze maniche con finocchi e pancetta",
+      "before": 2,
+      "after": 2,
+      "reason": "Affettare, rosolare e stufare il finocchio; cotture semplici."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M4-EXT-021",
+      "title": "Paccheri con pesce spada, melanzane e menta",
+      "before": 3,
+      "after": 3,
+      "reason": "Due cotture distinte da coordinare, con pesce da non asciugare."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M4-EXT-022",
+      "title": "Pasta con crema di piselli, ricotta e bacon",
+      "before": 2,
+      "after": 2,
+      "reason": "Cuocere e frullare i piselli e rosolare il bacon in parallelo."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M4-EXT-023",
+      "title": "Fusilli tiepidi con bresaola, rucola e grana",
+      "before": 1,
+      "after": 1,
+      "reason": "Condimento a crudo da assemblare dopo la cottura."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M4-EXT-024",
+      "title": "Zuppa cinese di spaghetti sottili, pomodoro e uova",
+      "before": 2,
+      "after": 2,
+      "reason": "Brodo e pasta in parallelo, uovo da far rapprendere bene."
+    },
+    {
+      "scope": "reserve",
+      "candidate_id": "M4-EXT-025",
+      "title": "Tagliatelle ungheresi con cavolo caramellato e pepe",
+      "before": 2,
+      "after": 2,
+      "reason": "La verza deve perdere acqua e dorarsi lentamente; nessuna emulsione difficile."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M4-EXT-026",
+      "title": "Spaghetti saltati con manzo, cipolla e pomodoro stile peruviano",
+      "before": 3,
+      "after": 3,
+      "reason": "Rosolatura ad alta temperatura e coordinamento del salto di carne, verdure e pasta."
+    },
+    {
+      "scope": "reserve",
+      "candidate_id": "M4-EXT-027",
+      "title": "Fideuà facile con seppia e gamberi",
+      "before": 3,
+      "after": 3,
+      "reason": "Pasta cotta nel fondo di pesce, da controllare senza mescolare eccessivamente."
+    },
+    {
+      "scope": "reserve",
+      "candidate_id": "M4-EXT-028",
+      "title": "Spaghetti in brodo al curry giapponese e maiale",
+      "before": 2,
+      "after": 2,
+      "reason": "Brodo addensato leggermente, carne e pasta da coordinare."
+    },
+    {
+      "scope": "reserve",
+      "candidate_id": "M4-EXT-029",
+      "title": "Makrouna tunisina al pomodoro, aglio e spezie",
+      "before": 1,
+      "after": 1,
+      "reason": "Sugo di pomodoro e spezie senza preparazioni complesse."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M4-EXT-030",
+      "title": "Maccheroni al formaggio in stile americano",
+      "before": 3,
+      "after": 3,
+      "reason": "Occorre preparare una salsa di latte senza grumi e fondere il formaggio dolcemente."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M4-EXT-031",
+      "title": "Fusilli one-pot al ragù speziato stile taco",
+      "before": 3,
+      "after": 3,
+      "reason": "Cottura della pasta direttamente nel ragù con regolazione del liquido."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M4-EXT-032",
+      "title": "Pasta al pesto di salvia e mandorle",
+      "before": 1,
+      "after": 1,
+      "reason": "Pesto a crudo da frullare mentre cuoce la pasta."
+    },
+    {
+      "scope": "buffer",
+      "candidate_id": "M4-EXT-033",
+      "title": "Spaghetti al concentrato di pomodoro e burro",
+      "before": 2,
+      "after": 2,
+      "reason": "Il concentrato va tostato dolcemente e diluito per ottenere una salsa liscia."
+    },
+    {
+      "scope": "reserve",
+      "candidate_id": "M4-EXT-034",
+      "title": "Tagliatelle con funghi e castagne",
+      "before": 2,
+      "after": 2,
+      "reason": "Rosolare i funghi e incorporare castagne precotte, senza lavorazioni delicate."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M4-EXT-035",
+      "title": "Casarecce con crema di ceci e gamberetti",
+      "before": 2,
+      "after": 2,
+      "reason": "Crema di ceci già cotti e breve cottura separata dei gamberetti."
+    },
+    {
+      "scope": "reserve",
+      "candidate_id": "M4-EXT-036",
+      "title": "Ditalini con crema di patate e cozze",
+      "before": 3,
+      "after": 3,
+      "reason": "Preparare le patate, aprire le cozze, filtrare il fondo e frullare in parallelo."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M4-EXT-037",
+      "title": "Fusilli con crema di mais e pancetta croccante",
+      "before": 2,
+      "after": 2,
+      "reason": "Frullatura di mais e rosolatura separata della pancetta."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M4-EXT-038",
+      "title": "Spaghettoni in salsa veneziana di cipolle e acciughe",
+      "before": 2,
+      "after": 2,
+      "reason": "Le cipolle devono stufarsi lentamente fino a formare una salsa; acciughe sciolte nel fondo."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M4-EXT-039",
+      "title": "Penne con salsiccia e zafferano",
+      "before": 2,
+      "after": 2,
+      "reason": "Salsiccia rosolata e mantecatura semplice con zafferano."
+    },
+    {
+      "scope": "reserve",
+      "candidate_id": "M4-EXT-040",
+      "title": "Tagliatelle con crema di patate e ’nduja",
+      "before": 2,
+      "after": 2,
+      "reason": "Patate da cuocere e frullare, ’nduja da sciogliere a fiamma bassa."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M4-EXT-041",
+      "title": "Trofie al pesto genovese con patate e fagiolini",
+      "before": 2,
+      "after": 2,
+      "reason": "Coordinare i tempi di patate e fagiolini nella pentola e preparare il pesto a crudo."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M4-EXT-042",
+      "title": "Penne alla boscaiola con funghi, salsiccia e pancetta",
+      "before": 3,
+      "after": 3,
+      "reason": "Più ingredienti da rosolare in ordine e sugo da far restringere."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M4-EXT-043",
+      "title": "Spaghetti con tonno fresco, cipolla rossa agrodolce e menta",
+      "before": 3,
+      "after": 3,
+      "reason": "Cipolla stufata e pesce cotto separatamente senza asciugarlo."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M4-EXT-044",
+      "title": "Spaghetti cremosi con avocado, basilico e limone",
+      "before": 1,
+      "after": 1,
+      "reason": "Salsa a crudo di avocado maturo, nessuna tecnica delicata."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M4-EXT-045",
+      "title": "Spaghetti saltati stile yakisoba con maiale e cavolo",
+      "before": 3,
+      "after": 3,
+      "reason": "Tagli sottili, rosolatura rapida e salsa da amalgamare senza scuocere la pasta."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M4-EXT-046",
+      "title": "Mezze maniche alla norcina",
+      "before": 2,
+      "after": 2,
+      "reason": "Salsiccia sgranata e salsa cremosa a fiamma moderata."
+    },
+    {
+      "scope": "reserve",
+      "candidate_id": "M4-EXT-047",
+      "title": "Rigatoni con salsiccia, uva rossa e cipolla",
+      "before": 2,
+      "after": 2,
+      "reason": "Rosolare la salsiccia e ammorbidire l’uva senza distruggerla."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M5-EXT-001",
+      "title": "Spaghetti alla gricia",
+      "before": 3,
+      "after": 3,
+      "reason": "Emulsione di pecorino e grasso del guanciale da gestire fuori fuoco."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M5-EXT-002",
+      "title": "Penne all'arrabbiata",
+      "before": 1,
+      "after": 2,
+      "reason": "Sugo di pomodoro cotto e aglio da non bruciare; tecnica comune e tollerante."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M5-EXT-003",
+      "title": "Penne con asparagi e speck croccante",
+      "before": 2,
+      "after": 2,
+      "reason": "Rosolatura e crema di asparagi da coordinare con la pasta."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M5-EXT-004",
+      "title": "Mezze maniche con broccoli, guanciale e pecorino",
+      "before": 2,
+      "after": 2,
+      "reason": "Broccoli da lessare e guanciale da rendere croccante, senza emulsioni complesse."
+    },
+    {
+      "scope": "reserve",
+      "candidate_id": "M5-EXT-005",
+      "title": "Fusilli viola con cavolo cappuccio e caprino",
+      "before": 2,
+      "after": 2,
+      "reason": "Stufatura e frullatura, poi formaggio fuori fuoco."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M5-EXT-006",
+      "title": "Orecchiette con melanzane, salsiccia e pomodorini",
+      "before": 2,
+      "after": 2,
+      "reason": "Rosolature in due tempi e salsa semplice."
+    },
+    {
+      "scope": "buffer",
+      "candidate_id": "M5-EXT-007",
+      "title": "Farfalle con tonno, zucchine e limone",
+      "before": 2,
+      "after": 2,
+      "reason": "Zucchine saltate e tonno aggiunto a fine cottura."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M5-EXT-008",
+      "title": "Farfalle panna, prosciutto cotto e piselli",
+      "before": 1,
+      "after": 2,
+      "reason": "Piselli da cuocere e panna da scaldare con prosciutto; normale sugo in padella."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M5-EXT-009",
+      "title": "Spaghetti con carciofi e pancetta",
+      "before": 2,
+      "after": 2,
+      "reason": "Rosolatura e stufatura in parallelo alla pasta."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M5-EXT-010",
+      "title": "Linguine con broccoli, gorgonzola e mandorle",
+      "before": 2,
+      "after": 2,
+      "reason": "Crema di verdura e formaggio scaldato separatamente."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M5-EXT-011",
+      "title": "Spaghetti con salmone fresco, pomodori e pomodori secchi",
+      "before": 2,
+      "after": 2,
+      "reason": "Salmone a cubetti scottato brevemente, pasta e fondo in parallelo."
+    },
+    {
+      "scope": "reserve",
+      "candidate_id": "M5-EXT-012",
+      "title": "Pasta mista con crema di cannellini, seppia e pomodori secchi",
+      "before": 3,
+      "after": 3,
+      "reason": "Legatura della pasta e cottura separata della seppia."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M5-EXT-013",
+      "title": "Rigatoni con crema di zucca e feta",
+      "before": 2,
+      "after": 2,
+      "reason": "Zucca stufata, frullata e mantecata con feta."
+    },
+    {
+      "scope": "reserve",
+      "candidate_id": "M5-EXT-014",
+      "title": "Pasta al forno alla pizzaiola",
+      "before": 2,
+      "after": 2,
+      "reason": "Sugo, pasta scolata prima e breve gratinatura; cottura più lunga ma facile."
+    },
+    {
+      "scope": "buffer",
+      "candidate_id": "M5-EXT-015",
+      "title": "Pasta integrale con cavolfiore, 'nduja e ricotta salata",
+      "before": 2,
+      "after": 2,
+      "reason": "Cavolfiore lessato e crema piccante, con attenzione al sale."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M5-EXT-016",
+      "title": "Penne con crema di fagiolini e parmigiano",
+      "before": 2,
+      "after": 2,
+      "reason": "Lessatura e frullatura, mantecatura semplice."
+    },
+    {
+      "scope": "reserve",
+      "candidate_id": "M5-EXT-017",
+      "title": "Rigatoni con crema di patate, guanciale e cipolla al balsamico",
+      "before": 3,
+      "after": 3,
+      "reason": "Tre preparazioni parallele: crema, guanciale, cipolla agrodolce."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M5-EXT-018",
+      "title": "Spaghetti con polpettine di salsiccia al pomodoro",
+      "before": 3,
+      "after": 3,
+      "reason": "Formatura delle polpette, cottura completa e coordinazione con il sugo."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M5-EXT-019",
+      "title": "Penne con 'nduja, pomodorini e burrata",
+      "before": 2,
+      "after": 2,
+      "reason": "Sugo rapido e burrata a crudo, attenzione al piccante."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M5-EXT-020",
+      "title": "Rigatoni con cozze e 'nduja",
+      "before": 3,
+      "after": 3,
+      "reason": "Cozze e sugo piccante da gestire separatamente e aggiungere al momento giusto."
+    },
+    {
+      "scope": "reserve",
+      "candidate_id": "M5-EXT-021",
+      "title": "Spaghetti al nero di seppia",
+      "before": 3,
+      "after": 3,
+      "reason": "Gestione della cottura del mollusco e dell'inchiostro alimentare."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M5-EXT-022",
+      "title": "Spaghetti con fiori di zucca e alici",
+      "before": 2,
+      "after": 2,
+      "reason": "Fiori delicati da pulire e saltare brevemente."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M5-EXT-023",
+      "title": "Spaghetti con fave e pecorino",
+      "before": 2,
+      "after": 2,
+      "reason": "Fave cotte e legatura del pecorino a fiamma spenta."
+    },
+    {
+      "scope": "reserve",
+      "candidate_id": "M5-EXT-024",
+      "title": "Fusilli tiepidi con prosciutto crudo e melone",
+      "before": 1,
+      "after": 1,
+      "reason": "Cottura della pasta e assemblaggio a temperatura tiepida."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M5-EXT-025",
+      "title": "Penne con pesto di mandorle, mascarpone e fagiolini",
+      "before": 2,
+      "after": 2,
+      "reason": "Crema a freddo, fagiolini e pomodori saltati."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M5-EXT-026",
+      "title": "Rigatoni alla pecorara con ricotta e verdure",
+      "before": 2,
+      "after": 2,
+      "reason": "Soffritto con ortaggi e ricotta finale, nessuna tecnica delicata."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M5-EXT-027",
+      "title": "Pasta con fagioli e salsiccia",
+      "before": 2,
+      "after": 2,
+      "reason": "Salsiccia rosolata e legumi già cotti; condimento in una casseruola."
+    },
+    {
+      "scope": "reserve",
+      "candidate_id": "M5-EXT-028",
+      "title": "Tagliatelle con zucca, porcini e speck",
+      "before": 3,
+      "after": 3,
+      "reason": "Crema e funghi da preparare mentre la pasta cuoce; speck croccante."
+    },
+    {
+      "scope": "reserve",
+      "candidate_id": "M5-EXT-029",
+      "title": "Pasta con melanzana, tahina, feta e limone",
+      "before": 2,
+      "after": 2,
+      "reason": "Melanzana da cuocere e crema di sesamo da diluire gradualmente."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M5-EXT-030",
+      "title": "Penne al pesto e pollo cremoso",
+      "before": 2,
+      "after": 2,
+      "reason": "Pollo a strisce da cuocere completamente e salsa semplice."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M5-EXT-031",
+      "title": "Pad Thai semplificato con gamberi e arachidi",
+      "before": 3,
+      "after": 3,
+      "reason": "Salsa da bilanciare e salto rapido di gamberi, uova e noodles."
+    },
+    {
+      "scope": "reserve",
+      "candidate_id": "M5-EXT-032",
+      "title": "Japchae di noodles trasparenti con manzo e verdure",
+      "before": 3,
+      "after": 3,
+      "reason": "Verdure da tagliare sottili, cotture separate e assemblaggio."
+    },
+    {
+      "scope": "reserve",
+      "candidate_id": "M5-EXT-033",
+      "title": "Noodles al curry stile Singapore",
+      "before": 3,
+      "after": 3,
+      "reason": "Salto al wok con ingredienti già preparati, senza sovraccaricare la padella."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M5-EXT-034",
+      "title": "Spaghetti con pollo, arachidi e verdure croccanti",
+      "before": 2,
+      "after": 2,
+      "reason": "Salsa miscelata a parte e pollo da cuocere a fondo."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M5-EXT-035",
+      "title": "Penne al butter chicken semplificato",
+      "before": 3,
+      "after": 3,
+      "reason": "Spezie da tostare e salsa da ridurre; pollo a cottura completa."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M5-EXT-036",
+      "title": "Penne con crema peruviana huancaína",
+      "before": 2,
+      "after": 2,
+      "reason": "Crema frullata con formaggio e peperone, quantità di liquido da regolare."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M5-EXT-037",
+      "title": "Sopa de fideo al pomodoro e cumino",
+      "before": 2,
+      "after": 2,
+      "reason": "Tostatura controllata della pasta e cottura in brodo."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M5-EXT-038",
+      "title": "Fusilli tiepidi con mais, avocado e lime stile elote",
+      "before": 2,
+      "after": 2,
+      "reason": "Mais da dorare, crema fredda e assemblaggio tiepido."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M5-EXT-039",
+      "title": "Linguine con pollo al limone e capperi stile piccata",
+      "before": 2,
+      "after": 2,
+      "reason": "Pollo in strisce e riduzione di fondo al limone, senza panature."
+    },
+    {
+      "scope": "reserve",
+      "candidate_id": "M5-EXT-040",
+      "title": "Penne con pollo, salsa piccante e formaggio stile Buffalo",
+      "before": 2,
+      "after": 2,
+      "reason": "Salsa al formaggio e pollo ben cotto; piccante da dosare."
+    },
+    {
+      "scope": "reserve",
+      "candidate_id": "M5-EXT-041",
+      "title": "Tagliatelle con polpettine svedesi e funghi",
+      "before": 3,
+      "after": 3,
+      "reason": "Polpette da formare, rosolare e cuocere al cuore; fondo cremoso."
+    },
+    {
+      "scope": "reserve",
+      "candidate_id": "M5-EXT-042",
+      "title": "Zuppa di lasagna con ragù veloce e ricotta",
+      "before": 3,
+      "after": 3,
+      "reason": "Ragù, pasta spezzata nel brodo e crema finale; regolazione della densità."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M5-EXT-043",
+      "title": "Penne con caprino, cipolla al balsamico e miele",
+      "before": 2,
+      "after": 2,
+      "reason": "Cipolla stufata e crema di caprino fuori fuoco."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M5-EXT-044",
+      "title": "Maccheroni brasiliani con pollo, mais e crema di formaggio",
+      "before": 2,
+      "after": 2,
+      "reason": "Pollo cotto a fondo e salsa cremosa con verdure da dispensa."
+    },
+    {
+      "scope": "reserve",
+      "candidate_id": "M5-EXT-045",
+      "title": "Tagliatelle al pollo e paprika stile paprikás",
+      "before": 3,
+      "after": 3,
+      "reason": "Paprika da non bruciare e salsa allo yogurt da temperare, pollo ben cotto."
+    },
+    {
+      "scope": "reserve",
+      "candidate_id": "M5-EXT-046",
+      "title": "Spätzle al formaggio e cipolle dorate",
+      "before": 2,
+      "after": 2,
+      "reason": "Cipolle da dorare lentamente e formaggio da fondere senza bruciarlo."
+    },
+    {
+      "scope": "reserve",
+      "candidate_id": "M5-EXT-047",
+      "title": "Noodles di riso con polpettine vietnamite, carote e cetriolo",
+      "before": 3,
+      "after": 3,
+      "reason": "Polpette, verdure acidule e salsa da preparare separatamente."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M5-EXT-048",
+      "title": "Noodles al curry e cocco stile Khao Soi",
+      "before": 3,
+      "after": 3,
+      "reason": "Brodo al curry e latte di cocco, pollo e noodles da coordinare."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M5-EXT-049",
+      "title": "Noodles saltati con patate, calamari e uovo stile mee goreng",
+      "before": 3,
+      "after": 3,
+      "reason": "Patate da cuocere e salto finale con uova e molluschi, in sequenza."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M5-EXT-050",
+      "title": "Orzo con gamberi, feta e pomodoro stile saganaki",
+      "before": 2,
+      "after": 2,
+      "reason": "Sugo di pomodoro, gamberi scottati e feta a finire."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M5-EXT-051",
+      "title": "Spaghetti alla bottarga con limone e pangrattato",
+      "before": 2,
+      "after": 2,
+      "reason": "Pangrattato tostato e bottarga aggiunta a calore moderato."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M5-EXT-052",
+      "title": "Fusilli gratinati con tonno, piselli e funghi stile casserole",
+      "before": 2,
+      "after": 3,
+      "reason": "Salsa addensata con farina e latte, pasta al dente e gratinatura: tre fasi da sincronizzare."
+    },
+    {
+      "scope": "reserve",
+      "candidate_id": "M5-EXT-053",
+      "title": "Koshari rapido con ditalini, riso, legumi e cipolla",
+      "before": 3,
+      "after": 3,
+      "reason": "Più componenti da coordinare: riso, pasta, sugo e cipolle dorate."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M5-EXT-054",
+      "title": "Insalata hawaiana di maccheroni, carote e maionese",
+      "before": 1,
+      "after": 1,
+      "reason": "Pasta lessata e condimento freddo; non richiede tecnica delicata."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M5-EXT-055",
+      "title": "Linguine con calamari, piselli e zenzero",
+      "before": 2,
+      "after": 2,
+      "reason": "Calamari e piselli nel sugo, pasta lessata in parallelo."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M5-EXT-056",
+      "title": "Tagliolini con merluzzo al limone",
+      "before": 2,
+      "after": 2,
+      "reason": "Filetti da cuocere completamente; fondo al limone semplice."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M5-EXT-057",
+      "title": "Penne al baffo con prosciutto cotto e salsa rosa",
+      "before": 1,
+      "after": 2,
+      "reason": "Soffritto e salsa rosa cotti in padella: nessuna fase delicata ma non solo assemblaggio."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M5-EXT-058",
+      "title": "Fusilli con asparagi, zafferano e pistacchi",
+      "before": 2,
+      "after": 2,
+      "reason": "Asparagi cotti al dente e zafferano sciolto nel fondo."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M5-EXT-059",
+      "title": "Pasta con zucca, lenticchie rosse e funghi al cocco",
+      "before": 3,
+      "after": 3,
+      "reason": "Lenticchie e zucca da cuocere e frullare, funghi in parallelo."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M5-EXT-060",
+      "title": "Pasta con sedano rapa, noci e timo",
+      "before": 2,
+      "after": 2,
+      "reason": "Sedano rapa da pulire e cuocere, crema frullata con noci."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M5-EXT-061",
+      "title": "Pasta con lenticchie al curry, carote e sesamo",
+      "before": 2,
+      "after": 2,
+      "reason": "Ortaggi saltati e lenticchie già cotte, tostatura del sesamo."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M5-EXT-062",
+      "title": "Fusilli con merluzzo, olive nere e pomodorini",
+      "before": 2,
+      "after": 2,
+      "reason": "Sugo di pomodorini e pesce delicato, senza preparazioni elaborate."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M5-EXT-063",
+      "title": "Penne con pollo, crema di funghi e senape",
+      "before": 2,
+      "after": 3,
+      "reason": "Crema di funghi da frullare e pollo cotto separatamente; integrare le due cotture senza asciugare la carne."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M5-EXT-064",
+      "title": "Tagliatelle alle zucchine e curry",
+      "before": 1,
+      "after": 2,
+      "reason": "Zucchine saltate e spezie da integrare: normale cottura del condimento."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M5-EXT-065",
+      "title": "Mezze maniche con crema di ceci e baccalà",
+      "before": 2,
+      "after": 2,
+      "reason": "Ceci frullati e baccalà cotto delicatamente; serve pesce già dissalato."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M5-EXT-066",
+      "title": "Fusilli con datterini bicolore, mandorle e stracciatella",
+      "before": 2,
+      "after": 2,
+      "reason": "Sugo cotto e parzialmente frullato, formaggio aggiunto a fuoco spento."
+    },
+    {
+      "scope": "buffer",
+      "candidate_id": "M5-EXT-067",
+      "title": "Orecchiette con cavolo nero, salsiccia e pomodorini",
+      "before": 2,
+      "after": 2,
+      "reason": "Rosolatura della salsiccia e cottura breve di foglie tenere."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M5-EXT-068",
+      "title": "Fusilli al pesto di foglie di sedano, mandorle e pinoli",
+      "before": 1,
+      "after": 1,
+      "reason": "Pesto a crudo e frutta secca tostata, senza emulsioni delicate."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M5-EXT-069",
+      "title": "Spaghetti con crema di cipolle, pancetta e pepe",
+      "before": 2,
+      "after": 2,
+      "reason": "Cipolla stufata e frullata, pancetta resa croccante separatamente."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M5-EXT-070",
+      "title": "Gnocchetti con patate dolci, funghi e taleggio",
+      "before": 3,
+      "after": 3,
+      "reason": "Crema di patata, funghi e fonduta da preparare in parallelo."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M5-EXT-071",
+      "title": "Spaghetti con sardine in scatola, pomodorini e basilico",
+      "before": 1,
+      "after": 2,
+      "reason": "Sugo di pomodorini cotto in padella con sardine già cotte; attività semplice."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M5-EXT-072",
+      "title": "Spaghetti pugliesi con fagiolini, pomodoro e cacioricotta",
+      "before": 1,
+      "after": 2,
+      "reason": "Verdure e pasta da aggiungere in tempi diversi, sugo cotto a parte."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M5-EXT-073",
+      "title": "Fusilli con spinaci, salmone all'arancia e nocciole",
+      "before": 2,
+      "after": 2,
+      "reason": "Crema di spinaci e salmone glassato agli agrumi, in parallelo."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M5-EXT-074",
+      "title": "Fettuccine con champignon, pomodorini e basilico",
+      "before": 1,
+      "after": 2,
+      "reason": "Rosolatura dei funghi e pomodorini in padella, da far asciugare senza bruciare."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M5-EXT-075",
+      "title": "Noodles con tofu affumicato, carote e anacardi",
+      "before": 2,
+      "after": 2,
+      "reason": "Tofu dorato, carote saltate e salsa semplice alla soia."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M5-EXT-076",
+      "title": "Rigatoni con salsiccia e crema di mela, patata e curcuma",
+      "before": 3,
+      "after": 3,
+      "reason": "Crema agrodolce e polpettine di salsiccia da cuocere in parallelo."
+    },
+    {
+      "scope": "buffer",
+      "candidate_id": "M5-EXT-077",
+      "title": "Spaghetti con peperoni e crema di tonno e capperi",
+      "before": 2,
+      "after": 2,
+      "reason": "Peperone stufato e crema di pesce conservato frullata."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M5-EXT-078",
+      "title": "Spaghettoni al pesto di cannellini, pomodori secchi e mandorle",
+      "before": 1,
+      "after": 1,
+      "reason": "Crema di ingredienti già pronti e mollica tostata."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M5-EXT-079",
+      "title": "Penne con finocchi, arancia, olive e acciughe",
+      "before": 2,
+      "after": 2,
+      "reason": "Finocchi affettati sottili e saltati in padella, legatura semplice."
+    },
+    {
+      "scope": "initial",
+      "candidate_id": "M5-EXT-080",
+      "title": "Bucatini con brie, pomodorini e basilico",
+      "before": 1,
+      "after": 1,
+      "reason": "Condimento in ciotola, il formaggio si ammorbidisce col calore della pasta."
+    },
+    {
+      "scope": "buffer",
+      "candidate_id": "M5-EXT-081",
+      "title": "Penne alla vesuviana con olive, capperi e fiordilatte",
+      "before": 2,
+      "after": 2,
+      "reason": "Sugo piccante ridotto in padella e fiordilatte aggiunto a fuoco spento."
+    },
+    {
+      "scope": "buffer",
+      "candidate_id": "M5-EXT-082",
+      "title": "Tortiglioni con tonno e cipolle stufate",
+      "before": 1,
+      "after": 2,
+      "reason": "Cipolle da stufare fino a morbidezza e tonno da incorporare, cottura semplice."
+    },
+    {
+      "scope": "buffer",
+      "candidate_id": "M5-EXT-083",
+      "title": "Spaghetti con baccalà, pomodoro e olive nere",
+      "before": 2,
+      "after": 2,
+      "reason": "Sugo al pomodoro e baccalà già dissalato, cottura delicata."
+    },
+    {
+      "scope": "buffer",
+      "candidate_id": "M5-EXT-084",
+      "title": "Penne con crema di peperoni e gorgonzola",
+      "before": 2,
+      "after": 2,
+      "reason": "Peperoni stufati e frullati, formaggio aggiunto a fuoco spento."
+    },
+    {
+      "scope": "new_expert",
+      "candidate_id": "M6-EXT-001",
+      "title": "Ravioloni al tuorlo fondente, ricotta e spinaci",
+      "before": null,
+      "after": 5,
+      "reason": "Sfoglia sottilissima, quattro tuorli interi da preservare, chiusura priva d’aria e cottura fragile; errore non recuperabile."
+    },
+    {
+      "scope": "new_expert",
+      "candidate_id": "M6-EXT-002",
+      "title": "Culurgiones ogliastrini fatti a mano",
+      "before": null,
+      "after": 5,
+      "reason": "La chiusura a spiga richiede pizzichi alternati regolari: sfoglia elastica, farcia fredda asciutta e decine di pezzi da sigillare senza rotture."
+    },
+    {
+      "scope": "new_expert",
+      "candidate_id": "M6-EXT-003",
+      "title": "Tortellini bolognesi fatti a mano in brodo",
+      "before": null,
+      "after": 5,
+      "reason": "Tirare una sfoglia sottile, suddividerla in quadratini minuti con dosi uniformi e chiudere uno a uno i tortellini: elevata manualità, coordinata con la farcia e il brodo."
+    },
+    {
+      "scope": "new_expert",
+      "candidate_id": "M6-EXT-004",
+      "title": "Agnolotti del plin fatti a mano al sugo d’arrosto",
+      "before": null,
+      "after": 5,
+      "reason": "Impasto ricco di tuorli poco tollerante, ripieno da arrostire e asciugare, sfoglia sottile e doppia pizzicatura di molti plin piccoli."
+    },
+    {
+      "scope": "new_expert",
+      "candidate_id": "M6-EXT-005",
+      "title": "Biang biang noodles tirati a mano con olio piccante",
+      "before": null,
+      "after": 5,
+      "reason": "Idratazione, riposi e allungamento manuale uniforme con battitura sul banco; i nastri devono restare elastici senza spezzarsi. Il condimento caldo richiede ulteriore attenzione."
+    },
+    {
+      "scope": "new_expert",
+      "candidate_id": "M6-EXT-006",
+      "title": "Lorighittas di Morgongiori intrecciate a mano al pomodoro",
+      "before": null,
+      "after": 5,
+      "reason": "Creare fili del medesimo spessore, richiuderli in doppio anello e torcerli senza lacerarli per ogni singolo pezzo; manualità tradizionale specialistica."
+    },
+    {
+      "scope": "new_expert",
+      "candidate_id": "M6-EXT-007",
+      "title": "Lasagne verdi alla bolognese fatte in casa",
+      "before": null,
+      "after": 4,
+      "reason": "Sfoglia verde, ragù, besciamella senza grumi e montaggio a più strati: varie tecniche coordinate ma la formatura non è specialistica come un plin."
+    },
+    {
+      "scope": "new_expert",
+      "candidate_id": "M6-EXT-008",
+      "title": "Timballo di anelletti siciliani con melanzane e ragù",
+      "before": null,
+      "after": 4,
+      "reason": "Frittura delle melanzane, ragù fatto in casa, pasta al dente, montaggio nello stampo e sformatura senza rotture."
+    },
+    {
+      "scope": "new_expert",
+      "candidate_id": "M6-EXT-009",
+      "title": "Spaghetti allo scoglio con fumetto di crostacei",
+      "before": null,
+      "after": 4,
+      "reason": "Fumetto dai carapaci, apertura e filtratura dei molluschi, cotture distinte di calamari e gamberi e finitura sincronizzata nel fondo."
+    },
+    {
+      "scope": "new_expert",
+      "candidate_id": "M6-EXT-010",
+      "title": "Cannelloni di sfoglia fresca con ricotta, spinaci e besciamella",
+      "before": null,
+      "after": 4,
+      "reason": "Sfoglia fresca stesa e scottata, ripieno asciutto, besciamella liscia, arrotolamento e gratinatura; più componenti da controllare."
+    }
+  ]
+}
