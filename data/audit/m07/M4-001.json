@@ -1,0 +1,177 @@
+{
+ "candidate_id": "M4-001",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "page",
+ "source_url": "https://altacucina.co/recipes/spaghetti-crema-peperoni-robiola-speck-croccante",
+ "source_servings": 2,
+ "checks": {
+  "quantità": "trascritte dalla pagina Al.ta Cucina per 2 (150 g di pasta, 100 g di speck, 2 peperoni, 8 foglie di basilico, 2 spicchi d'aglio, robiola q.b.)",
+  "tempi": "fonte 25 di totale; friggitrice 20 minuti più frullatura e mantecatura: 30",
+  "passaggi": "metodo della fonte: speck croccante a secco, peperoni in friggitrice ad aria con aglio, crema frullata con robiola e basilico, mantecatura con acqua di cottura",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine, latte"
+ },
+ "findings": [
+  "Ricetta di catalogo ispirata alla Pastata #001 (stessi ingredienti), non il piatto storico: la fonte di riferimento è la scheda Al.ta Cucina, ora letta integralmente.",
+  "Ripristinati i peperoni cotti in friggitrice ad aria a 180 °C per 20 minuti con l'aglio, come nella fonte (prima stufati in padella); aglio non facoltativo.",
+  "Dosi della fonte: 2 peperoni (non circa 400 g), speck 100 g; robiola q.b. come nella fonte.",
+  "Rigatoni al posto della 'pasta' generica della fonte: scelta coerente con la fonte."
+ ],
+ "decision": "publish",
+ "patch": {
+  "description_it": "Una ricetta di catalogo con gli stessi ingredienti della prima pastata (non è la ricetta di quella sera): peperoni cotti in friggitrice ad aria con l'aglio e frullati con robiola e basilico, rigatoni mantecati nella crema e speck croccante sopra.",
+  "equipment": [
+   "friggitrice ad aria",
+   "padella antiaderente",
+   "pentola",
+   "frullatore"
+  ],
+  "substitutions": [
+   "Robiola → philadelphia o ricotta, come suggerisce la fonte",
+   "Speck → guanciale o pancetta a listarelle"
+  ],
+  "mistakes": [
+   "Peperoni poco cotti: la crema resta granulosa e sa di crudo",
+   "Crema fatta bollire con la robiola: si separa e diventa grumosa, basta mantecarla con la pasta",
+   "Speck in padella con l'olio: resta gommoso, va cotto senza grassi",
+   "Crema troppo densa: si recupera con un goccio di acqua di cottura"
+  ],
+  "complexity_rating": 2,
+  "complexity_why": "Speck croccante, peperoni in friggitrice e crema frullata: passaggi semplici in parallelo.",
+  "adapted_append": "Audit M07: scheda Al.ta Cucina letta integralmente; ripristinati la cottura dei peperoni in friggitrice ad aria e le dosi della fonte (2 peperoni, 100 g di speck, 2 spicchi d'aglio).",
+  "ingredients": [
+   {
+    "name": "rigatoni",
+    "qty": 150,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "note": "la fonte indica 'pasta'",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "speck",
+    "qty": 100,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "note": "a listarelle",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "peperoni",
+    "qty": 2,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "robiola",
+    "qty": null,
+    "unit": "qb",
+    "group": "condimento",
+    "essential": true,
+    "note": "o altro formaggio fresco cremoso (philadelphia, ricotta)",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "basilico",
+    "qty": 8,
+    "unit": "foglia",
+    "group": "condimento",
+    "note": "più qualche fogliolina per servire",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "aglio",
+    "qty": 2,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pepe",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 2,
+  "steps": [
+   {
+    "text": "Taglia lo speck a listarelle e cuocilo in padella senza aggiungere grassi finché è croccante; mettilo da parte.",
+    "minutes": 6,
+    "timer_min": null,
+    "technique": "crisp"
+   },
+   {
+    "text": "Pulisci i peperoni togliendo i semi e tagliali a listarelle; cuocili in friggitrice ad aria a 180 °C con gli spicchi d'aglio, un filo d'olio e un pizzico di sale per 20 minuti, girandoli negli ultimi 5.",
+    "minutes": 22,
+    "timer_min": 20,
+    "technique": "roast"
+   },
+   {
+    "text": "Intanto porta a bollore abbondante acqua salata e cuoci i rigatoni al dente.",
+    "minutes": 21,
+    "timer_min": 11,
+    "technique": "boil"
+   },
+   {
+    "text": "Frulla i peperoni con la robiola e il basilico fino a una crema liscia; regola di sale e pepe.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "blend"
+   },
+   {
+    "text": "Scola la pasta e mantecala con la crema di peperoni e un goccio di acqua di cottura.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "Impiatta con lo speck croccante, qualche fogliolina di basilico e un filo d'olio a crudo.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "prep_min": 5,
+  "cook_min": 25,
+  "total_min": 30,
+  "source_total_min": 25,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://altacucina.co/recipes/spaghetti-crema-peperoni-robiola-speck-croccante"
+ }
+}

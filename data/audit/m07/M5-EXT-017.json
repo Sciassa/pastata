@@ -1,0 +1,173 @@
+{
+ "candidate_id": "M5-EXT-017",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://cookpad.com/it/ricette/24791472",
+ "source_servings": 3,
+ "checks": {
+  "quantità": "dalla fonte per 3: 330 g pasta, 330 g patate, 140 g guanciale, 40 g parmigiano, 2 cipolle rosse piccole, 16 g zucchero di canna, 15 ml balsamico, 20 g burro",
+  "tempi": "non dichiarati: patate 15, cipolle 15 in parallelo, pasta 11: 45",
+  "passaggi": "metodo della fonte: crema di patate frullata col grasso del guanciale, cipolle caramellate, guanciale sopra",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine, latte"
+ },
+ "findings": [
+  "Dosi già della fonte (3 persone).",
+  "Aggiunti noce moscata, sale e pepe della fonte; zucchero di canna.",
+  "Patate frullate con il grasso del guanciale e acqua di cottura, parmigiano in mantecatura, come nella fonte.",
+  "Totale 38 → 45 min."
+ ],
+ "decision": "reserve",
+ "reason": "riserva: verificata sulla fonte, non necessaria ora",
+ "patch": {
+  "ingredients": [
+   {
+    "name": "rigatoni",
+    "qty": 330,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "note": "nella fonte lumaconi, pipe rigate o conchiglie",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "patate",
+    "qty": 330,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "guanciale",
+    "qty": 140,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "parmigiano",
+    "qty": 40,
+    "unit": "g",
+    "group": "condimento",
+    "note": "grattugiato",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "cipolle rosse piccole",
+    "qty": 2,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "zucchero di canna",
+    "qty": 16,
+    "unit": "g",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "aceto balsamico",
+    "qty": 15,
+    "unit": "ml",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "burro",
+    "qty": 20,
+    "unit": "g",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "noce moscata",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pepe",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 3,
+  "steps": [
+   {
+    "text": "Pela le patate, tagliale a cubetti e lessale in acqua salata per circa 15 minuti. Metti a bollire l'acqua salata per la pasta.",
+    "minutes": 15,
+    "timer_min": 15,
+    "technique": "boil"
+   },
+   {
+    "text": "Intanto taglia le cipolle a rondelle e stufale nel burro a fuoco medio-basso per 5 minuti.",
+    "minutes": 5,
+    "timer_min": 5,
+    "technique": "saute"
+   },
+   {
+    "text": "Aggiungi zucchero di canna e aceto balsamico, mescola, versa un goccio d'acqua e cuoci altri 10 minuti, finché le cipolle sono morbide e lucide.",
+    "minutes": 10,
+    "timer_min": 10,
+    "technique": "simmer"
+   },
+   {
+    "text": "Taglia il guanciale a listarelle e cuocilo in padella partendo a freddo, a fuoco medio, 7-8 minuti, finché è croccante.",
+    "minutes": 8,
+    "timer_min": 8,
+    "technique": "crisp"
+   },
+   {
+    "text": "Frulla le patate con il grasso del guanciale, noce moscata, pepe, un pizzico di sale e un po' d'acqua di cottura. Intanto cuoci i rigatoni.",
+    "minutes": 11,
+    "timer_min": 11,
+    "technique": "blend"
+   },
+   {
+    "text": "Scola la pasta al dente e mantecala in padella per un minuto con la crema di patate e il parmigiano, con altra acqua di cottura se serve. Servi con guanciale croccante, cipolle caramellate e una macinata di pepe.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "prep_min": 10,
+  "cook_min": 35,
+  "total_min": 45,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://cookpad.com/it/ricette/24791472"
+ }
+}

@@ -1,0 +1,155 @@
+{
+ "candidate_id": "B5-17",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://ricettedalmondo.it/frittata-di-spaghetti.html",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 4 (350 g di spaghetti, 5 uova, 50 g di parmigiano, 100 g di pancetta, 130 g di scamorza)",
+  "tempi": "fonte 15/15 senza totale; acqua e pasta 19, intiepidire, 10 + 5 in padella: 45",
+  "passaggi": "metodo della fonte: padella da 24 cm, frittata coperta 10 minuti, girata e cotta altri 5",
+  "sicurezza": "uova cotte fino al centro",
+  "allergeni": "glutine, uova, latte"
+ },
+ "findings": [
+  "Le dosi già coincidevano con la fonte per 4; aggiunta la noce di burro della fonte.",
+  "Padella da 24 cm (non 20-22) e cottura coperta a fuoco moderato 10 + 5 minuti come nella fonte.",
+  "Tempo 40 → 45 min: la pasta va lasciata intiepidire."
+ ],
+ "decision": "publish",
+ "patch": {
+  "ingredients": [
+   {
+    "name": "spaghetti",
+    "qty": 350,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "note": "anche avanzati",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "uova",
+    "qty": 5,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "parmigiano grattugiato",
+    "qty": 50,
+    "unit": "g",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "pancetta a cubetti",
+    "qty": 100,
+    "unit": "g",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "scamorza",
+    "qty": 130,
+    "unit": "g",
+    "group": "condimento",
+    "note": "a cubetti",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "burro",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "note": "una noce",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio d'oliva",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pepe",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Rosola la pancetta a cubetti senza altri grassi in una padella antiaderente da 24 cm (la stessa servirà per la frittata) e mettila da parte.",
+    "minutes": 5,
+    "timer_min": null,
+    "technique": "crisp"
+   },
+   {
+    "text": "In una terrina sbatti le uova con il parmigiano, sale e pepe come per una frittata.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "whisk"
+   },
+   {
+    "text": "Cuoci gli spaghetti in abbondante acqua bollente salata, scolali al dente e lasciali intiepidire un po', mescolandoli spesso perché non si attacchino.",
+    "minutes": 24,
+    "timer_min": 9,
+    "technique": "boil"
+   },
+   {
+    "text": "Unisci gli spaghetti alle uova, poi la pancetta, la noce di burro e infine la scamorza a cubetti; mescola bene.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "mix"
+   },
+   {
+    "text": "Nella padella della pancetta, senza lavarla, scalda un filo d'olio, versa gli spaghetti e distribuiscili bene; copri e cuoci a fuoco moderato circa 10 minuti, finché la frittata inizia a rapprendersi.",
+    "minutes": 10,
+    "timer_min": 10,
+    "technique": "fry"
+   },
+   {
+    "text": "Capovolgila aiutandoti con un piatto o un coperchio piatto, falla scivolare di nuovo in padella e cuoci altri 5 minuti sull'altro lato. Servi.",
+    "minutes": 5,
+    "timer_min": 5,
+    "technique": "fry"
+   }
+  ],
+  "prep_min": 10,
+  "cook_min": 35,
+  "total_min": 45,
+  "active_min": 20,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://ricettedalmondo.it/frittata-di-spaghetti.html"
+ }
+}

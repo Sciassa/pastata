@@ -1,0 +1,24 @@
+{
+ "candidate_id": "M5-EXT-053",
+ "status": "needs_review",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://amiraspantry.com/egyptian-koshari/",
+ "source_servings": 12,
+ "checks": {
+  "quantità": "fonte: 16 oz di pasta (454 g), 2 1/2 cup di riso, 2 cup di lenticchie secche, 1 cup di ceci secchi, scatole di salsa di pomodoro da 16 oz",
+  "tempi": "fonte 30/60/90 più ammollo notturno dei ceci"
+ },
+ "findings": [
+  "Fonte letta (JSON-LD, 12 persone).",
+  "L'app usa lenticchie e ceci già cotti, passata e niente vermicelli tostati né salsa all'aglio e aceto separata: ricetta diversa.",
+  "Riso, lenticchie e ceci a cup: equivalenze in grammi da stimare."
+ ],
+ "decision": "reserve",
+ "reason": "Riserva: la fonte (12 persone) è un koshari completo da legumi secchi (ceci in ammollo, lenticchie, vermicelli tostati, due salse, cipolle fritte) misurato a cup e scatole; la scheda dell'app è una versione rapida con legumi cotti non della fonte.",
+ "patch": {
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://amiraspantry.com/egyptian-koshari/"
+ }
+}

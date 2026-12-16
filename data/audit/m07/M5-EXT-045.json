@@ -1,0 +1,24 @@
+{
+ "candidate_id": "M5-EXT-045",
+ "status": "needs_review",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://thehungarysoul.com/recipe-post/hungarian-creamy-chicken-paprikas-with-dumplings-csirkepaprikas-nokedli/",
+ "source_servings": 6,
+ "checks": {
+  "quantità": "fonte: 2 lb (907 g) di pollo con osso, 1 cipolla grande, 1 1/2 cucchiai di paprika dolce, 2 cup di brodo (480 ml), 1 pomodoro, 1/2 cup di panna acida, 2 cucchiai di farina",
+  "tempi": "fonte 15/45/60"
+ },
+ "findings": [
+  "Fonte letta (JSON-LD): paprikás di pollo con osso, 40 + 15 min di cottura, salsa legata con panna acida e farina; 'servire con gnocchetti fatti in casa o pasta' senza dose.",
+  "Passata di pomodoro dell'app non nella fonte (un pomodoro a spicchi); pollo a bocconcini non della fonte.",
+  "Pasta senza dose nella fonte: andrebbe stimata."
+ ],
+ "decision": "reserve",
+ "reason": "Riserva: nella fonte (6 persone) la pasta è solo un accompagnamento senza dose e il pollo è con osso, cotto 55 min; l'app usa pollo a bocconcini e passata non previsti: la pasta andrebbe dosata con una stima.",
+ "patch": {
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://thehungarysoul.com/recipe-post/hungarian-creamy-chicken-paprikas-with-dumplings-csirkepaprikas-nokedli/"
+ }
+}

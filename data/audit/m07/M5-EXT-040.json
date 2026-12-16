@@ -1,0 +1,24 @@
+{
+ "candidate_id": "M5-EXT-040",
+ "status": "needs_review",
+ "reviewed_at": "2026-12-16",
+ "source_read": "page",
+ "source_url": "https://www.closetcooking.com/buffalo-chicken-pasta/",
+ "source_servings": null,
+ "checks": {
+  "quantità": "fonte: 8 oz di pasta (227 g), 2 cucchiai di burro, 1 1/2 cup di brodo (360 ml), 1/2 cup di salsa piccante (120 ml), 1/2 cup di panna (120 ml), 4 oz di formaggio spalmabile (113 g); solidi a cup",
+  "tempi": "fonte 10/20/30"
+ },
+ "findings": [
+  "Fonte letta come pagina (4 persone).",
+  "Mancano nell'app panna, aglio, blue cheese (facoltativo), cipollotti e condimento ranch (facoltativo); burro al posto dell'olio.",
+  "Cipolla, carota, sedano, cheddar e pollo in cup: equivalenze in grammi da stimare."
+ ],
+ "decision": "reserve",
+ "reason": "Riserva: la fonte (4 persone) misura a cup solidi (cipolla, carota, sedano, cheddar, pollo già cotto sfilacciato) e prevede pollo già cotto, panna e blue cheese; l'app cuoce pollo crudo e usa brodo vegetale: servirebbero stime e riscrittura.",
+ "patch": {
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://www.closetcooking.com/buffalo-chicken-pasta/"
+ }
+}

@@ -1,0 +1,115 @@
+{
+ "candidate_id": "B5-23",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "page",
+ "source_url": "https://abcnews.go.com/food/story/easy-recipe-authentic-italian-pasta-dish-national-fettuccine-75713950",
+ "source_servings": 6,
+ "checks": {
+  "quantità": "trascritte dalla pagina per 6 (660 g di fettuccine fresche, 120 g di burro, 220 g di Parmigiano 24 mesi)",
+  "tempi": "acqua 10 + pasta 3-5 + mantecatura: 18",
+  "passaggi": "metodo della fonte (Alfredo alla Scrofa): burro sul piatto, pasta con poca acqua, Parmigiano setacciato mantecato sul piatto",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine, uova, latte"
+ },
+ "findings": [
+  "Dosi scalate a 2 sostituite con quelle della fonte per 6 (Parmigiano 220 g per 660 g di pasta).",
+  "Mantecatura sul piatto da portata col burro, come nella fonte; tolte le dosi d'acqua nei passaggi.",
+  "Complessità 4 → 3: una sola emulsione sensibile."
+ ],
+ "decision": "publish",
+ "patch": {
+  "complexity_rating": 3,
+  "complexity_why": "Un'unica tecnica delicata: l'emulsione di burro, Parmigiano e poca acqua di cottura.",
+  "ingredients": [
+   {
+    "name": "fettuccine fresche all'uovo",
+    "qty": 660,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "burro",
+    "qty": 120,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "note": "a pezzetti",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "Parmigiano Reggiano 24 mesi",
+    "qty": 220,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "note": "grattugiato finissimo e setacciato",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sale marino",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "per l'acqua",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "un filo nell'acqua",
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 6,
+  "steps": [
+   {
+    "text": "Grattugia finissimo il Parmigiano e passalo in una ciotola con un setaccio a maglia fine. Taglia il burro e disponilo su un piatto da portata grande.",
+    "minutes": 5,
+    "timer_min": null,
+    "technique": "grate"
+   },
+   {
+    "text": "Porta a bollore in una pentola grande l'acqua con il sale marino e un filo d'olio.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "salt-water"
+   },
+   {
+    "text": "Cuoci le fettuccine fresche 3-5 minuti, mescolando delicatamente all'inizio per separarle, finché salgono a galla.",
+    "minutes": 4,
+    "timer_min": 4,
+    "technique": "boil"
+   },
+   {
+    "text": "Trasferisci le fettuccine sul piatto con il burro, con poca acqua di cottura per aiutarlo a sciogliersi.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "Copri la pasta con il Parmigiano e solleva e gira le fettuccine finché burro e formaggio formano una salsa densa. Servi subito.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "emulsify"
+   }
+  ],
+  "prep_min": 5,
+  "cook_min": 15,
+  "total_min": 18,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://abcnews.go.com/food/story/easy-recipe-authentic-italian-pasta-dish-national-fettuccine-75713950"
+ }
+}

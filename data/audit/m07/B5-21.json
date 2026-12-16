@@ -1,0 +1,139 @@
+{
+ "candidate_id": "B5-21",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://www.irishexaminer.com/recipes/recipe-2555.html",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 4 (250 g di tagliatelle secche, 40 g di burro, 1 limone, 3 cucchiai di erbe, 150 ml di panna, 40 g di parmigiano)",
+  "tempi": "fonte 20 di totale; acqua 10 + pasta 7: 20",
+  "passaggi": "metodo della fonte: salsa di burro, scorza, erbe e panna in pentolino, succo aggiunto e riportato a bollore, pasta condita in ciotola calda",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine, uova, latte"
+ },
+ "findings": [
+  "Aggiunta la panna (150 ml) della fonte, mancante nella scheda.",
+  "Dosi della fonte per 4: burro 40 g, 1 limone, parmigiano 40 g, erbe 3 cucchiai (prezzemolo, salvia, rosmarino, erba cipollina).",
+  "La salsa si fa nel pentolino e la pasta si condisce in ciotola, senza acqua di cottura."
+ ],
+ "decision": "publish",
+ "patch": {
+  "title_it": "Tagliatelle al limone di Anna Del Conte con panna, erbe e parmigiano",
+  "description_it": "Una ricetta della grande divulgatrice della cucina italiana in Inghilterra: tagliatelle all'uovo condite con una salsa di burro, panna, scorza e succo di limone ed erbe fresche, e parmigiano. Pochi ingredienti, ma tutti in evidenza.",
+  "mistakes": [
+   "Scolare troppo la pasta: un po' d'acqua aiuta la salsa ad avvolgerla",
+   "Far bollire a lungo la panna col limone: basta riportarla a bollore e spegnere"
+  ],
+  "ingredients": [
+   {
+    "name": "tagliatelle all'uovo secche",
+    "qty": 250,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "note": "o 500 g fresche, o fatte con 200 g di farina 00 e 2 uova",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "burro non salato",
+    "qty": 40,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "limone non trattato",
+    "qty": 1,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": true,
+    "note": "scorza grattugiata e succo",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "erbe fresche tritate (prezzemolo, salvia, rosmarino, erba cipollina)",
+    "qty": 3,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "panna fresca",
+    "qty": 150,
+    "unit": "ml",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pepe nero",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "parmigiano grattugiato fresco",
+    "qty": 40,
+    "unit": "g",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Metti sul fuoco abbondante acqua salata. In un pentolino dal fondo spesso sciogli il burro, aggiungi la scorza di limone, le erbe, la panna, sale e pepe; porta lentamente a bollore e sobbolli un paio di minuti mescolando.",
+    "minutes": 4,
+    "timer_min": null,
+    "technique": "simmer"
+   },
+   {
+    "text": "Unisci il succo di limone, riporta a bollore, poi togli dal fuoco e tieni in caldo.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "simmer"
+   },
+   {
+    "text": "Cuoci le tagliatelle al dente; scolale senza asciugarle troppo e mettile in una ciotola calda.",
+    "minutes": 17,
+    "timer_min": 7,
+    "technique": "boil"
+   },
+   {
+    "text": "Condiscile subito con la salsa e una spolverata di parmigiano, mescola molto bene e servi con il parmigiano rimasto a parte.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "prep_min": 5,
+  "cook_min": 15,
+  "total_min": 20,
+  "source_total_min": 20,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://www.irishexaminer.com/recipes/recipe-2555.html"
+ }
+}

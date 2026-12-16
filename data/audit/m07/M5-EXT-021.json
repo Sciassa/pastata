@@ -1,0 +1,148 @@
+{
+ "candidate_id": "M5-EXT-021",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "page",
+ "source_url": "https://www.hellofish.it/it/ricette-portate/i-primi/pasta-al-nero-di-seppia",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "dalla fonte per 4: 300 g pasta lunga, 400 g seppie, 1 g di nero, 200 g pomodorini, 1 spicchio",
+  "tempi": "fonte 15 min, irrealistici con la pulizia delle seppie e 10 min di sugo: 35",
+  "passaggi": "metodo della fonte: seppie pulite tenendo il nero, sugo con pomodorini 10 min, nero alla fine, pasta finita in padella",
+  "sicurezza": "seppie cotte",
+  "allergeni": "glutine, molluschi"
+ },
+ "findings": [
+  "Pagina senza JSON-LD: ingredienti trascritti (4 persone).",
+  "Dosi precedenti per 2 sostituite con quelle della fonte; seppie intere con la loro sacca e 1 g di nero.",
+  "Totale 15 della fonte irrealistico: 35."
+ ],
+ "decision": "reserve",
+ "reason": "riserva: verificata sulla fonte, non necessaria ora",
+ "patch": {
+  "ingredients": [
+   {
+    "name": "spaghetti",
+    "qty": 300,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "note": "nella fonte pasta lunga",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "seppie",
+    "qty": 400,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "note": "intere, con la sacca del nero",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "nero di seppia",
+    "qty": 1,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "pomodorini",
+    "qty": 200,
+    "unit": "g",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "aglio",
+    "qty": 1,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "peperoncino",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "prezzemolo",
+    "qty": null,
+    "unit": "qb",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Metti a bollire l'acqua salata. Sciacqua i pomodorini, tagliali e togli i semi.",
+    "minutes": 5,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "Lava le seppie, togli la testa, stacca la sacca del nero e mettila in una ciotola; taglia le seppie a striscioline.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "Rosola le seppie in padella con l'olio caldo, l'aglio e il peperoncino; aggiungi i pomodorini e cuoci 10 minuti. Intanto cuoci gli spaghetti.",
+    "minutes": 12,
+    "timer_min": 10,
+    "technique": "saute"
+   },
+   {
+    "text": "Unisci il nero di seppia e cuoci ancora pochi minuti.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "simmer"
+   },
+   {
+    "text": "Completa la cottura degli spaghetti nella padella con il sugo al nero, aggiungendo un po' d'acqua di cottura; manteca bene e servi con il prezzemolo fresco.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "prep_min": 15,
+  "cook_min": 20,
+  "total_min": 35,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://www.hellofish.it/it/ricette-portate/i-primi/pasta-al-nero-di-seppia"
+ }
+}

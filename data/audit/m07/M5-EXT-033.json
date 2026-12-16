@@ -1,0 +1,24 @@
+{
+ "candidate_id": "M5-EXT-033",
+ "status": "needs_review",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://www.madewithlau.com/recipes/singapore-noodles",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "fonte per 4 in oz e cucchiai (8 oz di noodles = 227 g, 3 oz di char siu, 3 oz di pollo, 2 oz di carota, 3 oz di germogli)",
+  "tempi": "fonte 25/20/45"
+ },
+ "findings": [
+  "Fonte letta (JSON-LD, 4 persone): vermicelli sbollentati 1-2 min e asciugati coperti, pollo marinato con amido, char siu, gamberi, uova, verdure, curry, salsa d'ostrica, sale, zucchero, olio di sesamo.",
+  "L'app sostituisce char siu e pollo con prosciutto cotto, aggiunge cavolo cappuccio e omette metà degli ingredienti: ricetta diversa.",
+  "Dosi app per 2 non ricavate dalla fonte."
+ ],
+ "decision": "reserve",
+ "reason": "Riserva: la scheda dell'app (prosciutto cotto, cavolo, uovo singolo, gamberi a peso) non corrisponde alla fonte (char siu, pollo marinato, 10 gamberi, sedano, carota, germogli, salsa d'ostrica, olio di sesamo); andrebbe riscritta per intero.",
+ "patch": {
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://www.madewithlau.com/recipes/singapore-noodles"
+ }
+}

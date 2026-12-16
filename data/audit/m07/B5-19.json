@@ -1,0 +1,182 @@
+{
+ "candidate_id": "B5-19",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://connoisseurusveg.com/?p=24080",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 4 (8 oz = 226,8 g di pasta, 1 lb = 453,6 g di cavoletti, ¼ cup = 60 ml di latte di cocco, ½ cup di panko = 8 cucchiai)",
+  "tempi": "fonte 15/15/30 confermati",
+  "passaggi": "metodo della fonte: pasta cotta prima e unta, panko tostato, cavoletti 6 minuti, aglio, cocco-limone 2 minuti",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine"
+ },
+ "findings": [
+  "La scheda era stimata: dosi sostituite con quelle della fonte per 4 (latte di cocco 60 ml, non 300; olio 2 cucchiai + 1 cucchiaino, non 6 cucchiai; succo 2 cucchiai e scorza 1 cucchiaino).",
+  "Peperoncino ¼ cucchiaino; panko ½ cup = 8 cucchiai.",
+  "Ordine della fonte: pasta cotta per prima e unta, poi panko e cavoletti."
+ ],
+ "decision": "publish",
+ "patch": {
+  "complexity_rating": 2,
+  "complexity_why": "Cavoletti saltati e salsa rapida in padella, panko tostato: nessuna fase delicata.",
+  "ingredients": [
+   {
+    "name": "fettuccine di semola secche",
+    "qty": 226.8,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "note": "senza uova per la versione vegana",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "più 1 cucchiaino per il panko e un goccio per la pasta",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "panko",
+    "qty": 8,
+    "unit": "cucchiaio",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "cavoletti di Bruxelles",
+    "qty": 453.6,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "note": "affettati sottili",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "aglio",
+    "qty": 4,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "tritato",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "latte di cocco intero",
+    "qty": 60,
+    "unit": "ml",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "succo di limone",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "peperoncino in fiocchi",
+    "qty": 0.25,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "scorza di limone",
+    "qty": 1,
+    "unit": "cucchiaino",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "pepe nero",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Porta a bollore abbondante acqua salata e cuoci le fettuccine secondo la confezione; scolale, rimettile nella pentola e condiscile con un goccio d'olio. Intanto affetta sottili i cavoletti e trita l'aglio.",
+    "minutes": 20,
+    "timer_min": 10,
+    "technique": "boil"
+   },
+   {
+    "text": "Ungi il fondo di una padella larga con un cucchiaino d'olio a fuoco medio; quando è caldo stendi il panko con un buon pizzico di sale e tostalo circa 4 minuti, girandolo, finché è dorato. Toglilo dalla padella.",
+    "minutes": 4,
+    "timer_min": 4,
+    "technique": "toast"
+   },
+   {
+    "text": "Versa l'olio rimasto, alza a fuoco medio-alto, lascialo scaldare un minuto e cuoci i cavoletti circa 6 minuti, girandoli ogni tanto, finché si ammorbidiscono e brunisce qua e là.",
+    "minutes": 7,
+    "timer_min": 6,
+    "technique": "saute"
+   },
+   {
+    "text": "Sposta i cavoletti di lato, aggiungi l'aglio e cuocilo un minuto finché profuma, poi mescolalo ai cavoletti.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Unisci latte di cocco, succo di limone e peperoncino e cuoci circa 2 minuti, finché il liquido si riduce un po'.",
+    "minutes": 2,
+    "timer_min": 2,
+    "technique": "simmer"
+   },
+   {
+    "text": "Aggiungi la pasta e la scorza di limone e scalda un minuto; togli dal fuoco e regola di sale e pepe.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "Servi con il panko tostato sopra.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "prep_min": 15,
+  "cook_min": 15,
+  "total_min": 30,
+  "source_total_min": 30,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://connoisseurusveg.com/?p=24080"
+ }
+}

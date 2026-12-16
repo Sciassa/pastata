@@ -1,0 +1,16 @@
+{
+ "candidate_id": "M5-EXT-041",
+ "status": "needs_review",
+ "reviewed_at": "2026-12-16",
+ "source_read": "none",
+ "source_url": "https://chefelizabethreese.com/one-pot-swedish-meatball-pasta/",
+ "source_servings": null,
+ "checks": {},
+ "findings": [
+  "Digest: FONTE NON LETTA; nessuna alternativa indicata.",
+  "Ricerca web non disponibile in questa sessione."
+ ],
+ "decision": "reserve",
+ "reason": "Riserva: fonte non letta e nessuna fonte alternativa leggibile; dosi e metodo non confrontabili.",
+ "patch": {}
+}

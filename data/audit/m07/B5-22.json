@@ -1,0 +1,189 @@
+{
+ "candidate_id": "B5-22",
+ "status": "corrected_pending_review",
+ "reviewed_at": "2026-12-16",
+ "source_read": "page",
+ "source_url": "https://splendidtable.org/story/2020/11/20/suugo-suqaar-pasta-sauce-with-beef",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "trascritte dalla pagina per 4 (1 lb = 453,6 g di manzo, 28 oz = 793,8 g di pomodori, 3 cucchiai di xawaash); pasta non quantificata dalla fonte: 400 g stimati",
+  "tempi": "fonte senza tempi; verdure 8 + carne 15 + bollore e 30 di sobbollitura, pasta in parallelo: 70",
+  "passaggi": "metodo della fonte (In Bibi's Kitchen): soffritto con peperone verde, carne rosolata con le spezie, sugo sobbollito 30 minuti",
+  "sicurezza": "macinato cotto finché non resta rosa",
+  "allergeni": "glutine"
+ },
+ "findings": [
+  "Dosi della fonte per 4 (prima stime per 2 con spezie dimezzate e sobbollitura di 20 minuti).",
+  "Aggiunti aglio e peperone verde della fonte; tolti peperoncino e banana non presenti; coriandolo per servire.",
+  "La fonte non indica la quantità di pasta: 400 g per 4 stimati, da rivedere.",
+  "Tempo 35 → 70 min (sobbollitura 30 minuti)."
+ ],
+ "decision": "publish",
+ "patch": {
+  "title_it": "Spaghetti somali con suugo suqaar: ragù di manzo allo xawaash",
+  "description_it": "Il sugo della pasta di casa in Somalia: macinato rosolato con cipolla, peperone verde e la miscela di spezie xawaash, poi sobbollito mezz'ora con pomodoro e concentrato. Si serve con coriandolo fresco.",
+  "mistakes": [
+   "Aggiungere le spezie a fine cottura: vanno rosolate con la carne per sprigionare il profumo",
+   "Accorciare la sobbollitura: il sugo resta acquoso e la carne poco saporita"
+  ],
+  "ingredients": [
+   {
+    "name": "spaghetti",
+    "qty": 400,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "note": "o altro formato",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio extravergine d'oliva o di colza",
+    "qty": 3,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "aglio",
+    "qty": 2,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "tritato",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "peperone verde piccolo",
+    "qty": 1,
+    "unit": "pz",
+    "group": "condimento",
+    "note": "tritato fine",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "cipolla rossa piccola",
+    "qty": 1,
+    "unit": "pz",
+    "group": "condimento",
+    "pantry": true,
+    "note": "tritata fine",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "manzo macinato",
+    "qty": 453.6,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "miscela xawaash",
+    "qty": 3,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": true,
+    "note": "oppure cumino, coriandolo, pepe nero, cannella, cardamomo e chiodi di garofano macinati",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sale kosher",
+    "qty": 1,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "più a piacere",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "concentrato di pomodoro",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pomodori a cubetti in scatola",
+    "qty": 793.8,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "note": "con il loro succo",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "acqua",
+    "qty": 0.5,
+    "unit": "scatola",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "mezza lattina dei pomodori",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "coriandolo fresco",
+    "qty": null,
+    "unit": "qb",
+    "group": "guarnizione",
+    "note": "tritato grossolanamente",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Scalda l'olio in una padella larga a fuoco medio-alto; quando è caldo aggiungi aglio, peperone e cipolla e cuoci circa 8 minuti, mescolando ogni tanto, finché si ammorbidiscono.",
+    "minutes": 10,
+    "timer_min": 8,
+    "technique": "saute"
+   },
+   {
+    "text": "Unisci il macinato, lo xawaash e il sale e cuoci circa 15 minuti, sgranando la carne, finché è rosolata.",
+    "minutes": 15,
+    "timer_min": 15,
+    "technique": "saute"
+   },
+   {
+    "text": "Aggiungi concentrato e pomodori con il loro succo; riempi la lattina a metà d'acqua e versala, raschiando il fondo. Porta a bollore a fiamma alta, poi abbassa e sobbolli 30 minuti mescolando ogni tanto; regola di sale.",
+    "minutes": 33,
+    "timer_min": 30,
+    "technique": "simmer"
+   },
+   {
+    "text": "Durante la sobbollitura porta a bollore abbondante acqua salata e cuoci gli spaghetti al dente; scolali.",
+    "minutes": 20,
+    "timer_min": 10,
+    "technique": "boil"
+   },
+   {
+    "text": "Servi il sugo caldo sugli spaghetti con il coriandolo sopra.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "prep_min": 10,
+  "cook_min": 58,
+  "total_min": 70,
+  "active_min": 30,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://splendidtable.org/story/2020/11/20/suugo-suqaar-pasta-sauce-with-beef"
+ }
+}

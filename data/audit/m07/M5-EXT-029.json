@@ -1,0 +1,169 @@
+{
+ "candidate_id": "M5-EXT-029",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://middleeasternfoods.co.uk/recipes/aubergine-tahini-pasta",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "dalla fonte per 4: 2 melanzane, 4 cucchiai d'olio, 1 cucchiaino di paprika affumicata, 350 g pasta, 4 cucchiai di tahina, 2 spicchi, succo di 1 limone, 100 g feta",
+  "tempi": "fonte 10+25 = 35; con la salsa e la mantecatura 40",
+  "passaggi": "metodo della fonte: melanzane al forno a 220 °C, salsa di tahina con acqua di cottura nella pentola",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine, sesamo, latte"
+ },
+ "findings": [
+  "La fonte arrostisce le melanzane in forno (prima cotte in padella con acqua): passaggi corretti.",
+  "Melanzane 2 pezzi come nella fonte (prima 600 g); aggiunti aglio, erbe e peperoncino della fonte.",
+  "Totale 35 → 40 min."
+ ],
+ "decision": "reserve",
+ "reason": "riserva: verificata sulla fonte, non necessaria ora",
+ "patch": {
+  "allergens": [
+   "glutine",
+   "latte",
+   "sesamo"
+  ],
+  "ingredients": [
+   {
+    "name": "penne",
+    "qty": 350,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "note": "o rigatoni",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "melanzane",
+    "qty": 2,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": true,
+    "note": "a cubetti di 2 cm",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "tahina",
+    "qty": 4,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "feta",
+    "qty": 100,
+    "unit": "g",
+    "group": "condimento",
+    "note": "sbriciolata",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "limone",
+    "qty": 1,
+    "unit": "pz",
+    "group": "condimento",
+    "note": "solo il succo",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "aglio",
+    "qty": 2,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "grattugiato",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "paprika affumicata",
+    "qty": 1,
+    "unit": "cucchiaino",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio d'oliva",
+    "qty": 4,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "basilico o prezzemolo",
+    "qty": null,
+    "unit": "qb",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "peperoncino in fiocchi",
+    "qty": null,
+    "unit": "qb",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Accendi il forno a 220 °C (200 °C ventilato). Mescola le melanzane con l'olio, la paprika e un buon pizzico di sale.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "Arrostisci le melanzane per 25 minuti, finché sono dorate e morbide. Intanto cuoci la pasta in acqua salata e, prima di scolarla, tieni da parte un po' d'acqua di cottura.",
+    "minutes": 25,
+    "timer_min": 25,
+    "technique": "roast"
+   },
+   {
+    "text": "Nella pentola vuota sbatti la tahina con l'aglio, il succo di limone e parte dell'acqua di cottura fino a una salsa liscia.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "whisk"
+   },
+   {
+    "text": "Aggiungi pasta e melanzane e mescola, unendo altra acqua finché è lucida. Servi con feta, erbe e peperoncino in fiocchi.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "prep_min": 10,
+  "cook_min": 30,
+  "total_min": 40,
+  "source_total_min": 35,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://middleeasternfoods.co.uk/recipes/aubergine-tahini-pasta"
+ }
+}

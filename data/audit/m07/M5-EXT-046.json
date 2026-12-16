@@ -1,0 +1,185 @@
+{
+ "candidate_id": "M5-EXT-046",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "page",
+ "source_url": "https://www.austria.org/recipes-1/kaesespaetzle",
+ "source_servings": 2,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 2 (valori metrici della fonte: 250 g di farina, 5 uova + 1 tuorlo, 150-200 g di formaggio, 75 g di burro per le cipolle, 2 cipolle)",
+  "tempi": "fonte 'pronto in 1 ora': coerente (riposo 20-30 min, cipolle lente, cottura a lotti)",
+  "passaggi": "spätzle fatti in casa come nella fonte, non confezionati",
+  "sicurezza": "uova cotte nell'acqua",
+  "allergeni": "glutine, uova, latte"
+ },
+ "findings": [
+  "Fonte letta come pagina: Käsespätzle con impasto fatto in casa; l'app usava spätzle confezionati e dosi non della fonte.",
+  "Burro 75 g per le cipolle e 2 cucchiai per gli spätzle; erba cipollina citata solo nel procedimento: q.b.",
+  "Complessità 2 → 3 per l'impasto e la formatura degli spätzle."
+ ],
+ "decision": "reserve",
+ "reason": "Riserva fuori dal piano iniziale: audit superato sulla fonte (Austria.info, 2 persone, spätzle fatti in casa); resta in riserva finché non viene promossa con motivazione.",
+ "patch": {
+  "title_it": "Käsespätzle: spätzle fatti in casa al formaggio con cipolle dorate",
+  "complexity_rating": 3,
+  "complexity_why": "Impasto morbido da far riposare, spätzle formati e cotti a lotti, cipolle dorate lentamente.",
+  "equipment": [
+   "ciotola",
+   "attrezzo per spätzle o colapasta",
+   "pentola",
+   "padella",
+   "schiumarola"
+  ],
+  "ingredients": [
+   {
+    "name": "farina",
+    "qty": 250,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "component": "spätzle",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "uova",
+    "qty": 5,
+    "unit": "pz",
+    "group": "pasta",
+    "essential": true,
+    "component": "spätzle",
+    "scale": "byPiece",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "tuorlo",
+    "qty": 1,
+    "unit": "pz",
+    "group": "pasta",
+    "component": "spätzle",
+    "scale": "byPiece",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sale",
+    "qty": 1,
+    "unit": "pizzico",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "abbondante, più quello per l'acqua",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "acqua",
+    "qty": 2,
+    "qty_max": 3,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "optional": true,
+    "note": "se serve",
+    "essential": false
+   },
+   {
+    "name": "burro per gli spätzle",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "formaggio grattugiato (emmental o gruyère)",
+    "qty": 150,
+    "qty_max": 200,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "burro per le cipolle",
+    "qty": 75,
+    "unit": "g",
+    "group": "dispensa",
+    "pantry": true,
+    "component": "cipolle",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "cipolle",
+    "qty": 2,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": true,
+    "component": "cipolle",
+    "note": "medie, ad anelli",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "erba cipollina",
+    "qty": null,
+    "unit": "qb",
+    "group": "guarnizione",
+    "note": "citata nel procedimento senza dose",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   }
+  ],
+  "servings": 2,
+  "steps": [
+   {
+    "text": "Mescola la farina con le uova, il tuorlo e il sale e lavora bene; se serve aggiungi l'acqua a cucchiaiate: l'impasto deve essere morbido e scendere lentamente, non liquido.",
+    "minutes": 8,
+    "timer_min": null,
+    "technique": "mix"
+   },
+   {
+    "text": "Lascia riposare l'impasto 20-30 minuti.",
+    "minutes": 25,
+    "timer_min": 20,
+    "technique": "rest"
+   },
+   {
+    "text": "Intanto scalda il burro per le cipolle in padella a fuoco medio-basso e falle dorare lentamente senza scurirle troppo; scolale su carta assorbente.",
+    "minutes": 20,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Porta a bollore una pentola d'acqua, sala e abbassa a un sobbollore costante. Forma gli spätzle con l'apposito attrezzo, un colapasta o a mano e cuocili 2-3 minuti, finché tornano a galla; scolali.",
+    "minutes": 15,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "Sciogli il burro per gli spätzle nella pentola vuota, rimettici gli spätzle, scuoti per distribuirlo e mescola con il formaggio grattugiato.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "Completa con le cipolle dorate e l'erba cipollina tritata e servi.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "prep_min": 10,
+  "cook_min": 45,
+  "total_min": 60,
+  "active_min": 40,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://www.austria.org/recipes-1/kaesespaetzle"
+ }
+}

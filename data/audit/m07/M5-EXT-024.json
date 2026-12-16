@@ -1,0 +1,124 @@
+{
+ "candidate_id": "M5-EXT-024",
+ "status": "corrected_pending_review",
+ "reviewed_at": "2026-12-16",
+ "source_read": "page",
+ "source_url": "https://www.repubblica.it/il-gusto/2020/05/14/news/pasta_fredda_con_prosciutto_e_melone-296220238/",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "dalla fonte per 4: 400 g farfalle, 120 g prosciutto crudo, 1 melone, 30 g parmigiano",
+  "tempi": "non dichiarati; raffreddamento «per qualche ora» stimato 2 ore",
+  "passaggi": "metodo della fonte: prosciutto rosolato, pasta molto al dente raffreddata, condita e lasciata raffreddare",
+  "sicurezza": "conservare in frigorifero se si prepara in anticipo",
+  "allergeni": "glutine, latte"
+ },
+ "findings": [
+  "Limone e menta non nella fonte: tolti; aggiunto il parmigiano della fonte.",
+  "La fonte è una pasta fredda con prosciutto rosolato: titolo e passaggi corretti (prima «tiepidi» con prosciutto crudo a crudo).",
+  "Farfalle come nella fonte; raffreddamento di qualche ora incluso nel totale (stima 2 ore)."
+ ],
+ "decision": "reserve",
+ "reason": "riserva; il raffreddamento «per qualche ora» è stimato in 2 ore",
+ "patch": {
+  "title_it": "Farfalle fredde con prosciutto crudo e melone",
+  "pasta_shape": "farfalle",
+  "ingredients": [
+   {
+    "name": "farfalle",
+    "qty": 400,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "melone",
+    "qty": 1,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "prosciutto crudo",
+    "qty": 120,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "note": "a fette non troppo sottili",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "Parmigiano Reggiano",
+    "qty": 30,
+    "unit": "g",
+    "group": "condimento",
+    "note": "grattugiato",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Metti a bollire abbondante acqua e salala leggermente. Taglia a metà il melone, togli i semi e ricava la polpa a palline o a dadini.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "Taglia il prosciutto a striscioline e rosolalo in padella con un filo d'olio; lascialo raffreddare.",
+    "minutes": 4,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Cuoci le farfalle e scolale 3-4 minuti prima della fine della cottura; passale brevemente sotto l'acqua fredda.",
+    "minutes": 8,
+    "timer_min": 8,
+    "technique": "boil"
+   },
+   {
+    "text": "In una ciotola capiente unisci pasta, prosciutto e melone, mescola, aggiungi un filo d'olio e il parmigiano.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "mix"
+   },
+   {
+    "text": "Lascia raffreddare completamente, per qualche ora, e servi.",
+    "minutes": 120,
+    "timer_min": null,
+    "technique": "rest"
+   }
+  ],
+  "prep_min": 15,
+  "cook_min": 12,
+  "total_min": 145,
+  "active_min": 25,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://www.repubblica.it/il-gusto/2020/05/14/news/pasta_fredda_con_prosciutto_e_melone-296220238/"
+ }
+}
