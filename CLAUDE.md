@@ -20,6 +20,6 @@ Il nome è sempre e solo **PASTATA?!**.
 - Design system: `docs/DESIGN_SYSTEM.md` · Prodotto: `PRODUCT.md`
 - Dati: `data/` (catalogo statico versionato), schema in `src/domain/schema.ts`
 - Backend: `supabase/migrations/`, test RLS in `supabase/tests/`
-- Deploy e consegna: `docs/DEPLOYMENT_GUIDE.md`, `docs/OWNER_HANDOVER.md`, prima del live `docs/LIVE_RELEASE_CHECKLIST.md`
+- Deploy e consegna: `docs/DEPLOYMENT_GUIDE.md`, `docs/OWNER_HANDOVER.md`, prima del live `docs/LIVE_RELEASE_CHECKLIST.md`, lista corta `docs/RILASCIO_PASSO_PASSO.md`
 - Demo: `docs/DEMO_GUIDE.md` · QA visiva: `docs/DESIGN_QA_M3.md` (ultima), `docs/DESIGN_QA_RESTYLE.md`, screenshot in `docs/qa/`
 - Mascotte: `src/assets/mascots/` via `<Mascot name>`; usi e regole in `docs/DESIGN_SYSTEM.md` §6
