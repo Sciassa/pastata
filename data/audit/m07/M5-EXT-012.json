@@ -1,6 +1,6 @@
 {
  "candidate_id": "M5-EXT-012",
- "status": "corrected_pending_review",
+ "status": "needs_review",
  "reviewed_at": "2026-12-16",
  "source_read": "jsonld",
  "source_url": "https://www.despar.it/it/casa-di-vita-ricetta/1332/pasta-mista-risottata-vellutata-cannellini-seppia-pomodoro-secco-polvere-rosmarino",
@@ -19,7 +19,7 @@
   "Stato dei cannellini e tempi non dichiarati: stima."
  ],
  "decision": "reserve",
- "reason": "la fonte non precisa se i cannellini sono secchi o già lessati né i tempi: cottura dei fagioli stimata",
+ "reason": "La fonte (Despar Casa di Vita) non dice se i cannellini sono secchi o già lessati né quanto cuociono («cuocili»): tempo di una cottura attiva non ricavabile, C3 non applicabile.",
  "patch": {
   "ingredients": [
    {

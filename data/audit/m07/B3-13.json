@@ -1,6 +1,6 @@
 {
  "candidate_id": "B3-13",
- "status": "corrected_pending_review",
+ "status": "needs_review",
  "reviewed_at": "2026-12-16",
  "source_read": "page",
  "source_url": "https://pbs.org/video/jacques-pepin-makes-pasta-primavera-nw9hfi",
@@ -19,7 +19,8 @@
   "Mais, cipolla dolce e jalapeño senza dose nella fonte: q.b. (prima 70 g, mezza cipolla, mezzo jalapeño).",
   "Tolte le dosi nei passaggi (un cucchiaio d'olio, una tazza)."
  ],
- "decision": "publish",
+ "decision": "reserve",
+ "reason": "Fonte video: mais (ingrediente del titolo), cipolla dolce e jalapeño senza dose, zucchina e pomodoro a pezzo; dosi «a sentimento» su ingredienti principali, non rimediabili con C1–C4.",
  "patch": {
   "description_it": "La primavera all'origine, come un'insalata: zucchina, pomodoro, mais, cipolla dolce e jalapeño conditi con molto olio e parmigiano, scaldati qualche minuto nel microonde e mescolati alla pasta appena scolata.",
   "mistakes": [

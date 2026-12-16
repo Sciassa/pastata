@@ -1,20 +1,20 @@
 {
  "candidate_id": "B2-12",
- "status": "corrected_pending_review",
+ "status": "verified",
  "reviewed_at": "2026-12-16",
  "source_read": "jsonld",
  "source_url": "https://thedailymeal.com/recipes/pasta-anchovies-garlic-lemon-and-breadcrumbs-recipe",
  "source_servings": 2,
  "checks": {
   "quantità": "trascritte dalla fonte: 1/2 lb di pasta → 227 g, 2 cucchiai d'olio, 2 spicchi, 5-6 acciughe, 2 cucchiai di pangrattato, 1 mazzetto di prezzemolo",
-  "porzioni": "non dichiarate: 2 stimate (227 g di pasta)",
+  "porzioni": "non dichiarate: 227 g di pasta / 100 g = 2,27 → 2 (C2)",
   "tempi": "acqua 10 + pasta 9: totale 21",
   "passaggi": "metodo della fonte: salsa di acciughe, limone e prezzemolo, pasta trasferita con la pinza",
   "sicurezza": "nessun rischio particolare",
   "allergeni": "glutine, pesce (latte se si aggiunge il formaggio)"
  },
  "findings": [
-  "Porzioni non dichiarate: 2 stimate da mezza libbra di pasta.",
+  "Conversione documentata (C2): la fonte non dichiara le porzioni; mezza libbra di pasta (227 g) / 100 g = 2 porzioni.",
   "Pangrattato 2 cucchiai (non 30 g) e olio 2 cucchiai come nella fonte; prezzemolo non facoltativo; aggiunti pepe e formaggio facoltativo.",
   "Il prezzemolo va nella salsa, non nel pangrattato; tolte le dosi nei passaggi."
  ],

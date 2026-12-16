@@ -1,18 +1,187 @@
 {
  "candidate_id": "M4-EXT-012",
- "status": "needs_review",
+ "status": "verified",
  "reviewed_at": "2026-12-16",
- "source_read": "none",
- "source_url": "https://www.theguardian.com/lifeandstyle/2001/may/13/recipes.foodanddrink8",
- "source_servings": null,
+ "source_read": "alt",
+ "source_url": "https://www.fwi.co.uk/farm-life/pasta-with-sausages-onions-and-mustard",
+ "source_servings": 4,
  "checks": {
-  "quantità": "non verificabili",
-  "tempi": "non verificabili"
+  "quantità": "trascritte dalla fonte alternativa (Farmers Weekly) per 4; olio dal procedimento (2 cucchiai)",
+  "tempi": "fonte senza tempi; 10 min di preparazione, salsicce 5, cipolle 10, sugo 5, mantecatura 2; pasta in parallelo",
+  "passaggi": "salsicce a pezzi rosolate, cipolle caramellate, brodo e pomodori, senape a fine cottura",
+  "sicurezza": "salsiccia cotta completamente",
+  "allergeni": "glutine, senape, sedano (possibile nel brodo)"
  },
  "findings": [
-  "Fonte non letta (403) e nessuna fonte alternativa indicata."
+  "Fonte originale The Guardian non leggibile (403): usata 'Pasta with Sausages, Onions and Mustard' di Farmers Weekly, stesso piatto (salsicce, cipolle, senape in grani, brodo).",
+  "Scheda riscritta sulla fonte per 4: aggiunti pomodori e senape in grani, piselli facoltativi; tolto il prezzemolo, assente nella fonte.",
+  "Olio: la lista non dà la dose, il procedimento indica 2 cucchiai.",
+  "Piselli facoltativi indicati a tazza da tè (misura non convertibile): restano facoltativi e q.b.",
+  "La fonte non indica il formato di pasta: mantenuti i rigatoni."
  ],
- "decision": "reserve",
- "reason": "fonte (The Guardian, 2001) non leggibile: accesso negato (403); dosi e metodo non verificabili",
- "patch": {}
+ "decision": "publish",
+ "reason": "promossa M08: fonte originale The Guardian bloccata (403); letta fonte alternativa dello stesso piatto (Farmers Weekly) con dosi in grammi per 4",
+ "patch": {
+  "title_original": "Pasta with Sausages, Onions and Mustard",
+  "description_it": "Salsicce a pezzi rosolate con cipolle caramellate, pomodori e un po' di brodo, legate alla fine con la senape in grani.",
+  "source_publication": "Farmers Weekly",
+  "source_evidence": "Ricetta Farmers Weekly 'Pasta with Sausages, Onions and Mustard' letta (testo della pagina): salsicce, cipolle, pomodori, senape in grani, pasta, brodo, piselli facoltativi, per 4. La fonte iniziale The Guardian (2001) risponde 403.",
+  "substitutions": [
+   "Senape di Digione al posto di quella in grani; brodo vegetale al posto di quello di pollo."
+  ],
+  "mistakes": [
+   "Lascia caramellare davvero le cipolle prima di versare il brodo.",
+   "Aggiungi il brodo rimasto solo se il sugo è troppo asciutto."
+  ],
+  "food_safety": [
+   "Cuoci la salsiccia completamente (almeno 71 °C al cuore). Controlla gli allergeni del brodo."
+  ],
+  "equipment": [
+   "pentola",
+   "padella larga",
+   "coltello",
+   "tagliere",
+   "colapasta"
+  ],
+  "ingredients": [
+   {
+    "name": "rigatoni",
+    "qty": 450,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "note": "la fonte indica pasta senza formato",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "salsicce",
+    "qty": 450,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "cipolle",
+    "qty": 2,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": true,
+    "note": "grandi",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "pomodori",
+    "qty": 4,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "senape in grani",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "brodo di pollo o vegetale",
+    "qty": 275,
+    "unit": "ml",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "piselli surgelati",
+    "qty": null,
+    "unit": "qb",
+    "group": "condimento",
+    "optional": true,
+    "note": "la fonte ne indica una tazza da tè",
+    "essential": false,
+    "pantry": false
+   },
+   {
+    "name": "olio",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pepe nero",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Metti sul fuoco l'acqua per la pasta. Taglia ogni salsiccia in quattro pezzi, sbuccia le cipolle e tagliale ad anelli, trita grossolanamente i pomodori.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "Quando l'acqua bolle, salala bene e cuoci i rigatoni finché sono al dente.",
+    "minutes": 12,
+    "timer_min": 12,
+    "technique": "boil"
+   },
+   {
+    "text": "Intanto scalda l'olio in una padella larga a fuoco medio-alto e rosola le salsicce finché iniziano a colorire.",
+    "minutes": 5,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Aggiungi le cipolle e cuoci per circa 10 minuti, mescolando perché non attacchino, finché sono dorate e caramellate.",
+    "minutes": 10,
+    "timer_min": 10,
+    "technique": "saute"
+   },
+   {
+    "text": "Versa tre quarti del brodo, i pomodori e, se li usi, i piselli; porta a bollore e lascia addensare il sugo.",
+    "minutes": 5,
+    "timer_min": null,
+    "technique": "simmer"
+   },
+   {
+    "text": "Incorpora la senape, unisci i rigatoni scolati e, se il sugo è troppo asciutto, il brodo rimasto. Regola di sale e pepe e servi.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "prep_min": 10,
+  "cook_min": 22,
+  "total_min": 32,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://www.fwi.co.uk/farm-life/pasta-with-sausages-onions-and-mustard"
+ }
 }

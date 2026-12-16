@@ -1,6 +1,6 @@
 {
  "candidate_id": "B1-08",
- "status": "corrected_pending_review",
+ "status": "verified",
  "reviewed_at": "2026-12-16",
  "source_read": "jsonld",
  "source_url": "https://ricettedellanonna.net/pasta-patate-e-provola-alla-napoletana",
@@ -13,9 +13,9 @@
   "allergeni": "glutine, latte, sedano"
  },
  "findings": [
+  "Pomodoro: la fonte scrive «4 polpa di pomodoro (o 4 pomodorini datterino)»; la dose chiara è quella dei 4 datterini, con la polpa come alternativa.",
   "Aggiunti carota, sedano (facoltativo), pomodoro e prezzemolo presenti nella fonte; tolto il parmigiano (non nella fonte).",
   "Provola: la fonte non dice affumicata.",
-  "Dose del pomodoro ambigua nella fonte («4 polpa di pomodoro o 4 pomodorini»): resa come 4 pezzi, da verificare.",
   "Brodo 1 l (l→ml); tolta la dose assoluta dai passaggi.",
   "Totale 35 → 57 min: 30 minuti di cottura delle verdure prima della pasta."
  ],
@@ -119,11 +119,11 @@
     "pantry": false
    },
    {
-    "name": "pomodorini datterino o polpa di pomodoro",
+    "name": "pomodorini datterino",
     "qty": 4,
     "unit": "pz",
     "group": "condimento",
-    "note": "la fonte indica «4» per entrambe le opzioni",
+    "note": "o polpa di pomodoro, come indica la fonte",
     "essential": false,
     "optional": false,
     "pantry": false

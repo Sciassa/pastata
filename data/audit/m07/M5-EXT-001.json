@@ -1,54 +1,82 @@
 {
  "candidate_id": "M5-EXT-001",
- "status": "corrected_pending_review",
+ "status": "verified",
  "reviewed_at": "2026-12-16",
- "source_read": "page",
- "source_url": "https://www.turismoroma.it/it/pagina/il-sapore-della-tradizione-la-gricia",
- "source_servings": 2,
+ "source_read": "alt",
+ "source_url": "https://ricette.giallozafferano.it/Pasta-alla-gricia.html",
+ "source_servings": 4,
  "checks": {
-  "quantità": "la fonte elenca solo gli ingredienti, senza dosi: quantità dell'app mantenute come stima",
-  "porzioni": "non dichiarate: 2 stimate",
-  "tempi": "non dichiarati: acqua 10 + pasta 10 + mantecatura",
-  "passaggi": "metodo della fonte: guanciale rosolato durante la cottura, pecorino a freddo"
+  "quantità": "dalla fonte alternativa per 4: 320 g rigatoni, 250 g guanciale, 60 g Pecorino Romano DOP, sale e pepe q.b.",
+  "porzioni": "4, dichiarate dalla fonte alternativa",
+  "tempi": "fonte alternativa 10/20/30",
+  "passaggi": "metodo della fonte alternativa: guanciale rosolato 10 min e tolto, pasta finita in padella, pecorino fuori fuoco diluito con acqua di cottura",
+  "allergeni": "glutine, latte"
  },
  "findings": [
-  "Fonte leggibile ma senza dosi né porzioni: resta in riserva.",
-  "Pepe passato da 1 cucchiaino a q.b. (la fonte non dà dosi); aggiunto il sale della fonte.",
-  "Guanciale rosolato finché il grasso diventa trasparente, non croccante; pecorino a freddo come nella fonte."
+  "La fonte originale (Turismo Roma) elenca gli ingredienti senza dosi né porzioni («a sentimento»): non verificabile.",
+  "Fonte alternativa dello stesso piatto letta (GialloZafferano, Pasta alla gricia, 4 persone): dosi, metodo e tempi riscritti da quella.",
+  "Rigatoni come nella fonte alternativa (Turismo Roma cita spaghetti, rigatoni o mezze maniche); spaghetti tra le alternative.",
+  "Guanciale rosolato e tolto, fondo emulsionato con acqua di cottura, pecorino fuori dal fuoco e guanciale alla fine."
  ],
- "decision": "reserve",
- "reason": "la fonte (Turismo Roma) non indica dosi né porzioni («a sentimento»): quantità solo editoriali",
+ "decision": "publish",
+ "reason": "promossa M08: la fonte originale (Turismo Roma) dà dosi «a sentimento»; ricetta riscritta da fonte alternativa letta (GialloZafferano, Pasta alla gricia, 4 persone)",
  "patch": {
+  "title_it": "Rigatoni alla gricia",
+  "source_publication": "GialloZafferano",
+  "source_author": "GialloZafferano",
+  "pasta_shape": "rigatoni",
+  "pasta_alternatives": [
+   "spaghetti",
+   "mezze-maniche"
+  ],
+  "description_it": "La gricia romana: guanciale a listarelle rosolato e tolto dalla padella, rigatoni finiti nel suo fondo con l'acqua di cottura, Pecorino Romano a fuoco spento e pepe nero. Tre ingredienti, nessuna panna.",
+  "mistakes": [
+   "Pecorino nella padella sul fuoco: fa grumi, va aggiunto fuori dal fuoco e diluito con acqua di cottura",
+   "Guanciale lasciato nella padella mentre si manteca: perde croccantezza"
+  ],
+  "substitutions": [
+   "Spaghetti o mezze maniche al posto dei rigatoni",
+   "Pancetta tesa non affumicata se non trovi il guanciale (gusto diverso)"
+  ],
+  "adapted_append": "Revisione M08: dosi e metodo dalla ricetta GialloZafferano (4 persone), perché la fonte Turismo Roma non dà dosi.",
   "ingredients": [
    {
-    "name": "spaghetti",
-    "qty": 200,
+    "name": "rigatoni",
+    "qty": 320,
     "unit": "g",
     "group": "pasta",
     "essential": true,
-    "note": "dose editoriale; la fonte indica anche rigatoni o mezze maniche",
     "optional": false,
     "pantry": false
    },
    {
     "name": "guanciale",
-    "qty": 90,
+    "qty": 250,
     "unit": "g",
     "group": "condimento",
     "essential": true,
-    "note": "dose editoriale",
+    "note": "già pepato",
     "optional": false,
     "pantry": false
    },
    {
-    "name": "pecorino romano",
-    "qty": 55,
+    "name": "Pecorino Romano DOP",
+    "qty": 60,
     "unit": "g",
     "group": "condimento",
     "essential": true,
-    "note": "grattugiato; dose editoriale",
+    "note": "da grattugiare",
     "optional": false,
     "pantry": false
+   },
+   {
+    "name": "sale fino",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
    },
    {
     "name": "pepe nero",
@@ -58,49 +86,46 @@
     "pantry": true,
     "essential": false,
     "optional": false
-   },
-   {
-    "name": "sale",
-    "qty": null,
-    "unit": "qb",
-    "group": "dispensa",
-    "pantry": true,
-    "essential": false,
-    "optional": false
    }
   ],
-  "servings": 2,
+  "servings": 4,
   "steps": [
    {
-    "text": "Porta a bollore abbondante acqua, salala e cala gli spaghetti.",
-    "minutes": 10,
+    "text": "Taglia il guanciale a fette spesse mezzo centimetro, togli la cotenna e ricava delle listarelle. Metti sul fuoco una pentola d'acqua.",
+    "minutes": 5,
     "timer_min": null,
-    "technique": "boil"
+    "technique": "chop"
    },
    {
-    "text": "Mentre la pasta cuoce, taglia il guanciale a strisce non troppo spesse e rosolalo in padella finché il grasso diventa trasparente.",
-    "minutes": 8,
-    "timer_min": null,
+    "text": "Rosola il guanciale in una padella ben calda a fiamma medio-alta per circa 10 minuti, mescolando spesso perché non bruci; quando è appena dorato toglilo e tienilo da parte, lasciando il fondo nella padella.",
+    "minutes": 10,
+    "timer_min": 10,
     "technique": "crisp"
    },
    {
-    "text": "Scola la pasta ancora al dente e mantecala in padella con il guanciale e un po' d'acqua di cottura fino a renderla cremosa.",
-    "minutes": 2,
+    "text": "Quando l'acqua bolle salala con il sale fino e cuoci i rigatoni 2-3 minuti in meno del tempo indicato sulla confezione. Intanto grattugia finemente il Pecorino Romano.",
+    "minutes": 9,
+    "timer_min": 9,
+    "technique": "boil"
+   },
+   {
+    "text": "Versa un mestolo d'acqua di cottura nella padella con il fondo ancora caldo e ruotala per emulsionare; scola i rigatoni nella padella e finisci la cottura saltandoli spesso, finché l'amido e il grasso formano una cremina.",
+    "minutes": 3,
     "timer_min": null,
     "technique": "toss"
    },
    {
-    "text": "Fuori dal fuoco aggiungi il pecorino, perché non faccia grumi, e una spolverata di pepe; servi.",
-    "minutes": 1,
+    "text": "Togli dal fuoco, aggiungi il pecorino a pioggia e diluisci subito con poca acqua di cottura calda, mescolando rapidamente; unisci il guanciale, mescola e servi con pepe nero macinato.",
+    "minutes": 2,
     "timer_min": null,
     "technique": "emulsify"
    }
   ],
-  "prep_min": 5,
-  "cook_min": 15,
-  "total_min": 25,
+  "prep_min": 10,
+  "cook_min": 20,
+  "total_min": 30,
   "source_verification": "fetched",
   "source_verified_at": "2026-12-16",
-  "source_url": "https://www.turismoroma.it/it/pagina/il-sapore-della-tradizione-la-gricia"
+  "source_url": "https://ricette.giallozafferano.it/Pasta-alla-gricia.html"
  }
 }

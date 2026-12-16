@@ -1,0 +1,190 @@
+{
+ "candidate_id": "M5-EXT-084",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "alt",
+ "source_url": "https://lospicchiodaglio.it/ricetta/pasta-crema-gorgonzola-peperoni/",
+ "source_servings": 2,
+ "checks": {
+  "quantità": "trascritte dalla fonte alternativa per 2",
+  "tempi": "fonte 45 min totali: coerente",
+  "passaggi": "peperoni stufati nel brodo e frullati, gorgonzola sciolto col latte, come nella fonte",
+  "allergeni": "glutine, latte"
+ },
+ "findings": [
+  "Fonte originaria (Pomì, 4 porzioni) letta: i peperoni, ingrediente principale, non hanno dose. Usata come fonte alternativa la ricetta di Barbara Farinelli (Le ricette dello spicchio d'aglio): pasta alla crema di gorgonzola e peperoni per 2.",
+  "La fonte alternativa non usa passata di pomodoro (presente nell'app e nella ricetta Pomì): rimossa; i peperoni cuociono nel brodo vegetale.",
+  "Dosi app (190 g di penne, 300 g di peperoni) non della fonte: sostituite."
+ ],
+ "decision": "publish",
+ "reason": "Promossa M08: la fonte originaria (Pomì) non dosa i peperoni; fonte alternativa letta (Le ricette dello spicchio d'aglio, 2 persone), stesso piatto.",
+ "patch": {
+  "description_it": "Peperoni giallo e rosso stufati nel brodo con cipolla di Tropea e basilico, frullati e legati al gorgonzola dolce sciolto col latte.",
+  "source_publication": "Le ricette dello spicchio d'aglio",
+  "source_author": "Barbara Farinelli",
+  "source_evidence": "Ricetta letta (JSON-LD): pasta alla crema di gorgonzola e peperoni per 2, con 70 g di peperone giallo e 70 g di rosso, 60 g di cipolla di Tropea, 250 ml di brodo, 60 g di gorgonzola dolce, 160 g di pasta. La fonte iniziale Pomì non dosava i peperoni.",
+  "equipment": [
+   "padella con coperchio",
+   "frullatore a immersione",
+   "pentola",
+   "colapasta"
+  ],
+  "ingredients": [
+   {
+    "name": "penne",
+    "qty": 160,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "note": "la fonte indica pasta generica",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "peperone giallo",
+    "qty": 70,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "note": "peso netto",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "peperone rosso",
+    "qty": 70,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "note": "peso netto",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "cipolla rossa di Tropea",
+    "qty": 60,
+    "unit": "g",
+    "group": "condimento",
+    "note": "peso netto",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "brodo vegetale",
+    "qty": 250,
+    "unit": "ml",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "basilico",
+    "qty": 10,
+    "unit": "foglia",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pepe nero",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "gorgonzola dolce",
+    "qty": 60,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "latte",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   }
+  ],
+  "servings": 2,
+  "steps": [
+   {
+    "text": "Lava il peperone giallo e il peperone rosso, elimina torsolo, semi e nervature bianche e tagliali a quadrotti di un paio di centimetri; tienine da parte qualche pezzetto da tagliare a cubetti per decorare. Pulisci la cipolla rossa e tagliala a pezzetti. Scalda il brodo vegetale.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "Metti l'olio in una padella con i peperoni, la cipolla e le foglie di basilico lavate e falli sfrigolare un paio di minuti a fiamma vivace.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Aggiungi un pizzico di sale, una macinata di pepe nero e mezzo mestolo di brodo caldo; copri e cuoci 10 minuti a fiamma media, mescolando ogni tanto.",
+    "minutes": 10,
+    "timer_min": 10,
+    "technique": "simmer"
+   },
+   {
+    "text": "Scopri e cuoci altri 5 minuti, con poco brodo se il fondo asciuga troppo: a fine cottura deve essere asciutto. Frulla tutto.",
+    "minutes": 6,
+    "timer_min": 5,
+    "technique": "blend"
+   },
+   {
+    "text": "Nella stessa padella sciogli a fiamma molto bassa il gorgonzola dolce a cubetti con il latte; unisci la crema di peperoni, amalgama, spegni e copri.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "mix"
+   },
+   {
+    "text": "Lessa le penne in abbondante acqua salata, scolale senza scuoterle troppo e condiscile nella padella a fuoco acceso, mescolando bene.",
+    "minutes": 11,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "Servi con la dadolata di peperoni tenuta da parte.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "prep_min": 10,
+  "cook_min": 35,
+  "total_min": 45,
+  "active_min": 30,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://lospicchiodaglio.it/ricetta/pasta-crema-gorgonzola-peperoni/"
+ }
+}

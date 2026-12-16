@@ -1,6 +1,6 @@
 {
  "candidate_id": "B5-16",
- "status": "corrected_pending_review",
+ "status": "needs_review",
  "reviewed_at": "2026-12-16",
  "source_read": "jsonld",
  "source_url": "https://sunglowkitchen.com/vegetarian-rasta-pasta",
@@ -17,7 +17,8 @@
   "Formaggio vegano non facoltativo; dose '½' ambigua nella fonte, letta come ½ cup: da rivedere.",
   "Aggiunto succo di lime facoltativo; peperoni rosolati e tolti come nella fonte."
  ],
- "decision": "publish",
+ "decision": "reserve",
+ "reason": "La fonte indica «½ shredded cheese» senza unità: leggerla come 1/2 cup sarebbe un'interpretazione, non una conversione C1–C4. Promuovibile se si accetta quella lettura (1/2 cup = 56,5 g, King Arthur).",
  "patch": {
   "ingredients": [
    {

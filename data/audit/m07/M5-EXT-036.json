@@ -1,24 +1,36 @@
 {
  "candidate_id": "M5-EXT-036",
- "status": "corrected_pending_review",
+ "status": "verified",
  "reviewed_at": "2026-12-16",
  "source_read": "page",
  "source_url": "https://perudelights.com/meatlessmondays-pasta-with-huancaina-sauce/",
  "source_servings": 4,
  "checks": {
-  "quantità": "fonte per 4: 1 lb = 453,6 g di pasta; cup di liquidi a 240 ml; queso fresco 1 cup → 150 g stimati",
+  "quantità": "fonte per 4: 1 lb di pasta (453,6 g), 6 ají amarillo, liquidi a 240 ml per cup; queso fresco 122 g con C1",
   "tempi": "fonte 30/20/50",
+  "passaggi": "metodo della fonte: soffritto di cipolla, aglio e ají, frullato con latte evaporato, formaggio e cracker, salsa scaldata con il latte",
   "allergeni": "glutine, latte"
  },
  "findings": [
-  "Fonte letta (Peru Delights, 4 persone): salsa con ají amarillo, latte evaporato, queso fresco, cracker e latte.",
-  "L'app usava peperone giallo e peperoncino al posto dell'ají amarillo, primo sale e dosi per 2 non della fonte.",
-  "Queso fresco a cup: grammi stimati.",
-  "Nel procedimento il latte evaporato va nel frullatore e il latte intero si aggiunge scaldando la salsa: passaggi app da riscrivere."
+  "Fonte letta (Peru Delights, 4 persone): salsa con ají amarillo, latte evaporato, queso fresco, cracker; latte aggiunto quando si scalda la salsa.",
+  "L'app usava peperone giallo e peperoncino al posto dell'ají amarillo, primo sale e dosi per 2 non della fonte: lista e passaggi rifatti dalla fonte.",
+  "Conversioni: 1 lb = 453,6 g; liquidi a 240 ml per cup (olio 80 ml, latte evaporato 120 ml, latte 360 ml).",
+  "Conversione documentata: queso fresco 1 cup = 122 g (non in tabella King Arthur; USDA FoodData Central 172223, Cheese, fresh, queso fresco: 1 cup crumbled = 122 g)."
  ],
- "decision": "reserve",
- "reason": "L'app sostituisce l'ají amarillo con peperone giallo (identità del piatto cambiata) e la fonte misura a cup il formaggio fresco: servono stime in grammi; resta in riserva.",
+ "decision": "publish",
+ "reason": "promossa M08: fonte letta (Peru Delights, 4 porzioni), conversione C1 documentata per il queso fresco, passaggi riscritti dalla fonte",
  "patch": {
+  "title_it": "Penne alla huancaína",
+  "description_it": "La salsa huancaína peruviana sulla pasta: ají amarillo soffritto con cipolla rossa e aglio, frullato con latte evaporato, queso fresco e cracker, poi scaldato con il latte. Si serve con parmigiano e prezzemolo.",
+  "mistakes": [
+   "Frullare le verdure ancora bollenti: lasciale intiepidire",
+   "Salsa troppo densa: allungala con il latte mentre la scaldi"
+  ],
+  "substitutions": [
+   "Pasta di ají amarillo al posto degli ají freschi, come indica la fonte",
+   "Feta poco salata al posto del queso fresco, con un gusto più deciso"
+  ],
+  "complexity_why": "Soffritto, salsa frullata e scaldata con il latte, pasta in parallelo: passaggi semplici.",
   "ingredients": [
    {
     "name": "penne",
@@ -26,6 +38,7 @@
     "unit": "g",
     "group": "pasta",
     "essential": true,
+    "note": "1 lb; va bene un altro formato",
     "optional": false,
     "pantry": false
    },
@@ -35,7 +48,7 @@
     "unit": "pz",
     "group": "condimento",
     "essential": true,
-    "note": "oppure 120 ml di pasta di ají amarillo",
+    "note": "oppure mezza cup (120 ml) di pasta di ají amarillo",
     "optional": false,
     "pantry": false
    },
@@ -45,6 +58,7 @@
     "unit": "ml",
     "group": "dispensa",
     "pantry": true,
+    "note": "1/3 di cup",
     "essential": false,
     "optional": false
    },
@@ -71,17 +85,18 @@
     "qty": 120,
     "unit": "ml",
     "group": "condimento",
-    "essential": false,
+    "essential": true,
+    "note": "mezza cup",
     "optional": false,
     "pantry": false
    },
    {
-    "name": "queso fresco (formaggio fresco)",
-    "qty": 150,
+    "name": "queso fresco",
+    "qty": 122,
     "unit": "g",
     "group": "condimento",
     "essential": true,
-    "note": "1 cup a cubetti, equivalenza stimata",
+    "note": "formaggio fresco bianco a cubetti; 1 cup",
     "optional": false,
     "pantry": false
    },
@@ -90,6 +105,7 @@
     "qty": 4,
     "unit": "pz",
     "group": "condimento",
+    "note": "tipo soda cracker",
     "essential": false,
     "optional": false,
     "pantry": false
@@ -99,6 +115,7 @@
     "qty": 360,
     "unit": "ml",
     "group": "condimento",
+    "note": "1 cup e mezza, per scaldare la salsa",
     "essential": false,
     "optional": false,
     "pantry": false
@@ -117,6 +134,7 @@
     "qty": null,
     "unit": "qb",
     "group": "guarnizione",
+    "note": "foglie",
     "essential": false,
     "optional": false,
     "pantry": false
@@ -132,6 +150,44 @@
    }
   ],
   "servings": 4,
+  "steps": [
+   {
+    "text": "Metti a bollire l'acqua salata. Taglia a metà gli ají amarillo, togli semi e venature e tritali (puoi sbollentarli prima per pelarli più facilmente); trita la cipolla rossa e l'aglio.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "Scalda l'olio di semi in padella a fuoco medio e cuoci cipolla e aglio per circa 4 minuti mescolando; aggiungi gli ají e cuoci altri 3 minuti. Spegni e lascia intiepidire.",
+    "minutes": 9,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Trasferisci le verdure nel frullatore con il latte evaporato, il queso fresco, i cracker salati e un pizzico di sale e frulla fino a una crema molto liscia, aggiungendo un po' di latte se serve.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "blend"
+   },
+   {
+    "text": "Cuoci le penne nell'acqua bollente salata.",
+    "minutes": 11,
+    "timer_min": 11,
+    "technique": "boil"
+   },
+   {
+    "text": "Intanto versa la salsa huancaína in una padella e scaldala a fuoco medio aggiungendo il latte.",
+    "minutes": 4,
+    "timer_min": null,
+    "technique": "simmer"
+   },
+   {
+    "text": "Scola la pasta e mescolala alla salsa; servi con il parmigiano grattugiato e le foglie di prezzemolo.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
   "prep_min": 30,
   "cook_min": 20,
   "total_min": 50,

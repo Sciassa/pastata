@@ -1,13 +1,13 @@
 {
  "candidate_id": "M5-EXT-023",
- "status": "corrected_pending_review",
+ "status": "verified",
  "reviewed_at": "2026-12-16",
  "source_read": "page",
  "source_url": "https://www.pastafrescamorena.it/ricette/le-vostre-ricette/scheda-ricetta/spaghetti-con-fave-e-pecorino",
  "source_servings": 3,
  "checks": {
   "quantità": "dalla fonte: 250 g spaghetti, 150 g fave fresche sgranate, 1 spicchio, 80 g pecorino fresco",
-  "porzioni": "campo vuoto nella fonte: 3 stimate",
+  "porzioni": "campo vuoto nella fonte: 3 con C2 (250 g / 100 g, arrotondato)",
   "tempi": "fonte 20 min di preparazione; con acqua e pasta 25",
   "passaggi": "metodo della fonte: fave sbollentate e pelate, ripassate con aglio, pecorino al servizio",
   "allergeni": "glutine, latte"
@@ -15,11 +15,20 @@
  "findings": [
   "Fave fresche e pecorino fresco come nella fonte (prima surgelate e pecorino romano).",
   "Pecorino spolverato sul piatto, non mantecato.",
-  "Porzioni non dichiarate: 3 stimate; resta in riserva."
+  "Conversione documentata: la fonte non dichiara le porzioni; 250 g di pasta secca / 100 g = 3 porzioni (C2) (2,5 arrotondato per eccesso); il campo «Persone» della fonte è vuoto."
  ],
- "decision": "reserve",
- "reason": "la fonte lascia vuoto il numero di persone: 3 stimate (250 g di spaghetti)",
+ "decision": "publish",
+ "reason": "promossa M08: fonte letta (Pasta Fresca Morena), porzioni con conversione C2 (250 g di spaghetti = 3)",
  "patch": {
+  "description_it": "Fave fresche sbollentate e pelate, ripassate in padella con aglio e olio e saltate con gli spaghetti; sopra, una spolverata generosa di pecorino fresco.",
+  "mistakes": [
+   "Lasciare la pellicina alle fave: resta coriacea",
+   "Mantecare il pecorino in padella bollente: va spolverato sul piatto"
+  ],
+  "substitutions": [
+   "Fave surgelate fuori stagione",
+   "Pecorino romano per un gusto più sapido"
+  ],
   "ingredients": [
    {
     "name": "spaghetti",

@@ -5,16 +5,13 @@
  "source_read": "jsonld",
  "source_url": "https://gusto.giornaledibrescia.it/recipes/2535/pasta-mela-e-salsiccia",
  "source_servings": null,
- "checks": {
-  "quantità": "fonte per 4: 320 g di pasta, 30 g di parmigiano, 10 g di burro acidulato, 1 mela, 1 salsiccia; il resto senza dose"
- },
+ "checks": {},
  "findings": [
-  "Fonte letta: polpettine di salsiccia sfumate al vino rosso, crema di mela e patata con curcuma frullata, pasta mantecata con burro acidulato, parmigiano e brodo.",
-  "La patata non è nella lista ingredienti della fonte; dosi app (150 g di patata, 150 g di salsiccia per 2) non ricavabili.",
-  "Burro acidulato nella fonte, burro normale nell'app."
+  "Fonte riletta: per 4 persone 320 g di pasta, 30 g di parmigiano, 10 g di burro acidulato; il resto senza dosi e la patata manca dall'elenco.",
+  "Non rimediabile con C1–C4: ingredienti principali senza dose."
  ],
  "decision": "reserve",
- "reason": "Fonte (Giornale di Brescia) con dosi incomplete: patata citata solo nel procedimento senza dose, '1 salsiccia' e '1 mela' per 4 persone, brodo, curcuma e zucchero senza quantità; non trascrivibile senza stime.",
+ "reason": "Riserva: la fonte (Giornale di Brescia) non dosa gli ingredienti principali (1 salsiccia e 1 mela per 4, patata solo nel procedimento, brodo, curcuma e zucchero senza quantità): dosi a sentimento.",
  "patch": {
   "source_verification": "fetched",
   "source_verified_at": "2026-12-16",

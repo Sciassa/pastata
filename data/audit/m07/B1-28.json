@@ -1,6 +1,6 @@
 {
  "candidate_id": "B1-28",
- "status": "corrected_pending_review",
+ "status": "needs_review",
  "reviewed_at": "2026-12-16",
  "source_read": "jsonld",
  "source_url": "https://blog.giallozafferano.it/renatabriano/ricetta-spaghetti-alla-poverella",
@@ -19,7 +19,8 @@
   "Aglio presente nella fonte (non aggiunta editoriale); peperoncino facoltativo aggiunto.",
   "Pangrattato tutto alla fine, come nella fonte; tolte le dosi nei passaggi."
  ],
- "decision": "publish",
+ "decision": "reserve",
+ "reason": "La fonte dichiara 1 porzione per 320 g di spaghetti: resa incoerente, non correggibile con C2 (le porzioni dichiarate prevalgono) né con C4; il peperoncino era un'aggiunta editoriale.",
  "patch": {
   "description_it": "Acciughe sciolte nell'olio con aglio e peperoncino, noci tritate grossolanamente e, alla fine, pangrattato tostato a parte che resta croccante: il «formaggio dei poveri» al posto del formaggio.",
   "mistakes": [

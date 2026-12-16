@@ -1,23 +1,28 @@
 {
  "candidate_id": "M5-EXT-066",
- "status": "corrected_pending_review",
+ "status": "verified",
  "reviewed_at": "2026-12-16",
  "source_read": "page",
  "source_url": "https://www.ricetteintv.com/e-sempre-mezzogiorno-fusilli-pomodorini-e-stracciatella-di-antonio-paolino/",
- "source_servings": 4,
+ "source_servings": 3,
  "checks": {
   "quantità": "trascritte dalla fonte",
-  "porzioni": "non dichiarate: 4 stimate",
-  "allergeni": "glutine, latte, frutta a guscio"
+  "porzioni": "non dichiarate: 3 con C2 (320 g / 100 g)",
+  "allergeni": "glutine, latte, frutta a guscio",
+  "tempi": "non dichiarati: acqua 10 + sbollentatura 2 + pasta in parallelo al sugo + salto: 30",
+  "passaggi": "metodo della fonte: datterini sbollentati, rosolati con cipollotto e mandorle, due terzi frullati con basilico, stracciatella in parte mantecata e in parte sopra"
  },
  "findings": [
-  "Porzioni non dichiarate: 4 stimate da 320 g di fusilli.",
+  "Conversione documentata: la fonte non dichiara le porzioni; 320 g di pasta secca / 100 g = 3 porzioni (C2) (3,2 arrotondato).",
   "Dosi per 2 dell'app sostituite con quelle della fonte (200 + 200 g di datterini, 50 g di mandorle intere, 200 g di stracciatella, 30 + 30 g di formaggi).",
-  "Nella fonte i pomodorini si sbollentano 2 minuti prima di andare in padella: passaggio mancante nell'app."
+  "Pomodorini sbollentati 2 minuti prima della padella e mandorle intere frullate con due terzi del sugo, come nella fonte: passaggi riscritti."
  ],
- "decision": "reserve",
- "reason": "La trascrizione della ricetta TV non dichiara le porzioni: 4 stimate da 320 g di fusilli; le candidate nuove con stime restano in riserva.",
+ "decision": "publish",
+ "reason": "promossa M08: fonte letta (RicetteInTv, È sempre mezzogiorno), porzioni con C2 (320 g di fusilli = 3), passaggi riscritti dalla fonte",
  "patch": {
+  "description_it": "Datterini rossi e gialli sbollentati e cotti con cipollotto e mandorle, in parte frullati in una crema con il basilico; fusilli mantecati con stracciatella, pecorino e parmigiano. Ricetta di Antonio Paolino a È sempre mezzogiorno.",
+  "food_safety": [],
+  "complexity_why": "Pomodorini sbollentati, sugo in parte frullato e mantecatura a fuoco spento.",
   "ingredients": [
    {
     "name": "fusilli",
@@ -61,6 +66,7 @@
     "unit": "g",
     "group": "condimento",
     "essential": true,
+    "note": "intere",
     "optional": false,
     "pantry": false
    },
@@ -128,10 +134,42 @@
     "optional": false
    }
   ],
-  "servings": 4,
-  "prep_min": 10,
-  "cook_min": 18,
-  "total_min": 28,
+  "servings": 3,
+  "steps": [
+   {
+    "text": "Metti a bollire l'acqua salata. Taglia a metà i datterini rossi e gialli e affetta il cipollotto.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "Sbollenta i datterini nell'acqua salata per un paio di minuti e scolali con una schiumarola.",
+    "minutes": 2,
+    "timer_min": 2,
+    "technique": "boil"
+   },
+   {
+    "text": "In padella scalda un generoso filo d'olio e rosola il cipollotto con le mandorle pelate intere; unisci i pomodorini sbollentati, sale e pepe e cuoci qualche minuto. Intanto cuoci i fusilli nella stessa acqua.",
+    "minutes": 6,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Frulla due terzi del condimento (pomodorini e mandorle) con il basilico fresco e un filo d'olio e riunisci la crema ai pomodorini interi in padella.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "blend"
+   },
+   {
+    "text": "Scola i fusilli e saltali nel sugo; manteca con parte della stracciatella, il pecorino grattugiato e il parmigiano grattugiato. Servi con la stracciatella rimasta e altro basilico.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "prep_min": 8,
+  "cook_min": 22,
+  "total_min": 30,
   "source_verification": "fetched",
   "source_verified_at": "2026-12-16",
   "source_url": "https://www.ricetteintv.com/e-sempre-mezzogiorno-fusilli-pomodorini-e-stracciatella-di-antonio-paolino/"

@@ -1,13 +1,13 @@
 {
  "candidate_id": "M5-EXT-002",
- "status": "corrected_pending_review",
+ "status": "verified",
  "reviewed_at": "2026-12-16",
  "source_read": "page",
  "source_url": "https://www.lacucinaitaliana.it/tutorial/i-consigli/come-fare-pasta-arrabbiata-ricetta/",
  "source_servings": 3,
  "checks": {
   "quantità": "dalla fonte: 4 pomodori San Marzano, 300 g penne rigate, 1 peperoncino, 1 spicchio; olio, pecorino, prezzemolo q.b.",
-  "porzioni": "non dichiarate: 3 stimate",
+  "porzioni": "non dichiarate: 3 con C2 (300 g / 100 g)",
   "tempi": "non dichiarati: acqua 10 + pasta 11 con il sugo in parallelo",
   "passaggi": "metodo della fonte: pomodori freschi a cubetti, aglio tolto, pecorino e prezzemolo al servizio",
   "allergeni": "glutine, latte"
@@ -15,11 +15,16 @@
  "findings": [
   "Pomodori freschi San Marzano come nella fonte, non pelati.",
   "Pecorino non facoltativo nella fonte.",
-  "Porzioni non dichiarate: 3 stimate; resta in riserva."
+  "Conversione documentata: la fonte non dichiara le porzioni; 300 g di penne / 100 g = 3 porzioni (C2)."
  ],
- "decision": "reserve",
- "reason": "la fonte non dichiara le porzioni: 3 stimate (300 g di penne)",
+ "decision": "publish",
+ "reason": "promossa M08: fonte letta (La Cucina Italiana), porzioni con conversione C2 (300 g di penne = 3)",
  "patch": {
+  "description_it": "L'arrabbiata con pomodori San Marzano freschi a cubetti, aglio tolto dopo il soffritto e peperoncino senza semi; abbondante pecorino e prezzemolo al momento di servire.",
+  "substitutions": [
+   "Peperoncino secco al posto di quello fresco",
+   "Pelati San Marzano fuori stagione"
+  ],
   "ingredients": [
    {
     "name": "penne rigate",

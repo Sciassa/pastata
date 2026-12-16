@@ -1,18 +1,210 @@
 {
  "candidate_id": "M5-EXT-043",
- "status": "needs_review",
+ "status": "verified",
  "reviewed_at": "2026-12-16",
- "source_read": "none",
- "source_url": "https://www.coop.co.uk/recipes/goat-cheese-and-walnut-pasta",
- "source_servings": null,
+ "source_read": "alt",
+ "source_url": "https://recipes.lidl.ie/recipes/penne-pasta-with-red-onions-and-goat-s-cheese",
+ "source_servings": 4,
  "checks": {
-  "quantità": "non verificabili"
+  "quantità": "trascritte dalla fonte alternativa (Lidl) per 4; olio sommato dalle due righe dell'elenco",
+  "tempi": "fonte 30 min; acqua e taglio 10, cipolle 10, caramello e riduzione 4, finitura 3; pasta in parallelo",
+  "passaggi": "cipolle rosolate e caramellate, sfumate con balsamico e vino, caprino sciolto con acqua di cottura, noci tostate",
+  "sicurezza": "nessun punto critico",
+  "allergeni": "glutine, latte, frutta a guscio (noci), solfiti (vino, aceto balsamico)"
  },
  "findings": [
-  "Pagina in cache = 'Pardon Our Interruption', nessun testo della ricetta.",
-  "Nessuna fonte alternativa nel digest; ricerca web non disponibile in questa sessione."
+  "Fonte originale Co-op non leggibile (blocco anti-bot): usata 'Penne Pasta with Red Onions and Goat's Cheese' di Lidl Irlanda, stesso piatto (penne, cipolle rosse al balsamico, caprino, noci).",
+  "Scheda riscritta sulla fonte per 4: vino rosso e zucchero di canna al posto di miele e timo, erba cipollina per finire.",
+  "Conversione documentata: C4, l'olio d'oliva compare due volte in elenco (3 + 3 cucchiai) e il procedimento lo usa una volta sola: vale l'elenco, 6 cucchiai.",
+  "Tempo totale 30 min, come la fonte."
  ],
- "decision": "reserve",
- "reason": "Fonte (Co-op UK) non leggibile: la pagina restituisce un blocco anti-bot e non c'è fonte alternativa; dosi e metodo non confrontabili.",
- "patch": {}
+ "decision": "publish",
+ "reason": "promossa M08: fonte originale Co-op bloccata (anti-bot); letta fonte alternativa dello stesso piatto (Lidl Irlanda) con dosi metriche per 4",
+ "patch": {
+  "title_it": "Penne con caprino, cipolle rosse al balsamico e noci",
+  "title_original": "Penne Pasta with Red Onions and Goat's Cheese",
+  "description_it": "Cipolle rosse caramellate con zucchero, aceto balsamico e vino rosso, caprino sciolto con l'acqua di cottura, noci tostate ed erba cipollina.",
+  "source_publication": "Lidl Irlanda",
+  "source_author": "Lidl",
+  "source_evidence": "Ricetta Lidl Irlanda 'Penne Pasta with Red Onions and Goat's Cheese' letta (JSON-LD): 400 g di penne, 500 g di cipolle rosse, balsamico, 125 ml di vino rosso, 150 g di caprino, 40 g di noci, per 4. La fonte iniziale Co-op mostra solo un blocco anti-bot.",
+  "substitutions": [
+   "Robiola al posto del caprino; mandorle al posto delle noci."
+  ],
+  "mistakes": [
+   "Non far bruciare zucchero e balsamico: bastano un minuto e una breve riduzione.",
+   "Sciogli il caprino con l'acqua di cottura, a fuoco basso."
+  ],
+  "equipment": [
+   "pentola",
+   "padella",
+   "padellino",
+   "coltello",
+   "tagliere",
+   "colapasta"
+  ],
+  "allergens": [
+   "glutine",
+   "latte",
+   "frutta-a-guscio",
+   "solfiti"
+  ],
+  "ingredients": [
+   {
+    "name": "penne",
+    "qty": 400,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "cipolle rosse",
+    "qty": 500,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio d'oliva",
+    "qty": 6,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "in elenco due volte da 3 cucchiai",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "sale",
+    "qty": 1,
+    "unit": "pizzico",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pepe",
+    "qty": 1,
+    "unit": "pizzico",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "zucchero di canna",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "aceto balsamico",
+    "qty": 3,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "vino rosso",
+    "qty": 125,
+    "unit": "ml",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "caprino",
+    "qty": 150,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "note": "formaggio di capra morbido",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "noci",
+    "qty": 40,
+    "unit": "g",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "erba cipollina",
+    "qty": 1,
+    "unit": "ciuffo",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sale grosso",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "per l'acqua",
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Metti sul fuoco l'acqua per la pasta. Sbuccia le cipolle e tagliale a dadini; lava e trita fine l'erba cipollina; trita le noci.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "Scalda l'olio in una padella e fai rosolare le cipolle con il sale e il pepe finché sono morbide. Intanto sala l'acqua con il sale grosso e cuoci le penne.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Spolvera le cipolle con lo zucchero e lasciale caramellare per 1 minuto; aggiungi l'aceto balsamico e il vino rosso e lascia sobbollire per 3 minuti.",
+    "minutes": 4,
+    "timer_min": null,
+    "technique": "simmer"
+   },
+   {
+    "text": "Tosta le noci a secco in un padellino.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toast"
+   },
+   {
+    "text": "Allunga il sugo con un po' d'acqua di cottura e incorpora il caprino; aggiungi le penne scolate e mescola.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "Completa con le noci tostate e l'erba cipollina.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "prep_min": 10,
+  "cook_min": 20,
+  "total_min": 30,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://recipes.lidl.ie/recipes/penne-pasta-with-red-onions-and-goat-s-cheese"
+ }
 }

@@ -66,8 +66,8 @@ Seppia (con Pietro accanto) crea i servizi con i propri account seguendo `DEPLOY
 
 1. Seppia crea un progetto Free ed esegue tutte le migrazioni di `supabase/migrations/`, in ordine (`DEPLOYMENT_GUIDE.md` §1).
 2. Nel nuovo progetto: invito owner per Seppia (§4 della guida).
-3. Nel vecchio progetto: *Pannello → Scarica backup*; foto scaricate da *Storage → diary-photos*.
-4. Nel nuovo: *Pannello → Ripristina* (ricette e impostazioni; il file contiene anche diario, proposte e decisioni, che però il pannello non reimporta). Il diario si ricrea dall'app oppure da un `pg_dump` del vecchio database. La foto #001 si ricarica con lo script.
+3. Nel vecchio progetto: *Pannello → Scarica backup*, un `pg_dump` del database e le foto con `npm run backup:photos -- export private/…` (`DEPLOYMENT_GUIDE.md` §7).
+4. Nel nuovo: *Pannello → Ripristina* (ricette e impostazioni; il file contiene anche diario, proposte e decisioni, che però il pannello non reimporta). Il diario si ricrea da un `pg_dump` del vecchio database (oppure dall'app); poi le foto con `npm run backup:photos -- restore private/…`.
 5. In Cloudflare si aggiornano `VITE_SUPABASE_URL` e `VITE_SUPABASE_PUBLISHABLE_KEY`, poi *Retry deployment*.
 6. In Google Cloud il redirect URI diventa quello del nuovo progetto.
 
@@ -84,7 +84,7 @@ Seppia (con Pietro accanto) crea i servizi con i propri account seguendo `DEPLOY
 ## 4. Manutenzione minima
 
 - **Se il diario dice "non raggiungibile"**: il database gratuito va in pausa dopo una settimana senza uso. Vai su supabase.com → progetto → *Restore project* e aspetta qualche minuto. Le ricette funzionano comunque.
-- **Backup**: una volta ogni tanto, dal pannello.
+- **Backup**: una volta ogni tanto, dal pannello (dati) e con `npm run backup:photos -- export` (foto), conservati fuori dal repository.
 - **Aggiornamenti**: non servono per continuare a usare il sito. Il catalogo è dentro il sito e funziona anche offline. Le ricette nuove arrivano solo se Seppia le approva (Pannello → Candidate).
 - **Costi**: tutto gratuito tranne il rinnovo annuale del dominio. Nessun servizio passa da solo a un piano a pagamento (`COSTS.md`).
 

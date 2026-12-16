@@ -27,7 +27,7 @@ richiede i passaggi qui sotto. Ogni voce dice se è **chiusa** (con la prova), *
 
 ## C. Configurazione (DEPLOYMENT_GUIDE.md)
 
-- [ ] Eseguire **tutte e cinque** le migrazioni, nell'ordine (§1).
+- [ ] Eseguire **tutte e sette** le migrazioni, nell'ordine (§1).
 - [ ] Supabase Auth: **provider Email disattivato** (solo Google), o almeno "Confirm email" acceso (§2).
 - [ ] Redirect URL solo verso gli indirizzi veri, niente `*` sul dominio.
 - [ ] Bucket `diary-photos` **Private**.
@@ -35,6 +35,9 @@ richiede i passaggi qui sotto. Ogni voce dice se è **chiusa** (con la prova), *
       sul progetto live (il build live verrebbe fatto come demo: `check-build` lo segnala).
 - [ ] Invito owner per l'email Google di Seppia dal SQL editor (§4).
 - [ ] Foto #001 nello storage privato con `npm run import:pastata-001` (§4). Mai nel repository né nella demo.
+- [ ] Primo backup delle foto con `npm run backup:photos -- export private/…` e `verify` (§7), copia fuori dal repository.
+- [ ] Variabili del repository GitHub `SUPABASE_URL` e `SUPABASE_ANON_KEY` (chiave publishable) per il workflow mensile; nessuna `service_role` nei workflow.
+- [ ] Aprire il pannello una volta da owner: sincronizza `catalog_limits` con il numero di ricette statiche (serve al tetto di 215).
 
 ## D. Prima di pubblicare
 

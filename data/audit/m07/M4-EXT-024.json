@@ -1,19 +1,237 @@
 {
  "candidate_id": "M4-EXT-024",
- "status": "needs_review",
+ "status": "verified",
  "reviewed_at": "2026-12-16",
- "source_read": "none",
+ "source_read": "jsonld",
  "source_url": "https://www.foodiebaker.com/chinese-tomato-egg-noodle-soup/",
- "source_servings": null,
+ "source_servings": 2,
  "checks": {
-  "quantità": "non verificabili",
-  "tempi": "non verificabili"
+  "quantità": "trascritte dalla fonte (JSON-LD); porzioni: il procedimento divide in 2 ciotole (coerente con 150 g di pasta)",
+  "tempi": "fonte 5/25/30; soffritto 2, pomodori 5, brodo 15 (noodles in parallelo), ritorno a bollore e uova 3, impiattamento 2: totale 32",
+  "passaggi": "base di pomodoro, brodo, noodles lessati a parte e sciacquati, uova a filo nel brodo bollente",
+  "sicurezza": "uova versate nella zuppa a bollore vivace, cotte completamente",
+  "allergeni": "glutine, uova, soia, sedano (possibile nel brodo), sesamo (olio facoltativo)"
  },
  "findings": [
-  "Fonte non letta e nessuna fonte alternativa indicata.",
-  "Già in origine basata su estratti indicizzati, senza apertura integrale della pagina."
+  "Fonte ora leggibile (era irraggiungibile in M07): ricetta per 2, porzioni ricavate dal procedimento ('dividi tra 2 ciotole').",
+  "Pasta: la fonte usa noodles secchi (all'uovo o ramen); la scheda usava spaghetti sottili, ora tra le alternative.",
+  "Dosi per 2 riscritte da quelle della fonte: 150 g di noodles, 750 ml di brodo vegetale (non di pollo), 2 pomodori grandi; aggiunte carota, lattuga e olio di sesamo facoltativi; tolto il pepe, assente.",
+  "Il brodo non va scaldato a parte: si versa sulla base di pomodoro e sobbolle 15 min.",
+  "Tempo totale 30 → 32 min, contando il ritorno a bollore e le uova."
  ],
- "decision": "reserve",
- "reason": "fonte (foodiebaker.com) non letta: pagina non scaricata e host non raggiungibile da questa sessione; dosi e metodo non verificabili",
- "patch": {}
+ "decision": "publish",
+ "reason": "promossa M08: fonte originale (Foodie Baker) ora letta, dosi in grammi e millilitri per 2 porzioni dichiarate nel procedimento",
+ "patch": {
+  "title_it": "Zuppa cinese di noodles, pomodoro e uova",
+  "title_original": "Chinese Tomato and Egg Noodle Soup",
+  "description_it": "Una ciotola di noodles in brodo con pomodori stufati, zenzero e uova a fili, dalla cucina cinese di casa.",
+  "pasta_shape": "noodles",
+  "pasta_alternatives": [
+   "ramen",
+   "spaghetti"
+  ],
+  "source_publication": "Foodie Baker",
+  "source_evidence": "Ricetta Foodie Baker 'Chinese Tomato and Egg Noodle Soup' letta (JSON-LD): 150 g di noodles secchi, 2 pomodori, 750 ml di brodo vegetale, 2 uova, soia, zenzero, cipollotto; procedimento in 2 ciotole.",
+  "substitutions": [
+   "Spaghetti sottili al posto dei noodles; noodles freschi da cuocere direttamente nella zuppa, come suggerisce la fonte."
+  ],
+  "mistakes": [
+   "Versa le uova solo quando la zuppa bolle forte, così si rapprendono a fili.",
+   "Non lasciare i noodles nel brodo a lungo prima di servire."
+  ],
+  "food_safety": [
+   "Cuoci completamente le uova; verifica gli allergeni di salsa di soia e brodo."
+  ],
+  "equipment": [
+   "2 pentole",
+   "coltello",
+   "tagliere",
+   "colapasta",
+   "ciotolina",
+   "forchetta"
+  ],
+  "allergens": [
+   "glutine",
+   "uova",
+   "soia",
+   "sedano",
+   "sesamo"
+  ],
+  "ingredients": [
+   {
+    "name": "noodles secchi di grano",
+    "qty": 150,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "note": "all'uovo o ramen",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio di semi",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "zenzero fresco",
+    "qty": 1,
+    "unit": "pz",
+    "group": "condimento",
+    "note": "un pezzo grande come un pollice, pelato, a fette e schiacciato",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "cipollotto",
+    "qty": 1,
+    "unit": "pz",
+    "group": "condimento",
+    "note": "bianco e verde separati, tritati fine",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "aglio",
+    "qty": 1,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "tritato",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pomodori",
+    "qty": 2,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": true,
+    "note": "grandi, a pezzi di circa 2,5 cm",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "carota",
+    "qty": 0.5,
+    "unit": "pz",
+    "group": "condimento",
+    "optional": true,
+    "essential": false,
+    "pantry": false
+   },
+   {
+    "name": "brodo vegetale",
+    "qty": 750,
+    "unit": "ml",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "salsa di soia chiara",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "uova",
+    "qty": 2,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "lattuga",
+    "qty": 2,
+    "unit": "manciata",
+    "group": "guarnizione",
+    "optional": true,
+    "note": "spezzettata",
+    "essential": false,
+    "pantry": false
+   },
+   {
+    "name": "olio di sesamo",
+    "qty": null,
+    "unit": "qb",
+    "group": "guarnizione",
+    "optional": true,
+    "essential": false,
+    "pantry": false
+   }
+  ],
+  "servings": 2,
+  "steps": [
+   {
+    "text": "Taglia i pomodori a pezzi e, se la usi, la carota; pela, affetta e schiaccia lo zenzero, trita l'aglio e il cipollotto tenendo separati bianco e verde; spezzetta la lattuga.",
+    "minutes": 5,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "In una pentola scalda l'olio di semi a fuoco medio e soffriggi zenzero, bianco del cipollotto e aglio finché profumano.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Aggiungi pomodori, carota e un pizzico di sale; copri e cuoci circa 5 minuti, mescolando ogni tanto, finché i pomodori sono morbidi e disfatti.",
+    "minutes": 5,
+    "timer_min": 5,
+    "technique": "simmer"
+   },
+   {
+    "text": "Versa il brodo e la salsa di soia, porta a bollore, copri e lascia sobbollire 15 minuti.",
+    "minutes": 15,
+    "timer_min": 15,
+    "technique": "simmer"
+   },
+   {
+    "text": "Intanto porta a bollore l'acqua, salala e cuoci i noodles finché sono morbidi; scolali, sciacquali brevemente sotto l'acqua fredda, sgocciolali bene e uniscili alla zuppa. Alza la fiamma e riporta a bollore vivace.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "Sbatti le uova in una ciotolina e versale lentamente a filo nella zuppa che bolle; assaggia, regola di sale e spegni.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "whisk"
+   },
+   {
+    "text": "Dividi la lattuga tra due ciotole, versa zuppa e noodles e completa con il verde del cipollotto e, se ti piace, qualche goccia di olio di sesamo.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "prep_min": 5,
+  "cook_min": 27,
+  "total_min": 32,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://www.foodiebaker.com/chinese-tomato-egg-noodle-soup/"
+ }
 }

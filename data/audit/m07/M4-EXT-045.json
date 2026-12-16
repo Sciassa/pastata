@@ -1,12 +1,12 @@
 {
  "candidate_id": "M4-EXT-045",
- "status": "corrected_pending_review",
+ "status": "verified",
  "reviewed_at": "2026-12-16",
  "source_read": "jsonld",
  "source_url": "https://www.americastestkitchen.com/recipes/17721-pork-and-cabbage-yakisoba",
  "source_servings": 4,
  "checks": {
-  "quantità": "dalla fonte per 4: noodles 12 oz (340,2 g), maiale 8 oz (226,8 g), salsa con Worcestershire, ostriche, mirin, zucchero, dashi; germogli 1 cup stimati",
+  "quantità": "dalla fonte per 4: noodles 12 oz (340,2 g), maiale 8 oz (226,8 g), salsa con Worcestershire, ostriche, mirin, zucchero, dashi; germogli 104 g con C1",
   "tempi": "fonte 40 min",
   "passaggi": "metodo della fonte: maiale velluto con soia e amido, noodles abbrustoliti, verdure saltate, salsa alla fine",
   "sicurezza": "maiale cotto finché non è più rosa",
@@ -14,12 +14,13 @@
  },
  "findings": [
   "La versione precedente semplificava la salsa (senza mirin, dashi, salsa di ostriche) e usava dosi per 2 non della fonte: lista rifatta per 4.",
-  "Conversioni: 12 oz × 28,35 = 340,2 g; 8 oz = 226,8 g; germogli 1 cup ≈ 100 g è una stima.",
-  "Noodles freschi come nella fonte; spaghetti come sostituto indicato dalla fonte, senza dose.",
+  "Conversioni: 12 oz × 28,35 = 340,2 g; 8 oz = 226,8 g.",
+  "Conversione documentata: germogli di soia 1 cup = 104 g (non in tabella King Arthur; USDA FoodData Central 169957, Mung beans, mature seeds, sprouted, raw: 1 cup = 104 g).",
+  "Noodles freschi come nella fonte; gli spaghetti sono il sostituto citato dalla fonte (lessati prima), senza dose propria: restano un'alternativa.",
   "Aggiunti germogli di soia, aonori e zenzero in salamoia (facoltativi) della fonte."
  ],
- "decision": "reserve",
- "reason": "germogli di soia in cup convertiti in grammi con stima; spaghetti indicati dalla fonte come sostituto senza dose",
+ "decision": "publish",
+ "reason": "promossa M08: fonte letta (America's Test Kitchen, 4 porzioni), conversione C1 documentata per i germogli di soia",
  "patch": {
   "title_it": "Yakisoba con maiale e cavolo",
   "pasta_shape": "noodles",
@@ -31,6 +32,19 @@
    "soia",
    "pesce",
    "molluschi"
+  ],
+  "description_it": "Noodles freschi abbrustoliti nel wok con maiale velluto nella soia e nell'amido, cavolo, carota e germogli, legati da una salsa di Worcestershire, salsa di ostriche, mirin e dashi.",
+  "mistakes": [
+   "Separare subito i noodles nel wok: lasciali abbrustolire un paio di minuti per lato",
+   "Cuocere il maiale ammucchiato: va in un solo strato, se no bolle invece di rosolare",
+   "Verdure stracotte: devono restare croccanti"
+  ],
+  "substitutions": [
+   "Spaghetti lessati al posto dei noodles freschi, come indica la fonte",
+   "Worcestershire, salsa di ostriche e dashi contengono pesce o molluschi: controlla le etichette"
+  ],
+  "food_safety": [
+   "Maiale cotto finché non è più rosa."
   ],
   "ingredients": [
    {
@@ -172,10 +186,10 @@
    },
    {
     "name": "germogli di soia",
-    "qty": 100,
+    "qty": 104,
     "unit": "g",
     "group": "condimento",
-    "note": "1 cup (stima: ≈ 100 g)",
+    "note": "1 cup",
     "essential": false,
     "optional": false,
     "pantry": false

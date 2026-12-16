@@ -1,29 +1,39 @@
 {
  "candidate_id": "B2-07",
- "status": "corrected_pending_review",
+ "status": "verified",
  "reviewed_at": "2026-12-16",
  "source_read": "jsonld",
- "source_url": "https://loveandlemons.com/cauliflower-pasta",
+ "source_url": "https://www.loveandlemons.com/cauliflower-pasta/",
  "source_servings": 4,
  "checks": {
-  "quantità": "trascritte dalla fonte per 4: 8 oz di pasta → 227 g, 3 cucchiai d'olio, 1,5 cucchiai di capperi, 2 spicchi, 1 cucchiaino di scorza, 2 cucchiai di succo, 3 cucchiai di prezzemolo; pecorino 1/3 cup ≈ 30 g (stima)",
-  "tempi": "fonte 15/45/60 comprende le due sotto-ricette; forno 25 min + condimento: totale 40",
-  "passaggi": "metodo della fonte per il condimento in pentola; cavolfiore arrosto e pangrattato sono sotto-ricette non lette (forno e dosi editoriali)",
+  "quantità": "trascritte dalla fonte e dalle due sotto-ricette a cui rimanda (cavolfiore arrosto, pangrattato): pasta 8 oz → 227 g, pane 4 oz → 113 g; pecorino 1/3 e 1/4 di cup in cucchiai (1 cup = 16 cucchiai)",
+  "porzioni": "4, dichiarate dalla fonte",
+  "tempi": "fonte 15/45/60, comprensivi delle sotto-ricette",
+  "passaggi": "pangrattato a 350 °F → 180 °C, cavolfiore a 425 °F → 220 °C per 25-35 min senza paprika, prezzemolo e parmigiano (come indica la fonte), condimento in pentola della ricetta principale",
   "sicurezza": "nessun rischio particolare",
   "allergeni": "glutine, latte"
  },
  "findings": [
-  "Cavolfiore arrosto e pangrattato condito rimandano a sotto-ricette della fonte non lette: cavolfiore «una testa intera» come dal testo, olio per arrostire e pangrattato q.b., forno a 220 °C editoriale.",
-  "Pecorino 1/3 cup convertito a circa 30 g (stima, non più facoltativo).",
-  "Dosi per 2 precedenti (8 cucchiai d'olio, 2 limoni) sostituite con quelle della fonte; prezzemolo nella pasta, non nel pangrattato.",
-  "Tolte le dosi nei passaggi (due cucchiai d'olio, una tazza)."
+  "Lette le due sotto-ricette a cui la fonte rimanda (loveandlemons.com/roasted-cauliflower e /how-to-make-breadcrumbs): dosi e metodo di cavolfiore arrosto e pangrattato ora vengono da lì, non più stimati; il forno a 220 °C è quello della fonte (425 °F).",
+  "Pecorino in volume: 1/3 di cup nella pasta e 1/4 di cup nel pangrattato resi in cucchiai (1 cup = 16 cucchiai, cambio d'unità esatto). Non convertito in grammi perché il pecorino non è nella tabella King Arthur e la voce USDA del romano non ha la porzione «1 cup».",
+  "Aglio in polvere, erbe secche e peperoncino del pangrattato aggiunti come nella sotto-ricetta; l'olio del cavolfiore e il sale ora hanno la dose della fonte.",
+  "Dosi per 2 della versione storica sostituite con quelle della fonte per 4."
  ],
  "decision": "publish",
  "patch": {
-  "description_it": "Cavolfiore intero arrostito in forno finché caramella ai bordi, condito in pentola con olio, capperi, aglio crudo, limone e pecorino e finito con pangrattato tostato al limone. Croccante e senza panna.",
+  "description_it": "Cavolfiore arrostito in forno finché si colora ai bordi, condito in pentola con olio, capperi, aglio crudo, limone e pecorino e finito con pangrattato fatto in casa, tostato e insaporito con pecorino e scorza di limone.",
   "substitutions": [
    "Cavolfiore → broccolo romanesco",
-   "Pecorino → «parmigiano» vegano, come propone la fonte"
+   "Pecorino → «parmigiano» vegano, come propone la fonte",
+   "Pane raffermo → pangrattato già pronto: è più fine, usane meno (indicazione dell'autrice)"
+  ],
+  "equipment": [
+   "forno",
+   "2 teglie",
+   "carta forno",
+   "robot da cucina",
+   "ciotola",
+   "pentola"
   ],
   "ingredients": [
    {
@@ -33,7 +43,7 @@
     "group": "pasta",
     "essential": true,
     "pantry": true,
-    "note": "la fonte usa campanelle o altra pasta corta",
+    "note": "8 oz; la fonte usa campanelle o altra pasta corta",
     "optional": false
    },
    {
@@ -42,16 +52,75 @@
     "unit": "pz",
     "group": "condimento",
     "essential": true,
-    "note": "una testa intera, a cimette",
+    "note": "medio, senza foglie",
     "optional": false,
     "pantry": false
    },
    {
     "name": "olio extravergine d'oliva per il cavolfiore",
-    "qty": null,
-    "unit": "qb",
+    "qty": 2,
+    "unit": "cucchiaio",
     "group": "dispensa",
     "pantry": true,
+    "note": "più altro se serve",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "aglio in polvere",
+    "qty": 1,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "mezzo sul cavolfiore, mezzo nel pangrattato",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pane raffermo a lievitazione naturale",
+    "qty": 113,
+    "unit": "g",
+    "group": "guarnizione",
+    "essential": true,
+    "note": "4 oz, a pezzetti, per il pangrattato",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio extravergine d'oliva per il pangrattato",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pecorino grattugiato per il pangrattato",
+    "qty": 4,
+    "unit": "cucchiaio",
+    "group": "guarnizione",
+    "note": "1/4 di cup",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "scorza di limone per il pangrattato",
+    "qty": 0.5,
+    "unit": "cucchiaino",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "erbe aromatiche secche miste",
+    "qty": 0.5,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "«Italian seasoning»: origano, basilico, timo",
     "essential": false,
     "optional": false
    },
@@ -105,10 +174,10 @@
    },
    {
     "name": "pecorino grattugiato",
-    "qty": 30,
-    "unit": "g",
+    "qty": 5.333333333333333,
+    "unit": "cucchiaio",
     "group": "condimento",
-    "note": "1/3 di cup, circa 30 g",
+    "note": "1/3 di cup",
     "essential": false,
     "optional": false,
     "pantry": false
@@ -124,29 +193,21 @@
    },
    {
     "name": "peperoncino in fiocchi",
-    "qty": 1,
-    "unit": "pizzico",
-    "group": "dispensa",
-    "pantry": true,
-    "essential": false,
-    "optional": false
-   },
-   {
-    "name": "pangrattato",
     "qty": null,
     "unit": "qb",
-    "group": "guarnizione",
+    "group": "dispensa",
     "pantry": true,
-    "note": "tostato e insaporito con scorza di limone e formaggio",
+    "note": "un pizzico nel pangrattato e uno nella pasta",
     "essential": false,
     "optional": false
    },
    {
     "name": "sale",
-    "qty": null,
-    "unit": "qb",
+    "qty": 0.75,
+    "unit": "cucchiaino",
     "group": "dispensa",
     "pantry": true,
+    "note": "mezzo sul cavolfiore e un quarto sul pangrattato; più quello per l'acqua e a gusto",
     "essential": false,
     "optional": false
    },
@@ -163,43 +224,55 @@
   "servings": 4,
   "steps": [
    {
-    "text": "Accendi il forno a 220 °C. Intanto condisci le cimette di cavolfiore con l'olio per il cavolfiore e il sale e stendile su una teglia rivestita, senza sovrapporle.",
-    "minutes": 10,
+    "text": "Accendi il forno a 180 °C. Spezzetta il pane raffermo e frullalo a impulsi nel robot da cucina finché è a briciole, più o meno fini a piacere.",
+    "minutes": 5,
     "timer_min": null,
     "technique": "chop"
    },
    {
-    "text": "Arrostisci il cavolfiore girandolo a metà cottura, finché è tenero e ben dorato ai bordi.",
-    "minutes": 25,
+    "text": "Stendi le briciole su una teglia con carta forno, condiscile con l'olio per il pangrattato e un po' di sale e tostale in forno, mescolando a metà, finché sono dorate e croccanti.",
+    "minutes": 14,
+    "timer_min": 14,
+    "technique": "bake"
+   },
+   {
+    "text": "In una ciotola capiente mescola il pecorino per il pangrattato e la scorza di limone per il pangrattato; versaci il pangrattato appena sfornato e mescola. Insaporisci con metà dell'aglio in polvere, le erbe aromatiche e un pizzico di peperoncino.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "mix"
+   },
+   {
+    "text": "Alza il forno a 220 °C. Spezza il cavolfiore in cimette su un'altra teglia con carta forno, condiscile con l'olio per il cavolfiore, il resto dell'aglio in polvere, un po' di sale e pepe e mescola, aggiungendo altro olio se serve; stendile senza sovrapporle.",
+    "minutes": 8,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "Arrostisci il cavolfiore per 25-35 minuti, finché è tenero e dorato ai bordi.",
+    "minutes": 30,
     "timer_min": 25,
     "technique": "roast"
    },
    {
-    "text": "Quando il cavolfiore è in forno metti sul fuoco l'acqua per la pasta e salala quando bolle.",
+    "text": "Intanto porta a bollore abbondante acqua e salala.",
     "minutes": 10,
     "timer_min": null,
     "technique": "salt-water"
    },
    {
-    "text": "Intanto tosta il pangrattato in padella con un filo d'olio fino a doratura e insaporiscilo fuori dal fuoco con un po' di scorza di limone e di pecorino.",
-    "minutes": 4,
-    "timer_min": null,
-    "technique": "toast"
-   },
-   {
-    "text": "Cuoci i fusilli al dente in modo che siano pronti quando il cavolfiore esce dal forno; prima di scolarli tieni da parte un po' d'acqua di cottura.",
+    "text": "Cuoci i fusilli al dente secondo la confezione; prima di scolarli tieni da parte una tazza abbondante d'acqua di cottura.",
     "minutes": 11,
     "timer_min": 11,
     "technique": "boil"
    },
    {
-    "text": "Rimetti la pasta scolata nella pentola con l'olio, i capperi, l'aglio e il cavolfiore e mescola aggiungendo metà dell'acqua tenuta da parte; unisci scorza e succo di limone e il pecorino, allungando con altra acqua se la pasta è asciutta.",
+    "text": "Rimetti la pasta nella pentola con l'olio, i capperi, l'aglio e il cavolfiore e mescola; aggiungi metà dell'acqua tenuta da parte, poi la scorza e il succo di limone e il pecorino, con altra acqua se la pasta è asciutta.",
     "minutes": 2,
     "timer_min": null,
     "technique": "toss"
    },
    {
-    "text": "Aggiungi il prezzemolo e il peperoncino e regola di sale e pepe.",
+    "text": "Unisci il prezzemolo e un pizzico di peperoncino e regola di sale e pepe.",
     "minutes": 1,
     "timer_min": null,
     "technique": "mix"
@@ -211,13 +284,13 @@
     "technique": "plate"
    }
   ],
-  "prep_min": 10,
-  "cook_min": 30,
-  "total_min": 40,
-  "active_min": 18,
+  "prep_min": 15,
+  "cook_min": 45,
+  "total_min": 60,
+  "active_min": 25,
   "source_total_min": 60,
   "source_verification": "fetched",
   "source_verified_at": "2026-12-16",
-  "source_url": "https://loveandlemons.com/cauliflower-pasta"
+  "source_url": "https://www.loveandlemons.com/cauliflower-pasta/"
  }
 }

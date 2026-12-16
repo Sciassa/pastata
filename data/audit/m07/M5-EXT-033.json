@@ -1,22 +1,322 @@
 {
  "candidate_id": "M5-EXT-033",
- "status": "needs_review",
+ "status": "verified",
  "reviewed_at": "2026-12-16",
  "source_read": "jsonld",
  "source_url": "https://www.madewithlau.com/recipes/singapore-noodles",
  "source_servings": 4,
  "checks": {
-  "quantità": "fonte per 4 in oz e cucchiai (8 oz di noodles = 227 g, 3 oz di char siu, 3 oz di pollo, 2 oz di carota, 3 oz di germogli)",
-  "tempi": "fonte 25/20/45"
+  "quantità": "trascritte dalla fonte (JSON-LD e pagina) per 4; once convertite in modo esatto",
+  "tempi": "fonte 25/20/45, coerenti con la preparazione di carne e verdure e la cottura in sequenza nel wok",
+  "passaggi": "vermicelli scottati e asciugati, uova, carni e verdure saltate a parte, salsa al curry sui noodles, tutto riunito alla fine",
+  "sicurezza": "pollo e gamberi cotti completamente; uova strapazzate cotte",
+  "allergeni": "uova, crostacei, molluschi (salsa d'ostrica), sedano, sesamo, soia e glutine possibili in char siu e salsa d'ostrica"
  },
  "findings": [
-  "Fonte letta (JSON-LD, 4 persone): vermicelli sbollentati 1-2 min e asciugati coperti, pollo marinato con amido, char siu, gamberi, uova, verdure, curry, salsa d'ostrica, sale, zucchero, olio di sesamo.",
-  "L'app sostituisce char siu e pollo con prosciutto cotto, aggiunge cavolo cappuccio e omette metà degli ingredienti: ricetta diversa.",
-  "Dosi app per 2 non ricavate dalla fonte."
+  "La scheda (prosciutto cotto, cavolo, un uovo, soia) non era la ricetta della fonte: riscritta per intero sulla ricetta Made With Lau per 4.",
+  "Ingredienti della fonte: char siu, pollo marinato con amido, 10 gamberi, 2 uova, peperone, cipolla, sedano, carota, germogli di soia, cipollotti; salsa di curry, salsa d'ostrica, sale, zucchero e acqua; olio di sesamo finale. Tolti cavolo cappuccio e salsa di soia, assenti.",
+  "Conversioni esatte: 8 oz = 226,8 g; 3 oz = 85,05 g; 2 oz = 56,7 g.",
+  "Olio di mais diviso come nella fonte: 2 cucchiaini per le uova, 3 cucchiai per saltare.",
+  "La fonte stessa ammette prosciutto cotto o salsiccia cinese al posto del char siu: indicato in nota.",
+  "Tempi della fonte (45 min) confermati; complessità 3 per wok e cotture in sequenza."
  ],
- "decision": "reserve",
- "reason": "Riserva: la scheda dell'app (prosciutto cotto, cavolo, uovo singolo, gamberi a peso) non corrisponde alla fonte (char siu, pollo marinato, 10 gamberi, sedano, carota, germogli, salsa d'ostrica, olio di sesamo); andrebbe riscritta per intero.",
+ "decision": "publish",
+ "reason": "promossa M08: fonte (Made With Lau) letta per intero; scheda riscritta sulla ricetta della fonte con conversioni esatte da once",
  "patch": {
+  "title_it": "Noodles di riso al curry stile Singapore",
+  "title_original": "Singapore Noodles",
+  "description_it": "Vermicelli di riso saltati nel wok con una salsa leggera al curry, char siu, pollo, gamberi, uova e verdure a listarelle, come nel classico cantonese.",
+  "source_publication": "Made With Lau",
+  "source_author": "Made With Lau",
+  "source_evidence": "Ricetta Made With Lau 'Singapore Noodles' letta (JSON-LD e pagina): 8 oz di vermicelli di riso, char siu, pollo, 10 gamberi, 2 uova, verdure, salsa con curry e salsa d'ostrica, per 4.",
+  "complexity_rating": 3,
+  "complexity_why": "Cottura al wok a fiamma alta con componenti saltati in sequenza e riuniti alla fine.",
+  "substitutions": [
+   "Prosciutto cotto o salsiccia cinese al posto del char siu, oppure senza, come indica la fonte.",
+   "Olio di semi neutro al posto dell'olio di mais."
+  ],
+  "mistakes": [
+   "Non sciacquare i vermicelli dopo la cottura: diventano molli e appiccicosi.",
+   "Non esagerare con le verdure acquose: rilasciano liquido nel wok.",
+   "Se aggiungi altro curry, scioglilo prima in un po' d'acqua."
+  ],
+  "food_safety": [
+   "Cuoci completamente pollo e gamberi. Verifica gli allergeni di char siu e salsa d'ostrica."
+  ],
+  "equipment": [
+   "wok",
+   "pentola",
+   "colapasta",
+   "bacchette",
+   "ciotole",
+   "coltello",
+   "tagliere"
+  ],
+  "allergens": [
+   "uova",
+   "crostacei",
+   "molluschi",
+   "sedano",
+   "sesamo",
+   "soia",
+   "glutine"
+  ],
+  "ingredients": [
+   {
+    "name": "vermicelli di riso",
+    "qty": 226.8,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "note": "8 oz",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "char siu",
+    "qty": 85.05,
+    "unit": "g",
+    "group": "condimento",
+    "note": "maiale arrosto alla cantonese, a listarelle (3 oz); oppure prosciutto cotto o salsiccia cinese",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "uova",
+    "qty": 2,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "petto di pollo",
+    "qty": 85.05,
+    "unit": "g",
+    "group": "condimento",
+    "note": "a listarelle (3 oz)",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "gamberi",
+    "qty": 10,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": true,
+    "note": "sgusciati e puliti",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "peperone",
+    "qty": 1,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "cipolla dorata",
+    "qty": 0.5,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sedano",
+    "qty": 2,
+    "unit": "pz",
+    "group": "condimento",
+    "note": "coste",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "carota",
+    "qty": 56.7,
+    "unit": "g",
+    "group": "condimento",
+    "note": "2 oz",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "germogli di soia",
+    "qty": 85.05,
+    "unit": "g",
+    "group": "condimento",
+    "note": "3 oz",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "cipollotti",
+    "qty": 2,
+    "unit": "pz",
+    "group": "condimento",
+    "note": "a pezzi di circa 2,5 cm",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio di mais per le uova",
+    "qty": 2,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "olio di mais per saltare",
+    "qty": 3,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "amido di mais",
+    "qty": 0.5,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "component": "marinata",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "acqua per la marinata",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "component": "marinata",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "curry in polvere",
+    "qty": 1,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": true,
+    "component": "salsa",
+    "optional": false
+   },
+   {
+    "name": "salsa d'ostrica",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "component": "salsa",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "sale",
+    "qty": 1,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "component": "salsa",
+    "note": "più un pizzico per le uova",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "zucchero",
+    "qty": 1,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "component": "salsa",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "acqua per la salsa",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "component": "salsa",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "olio di sesamo",
+    "qty": 1.5,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Porta a bollore una pentola d'acqua e cuoci i vermicelli di riso per 1-2 minuti, separandoli continuamente con le bacchette. Scolali, scuotili bene, continua a separarli per 30-60 secondi e coprili con un piatto; non sciacquarli.",
+    "minutes": 12,
+    "timer_min": 2,
+    "technique": "boil"
+   },
+   {
+    "text": "Taglia il pollo a listarelle e massaggialo per 20-30 secondi con l'amido di mais e l'acqua per la marinata. Taglia a listarelle il char siu. Sbatti le uova con un pizzico di sale.",
+    "minutes": 5,
+    "timer_min": null,
+    "technique": "marinate"
+   },
+   {
+    "text": "Taglia carota, cipolla, sedano e peperone a fettine e poi a listarelle; taglia i cipollotti a pezzi. Prepara la salsa mescolando curry, salsa d'ostrica, sale, zucchero e l'acqua per la salsa.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "Scalda il wok a fiamma alta per 2-3 minuti, versa l'olio di mais per le uova e cuoci le uova con delicatezza, prima ferme per 20-30 secondi poi strapazzate, circa 1 minuto in tutto; mettile da parte.",
+    "minutes": 4,
+    "timer_min": null,
+    "technique": "fry"
+   },
+   {
+    "text": "Aggiungi un po' dell'olio per saltare, cuoci il pollo 30-45 secondi, poi i gamberi, finché i gamberi diventano rosati e il pollo bianco; metti da parte. Con altro olio salta le verdure, tranne i germogli, per 60-90 secondi e mettile da parte.",
+    "minutes": 4,
+    "timer_min": null,
+    "technique": "fry"
+   },
+   {
+    "text": "Con l'olio rimasto cuoci i vermicelli 1-2 minuti, girali e cuoci altri 2-3 minuti muovendoli ogni tanto; versa la salsa e cuoci ancora 2 minuti.",
+    "minutes": 6,
+    "timer_min": null,
+    "technique": "fry"
+   },
+   {
+    "text": "In circa 2 minuti riunisci nel wok verdure, pollo e gamberi, char siu, germogli e infine le uova, mescolando bene; aggiungi l'olio di sesamo e salta ancora 30-45 secondi. Assaggia e servi.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "prep_min": 25,
+  "cook_min": 20,
+  "total_min": 45,
+  "source_total_min": 45,
   "source_verification": "fetched",
   "source_verified_at": "2026-12-16",
   "source_url": "https://www.madewithlau.com/recipes/singapore-noodles"

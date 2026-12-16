@@ -1,22 +1,22 @@
 {
  "candidate_id": "B4-02",
- "status": "corrected_pending_review",
+ "status": "verified",
  "reviewed_at": "2026-12-16",
  "source_read": "jsonld",
  "source_url": "https://hot-thai-kitchen.com/spaghetti-pad-kee-mao",
  "source_servings": 1,
  "checks": {
-  "quantità": "trascritte dalla fonte per 1 (80 g di spaghetti, 100 g di manzo, 2-3 spicchi, salse in cucchiaini); basilico 1 cup di foglie reso come una manciata (stima)",
+  "quantità": "trascritte dalla fonte per 1 (80 g di spaghetti, 100 g di manzo, 2-3 spicchi, salse in cucchiaini); basilico 1 cup di foglie → 24 g (C1, USDA)",
   "tempi": "fonte senza tempi: acqua 10 + pasta 9 + wok: totale 22",
   "passaggi": "metodo della fonte: carne cotta e sgrassata a parte, pesto soffritto, pasta trasferita nel wok con salsa e zucchero",
   "sicurezza": "carne macinata cotta a fondo",
   "allergeni": "glutine, pesce, molluschi, soia"
  },
  "findings": [
+  "Conversione documentata (C1): basilico 1 cup di foglie = 24 g (USDA FoodData Central 172232, Basil, fresh: 1/4 cup di foglie intere = 6 g, cioè 24 g per cup; assente nella tabella King Arthur).",
   "Aggiunti pannocchiette di mais, peperoncini thai e krachai (facoltativi) e aceto al peperoncino previsti dalla fonte.",
   "Broccolo cinese della fonte al posto di 75 g di cime di rapa (che restano alternativa).",
-  "Carne cotta a parte e sgrassata, come nella fonte; olio q.b. («un po'»).",
-  "Basilico 1 cup → una manciata: stima."
+  "Carne cotta a parte e sgrassata, come nella fonte; olio q.b. («un po'»)."
  ],
  "decision": "publish",
  "patch": {
@@ -106,8 +106,8 @@
    },
    {
     "name": "basilico sacro, thai o genovese",
-    "qty": 1,
-    "unit": "manciata",
+    "qty": 24,
+    "unit": "g",
     "group": "condimento",
     "essential": true,
     "note": "1 cup di foglie",

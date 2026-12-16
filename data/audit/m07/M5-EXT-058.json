@@ -1,24 +1,36 @@
 {
  "candidate_id": "M5-EXT-058",
- "status": "corrected_pending_review",
+ "status": "verified",
  "reviewed_at": "2026-12-16",
  "source_read": "page",
  "source_url": "https://www.nonsprecare.it/ricetta-pasta-asparagi-zafferano",
- "source_servings": 4,
+ "source_servings": 3,
  "checks": {
-  "quantità": "trascritte dalla fonte",
-  "porzioni": "non dichiarate: 4 stimate",
+  "quantità": "dalla fonte: 320 g pasta corta, 300 g asparagi, 1 spicchio, 2 cucchiai d'olio, 1 bustina di zafferano, 2 cucchiai di granella di pistacchi; acqua 113,5 ml con C1",
+  "porzioni": "non dichiarate: 3 con C2 (320 g / 100 g)",
   "tempi": "fonte 15/10; con la pasta realistico 30",
-  "allergeni": "glutine, frutta a guscio"
+  "allergeni": "glutine, frutta a guscio",
+  "passaggi": "metodo della fonte: asparagi tostati a secco con l'aglio, acqua ridotta di metà, zafferano e olio alla fine, pistacchi nel salto"
  },
  "findings": [
-  "Porzioni non dichiarate: 4 stimate da 320 g di pasta.",
-  "Dosi per 2 dell'app sostituite con quelle della fonte; zafferano una bustina, olio aggiunto a fine cottura con lo zafferano.",
-  "'Mezza tazza' d'acqua: 120 ml stimati."
+  "Conversione documentata: la fonte non dichiara le porzioni; 320 g di pasta secca / 100 g = 3 porzioni (C2) (3,2 arrotondato).",
+  "Dosi per 2 dell'app sostituite con quelle della fonte; zafferano una bustina.",
+  "Conversione documentata: mezza tazza d'acqua = 113,5 ml (King Arthur Ingredient Weight Chart, Water: 1 cup = 227 g).",
+  "Asparagi tostati senza grassi; olio e zafferano aggiunti a fine cottura, come nella fonte: passaggi riscritti (prima rosolati nell'olio)."
  ],
- "decision": "reserve",
- "reason": "La fonte (Non Sprecare) non dichiara le porzioni: 4 stimate da 320 g di pasta; le candidate nuove con stime restano in riserva.",
+ "decision": "publish",
+ "reason": "promossa M08: fonte letta (Non Sprecare), porzioni con C2 (320 g di pasta = 3), mezza tazza d'acqua con C1, passaggi riscritti dalla fonte",
  "patch": {
+  "description_it": "Asparagi tostati in padella senza grassi e stufati in poca acqua fino a un sughetto cremoso con zafferano e olio a crudo; pasta integrale o di farro saltata con granella di pistacchi.",
+  "mistakes": [
+   "Olio messo all'inizio: nella fonte va con lo zafferano a fine cottura",
+   "Sughetto ristretto troppo: deve restare cremoso ma ancora liquido"
+  ],
+  "substitutions": [
+   "Asparagi selvatici, se li trovi, come suggerisce la fonte",
+   "Mandorle a granella al posto dei pistacchi"
+  ],
+  "complexity_why": "Asparagi tostati e stufati, zafferano alla fine: una padella e la pasta in parallelo.",
   "ingredients": [
    {
     "name": "pasta corta integrale o di farro",
@@ -53,6 +65,7 @@
     "unit": "cucchiaio",
     "group": "dispensa",
     "pantry": true,
+    "note": "aggiunto a fine cottura con lo zafferano",
     "essential": false,
     "optional": false
    },
@@ -77,11 +90,11 @@
    },
    {
     "name": "acqua calda",
-    "qty": 120,
+    "qty": 113.5,
     "unit": "ml",
     "group": "dispensa",
     "pantry": true,
-    "note": "mezza tazza (stima)",
+    "note": "mezza tazza",
     "essential": false,
     "optional": false
    },
@@ -104,7 +117,39 @@
     "optional": false
    }
   ],
-  "servings": 4,
+  "servings": 3,
+  "steps": [
+   {
+    "text": "Metti a bollire l'acqua per la pasta e salala leggermente. Pulisci gli asparagi: lascia intere le punte e taglia i gambi a rondelle; dividi a metà lo spicchio d'aglio.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "Tosta gli asparagi con l'aglio in una padella antiaderente, senza grassi, per qualche minuto.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "toast"
+   },
+   {
+    "text": "Aggiungi l'acqua calda e cuoci circa 10 minuti, finché gli asparagi sono morbidi e il liquido si è ridotto di circa metà; regola di sale e pepe nero e, se preferisci, togli l'aglio. Intanto cuoci la pasta al dente.",
+    "minutes": 10,
+    "timer_min": 10,
+    "technique": "simmer"
+   },
+   {
+    "text": "Aggiungi lo zafferano e l'olio e cuoci ancora qualche minuto, finché si forma un sughetto cremoso ma ancora piuttosto liquido; spegni.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "simmer"
+   },
+   {
+    "text": "Scola la pasta nella padella e saltala qualche minuto con il condimento e la granella di pistacchi.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
   "prep_min": 15,
   "cook_min": 15,
   "total_min": 30,

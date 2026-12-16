@@ -1,18 +1,210 @@
 {
  "candidate_id": "M4-EXT-031",
- "status": "needs_review",
+ "status": "verified",
  "reviewed_at": "2026-12-16",
- "source_read": "none",
- "source_url": "https://www.thekitchn.com/taco-pasta-recipe-2-23751362",
- "source_servings": null,
+ "source_read": "alt",
+ "source_url": "https://www.budgetbytes.com/one-pot-taco-pasta/",
+ "source_servings": 6,
  "checks": {
-  "quantità": "non verificabili",
-  "tempi": "non verificabili"
+  "quantità": "trascritte dalla fonte alternativa (Budget Bytes) per 6; once e cup di brodo convertite in modo esatto",
+  "tempi": "fonte 5/25/30; soffritto 5, carne 6, bollore 4, pasta 10, formaggio 2: totale 33",
+  "passaggi": "pasta cotta nel sugo col brodo, coperta, cheddar alla fine",
+  "sicurezza": "macinato cotto completamente",
+  "allergeni": "glutine, latte, sedano (possibile nel brodo)"
  },
  "findings": [
-  "Fonte non letta (403) e nessuna fonte alternativa indicata."
+  "Fonte originale The Kitchn non leggibile (403): usata 'One Pot Beef Taco Pasta' di Budget Bytes (Beth Moncel), stesso piatto (pasta cotta nel sugo di manzo speziato, cheddar).",
+  "Scheda riscritta sulla fonte per 6: conchiglie piccole al posto dei fusilli, spezie per taco al posto della miscela casalinga, pomodori a cubetti e peperoncini verdi in scatola al posto della passata; tolto lo yogurt, assente.",
+  "Conversioni esatte: 1/2 lb = 226,8 g; 1 oz = 28,35 g; 15 oz = 425,25 g; 4 oz = 113,4 g; 2 cup di brodo = 480 ml.",
+  "Conversione documentata: C1, cheddar grattugiato 1 cup = 113 g (King Arthur Baking, Ingredient Weight Chart).",
+  "Tempo totale 30 → 33 min, sommando le fasi del procedimento."
  ],
- "decision": "reserve",
- "reason": "fonte (thekitchn.com) non leggibile: accesso negato (403); dosi e metodo non verificabili",
- "patch": {}
+ "decision": "publish",
+ "reason": "promossa M08: fonte originale The Kitchn bloccata (403); letta fonte alternativa dello stesso piatto (Budget Bytes), conversioni esatte da once e cup di liquidi, conversione C1 documentata per il cheddar",
+ "patch": {
+  "title_it": "Conchiglie one-pot al ragù speziato stile taco",
+  "title_original": "One Pot Beef Taco Pasta",
+  "description_it": "Manzo, spezie per taco, pomodori e peperoncini verdi, con le conchiglie cotte direttamente nel sugo e il cheddar fuso alla fine.",
+  "pasta_shape": "conchiglie",
+  "pasta_alternatives": [
+   "fusilli",
+   "penne"
+  ],
+  "source_publication": "Budget Bytes",
+  "source_author": "Beth Moncel",
+  "source_evidence": "Ricetta Budget Bytes 'One Pot Beef Taco Pasta' letta (JSON-LD): 1/2 lb di manzo, spezie per taco, pomodori a cubetti, green chiles, 1/2 lb di conchiglie piccole, 2 cup di brodo, cheddar, per 6. La fonte iniziale The Kitchn risponde 403.",
+  "complexity_rating": 2,
+  "complexity_why": "Una pentola, pasta cotta nel sugo con il coperchio: basta mescolare spesso.",
+  "substitutions": [
+   "Fusilli o penne al posto delle conchiglie piccole, controllando il liquido.",
+   "Edam al posto del cheddar."
+  ],
+  "mistakes": [
+   "Tieni il coperchio e mescola spesso: la pasta non deve attaccarsi.",
+   "Assaggia prima di salare: spezie, brodo e formaggio sono già sapidi."
+  ],
+  "food_safety": [
+   "Cuoci il macinato di manzo ad almeno 71 °C; controlla il brodo per allergeni."
+  ],
+  "ingredients": [
+   {
+    "name": "conchiglie piccole",
+    "qty": 226.8,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "note": "crude (1/2 lb)",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio d'oliva",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "cipolla dorata",
+    "qty": 1,
+    "unit": "pz",
+    "group": "condimento",
+    "note": "a dadini",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "aglio",
+    "qty": 2,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "tritato",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "manzo macinato",
+    "qty": 226.8,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "note": "1/2 lb",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "spezie per taco",
+    "qty": 28.35,
+    "unit": "g",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "una bustina, circa 1 oz",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pomodori a cubetti in scatola",
+    "qty": 425.25,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "note": "15 oz, con il loro liquido",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "peperoncini verdi in scatola",
+    "qty": 113.4,
+    "unit": "g",
+    "group": "condimento",
+    "note": "green chiles a cubetti, 4 oz, con il liquido",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "brodo di manzo",
+    "qty": 480,
+    "unit": "ml",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "cheddar grattugiato",
+    "qty": 113,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "cipollotti",
+    "qty": 2,
+    "unit": "pz",
+    "group": "guarnizione",
+    "note": "affettati",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   }
+  ],
+  "servings": 6,
+  "steps": [
+   {
+    "text": "Taglia la cipolla a dadini, trita l'aglio e affetta i cipollotti.",
+    "minutes": 5,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "In una padella profonda o casseruola larga metti cipolla, aglio e olio e fai appassire a fuoco medio finché la cipolla è morbida.",
+    "minutes": 5,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Aggiungi il manzo e le spezie per taco e cuoci mescolando finché la carne è cotta del tutto.",
+    "minutes": 6,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Unisci i pomodori a cubetti e i peperoncini verdi con il loro liquido e mescola.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "mix"
+   },
+   {
+    "text": "Aggiungi le conchiglie crude e il brodo e mescola: non importa se la pasta non è del tutto coperta. Copri, alza a fuoco medio-alto e porta a bollore pieno.",
+    "minutes": 4,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "Mescola, rimetti il coperchio, abbassa a fuoco medio-basso e cuoci le conchiglie circa 10 minuti, mescolando ogni pochi minuti e richiudendo sempre, finché sono tenere e resta un sugo denso.",
+    "minutes": 10,
+    "timer_min": 10,
+    "technique": "simmer"
+   },
+   {
+    "text": "Incorpora il cheddar finché si scioglie nel sugo e completa con i cipollotti.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "prep_min": 5,
+  "cook_min": 28,
+  "total_min": 33,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://www.budgetbytes.com/one-pot-taco-pasta/"
+ }
 }

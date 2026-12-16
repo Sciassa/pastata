@@ -1,20 +1,20 @@
 {
  "candidate_id": "B3-11",
- "status": "corrected_pending_review",
+ "status": "verified",
  "reviewed_at": "2026-12-16",
  "source_read": "jsonld",
  "source_url": "https://feelgoodfoodie.net/recipe/one-pan-pasta",
  "source_servings": 4,
  "checks": {
-  "quantità": "trascritte dalla fonte per 4: 8 oz di pasta → 227 g, 2 oz di spinaci → 57 g, 4 cup d'acqua → 960 ml (1 cup = 240 ml), basilico e parmigiano 1/4 cup = 4 cucchiai; pomodorini 1 pint ≈ 300 g (stima)",
+  "quantità": "trascritte dalla fonte per 4: 8 oz di pasta → 227 g, 2 oz di spinaci → 57 g, 4 cup d'acqua → 960 ml (1 cup = 240 ml, misura legale USA per l'etichettatura), basilico e parmigiano 1/4 cup = 4 cucchiai; pomodorini 1 pint = 2 cup → 298 g (C1, USDA)",
   "tempi": "fonte 15/10/25; bollore + 8-10 min: totale 22",
   "passaggi": "metodo della fonte: tutto a crudo in padella con acqua fredda, spinaci alla fine",
   "sicurezza": "nessun rischio particolare",
   "allergeni": "glutine, latte"
  },
  "findings": [
+  "Conversione documentata (C1): pomodorini 1 pint (2 cup) = 298 g (USDA FoodData Central 170457, Tomatoes, red, ripe: 1 cup cherry tomatoes = 149 g; assenti nella tabella King Arthur).",
   "Proposta per 2 scalata male (500 g di pomodorini, 1,1 l d'acqua, 4 cucchiai d'olio): sostituita con le dosi della fonte per 4.",
-  "Pomodorini 1 pint convertiti a circa 300 g (stima).",
   "Parmigiano previsto dalla fonte (1/4 cup), non facoltativo; aggiunte erbe italiane facoltative.",
   "Pomodorini interi e acqua fredda come nella fonte."
  ],
@@ -38,11 +38,11 @@
    },
    {
     "name": "pomodorini",
-    "qty": 300,
+    "qty": 298,
     "unit": "g",
     "group": "condimento",
     "essential": true,
-    "note": "interi; 1 pint, circa 300 g",
+    "note": "interi; 1 pint",
     "optional": false,
     "pantry": false
    },

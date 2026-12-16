@@ -1,21 +1,21 @@
 {
  "candidate_id": "B2-02",
- "status": "corrected_pending_review",
+ "status": "verified",
  "reviewed_at": "2026-12-16",
  "source_read": "jsonld",
  "source_url": "https://recipetineats.com/spicy-chilli-prawn-pasta",
  "source_servings": 2,
  "checks": {
-  "quantità": "trascritte dalla fonte per 2 (180 g di fettuccine, 150-180 g di gamberi, 2 acciughe, 250 ml di passata, 1 cucchiaino di peperoncino, 2 cucchiaini di parmigiano)",
+  "quantità": "trascritte dalla fonte per 2 (180 g di fettuccine, 150-180 g di gamberi, 2 acciughe, 250 ml di passata, 1 cucchiaino di peperoncino, 2 cucchiaini di parmigiano); prezzemolo 1/4 cup tritato → 15 g (C1, USDA)",
   "tempi": "fonte 5/10/15; con l'acqua totale 20",
   "passaggi": "metodo della fonte",
   "sicurezza": "gamberi cotti finché opachi",
   "allergeni": "glutine, crostacei, pesce, latte, solfiti"
  },
  "findings": [
+  "Conversione documentata (C1): prezzemolo 1/4 di cup tritato = 15 g (USDA FoodData Central 170416, Parsley, fresh: 1 cup chopped = 60 g).",
   "Vino 1/4 cup → 60 ml (1 cup = 240 ml).",
   "Peperoncino 1 cucchiaino (non mezzo) e parmigiano 2 cucchiaini (non 15 g) come nella fonte; gamberi 150-180 g.",
-  "Prezzemolo: 1/4 di cup tritato, reso come un ciuffo (stima).",
   "Pepe presente nella fonte: aggiunto; tolte le dosi nei passaggi."
  ],
  "decision": "publish",
@@ -122,8 +122,8 @@
     "essential": false,
     "optional": false,
     "pantry": false,
-    "qty": 1,
-    "unit": "ciuffo",
+    "qty": 15,
+    "unit": "g",
     "note": "1/4 di cup tritato, più altro per servire"
    },
    {

@@ -1,6 +1,6 @@
 {
- "candidates": 176,
- "accepted": 168,
+ "candidates": 236,
+ "accepted": 228,
  "map": {
   "B1-01": "mezze-maniche-ricotta-limone-ed-erbe-ju5g",
   "B1-02": "orecchiette-con-sarde-arancia-olive-e-mollica-j919",
@@ -23,7 +23,6 @@
   "B1-25": "casarecce-alla-caprese-con-pomodori-marinati-e-skjt",
   "B1-26": "pasta-alla-norma-con-melanzane-fritte-e-ricotta-4juv",
   "B1-27": "spaghetti-con-topinambur-aglio-e-acciughe-1m8c",
-  "B1-28": "spaghetti-alla-poverella-con-uova-fritte-e-0uj7",
   "B1-29": "spaghetti-con-peperoni-cruschi-aglio-e-mollica-35lm",
   "B2-01": "spaghetti-al-burro-di-zucchine-zz1v",
   "B2-02": "fettuccine-piccanti-ai-gamberi-con-acciughe-e-qf8f",
@@ -41,7 +40,6 @@
   "B3-08": "pasta-alla-zuppa-di-cipolle-con-gruviera-e-elv0",
   "B3-11": "linguine-one-pan-con-pomodorini-cipolla-e-yleo",
   "B3-12": "spaghetti-piccanti-al-limone-con-pangrattato-e8ix",
-  "B3-13": "pasta-primavera-con-zucchine-piselli-e-zmx5",
   "B4-02": "spaghetti-alla-thai-kee-mao-con-manzo-e-basilico-5b6s",
   "B4-03": "spaghetti-alla-filippina-con-ragu-dolce-e-c3sj",
   "B4-04": "penne-masala-all-indiana-con-verdure-qgco",
@@ -59,7 +57,6 @@
   "B4-17": "spaghetti-mediterranei-all-olio-con-carciofini-d9cq",
   "B4-19": "conchiglie-alla-turca-con-carne-speziata-yogurt-orc3",
   "B4-20": "spaghetti-greci-al-burro-nocciola-con-formaggi-i0j4",
-  "B4-21": "orzo-greco-cremoso-con-spinaci-feta-aneto-e-ox6y",
   "B4-22": "spaghetti-ai-gamberi-alla-portoghese-con-burro-tq6h",
   "B4-24": "spaghetti-con-bolognese-vegana-di-lenticchie-fhj6",
   "B4-25": "penne-vegane-in-salsa-rosa-di-pomodoro-e-rcve",
@@ -83,13 +80,11 @@
   "B5-13": "maccheroni-alla-marinara-russa-con-manzo-cemm",
   "B5-14": "fusilli-con-sgombro-in-scatola-pomodorini-c3ka",
   "B5-15": "ditalini-cacio-e-uova-al-burro-e-prezzemolo-c0r0",
-  "B5-16": "rasta-pasta-vegana-penne-ai-tre-peperoni-spezie-gfo3",
   "B5-17": "frittata-di-spaghetti-con-pancetta-e-scamorza-n0ge",
   "B5-18": "tagliatelle-con-piselli-schiacciati-creme-5d39",
   "B5-19": "fettuccine-vegane-ai-cavoletti-di-bruxelles-mop4",
   "B5-20": "insalata-di-fusilli-integrali-cannellini-e-5cvt",
   "B5-21": "tagliatelle-al-limone-di-anna-del-conte-con-7eqs",
-  "B5-22": "spaghetti-somali-con-suugo-suqaar-ragu-lampo-di-dby0",
   "B5-23": "fettuccine-alfredo-come-all-origine-solo-burro-8wx5",
   "B5-24": "calamarata-napoletana-con-calamari-e-pomodorini-tgo6",
   "B5-25": "harak-osbao-pasta-e-lenticchie-siriana-con-09gi",
@@ -103,6 +98,10 @@
   "M4-EXT-006": "farfalle-al-salmone-affumicato-e-limone-nww6",
   "M4-EXT-007": "casarecce-con-pesto-di-rucola-pomodorini-e-tonno-n491",
   "M4-EXT-008": "spaghetti-al-tonno-limone-e-pistacchi-91iz",
+  "M4-EXT-009": "pappardelle-allo-stroganoff-di-funghi-arrostiti-xqhd",
+  "M4-EXT-010": "linguine-cremose-al-pollo-cajun-3c76",
+  "M4-EXT-011": "conchiglie-alla-shakshuka-con-peperone-e-uova-2ybk",
+  "M4-EXT-012": "rigatoni-con-salsiccia-cipolle-e-senape-d7qk",
   "M4-EXT-013": "rigatoni-alla-carbonara-arap",
   "M4-EXT-014": "bucatini-all-amatriciana-cs9s",
   "M4-EXT-015": "bucatini-cacio-e-pepe-rv1k",
@@ -114,49 +113,105 @@
   "M4-EXT-021": "paccheri-con-pesce-spada-melanzane-e-menta-jhk1",
   "M4-EXT-022": "pasta-con-crema-di-piselli-ricotta-e-bacon-d6fl",
   "M4-EXT-023": "fusilli-freddi-con-bresaola-rucola-e-grana-83yn",
+  "M4-EXT-024": "zuppa-cinese-di-noodles-pomodoro-e-uova-cohj",
+  "M4-EXT-025": "tagliatelle-ungheresi-con-cavolo-caramellato-e-jlfc",
+  "M4-EXT-027": "fideua-con-scampi-gamberi-rana-pescatrice-e-87nv",
+  "M4-EXT-028": "udon-in-brodo-al-curry-con-maiale-4fm1",
+  "M4-EXT-029": "makrouna-tunisina-al-pomodoro-aglio-e-spezie-jrjy",
   "M4-EXT-030": "maccheroni-al-formaggio-in-stile-americano-j1vb",
+  "M4-EXT-031": "conchiglie-one-pot-al-ragu-speziato-stile-taco-rwtc",
   "M4-EXT-032": "pasta-al-pesto-di-salvia-e-mandorle-3ym0",
+  "M4-EXT-033": "spaghetti-al-concentrato-di-pomodoro-e-burro-tx8s",
+  "M4-EXT-034": "tagliatelle-con-funghi-e-castagne-ld3i",
   "M4-EXT-035": "casarecce-con-crema-di-ceci-e-gamberetti-1xbr",
+  "M4-EXT-036": "ditalini-con-crema-di-patate-e-cozze-g0un",
   "M4-EXT-038": "spaghettoni-in-salsa-veneziana-di-cipolle-e-2cza",
   "M4-EXT-039": "penne-con-salsiccia-e-zafferano-di0r",
+  "M4-EXT-040": "tagliatelle-con-crema-di-patate-e-nduja-5oxb",
+  "M4-EXT-041": "trofie-al-pesto-genovese-con-patate-e-fagiolini-zlra",
   "M4-EXT-042": "penne-alla-boscaiola-con-funghi-salsiccia-e-r0t2",
   "M4-EXT-044": "spaghetti-cremosi-con-avocado-basilico-e-limone-nlyx",
+  "M4-EXT-045": "yakisoba-con-maiale-e-cavolo-3gxm",
   "M4-EXT-046": "mezze-maniche-alla-norcina-94hj",
+  "M4-EXT-047": "rigatoni-con-salsiccia-uva-rossa-e-cipolla-ju8f",
+  "M5-EXT-001": "rigatoni-alla-gricia-bwtx",
+  "M5-EXT-002": "penne-all-arrabbiata-22ep",
   "M5-EXT-003": "penne-con-asparagi-e-speck-fcbo",
+  "M5-EXT-005": "fusilli-viola-con-cavolo-cappuccio-e-caprino-pavx",
   "M5-EXT-006": "orecchiette-con-melanzane-salsiccia-e-pomodorini-9cyk",
+  "M5-EXT-007": "fusilli-con-tonno-zucchine-e-limone-hl40",
   "M5-EXT-008": "farfalle-panna-prosciutto-cotto-e-piselli-2ls3",
+  "M5-EXT-009": "spaghetti-con-carciofi-e-pancetta-737t",
   "M5-EXT-010": "linguine-con-broccoli-gorgonzola-e-mandorle-eg22",
+  "M5-EXT-011": "spaghetti-con-salmone-fresco-pomodori-e-rvwx",
   "M5-EXT-013": "rigatoni-con-crema-di-zucca-e-feta-7ef2",
+  "M5-EXT-014": "pasta-al-forno-alla-pizzaiola-1830",
+  "M5-EXT-015": "mezze-penne-integrali-con-cavolfiore-e-nduja-urxc",
   "M5-EXT-016": "penne-con-crema-di-fagiolini-e-parmigiano-o547",
+  "M5-EXT-017": "rigatoni-con-crema-di-patate-guanciale-e-u0ry",
+  "M5-EXT-018": "spaghetti-con-polpettine-di-salsiccia-al-ago5",
   "M5-EXT-019": "penne-con-nduja-pomodorini-e-burrata-yc6z",
+  "M5-EXT-021": "spaghetti-al-nero-di-seppia-r3be",
   "M5-EXT-022": "spaghetti-con-fiori-di-zucca-e-alici-ntq0",
+  "M5-EXT-023": "spaghetti-con-fave-e-pecorino-vn7a",
+  "M5-EXT-024": "farfalle-fredde-con-prosciutto-crudo-e-melone-sqed",
   "M5-EXT-025": "fusilli-con-pesto-di-mandorle-e-mascarpone-9ymm",
+  "M5-EXT-026": "anellini-alla-pecorara-con-verdure-e-ricotta-jc20",
+  "M5-EXT-027": "pasta-con-fagioli-e-salsiccia-zya0",
+  "M5-EXT-028": "fusilli-con-crema-di-zucca-porcini-e-speck-saxw",
+  "M5-EXT-029": "pasta-con-melanzana-tahina-feta-e-limone-kq9j",
   "M5-EXT-030": "penne-al-pesto-e-pollo-cremoso-y5sh",
+  "M5-EXT-031": "pad-thai-con-gamberi-e-arachidi-zcnj",
+  "M5-EXT-032": "japchae-di-noodles-trasparenti-con-manzo-e-xpdv",
+  "M5-EXT-033": "noodles-di-riso-al-curry-stile-singapore-19xs",
   "M5-EXT-035": "penne-al-butter-chicken-semplificato-h39u",
+  "M5-EXT-036": "penne-alla-huancaina-3asn",
   "M5-EXT-037": "sopa-de-fideo-al-pomodoro-e-cumino-la92",
   "M5-EXT-039": "linguine-con-pollo-al-limone-e-capperi-stile-ux8t",
+  "M5-EXT-042": "zuppa-di-lasagne-con-salsiccia-manzo-e-crema-di-xonr",
+  "M5-EXT-043": "penne-con-caprino-cipolle-rosse-al-balsamico-e-1z6d",
+  "M5-EXT-045": "tagliatelle-con-pollo-alla-paprika-stile-85gt",
+  "M5-EXT-046": "kasespatzle-spatzle-fatti-in-casa-al-formaggio-ra7v",
   "M5-EXT-048": "noodles-al-curry-e-cocco-stile-khao-soi-xt71",
+  "M5-EXT-049": "mee-goreng-indiano-con-calamari-tofu-e-patate-cuo1",
   "M5-EXT-050": "orzo-con-gamberi-feta-e-pomodoro-stile-saganaki-8jiz",
+  "M5-EXT-051": "spaghetti-alla-bottarga-con-limone-e-pangrattato-kbam",
+  "M5-EXT-052": "tuna-casserole-con-noodles-all-uovo-tonno-e-aueb",
+  "M5-EXT-053": "koshari-egiziano-con-ditalini-riso-lenticchie-e-4jc0",
   "M5-EXT-054": "insalata-hawaiana-di-maccheroni-carote-e-ffv1",
+  "M5-EXT-055": "linguine-con-calamari-piselli-e-zenzero-b6ps",
   "M5-EXT-057": "penne-al-baffo-con-prosciutto-cotto-e-salsa-rosa-gxy5",
+  "M5-EXT-058": "fusilli-con-asparagi-zafferano-e-pistacchi-7s1e",
   "M5-EXT-059": "pasta-con-zucca-lenticchie-rosse-e-funghi-al-0j28",
   "M5-EXT-060": "pasta-con-sedano-rapa-noci-e-timo-e6su",
   "M5-EXT-061": "pasta-con-crema-di-lenticchie-al-curry-brunoise-54uw",
   "M5-EXT-062": "pasta-integrale-con-merluzzo-olive-nere-e-kxo6",
   "M5-EXT-063": "penne-con-pollo-crema-di-funghi-e-senape-clsy",
   "M5-EXT-064": "tagliatelle-alle-zucchine-e-curry-3c1q",
+  "M5-EXT-065": "mezze-maniche-con-crema-di-ceci-e-baccala-52b3",
+  "M5-EXT-066": "fusilli-con-datterini-bicolore-mandorle-e-1i4u",
+  "M5-EXT-067": "orecchiette-con-cavolo-nero-salsiccia-e-8tyv",
   "M5-EXT-068": "fusilli-al-pesto-di-foglie-di-sedano-mandorle-e-kyop",
+  "M5-EXT-069": "spaghetti-con-crema-di-cipolle-pancetta-e-pepe-v1n3",
   "M5-EXT-070": "gnocchetti-di-grano-saraceno-con-crema-di-ak83",
+  "M5-EXT-071": "spaghetti-con-sardine-in-scatola-pomodorini-e-0naw",
   "M5-EXT-072": "spaghetti-pugliesi-con-fagiolini-pomodoro-e-esp4",
   "M5-EXT-073": "fusilli-integrali-con-crema-di-spinaci-salmone-2e8c",
   "M5-EXT-074": "fettuccine-con-champignon-pomodorini-e-basilico-vrkj",
   "M5-EXT-078": "spaghettoni-al-pesto-di-cannellini-pomodori-sxg9",
   "M5-EXT-079": "penne-con-finocchi-arancia-olive-e-acciughe-ia3f",
   "M5-EXT-080": "bucatini-con-brie-pomodorini-e-basilico-7kg8",
+  "M5-EXT-081": "penne-alla-vesuviana-con-olive-capperi-e-84fm",
+  "M5-EXT-082": "tortiglioni-con-tonno-e-cipolle-stufate-36cv",
+  "M5-EXT-083": "spaghetti-con-baccala-alla-pugliese-pomodoro-e-7w7r",
+  "M5-EXT-084": "penne-con-crema-di-peperoni-e-gorgonzola-b43i",
+  "M6-EXT-001": "raviolone-al-tuorlo-fondente-ricotta-e-spinaci-835t",
   "M6-EXT-002": "culurgiones-ogliastrini-fatti-a-mano-78oz",
   "M6-EXT-003": "tortellini-bolognesi-fatti-a-mano-in-brodo-8v24",
   "M6-EXT-004": "agnolotti-del-plin-fatti-a-mano-burro-e-salvia-y0sf",
   "M6-EXT-005": "biang-biang-noodles-tirati-a-mano-con-olio-2x9h",
+  "M6-EXT-006": "lorighittas-intrecciate-a-mano-al-sugo-di-pollo-uix7",
+  "M6-EXT-007": "lasagne-verdi-alla-bolognese-fatte-in-casa-51p9",
   "M6-EXT-008": "timballo-di-anelletti-siciliani-con-melanzane-e-p8hq",
   "M6-EXT-009": "spaghetti-allo-scoglio-con-fumetto-di-crostacei-yhtn",
   "M6-EXT-010": "cannelloni-ricotta-e-spinaci-con-sfoglie-tr2t"
@@ -211,9 +266,9 @@
    "outcome": "pubblicata"
   },
   "B1-02": {
-   "status": "corrected_pending_review",
+   "status": "verified",
    "decision": "publish",
-   "hash": "0000schr7d",
+   "hash": "00015uydfl",
    "outcome": "pubblicata"
   },
   "B1-03": {
@@ -247,9 +302,9 @@
    "outcome": "pubblicata"
   },
   "B1-08": {
-   "status": "corrected_pending_review",
+   "status": "verified",
    "decision": "publish",
-   "hash": "0001y3o2g3",
+   "hash": "0001la3vyl",
    "outcome": "pubblicata"
   },
   "B1-09": {
@@ -289,15 +344,15 @@
    "outcome": "pubblicata"
   },
   "B1-15": {
-   "status": "corrected_pending_review",
+   "status": "verified",
    "decision": "publish",
-   "hash": "00013x2lfw",
+   "hash": "0001koin9g",
    "outcome": "pubblicata"
   },
   "B1-16": {
-   "status": "corrected_pending_review",
+   "status": "verified",
    "decision": "publish",
-   "hash": "0000pcscn1",
+   "hash": "0000p8bcpv",
    "outcome": "pubblicata"
   },
   "B1-17": {
@@ -337,9 +392,9 @@
    "outcome": "pubblicata"
   },
   "B1-23": {
-   "status": "corrected_pending_review",
+   "status": "verified",
    "decision": "publish",
-   "hash": "00016atnhf",
+   "hash": "0001izqe9n",
    "outcome": "pubblicata"
   },
   "B1-24": {
@@ -349,28 +404,28 @@
    "outcome": "archiviata"
   },
   "B1-25": {
-   "status": "corrected_pending_review",
+   "status": "verified",
    "decision": "publish",
-   "hash": "0000idi3sj",
+   "hash": "0001cliavm",
    "outcome": "pubblicata"
   },
   "B1-26": {
-   "status": "corrected_pending_review",
+   "status": "verified",
    "decision": "publish",
-   "hash": "0000o63laz",
+   "hash": "0000h8p8c5",
    "outcome": "pubblicata"
   },
   "B1-27": {
-   "status": "corrected_pending_review",
+   "status": "verified",
    "decision": "publish",
-   "hash": "000007w6qa",
+   "hash": "0000te95hm",
    "outcome": "pubblicata"
   },
   "B1-28": {
-   "status": "corrected_pending_review",
-   "decision": "publish",
-   "hash": "0001heexkk",
-   "outcome": "pubblicata"
+   "status": "needs_review",
+   "decision": "reserve",
+   "hash": "000025fjsh",
+   "outcome": "archiviata"
   },
   "B1-29": {
    "status": "verified",
@@ -385,9 +440,9 @@
    "outcome": "pubblicata"
   },
   "B2-02": {
-   "status": "corrected_pending_review",
+   "status": "verified",
    "decision": "publish",
-   "hash": "00009w1gju",
+   "hash": "0000ck4cms",
    "outcome": "pubblicata"
   },
   "B2-03": {
@@ -415,9 +470,9 @@
    "outcome": "pubblicata"
   },
   "B2-07": {
-   "status": "corrected_pending_review",
+   "status": "verified",
    "decision": "publish",
-   "hash": "00004uffq6",
+   "hash": "0000aw5gyo",
    "outcome": "pubblicata"
   },
   "B2-08": {
@@ -427,9 +482,9 @@
    "outcome": "archiviata"
   },
   "B2-09": {
-   "status": "corrected_pending_review",
+   "status": "verified",
    "decision": "publish",
-   "hash": "00019i3sly",
+   "hash": "0001e6r57x",
    "outcome": "pubblicata"
   },
   "B2-10": {
@@ -439,15 +494,15 @@
    "outcome": "archiviata"
   },
   "B2-11": {
-   "status": "corrected_pending_review",
+   "status": "verified",
    "decision": "publish",
-   "hash": "00001vqa92",
+   "hash": "0000lv4ne8",
    "outcome": "pubblicata"
   },
   "B2-12": {
-   "status": "corrected_pending_review",
+   "status": "verified",
    "decision": "publish",
-   "hash": "0000wa5xl3",
+   "hash": "0001dezmxb",
    "outcome": "pubblicata"
   },
   "B3-01": {
@@ -475,28 +530,28 @@
    "outcome": "pubblicata"
   },
   "B3-08": {
-   "status": "corrected_pending_review",
+   "status": "verified",
    "decision": "publish",
-   "hash": "0001u6402c",
+   "hash": "0001rm82by",
    "outcome": "pubblicata"
   },
   "B3-11": {
-   "status": "corrected_pending_review",
+   "status": "verified",
    "decision": "publish",
-   "hash": "0001k8nlzq",
+   "hash": "0001pvsawy",
    "outcome": "pubblicata"
   },
   "B3-12": {
-   "status": "corrected_pending_review",
+   "status": "verified",
    "decision": "publish",
-   "hash": "00012xgvr5",
+   "hash": "00017wsko7",
    "outcome": "pubblicata"
   },
   "B3-13": {
-   "status": "corrected_pending_review",
-   "decision": "publish",
-   "hash": "0000r9k6fm",
-   "outcome": "pubblicata"
+   "status": "needs_review",
+   "decision": "reserve",
+   "hash": "0000loc6gj",
+   "outcome": "archiviata"
   },
   "B4-01": {
    "status": "needs_review",
@@ -505,15 +560,15 @@
    "outcome": "archiviata"
   },
   "B4-02": {
-   "status": "corrected_pending_review",
+   "status": "verified",
    "decision": "publish",
-   "hash": "00010wem25",
+   "hash": "0001yqms7f",
    "outcome": "pubblicata"
   },
   "B4-03": {
-   "status": "corrected_pending_review",
+   "status": "verified",
    "decision": "publish",
-   "hash": "0001r8enpj",
+   "hash": "00015k869e",
    "outcome": "pubblicata"
   },
   "B4-04": {
@@ -573,7 +628,7 @@
   "B4-14": {
    "status": "verified",
    "decision": "publish",
-   "hash": "0001qluulm",
+   "hash": "0001r9zf8m",
    "outcome": "pubblicata"
   },
   "B4-15": {
@@ -585,7 +640,7 @@
   "B4-16": {
    "status": "verified",
    "decision": "publish",
-   "hash": "00004sgvyb",
+   "hash": "0001x6g05i",
    "outcome": "pubblicata"
   },
   "B4-17": {
@@ -601,16 +656,16 @@
    "outcome": "pubblicata"
   },
   "B4-20": {
-   "status": "corrected_pending_review",
+   "status": "verified",
    "decision": "publish",
-   "hash": "0000jig7bk",
+   "hash": "0001ywq1cu",
    "outcome": "pubblicata"
   },
   "B4-21": {
-   "status": "corrected_pending_review",
-   "decision": "publish",
-   "hash": "0000xvzkhr",
-   "outcome": "pubblicata"
+   "status": "needs_review",
+   "decision": "reserve",
+   "hash": "0001mdpw5w",
+   "outcome": "archiviata"
   },
   "B4-22": {
    "status": "verified",
@@ -625,15 +680,15 @@
    "outcome": "pubblicata"
   },
   "B4-25": {
-   "status": "corrected_pending_review",
+   "status": "verified",
    "decision": "publish",
-   "hash": "0001vssrs3",
+   "hash": "0001srr2d0",
    "outcome": "pubblicata"
   },
   "B4-26": {
-   "status": "corrected_pending_review",
+   "status": "verified",
    "decision": "publish",
-   "hash": "0001e6l9i3",
+   "hash": "0000rmw54o",
    "outcome": "pubblicata"
   },
   "B4-27": {
@@ -661,9 +716,9 @@
    "outcome": "pubblicata"
   },
   "B5-01": {
-   "status": "corrected_pending_review",
+   "status": "verified",
    "decision": "publish",
-   "hash": "0000rgjzsz",
+   "hash": "0001ohf7hl",
    "outcome": "pubblicata"
   },
   "B5-02": {
@@ -673,15 +728,15 @@
    "outcome": "pubblicata"
   },
   "B5-03": {
-   "status": "corrected_pending_review",
+   "status": "verified",
    "decision": "publish",
-   "hash": "00014wffug",
+   "hash": "0000zamr4g",
    "outcome": "pubblicata"
   },
   "B5-04": {
-   "status": "corrected_pending_review",
+   "status": "verified",
    "decision": "publish",
-   "hash": "0001xvzyoi",
+   "hash": "00001iv1er",
    "outcome": "pubblicata"
   },
   "B5-05": {
@@ -709,21 +764,21 @@
    "outcome": "pubblicata"
   },
   "B5-09": {
-   "status": "corrected_pending_review",
+   "status": "verified",
    "decision": "publish",
-   "hash": "0000mvwvew",
+   "hash": "0001o8ie4y",
    "outcome": "pubblicata"
   },
   "B5-10": {
-   "status": "corrected_pending_review",
+   "status": "verified",
    "decision": "publish",
-   "hash": "0001xvuoef",
+   "hash": "0000f8p0kb",
    "outcome": "pubblicata"
   },
   "B5-11": {
-   "status": "corrected_pending_review",
+   "status": "verified",
    "decision": "publish",
-   "hash": "0000sa8u4j",
+   "hash": "00007d5zz7",
    "outcome": "pubblicata"
   },
   "B5-12": {
@@ -751,10 +806,10 @@
    "outcome": "pubblicata"
   },
   "B5-16": {
-   "status": "corrected_pending_review",
-   "decision": "publish",
-   "hash": "0001l3yyks",
-   "outcome": "pubblicata"
+   "status": "needs_review",
+   "decision": "reserve",
+   "hash": "00015hjapd",
+   "outcome": "archiviata"
   },
   "B5-17": {
    "status": "verified",
@@ -775,9 +830,9 @@
    "outcome": "pubblicata"
   },
   "B5-20": {
-   "status": "corrected_pending_review",
+   "status": "verified",
    "decision": "publish",
-   "hash": "0001ecspso",
+   "hash": "0000i4hbok",
    "outcome": "pubblicata"
   },
   "B5-21": {
@@ -787,10 +842,10 @@
    "outcome": "pubblicata"
   },
   "B5-22": {
-   "status": "corrected_pending_review",
-   "decision": "publish",
-   "hash": "0001gb1g5x",
-   "outcome": "pubblicata"
+   "status": "needs_review",
+   "decision": "reserve",
+   "hash": "00002zr28y",
+   "outcome": "archiviata"
   },
   "B5-23": {
    "status": "verified",
@@ -805,9 +860,9 @@
    "outcome": "pubblicata"
   },
   "B5-25": {
-   "status": "corrected_pending_review",
+   "status": "verified",
    "decision": "publish",
-   "hash": "0001qqciyk",
+   "hash": "00018l1duj",
    "outcome": "pubblicata"
   },
   "B5-26": {
@@ -871,28 +926,28 @@
    "outcome": "pubblicata"
   },
   "M4-EXT-009": {
-   "status": "needs_review",
-   "decision": "reserve",
-   "hash": "0000zaz60w",
-   "outcome": "non pubblicata"
+   "status": "verified",
+   "decision": "publish",
+   "hash": "000001xz0n",
+   "outcome": "pubblicata"
   },
   "M4-EXT-010": {
-   "status": "corrected_pending_review",
-   "decision": "reserve",
-   "hash": "00001t6p3n",
-   "outcome": "non pubblicata"
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0001xos107",
+   "outcome": "pubblicata"
   },
   "M4-EXT-011": {
-   "status": "needs_review",
-   "decision": "reserve",
-   "hash": "00016z2r86",
-   "outcome": "non pubblicata"
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0001v1qt17",
+   "outcome": "pubblicata"
   },
   "M4-EXT-012": {
-   "status": "needs_review",
-   "decision": "reserve",
-   "hash": "000110npgk",
-   "outcome": "non pubblicata"
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0001uhe7d9",
+   "outcome": "pubblicata"
   },
   "M4-EXT-013": {
    "status": "verified",
@@ -961,40 +1016,40 @@
    "outcome": "pubblicata"
   },
   "M4-EXT-024": {
-   "status": "needs_review",
-   "decision": "reserve",
-   "hash": "0001i6318o",
-   "outcome": "non pubblicata"
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0000o089h1",
+   "outcome": "pubblicata"
   },
   "M4-EXT-025": {
    "status": "verified",
-   "decision": "reserve",
-   "hash": "0000gpv06q",
-   "outcome": "non pubblicata"
+   "decision": "publish",
+   "hash": "00017zyc9r",
+   "outcome": "pubblicata"
   },
   "M4-EXT-026": {
-   "status": "corrected_pending_review",
+   "status": "needs_review",
    "decision": "reserve",
-   "hash": "0001mg5mi9",
+   "hash": "0001mn129z",
    "outcome": "non pubblicata"
   },
   "M4-EXT-027": {
    "status": "verified",
-   "decision": "reserve",
-   "hash": "00007jkqfp",
-   "outcome": "non pubblicata"
+   "decision": "publish",
+   "hash": "0000ld0x9i",
+   "outcome": "pubblicata"
   },
   "M4-EXT-028": {
    "status": "verified",
-   "decision": "reserve",
-   "hash": "0000oxvt50",
-   "outcome": "non pubblicata"
+   "decision": "publish",
+   "hash": "0000dh1qe1",
+   "outcome": "pubblicata"
   },
   "M4-EXT-029": {
    "status": "verified",
-   "decision": "reserve",
-   "hash": "0000cl09g0",
-   "outcome": "non pubblicata"
+   "decision": "publish",
+   "hash": "0001qn2kod",
+   "outcome": "pubblicata"
   },
   "M4-EXT-030": {
    "status": "verified",
@@ -1003,10 +1058,10 @@
    "outcome": "pubblicata"
   },
   "M4-EXT-031": {
-   "status": "needs_review",
-   "decision": "reserve",
-   "hash": "0001rkbmrj",
-   "outcome": "non pubblicata"
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0000crn8eo",
+   "outcome": "pubblicata"
   },
   "M4-EXT-032": {
    "status": "verified",
@@ -1014,11 +1069,17 @@
    "hash": "0000thea76",
    "outcome": "pubblicata"
   },
+  "M4-EXT-033": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0000y9cl6m",
+   "outcome": "pubblicata"
+  },
   "M4-EXT-034": {
    "status": "verified",
-   "decision": "reserve",
-   "hash": "0001it62kn",
-   "outcome": "non pubblicata"
+   "decision": "publish",
+   "hash": "0000azp3a8",
+   "outcome": "pubblicata"
   },
   "M4-EXT-035": {
    "status": "verified",
@@ -1028,14 +1089,14 @@
   },
   "M4-EXT-036": {
    "status": "verified",
-   "decision": "reserve",
-   "hash": "0001vun0tt",
-   "outcome": "non pubblicata"
+   "decision": "publish",
+   "hash": "0000wm1jjy",
+   "outcome": "pubblicata"
   },
   "M4-EXT-037": {
-   "status": "corrected_pending_review",
+   "status": "needs_review",
    "decision": "reserve",
-   "hash": "0000aw2zic",
+   "hash": "0001ae0zey",
    "outcome": "non pubblicata"
   },
   "M4-EXT-038": {
@@ -1052,15 +1113,15 @@
   },
   "M4-EXT-040": {
    "status": "verified",
-   "decision": "reserve",
-   "hash": "00006kgcys",
-   "outcome": "non pubblicata"
+   "decision": "publish",
+   "hash": "0000fgri67",
+   "outcome": "pubblicata"
   },
   "M4-EXT-041": {
-   "status": "needs_review",
-   "decision": "reserve",
-   "hash": "0000ygodx7",
-   "outcome": "non pubblicata"
+   "status": "verified",
+   "decision": "publish",
+   "hash": "00005b77dl",
+   "outcome": "pubblicata"
   },
   "M4-EXT-042": {
    "status": "verified",
@@ -1081,10 +1142,10 @@
    "outcome": "pubblicata"
   },
   "M4-EXT-045": {
-   "status": "corrected_pending_review",
-   "decision": "reserve",
-   "hash": "00005ane1k",
-   "outcome": "non pubblicata"
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0000rg17rs",
+   "outcome": "pubblicata"
   },
   "M4-EXT-046": {
    "status": "verified",
@@ -1093,22 +1154,22 @@
    "outcome": "pubblicata"
   },
   "M4-EXT-047": {
-   "status": "corrected_pending_review",
-   "decision": "reserve",
-   "hash": "0001o57phe",
-   "outcome": "non pubblicata"
+   "status": "verified",
+   "decision": "publish",
+   "hash": "00000roba4",
+   "outcome": "pubblicata"
   },
   "M5-EXT-001": {
-   "status": "corrected_pending_review",
-   "decision": "reserve",
-   "hash": "0001ce6l6k",
-   "outcome": "non pubblicata"
+   "status": "verified",
+   "decision": "publish",
+   "hash": "00005nh2fl",
+   "outcome": "pubblicata"
   },
   "M5-EXT-002": {
-   "status": "corrected_pending_review",
-   "decision": "reserve",
-   "hash": "000183vl13",
-   "outcome": "non pubblicata"
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0001wu7po2",
+   "outcome": "pubblicata"
   },
   "M5-EXT-003": {
    "status": "verified",
@@ -1117,21 +1178,27 @@
    "outcome": "pubblicata"
   },
   "M5-EXT-004": {
-   "status": "corrected_pending_review",
+   "status": "needs_review",
    "decision": "reserve",
-   "hash": "0000rp6atm",
+   "hash": "0001dy5g3g",
    "outcome": "non pubblicata"
   },
   "M5-EXT-005": {
    "status": "verified",
-   "decision": "reserve",
-   "hash": "0000jf9awo",
-   "outcome": "non pubblicata"
+   "decision": "publish",
+   "hash": "000098cobx",
+   "outcome": "pubblicata"
   },
   "M5-EXT-006": {
    "status": "verified",
    "decision": "publish",
    "hash": "00002ha0y3",
+   "outcome": "pubblicata"
+  },
+  "M5-EXT-007": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0001le77oh",
    "outcome": "pubblicata"
   },
   "M5-EXT-008": {
@@ -1141,10 +1208,10 @@
    "outcome": "pubblicata"
   },
   "M5-EXT-009": {
-   "status": "needs_review",
-   "decision": "reserve",
-   "hash": "000168nakd",
-   "outcome": "non pubblicata"
+   "status": "verified",
+   "decision": "publish",
+   "hash": "00012q2ael",
+   "outcome": "pubblicata"
   },
   "M5-EXT-010": {
    "status": "verified",
@@ -1153,15 +1220,15 @@
    "outcome": "pubblicata"
   },
   "M5-EXT-011": {
-   "status": "corrected_pending_review",
-   "decision": "reserve",
-   "hash": "0000kmrdz1",
-   "outcome": "non pubblicata"
+   "status": "verified",
+   "decision": "publish",
+   "hash": "00001x1gpb",
+   "outcome": "pubblicata"
   },
   "M5-EXT-012": {
-   "status": "corrected_pending_review",
+   "status": "needs_review",
    "decision": "reserve",
-   "hash": "0000fr6qfr",
+   "hash": "00015vg9fd",
    "outcome": "non pubblicata"
   },
   "M5-EXT-013": {
@@ -1172,9 +1239,15 @@
   },
   "M5-EXT-014": {
    "status": "verified",
-   "decision": "reserve",
-   "hash": "0001fm2su0",
-   "outcome": "non pubblicata"
+   "decision": "publish",
+   "hash": "0000wfoh0p",
+   "outcome": "pubblicata"
+  },
+  "M5-EXT-015": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "00011h4hf3",
+   "outcome": "pubblicata"
   },
   "M5-EXT-016": {
    "status": "verified",
@@ -1184,15 +1257,15 @@
   },
   "M5-EXT-017": {
    "status": "verified",
-   "decision": "reserve",
-   "hash": "0000u24w1b",
-   "outcome": "non pubblicata"
+   "decision": "publish",
+   "hash": "0000xxuj16",
+   "outcome": "pubblicata"
   },
   "M5-EXT-018": {
-   "status": "corrected_pending_review",
-   "decision": "reserve",
-   "hash": "00007mome8",
-   "outcome": "non pubblicata"
+   "status": "verified",
+   "decision": "publish",
+   "hash": "00015hkvmc",
+   "outcome": "pubblicata"
   },
   "M5-EXT-019": {
    "status": "verified",
@@ -1208,9 +1281,9 @@
   },
   "M5-EXT-021": {
    "status": "verified",
-   "decision": "reserve",
-   "hash": "0001omc3g2",
-   "outcome": "non pubblicata"
+   "decision": "publish",
+   "hash": "0001hddagp",
+   "outcome": "pubblicata"
   },
   "M5-EXT-022": {
    "status": "verified",
@@ -1219,16 +1292,16 @@
    "outcome": "pubblicata"
   },
   "M5-EXT-023": {
-   "status": "corrected_pending_review",
-   "decision": "reserve",
-   "hash": "0000xvgudi",
-   "outcome": "non pubblicata"
+   "status": "verified",
+   "decision": "publish",
+   "hash": "00009d3rjc",
+   "outcome": "pubblicata"
   },
   "M5-EXT-024": {
-   "status": "corrected_pending_review",
-   "decision": "reserve",
-   "hash": "0001smxdi2",
-   "outcome": "non pubblicata"
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0000mbie9q",
+   "outcome": "pubblicata"
   },
   "M5-EXT-025": {
    "status": "verified",
@@ -1237,28 +1310,28 @@
    "outcome": "pubblicata"
   },
   "M5-EXT-026": {
-   "status": "needs_review",
-   "decision": "reserve",
-   "hash": "0000oopmi9",
-   "outcome": "non pubblicata"
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0000ynr1z4",
+   "outcome": "pubblicata"
   },
   "M5-EXT-027": {
-   "status": "corrected_pending_review",
-   "decision": "reserve",
-   "hash": "0000dootjf",
-   "outcome": "non pubblicata"
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0000ps3hch",
+   "outcome": "pubblicata"
   },
   "M5-EXT-028": {
    "status": "verified",
-   "decision": "reserve",
-   "hash": "0001o7s74w",
-   "outcome": "non pubblicata"
+   "decision": "publish",
+   "hash": "0000c5lbqr",
+   "outcome": "pubblicata"
   },
   "M5-EXT-029": {
    "status": "verified",
-   "decision": "reserve",
-   "hash": "0000m94fwe",
-   "outcome": "non pubblicata"
+   "decision": "publish",
+   "hash": "0000lea8g7",
+   "outcome": "pubblicata"
   },
   "M5-EXT-030": {
    "status": "verified",
@@ -1267,22 +1340,22 @@
    "outcome": "pubblicata"
   },
   "M5-EXT-031": {
-   "status": "corrected_pending_review",
-   "decision": "reserve",
-   "hash": "0001jygtow",
-   "outcome": "non pubblicata"
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0001ggkdpf",
+   "outcome": "pubblicata"
   },
   "M5-EXT-032": {
    "status": "verified",
-   "decision": "reserve",
-   "hash": "0000nvc1kb",
-   "outcome": "non pubblicata"
+   "decision": "publish",
+   "hash": "0000qo5pbi",
+   "outcome": "pubblicata"
   },
   "M5-EXT-033": {
-   "status": "needs_review",
-   "decision": "reserve",
-   "hash": "0001g6o0yo",
-   "outcome": "non pubblicata"
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0001enhn8d",
+   "outcome": "pubblicata"
   },
   "M5-EXT-034": {
    "status": "needs_review",
@@ -1297,10 +1370,10 @@
    "outcome": "pubblicata"
   },
   "M5-EXT-036": {
-   "status": "corrected_pending_review",
-   "decision": "reserve",
-   "hash": "0000l52092",
-   "outcome": "non pubblicata"
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0001sd7o5b",
+   "outcome": "pubblicata"
   },
   "M5-EXT-037": {
    "status": "verified",
@@ -1333,16 +1406,16 @@
    "outcome": "non pubblicata"
   },
   "M5-EXT-042": {
-   "status": "needs_review",
-   "decision": "reserve",
-   "hash": "0001jsztjl",
-   "outcome": "non pubblicata"
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0000vnfrb5",
+   "outcome": "pubblicata"
   },
   "M5-EXT-043": {
-   "status": "needs_review",
-   "decision": "reserve",
-   "hash": "0001swonf5",
-   "outcome": "non pubblicata"
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0001mqo4ff",
+   "outcome": "pubblicata"
   },
   "M5-EXT-044": {
    "status": "needs_review",
@@ -1351,16 +1424,16 @@
    "outcome": "non pubblicata"
   },
   "M5-EXT-045": {
-   "status": "needs_review",
-   "decision": "reserve",
-   "hash": "0000rrjvc6",
-   "outcome": "non pubblicata"
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0001j1mdiz",
+   "outcome": "pubblicata"
   },
   "M5-EXT-046": {
    "status": "verified",
-   "decision": "reserve",
-   "hash": "00003byook",
-   "outcome": "non pubblicata"
+   "decision": "publish",
+   "hash": "0000eldabh",
+   "outcome": "pubblicata"
   },
   "M5-EXT-047": {
    "status": "needs_review",
@@ -1375,10 +1448,10 @@
    "outcome": "pubblicata"
   },
   "M5-EXT-049": {
-   "status": "corrected_pending_review",
-   "decision": "reserve",
-   "hash": "0001wt8ads",
-   "outcome": "non pubblicata"
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0001tgx41z",
+   "outcome": "pubblicata"
   },
   "M5-EXT-050": {
    "status": "verified",
@@ -1387,22 +1460,22 @@
    "outcome": "pubblicata"
   },
   "M5-EXT-051": {
-   "status": "corrected_pending_review",
-   "decision": "reserve",
-   "hash": "00010m8lwv",
-   "outcome": "non pubblicata"
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0000li7pzf",
+   "outcome": "pubblicata"
   },
   "M5-EXT-052": {
-   "status": "corrected_pending_review",
-   "decision": "reserve",
-   "hash": "0000emmmaw",
-   "outcome": "non pubblicata"
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0001nfvs2u",
+   "outcome": "pubblicata"
   },
   "M5-EXT-053": {
-   "status": "needs_review",
-   "decision": "reserve",
-   "hash": "0000shmxzx",
-   "outcome": "non pubblicata"
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0001u9zje7",
+   "outcome": "pubblicata"
   },
   "M5-EXT-054": {
    "status": "verified",
@@ -1411,10 +1484,10 @@
    "outcome": "pubblicata"
   },
   "M5-EXT-055": {
-   "status": "corrected_pending_review",
-   "decision": "reserve",
-   "hash": "0001me5qd5",
-   "outcome": "non pubblicata"
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0001o3h0ss",
+   "outcome": "pubblicata"
   },
   "M5-EXT-056": {
    "status": "needs_review",
@@ -1429,10 +1502,10 @@
    "outcome": "pubblicata"
   },
   "M5-EXT-058": {
-   "status": "corrected_pending_review",
-   "decision": "reserve",
-   "hash": "0001qya03v",
-   "outcome": "non pubblicata"
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0001b18nra",
+   "outcome": "pubblicata"
   },
   "M5-EXT-059": {
    "status": "verified",
@@ -1471,16 +1544,22 @@
    "outcome": "pubblicata"
   },
   "M5-EXT-065": {
-   "status": "corrected_pending_review",
-   "decision": "reserve",
-   "hash": "0000gs0vgj",
-   "outcome": "non pubblicata"
+   "status": "verified",
+   "decision": "publish",
+   "hash": "00001yndm7",
+   "outcome": "pubblicata"
   },
   "M5-EXT-066": {
-   "status": "corrected_pending_review",
-   "decision": "reserve",
-   "hash": "00012hdk81",
-   "outcome": "non pubblicata"
+   "status": "verified",
+   "decision": "publish",
+   "hash": "00003394p8",
+   "outcome": "pubblicata"
+  },
+  "M5-EXT-067": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "00005hd9e7",
+   "outcome": "pubblicata"
   },
   "M5-EXT-068": {
    "status": "verified",
@@ -1489,10 +1568,10 @@
    "outcome": "pubblicata"
   },
   "M5-EXT-069": {
-   "status": "corrected_pending_review",
-   "decision": "reserve",
-   "hash": "00003ixei8",
-   "outcome": "non pubblicata"
+   "status": "verified",
+   "decision": "publish",
+   "hash": "000190svvs",
+   "outcome": "pubblicata"
   },
   "M5-EXT-070": {
    "status": "verified",
@@ -1501,10 +1580,10 @@
    "outcome": "pubblicata"
   },
   "M5-EXT-071": {
-   "status": "needs_review",
-   "decision": "reserve",
-   "hash": "0001ym1ew1",
-   "outcome": "non pubblicata"
+   "status": "verified",
+   "decision": "publish",
+   "hash": "00002wm2zp",
+   "outcome": "pubblicata"
   },
   "M5-EXT-072": {
    "status": "verified",
@@ -1536,6 +1615,12 @@
    "hash": "0000dawgzn",
    "outcome": "non pubblicata"
   },
+  "M5-EXT-077": {
+   "status": "needs_review",
+   "decision": "reserve",
+   "hash": "0000dpdws6",
+   "outcome": "non pubblicata"
+  },
   "M5-EXT-078": {
    "status": "verified",
    "decision": "publish",
@@ -1554,11 +1639,35 @@
    "hash": "0001bq06l3",
    "outcome": "pubblicata"
   },
+  "M5-EXT-081": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0000t2wrem",
+   "outcome": "pubblicata"
+  },
+  "M5-EXT-082": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "000118fzcl",
+   "outcome": "pubblicata"
+  },
+  "M5-EXT-083": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0001bc6qc7",
+   "outcome": "pubblicata"
+  },
+  "M5-EXT-084": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0000usu742",
+   "outcome": "pubblicata"
+  },
   "M6-EXT-001": {
-   "status": "corrected_pending_review",
-   "decision": "reserve",
-   "hash": "0000obmbhy",
-   "outcome": "non pubblicata"
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0001v50y8q",
+   "outcome": "pubblicata"
   },
   "M6-EXT-002": {
    "status": "verified",
@@ -1575,7 +1684,7 @@
   "M6-EXT-004": {
    "status": "verified",
    "decision": "publish",
-   "hash": "000016ubcw",
+   "hash": "0001bpk6ae",
    "outcome": "pubblicata"
   },
   "M6-EXT-005": {
@@ -1585,16 +1694,16 @@
    "outcome": "pubblicata"
   },
   "M6-EXT-006": {
-   "status": "needs_review",
-   "decision": "reserve",
-   "hash": "0001eeqbkn",
-   "outcome": "non pubblicata"
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0001svyj5w",
+   "outcome": "pubblicata"
   },
   "M6-EXT-007": {
-   "status": "needs_review",
-   "decision": "reserve",
-   "hash": "0000z69lpr",
-   "outcome": "non pubblicata"
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0001pzy2v6",
+   "outcome": "pubblicata"
   },
   "M6-EXT-008": {
    "status": "verified",
@@ -1655,6 +1764,11 @@
    "candidate": "B1-05",
    "level": "fixed",
    "message": "revisione M04: complexity_rating, complexity_why, steps, mistakes — Passaggio del pesto riordinato (i pistacchi per la granella si tengono da parte prima di frullare). Tempo 22 confermato. Complessità 3→2: il frullatore non basta per il 3 e la robiola a fuoco spento non è un'emulsione delicata."
+  },
+  {
+   "candidate": "B1-05",
+   "level": "warning",
+   "message": "passaggio 2: quantità scritta nel testo (\"un cucchiaio di\"): non segue le persone"
   },
   {
    "candidate": "B1-06",
@@ -1842,6 +1956,11 @@
    "message": "audit M07: description_it, equipment, ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
   },
   {
+   "candidate": "B1-25",
+   "level": "fixed",
+   "message": "allergene \"sedano\" aggiunto da ingrediente"
+  },
+  {
    "candidate": "B1-26",
    "level": "fixed",
    "message": "revisione M04: complexity_rating, complexity_why, description_it, steps, pairing — Passaggi riordinati (acqua sul fuoco per prima), rigatoni ora citati nei passaggi. Tempo 35 confermato (sugo e frittura in parallelo). Descrizione ripulita da un riferimento interno ('di questo gruppo'). Birra: English Bitter → Pils."
@@ -1949,7 +2068,7 @@
   {
    "candidate": "B2-07",
    "level": "fixed",
-   "message": "audit M07: description_it, substitutions, ingredients, servings, steps, prep_min, cook_min, total_min, active_min, source_total_min, source_verification, source_verified_at, source_url"
+   "message": "audit M07: description_it, substitutions, equipment, ingredients, servings, steps, prep_min, cook_min, total_min, active_min, source_total_min, source_verification, source_verified_at, source_url"
   },
   {
    "candidate": "B2-08",
@@ -1960,6 +2079,11 @@
    "candidate": "B2-08",
    "level": "warning",
    "message": "passaggio 4: quantità scritta nel testo (\"25 g\"): non segue le persone"
+  },
+  {
+   "candidate": "B2-08",
+   "level": "warning",
+   "message": "passaggio 4: quantità scritta nel testo (\"4 cucchiai di\"): non segue le persone"
   },
   {
    "candidate": "B2-09",
@@ -2120,6 +2244,11 @@
    "candidate": "B4-01",
    "level": "fixed",
    "message": "allergene \"solfiti\" aggiunto da ingrediente"
+  },
+  {
+   "candidate": "B4-01",
+   "level": "warning",
+   "message": "passaggio 6: quantità scritta nel testo (\"4 cucchiai di\"): non segue le persone"
   },
   {
    "candidate": "B4-02",
@@ -2330,6 +2459,11 @@
    "candidate": "B4-18",
    "level": "warning",
    "message": "tempo totale 18 min sotto il minimo realistico 20 (acqua 10 + pasta 9 + 1)"
+  },
+  {
+   "candidate": "B4-18",
+   "level": "warning",
+   "message": "passaggio 5: quantità scritta nel testo (\"4 cucchiai di\"): non segue le persone"
   },
   {
    "candidate": "B4-19",
@@ -2807,6 +2941,26 @@
    "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, source_total_min, source_verification, source_verified_at, source_url"
   },
   {
+   "candidate": "M4-EXT-009",
+   "level": "fixed",
+   "message": "audit M07: title_it, title_original, description_it, source_publication, source_author, source_evidence, complexity_rating, complexity_why, substitutions, mistakes, food_safety, equipment, allergens, ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M4-EXT-010",
+   "level": "fixed",
+   "message": "audit M07: title_it, food_safety, complexity_why, description_it, mistakes, substitutions, ingredients, servings, steps, prep_min, cook_min, total_min, source_total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M4-EXT-011",
+   "level": "fixed",
+   "message": "audit M07: title_it, title_original, description_it, source_publication, source_author, source_evidence, complexity_rating, complexity_why, substitutions, mistakes, food_safety, equipment, allergens, ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M4-EXT-012",
+   "level": "fixed",
+   "message": "audit M07: title_original, description_it, source_publication, source_evidence, substitutions, mistakes, food_safety, equipment, ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
+  },
+  {
    "candidate": "M4-EXT-013",
    "level": "fixed",
    "message": "audit M07: food_safety, ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
@@ -2862,9 +3016,54 @@
    "message": "audit M07: title_it, ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
   },
   {
+   "candidate": "M4-EXT-024",
+   "level": "fixed",
+   "message": "audit M07: title_it, title_original, description_it, pasta_shape, pasta_alternatives, source_publication, source_evidence, substitutions, mistakes, food_safety, equipment, allergens, ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M4-EXT-025",
+   "level": "fixed",
+   "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, active_min, source_total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M4-EXT-027",
+   "level": "fixed",
+   "message": "audit M07: title_it, allergens, food_safety, ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M4-EXT-027",
+   "level": "warning",
+   "message": "nessun passaggio esplicito di cottura della pasta"
+  },
+  {
+   "candidate": "M4-EXT-028",
+   "level": "fixed",
+   "message": "audit M07: title_it, pasta_shape, pasta_alternatives, allergens, ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M4-EXT-028",
+   "level": "fixed",
+   "message": "allergene \"solfiti\" aggiunto da ingrediente"
+  },
+  {
+   "candidate": "M4-EXT-029",
+   "level": "fixed",
+   "message": "audit M07: pasta_shape, ingredients, servings, steps, prep_min, cook_min, total_min, source_total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M4-EXT-029",
+   "level": "fixed",
+   "message": "allergene \"latte\" aggiunto da ingrediente"
+  },
+  {
    "candidate": "M4-EXT-030",
    "level": "fixed",
    "message": "audit M07: allergens, ingredients, servings, steps, prep_min, cook_min, total_min, source_total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M4-EXT-031",
+   "level": "fixed",
+   "message": "audit M07: title_it, title_original, description_it, pasta_shape, pasta_alternatives, source_publication, source_author, source_evidence, complexity_rating, complexity_why, substitutions, mistakes, food_safety, ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
   },
   {
    "candidate": "M4-EXT-032",
@@ -2872,9 +3071,24 @@
    "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
   },
   {
+   "candidate": "M4-EXT-033",
+   "level": "fixed",
+   "message": "audit M07: description_it, source_publication, source_author, source_evidence, equipment, mistakes, ingredients, servings, steps, prep_min, cook_min, total_min, active_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M4-EXT-034",
+   "level": "fixed",
+   "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, active_min, source_verification, source_verified_at, source_url"
+  },
+  {
    "candidate": "M4-EXT-035",
    "level": "fixed",
    "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, source_total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M4-EXT-036",
+   "level": "fixed",
+   "message": "audit M07: food_safety, ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
   },
   {
    "candidate": "M4-EXT-038",
@@ -2887,6 +3101,16 @@
    "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
   },
   {
+   "candidate": "M4-EXT-040",
+   "level": "fixed",
+   "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, source_total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M4-EXT-041",
+   "level": "fixed",
+   "message": "audit M07: title_original, description_it, source_publication, source_author, source_evidence, complexity_rating, complexity_why, substitutions, mistakes, equipment, allergens, ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
+  },
+  {
    "candidate": "M4-EXT-042",
    "level": "fixed",
    "message": "audit M07: complexity_rating, complexity_why, ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
@@ -2897,9 +3121,34 @@
    "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, source_total_min, source_verification, source_verified_at, source_url"
   },
   {
+   "candidate": "M4-EXT-045",
+   "level": "fixed",
+   "message": "audit M07: title_it, pasta_shape, pasta_alternatives, allergens, description_it, mistakes, substitutions, food_safety, ingredients, servings, steps, prep_min, cook_min, total_min, source_total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M4-EXT-045",
+   "level": "fixed",
+   "message": "allergene \"solfiti\" aggiunto da ingrediente"
+  },
+  {
    "candidate": "M4-EXT-046",
    "level": "fixed",
    "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M4-EXT-047",
+   "level": "fixed",
+   "message": "audit M07: description_it, substitutions, food_safety, ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M5-EXT-001",
+   "level": "fixed",
+   "message": "audit M07: title_it, source_publication, source_author, pasta_shape, pasta_alternatives, description_it, mistakes, substitutions, adapted_append, ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M5-EXT-002",
+   "level": "fixed",
+   "message": "audit M07: description_it, substitutions, ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
   },
   {
    "candidate": "M5-EXT-003",
@@ -2912,9 +3161,19 @@
    "message": "allergene \"latte\" aggiunto da ingrediente"
   },
   {
+   "candidate": "M5-EXT-005",
+   "level": "fixed",
+   "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
+  },
+  {
    "candidate": "M5-EXT-006",
    "level": "fixed",
    "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M5-EXT-007",
+   "level": "fixed",
+   "message": "audit M07: title_it, description_it, pasta_shape, pasta_alternatives, source_author, source_evidence, ingredients, servings, steps, prep_min, cook_min, total_min, active_min, source_total_min, source_verification, source_verified_at, source_url"
   },
   {
    "candidate": "M5-EXT-008",
@@ -2922,9 +3181,19 @@
    "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
   },
   {
+   "candidate": "M5-EXT-009",
+   "level": "fixed",
+   "message": "audit M07: description_it, source_publication, source_evidence, substitutions, mistakes, equipment, ingredients, servings, steps, prep_min, cook_min, total_min, source_total_min, source_verification, source_verified_at, source_url"
+  },
+  {
    "candidate": "M5-EXT-010",
    "level": "fixed",
    "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M5-EXT-011",
+   "level": "fixed",
+   "message": "audit M07: description_it, substitutions, ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
   },
   {
    "candidate": "M5-EXT-013",
@@ -2932,12 +3201,37 @@
    "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
   },
   {
+   "candidate": "M5-EXT-014",
+   "level": "fixed",
+   "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M5-EXT-015",
+   "level": "fixed",
+   "message": "audit M07: title_it, description_it, pasta_shape, pasta_alternatives, source_author, source_publication, source_evidence, equipment, ingredients, servings, steps, prep_min, cook_min, total_min, active_min, source_total_min, source_verification, source_verified_at, source_url"
+  },
+  {
    "candidate": "M5-EXT-016",
    "level": "fixed",
    "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, source_total_min, source_verification, source_verified_at, source_url"
   },
   {
+   "candidate": "M5-EXT-017",
+   "level": "fixed",
+   "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M5-EXT-018",
+   "level": "fixed",
+   "message": "audit M07: description_it, substitutions, ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
+  },
+  {
    "candidate": "M5-EXT-019",
+   "level": "fixed",
+   "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M5-EXT-021",
    "level": "fixed",
    "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
   },
@@ -2947,9 +3241,54 @@
    "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, source_total_min, source_verification, source_verified_at, source_url"
   },
   {
+   "candidate": "M5-EXT-023",
+   "level": "fixed",
+   "message": "audit M07: description_it, mistakes, substitutions, ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M5-EXT-024",
+   "level": "fixed",
+   "message": "audit M07: title_it, pasta_shape, description_it, mistakes, substitutions, food_safety, ingredients, servings, steps, prep_min, cook_min, total_min, active_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M5-EXT-024",
+   "level": "fixed",
+   "message": "allergene \"latte\" aggiunto da ingrediente"
+  },
+  {
    "candidate": "M5-EXT-025",
    "level": "fixed",
    "message": "audit M07: title_it, description_it, pasta_shape, pasta_alternatives, complexity_why, equipment, source_evidence, ingredients, servings, steps, prep_min, cook_min, total_min, active_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M5-EXT-026",
+   "level": "fixed",
+   "message": "audit M07: title_it, title_original, description_it, pasta_shape, pasta_alternatives, region, source_publication, source_author, source_evidence, substitutions, mistakes, food_safety, equipment, allergens, ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M5-EXT-027",
+   "level": "fixed",
+   "message": "audit M07: title_it, description_it, mistakes, substitutions, ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M5-EXT-028",
+   "level": "fixed",
+   "message": "audit M07: title_it, pasta_shape, ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M5-EXT-029",
+   "level": "fixed",
+   "message": "audit M07: allergens, ingredients, servings, steps, prep_min, cook_min, total_min, source_total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M5-EXT-029",
+   "level": "warning",
+   "message": "ingrediente non citato nei passaggi: \"penne\""
+  },
+  {
+   "candidate": "M5-EXT-029",
+   "level": "warning",
+   "message": "ingrediente non citato nei passaggi: \"basilico o prezzemolo\""
   },
   {
    "candidate": "M5-EXT-030",
@@ -2957,9 +3296,39 @@
    "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, source_total_min, source_verification, source_verified_at, source_url"
   },
   {
+   "candidate": "M5-EXT-031",
+   "level": "fixed",
+   "message": "audit M07: title_it, description_it, food_safety, equipment, complexity_why, ingredients, servings, steps, prep_min, cook_min, total_min, source_total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M5-EXT-031",
+   "level": "fixed",
+   "message": "allergene \"solfiti\" aggiunto da ingrediente"
+  },
+  {
+   "candidate": "M5-EXT-032",
+   "level": "fixed",
+   "message": "audit M07: allergens, ingredients, servings, steps, prep_min, cook_min, total_min, source_total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M5-EXT-032",
+   "level": "fixed",
+   "message": "allergene \"uova\" aggiunto da ingrediente"
+  },
+  {
+   "candidate": "M5-EXT-033",
+   "level": "fixed",
+   "message": "audit M07: title_it, title_original, description_it, source_publication, source_author, source_evidence, complexity_rating, complexity_why, substitutions, mistakes, food_safety, equipment, allergens, ingredients, servings, steps, prep_min, cook_min, total_min, source_total_min, source_verification, source_verified_at, source_url"
+  },
+  {
    "candidate": "M5-EXT-035",
    "level": "fixed",
    "message": "audit M07: complexity_rating, complexity_why, substitutions, ingredients, servings, steps, prep_min, cook_min, total_min, source_total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M5-EXT-036",
+   "level": "fixed",
+   "message": "audit M07: title_it, description_it, mistakes, substitutions, complexity_why, ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
   },
   {
    "candidate": "M5-EXT-037",
@@ -2970,6 +3339,26 @@
    "candidate": "M5-EXT-039",
    "level": "fixed",
    "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, source_total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M5-EXT-042",
+   "level": "fixed",
+   "message": "audit M07: title_it, title_original, description_it, source_publication, source_author, source_evidence, complexity_rating, complexity_why, substitutions, mistakes, food_safety, equipment, ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M5-EXT-043",
+   "level": "fixed",
+   "message": "audit M07: title_it, title_original, description_it, source_publication, source_author, source_evidence, substitutions, mistakes, equipment, allergens, ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M5-EXT-045",
+   "level": "fixed",
+   "message": "audit M07: title_it, description_it, source_publication, source_author, source_evidence, food_safety, equipment, allergens, ingredients, servings, steps, prep_min, cook_min, total_min, active_min, source_total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M5-EXT-046",
+   "level": "fixed",
+   "message": "audit M07: title_it, complexity_rating, complexity_why, equipment, ingredients, servings, steps, prep_min, cook_min, total_min, active_min, source_verification, source_verified_at, source_url"
   },
   {
    "candidate": "M5-EXT-048",
@@ -2987,9 +3376,39 @@
    "message": "allergene \"arachidi\" aggiunto da ingrediente"
   },
   {
+   "candidate": "M5-EXT-049",
+   "level": "fixed",
+   "message": "audit M07: title_it, description_it, mistakes, substitutions, food_safety, ingredients, servings, steps, prep_min, cook_min, total_min, source_total_min, source_verification, source_verified_at, source_url"
+  },
+  {
    "candidate": "M5-EXT-050",
    "level": "fixed",
    "message": "audit M07: description_it, source_publication, source_author, source_evidence, substitutions, equipment, ingredients, servings, steps, prep_min, cook_min, total_min, source_total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M5-EXT-051",
+   "level": "fixed",
+   "message": "audit M07: description_it, substitutions, ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M5-EXT-052",
+   "level": "fixed",
+   "message": "audit M07: title_it, description_it, pasta_shape, pasta_alternatives, allergens, mistakes, substitutions, equipment, food_safety, complexity_rating, complexity_why, ingredients, servings, steps, prep_min, cook_min, total_min, source_total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M5-EXT-053",
+   "level": "fixed",
+   "message": "audit M07: title_it, description_it, complexity_rating, complexity_why, source_author, source_publication, source_evidence, equipment, mistakes, food_safety, allergens, ingredients, servings, steps, prep_min, cook_min, total_min, active_min, source_total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M5-EXT-053",
+   "level": "fixed",
+   "message": "allergene \"latte\" aggiunto da ingrediente"
+  },
+  {
+   "candidate": "M5-EXT-053",
+   "level": "fixed",
+   "message": "allergene \"solfiti\" aggiunto da ingrediente"
   },
   {
    "candidate": "M5-EXT-054",
@@ -2997,9 +3416,19 @@
    "message": "audit M07: description_it, food_safety, ingredients, servings, steps, prep_min, cook_min, total_min, active_min, source_total_min, source_verification, source_verified_at, source_url"
   },
   {
+   "candidate": "M5-EXT-055",
+   "level": "fixed",
+   "message": "audit M07: description_it, mistakes, substitutions, ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
+  },
+  {
    "candidate": "M5-EXT-057",
    "level": "fixed",
    "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M5-EXT-058",
+   "level": "fixed",
+   "message": "audit M07: description_it, mistakes, substitutions, complexity_why, ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
   },
   {
    "candidate": "M5-EXT-059",
@@ -3032,14 +3461,39 @@
    "message": "audit M07: food_safety, ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
   },
   {
+   "candidate": "M5-EXT-065",
+   "level": "fixed",
+   "message": "audit M07: description_it, mistakes, substitutions, ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M5-EXT-066",
+   "level": "fixed",
+   "message": "audit M07: description_it, food_safety, complexity_why, ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M5-EXT-067",
+   "level": "fixed",
+   "message": "audit M07: source_author, source_evidence, ingredients, servings, steps, prep_min, cook_min, total_min, active_min, source_verification, source_verified_at, source_url"
+  },
+  {
    "candidate": "M5-EXT-068",
    "level": "fixed",
    "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, source_total_min, source_verification, source_verified_at, source_url"
   },
   {
+   "candidate": "M5-EXT-069",
+   "level": "fixed",
+   "message": "audit M07: description_it, ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
+  },
+  {
    "candidate": "M5-EXT-070",
    "level": "fixed",
    "message": "audit M07: title_it, description_it, equipment, substitutions, ingredients, servings, steps, prep_min, cook_min, total_min, active_min, source_total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M5-EXT-071",
+   "level": "fixed",
+   "message": "audit M07: title_it, description_it, source_publication, source_author, source_evidence, allergens, ingredients, servings, steps, prep_min, cook_min, total_min, active_min, source_verification, source_verified_at, source_url"
   },
   {
    "candidate": "M5-EXT-072",
@@ -3072,6 +3526,31 @@
    "message": "audit M07: mistakes, source_evidence, ingredients, servings, steps, prep_min, cook_min, total_min, active_min, source_total_min, source_verification, source_verified_at, source_url"
   },
   {
+   "candidate": "M5-EXT-081",
+   "level": "fixed",
+   "message": "audit M07: source_author, source_evidence, ingredients, servings, steps, prep_min, cook_min, total_min, active_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M5-EXT-082",
+   "level": "fixed",
+   "message": "audit M07: source_publication, source_evidence, ingredients, servings, steps, prep_min, cook_min, total_min, active_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M5-EXT-083",
+   "level": "fixed",
+   "message": "audit M07: title_it, region, source_publication, source_evidence, ingredients, servings, steps, prep_min, cook_min, total_min, active_min, source_total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M5-EXT-084",
+   "level": "fixed",
+   "message": "audit M07: description_it, source_publication, source_author, source_evidence, equipment, ingredients, servings, steps, prep_min, cook_min, total_min, active_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M6-EXT-001",
+   "level": "fixed",
+   "message": "audit M07: title_it, description_it, complexity_why, adapted_append, ingredients, servings, steps, prep_min, cook_min, total_min, source_total_min, source_verification, source_verified_at, source_url"
+  },
+  {
    "candidate": "M6-EXT-002",
    "level": "fixed",
    "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, active_min, source_verification, source_verified_at, source_url"
@@ -3090,6 +3569,16 @@
    "candidate": "M6-EXT-005",
    "level": "fixed",
    "message": "audit M07: equipment, substitutions, ingredients, servings, steps, prep_min, cook_min, total_min, active_min, source_total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M6-EXT-006",
+   "level": "fixed",
+   "message": "audit M07: title_it, description_it, region, complexity_rating, complexity_why, source_publication, source_author, source_evidence, equipment, food_safety, substitutions, mistakes, allergens, ingredients, servings, steps, prep_min, cook_min, total_min, active_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M6-EXT-007",
+   "level": "fixed",
+   "message": "audit M07: description_it, region, source_publication, source_author, source_evidence, equipment, food_safety, allergens, ingredients, servings, steps, prep_min, cook_min, total_min, active_min, source_verification, source_verified_at, source_url"
   },
   {
    "candidate": "M6-EXT-008",

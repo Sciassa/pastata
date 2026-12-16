@@ -1,0 +1,177 @@
+{
+ "candidate_id": "M5-EXT-083",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://cucinaverace.com/ricette/pasta-e-baccala-alla-pugliese",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 4",
+  "tempi": "fonte 15/30/45: coerente",
+  "passaggi": "come nella fonte",
+  "sicurezza": "pesce cotto finché si sfalda",
+  "allergeni": "glutine, pesce"
+ },
+ "findings": [
+  "Fonte letta (JSON-LD, Cucina Verace, 4 porzioni): pasta e baccalà alla pugliese con troccoli o spaghetti.",
+  "Dosi app per 2 (190 g di spaghetti, 220 g di baccalà, 35 g di olive) non della fonte: sostituite."
+ ],
+ "decision": "publish",
+ "reason": "Promossa M08: fonte letta (JSON-LD, 4 porzioni), dosi della fonte.",
+ "patch": {
+  "title_it": "Spaghetti con baccalà alla pugliese, pomodoro e olive nere",
+  "region": "Puglia",
+  "source_publication": "Cucina Verace",
+  "source_evidence": "Ricetta letta (JSON-LD): pasta e baccalà alla pugliese per 4 con 360 g di troccoli o spaghetti, 350 g di baccalà ammollato, 400 g di pelati, 80 g di olive nere.",
+  "ingredients": [
+   {
+    "name": "spaghetti",
+    "qty": 360,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "note": "o troccoli, come indica la fonte",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "baccalà dissalato già ammollato",
+    "qty": 350,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "pomodori pelati",
+    "qty": 400,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olive nere denocciolate",
+    "qty": 80,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "capperi dissalati",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "cipolla bianca piccola",
+    "qty": 1,
+    "unit": "pz",
+    "group": "condimento",
+    "scale": "byPiece",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "aglio",
+    "qty": 1,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "qty": 4,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "prezzemolo",
+    "qty": 1,
+    "unit": "ciuffo",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "peperoncino",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Controlla il baccalà, elimina eventuali lische e la pelle, asciugalo e taglialo a pezzi regolari. Sciacqua i capperi sotto l'acqua corrente, trita finemente la cipolla e il prezzemolo e schiaccia i pomodori pelati.",
+    "minutes": 12,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "Scalda l'olio in una padella larga, aggiungi la cipolla e l'aglio e falli appassire a fuoco dolce per 5 minuti.",
+    "minutes": 5,
+    "timer_min": 5,
+    "technique": "saute"
+   },
+   {
+    "text": "Unisci i pomodori pelati, poco peperoncino, le olive nere e i capperi e cuoci 15 minuti, finché il sugo diventa denso.",
+    "minutes": 15,
+    "timer_min": 15,
+    "technique": "simmer"
+   },
+   {
+    "text": "Sistema i pezzi di baccalà nel sugo, copri parzialmente e cuoci 8-10 minuti a fuoco medio-basso, girandoli una sola volta con delicatezza; assaggia prima di regolare di sale.",
+    "minutes": 10,
+    "timer_min": 8,
+    "technique": "simmer"
+   },
+   {
+    "text": "Intanto cuoci gli spaghetti in acqua bollente leggermente salata e scolali al dente.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "Trasferiscili nella padella con il sugo, aggiungi poca acqua di cottura e manteca per 1-2 minuti; completa con il prezzemolo tritato e servi.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "prep_min": 15,
+  "cook_min": 30,
+  "total_min": 45,
+  "active_min": 35,
+  "source_total_min": 45,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://cucinaverace.com/ricette/pasta-e-baccala-alla-pugliese"
+ }
+}

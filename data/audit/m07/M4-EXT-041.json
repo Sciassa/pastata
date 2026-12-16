@@ -1,18 +1,192 @@
 {
  "candidate_id": "M4-EXT-041",
- "status": "needs_review",
+ "status": "verified",
  "reviewed_at": "2026-12-16",
- "source_read": "none",
- "source_url": "https://www.barilla.com/it-it/ricette/tutte/trofie-con-pesto-alla-genovese-con-patate-e-fagiolini",
- "source_servings": null,
+ "source_read": "alt",
+ "source_url": "https://blog.giallozafferano.it/cuochinprogress/ricetta-trofie-al-pesto-patate-e-fagiolini/",
+ "source_servings": 4,
  "checks": {
-  "quantità": "non verificabili",
-  "tempi": "non verificabili"
+  "quantità": "trascritte dalla fonte alternativa per 4",
+  "tempi": "fonte 15/20 (totale non dichiarato); pesto mentre l'acqua scalda, poi fagiolini 8, ritorno a bollore, patate 5, trofie circa 12, condimento 2: totale 45",
+  "passaggi": "pesto al mortaio; fagiolini, patate e trofie in sequenza nella stessa acqua; condimento a crudo in ciotola",
+  "sicurezza": "nessun punto critico",
+  "allergeni": "glutine, latte, frutta a guscio (pinoli)"
  },
  "findings": [
-  "Fonte non letta (403) e nessuna fonte alternativa indicata."
+  "Fonte originale Barilla non leggibile (403): usata la ricetta del blog Giallo Zafferano 'Cuochinprogress', stesso piatto (trofie, pesto genovese, patate, fagiolini).",
+  "Dosi per 2 sostituite con quelle della fonte per 4: 500 g di trofie, 250 g di fagiolini, 300 g di patate, pesto con 50 g di basilico, mezzo bicchiere d'olio, parmigiano e pecorino sardo.",
+  "Metodo della fonte: fagiolini lessati per primi e raffreddati in acqua e ghiaccio, poi patate e trofie nella stessa acqua; pesto al mortaio invece del frullatore.",
+  "Tempo: la fonte indica 15 + 20 min, senza acqua da portare a bollore e con le tre cotture in sequenza: totale 45."
  ],
- "decision": "reserve",
- "reason": "fonte (barilla.com) non leggibile: accesso negato (403); dosi e metodo non verificabili",
- "patch": {}
+ "decision": "publish",
+ "reason": "promossa M08: fonte originale Barilla bloccata (403); letta fonte alternativa dello stesso piatto (blog Giallo Zafferano 'Cuochinprogress') con dosi per 4",
+ "patch": {
+  "title_original": "Trofie al pesto patate e fagiolini",
+  "description_it": "Trofie, patate e fagiolini cotti nella stessa acqua, uno dopo l'altro, e conditi in ciotola con pesto genovese pestato al mortaio.",
+  "source_publication": "Giallo Zafferano (blog Cuochinprogress)",
+  "source_author": "Cuochinprogress",
+  "source_evidence": "Ricetta 'Trofie al pesto patate e fagiolini' del blog Cuochinprogress su Giallo Zafferano letta (JSON-LD): 500 g di trofie, 250 g di fagiolini, 300 g di patate, pesto al mortaio, per 4. La fonte iniziale Barilla risponde 403.",
+  "complexity_rating": 3,
+  "complexity_why": "Pesto al mortaio e tre cotture in sequenza nella stessa acqua.",
+  "substitutions": [
+   "Frullatore a impulsi, con lame e bicchiere freddi, al posto del mortaio.",
+   "Fagiolini surgelati."
+  ],
+  "mistakes": [
+   "Taglia le patate a dadini piccoli e uguali, così cuociono insieme alle trofie.",
+   "Non scaldare il pesto: si condisce in ciotola, fuori dal fuoco."
+  ],
+  "equipment": [
+   "pentola",
+   "mortaio con pestello",
+   "schiumarola",
+   "ciotola con acqua e ghiaccio",
+   "ciotola ampia",
+   "coltello",
+   "tagliere"
+  ],
+  "allergens": [
+   "glutine",
+   "latte",
+   "frutta-a-guscio"
+  ],
+  "ingredients": [
+   {
+    "name": "trofie",
+    "qty": 500,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "fagiolini",
+    "qty": 250,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "patate",
+    "qty": 300,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "basilico",
+    "qty": 50,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "component": "pesto",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio extravergine d’oliva",
+    "qty": 0.5,
+    "unit": "bicchiere",
+    "group": "dispensa",
+    "pantry": true,
+    "component": "pesto",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "aglio",
+    "qty": 1,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "pantry": true,
+    "component": "pesto",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "parmigiano reggiano grattugiato",
+    "qty": 6,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "component": "pesto",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "pecorino sardo grattugiato",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "component": "pesto",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "pinoli",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "component": "pesto",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sale grosso",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "per il pesto e per l'acqua",
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Lava il basilico e asciugalo bene su un canovaccio. Monda i fagiolini, tagliali in due o tre pezzi e lavali; pela le patate e tagliale a dadini di circa 1 cm. Metti sul fuoco una pentola d'acqua.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "Nel mortaio pesta l'aglio con un po' di sale grosso fino a crema, poi i pinoli; aggiungi il basilico e pestalo con movimento rotatorio. Incorpora parmigiano e pecorino e infine l'olio a filo.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "blend"
+   },
+   {
+    "text": "Quando l'acqua bolle, salala e lessa i fagiolini per circa 8 minuti, che restino croccanti; scolali con una schiumarola in acqua e ghiaccio. Tieni l'acqua sul fuoco.",
+    "minutes": 8,
+    "timer_min": 8,
+    "technique": "boil"
+   },
+   {
+    "text": "Nella stessa acqua sbollenta le patate per 5 minuti, poi aggiungi le trofie e cuocile al dente.",
+    "minutes": 17,
+    "timer_min": 12,
+    "technique": "boil"
+   },
+   {
+    "text": "Metti il pesto in una ciotola ampia, versaci trofie e patate scolate, i fagiolini e due mestoli di acqua di cottura; mescola bene e servi subito, ben caldo.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "prep_min": 15,
+  "cook_min": 30,
+  "total_min": 45,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://blog.giallozafferano.it/cuochinprogress/ricetta-trofie-al-pesto-patate-e-fagiolini/"
+ }
 }

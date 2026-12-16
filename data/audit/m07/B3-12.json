@@ -1,21 +1,23 @@
 {
  "candidate_id": "B3-12",
- "status": "corrected_pending_review",
+ "status": "verified",
  "reviewed_at": "2026-12-16",
  "source_read": "jsonld",
  "source_url": "https://giadzy.com/blogs/recipes/spicy-lemon-pasta-with-crispy-breadcrumbs",
  "source_servings": 6,
  "checks": {
-  "quantità": "trascritte dalla fonte per 6: 1 confezione di casarecce (1 lb → 454 g), olio 1/4 cup → 60 ml + 2 cucchiai, 1 cucchiaio di crema di peperoncino, 1 limone grande; parmigiano 1 cup ≈ 90 g e pangrattato 3/4 cup ≈ 80 g (stime)",
+  "quantità": "trascritte dalla fonte per 6: 1 confezione di casarecce Giadzy (500 g: la confezione doppia in vendita sul sito pesa 2,2 lb), olio 1/4 cup → 60 ml + 2 cucchiai, 1 cucchiaio di crema di peperoncino, 1 limone grande; parmigiano e pangrattato con la tabella King Arthur (C1)",
   "tempi": "fonte 15/15/30; acqua 10 + pasta 11 + finitura: totale 24",
   "passaggi": "metodo della fonte: pangrattato tostato a parte, peperoncino nell'olio, pasta saltata con limone, parmigiano fuori dal fuoco",
   "sicurezza": "nessun rischio particolare",
   "allergeni": "glutine, latte"
  },
  "findings": [
+  "Confezione di pasta: la fonte indica «1 box» di casarecce Giadzy; sul sito Giadzy la confezione doppia pesa 2,2 lb, quindi una scatola = 500 g (prima assunta da 1 lb, 454 g).",
+  "Conversione documentata (C1): parmigiano grattugiato 1 cup = 100 g (King Arthur, Parmesan cheese grated: 1/2 cup = 50 g).",
+  "Conversione documentata (C1): pangrattato 3/4 di cup = 84 g (King Arthur, Breadcrumbs dried: 1/4 cup = 28 g).",
   "L'ingrediente pasta era «spaghetti» in una scheda di casarecce: corretto in casarecce come nella fonte.",
   "Proposta scalata ×3 inutilizzabile (3 limoni, 12 cucchiai d'olio): dosi riscritte dalla fonte per 6.",
-  "Cup di parmigiano e pangrattato convertite in grammi (stime); confezione di pasta assunta da 1 lb.",
   "Tolte le dosi nei passaggi (un cucchiaio d'olio)."
  ],
  "decision": "publish",
@@ -24,11 +26,11 @@
   "ingredients": [
    {
     "name": "casarecce",
-    "qty": 454,
+    "qty": 500,
     "unit": "g",
     "group": "pasta",
     "essential": true,
-    "note": "una confezione da 1 lb",
+    "note": "una confezione Giadzy da 500 g",
     "optional": false,
     "pantry": false
    },
@@ -62,11 +64,11 @@
    },
    {
     "name": "Parmigiano Reggiano grattugiato",
-    "qty": 90,
+    "qty": 100,
     "unit": "g",
     "group": "condimento",
     "essential": true,
-    "note": "1 cup grattugiato fine, circa 90 g",
+    "note": "1 cup grattugiato fine",
     "optional": false,
     "pantry": false
    },
@@ -82,12 +84,12 @@
    },
    {
     "name": "pangrattato",
-    "qty": 80,
+    "qty": 84,
     "unit": "g",
     "group": "guarnizione",
     "essential": true,
     "pantry": true,
-    "note": "3/4 di cup, circa 80 g",
+    "note": "3/4 di cup",
     "optional": false
    },
    {

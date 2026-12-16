@@ -1,22 +1,25 @@
 {
  "candidate_id": "B5-20",
- "status": "corrected_pending_review",
+ "status": "verified",
  "reviewed_at": "2026-12-16",
  "source_read": "page",
  "source_url": "https://vetricommunity.org/recipes/chimichurri-pasta-salad",
- "source_servings": 4,
+ "source_servings": 2,
  "checks": {
-  "quantità": "trascritte dalla pagina (6 oz = 170,1 g di pasta, 15,5 oz = 439,4 g di fagioli, ½ cup di aceto = 120 ml, ¾ cup d'olio = 180 ml); erbe in cucchiai (1 cup = 16); spinacino 2 cups ≈ 60 g e pomodorini 1 pint ≈ 300 g stimati",
-  "porzioni": "la fonte non dichiara le persone: 4 stimate",
+  "quantità": "trascritte dalla pagina (6 oz = 170,1 g di pasta, 15,5 oz = 439,4 g di fagioli, ½ cup di aceto = 120 ml, ¾ cup d'olio = 180 ml, 1 cup = 240 ml, misura legale USA per l'etichettatura); erbe in cucchiai (1 cup = 16); spinacino 2 cup → 60 g e pomodorini 1 pint → 298 g (C1, USDA)",
+  "porzioni": "non dichiarate: 170,1 g di pasta / 100 g = 1,7 → 2 (C2)",
   "tempi": "fonte senza tempi; salsa 5, acqua e pasta 21, raffreddamento e verdure: 30",
   "passaggi": "metodo della fonte: salsa frullata, pasta raffreddata sotto l'acqua, verdure crude, salsa aggiunta a piacere",
   "sicurezza": "conservare in frigo",
   "allergeni": "glutine, solfiti (aceto)"
  },
  "findings": [
-  "Pagina letta: è una 'garlic herb pasta salad' con salsa tipo chimichurri; resa non dichiarata, 4 persone stimate.",
-  "Pasta normale (non integrale) 170 g; fagioli una lattina intera; cipolla rossa, 2 zucchine, un peperone intero come nella fonte; aggiunto il coriandolo non facoltativo.",
-  "La salsa è in eccesso (olio 180 ml, aceto 120 ml): se ne usa una parte, il resto si conserva; stime da tazza per spinacino e pomodorini da rivedere."
+  "Pagina letta: è una «garlic herb pasta salad» con salsa tipo chimichurri.",
+  "Conversione documentata (C2): la fonte non dichiara le porzioni; 6 oz di pasta (170,1 g) / 100 g = 1,7, arrotondato a 2 porzioni (prima 4 stimate).",
+  "Conversione documentata (C1): spinacino 2 cup = 60 g (USDA FoodData Central 168462, Spinach, raw: 1 cup = 30 g).",
+  "Conversione documentata (C1): pomodorini 1 pint (2 cup) = 298 g (USDA FoodData Central 170457, Tomatoes, red, ripe: 1 cup cherry tomatoes = 149 g).",
+  "La salsa è abbondante (olio 180 ml, aceto 120 ml): la fonte la aggiunge a piacere, il resto si conserva.",
+  "Pasta normale (non integrale) 170 g; fagioli una lattina intera; cipolla rossa, 2 zucchine, un peperone intero come nella fonte; aggiunto il coriandolo non facoltativo."
  ],
  "decision": "publish",
  "patch": {
@@ -145,17 +148,17 @@
     "qty": 60,
     "unit": "g",
     "group": "condimento",
-    "note": "tritato grossolanamente",
+    "note": "2 cup, tritato grossolanamente",
     "essential": false,
     "optional": false,
     "pantry": false
    },
    {
     "name": "pomodorini",
-    "qty": 300,
+    "qty": 298,
     "unit": "g",
     "group": "condimento",
-    "note": "a metà o in quarti",
+    "note": "1 pint, a metà o in quarti",
     "essential": false,
     "optional": false,
     "pantry": false
@@ -181,7 +184,7 @@
     "pantry": false
    }
   ],
-  "servings": 4,
+  "servings": 2,
   "steps": [
    {
     "text": "Per la salsa frulla aceto, sale, aglio, un quarto della cipolla rossa, peperoncino, coriandolo, metà del prezzemolo, origano e olio fino alla consistenza che preferisci (o trita finemente erbe e verdure e mescola). Assaggia e tieni da parte.",

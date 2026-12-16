@@ -1,20 +1,20 @@
 {
  "candidate_id": "B5-04",
- "status": "corrected_pending_review",
+ "status": "verified",
  "reviewed_at": "2026-12-16",
  "source_read": "jsonld",
  "source_url": "https://sbs.com.au/food/recipe/peruvian-style-spaghetti-pesto-tallarines-verdes/52p9ot8l8",
  "source_servings": 4,
  "checks": {
-  "quantità": "trascritte dalla fonte per 4 (400 g di spaghetti, 200 g di spinaci, 125 ml di latte evaporato, 25 g di noci, 150 g di formaggio); basilico 3 cups ≈ 72 g stimato",
+  "quantità": "trascritte dalla fonte per 4 (400 g di spaghetti, 200 g di spinaci, 125 ml di latte evaporato, 25 g di noci, 150 g di formaggio); basilico 3 cup di foglie → 72 g (C1, USDA)",
   "tempi": "fonte 10/15 senza totale; acqua 10 + pasta 10 + condimento: 25",
   "passaggi": "metodo della fonte: soffritto raffreddato e frullato con il resto, pasta condita nella pentola con 60 ml d'acqua",
   "sicurezza": "nessun rischio particolare",
   "allergeni": "glutine, latte, frutta a guscio"
  },
  "findings": [
+  "Conversione documentata (C1): basilico 3 cup di foglie = 72 g (USDA FoodData Central 172232, Basil, fresh: 1/4 cup di foglie intere = 6 g, cioè 24 g per cup; assente nella tabella King Arthur).",
   "Le dosi erano già quelle della fonte per 4; corretti olio (60 ml), formaggio (150 g) e noci (25 g).",
-  "Basilico: 3 cups di foglie ≈ 72 g (USDA, 1 cup = 24 g): stima da rivedere.",
   "Tutto il formaggio va nel frullato come nella fonte; queso fresco indicato per primo."
  ],
  "decision": "publish",
@@ -73,7 +73,7 @@
     "unit": "g",
     "group": "condimento",
     "essential": true,
-    "note": "solo foglie",
+    "note": "solo foglie, 3 cup",
     "optional": false,
     "pantry": false
    },

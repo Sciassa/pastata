@@ -1,6 +1,6 @@
 {
  "candidate_id": "B1-23",
- "status": "corrected_pending_review",
+ "status": "verified",
  "reviewed_at": "2026-12-16",
  "source_read": "jsonld",
  "source_url": "https://blog.giallozafferano.it/vaipinacucina/pasta-e-ceci-con-rosmarino",
@@ -8,12 +8,12 @@
  "checks": {
   "quantità": "trascritte dalla fonte per 2 (250 g di ceci cotti, 100 g di pasta, 400 ml d'acqua, 50 ml d'olio, 3 g di sale)",
   "tempi": "la fonte (5/35) lessa i ceci secchi ammollati; con ceci già cotti totale 29",
-  "passaggi": "ricostruiti dalla fonte, che ha passaggi vuoti: ceci col rosmarino, parte frullata, pasta nei ceci, olio caldo aromatizzato versato alla fine",
+  "passaggi": "metodo della fonte (testo completo): ceci con sale e rosmarino, acqua in parte tolta e riaggiunta, un quinto dei ceci frullato, pasta cotta nei ceci, olio caldo con aglio e rosmarino versato alla fine",
   "sicurezza": "nessun rischio particolare",
   "allergeni": "glutine"
  },
  "findings": [
-  "Fonte con passaggi incompleti: metodo ricostruito dal testo, da verificare.",
+  "Conversione documentata (C4): l'elenco della fonte indica 250 g di ceci già cotti, 1 rametto di rosmarino e 1 spicchio d'aglio, mentre il racconto lessa i ceci secchi con rosmarino e aglio e poi li riusa nell'olio; vale l'elenco: ceci cotti, un solo rametto (parte nei ceci, parte nell'olio) e l'aglio solo nell'olio finale.",
   "Olio usato alla fine, caldo con aglio e rosmarino, non per il soffritto iniziale.",
   "Pepe non presente nella fonte: tolto.",
   "Tolte le dosi d'acqua nei passaggi (750/500 ml): 400 ml come nella fonte."

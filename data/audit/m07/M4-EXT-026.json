@@ -1,6 +1,6 @@
 {
  "candidate_id": "M4-EXT-026",
- "status": "corrected_pending_review",
+ "status": "needs_review",
  "reviewed_at": "2026-12-16",
  "source_read": "page",
  "source_url": "https://en.ceciliatupac.com/post/peruvian-beef-tallarin-saltado",
@@ -19,7 +19,7 @@
   "Resta in riserva: metodo e porzioni non verificabili."
  ],
  "decision": "reserve",
- "reason": "la pagina riporta solo gli ingredienti: porzioni e procedimento non dichiarati, brodo «1/4» senza unità",
+ "reason": "La pagina (Cecilia Tupac) riporta solo gli ingredienti: procedimento assente, brodo «1/4» senza unità; il metodo non è ricavabile dalla fonte.",
  "patch": {
   "allergens": [
    "glutine",

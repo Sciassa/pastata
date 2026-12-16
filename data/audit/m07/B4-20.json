@@ -1,21 +1,22 @@
 {
  "candidate_id": "B4-20",
- "status": "corrected_pending_review",
+ "status": "verified",
  "reviewed_at": "2026-12-16",
  "source_read": "jsonld",
  "source_url": "https://kalofagas.ca/2022/06/14/spaghetti-with-brown-butter",
  "source_servings": 4,
  "checks": {
-  "quantità": "trascritte dalla fonte (200 g di spaghetti, 2 cups di burro = 454 g); tazze di erbe e formaggi convertite in cucchiai (1 cup = 16)",
-  "porzioni": "la fonte dichiara 4-6 porzioni con 200 g di pasta: tenuto 4, porzioni piccole",
+  "quantità": "trascritte dalla fonte (200 g di spaghetti); burro 2 cup → 454 g (C1, King Arthur); tazze di erbe e formaggi in cucchiai (1 cup = 16 cucchiai, cambio d'unità esatto)",
+  "porzioni": "la fonte dichiara 4-6 porzioni: tenuto il valore minimo, 4",
   "tempi": "fonte 30/40/70 sovrastimata: burro 8, acqua 10, pasta 9, mantecatura; totale 30",
   "passaggi": "metodo della fonte: burro nocciola fatto prima, pasta mantecata con un mestolo di burro e acqua di cottura, mizithra sopra",
   "sicurezza": "nessun rischio particolare",
   "allergeni": "glutine, latte"
  },
  "findings": [
-  "Resa incoerente nella fonte (4-6 porzioni con 200 g di pasta): servings 4, da rivedere.",
-  "La fonte imbrunisce 2 tazze di burro (454 g) ma ne usa 'un mestolo o più': quantità della fonte con scala fissa e nota; la dose effettivamente usata non è quantificata.",
+  "Porzioni: la fonte dichiara 4-6; tenuto 4, il minimo dichiarato.",
+  "Conversione documentata (C1): burro 2 cup = 454 g (King Arthur, Butter: 1/2 cup = 113 g).",
+  "Conversione documentata (C4): l'elenco indica 2 cup di burro, il procedimento ne usa «un mestolo o più»; vale l'elenco, con la nota che il burro imbrunito avanza.",
   "Formaggi ½ cup ciascuno = 8 cucchiai (non 60 g stimati); erbe ½ e ¼ cup = 8 e 4 cucchiai.",
   "Tempi della fonte (70 min) non realistici: 30."
  ],
@@ -38,7 +39,7 @@
     "group": "condimento",
     "essential": true,
     "scale": "asNeeded",
-    "note": "la fonte ne imbrunisce 2 tazze ma ne usa un mestolo o poco più: il resto si conserva in frigo",
+    "note": "2 cup di burro fuso; la fonte lo imbrunisce tutto ma ne usa un mestolo o più: il resto avanza",
     "optional": false,
     "pantry": false
    },

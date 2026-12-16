@@ -1,21 +1,23 @@
 {
  "candidate_id": "B2-11",
- "status": "corrected_pending_review",
+ "status": "verified",
  "reviewed_at": "2026-12-16",
  "source_read": "jsonld",
  "source_url": "https://halfbakedharvest.com/one-pot-lemon-basil-asparagus-and-sausage-pasta",
  "source_servings": 6,
  "checks": {
-  "quantità": "trascritte dalla fonte per 6: 1 lb di pasta e di salsiccia → 454 g; olio 1/4 cup → 60 ml + 2 cucchiai; vino 1/4 cup → 60 ml (1 cup = 240 ml); basilico, olive e parmigiano da cup a grammi (stime dichiarate)",
+  "quantità": "trascritte dalla fonte per 6: 1 lb di pasta e di salsiccia → 454 g; olio 1/4 cup → 60 ml + 2 cucchiai; vino 1/4 cup → 60 ml (1 cup = 240 ml, misura legale USA per l'etichettatura); basilico, olive e parmigiano con le tabelle C1",
   "tempi": "fonte 10/20/30 con pasta e sugo nella stessa pentola in sequenza: totale realistico 40",
   "passaggi": "metodo della fonte: pasta lessata, sugo nella stessa pentola, salsa cruda di basilico e olive alla fine",
   "sicurezza": "salsiccia di pollo cotta a fondo",
   "allergeni": "glutine, latte, solfiti"
  },
  "findings": [
+  "Conversione documentata (C1): parmigiano grattugiato 3/4 di cup = 75 g (King Arthur, Parmesan cheese grated: 1/2 cup = 50 g).",
+  "Conversione documentata (C1): olive verdi 1/2 cup = 71 g (King Arthur, Olives sliced: 1 cup = 142 g).",
+  "Conversione documentata (C1): basilico 1 cup tritato = 42,4 g (USDA FoodData Central 172232, Basil, fresh: 2 cucchiai tritati = 5,3 g; assente nella tabella King Arthur).",
   "Proposta inutilizzabile (scala ×3 della versione per 2): ingredienti riscritti dalla fonte per 6.",
   "Aggiunti aceto di mele e vino bianco, presenti nella fonte; salsiccia di pollo piccante come nella fonte.",
-  "Cup di solidi convertite in grammi: basilico 1 cup ≈ 20 g, olive 1/2 cup ≈ 70 g, parmigiano 3/4 cup ≈ 70 g (stime).",
   "Descrizione corretta: la pasta non cuoce nel brodo ma viene lessata e ripresa nella pentola.",
   "Totale 35 → 40 min."
  ],
@@ -109,10 +111,10 @@
    },
    {
     "name": "basilico",
-    "qty": 20,
+    "qty": 42.4,
     "unit": "g",
     "group": "condimento",
-    "note": "1 cup tritato (circa 20 g), più altro per servire",
+    "note": "1 cup tritato, più altro per servire",
     "essential": false,
     "optional": false,
     "pantry": false
@@ -128,10 +130,10 @@
    },
    {
     "name": "olive verdi",
-    "qty": 70,
+    "qty": 71,
     "unit": "g",
     "group": "condimento",
-    "note": "1/2 cup tritate (circa 70 g)",
+    "note": "1/2 cup tritate",
     "essential": false,
     "optional": false,
     "pantry": false
@@ -167,10 +169,10 @@
    },
    {
     "name": "parmigiano grattugiato",
-    "qty": 70,
+    "qty": 75,
     "unit": "g",
     "group": "condimento",
-    "note": "3/4 di cup (circa 70 g), più altro per servire",
+    "note": "3/4 di cup, più altro per servire",
     "essential": false,
     "optional": false,
     "pantry": false

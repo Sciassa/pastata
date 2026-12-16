@@ -1,155 +1,132 @@
 {
  "candidate_id": "M5-EXT-031",
- "status": "corrected_pending_review",
+ "status": "verified",
  "reviewed_at": "2026-12-16",
  "source_read": "jsonld",
  "source_url": "https://www.onceuponachef.com/recipes/pad-thai.html",
  "source_servings": 4,
  "checks": {
-  "quantità": "fonte per 4; 8 oz → 227 g, 3/4 lb → 340 g; germogli 1 cup → 100 g stimati",
+  "quantità": "fonte per 4; once e libbre convertite; zucchero 53,25 g, arachidi 35,5 g, germogli 104 g, coriandolo 4 g con C1",
   "tempi": "25/20/45 della fonte (ammollo noodles 5-10 min)",
+  "passaggi": "metodo della fonte: noodles in ammollo, salsa a parte, gamberi e uova cotti e tolti, noodles saltati nella salsa, guarnizioni a crudo",
+  "sicurezza": "gamberi e uova ben cotti",
   "allergeni": "crostacei, pesce, uova, soia, arachidi"
  },
  "findings": [
-  "Dosi per 2 sostituite con quelle della fonte per 4.",
-  "Germogli 1 cup → 100 g: equivalenza stimata.",
-  "Noodles ammollati in acqua bollente fuori dal fuoco, non cotti: passaggi da riscrivere prima della pubblicazione.",
-  "Mancavano acqua della salsa, peperoncino, aglio e coriandolo; zucchero è di canna (1/4 cup = 4 cucchiai)."
+  "Dosi per 2 sostituite con quelle della fonte per 4; aggiunti acqua della salsa, peperoncino, aglio e coriandolo.",
+  "Conversioni: 8 oz × 28,35 = 226,8 g; 3/4 lb = 340,2 g; acqua 1/4 cup + 2 cucchiai = 6 cucchiai.",
+  "Conversione documentata: zucchero di canna chiaro pressato 1/4 cup = 53,25 g (King Arthur Ingredient Weight Chart, Brown sugar packed: 1 cup = 213 g).",
+  "Conversione documentata: arachidi 1/4 cup = 35,5 g (King Arthur Ingredient Weight Chart, Peanuts whole shelled: 1 cup = 142 g).",
+  "Conversione documentata: germogli di soia 1 cup = 104 g (USDA FoodData Central 169957, Mung beans, sprouted, raw: 1 cup = 104 g).",
+  "Conversione documentata: coriandolo fresco tritato 1/4 cup = 4 g (USDA FoodData Central 169997, Coriander (cilantro) leaves, raw: 1/4 cup = 4 g).",
+  "Noodles ammollati in acqua bollente fuori dal fuoco e finiti in padella con la salsa, come nella fonte: passaggi riscritti."
  ],
- "decision": "reserve",
- "reason": "La fonte misura a cup solidi (germogli di soia, arachidi, zucchero di canna, coriandolo): servono equivalenze in grammi stimate; la candidata nuova resta in riserva.",
+ "decision": "publish",
+ "reason": "promossa M08: fonte letta (Once Upon a Chef, 4 porzioni), conversioni C1 documentate (zucchero di canna, arachidi, germogli, coriandolo), passaggi riscritti dalla fonte",
  "patch": {
+  "title_it": "Pad Thai con gamberi e arachidi",
+  "description_it": "Noodles di riso ammollati e saltati in una salsa di salsa di pesce, soia, aceto di riso, ketchup e zucchero di canna, con gamberi, uova strapazzate e cipollotto; sopra arachidi, germogli di soia, coriandolo e lime.",
+  "food_safety": [
+   "Gamberi cotti finché sono opachi e rosati.",
+   "Uova strapazzate ben rapprese."
+  ],
+  "equipment": [
+   "pentola",
+   "padella antiaderente grande o wok",
+   "colapasta",
+   "ciotole"
+  ],
+  "complexity_why": "Noodles da ammollare al punto giusto, poi gamberi, uova e noodles saltati in sequenza nella stessa padella.",
   "ingredients": [
    {
     "name": "noodles di riso",
+    "qty": 226.8,
+    "unit": "g",
     "group": "pasta",
     "essential": true,
+    "note": "piatti, larghezza linguine; 8 oz",
     "optional": false,
-    "pantry": false,
-    "qty": 227,
-    "unit": "g",
-    "note": "piatti, larghezza linguine"
+    "pantry": false
    },
    {
     "name": "gamberi sgusciati",
+    "qty": 340.2,
+    "unit": "g",
     "group": "condimento",
     "essential": true,
+    "note": "grandi, puliti, scongelati se surgelati; 3/4 lb",
     "optional": false,
-    "pantry": false,
-    "qty": 340,
-    "unit": "g",
-    "note": "3/4 lb, grandi, puliti"
+    "pantry": false
    },
    {
     "name": "uova",
-    "group": "condimento",
-    "essential": true,
-    "optional": false,
-    "pantry": false,
     "qty": 2,
-    "unit": "pz"
-   },
-   {
-    "name": "germogli di soia",
+    "unit": "pz",
     "group": "condimento",
     "essential": true,
+    "note": "grandi",
     "optional": false,
-    "pantry": false,
-    "qty": 100,
-    "unit": "g",
-    "note": "1 cup, equivalenza stimata"
-   },
-   {
-    "name": "cipollotto",
-    "group": "condimento",
-    "essential": true,
-    "optional": false,
-    "pantry": false,
-    "qty": 3,
-    "unit": "pz"
-   },
-   {
-    "name": "arachidi tostate salate",
-    "group": "condimento",
-    "essential": true,
-    "optional": false,
-    "pantry": false,
-    "qty": 4,
-    "unit": "cucchiaio",
-    "note": "1/4 cup, tritate grossolanamente"
-   },
-   {
-    "name": "lime",
-    "group": "condimento",
-    "essential": true,
-    "optional": true,
-    "pantry": false,
-    "qty": null,
-    "unit": "qb"
-   },
-   {
-    "name": "salsa di pesce",
-    "group": "condimento",
-    "essential": true,
-    "optional": false,
-    "pantry": false,
-    "qty": 2.5,
-    "unit": "cucchiaio"
-   },
-   {
-    "name": "salsa di soia",
-    "group": "condimento",
-    "essential": true,
-    "optional": false,
-    "pantry": false,
-    "qty": 1,
-    "unit": "cucchiaio"
-   },
-   {
-    "name": "aceto di riso",
-    "group": "condimento",
-    "essential": true,
-    "optional": false,
-    "pantry": false,
-    "qty": 1,
-    "unit": "cucchiaio"
-   },
-   {
-    "name": "ketchup",
-    "group": "condimento",
-    "essential": true,
-    "optional": false,
-    "pantry": false,
-    "qty": 1.5,
-    "unit": "cucchiaio"
-   },
-   {
-    "name": "zucchero di canna chiaro",
-    "group": "dispensa",
-    "essential": false,
-    "optional": false,
-    "pantry": true,
-    "qty": 4,
-    "unit": "cucchiaio",
-    "note": "1/4 cup pressato"
-   },
-   {
-    "name": "olio di semi",
-    "group": "dispensa",
-    "essential": false,
-    "optional": false,
-    "pantry": true,
-    "qty": 4,
-    "unit": "cucchiaio",
-    "note": "più 1 cucchiaino per le uova"
+    "pantry": false
    },
    {
     "name": "acqua per la salsa",
-    "qty": 90,
-    "unit": "ml",
+    "qty": 6,
+    "unit": "cucchiaio",
     "group": "dispensa",
     "pantry": true,
+    "component": "salsa",
     "note": "1/4 cup + 2 cucchiai",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "salsa di pesce",
+    "qty": 2.5,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": true,
+    "component": "salsa",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "salsa di soia",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "component": "salsa",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "aceto di riso",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "component": "salsa",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "ketchup",
+    "qty": 1.5,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "component": "salsa",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "zucchero di canna chiaro",
+    "qty": 53.25,
+    "unit": "g",
+    "group": "dispensa",
+    "pantry": true,
+    "component": "salsa",
+    "note": "1/4 cup pressato",
     "essential": false,
     "optional": false
    },
@@ -159,6 +136,18 @@
     "unit": "cucchiaino",
     "group": "dispensa",
     "pantry": true,
+    "component": "salsa",
+    "note": "abbondante",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "olio di semi",
+    "qty": 4,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "più 1 cucchiaino per le uova",
     "essential": false,
     "optional": false
    },
@@ -172,11 +161,52 @@
     "optional": false
    },
    {
+    "name": "cipollotti",
+    "qty": 3,
+    "unit": "pz",
+    "group": "condimento",
+    "note": "parte chiara a rondelle, parte verde a pezzi di 2-3 cm",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "arachidi tostate salate",
+    "qty": 35.5,
+    "unit": "g",
+    "group": "guarnizione",
+    "note": "1/4 cup, tritate grossolanamente",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "germogli di soia",
+    "qty": 104,
+    "unit": "g",
+    "group": "guarnizione",
+    "note": "1 cup",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
     "name": "coriandolo fresco tritato",
     "qty": 4,
-    "unit": "cucchiaio",
+    "unit": "g",
     "group": "guarnizione",
     "optional": true,
+    "note": "1/4 cup",
+    "essential": false,
+    "pantry": false
+   },
+   {
+    "name": "lime",
+    "qty": null,
+    "unit": "qb",
+    "group": "guarnizione",
+    "optional": true,
+    "note": "a spicchi",
     "essential": false,
     "pantry": false
    },
@@ -191,6 +221,50 @@
    }
   ],
   "servings": 4,
+  "steps": [
+   {
+    "text": "Porta a bollore una pentola d'acqua. Intanto trita l'aglio, taglia i cipollotti separando la parte chiara (a rondelle sottili) da quella verde (a pezzi) e trita grossolanamente le arachidi tostate.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "Spegni il fuoco, immergi i noodles di riso, smuovili per separarli e lasciali in ammollo, mescolando ogni tanto, finché sono morbidi ma ancora al dente (5-10 minuti); scolali e sciacquali bene con acqua fredda.",
+    "minutes": 8,
+    "timer_min": 7,
+    "technique": "rest"
+   },
+   {
+    "text": "Sbatti le uova con un pizzico di sale. In una ciotola mescola con la frusta l'acqua per la salsa, la salsa di pesce, la salsa di soia, l'aceto di riso, il ketchup, lo zucchero di canna e il peperoncino in fiocchi.",
+    "minutes": 4,
+    "timer_min": null,
+    "technique": "whisk"
+   },
+   {
+    "text": "In una padella antiaderente grande o nel wok scalda parte dell'olio di semi a fuoco medio-alto, aggiungi i gamberi sgusciati con un pizzico di sale e cuocili 2 minuti mescolando; unisci l'aglio e la parte chiara dei cipollotti e cuoci circa un minuto, finché i gamberi sono cotti. Trasferisci tutto su un piatto.",
+    "minutes": 4,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Versa un filo d'olio nella padella calda e strapazza le uova finché sono ben cotte, 1-2 minuti; mettile con i gamberi.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Scalda altro olio, aggiungi i noodles e la salsa e saltali con delicatezza per qualche minuto, finché hanno assorbito il liquido e sono cotti; se sono ancora duri aggiungi qualche cucchiaio d'acqua.",
+    "minutes": 4,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "Unisci gamberi, uova e la parte verde dei cipollotti e mescola finché tutto è caldo; regola di sapore. Servi con le arachidi tostate, i germogli di soia e, se ti piacciono, il coriandolo fresco e gli spicchi di lime.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
   "prep_min": 25,
   "cook_min": 20,
   "total_min": 45,

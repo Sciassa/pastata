@@ -1,13 +1,13 @@
 {
  "candidate_id": "M5-EXT-024",
- "status": "corrected_pending_review",
+ "status": "verified",
  "reviewed_at": "2026-12-16",
  "source_read": "page",
  "source_url": "https://www.repubblica.it/il-gusto/2020/05/14/news/pasta_fredda_con_prosciutto_e_melone-296220238/",
  "source_servings": 4,
  "checks": {
   "quantità": "dalla fonte per 4: 400 g farfalle, 120 g prosciutto crudo, 1 melone, 30 g parmigiano",
-  "tempi": "non dichiarati; raffreddamento «per qualche ora» stimato 2 ore",
+  "tempi": "non dichiarati; raffreddamento «per qualche ora» = 2 ore con C3",
   "passaggi": "metodo della fonte: prosciutto rosolato, pasta molto al dente raffreddata, condita e lasciata raffreddare",
   "sicurezza": "conservare in frigorifero se si prepara in anticipo",
   "allergeni": "glutine, latte"
@@ -15,13 +15,27 @@
  "findings": [
   "Limone e menta non nella fonte: tolti; aggiunto il parmigiano della fonte.",
   "La fonte è una pasta fredda con prosciutto rosolato: titolo e passaggi corretti (prima «tiepidi» con prosciutto crudo a crudo).",
-  "Farfalle come nella fonte; raffreddamento di qualche ora incluso nel totale (stima 2 ore)."
+  "Farfalle come nella fonte.",
+  "Conversione documentata: raffreddamento «per qualche ora» = 2 ore (C3, tempo passivo), incluso nel totale.",
+  "Prosciutto a fette «non troppo spesse» come nella fonte (prima «non troppo sottili»)."
  ],
- "decision": "reserve",
- "reason": "riserva; il raffreddamento «per qualche ora» è stimato in 2 ore",
+ "decision": "publish",
+ "reason": "promossa M08: fonte letta (la Repubblica, 4 persone), raffreddamento «per qualche ora» con conversione C3 (2 ore)",
  "patch": {
   "title_it": "Farfalle fredde con prosciutto crudo e melone",
   "pasta_shape": "farfalle",
+  "description_it": "Una pasta fredda estiva: farfalle scolate molto al dente, prosciutto crudo a striscioline rosolato e palline di melone, con olio e parmigiano, lasciate raffreddare qualche ora.",
+  "mistakes": [
+   "Unire il melone alla pasta ancora calda: si scalda e perde freschezza",
+   "Pasta cotta del tutto: raffreddandosi si ammorbidisce, scolala 3-4 minuti prima"
+  ],
+  "substitutions": [
+   "Melone a dadini se non hai lo scavino",
+   "Un cipollotto fresco tritato rosolato con il prosciutto, come suggerisce la fonte"
+  ],
+  "food_safety": [
+   "Se la prepari in anticipo, conservala in frigorifero."
+  ],
   "ingredients": [
    {
     "name": "farfalle",
@@ -47,7 +61,7 @@
     "unit": "g",
     "group": "condimento",
     "essential": true,
-    "note": "a fette non troppo sottili",
+    "note": "a fette non troppo spesse",
     "optional": false,
     "pantry": false
    },

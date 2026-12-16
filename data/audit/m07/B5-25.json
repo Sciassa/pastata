@@ -1,21 +1,24 @@
 {
  "candidate_id": "B5-25",
- "status": "corrected_pending_review",
+ "status": "verified",
  "reviewed_at": "2026-12-16",
  "source_read": "jsonld",
  "source_url": "https://hadiaslebanesecuisine.com/blog/harak-osbao",
  "source_servings": 3,
  "checks": {
-  "quantità": "trascritte dalla fonte per 3; 8 cups d'acqua = 1920 ml, ½ cup d'olio = 120 ml; lenticchie 2 cups ≈ 384 g (USDA 192 g/cup), fettuccine spezzate 1½ cups ≈ 140 g, coriandolo 2 cups = 32 cucchiai, melograno ½ cup = 8 cucchiai: stime da tazza",
+  "quantità": "trascritte dalla fonte per 3; 8 cup d'acqua = 1920 ml, ½ cup d'olio = 120 ml (1 cup = 240 ml, misura legale USA per l'etichettatura); lenticchie, fettuccine spezzate, coriandolo e melograno da cup a grammi con USDA FoodData Central (C1)",
   "tempi": "fonte 20/60; cipolle 20, lenticchie 50, pasta 10: 100",
   "passaggi": "metodo della fonte: cipolle caramellate, aglio e coriandolo, lenticchie secche cotte 50 minuti, pasta cotta nelle lenticchie, pane fritto",
   "sicurezza": "frittura del pane in poco olio caldo",
   "allergeni": "glutine"
  },
  "findings": [
+  "Conversione documentata (C1): lenticchie secche 2 cup = 384 g (USDA FoodData Central 172420, Lentils, raw: 1 cup = 192 g).",
+  "Conversione documentata (C1): fettuccine spezzate 1½ cup = 136,5 g (USDA FoodData Central 169736, Pasta, dry, enriched: 1 cup spaghetti = 91 g, la forma lunga più vicina; le fettuccine non hanno una voce propria).",
+  "Conversione documentata (C1): coriandolo fresco 2 cup = 32 g (USDA FoodData Central 169997, Coriander (cilantro) leaves, raw: 1/4 cup = 4 g).",
+  "Conversione documentata (C1): chicchi di melograno 1/2 cup = 87 g (USDA FoodData Central 169134, Pomegranates, raw: 1/2 cup arils = 87 g).",
   "La scheda usava lenticchie in scatola e pasta lessata a parte: ripristinato il metodo della fonte (lenticchie secche 50 minuti, pasta cotta nella zuppa); tempo 35 → 100 min.",
   "Dosi della fonte per 3 (prima scalate ×1,5): aglio 8, cipolle 4, melassa 4 cucchiai, limone 5 cucchiai, olio 120 + 120 ml.",
-  "Conversioni da tazza per lenticchie e pasta stimate: da rivedere.",
   "Aggiunto il cumino; il pane si frigge in olio di colza a parte."
  ],
  "decision": "publish",
@@ -49,11 +52,11 @@
    },
    {
     "name": "fettuccine di semola spezzate",
-    "qty": 140,
+    "qty": 136.5,
     "unit": "g",
     "group": "pasta",
     "essential": true,
-    "note": "in pezzi di 2,5 cm",
+    "note": "1½ cup, in pezzi di 2,5 cm",
     "optional": false,
     "pantry": false
    },
@@ -80,9 +83,9 @@
    {
     "name": "coriandolo fresco tritato",
     "qty": 32,
-    "unit": "cucchiaio",
+    "unit": "g",
     "group": "condimento",
-    "note": "più un po' per guarnire",
+    "note": "2 cup, più un po' per guarnire",
     "essential": false,
     "optional": false,
     "pantry": false
@@ -137,9 +140,10 @@
    },
    {
     "name": "chicchi di melograno",
-    "qty": 8,
-    "unit": "cucchiaio",
+    "qty": 87,
+    "unit": "g",
     "group": "guarnizione",
+    "note": "1/2 cup",
     "essential": false,
     "optional": false,
     "pantry": false

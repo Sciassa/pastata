@@ -1,23 +1,24 @@
 {
  "candidate_id": "B5-11",
- "status": "corrected_pending_review",
+ "status": "verified",
  "reviewed_at": "2026-12-16",
  "source_read": "jsonld",
  "source_url": "https://sunset.com/recipe/chickpea-spinach-orecchiette",
- "source_servings": 4,
+ "source_servings": 2,
  "checks": {
-  "quantità": "trascritte dalla fonte (½ lb = 226,8 g di pasta, 20 oz = 567 g di pomodori, 14,5 oz = 411 g di ceci, 10 oz = 283,5 g di spinaci, ¼ cup d'olio = 60 ml); olive ½ cup = 8 cucchiai; panko 1 cup ≈ 60 g stimato",
-  "porzioni": "la fonte non dichiara le persone: 4 stimate (226,8 g di pasta con molto sugo)",
+  "quantità": "trascritte dalla fonte (½ lb = 226,8 g di pasta, 20 oz = 567 g di pomodori, 14,5 oz = 411 g di ceci, 10 oz = 283,5 g di spinaci, ¼ cup d'olio = 60 ml); olive ½ cup = 8 cucchiai (1 cup = 16 cucchiai); panko 1 cup → 50 g (C1, King Arthur)",
+  "porzioni": "la pagina indica «0 servings»: porzioni non dichiarate; 226,8 g di pasta / 100 g = 2 (C2)",
   "tempi": "fonte 25; acqua 10, pasta 8 + 5 nel sugo, panko in parallelo: 30",
   "passaggi": "metodo della fonte: pasta finita nel sugo con ceci, spinaci e una tazza d'acqua; panko tostato nella pentola della pasta",
   "sicurezza": "nessun rischio particolare",
   "allergeni": "glutine; pesce se si usano le acciughe"
  },
  "findings": [
-  "Resa non dichiarata: 4 persone stimate.",
+  "Conversione documentata (C2): la pagina non dichiara le porzioni («0 servings»); mezza libbra di orecchiette (226,8 g) / 100 g = 2 porzioni (prima 4 stimate).",
+  "Conversione documentata (C1): panko 1 cup = 50 g (King Arthur, Breadcrumbs Japanese Panko; prima stimato 60 g).",
+  "La pasta finisce la cottura nel sugo 5 minuti come nella fonte.",
   "Dosi della fonte: pomodori 567 g (non 250), ceci 411 g, spinaci 283,5 g, olio 60 ml + 2 cucchiai.",
-  "Aggiunte le olive nere della fonte; tolta la paprika affumicata non presente; 2 foglie di alloro.",
-  "Panko: 1 cup ≈ 60 g, stima da rivedere. La pasta finisce la cottura nel sugo 5 minuti come nella fonte."
+  "Aggiunte le olive nere della fonte; tolta la paprika affumicata non presente; 2 foglie di alloro."
  ],
  "decision": "publish",
  "patch": {
@@ -142,9 +143,10 @@
    },
    {
     "name": "panko",
-    "qty": 60,
+    "qty": 50,
     "unit": "g",
     "group": "guarnizione",
+    "note": "1 cup",
     "essential": false,
     "optional": false,
     "pantry": false
@@ -159,7 +161,7 @@
     "pantry": false
    }
   ],
-  "servings": 4,
+  "servings": 2,
   "steps": [
    {
     "text": "Porta a bollore abbondante acqua ben salata. In un'altra pentola scalda l'olio per il sugo a fuoco medio-alto e cuoci la cipolla con l'alloro circa 7 minuti, finché è morbida.",

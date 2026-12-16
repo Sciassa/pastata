@@ -6,16 +6,16 @@
  "source_url": "https://receitas.globo.com/tipos-de-prato/macarrao/macarrao-com-requeijao-e-frango-4d50d85d52e0b252bc007cb0.ghtml",
  "source_servings": null,
  "checks": {
-  "quantità": "fonte per 6 con '1 copo' di requeijão e '1 lata' di mais, piselli e sugo: equivalenze stimate",
-  "passaggi": "metodo della fonte in una riga, non confrontabile con i 4 passaggi dell'app"
+  "quantità": "non convertibili (copo, lata, dadi)",
+  "tempi": "non verificabili"
  },
  "findings": [
-  "Fonte letta: 500 g spaghetti, 200 g pollo sfilacciato già condito, 1 copo requeijão, 1 lata mais, 1 lata piselli, 1 lata sugo, 1 l d'acqua, 2 dadi, 300 g mozzarella grattugiata, per 6.",
-  "L'app usa maccheroni, pollo crudo da cuocere, formaggio spalmabile e niente mozzarella: è un adattamento, non la ricetta della fonte.",
-  "Misure 'copo' e 'lata' richiedono stime."
+  "Fonte letta: 500 g di spaghetti, 200 g di pollo sfilacciato già condito, 1 copo di requeijão, 1 lata di mais, 1 lata di piselli, 1 lata di sugo, 1 l d'acqua, 2 dadi, 300 g di mozzarella grattugiata, per 6.",
+  "La scheda usa maccheroni lessati a parte, pollo crudo, formaggio spalmabile e niente mozzarella: è un adattamento, non la ricetta della fonte.",
+  "M08: alternative brasiliane cercate (TudoGostoso): stesse misure a pacote e lata, non convertibili."
  ],
  "decision": "reserve",
- "reason": "Fonte (Receitas Globo) sommaria e diversa dalla scheda: 6 porzioni con 500 g di spaghetti cotti nel sugo, 300 g di mozzarella e misure a copo/lata non convertibili; l'app usa maccheroni lessati a parte e formaggio spalmabile.",
+ "reason": "fonte (Receitas Globo) diversa dalla scheda e non riscrivibile: misure a copo e lata non convertibili, procedimento in una riga senza cottura della pasta",
  "patch": {
   "source_verification": "fetched",
   "source_verified_at": "2026-12-16",

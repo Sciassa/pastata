@@ -1,22 +1,408 @@
 {
  "candidate_id": "M5-EXT-053",
- "status": "needs_review",
+ "status": "verified",
  "reviewed_at": "2026-12-16",
  "source_read": "jsonld",
  "source_url": "https://amiraspantry.com/egyptian-koshari/",
  "source_servings": 12,
  "checks": {
-  "quantità": "fonte: 16 oz di pasta (454 g), 2 1/2 cup di riso, 2 cup di lenticchie secche, 1 cup di ceci secchi, scatole di salsa di pomodoro da 16 oz",
-  "tempi": "fonte 30/60/90 più ammollo notturno dei ceci"
+  "quantità": "dalla fonte per 12 con conversioni esatte: 16 oz = 454 g, 2 lattine da 16 oz = 907 g, ½ confezione da 15,87 oz = 225 g, cup di liquidi a 240 ml; riso, lenticchie e ceci con C1 (USDA)",
+  "tempi": "fonte 30/60/90 senza l'ammollo dei ceci 'overnight' (C3: 8 h) e con ceci cotti 60-90 min: totale 600 min, cotture in parallelo",
+  "passaggi": "componenti cotti separatamente e assemblati, come nella fonte",
+  "allergeni": "glutine (latte se usi il burro per i vermicelli)"
  },
  "findings": [
-  "Fonte letta (JSON-LD, 12 persone).",
-  "L'app usa lenticchie e ceci già cotti, passata e niente vermicelli tostati né salsa all'aglio e aceto separata: ricetta diversa.",
-  "Riso, lenticchie e ceci a cup: equivalenze in grammi da stimare."
+  "Fonte riletta (JSON-LD, Amira's Pantry, 12 persone): koshari con riso, pasta, lenticchie e ceci secchi, vermicelli tostati, salsa di pomodoro all'aceto, salsa al cumino e cipolle fritte. L'app ne faceva una versione rapida per 2 con legumi in scatola e passata, non della fonte.",
+  "Conversione documentata: C1, riso a chicco corto crudo 2½ cup = 500 g (USDA FoodData Central, 'Rice, white, short-grain, raw', 1 cup = 200 g; la tabella King Arthur ha solo il riso a chicco lungo).",
+  "Conversione documentata: C1, lenticchie secche 2 cup = 384 g (USDA FoodData Central, 'Lentils, raw', 1 cup = 192 g); ceci secchi 1 cup = 200 g (USDA, 'Chickpeas (garbanzo beans, bengal gram), mature seeds, raw', 1 cup = 200 g).",
+  "Conversione documentata: C3, ammollo dei ceci 'overnight' = 8 h, come tempo passivo nel totale.",
+  "La 'tomato sauce' americana in lattina è una passata cotta e condita: indicata come salsa di pomodoro."
  ],
- "decision": "reserve",
- "reason": "Riserva: la fonte (12 persone) è un koshari completo da legumi secchi (ceci in ammollo, lenticchie, vermicelli tostati, due salse, cipolle fritte) misurato a cup e scatole; la scheda dell'app è una versione rapida con legumi cotti non della fonte.",
+ "decision": "publish",
+ "reason": "Promossa M08: fonte letta (Amira's Pantry, 12 persone); conversioni oz e C1 (riso, lenticchie, ceci) e C3 (ammollo 'overnight') documentate.",
  "patch": {
+  "title_it": "Koshari egiziano con ditalini, riso, lenticchie e ceci",
+  "description_it": "Il piatto di strada del Cairo: riso, ditalini e vermicelli tostati con lenticchie e ceci, una salsa di pomodoro all'aceto, la dakka al cumino e tante cipolle fritte croccanti.",
+  "complexity_rating": 4,
+  "complexity_why": "Sette preparazioni separate da coordinare (ceci in ammollo, lenticchie, riso, pasta, vermicelli, due salse) più una frittura di cipolle.",
+  "source_author": "Amira",
+  "source_publication": "Amira's Pantry",
+  "source_evidence": "Ricetta letta (JSON-LD, Amira's Pantry): 12 persone, 2½ cup di riso a chicco corto, 16 oz di pasta, 2 cup di lenticchie marroni, 1 cup di ceci secchi in ammollo, vermicelli, salsa di pomodoro, salsa al cumino e cipolle fritte.",
+  "equipment": [
+   "pentole",
+   "pentolini",
+   "pentola dai bordi alti per friggere",
+   "schiumarola",
+   "colapasta"
+  ],
+  "mistakes": [
+   "Non sciacquare le lenticchie dopo la cottura; non bruciare le cipolle: si scuriscono ancora fuori dall'olio."
+  ],
+  "food_safety": [
+   "Olio per friggere: non lasciarlo incustodito e non riempire la pentola oltre un terzo."
+  ],
+  "allergens": [
+   "glutine"
+  ],
+  "ingredients": [
+   {
+    "name": "ditalini",
+    "qty": 454,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "component": "pasta",
+    "note": "1 confezione da 16 oz; anche gomiti",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio per la pasta",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "component": "pasta",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "riso a chicco corto",
+    "qty": 500,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "component": "riso",
+    "note": "2 cup e mezza",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "lenticchie marroni secche",
+    "qty": 384,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "component": "lenticchie",
+    "note": "2 cup",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio d'oliva per le lenticchie",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "component": "lenticchie",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "cipolla media",
+    "qty": 1,
+    "unit": "pz",
+    "group": "condimento",
+    "component": "lenticchie",
+    "scale": "byPiece",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "salsa di pomodoro per le lenticchie",
+    "qty": 454,
+    "unit": "g",
+    "group": "condimento",
+    "component": "lenticchie",
+    "note": "1 lattina da 16 oz di tomato sauce",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "cumino macinato",
+    "qty": 1,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "component": "lenticchie",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "vermicelli",
+    "qty": 225,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "component": "vermicelli",
+    "note": "metà di una confezione da 15,87 oz",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio d'oliva o burro per i vermicelli",
+    "qty": 3,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "component": "vermicelli",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "acqua per i vermicelli",
+    "qty": 240,
+    "unit": "ml",
+    "group": "dispensa",
+    "pantry": true,
+    "component": "vermicelli",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "ceci secchi",
+    "qty": 200,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "component": "ceci",
+    "note": "1 cup",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "bicarbonato",
+    "qty": 0.25,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "component": "ceci",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "aglio schiacciato per la salsa",
+    "qty": 1.5,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "component": "salsa di pomodoro",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "olio d'oliva per la salsa",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "component": "salsa di pomodoro",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "aceto bianco per la salsa",
+    "qty": 60,
+    "unit": "ml",
+    "group": "dispensa",
+    "pantry": true,
+    "component": "salsa di pomodoro",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "acqua per la salsa",
+    "qty": 240,
+    "unit": "ml",
+    "group": "dispensa",
+    "pantry": true,
+    "component": "salsa di pomodoro",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "salsa di pomodoro per la salsa",
+    "qty": 907,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "component": "salsa di pomodoro",
+    "note": "2 lattine da 16 oz di tomato sauce",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "aglio schiacciato per la dakka",
+    "qty": 1,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "component": "salsa al cumino",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "cumino macinato per la dakka",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "component": "salsa al cumino",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "olio d'oliva per la dakka",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "component": "salsa al cumino",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "acqua per la dakka",
+    "qty": 60,
+    "unit": "ml",
+    "group": "dispensa",
+    "pantry": true,
+    "component": "salsa al cumino",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "aceto per la dakka",
+    "qty": 60,
+    "unit": "ml",
+    "group": "dispensa",
+    "pantry": true,
+    "component": "salsa al cumino",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "cipolle grandi",
+    "qty": 3,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": true,
+    "component": "cipolle fritte",
+    "scale": "byPiece",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio per friggere",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "component": "cipolle fritte",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pepe nero",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 12,
+  "steps": [
+   {
+    "text": "La sera prima metti in ammollo i ceci secchi in acqua fredda con il bicarbonato e lasciali per tutta la notte, almeno 8 ore.",
+    "minutes": null,
+    "timer_min": null,
+    "technique": "rest"
+   },
+   {
+    "text": "Scola i ceci, sciacquali, coprili di acqua fredda con un pizzico di sale e porta a bollore; cuocili a fuoco basso 60-90 minuti, finché sono teneri, aggiungendo acqua se serve.",
+    "minutes": 90,
+    "timer_min": 60,
+    "technique": "simmer"
+   },
+   {
+    "text": "Intanto sciacqua bene le lenticchie marroni secche sotto l'acqua fredda, coprile di acqua fredda in una pentola e porta a bollore; cuocile a fuoco basso 25-30 minuti, finché sono al dente, aggiungendo acqua se serve. Scolale senza sciacquarle.",
+    "minutes": 30,
+    "timer_min": 25,
+    "technique": "simmer"
+   },
+   {
+    "text": "Nella stessa pentola soffriggi la cipolla media tritata nell'olio d'oliva per le lenticchie; rimetti le lenticchie con la salsa di pomodoro per le lenticchie e il cumino macinato, regola di sale e pepe nero e cuoci finché sono pronte.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "simmer"
+   },
+   {
+    "text": "Cuoci i ditalini in abbondante acqua salata secondo la confezione, scolali e condiscili con l'olio per la pasta, sale e pepe.",
+    "minutes": 12,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "Cuoci il riso a chicco corto come indicato sulla confezione.",
+    "minutes": 20,
+    "timer_min": null,
+    "technique": "simmer"
+   },
+   {
+    "text": "In una pentola media a fuoco medio-alto tosta i vermicelli nell'olio d'oliva o burro per i vermicelli finché sono dorati; aggiungi l'acqua per i vermicelli poco alla volta, mescolando, finché sono teneri, poi sala.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "toast"
+   },
+   {
+    "text": "Per la salsa soffriggi l'aglio schiacciato per la salsa nell'olio d'oliva per la salsa per circa un minuto, poi aggiungi l'aceto bianco per la salsa, la salsa di pomodoro per la salsa, l'acqua per la salsa e il sale e mescola bene.",
+    "minutes": 8,
+    "timer_min": null,
+    "technique": "simmer"
+   },
+   {
+    "text": "Per la dakka, la salsa al cumino, soffriggi l'aglio schiacciato per la dakka e il cumino macinato per la dakka nell'olio d'oliva per la dakka per circa 30 secondi; aggiungi l'aceto per la dakka e l'acqua per la dakka e regola di sale.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "In una pentola dai bordi alti versa l'olio per friggere fino a circa 2,5 cm d'altezza e friggi le cipolle grandi a fettine a fuoco medio-alto, mescolando ogni tanto e senza bruciarle. Scolale su carta assorbente: raffreddandosi diventano croccanti.",
+    "minutes": 20,
+    "timer_min": null,
+    "technique": "fry"
+   },
+   {
+    "text": "A piacere mescola al riso un paio di cucchiai dell'olio di frittura delle cipolle.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "mix"
+   },
+   {
+    "text": "Servi lasciando che ognuno componga il piatto con riso, ditalini, vermicelli, lenticchie e ceci, oppure pressa gli ingredienti in una ciotola e capovolgila nel piatto; completa con cipolle fritte, salsa e dakka.",
+    "minutes": 5,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "prep_min": 30,
+  "cook_min": 90,
+  "total_min": 600,
+  "active_min": 100,
+  "source_total_min": 90,
   "source_verification": "fetched",
   "source_verified_at": "2026-12-16",
   "source_url": "https://amiraspantry.com/egyptian-koshari/"

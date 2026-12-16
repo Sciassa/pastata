@@ -1,25 +1,30 @@
 {
  "candidate_id": "M5-EXT-011",
- "status": "corrected_pending_review",
+ "status": "verified",
  "reviewed_at": "2026-12-16",
  "source_read": "jsonld",
  "source_url": "https://www.cucinarefacile.com/ricette/primi/spaghetti-al-salmone-7647/",
  "source_servings": 4,
  "checks": {
   "quantità": "dalla fonte: 400 g spaghetti, 250 g salmone, 1 scalogno, 3 pomodori medi, 3-4 pomodori secchi",
-  "porzioni": "non dichiarate: 4 stimate",
+  "porzioni": "non dichiarate: 4 con C2 (400 g / 100 g)",
   "tempi": "non dichiarati: acqua 10 + pasta 11 con il sugo in parallelo",
   "passaggi": "metodo della fonte: soffritto con pomodori secchi, pomodori freschi 3-4 min, salmone 2-3 min",
   "allergeni": "glutine, pesce"
  },
  "findings": [
   "Pomodori medi della fonte (non pomodorini); aggiunto il sale della fonte.",
-  "La resa non è dichiarata: 4 porzioni stimate, quindi resta in riserva.",
+  "Conversione documentata: la fonte non dichiara le porzioni; 400 g di pasta secca / 100 g = 4 porzioni (C2).",
   "Le dosi erano già quelle della fonte ma con servings 2: incoerenza corretta."
  ],
- "decision": "reserve",
- "reason": "la fonte non dichiara le porzioni: 4 stimate (400 g di spaghetti)",
+ "decision": "publish",
+ "reason": "promossa M08: fonte letta (Cucinare Facile), porzioni con conversione C2 (400 g di spaghetti = 4)",
  "patch": {
+  "description_it": "Salmone fresco a cubetti scottato per pochi minuti in un sugo veloce di scalogno, pomodori secchi e pomodori freschi a tocchetti, con prezzemolo tritato alla fine.",
+  "substitutions": [
+   "Salmone surgelato scongelato in frigorifero",
+   "Trota salmonata al posto del salmone"
+  ],
   "ingredients": [
    {
     "name": "spaghetti",

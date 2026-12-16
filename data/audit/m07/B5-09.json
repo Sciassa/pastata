@@ -1,20 +1,20 @@
 {
  "candidate_id": "B5-09",
- "status": "corrected_pending_review",
+ "status": "verified",
  "reviewed_at": "2026-12-16",
  "source_read": "page",
  "source_url": "https://gustoblog.it/2025/03/11/pasta-ubriaca",
- "source_servings": 4,
+ "source_servings": 3,
  "checks": {
   "quantità": "trascritte dalla pagina (320 g di spaghetti, 600 ml di vino, 100 g di parmigiano)",
-  "porzioni": "la fonte non dichiara le persone: 4 stimate (320 g di spaghetti)",
+  "porzioni": "non dichiarate: 320 g di spaghetti / 100 g = 3,2 → 3 (C2)",
   "tempi": "acqua 10 + 3 minuti in acqua + 5 nel vino: 20",
   "passaggi": "metodo della fonte: 3 minuti in acqua, poi 5 nel vino ridotto, parmigiano sopra",
   "sicurezza": "l'alcol non evapora del tutto in una cottura breve",
   "allergeni": "glutine, latte, solfiti"
  },
  "findings": [
-  "Resa non dichiarata: 4 persone stimate (320 g di spaghetti).",
+  "Conversione documentata (C2): la fonte non dichiara le porzioni; 320 g di spaghetti / 100 g = 3,2, arrotondato a 3 porzioni (prima 4 stimate).",
   "Dosi della fonte: vino 600 ml e parmigiano 100 g per 320 g di pasta (prima 300 ml e 45 g per 180 g).",
   "Tolti burro e pepe non presenti; il parmigiano si spolvera sopra, non si manteca.",
   "Tempi della fonte: 3 minuti in acqua e 5 nel vino."
@@ -76,7 +76,7 @@
     "optional": false
    }
   ],
-  "servings": 4,
+  "servings": 3,
   "steps": [
    {
     "text": "Porta a bollore abbondante acqua salata e cuoci gli spaghetti per 3 minuti.",

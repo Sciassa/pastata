@@ -1,6 +1,6 @@
 {
  "candidate_id": "B4-21",
- "status": "corrected_pending_review",
+ "status": "needs_review",
  "reviewed_at": "2026-12-16",
  "source_read": "jsonld",
  "source_url": "https://thegreekfoodie.com/orzo-with-spinach-and-feta",
@@ -17,7 +17,8 @@
   "Conversioni stimate da tazza: orzo 170 g, feta 112,5 g: da rivedere.",
   "Metodo della fonte: cottura coperta con tutto il brodo (non a mestoli come un risotto)."
  ],
- "decision": "publish",
+ "decision": "reserve",
+ "reason": "Orzo 1 cup senza conversione documentata: l'orzo non è nella tabella King Arthur né ha una porzione «1 cup» in USDA FoodData Central (la voce 169736 copre penne, spaghetti, farfalle, conchiglie, eliche, gomiti); la dose della pasta resta una stima.",
  "patch": {
   "ingredients": [
    {

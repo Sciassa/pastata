@@ -1,20 +1,235 @@
 {
  "candidate_id": "M6-EXT-006",
- "status": "needs_review",
+ "status": "verified",
  "reviewed_at": "2026-12-16",
- "source_read": "none",
- "source_url": "https://www.comune.morgongiori.or.it/vivere-il-comune/territorio/lorighittas/",
- "source_servings": null,
+ "source_read": "alt",
+ "source_url": "https://www.sbs.com.au/food/recipes/cesarias-lorighittas-chicken",
+ "source_servings": 4,
  "checks": {
-  "quantità": "non verificabili",
-  "passaggi": "tecnica dell'intreccio non confrontabile con la fonte"
+  "quantità": "trascritte dalla fonte per 4 (400 g di semola, 200 ml d'acqua, ½ cucchiaino di sale; sugo con 3 cucchiai d'olio, 1 cipolla, 2 spicchi d'aglio, pollo da 1,8 kg, 50 ml di vino, 750 g di passata, 20 g di prezzemolo)",
+  "tempi": "fonte 45 min di preparazione e 1 h 10 di cottura; la formatura a mano di 400 g richiede più di 45 min (Ricotta e mais indica 1 h 30 per la stessa dose): sugo in parallelo alla formatura, totale 120",
+  "passaggi": "impasto senza riposo obbligato, fili di 2,5 mm, doppio anello attorcigliato, cottura 8-10 min, pecorino e poi sugo: come nella fonte",
+  "sicurezza": "pollo sobbollito coperto 45 min",
+  "allergeni": "glutine, latte, solfiti (vino)"
  },
  "findings": [
-  "Fonte principale (Comune di Morgongiori) non letta; fonte alternativa Conad respinta (403).",
-  "Da distinguere in revisione: tecnica dell'anello a due fili ritorti dal Comune, quantità dalla scheda Conad.",
-  "Ricerca web non disponibile in questa sessione."
+  "Fonti iniziali non leggibili (pagina del Comune di Morgongiori: nessuna risposta; Conad: 403). Usata come fonte alternativa la ricetta di Cesaria dal libro Pasta Grannies (a cura di Vicky Bennison, Hardie Grant), pubblicata da SBS Food: 4 persone, tecnica e dosi complete.",
+  "Riscontro sulla tecnica: Ricotta e mais e Le mie loverie (GialloZafferano) usano la stessa proporzione, 400 g di semola e 200 ml d'acqua, con fili di circa 2 mm avvolti due volte e ritorti; Dissapore associa il formato al comune di Morgongiori.",
+  "Il sugo della fonte è di pomodoro cotto con il pollo: la pasta si condisce con pecorino e sugo, il pollo si serve a parte o come secondo. Le dosi per 2 dell'app (220 g di semola, 105 ml d'acqua, sugo di sola passata) non erano della fonte.",
+  "Il sugo è anticipato rispetto all'ordine della fonte per cuocere mentre si formano le lorighittas."
  ],
- "decision": "reserve",
- "reason": "Né la pagina del Comune di Morgongiori (tecnica) né la scheda Conad (quantità) sono leggibili nella cache (risposta vuota e 403): tecnica e dosi non verificabili.",
- "patch": {}
+ "decision": "publish",
+ "reason": "Promossa M08: fonte alternativa letta con tecnica e dosi (ricetta di Cesaria dal libro Pasta Grannies, pubblicata da SBS Food, 4 persone); pastata speciale, complessità 5.",
+ "patch": {
+  "title_it": "Lorighittas intrecciate a mano al sugo di pollo e pomodoro",
+  "description_it": "Anelli di semola ritorti a mano, la pasta di Morgongiori: si condiscono con pecorino sardo e un sugo di pomodoro cotto con il pollo, che poi va in tavola come secondo.",
+  "region": "Sardegna",
+  "complexity_rating": 5,
+  "complexity_why": "Fili di 2,5 mm tutti uguali, doppio anello chiuso e ritorto a mano per ogni pezzo: manualità tradizionale specialistica, più un sugo lungo da seguire.",
+  "source_publication": "SBS Food (dal libro Pasta Grannies, Hardie Grant)",
+  "source_author": "Cesaria, a cura di Vicky Bennison",
+  "source_evidence": "Ricetta 'Cesaria's lorighittas with chicken' letta (JSON-LD, SBS Food): 4 persone, 400 g di semola, 200 ml d'acqua tiepida, ½ cucchiaino di sale, fili di 2,5 mm lunghi 20 cm avvolti due volte su tre dita e ritorti; sugo di pollo con passata. Le pagine del Comune di Morgongiori e di Conad non erano leggibili.",
+  "equipment": [
+   "spianatoia di legno",
+   "canovaccio",
+   "casseruola con coperchio",
+   "pentola",
+   "schiumarola"
+  ],
+  "food_safety": [
+   "Il pollo sobbolle coperto 45 minuti: deve risultare cotto al cuore, 74 °C, senza parti rosate vicino all'osso."
+  ],
+  "substitutions": [
+   "Non sostituire con pasta comprata se vuoi mantenere il livello 5.",
+   "Il pollo si può servire a parte come secondo, come in Sardegna."
+  ],
+  "mistakes": [
+   "Fili troppo grossi o irregolari si rompono quando li ritorci; tieni l'impasto coperto mentre lavori."
+  ],
+  "allergens": [
+   "glutine",
+   "latte",
+   "solfiti"
+  ],
+  "ingredients": [
+   {
+    "name": "semola rimacinata di grano duro",
+    "qty": 400,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "component": "lorighittas",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "acqua tiepida",
+    "qty": 200,
+    "unit": "ml",
+    "group": "pasta",
+    "essential": true,
+    "component": "lorighittas",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sale per l'impasto",
+    "qty": 0.5,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "component": "lorighittas",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "qty": 3,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "component": "sugo",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "cipolla",
+    "qty": 1,
+    "unit": "pz",
+    "group": "condimento",
+    "scale": "byPiece",
+    "component": "sugo",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "aglio",
+    "qty": 2,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "pantry": true,
+    "component": "sugo",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pollo ruspante",
+    "qty": 1.8,
+    "unit": "kg",
+    "group": "condimento",
+    "essential": true,
+    "component": "sugo",
+    "note": "intero, diviso in 8 pezzi; si serve accanto alla pasta o come secondo",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "vino bianco",
+    "qty": 50,
+    "unit": "ml",
+    "group": "dispensa",
+    "pantry": true,
+    "component": "sugo",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "passata di pomodoro",
+    "qty": 750,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "component": "sugo",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "prezzemolo tritato",
+    "qty": 20,
+    "unit": "g",
+    "group": "condimento",
+    "component": "sugo",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pecorino sardo grattugiato",
+    "qty": null,
+    "unit": "qb",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Sciogli il sale per l'impasto nell'acqua tiepida e mescolala alla semola rimacinata. Impasta 5 minuti, finché l'impasto è liscio, plastico e non appiccicoso: si usa subito. Se lo lavori più a lungo diventa elastico e va lasciato riposare coperto circa 20 minuti.",
+    "minutes": 8,
+    "timer_min": 5,
+    "technique": "knead"
+   },
+   {
+    "text": "Prepara il sugo: scalda l'olio in una casseruola con coperchio e fai appassire la cipolla tritata per 5 minuti, poi aggiungi l'aglio tritato e cuoci ancora un minuto.",
+    "minutes": 7,
+    "timer_min": 5,
+    "technique": "saute"
+   },
+   {
+    "text": "Unisci i pezzi di pollo ruspante, il vino bianco e la passata di pomodoro, aggiungi un pizzico di sale, copri e lascia sobbollire per 45 minuti; a fine cottura aggiungi il prezzemolo tritato.",
+    "minutes": 45,
+    "timer_min": 45,
+    "technique": "simmer"
+   },
+   {
+    "text": "Mentre il sugo cuoce, stacca piccoli pezzi d'impasto e arrotolali sul piano in fili sottili come spaghetti, di circa 2,5 mm di diametro; tagliali in pezzi lunghi circa 20 cm.",
+    "minutes": 30,
+    "timer_min": null,
+    "technique": "roll"
+   },
+   {
+    "text": "Avvolgi ogni filo due volte attorno a tre dita, pizzica le estremità per unirle ed elimina l'eccesso. Tieni l'anello nel punto di giunzione e con l'altra mano attorciglia i due fili come se caricassi un orologio. Disponi le lorighittas su un canovaccio ad asciugare.",
+    "minutes": 45,
+    "timer_min": null,
+    "technique": "shape"
+   },
+   {
+    "text": "Togli i pezzi di pollo dal sugo: servili accanto alla pasta oppure, come si fa in Sardegna, come secondo dopo la pasta.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "plate"
+   },
+   {
+    "text": "Porta a bollore abbondante acqua salata e cuoci le lorighittas per circa 8-10 minuti.",
+    "minutes": 10,
+    "timer_min": 8,
+    "technique": "boil"
+   },
+   {
+    "text": "Scolale, condiscile con il pecorino sardo grattugiato e poi mescolale con il sugo di pomodoro.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "prep_min": 90,
+  "cook_min": 60,
+  "total_min": 120,
+  "active_min": 100,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://www.sbs.com.au/food/recipes/cesarias-lorighittas-chicken"
+ }
 }

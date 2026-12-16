@@ -1,26 +1,32 @@
 {
  "candidate_id": "M5-EXT-018",
- "status": "corrected_pending_review",
+ "status": "verified",
  "reviewed_at": "2026-12-16",
  "source_read": "page",
  "source_url": "https://cirio.it/ricette/spaghetti-polpette-salsiccia/",
  "source_servings": 4,
  "checks": {
   "quantità": "dalla fonte: 350-400 g spaghetti, 400 g filetti di pomodoro, 250 g salsiccia, 1 uovo, 50 g pangrattato, 2 cucchiai di parmigiano",
-  "porzioni": "non dichiarate: 4 stimate",
+  "porzioni": "non dichiarate: 4 con C2 (350-400 g / 100 g)",
   "tempi": "fonte 30 min di preparazione; con acqua e cottura 35",
   "passaggi": "metodo della fonte: polpette rosolate, sugo a parte, 8 min insieme",
   "sicurezza": "polpette cotte al cuore; uovo cotto",
   "allergeni": "glutine, uova, latte"
  },
  "findings": [
-  "Pagina senza JSON-LD: ingredienti trascritti; resa non dichiarata (4 stimate), quindi resta in riserva.",
+  "Pagina senza JSON-LD: ingredienti e procedimento trascritti dalla pagina.",
+  "Conversione documentata: la fonte non dichiara le porzioni; 350-400 g di pasta secca / 100 g = 4 porzioni (C2) (3,5 e 4 arrotondano entrambi a 4).",
   "Dosi per 2 precedenti sostituite con quelle della fonte; filetti di pomodoro al posto della passata.",
   "Sugo preparato in pentolino a parte e polpette aggiunte dopo, come nella fonte."
  ],
- "decision": "reserve",
- "reason": "la fonte (Cirio) non dichiara le porzioni: 4 stimate (350-400 g di spaghetti)",
+ "decision": "publish",
+ "reason": "promossa M08: fonte letta (Cirio), porzioni con conversione C2 (350-400 g di spaghetti = 4)",
  "patch": {
+  "description_it": "Polpettine di sola salsiccia legate con uovo, pangrattato e parmigiano, rosolate e poi fatte sobbollire in un sugo di filetti di pomodoro con aglio, peperoncino e basilico.",
+  "substitutions": [
+   "Pecorino al posto del parmigiano a tavola, come suggerisce la fonte",
+   "Passata di pomodoro al posto dei filetti"
+  ],
   "ingredients": [
    {
     "name": "spaghetti",

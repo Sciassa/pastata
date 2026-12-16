@@ -1,6 +1,6 @@
 {
  "candidate_id": "B5-03",
- "status": "corrected_pending_review",
+ "status": "verified",
  "reviewed_at": "2026-12-16",
  "source_read": "jsonld",
  "source_url": "https://blog.giallozafferano.it/allacciateilgrembiule/pasta-gorgonzola-e-pere",
@@ -13,8 +13,8 @@
   "allergeni": "glutine, latte, frutta a guscio"
  },
  "findings": [
+  "Conversione documentata (C4): latte e parmigiano sono nell'elenco ingredienti della fonte ma non nel procedimento; vale l'elenco: il parmigiano va nella crema di gorgonzola, il latte la allunga se serve.",
   "Aggiunti panna 300 ml, latte e parmigiano elencati dalla fonte; tolto il burro non presente (le pere si saltano a secco).",
-  "Latte e parmigiano sono nella lista della fonte ma non nel procedimento: uso (latte per allungare, parmigiano nella crema) dedotto, da rivedere.",
   "Gorgonzola sciolto nella panna, non nell'acqua di cottura; pere a dadini come nella fonte."
  ],
  "decision": "publish",

@@ -336,8 +336,7 @@ function mapRaw(r: Raw, issues: Issue[], titleOnly: boolean): Omit<Recipe, 'id' 
 
   // Le dosi stanno negli ingredienti: un numero con unità nei passaggi non seguirebbe lo slider delle persone.
   for (const [k, s] of r.steps.entries()) {
-    const m = s.text.match(/\b\d+(?:[.,]\d+)?\s?(?:g|kg|ml|l|cl|dl|grammi|litri?)\b(?!\s*(?:di\s|d['’])acqua)/i);
-    if (m) warn(`passaggio ${k + 1}: quantità scritta nel testo ("${m[0]}"): non segue le persone`);
+    for (const q of stepQuantities(s.text)) warn(`passaggio ${k + 1}: quantità scritta nel testo ("${q}"): non segue le persone`);
   }
 
   const estimated = r.source.verification !== 'fetched' || /stim|ricostru|editorial/i.test(r.adapted);
@@ -417,6 +416,19 @@ function csvCell(v: unknown): string {
   return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 }
 
+/**
+ * Quantità assolute scritte in un passaggio: non seguirebbero lo slider delle persone. Pesi e volumi (tranne l'acqua),
+ * pezzi contati (uova, tuorli, spicchi, dadi) e cucchiai "di" un ingrediente (non il cucchiaio di legno).
+ */
+function stepQuantities(text: string): string[] {
+  const out: string[] = [];
+  const m = text.match(/\b\d+(?:[.,]\d+)?\s?(?:g|kg|ml|l|cl|dl|grammi|litri?)\b(?!\s*(?:di\s|d['’])acqua)/i);
+  if (m) out.push(m[0]);
+  const c = text.match(/\b(?:\d+|due|tre|quattro|cinque|sei|otto|uno|una|un)\s+(?:uova|uovo|tuorli|tuorlo|albumi|spicchi|spicchio|dadi|dado|cucchiai(?:ni)?\s+di|cucchiaio\s+di|cucchiaino\s+di)\b(?!\s*legno)/i);
+  if (c) out.push(c[0]);
+  return out;
+}
+
 function check(): void {
   const catalog = CatalogSchema.parse(JSON.parse(readFileSync(join(DATA, 'recipes.json'), 'utf8')));
   const ids = new Set<string>();
@@ -430,8 +442,15 @@ function check(): void {
       throw new Error(`rating velocità incoerente ${r.id}`);
     if (JSON.stringify(r.availability) !== JSON.stringify(classifyAvailability(r.ingredients)))
       throw new Error(`reperibilità non aggiornata ${r.id}: rigenera con npm run catalog:build`);
+    if (r.status !== 'active') continue;
+    // M08: nel catalogo definitivo ogni ricetta attiva è verificata sulla fonte e scala con lo slider.
+    if (r.audit && r.audit.status !== 'verified') throw new Error(`ricetta attiva non verificata ${r.id} (${r.audit.status})`);
+    for (const [k, st] of r.steps.entries())
+      for (const q of stepQuantities(st.text)) throw new Error(`${r.id}: passaggio ${k + 1} con quantità assoluta "${q}" (non segue le persone)`);
   }
-  console.log(`catalogo valido: ${catalog.recipes.length} ricette`);
+  const active = catalog.recipes.filter((r) => r.status === 'active').length;
+  if (active > 215) throw new Error(`troppe ricette attive: ${active} (massimo 215)`);
+  console.log(`catalogo valido: ${catalog.recipes.length} ricette (${active} attive)`);
 }
 
 // ---------- audit M07: un record per ricetta in data/audit/m07/<candidate_id>.json ----------
@@ -484,7 +503,8 @@ function auditEvidence(a: Audit): string {
 }
 
 /** Audit superato: le nuove entrano solo se verificate (vedi stagedOutcome); le storiche anche se corrette e in attesa dell'ultima occhiata. */
-const PUBLISHABLE_BASELINE = new Set(['verified', 'corrected_pending_review']);
+// M08: anche le storiche restano in catalogo solo se verificate (nessuna corrected_pending_review nel definitivo).
+const PUBLISHABLE_BASELINE = new Set(['verified']);
 
 function build(): void {
   const rawDir = join(DATA, 'raw');

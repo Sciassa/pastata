@@ -1,21 +1,21 @@
 {
  "candidate_id": "B2-09",
- "status": "corrected_pending_review",
+ "status": "verified",
  "reviewed_at": "2026-12-16",
  "source_read": "page",
  "source_url": "https://dailyherald.com/20240312/food/crispy-fried-pasta-pairs-a-savory-crunch-with-chickpeas",
  "source_servings": 4,
  "checks": {
-  "quantità": "trascritte dalla fonte per 4: 9 oz di fettuccine → 255 g, scatola di ceci 15½ oz → 439 g, 1/4 cup d'olio → 60 ml, 3/4 cup di liquido → 180 ml, 2¼ cup d'acqua → 540 ml (1 cup = 240 ml), 2 foglie d'alloro",
+  "quantità": "trascritte dalla fonte per 4: 9 oz di fettuccine → 255 g, scatola di ceci 15½ oz → 439 g, 1/4 cup d'olio → 60 ml, 3/4 cup di liquido → 180 ml, 2¼ cup d'acqua → 540 ml (1 cup = 240 ml), 2 foglie d'alloro; prezzemolo 1/2 cup → 30 g (C1, USDA)",
   "tempi": "tostatura 12-14 min + ceci + 6 min di cottura: totale 30 (fonte 35)",
   "passaggi": "metodo della fonte, tutto in una pentola",
   "sicurezza": "nessun rischio particolare",
   "allergeni": "glutine, uova"
  },
  "findings": [
+  "Conversione documentata (C1): prezzemolo 1/2 cup = 30 g (USDA FoodData Central 170416, Parsley, fresh: 1 cup chopped = 60 g; la tabella King Arthur non lo riporta).",
   "Metodo dell'app diverso dalla fonte (un terzo della pasta fritto, resto lessato a parte, aglio e peperoncino): rifatto come nella fonte, tutto in una pentola.",
   "Aglio e peperoncino non presenti nella fonte: tolti.",
-  "Prezzemolo: 1/2 cup di foglie reso come un ciuffo (stima).",
   "Liquidi convertiti con 1 cup = 240 ml."
  ],
  "decision": "publish",
@@ -114,8 +114,8 @@
    },
    {
     "name": "prezzemolo",
-    "qty": 1,
-    "unit": "ciuffo",
+    "qty": 30,
+    "unit": "g",
     "group": "guarnizione",
     "note": "1/2 cup di foglie poco pressate, tritate",
     "essential": false,

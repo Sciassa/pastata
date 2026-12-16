@@ -1,6 +1,6 @@
 {
  "candidate_id": "B5-22",
- "status": "corrected_pending_review",
+ "status": "needs_review",
  "reviewed_at": "2026-12-16",
  "source_read": "page",
  "source_url": "https://splendidtable.org/story/2020/11/20/suugo-suqaar-pasta-sauce-with-beef",
@@ -18,7 +18,8 @@
   "La fonte non indica la quantità di pasta: 400 g per 4 stimati, da rivedere.",
   "Tempo 35 → 70 min (sobbollitura 30 minuti)."
  ],
- "decision": "publish",
+ "decision": "reserve",
+ "reason": "La fonte (In Bibi's Kitchen) non indica la quantità di pasta: i 400 g per 4 sono una stima, non ricavabile con C1–C4.",
  "patch": {
   "title_it": "Spaghetti somali con suugo suqaar: ragù di manzo allo xawaash",
   "description_it": "Il sugo della pasta di casa in Somalia: macinato rosolato con cipolla, peperone verde e la miscela di spezie xawaash, poi sobbollito mezz'ora con pomodoro e concentrato. Si serve con coriandolo fresco.",

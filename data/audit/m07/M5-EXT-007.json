@@ -1,0 +1,199 @@
+{
+ "candidate_id": "M5-EXT-007",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://www.cucinaconmegraziellaeraffaele.it/pasta-zucchine-e-tonno-al-limone/",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 4",
+  "tempi": "fonte 10/15/25: coerente (zucchine 8-10 min, pasta in parallelo)",
+  "passaggi": "come nella fonte",
+  "allergeni": "glutine, pesce"
+ },
+ "findings": [
+  "Fonte letta (JSON-LD, 4 persone): 320 g di pasta, 2 zucchine, 160 g di tonno, 1 limone, 2 cipolle piccole o 1 spicchio d'aglio, 2 acciughe, 2 cucchiai d'olio.",
+  "Conversione documentata: C4, il procedimento della fonte cita olive e capperi che non sono nell'elenco ingredienti; vale l'elenco, quindi non sono inclusi.",
+  "Farfalle dell'app non previste dalla fonte: formato fusilli, con spaghetti, linguine e mezze maniche come alternative."
+ ],
+ "decision": "publish",
+ "reason": "Promossa M08: fonte letta (JSON-LD, 4 persone), dosi della fonte; conversione C4 documentata per olive e capperi.",
+ "patch": {
+  "title_it": "Fusilli con tonno, zucchine e limone",
+  "description_it": "Zucchine cotte in padella con cipolla e acciughe, tonno sgocciolato, scorza e succo di limone: una pasta estiva cremosa con l'acqua di cottura.",
+  "pasta_shape": "fusilli",
+  "pasta_alternatives": [
+   "spaghetti",
+   "linguine",
+   "mezze-maniche"
+  ],
+  "source_author": "Graziella e Raffaele (Cucina con me)",
+  "source_evidence": "Ricetta letta (JSON-LD): pasta con zucchine e tonno al limone per 4, con elenco ingredienti e 8 passaggi.",
+  "ingredients": [
+   {
+    "name": "fusilli",
+    "qty": 320,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "note": "la fonte indica anche spaghetti, linguine o mezze maniche",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "zucchine medie",
+    "qty": 2,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": true,
+    "scale": "byPiece",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "tonno sott'olio sgocciolato",
+    "qty": 160,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "limone biologico",
+    "qty": 1,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": true,
+    "scale": "byPiece",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "cipolle piccole",
+    "qty": 2,
+    "unit": "pz",
+    "group": "condimento",
+    "scale": "byPiece",
+    "note": "oppure 1 spicchio d'aglio",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "acciughe",
+    "qty": 2,
+    "unit": "pz",
+    "group": "condimento",
+    "scale": "byPiece",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pepe nero",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "prezzemolo fresco tritato",
+    "qty": null,
+    "unit": "qb",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "acqua di cottura della pasta",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Lava le zucchine medie e tagliale a rondelle sottili o a cubetti, oppure grattugiale con una grattugia a fori larghi.",
+    "minutes": 5,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "In una padella capiente scalda l'olio con le cipolle piccole affettate sottilissime e le acciughe (oppure con l'aglio).",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Aggiungi le zucchine e cuocile a fiamma media per 8-10 minuti, mescolando spesso: devono restare morbide ma ancora consistenti.",
+    "minutes": 10,
+    "timer_min": 8,
+    "technique": "saute"
+   },
+   {
+    "text": "Intanto porta a bollore l'acqua, aggiungi il sale e cuoci i fusilli al dente; prima di scolarli tieni da parte un mestolo di acqua di cottura della pasta.",
+    "minutes": 11,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "Trasferisci i fusilli nella padella e aggiungi poca acqua di cottura alla volta, mescolando energicamente finché il condimento diventa cremoso.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "Unisci il tonno sott'olio sgocciolato e il prezzemolo fresco tritato, mescola delicatamente e lascia insaporire per un paio di minuti.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "Grattugia la scorza del limone biologico evitando la parte bianca e spremine il succo; uniscili al condimento, mescola e completa con pepe nero macinato al momento.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "zest"
+   },
+   {
+    "text": "Servi subito, con un po' di scorza grattugiata e qualche foglia di prezzemolo.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "prep_min": 10,
+  "cook_min": 15,
+  "total_min": 25,
+  "active_min": 20,
+  "source_total_min": 25,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://www.cucinaconmegraziellaeraffaele.it/pasta-zucchine-e-tonno-al-limone/"
+ }
+}

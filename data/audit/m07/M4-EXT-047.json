@@ -1,24 +1,34 @@
 {
  "candidate_id": "M4-EXT-047",
- "status": "corrected_pending_review",
+ "status": "verified",
  "reviewed_at": "2026-12-16",
  "source_read": "jsonld",
  "source_url": "https://www.epicurious.com/recipes/food/views/pasta-with-sausage-and-red-grapes-366833",
  "source_servings": 4,
  "checks": {
-  "quantità": "dalla fonte per 4: 10 oz pasta (283,5 g), 6 oz salsiccia (170,1 g), 1 cup di brodo (240 ml), 2 cucchiai di parmigiano; uva 2 cup e prezzemolo 1/4 cup stimati",
+  "quantità": "dalla fonte per 4: 10 oz pasta (283,5 g), 6 oz salsiccia (170,1 g), 1 cup di brodo (240 ml), 2 cucchiai di parmigiano; uva 302 g e prezzemolo 15 g con C1",
   "tempi": "non dichiarati: salsiccia 15 + cipolla 3 + uva 10, pasta in parallelo: 40",
   "passaggi": "metodo della fonte: salsiccia dorata e tolta, uva cotta nel brodo, salto finale a fiamma alta",
   "allergeni": "glutine, latte"
  },
  "findings": [
   "Dosi precedenti (280 g salsiccia, 200 ml brodo di carne, 50 g parmigiano) sostituite con quelle della fonte.",
-  "Conversioni: oz × 28,35 g esatte; uva 2 cup ≈ 300 g stimati; prezzemolo 1/4 cup = 60 ml come volume.",
+  "Conversioni: oz × 28,35 g (pasta 283,5 g, salsiccia 170,1 g); brodo 1 cup = 240 ml.",
+  "Conversione documentata: uva 2 cup = 302 g (non in tabella King Arthur; USDA FoodData Central 174683, Grapes, red or green, raw: 1 cup = 151 g).",
+  "Conversione documentata: prezzemolo tritato 1/4 cup = 15 g (USDA FoodData Central 170416, Parsley, fresh: 1 cup chopped = 60 g).",
   "Brodo di pollo poco salato, cipolla rossa, peperoncino in fiocchi come nella fonte."
  ],
- "decision": "reserve",
- "reason": "uva e prezzemolo in cup convertiti con stima; riserva non necessaria ora",
+ "decision": "publish",
+ "reason": "promossa M08: fonte letta (Epicurious, 4 porzioni), conversione C1 documentata per uva e prezzemolo",
  "patch": {
+  "description_it": "Salsiccia dolce rosolata, cipolla rossa e uva rossa cotta nel brodo finché gli acini scoppiano e il fondo si addensa. Dolce e sapida, senza panna, con parmigiano e prezzemolo sul piatto.",
+  "substitutions": [
+   "Orecchiette integrali, farfalle o penne al posto dei rigatoni, come nella fonte",
+   "Basilico al posto del prezzemolo, in dose doppia"
+  ],
+  "food_safety": [
+   "Salsiccia cotta fino al cuore, ben dorata."
+  ],
   "ingredients": [
    {
     "name": "rigatoni",
@@ -42,11 +52,11 @@
    },
    {
     "name": "uva rossa senza semi",
-    "qty": 300,
+    "qty": 302,
     "unit": "g",
     "group": "condimento",
     "essential": true,
-    "note": "2 cup (stima: 1 cup ≈ 150 g)",
+    "note": "2 cup",
     "optional": false,
     "pantry": false
    },
@@ -82,8 +92,8 @@
    },
    {
     "name": "prezzemolo tritato",
-    "qty": 60,
-    "unit": "ml",
+    "qty": 15,
+    "unit": "g",
     "group": "guarnizione",
     "note": "1/4 di cup; o il doppio di basilico",
     "essential": false,

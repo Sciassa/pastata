@@ -1,21 +1,21 @@
 {
  "candidate_id": "B4-26",
- "status": "corrected_pending_review",
+ "status": "verified",
  "reviewed_at": "2026-12-16",
  "source_read": "page",
  "source_url": "https://hebbarskitchen.com/creamy-white-sauce-pasta-recipe",
  "source_servings": 2,
  "checks": {
-  "quantità": "trascritte dalla pagina per 2; latte 2 cups = 480 ml; penne 2 cups ≈ 170 g stimate (porzione Barilla 56 g = ⅔ cup)",
+  "quantità": "trascritte dalla pagina per 2; latte 2 cup → 480 ml (1 cup = 240 ml, misura legale USA per l'etichettatura); penne 2 cup → 190 g (C1, USDA)",
   "tempi": "fonte 10/30/40; passaggi in sequenza come nella fonte: 35",
   "passaggi": "metodo della fonte: pasta lessata prima, verdure croccanti a parte, roux bianco e latte in due volte",
   "sicurezza": "nessun rischio particolare",
   "allergeni": "glutine, latte"
  },
  "findings": [
+  "Conversione documentata (C1): penne 2 cup = 190 g (USDA FoodData Central 169736, Pasta, dry, enriched: 1 cup penne = 95 g; assente nella tabella King Arthur). Prima stimate 170 g.",
   "Pagina letta senza JSON-LD: dosi trascritte dalla scheda ricetta per 2 porzioni.",
   "Latte 300 → 480 ml, farina 3 cucchiai, burro 2 cucchiai; verdure della fonte (cipolla, carota, peperone, mais) al posto di 'verdure miste' con broccolo.",
-  "Pasta: 2 tazze ≈ 170 g, stima da rivedere.",
   "Le verdure si saltano nell'olio, non nel burro; tolto l'origano (la fonte usa erbe miste)."
  ],
  "decision": "publish",
@@ -24,11 +24,11 @@
   "ingredients": [
    {
     "name": "penne",
-    "qty": 170,
+    "qty": 190,
     "unit": "g",
     "group": "pasta",
     "essential": true,
-    "note": "o eliche",
+    "note": "2 cup; o eliche",
     "optional": false,
     "pantry": false
    },

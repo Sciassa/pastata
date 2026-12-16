@@ -1,20 +1,20 @@
 {
  "candidate_id": "B1-16",
- "status": "corrected_pending_review",
+ "status": "verified",
  "reviewed_at": "2026-12-16",
  "source_read": "page",
  "source_url": "https://blog.cookaround.com/gaianna/spaghetti-friarielli-e-salsiccia",
- "source_servings": 2,
+ "source_servings": 3,
  "checks": {
   "quantità": "trascritte dalla fonte (250 g di spaghetti, 1 kg di broccoli di rape, 2 salsicce, 1 spicchio d'aglio); olio e peperoncino q.b.",
-  "porzioni": "non dichiarate: 2 stimate (250 g di spaghetti, presentato dall'autrice come piatto unico)",
+  "porzioni": "non dichiarate: 250 g di spaghetti / 100 g = 2,5 → 3 (C2)",
   "tempi": "pulizia di 1 kg, sbollentatura 10 min, ripassata 10 min, pasta dopo: totale realistico 52",
   "passaggi": "metodo principale della fonte (sbollentare e ripassare), non la variante veloce",
   "sicurezza": "salsiccia cotta a fondo",
   "allergeni": "glutine"
  },
  "findings": [
-  "Porzioni non dichiarate: 2 stimate da 250 g di spaghetti (piatto unico).",
+  "Conversione documentata (C2): la fonte non dichiara le porzioni; 250 g di spaghetti / 100 g = 2,5, arrotondato a 3 porzioni.",
   "Dosi per 2 precedenti (180 g di spaghetti, 600 g di friarielli) sostituite con quelle della fonte.",
   "Metodo: l'app usava la variante veloce della fonte (stufati crudi); ripristinato il metodo principale con sbollentatura.",
   "Tempo totale 28 → 52 min, coerente con il metodo della fonte."
@@ -93,7 +93,7 @@
     "unit": "qb"
    }
   ],
-  "servings": 2,
+  "servings": 3,
   "steps": [
    {
     "text": "Pulisci i friarielli tenendo i germogli interni e le foglie tenere; scarta gambi e foglie grandi e dure e lavali bene.",

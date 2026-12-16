@@ -1,6 +1,6 @@
 {
  "candidate_id": "M5-EXT-004",
- "status": "corrected_pending_review",
+ "status": "needs_review",
  "reviewed_at": "2026-12-16",
  "source_read": "jsonld",
  "source_url": "https://blog.giallozafferano.it/fantasiaincucina/ricetta-pasta-con-broccoli-e-guanciale/",
@@ -18,7 +18,7 @@
   "Tempi della fonte (30) incompatibili con la sequenza: 45."
  ],
  "decision": "reserve",
- "reason": "la fonte non indica la dose della pasta (320 g stimati per 4) e il broccolo è dato a pezzo",
+ "reason": "La fonte (Fantasia in cucina) elenca la pasta senza dose («pasta» q.b.): dose della pasta non ricavabile; 320 g erano una stima.",
  "patch": {
   "ingredients": [
    {

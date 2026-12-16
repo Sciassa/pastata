@@ -1,20 +1,20 @@
 {
  "candidate_id": "B4-25",
- "status": "corrected_pending_review",
+ "status": "verified",
  "reviewed_at": "2026-12-16",
  "source_read": "jsonld",
  "source_url": "https://minimalistbaker.com/creamy-vegan-pink-pasta-30-minutes",
  "source_servings": 5,
  "checks": {
-  "quantità": "trascritte dalla fonte per 5 (12 oz = 340,2 g di pasta; anacardi 90 g come da fonte; 15 oz = 425,2 g di pomodori; 1 cup d'acqua = 240 ml); cipolla 1 cup ≈ 160 g stimata",
+  "quantità": "trascritte dalla fonte per 5 (12 oz = 340,2 g di pasta; anacardi 90 g come da fonte; 15 oz = 425,2 g di pomodori; 1 cup d'acqua = 240 ml); cipolla 1 cup a dadini → 142 g (C1, King Arthur)",
   "tempi": "fonte 10/20/30 confermati: ammollo durante la cottura del sugo",
   "passaggi": "metodo della fonte: sugo coperto 10 minuti, crema di anacardi frullata con acqua e unita al sugo, acqua di cottura per la densità",
   "sicurezza": "nessun rischio particolare",
   "allergeni": "glutine, frutta a guscio (anacardi)"
  },
  "findings": [
+  "Conversione documentata (C1): cipolla a dadini 1 cup = 142 g (King Arthur, Onions fresh diced; prima stimata 160 g).",
   "Dosi per 2 stimate sostituite con quelle della fonte per 5 (pomodori 425 g, non 625; olio 2 cucchiai; anacardi 90 g).",
-  "Cipolla: 1 cup a dadini ≈ 160 g (equivalenza USDA), stima da rivedere.",
   "Basilico solo per guarnire come nella fonte; il concentrato va con i pomodori, non tostato col soffritto; aggiunto peperoncino in fiocchi della fonte.",
   "Ammollo in acqua (non bollente) come nella fonte."
  ],
@@ -62,10 +62,11 @@
    },
    {
     "name": "cipolla bianca o dorata a dadini",
-    "qty": 160,
+    "qty": 142,
     "unit": "g",
     "group": "condimento",
     "pantry": true,
+    "note": "1 cup",
     "essential": false,
     "optional": false
    },

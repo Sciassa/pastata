@@ -3919,6 +3919,1407 @@
    "license": "progetto",
    "attribution_required": false,
    "licenseVerified": true
+  },
+  {
+   "recipe": "pappardelle-allo-stroganoff-di-funghi-arrostiti-xqhd",
+   "number": 175,
+   "kind": "illustration",
+   "generator": "src/visual/plate.ts",
+   "style": "illustrazione vettoriale flat, vista dall'alto",
+   "replaceableWithPhoto": true,
+   "seed": "pappardelle-allo-stroganoff-di-funghi-arrostiti-xqhd",
+   "inputs": {
+    "shape": "pappardelle",
+    "sauce": "crema",
+    "hero": [
+     "mushroom",
+     "onion",
+     "cream"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
+  },
+  {
+   "recipe": "linguine-cremose-al-pollo-cajun-3c76",
+   "number": 176,
+   "kind": "illustration",
+   "generator": "src/visual/plate.ts",
+   "style": "illustrazione vettoriale flat, vista dall'alto",
+   "replaceableWithPhoto": true,
+   "seed": "linguine-cremose-al-pollo-cajun-3c76",
+   "inputs": {
+    "shape": "linguine",
+    "sauce": "arancio",
+    "hero": [
+     "chicken",
+     "cream",
+     "tomato",
+     "chili"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
+  },
+  {
+   "recipe": "conchiglie-alla-shakshuka-con-peperone-e-uova-2ybk",
+   "number": 177,
+   "kind": "illustration",
+   "generator": "src/visual/plate.ts",
+   "style": "illustrazione vettoriale flat, vista dall'alto",
+   "replaceableWithPhoto": true,
+   "seed": "conchiglie-alla-shakshuka-con-peperone-e-uova-2ybk",
+   "inputs": {
+    "shape": "conchiglie",
+    "sauce": "rosso",
+    "hero": [
+     "tomato",
+     "egg",
+     "onion",
+     "cheese"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
+  },
+  {
+   "recipe": "rigatoni-con-salsiccia-cipolle-e-senape-d7qk",
+   "number": 178,
+   "kind": "illustration",
+   "generator": "src/visual/plate.ts",
+   "style": "illustrazione vettoriale flat, vista dall'alto",
+   "replaceableWithPhoto": true,
+   "seed": "rigatoni-con-salsiccia-cipolle-e-senape-d7qk",
+   "inputs": {
+    "shape": "rigatoni",
+    "sauce": "marrone",
+    "hero": [
+     "sausage",
+     "onion"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
+  },
+  {
+   "recipe": "zuppa-cinese-di-noodles-pomodoro-e-uova-cohj",
+   "number": 179,
+   "kind": "illustration",
+   "generator": "src/visual/plate.ts",
+   "style": "illustrazione vettoriale flat, vista dall'alto",
+   "replaceableWithPhoto": true,
+   "seed": "zuppa-cinese-di-noodles-pomodoro-e-uova-cohj",
+   "inputs": {
+    "shape": "noodles",
+    "sauce": "rosso",
+    "hero": [
+     "tomato",
+     "egg",
+     "ginger",
+     "onion"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
+  },
+  {
+   "recipe": "tagliatelle-ungheresi-con-cavolo-caramellato-e-jlfc",
+   "number": 180,
+   "kind": "illustration",
+   "generator": "src/visual/plate.ts",
+   "style": "illustrazione vettoriale flat, vista dall'alto",
+   "replaceableWithPhoto": true,
+   "seed": "tagliatelle-ungheresi-con-cavolo-caramellato-e-jlfc",
+   "inputs": {
+    "shape": "tagliatelle",
+    "sauce": "marrone",
+    "hero": [
+     "greens",
+     "onion",
+     "butter",
+     "black-pepper"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
+  },
+  {
+   "recipe": "fideua-con-scampi-gamberi-rana-pescatrice-e-87nv",
+   "number": 181,
+   "kind": "illustration",
+   "generator": "src/visual/plate.ts",
+   "style": "illustrazione vettoriale flat, vista dall'alto",
+   "replaceableWithPhoto": true,
+   "seed": "fideua-con-scampi-gamberi-rana-pescatrice-e-87nv",
+   "inputs": {
+    "shape": "spaghetti",
+    "sauce": "giallo",
+    "hero": [
+     "shrimp",
+     "squid",
+     "tomato",
+     "saffron"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
+  },
+  {
+   "recipe": "udon-in-brodo-al-curry-con-maiale-4fm1",
+   "number": 182,
+   "kind": "illustration",
+   "generator": "src/visual/plate.ts",
+   "style": "illustrazione vettoriale flat, vista dall'alto",
+   "replaceableWithPhoto": true,
+   "seed": "udon-in-brodo-al-curry-con-maiale-4fm1",
+   "inputs": {
+    "shape": "udon",
+    "sauce": "marrone",
+    "hero": [
+     "onion",
+     "cured-meat",
+     "soy"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
+  },
+  {
+   "recipe": "makrouna-tunisina-al-pomodoro-aglio-e-spezie-jrjy",
+   "number": 183,
+   "kind": "illustration",
+   "generator": "src/visual/plate.ts",
+   "style": "illustrazione vettoriale flat, vista dall'alto",
+   "replaceableWithPhoto": true,
+   "seed": "makrouna-tunisina-al-pomodoro-aglio-e-spezie-jrjy",
+   "inputs": {
+    "shape": "spaghetti",
+    "sauce": "rosso",
+    "hero": [
+     "tomato",
+     "chili",
+     "onion"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
+  },
+  {
+   "recipe": "conchiglie-one-pot-al-ragu-speziato-stile-taco-rwtc",
+   "number": 184,
+   "kind": "illustration",
+   "generator": "src/visual/plate.ts",
+   "style": "illustrazione vettoriale flat, vista dall'alto",
+   "replaceableWithPhoto": true,
+   "seed": "conchiglie-one-pot-al-ragu-speziato-stile-taco-rwtc",
+   "inputs": {
+    "shape": "conchiglie",
+    "sauce": "rosso",
+    "hero": [
+     "beef",
+     "tomato",
+     "chili",
+     "cheese"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
+  },
+  {
+   "recipe": "spaghetti-al-concentrato-di-pomodoro-e-burro-tx8s",
+   "number": 185,
+   "kind": "illustration",
+   "generator": "src/visual/plate.ts",
+   "style": "illustrazione vettoriale flat, vista dall'alto",
+   "replaceableWithPhoto": true,
+   "seed": "spaghetti-al-concentrato-di-pomodoro-e-burro-tx8s",
+   "inputs": {
+    "shape": "spaghetti",
+    "sauce": "rosso",
+    "hero": [
+     "tomato",
+     "butter",
+     "cheese"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
+  },
+  {
+   "recipe": "tagliatelle-con-funghi-e-castagne-ld3i",
+   "number": 186,
+   "kind": "illustration",
+   "generator": "src/visual/plate.ts",
+   "style": "illustrazione vettoriale flat, vista dall'alto",
+   "replaceableWithPhoto": true,
+   "seed": "tagliatelle-con-funghi-e-castagne-ld3i",
+   "inputs": {
+    "shape": "tagliatelle",
+    "sauce": "marrone",
+    "hero": [
+     "mushroom",
+     "nut",
+     "herbs"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
+  },
+  {
+   "recipe": "ditalini-con-crema-di-patate-e-cozze-g0un",
+   "number": 187,
+   "kind": "illustration",
+   "generator": "src/visual/plate.ts",
+   "style": "illustrazione vettoriale flat, vista dall'alto",
+   "replaceableWithPhoto": true,
+   "seed": "ditalini-con-crema-di-patate-e-cozze-g0un",
+   "inputs": {
+    "shape": "ditalini",
+    "sauce": "crema",
+    "hero": [
+     "potato",
+     "mussel",
+     "parsley"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
+  },
+  {
+   "recipe": "tagliatelle-con-crema-di-patate-e-nduja-5oxb",
+   "number": 188,
+   "kind": "illustration",
+   "generator": "src/visual/plate.ts",
+   "style": "illustrazione vettoriale flat, vista dall'alto",
+   "replaceableWithPhoto": true,
+   "seed": "tagliatelle-con-crema-di-patate-e-nduja-5oxb",
+   "inputs": {
+    "shape": "tagliatelle",
+    "sauce": "arancio",
+    "hero": [
+     "potato",
+     "chili",
+     "cured-meat",
+     "cheese"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
+  },
+  {
+   "recipe": "trofie-al-pesto-genovese-con-patate-e-fagiolini-zlra",
+   "number": 189,
+   "kind": "illustration",
+   "generator": "src/visual/plate.ts",
+   "style": "illustrazione vettoriale flat, vista dall'alto",
+   "replaceableWithPhoto": true,
+   "seed": "trofie-al-pesto-genovese-con-patate-e-fagiolini-zlra",
+   "inputs": {
+    "shape": "trofie",
+    "sauce": "verde",
+    "hero": [
+     "basil",
+     "potato",
+     "greens",
+     "nut"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
+  },
+  {
+   "recipe": "yakisoba-con-maiale-e-cavolo-3gxm",
+   "number": 190,
+   "kind": "illustration",
+   "generator": "src/visual/plate.ts",
+   "style": "illustrazione vettoriale flat, vista dall'alto",
+   "replaceableWithPhoto": true,
+   "seed": "yakisoba-con-maiale-e-cavolo-3gxm",
+   "inputs": {
+    "shape": "noodles",
+    "sauce": "marrone",
+    "hero": [
+     "greens",
+     "carrot",
+     "onion",
+     "soy"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
+  },
+  {
+   "recipe": "rigatoni-con-salsiccia-uva-rossa-e-cipolla-ju8f",
+   "number": 191,
+   "kind": "illustration",
+   "generator": "src/visual/plate.ts",
+   "style": "illustrazione vettoriale flat, vista dall'alto",
+   "replaceableWithPhoto": true,
+   "seed": "rigatoni-con-salsiccia-uva-rossa-e-cipolla-ju8f",
+   "inputs": {
+    "shape": "rigatoni",
+    "sauce": "marrone",
+    "hero": [
+     "sausage",
+     "onion",
+     "cheese"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
+  },
+  {
+   "recipe": "rigatoni-alla-gricia-bwtx",
+   "number": 192,
+   "kind": "illustration",
+   "generator": "src/visual/plate.ts",
+   "style": "illustrazione vettoriale flat, vista dall'alto",
+   "replaceableWithPhoto": true,
+   "seed": "rigatoni-alla-gricia-bwtx",
+   "inputs": {
+    "shape": "rigatoni",
+    "sauce": "olio",
+    "hero": [
+     "cured-meat",
+     "cheese",
+     "black-pepper"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
+  },
+  {
+   "recipe": "penne-all-arrabbiata-22ep",
+   "number": 193,
+   "kind": "illustration",
+   "generator": "src/visual/plate.ts",
+   "style": "illustrazione vettoriale flat, vista dall'alto",
+   "replaceableWithPhoto": true,
+   "seed": "penne-all-arrabbiata-22ep",
+   "inputs": {
+    "shape": "penne",
+    "sauce": "rosso",
+    "hero": [
+     "tomato",
+     "chili",
+     "garlic"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
+  },
+  {
+   "recipe": "fusilli-viola-con-cavolo-cappuccio-e-caprino-pavx",
+   "number": 194,
+   "kind": "illustration",
+   "generator": "src/visual/plate.ts",
+   "style": "illustrazione vettoriale flat, vista dall'alto",
+   "replaceableWithPhoto": true,
+   "seed": "fusilli-viola-con-cavolo-cappuccio-e-caprino-pavx",
+   "inputs": {
+    "shape": "fusilli",
+    "sauce": "rosa",
+    "hero": [
+     "greens",
+     "cheese",
+     "lemon",
+     "nut"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
+  },
+  {
+   "recipe": "fusilli-con-tonno-zucchine-e-limone-hl40",
+   "number": 195,
+   "kind": "illustration",
+   "generator": "src/visual/plate.ts",
+   "style": "illustrazione vettoriale flat, vista dall'alto",
+   "replaceableWithPhoto": true,
+   "seed": "fusilli-con-tonno-zucchine-e-limone-hl40",
+   "inputs": {
+    "shape": "fusilli",
+    "sauce": "olio",
+    "hero": [
+     "zucchini",
+     "tuna",
+     "lemon"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
+  },
+  {
+   "recipe": "spaghetti-con-carciofi-e-pancetta-737t",
+   "number": 196,
+   "kind": "illustration",
+   "generator": "src/visual/plate.ts",
+   "style": "illustrazione vettoriale flat, vista dall'alto",
+   "replaceableWithPhoto": true,
+   "seed": "spaghetti-con-carciofi-e-pancetta-737t",
+   "inputs": {
+    "shape": "spaghetti",
+    "sauce": "olio",
+    "hero": [
+     "artichoke",
+     "cured-meat",
+     "cheese"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
+  },
+  {
+   "recipe": "spaghetti-con-salmone-fresco-pomodori-e-rvwx",
+   "number": 197,
+   "kind": "illustration",
+   "generator": "src/visual/plate.ts",
+   "style": "illustrazione vettoriale flat, vista dall'alto",
+   "replaceableWithPhoto": true,
+   "seed": "spaghetti-con-salmone-fresco-pomodori-e-rvwx",
+   "inputs": {
+    "shape": "spaghetti",
+    "sauce": "rosso",
+    "hero": [
+     "salmon",
+     "tomato",
+     "herbs"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
+  },
+  {
+   "recipe": "pasta-al-forno-alla-pizzaiola-1830",
+   "number": 198,
+   "kind": "illustration",
+   "generator": "src/visual/plate.ts",
+   "style": "illustrazione vettoriale flat, vista dall'alto",
+   "replaceableWithPhoto": true,
+   "seed": "pasta-al-forno-alla-pizzaiola-1830",
+   "inputs": {
+    "shape": "penne",
+    "sauce": "rosso",
+    "hero": [
+     "tomato",
+     "cheese",
+     "basil"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
+  },
+  {
+   "recipe": "mezze-penne-integrali-con-cavolfiore-e-nduja-urxc",
+   "number": 199,
+   "kind": "illustration",
+   "generator": "src/visual/plate.ts",
+   "style": "illustrazione vettoriale flat, vista dall'alto",
+   "replaceableWithPhoto": true,
+   "seed": "mezze-penne-integrali-con-cavolfiore-e-nduja-urxc",
+   "inputs": {
+    "shape": "penne",
+    "sauce": "arancio",
+    "hero": [
+     "cauliflower",
+     "cured-meat",
+     "chili"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
+  },
+  {
+   "recipe": "rigatoni-con-crema-di-patate-guanciale-e-u0ry",
+   "number": 200,
+   "kind": "illustration",
+   "generator": "src/visual/plate.ts",
+   "style": "illustrazione vettoriale flat, vista dall'alto",
+   "replaceableWithPhoto": true,
+   "seed": "rigatoni-con-crema-di-patate-guanciale-e-u0ry",
+   "inputs": {
+    "shape": "rigatoni",
+    "sauce": "crema",
+    "hero": [
+     "potato",
+     "cured-meat",
+     "onion"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
+  },
+  {
+   "recipe": "spaghetti-con-polpettine-di-salsiccia-al-ago5",
+   "number": 201,
+   "kind": "illustration",
+   "generator": "src/visual/plate.ts",
+   "style": "illustrazione vettoriale flat, vista dall'alto",
+   "replaceableWithPhoto": true,
+   "seed": "spaghetti-con-polpettine-di-salsiccia-al-ago5",
+   "inputs": {
+    "shape": "spaghetti",
+    "sauce": "rosso",
+    "hero": [
+     "sausage",
+     "tomato",
+     "basil"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
+  },
+  {
+   "recipe": "spaghetti-al-nero-di-seppia-r3be",
+   "number": 202,
+   "kind": "illustration",
+   "generator": "src/visual/plate.ts",
+   "style": "illustrazione vettoriale flat, vista dall'alto",
+   "replaceableWithPhoto": true,
+   "seed": "spaghetti-al-nero-di-seppia-r3be",
+   "inputs": {
+    "shape": "spaghetti",
+    "sauce": "nero",
+    "hero": [
+     "squid",
+     "tomato",
+     "herbs"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
+  },
+  {
+   "recipe": "spaghetti-con-fave-e-pecorino-vn7a",
+   "number": 203,
+   "kind": "illustration",
+   "generator": "src/visual/plate.ts",
+   "style": "illustrazione vettoriale flat, vista dall'alto",
+   "replaceableWithPhoto": true,
+   "seed": "spaghetti-con-fave-e-pecorino-vn7a",
+   "inputs": {
+    "shape": "spaghetti",
+    "sauce": "verde",
+    "hero": [
+     "legume",
+     "cheese"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
+  },
+  {
+   "recipe": "farfalle-fredde-con-prosciutto-crudo-e-melone-sqed",
+   "number": 204,
+   "kind": "illustration",
+   "generator": "src/visual/plate.ts",
+   "style": "illustrazione vettoriale flat, vista dall'alto",
+   "replaceableWithPhoto": true,
+   "seed": "farfalle-fredde-con-prosciutto-crudo-e-melone-sqed",
+   "inputs": {
+    "shape": "farfalle",
+    "sauce": "olio",
+    "hero": [
+     "cured-meat",
+     "herbs",
+     "lemon"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
+  },
+  {
+   "recipe": "anellini-alla-pecorara-con-verdure-e-ricotta-jc20",
+   "number": 205,
+   "kind": "illustration",
+   "generator": "src/visual/plate.ts",
+   "style": "illustrazione vettoriale flat, vista dall'alto",
+   "replaceableWithPhoto": true,
+   "seed": "anellini-alla-pecorara-con-verdure-e-ricotta-jc20",
+   "inputs": {
+    "shape": "anelletti",
+    "sauce": "rosso",
+    "hero": [
+     "ricotta",
+     "cheese",
+     "tomato",
+     "bell-pepper"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
+  },
+  {
+   "recipe": "pasta-con-fagioli-e-salsiccia-zya0",
+   "number": 206,
+   "kind": "illustration",
+   "generator": "src/visual/plate.ts",
+   "style": "illustrazione vettoriale flat, vista dall'alto",
+   "replaceableWithPhoto": true,
+   "seed": "pasta-con-fagioli-e-salsiccia-zya0",
+   "inputs": {
+    "shape": "ditalini",
+    "sauce": "rosso",
+    "hero": [
+     "legume",
+     "sausage",
+     "tomato"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
+  },
+  {
+   "recipe": "fusilli-con-crema-di-zucca-porcini-e-speck-saxw",
+   "number": 207,
+   "kind": "illustration",
+   "generator": "src/visual/plate.ts",
+   "style": "illustrazione vettoriale flat, vista dall'alto",
+   "replaceableWithPhoto": true,
+   "seed": "fusilli-con-crema-di-zucca-porcini-e-speck-saxw",
+   "inputs": {
+    "shape": "fusilli",
+    "sauce": "arancio",
+    "hero": [
+     "pumpkin",
+     "mushroom",
+     "cured-meat"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
+  },
+  {
+   "recipe": "pasta-con-melanzana-tahina-feta-e-limone-kq9j",
+   "number": 208,
+   "kind": "illustration",
+   "generator": "src/visual/plate.ts",
+   "style": "illustrazione vettoriale flat, vista dall'alto",
+   "replaceableWithPhoto": true,
+   "seed": "pasta-con-melanzana-tahina-feta-e-limone-kq9j",
+   "inputs": {
+    "shape": "penne",
+    "sauce": "crema",
+    "hero": [
+     "eggplant",
+     "sesame",
+     "cheese",
+     "lemon"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
+  },
+  {
+   "recipe": "pad-thai-con-gamberi-e-arachidi-zcnj",
+   "number": 209,
+   "kind": "illustration",
+   "generator": "src/visual/plate.ts",
+   "style": "illustrazione vettoriale flat, vista dall'alto",
+   "replaceableWithPhoto": true,
+   "seed": "pad-thai-con-gamberi-e-arachidi-zcnj",
+   "inputs": {
+    "shape": "noodles",
+    "sauce": "marrone",
+    "hero": [
+     "shrimp",
+     "egg",
+     "peanut",
+     "lime"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
+  },
+  {
+   "recipe": "japchae-di-noodles-trasparenti-con-manzo-e-xpdv",
+   "number": 210,
+   "kind": "illustration",
+   "generator": "src/visual/plate.ts",
+   "style": "illustrazione vettoriale flat, vista dall'alto",
+   "replaceableWithPhoto": true,
+   "seed": "japchae-di-noodles-trasparenti-con-manzo-e-xpdv",
+   "inputs": {
+    "shape": "noodles",
+    "sauce": "marrone",
+    "hero": [
+     "beef",
+     "mushroom",
+     "carrot",
+     "greens"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
+  },
+  {
+   "recipe": "noodles-di-riso-al-curry-stile-singapore-19xs",
+   "number": 211,
+   "kind": "illustration",
+   "generator": "src/visual/plate.ts",
+   "style": "illustrazione vettoriale flat, vista dall'alto",
+   "replaceableWithPhoto": true,
+   "seed": "noodles-di-riso-al-curry-stile-singapore-19xs",
+   "inputs": {
+    "shape": "noodles",
+    "sauce": "giallo",
+    "hero": [
+     "shrimp",
+     "egg",
+     "bell-pepper",
+     "cured-meat"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
+  },
+  {
+   "recipe": "penne-alla-huancaina-3asn",
+   "number": 212,
+   "kind": "illustration",
+   "generator": "src/visual/plate.ts",
+   "style": "illustrazione vettoriale flat, vista dall'alto",
+   "replaceableWithPhoto": true,
+   "seed": "penne-alla-huancaina-3asn",
+   "inputs": {
+    "shape": "penne",
+    "sauce": "giallo",
+    "hero": [
+     "bell-pepper",
+     "cheese",
+     "chili"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
+  },
+  {
+   "recipe": "zuppa-di-lasagne-con-salsiccia-manzo-e-crema-di-xonr",
+   "number": 213,
+   "kind": "illustration",
+   "generator": "src/visual/plate.ts",
+   "style": "illustrazione vettoriale flat, vista dall'alto",
+   "replaceableWithPhoto": true,
+   "seed": "zuppa-di-lasagne-con-salsiccia-manzo-e-crema-di-xonr",
+   "inputs": {
+    "shape": "lasagne",
+    "sauce": "rosso",
+    "hero": [
+     "beef",
+     "tomato",
+     "ricotta",
+     "cheese"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
+  },
+  {
+   "recipe": "penne-con-caprino-cipolle-rosse-al-balsamico-e-1z6d",
+   "number": 214,
+   "kind": "illustration",
+   "generator": "src/visual/plate.ts",
+   "style": "illustrazione vettoriale flat, vista dall'alto",
+   "replaceableWithPhoto": true,
+   "seed": "penne-con-caprino-cipolle-rosse-al-balsamico-e-1z6d",
+   "inputs": {
+    "shape": "penne",
+    "sauce": "crema",
+    "hero": [
+     "cheese",
+     "onion",
+     "walnut",
+     "honey"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
+  },
+  {
+   "recipe": "tagliatelle-con-pollo-alla-paprika-stile-85gt",
+   "number": 215,
+   "kind": "illustration",
+   "generator": "src/visual/plate.ts",
+   "style": "illustrazione vettoriale flat, vista dall'alto",
+   "replaceableWithPhoto": true,
+   "seed": "tagliatelle-con-pollo-alla-paprika-stile-85gt",
+   "inputs": {
+    "shape": "tagliatelle",
+    "sauce": "arancio",
+    "hero": [
+     "chicken",
+     "onion",
+     "cream",
+     "chili"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
+  },
+  {
+   "recipe": "kasespatzle-spatzle-fatti-in-casa-al-formaggio-ra7v",
+   "number": 216,
+   "kind": "illustration",
+   "generator": "src/visual/plate.ts",
+   "style": "illustrazione vettoriale flat, vista dall'alto",
+   "replaceableWithPhoto": true,
+   "seed": "kasespatzle-spatzle-fatti-in-casa-al-formaggio-ra7v",
+   "inputs": {
+    "shape": "noodles",
+    "sauce": "giallo",
+    "hero": [
+     "cheese",
+     "onion",
+     "butter"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
+  },
+  {
+   "recipe": "mee-goreng-indiano-con-calamari-tofu-e-patate-cuo1",
+   "number": 217,
+   "kind": "illustration",
+   "generator": "src/visual/plate.ts",
+   "style": "illustrazione vettoriale flat, vista dall'alto",
+   "replaceableWithPhoto": true,
+   "seed": "mee-goreng-indiano-con-calamari-tofu-e-patate-cuo1",
+   "inputs": {
+    "shape": "noodles",
+    "sauce": "marrone",
+    "hero": [
+     "squid",
+     "potato",
+     "egg",
+     "lime"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
+  },
+  {
+   "recipe": "spaghetti-alla-bottarga-con-limone-e-pangrattato-kbam",
+   "number": 218,
+   "kind": "illustration",
+   "generator": "src/visual/plate.ts",
+   "style": "illustrazione vettoriale flat, vista dall'alto",
+   "replaceableWithPhoto": true,
+   "seed": "spaghetti-alla-bottarga-con-limone-e-pangrattato-kbam",
+   "inputs": {
+    "shape": "spaghetti",
+    "sauce": "olio",
+    "hero": [
+     "bottarga",
+     "lemon",
+     "breadcrumb"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
+  },
+  {
+   "recipe": "tuna-casserole-con-noodles-all-uovo-tonno-e-aueb",
+   "number": 219,
+   "kind": "illustration",
+   "generator": "src/visual/plate.ts",
+   "style": "illustrazione vettoriale flat, vista dall'alto",
+   "replaceableWithPhoto": true,
+   "seed": "tuna-casserole-con-noodles-all-uovo-tonno-e-aueb",
+   "inputs": {
+    "shape": "noodles",
+    "sauce": "crema",
+    "hero": [
+     "tuna",
+     "pea",
+     "mushroom",
+     "cheese"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
+  },
+  {
+   "recipe": "koshari-egiziano-con-ditalini-riso-lenticchie-e-4jc0",
+   "number": 220,
+   "kind": "illustration",
+   "generator": "src/visual/plate.ts",
+   "style": "illustrazione vettoriale flat, vista dall'alto",
+   "replaceableWithPhoto": true,
+   "seed": "koshari-egiziano-con-ditalini-riso-lenticchie-e-4jc0",
+   "inputs": {
+    "shape": "ditalini",
+    "sauce": "rosso",
+    "hero": [
+     "legume",
+     "tomato",
+     "onion"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
+  },
+  {
+   "recipe": "linguine-con-calamari-piselli-e-zenzero-b6ps",
+   "number": 221,
+   "kind": "illustration",
+   "generator": "src/visual/plate.ts",
+   "style": "illustrazione vettoriale flat, vista dall'alto",
+   "replaceableWithPhoto": true,
+   "seed": "linguine-con-calamari-piselli-e-zenzero-b6ps",
+   "inputs": {
+    "shape": "linguine",
+    "sauce": "rosso",
+    "hero": [
+     "squid",
+     "pea",
+     "tomato",
+     "ginger"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
+  },
+  {
+   "recipe": "fusilli-con-asparagi-zafferano-e-pistacchi-7s1e",
+   "number": 222,
+   "kind": "illustration",
+   "generator": "src/visual/plate.ts",
+   "style": "illustrazione vettoriale flat, vista dall'alto",
+   "replaceableWithPhoto": true,
+   "seed": "fusilli-con-asparagi-zafferano-e-pistacchi-7s1e",
+   "inputs": {
+    "shape": "fusilli",
+    "sauce": "giallo",
+    "hero": [
+     "greens",
+     "saffron",
+     "pistachio"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
+  },
+  {
+   "recipe": "mezze-maniche-con-crema-di-ceci-e-baccala-52b3",
+   "number": 223,
+   "kind": "illustration",
+   "generator": "src/visual/plate.ts",
+   "style": "illustrazione vettoriale flat, vista dall'alto",
+   "replaceableWithPhoto": true,
+   "seed": "mezze-maniche-con-crema-di-ceci-e-baccala-52b3",
+   "inputs": {
+    "shape": "mezze-maniche",
+    "sauce": "crema",
+    "hero": [
+     "legume",
+     "lemon",
+     "herbs"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
+  },
+  {
+   "recipe": "fusilli-con-datterini-bicolore-mandorle-e-1i4u",
+   "number": 224,
+   "kind": "illustration",
+   "generator": "src/visual/plate.ts",
+   "style": "illustrazione vettoriale flat, vista dall'alto",
+   "replaceableWithPhoto": true,
+   "seed": "fusilli-con-datterini-bicolore-mandorle-e-1i4u",
+   "inputs": {
+    "shape": "fusilli",
+    "sauce": "rosso",
+    "hero": [
+     "cherry-tomato",
+     "cheese",
+     "nut",
+     "basil"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
+  },
+  {
+   "recipe": "orecchiette-con-cavolo-nero-salsiccia-e-8tyv",
+   "number": 225,
+   "kind": "illustration",
+   "generator": "src/visual/plate.ts",
+   "style": "illustrazione vettoriale flat, vista dall'alto",
+   "replaceableWithPhoto": true,
+   "seed": "orecchiette-con-cavolo-nero-salsiccia-e-8tyv",
+   "inputs": {
+    "shape": "orecchiette",
+    "sauce": "rosso",
+    "hero": [
+     "greens",
+     "sausage",
+     "cherry-tomato"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
+  },
+  {
+   "recipe": "spaghetti-con-crema-di-cipolle-pancetta-e-pepe-v1n3",
+   "number": 226,
+   "kind": "illustration",
+   "generator": "src/visual/plate.ts",
+   "style": "illustrazione vettoriale flat, vista dall'alto",
+   "replaceableWithPhoto": true,
+   "seed": "spaghetti-con-crema-di-cipolle-pancetta-e-pepe-v1n3",
+   "inputs": {
+    "shape": "spaghetti",
+    "sauce": "crema",
+    "hero": [
+     "onion",
+     "cured-meat",
+     "black-pepper"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
+  },
+  {
+   "recipe": "spaghetti-con-sardine-in-scatola-pomodorini-e-0naw",
+   "number": 227,
+   "kind": "illustration",
+   "generator": "src/visual/plate.ts",
+   "style": "illustrazione vettoriale flat, vista dall'alto",
+   "replaceableWithPhoto": true,
+   "seed": "spaghetti-con-sardine-in-scatola-pomodorini-e-0naw",
+   "inputs": {
+    "shape": "spaghetti",
+    "sauce": "rosso",
+    "hero": [
+     "tomato",
+     "lemon",
+     "basil"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
+  },
+  {
+   "recipe": "penne-alla-vesuviana-con-olive-capperi-e-84fm",
+   "number": 228,
+   "kind": "illustration",
+   "generator": "src/visual/plate.ts",
+   "style": "illustrazione vettoriale flat, vista dall'alto",
+   "replaceableWithPhoto": true,
+   "seed": "penne-alla-vesuviana-con-olive-capperi-e-84fm",
+   "inputs": {
+    "shape": "penne",
+    "sauce": "rosso",
+    "hero": [
+     "tomato",
+     "olive",
+     "caper",
+     "cheese"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
+  },
+  {
+   "recipe": "tortiglioni-con-tonno-e-cipolle-stufate-36cv",
+   "number": 229,
+   "kind": "illustration",
+   "generator": "src/visual/plate.ts",
+   "style": "illustrazione vettoriale flat, vista dall'alto",
+   "replaceableWithPhoto": true,
+   "seed": "tortiglioni-con-tonno-e-cipolle-stufate-36cv",
+   "inputs": {
+    "shape": "tortiglioni",
+    "sauce": "olio",
+    "hero": [
+     "tuna",
+     "onion"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
+  },
+  {
+   "recipe": "spaghetti-con-baccala-alla-pugliese-pomodoro-e-7w7r",
+   "number": 230,
+   "kind": "illustration",
+   "generator": "src/visual/plate.ts",
+   "style": "illustrazione vettoriale flat, vista dall'alto",
+   "replaceableWithPhoto": true,
+   "seed": "spaghetti-con-baccala-alla-pugliese-pomodoro-e-7w7r",
+   "inputs": {
+    "shape": "spaghetti",
+    "sauce": "rosso",
+    "hero": [
+     "tomato",
+     "olive",
+     "caper"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
+  },
+  {
+   "recipe": "penne-con-crema-di-peperoni-e-gorgonzola-b43i",
+   "number": 231,
+   "kind": "illustration",
+   "generator": "src/visual/plate.ts",
+   "style": "illustrazione vettoriale flat, vista dall'alto",
+   "replaceableWithPhoto": true,
+   "seed": "penne-con-crema-di-peperoni-e-gorgonzola-b43i",
+   "inputs": {
+    "shape": "penne",
+    "sauce": "arancio",
+    "hero": [
+     "bell-pepper",
+     "cheese",
+     "tomato"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
+  },
+  {
+   "recipe": "raviolone-al-tuorlo-fondente-ricotta-e-spinaci-835t",
+   "number": 232,
+   "kind": "illustration",
+   "generator": "src/visual/plate.ts",
+   "style": "illustrazione vettoriale flat, vista dall'alto",
+   "replaceableWithPhoto": true,
+   "seed": "raviolone-al-tuorlo-fondente-ricotta-e-spinaci-835t",
+   "inputs": {
+    "shape": "ravioli",
+    "sauce": "giallo",
+    "hero": [
+     "egg",
+     "ricotta",
+     "greens",
+     "butter"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
+  },
+  {
+   "recipe": "lorighittas-intrecciate-a-mano-al-sugo-di-pollo-uix7",
+   "number": 233,
+   "kind": "illustration",
+   "generator": "src/visual/plate.ts",
+   "style": "illustrazione vettoriale flat, vista dall'alto",
+   "replaceableWithPhoto": true,
+   "seed": "lorighittas-intrecciate-a-mano-al-sugo-di-pollo-uix7",
+   "inputs": {
+    "shape": "lorighittas",
+    "sauce": "rosso",
+    "hero": [
+     "tomato",
+     "cheese",
+     "basil"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
+  },
+  {
+   "recipe": "lasagne-verdi-alla-bolognese-fatte-in-casa-51p9",
+   "number": 234,
+   "kind": "illustration",
+   "generator": "src/visual/plate.ts",
+   "style": "illustrazione vettoriale flat, vista dall'alto",
+   "replaceableWithPhoto": true,
+   "seed": "lasagne-verdi-alla-bolognese-fatte-in-casa-51p9",
+   "inputs": {
+    "shape": "lasagne",
+    "sauce": "rosso",
+    "hero": [
+     "beef",
+     "cheese",
+     "greens"
+    ]
+   },
+   "origin": "originale (generata)",
+   "author": "PASTATA?!",
+   "license": "progetto",
+   "attribution_required": false,
+   "licenseVerified": true
   }
  ],
  "brand": [

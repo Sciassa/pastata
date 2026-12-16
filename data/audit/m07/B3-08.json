@@ -1,21 +1,22 @@
 {
  "candidate_id": "B3-08",
- "status": "corrected_pending_review",
+ "status": "verified",
  "reviewed_at": "2026-12-16",
  "source_read": "jsonld",
  "source_url": "https://chefjeanpierre.com/?p=25802",
  "source_servings": 6,
  "checks": {
-  "quantità": "trascritte dalla fonte per 6: 1 lb di pasta → 454 g, 2 oz di burro e di farina → 57 g, vino 2 cup → 480 ml e panna 1/2 cup → 120 ml (1 cup = 240 ml), brodi 12 fl oz → 355 ml; gruviera e parmigiano da cup a grammi (stime)",
+  "quantità": "trascritte dalla fonte per 6: 1 lb di pasta → 454 g, 2 oz di burro e di farina → 57 g, vino 2 cup → 480 ml e panna 1/2 cup → 120 ml (1 cup = 240 ml, misura legale USA per l'etichettatura), brodi 12 fl oz → 355 ml; gruviera e parmigiano con la tabella King Arthur (C1)",
   "tempi": "caramellatura 30 min + sugo 20 min + finitura: totale realistico 73 (l'app 45)",
   "passaggi": "metodo della fonte: roux, vino, balsamico, brodi 20 min, porri all'amido fritti a 140 °C, pasta all'80% finita nella salsa",
   "sicurezza": "frittura",
   "allergeni": "glutine, latte, solfiti, sedano (brodo)"
  },
  "findings": [
+  "Conversione documentata (C1): gruviera grattugiato 1 cup = 113 g (King Arthur, Cheese grated: cheddar, jack, mozzarella, Swiss).",
+  "Conversione documentata (C1): parmigiano grattugiato 1/2 cup = 50 g (King Arthur, Parmesan cheese grated).",
   "Proposta inutilizzabile (6 cipolle, 180 ml di vino): ingredienti riscritti dalla fonte per 6 (2 cipolle grandi, 4 scalogni, 480 ml di vino).",
   "Aggiunti olio, timo, aglio, farina per il roux, porto facoltativo, amido per i porri; brodo diviso tra pollo e manzo.",
-  "Cup di formaggio convertite in grammi (gruviera 1 cup ≈ 100 g, parmigiano 1/2 cup ≈ 45 g): stime.",
   "Totale 45 → 73 min; complessità 3 → 4 (roux, caramellatura lunga e frittura)."
  ],
  "decision": "publish",
@@ -167,20 +168,20 @@
    },
    {
     "name": "gruviera (Gruyère)",
-    "qty": 100,
+    "qty": 113,
     "unit": "g",
     "group": "condimento",
     "essential": true,
-    "note": "grattugiato, 1 cup (circa 100 g)",
+    "note": "grattugiato, 1 cup",
     "optional": false,
     "pantry": false
    },
    {
     "name": "Parmigiano Reggiano grattugiato",
-    "qty": 45,
+    "qty": 50,
     "unit": "g",
     "group": "condimento",
-    "note": "1/2 cup (circa 45 g), più altro per servire",
+    "note": "1/2 cup, più altro per servire",
     "essential": false,
     "optional": false,
     "pantry": false

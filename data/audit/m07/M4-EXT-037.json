@@ -1,6 +1,6 @@
 {
  "candidate_id": "M4-EXT-037",
- "status": "corrected_pending_review",
+ "status": "needs_review",
  "reviewed_at": "2026-12-16",
  "source_read": "jsonld",
  "source_url": "https://blog.giallozafferano.it/ilaria95/ricetta-fusilli-con-crema-di-mais-e-pancetta-croccante-il-primo-piatto-estivo-dorato-e-sfizioso/",
@@ -18,7 +18,7 @@
   "Crema passata al colino come nella fonte; pancetta divisa fra pasta e superficie."
  ],
  "decision": "reserve",
- "reason": "la fonte non indica la dose della pasta: 190 g stimati per 2",
+ "reason": "La fonte non indica la dose dei fusilli né altrove nel testo: dose della pasta non ricavabile (C2 non applicabile).",
  "patch": {
   "ingredients": [
    {

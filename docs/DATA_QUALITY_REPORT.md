@@ -6,22 +6,22 @@ Generato da `npm run catalog:report` il 2026-12-16 a partire da `data/recipes.js
 
 | Voce | Valore | Obiettivo | Stato |
 | --- | --- | --- | --- |
-| Candidati raccolti (file grezzi) | 176 | 130–160 | raggiunto |
-| Ricette nel catalogo | 158 | ≥ 100 | raggiunto |
-| Ricette valide (schema Zod) | 158 | tutte | raggiunto |
-| URL originali distinti | 158 | ≥ 100 | raggiunto |
-| Fonti editoriali indipendenti (autori/pubblicazioni) | 158 | ≥ 100 | raggiunto |
-| …di cui con esistenza verificata (letta o indicizzata) | 158 | ≥ 100 | raggiunto |
-| Domini/piattaforme distinti | 119 | ≥ 15 | raggiunto |
-| Entro 25 minuti | 65 (41%) | ≥ 70% | **non raggiunto** |
-| Entro 35 minuti | 114 (72%) | ≥ 90% | **non raggiunto** |
-| Oltre 45 minuti | 25 | 0 | **non raggiunto** |
+| Candidati raccolti (file grezzi) | 236 | 130–160 | raggiunto |
+| Ricette nel catalogo | 213 | ≥ 100 | raggiunto |
+| Ricette valide (schema Zod) | 213 | tutte | raggiunto |
+| URL originali distinti | 213 | ≥ 100 | raggiunto |
+| Fonti editoriali indipendenti (autori/pubblicazioni) | 213 | ≥ 100 | raggiunto |
+| …di cui con esistenza verificata (letta o indicizzata) | 213 | ≥ 100 | raggiunto |
+| Domini/piattaforme distinti | 157 | ≥ 15 | raggiunto |
+| Entro 25 minuti | 69 (32%) | ≥ 70% | **non raggiunto** |
+| Entro 35 minuti | 137 (64%) | ≥ 90% | **non raggiunto** |
+| Oltre 45 minuti | 38 | 0 | **non raggiunto** |
 
 ### Cosa significa "verificata"
 
 Dalla milestone 07 ogni ricetta del catalogo ha un record di audit (`data/audit/m07/`) scritto dopo aver letto la pagina della fonte: dati strutturati della ricetta quando c'erano, altrimenti il testo. Le fonti che rispondono 403, 404 o 429 non sono state aggirate: quelle ricette sono archiviate o in riserva. Per questo:
 
-- **fetched** (pagina letta direttamente): **158**.
+- **fetched** (pagina letta direttamente): **213**.
 - **search_indexed** (URL e contenuto visti nei risultati del motore di ricerca: titolo, autore, estratti con ingredienti e tempi): **0**.
 - Le ricette con base **title** (0) hanno fonte esistente ma contenuto ricostruito editorialmente dal titolo e dalla tecnica nota: lo dichiara la pagina della ricetta, in rosso, nel blocco Fonte.
 
@@ -29,34 +29,43 @@ Nessuna fonte è contata come "letta" se non lo è stata. Le fonti in `not_acces
 
 | Verifica | Ricette |
 | --- | --- |
-| fetched | 158 |
+| fetched | 213 |
 
 | Base del contenuto | Ricette |
 | --- | --- |
-| page | 158 |
+| page | 213 |
 
 ## Piattaforme e domini
 
 | Piattaforma | Ricette |
 | --- | --- |
-| website | 156 |
+| website | 211 |
 | tiktok | 1 |
 | youtube | 1 |
 
-<details><summary>119 domini</summary>
+<details><summary>157 domini</summary>
 
 | Dominio | Ricette |
 | --- | --- |
-| blog.giallozafferano.it | 33 |
+| blog.giallozafferano.it | 41 |
+| altacucina.co | 4 |
+| lacucinaitaliana.it | 4 |
 | blog.cookaround.com | 3 |
-| altacucina.co | 2 |
+| budgetbytes.com | 2 |
+| cookpad.com | 2 |
 | cucinaregionaleitaliana.it | 2 |
 | foodnetwork.com | 2 |
-| lacucinaitaliana.it | 2 |
+| ricette.giallozafferano.it | 2 |
+| sbs.com.au | 2 |
+| scattidigusto.it | 2 |
 | vegolosi.it | 2 |
 | abcnews.go.com | 1 |
 | agnolotti.it | 1 |
+| americastestkitchen.com | 1 |
+| amiraspantry.com | 1 |
 | andy-cooks.com | 1 |
+| atavolacolnutrizionista.it | 1 |
+| austria.org | 1 |
 | avirtualvegan.com | 1 |
 | bbcgoodfood.com | 1 |
 | bbcgoodfoodme.com | 1 |
@@ -64,38 +73,51 @@ Nessuna fonte è contata come "letta" se non lo è stata. Le fonti in `not_acces
 | bitemybun.com | 1 |
 | bonduelle.it | 1 |
 | brianlagerstrom.com | 1 |
-| budgetbytes.com | 1 |
 | buonissimo.it | 1 |
 | cademartori.it | 1 |
+| carlofortesardegna.it | 1 |
+| carthagefood.com.tn | 1 |
 | casapappagallo.it | 1 |
 | caterinacellai.it | 1 |
 | cavolettodibruxelles.it | 1 |
+| chefacademy.it | 1 |
 | chefjeanpierre.com | 1 |
 | chiaramaci.com | 1 |
+| cirio.it | 1 |
+| citterio.com | 1 |
 | connoisseurusveg.com | 1 |
-| cookpad.com | 1 |
 | corriere.it | 1 |
 | cucchiaio.it | 1 |
 | cucinabotanica.com | 1 |
+| cucinaconmegraziellaeraffaele.it | 1 |
+| cucinarefacile.com | 1 |
+| cucinario.it | 1 |
+| cucinaverace.com | 1 |
 | culturecheesemag.com | 1 |
 | dailyherald.com | 1 |
 | directoalpaladar.com | 1 |
 | dissapore.com | 1 |
 | donnahay.com.au | 1 |
+| epicurious.com | 1 |
 | evabaldini.it | 1 |
 | favfamilyrecipes.com | 1 |
 | feastingathome.com | 1 |
 | feelgoodfoodie.net | 1 |
 | foodbymaria.com | 1 |
 | foodfromportugal.com | 1 |
+| foodiebaker.com | 1 |
+| foodiecrush.com | 1 |
+| fwi.co.uk | 1 |
 | giadzy.com | 1 |
 | giverecipe.com | 1 |
+| gnamgnam.it | 1 |
 | gorgonzola.com | 1 |
 | grantourismotravels.com | 1 |
 | gustoblog.it | 1 |
 | hadiaslebanesecuisine.com | 1 |
 | halfbakedharvest.com | 1 |
 | hebbarskitchen.com | 1 |
+| hellofish.it | 1 |
 | hot-thai-kitchen.com | 1 |
 | hovogliadidolce.it | 1 |
 | huangkitchen.com | 1 |
@@ -114,55 +136,71 @@ Nessuna fonte è contata come "letta" se non lo è stata. Le fonti in `not_acces
 | joshuaweissman.com | 1 |
 | kalofagas.ca | 1 |
 | kawalingpinoy.com | 1 |
+| kikkoman.com | 1 |
+| koreanbapsang.com | 1 |
+| kosher.com | 1 |
 | labna.it | 1 |
 | lacucinadimanu.it | 1 |
 | lacucinaimperfetta.com | 1 |
 | livesicilia.it | 1 |
+| loscrignodellebonta.altervista.org | 1 |
+| lospicchiodaglio.it | 1 |
 | loveandlemons.com | 1 |
+| madewithlau.com | 1 |
 | mangiarebene.com | 1 |
+| mauriziomoscatelli.it | 1 |
+| middleeasternfoods.co.uk | 1 |
 | minimalistbaker.com | 1 |
 | misya.info | 1 |
 | muybuenoblog.com | 1 |
 | mykoreankitchen.com | 1 |
+| natashaskitchen.com | 1 |
+| nonsprecare.it | 1 |
 | norecipes.com | 1 |
 | offbeatbudapest.com | 1 |
 | okonomikitchen.com | 1 |
 | omnivorescookbook.com | 1 |
+| onceuponachef.com | 1 |
+| pastafrescamorena.it | 1 |
 | patpuglia.it | 1 |
-| pbs.org | 1 |
+| perudelights.com | 1 |
 | petitchef.it | 1 |
 | presidentformaggi.it | 1 |
+| prodottitipicitoscani.it | 1 |
 | quechoisir.org | 1 |
 | rainbowplantlife.com | 1 |
+| rasamalaysia.com | 1 |
+| recipes.lidl.ie | 1 |
 | recipetineats.com | 1 |
 | redhousespice.com | 1 |
+| repubblica.it | 1 |
 | ricardocuisine.com | 1 |
 | ricetta.it | 1 |
 | ricettafacileconcinzia.it | 1 |
-| ricette.giallozafferano.it | 1 |
 | ricettecondivise.it | 1 |
 | ricettedalmondo.it | 1 |
 | ricettedellanonna.net | 1 |
+| ricetteintv.com | 1 |
+| rittyento.hu | 1 |
 | sainsburysmagazine.co.uk | 1 |
 | salepepe.it | 1 |
 | saltandlavender.com | 1 |
-| sbs.com.au | 1 |
-| scattidigusto.it | 1 |
 | senzalinea.it | 1 |
 | sicucina.it | 1 |
 | skinnyspatula.com | 1 |
 | smittenkitchen.com | 1 |
 | soniaperonaci.it | 1 |
-| splendidtable.org | 1 |
-| sunglowkitchen.com | 1 |
+| spain.info | 1 |
+| spendwithpennies.com | 1 |
 | sunset.com | 1 |
 | tarasmulticulturaltable.com | 1 |
 | tavolartegusto.it | 1 |
 | thedailymeal.com | 1 |
-| thegreekfoodie.com | 1 |
+| theendlessmeal.com | 1 |
 | thehappyfoodie.co.uk | 1 |
 | thekoreanvegan.com | 1 |
 | themediterraneandish.com | 1 |
+| themom100.com | 1 |
 | thewoksoflife.com | 1 |
 | veganricha.com | 1 |
 | vetricommunity.org | 1 |
@@ -175,67 +213,71 @@ Nessuna fonte è contata come "letta" se non lo è stata. Le fonti in `not_acces
 
 | Categoria | Ricette | % |
 | --- | --- | --- |
-| Cremose | 23 | 15% |
-| Mare | 19 | 12% |
-| Regionali rivisitate | 14 | 9% |
-| Salvacena | 13 | 8% |
-| Carne e salumi | 12 | 8% |
-| Verdure | 12 | 8% |
-| Fusion asiatiche | 11 | 7% |
-| Pesti e salse verdi | 11 | 7% |
-| Speziate | 11 | 7% |
-| Pomodoro | 9 | 6% |
-| Croccanti | 8 | 5% |
-| Formaggi | 8 | 5% |
-| Gourmet accessibili | 7 | 4% |
+| Cremose | 31 | 15% |
+| Mare | 29 | 14% |
+| Carne e salumi | 19 | 9% |
+| Fusion asiatiche | 18 | 8% |
+| Regionali rivisitate | 17 | 8% |
+| Speziate | 16 | 8% |
+| Pomodoro | 14 | 7% |
+| Salvacena | 14 | 7% |
+| Verdure | 13 | 6% |
+| Formaggi | 12 | 6% |
+| Pesti e salse verdi | 12 | 6% |
+| Gourmet accessibili | 10 | 5% |
+| Croccanti | 8 | 4% |
 
 ### Tempo totale
 
 | Fascia | Ricette | % |
 | --- | --- | --- |
-| ≤ 20 min | 9 | 6% |
-| 21–25 min | 56 | 35% |
-| 26–30 min | 33 | 21% |
-| 31–35 min | 16 | 10% |
-| 36–40 min | 14 | 9% |
-| 41–45 min | 5 | 3% |
-| > 45 min | 25 | 16% |
+| ≤ 20 min | 10 | 5% |
+| 21–25 min | 59 | 28% |
+| 26–30 min | 44 | 21% |
+| 31–35 min | 24 | 11% |
+| 36–40 min | 23 | 11% |
+| 41–45 min | 15 | 7% |
+| > 45 min | 38 | 18% |
 
-Minimo 18 min · mediana 30 min · massimo 360 min.
+Minimo 18 min · mediana 30 min · massimo 600 min.
 
 ### Valutazioni (1–5)
 
 | Stelle | Costo | Velocità | Complessità |
 | --- | --- | --- | --- |
-| ★ | 80 | 30 | 15 |
-| ★★ | 40 | 30 | 97 |
-| ★★★ | 30 | 33 | 36 |
-| ★★★★ | 6 | 56 | 6 |
-| ★★★★★ | 2 | 9 | 4 |
+| ★ | 105 | 53 | 17 |
+| ★★ | 68 | 47 | 130 |
+| ★★★ | 30 | 44 | 52 |
+| ★★★★ | 7 | 59 | 8 |
+| ★★★★★ | 3 | 10 | 6 |
 
 ### Cucina, formato, diete
 
 | Cucina | Ricette |
 | --- | --- |
-| italiana | 57 |
-| italiana-regionale | 37 |
-| internazionale | 17 |
-| americana | 12 |
-| fusion | 7 |
-| greca | 5 |
-| cinese | 4 |
-| giapponese | 3 |
+| italiana | 80 |
+| italiana-regionale | 49 |
+| internazionale | 20 |
+| americana | 15 |
+| fusion | 8 |
+| cinese | 6 |
+| giapponese | 5 |
+| greca | 4 |
+| coreana | 3 |
 | indiana | 3 |
+| mediorientale | 3 |
 | messicana | 3 |
-| coreana | 2 |
+| thai | 3 |
 | francese | 2 |
-| thai | 2 |
+| nordafricana | 2 |
+| spagnola | 2 |
 | filippina | 1 |
-| mediorientale | 1 |
-| spagnola | 1 |
+| malese | 1 |
+| peruviana | 1 |
 | turca | 1 |
+| ungherese | 1 |
 
-Formati di pasta distinti: **29**. Ricette vegetariane: **82**, vegane: **29**, piccanti: **51**.
+Formati di pasta distinti: **34**. Ricette vegetariane: **102**, vegane: **33**, piccanti: **67**.
 
 ## Duplicati
 
@@ -263,18 +305,25 @@ Formati di pasta distinti: **29**. Ricette vegetariane: **82**, vegane: **29**, 
 - Record incompleti (meno di 3 passaggi o ingredienti, campi mancanti): **0**.
 - Ricette senza visual: **0**. Tutti i visual sono illustrazioni originali generate dal codice (`data/assets_manifest.json`).
 - Asset senza licenza verificata: **0** (nessun asset di terzi).
-- Ricette senza i tre abbinamenti (vino, birra, analcolico): **0**. Stili distinti usati: vino 101, birra 56, analcolico 82.
+- Ricette senza i tre abbinamenti (vino, birra, analcolico): **0**. Stili distinti usati: vino 102, birra 55, analcolico 82.
 - Fonti non accessibili: **0**.
-- Ricette con adattamenti editoriali dichiarati: **158**; con tempi o quantità stimati: **34**.
+- Ricette con adattamenti editoriali dichiarati: **213**; con tempi o quantità stimati: **0**.
 
 ## Problemi culinari e correzioni
 
 | Ricetta | Segnalazione |
 | --- | --- |
+| B1-05 | passaggio 2: quantità scritta nel testo ("un cucchiaio di"): non segue le persone |
 | B2-08 | passaggio 4: quantità scritta nel testo ("25 g"): non segue le persone |
+| B2-08 | passaggio 4: quantità scritta nel testo ("4 cucchiai di"): non segue le persone |
+| B4-01 | passaggio 6: quantità scritta nel testo ("4 cucchiai di"): non segue le persone |
 | B4-18 | tempo totale 18 min sotto il minimo realistico 20 (acqua 10 + pasta 9 + 1) |
+| B4-18 | passaggio 5: quantità scritta nel testo ("4 cucchiai di"): non segue le persone |
+| #181 Fideuà con scampi, gamberi, rana pescatrice e seppia | nessun passaggio esplicito di cottura della pasta |
+| #208 Pasta con melanzana, tahina, feta e limone | ingrediente non citato nei passaggi: "penne" |
+| #208 Pasta con melanzana, tahina, feta e limone | ingrediente non citato nei passaggi: "basilico o prezzemolo" |
 
-Correzioni automatiche applicate in build: **296** (allergeni aggiunti dagli ingredienti, nomi normalizzati).
+Correzioni automatiche applicate in build: **365** (allergeni aggiunti dagli ingredienti, nomi normalizzati).
 
 ### Note di revisione
 
@@ -282,11 +331,11 @@ Correzioni automatiche applicate in build: **296** (allergeni aggiunti dagli ing
 - #038 Fettuccine croccanti e morbide con ceci, alloro e limone: L'URL è una ripubblicazione AP (Daily Herald) di una ricetta Milk Street.
 - B1-24: Ricetta one-pot (assassina): la pasta cuoce in padella, nessun passaggio di bollitura separato.
 - #040 Orecchiette in un'unica pentola con salsiccia, asparagi, limone e basilico: Ricetta one-pot: nessun passaggio di bollitura separato.
-- #073 Orzo greco cremoso con spinaci, feta, aneto e limone: Ricetta one-pot: nessun passaggio di bollitura separato.
+- B4-21: Ricetta one-pot: nessun passaggio di bollitura separato.
 - #059 Spaghetti al kimchi con pancetta, funghi e mozzarella: Il kimchi commerciale può contenere salsa di pesce o gamberetti: allergeni pesce e crostacei indicati per prudenza.
-- #098 Rasta pasta vegana: penne ai tre peperoni, spezie jerk e latte di cocco: Gli ingredienti visti potrebbero venire dalla variante vegana pubblicata dallo stesso sito, non dalla pagina citata.
+- B5-16: Gli ingredienti visti potrebbero venire dalla variante vegana pubblicata dallo stesso sito, non dalla pagina citata.
 - #102 Insalata di fusilli, fagioli bianchi e verdure con salsa alle erbe tipo chimichurri: Evidenza minima: ingredienti visti senza quantità; dosi stimate.
-- #104 Spaghetti somali con suugo suqaar: ragù di manzo allo xawaash: La lista ingredienti potrebbe venire da una ripubblicazione della stessa ricetta di Hawa Hassan, non dalla pagina di The Splendid Table.
+- B5-22: La lista ingredienti potrebbe venire da una ripubblicazione della stessa ricetta di Hawa Hassan, non dalla pagina di The Splendid Table.
 - #105 Fettuccine Alfredo come all'origine: solo burro e Parmigiano Reggiano: Pubblicata da ABC News; la fonte editoriale registrata è il ristorante Alfredo alla Scrofa, autore della ricetta.
 - #106 Calamarata napoletana con calamari e pomodorini: Evidenza parziale: poche quantità viste, il resto stimato.
 - #107 Harak osbao: pasta e lenticchie siriana con melassa di melograno, cipolle e pane croccanti: Evidenza minima: ingredienti visti senza quantità; dosi stimate.
@@ -309,30 +358,27 @@ Ogni record in `data/audit/m07/<candidato>.json` dice come è stata letta la fon
 
 | Voce | Valore |
 | --- | --- |
-| Record di audit | 235 |
-| Ricette attive | 158 |
-| …verified | 124 |
-| …corrected_pending_review (stime dichiarate) | 34 |
-| Archiviate (fonte non leggibile o diversa dalla scheda) | 10 |
-| Candidate in coda per la proprietaria (riserve e non verificate) | 76 |
+| Record di audit | 244 |
+| Ricette attive | 213 |
+| …verified | 213 |
+| …corrected_pending_review (stime dichiarate) | 0 |
+| Archiviate (fonte non leggibile o diversa dalla scheda) | 15 |
+| Candidate in coda per la proprietaria (riserve e non verificate) | 16 |
 
 | Lettura della fonte | Record |
 | --- | --- |
-| pagina con dati strutturati | 148 |
-| pagina (testo) | 61 |
-| non letta | 25 |
-| fonte alternativa | 1 |
+| pagina con dati strutturati | 155 |
+| pagina (testo) | 60 |
+| fonte alternativa | 15 |
+| non letta | 14 |
 
 | Esito / decisione | Record |
 | --- | --- |
-| verified / publish | 124 |
-| corrected_pending_review / publish | 34 |
-| needs_review / reserve | 27 |
-| corrected_pending_review / reserve | 25 |
-| verified / reserve | 15 |
+| verified / publish | 213 |
+| needs_review / reserve | 21 |
 | needs_review / archive | 10 |
 
-<details><summary>Archiviate (10)</summary>
+<details><summary>Archiviate (15)</summary>
 
 - #004 Spaghettoni mollicati con colatura di alici e prezzemolo: fonte (agrodolce.it) e alternativa non leggibili (HTTP 403, rete non consentita): dosi e metodo non verificabili
 - #005 Trofie al pesto di pistacchi, robiola e mortadella croccante: fonte (cookist.it) non più disponibile (HTTP 404) e nessuna alternativa leggibile: dosi e metodo non verificabili
@@ -340,10 +386,15 @@ Ogni record in `data/audit/m07/<candidato>.json` dice come è stata letta la fon
 - #010 Spaghetti aglio, olio, peperoncino e gamberi: fonte (gamberorosso.it) non leggibile (HTTP 403) e nessuna alternativa: dosi e metodo non verificabili
 - #012 Spaghetti aglio e olio con pomodori secchi e pangrattato dorato: fonte (ricette.donnamoderna.com) non leggibile (HTTP 403) e nessuna alternativa: dosi e metodo non verificabili
 - #024 Spaghetti all'assassina in padella di ferro: la pagina letta (ricettasprint.it) è una variante al forno con pasta lessata, non il metodo in padella di ferro della scheda: dosi e metodo non verificabili
+- #028 Spaghetti alla poverella con acciughe, noci e pangrattato: La fonte dichiara 1 porzione per 320 g di spaghetti: resa incoerente, non correggibile con C2 (le porzioni dichiarate prevalgono) né con C4; il peperoncino era un'aggiunta editoriale.
 - #033 Ditalini con erbe stufate, ceci e yogurt: fonte (food52.com) non leggibile (HTTP 429) e alternativa (PDF) non scaricabile: dosi e metodo non verificabili
 - #037 Rigatoni con salsa verde di cavolo nero, piselli e ricotta: fonte (cookieandkate.com) non leggibile (HTTP 403, rete non consentita) e nessuna alternativa: dosi e metodo non verificabili
 - #039 Rigatoni all'harissa e mascarpone con basilico: fonte (deliciousmagazine.co.uk) non leggibile (HTTP 403) e nessuna alternativa: dosi e metodo non verificabili
+- #053 Pasta primavera con zucchine, mais e pomodoro: Fonte video: mais (ingrediente del titolo), cipolla dolce e jalapeño senza dose, zucchina e pomodoro a pezzo; dosi «a sentimento» su ingredienti principali, non rimediabili con C1–C4.
 - #054 Spaghetti burro e miso con tonno e cavolo cappuccio: fonte (justonecookbook.com) non leggibile (HTTP 403, rete non consentita) e nessuna alternativa: dosi e metodo non verificabili
+- #073 Orzo greco cremoso con spinaci, feta, aneto e limone: Orzo 1 cup senza conversione documentata: l'orzo non è nella tabella King Arthur né ha una porzione «1 cup» in USDA FoodData Central (la voce 169736 copre penne, spaghetti, farfalle, conchiglie, eliche, gomiti); la dose della pasta resta una stima.
+- #098 Rasta pasta vegana: penne ai tre peperoni, spezie jerk e latte di cocco: La fonte indica «½ shredded cheese» senza unità: leggerla come 1/2 cup sarebbe un'interpretazione, non una conversione C1–C4. Promuovibile se si accetta quella lettura (1/2 cup = 56,5 g, King Arthur).
+- #104 Spaghetti somali con suugo suqaar: ragù di manzo allo xawaash: La fonte (In Bibi's Kitchen) non indica la quantità di pasta: i 400 g per 4 sono una stima, non ricavabile con C1–C4.
 
 </details>
 
@@ -353,23 +404,23 @@ Baseline: catalogo al commit `edd0588` (108 ricette). Revisione senza i file di 
 
 | Voce | Prima | Dopo |
 | --- | --- | --- |
-| Ricette attive | 108 | 158 |
+| Ricette attive | 108 | 213 |
 | Ricette revisionate (patch M04) | — | 108 |
-| Ricette aggiunte | — | 28 |
+| Ricette aggiunte | — | 45 |
 | Ricette accorpate in un'altra (id conservato come alias) | — | 6 |
 | Ricette archiviate | — | 0 |
-| Fonti editoriali indipendenti | 108 | 158 |
-| Fonti lette direttamente | 0 | 158 |
+| Fonti editoriali indipendenti | 108 | 213 |
+| Fonti lette direttamente | 0 | 213 |
 | Fonti viste solo negli estratti di ricerca | 108 | 0 |
 | …di cui ricostruite dal solo titolo | 19 | 0 |
 | Fonti non verificabili | 0 | 0 |
-| Entro 25 minuti | 70 (65%) | 65 (41%) |
-| Entro 35 minuti | 104 (96%) | 114 (72%) |
-| Tempo totale cambiato (ricette presenti prima e dopo) | — | 80 |
-| Stelle del costo cambiate | — | 48 |
-| Stelle della velocità cambiate (anche per la nuova scala) | — | 72 |
+| Entro 25 minuti | 70 (65%) | 69 (32%) |
+| Entro 35 minuti | 104 (96%) | 137 (64%) |
+| Tempo totale cambiato (ricette presenti prima e dopo) | — | 76 |
+| Stelle del costo cambiate | — | 44 |
+| Stelle della velocità cambiate (anche per la nuova scala) | — | 67 |
 | Stelle della complessità cambiate | — | 22 |
-| Con motivazione della complessità | 0 | 158 |
+| Con motivazione della complessità | 0 | 213 |
 
 ### Valutazioni prima e dopo
 
@@ -377,44 +428,48 @@ La velocità "prima" usa la scala precedente (10/15/20/30 minuti), "dopo" la sca
 
 | Stelle | Costo prima | Costo dopo | Velocità prima | Velocità dopo | Complessità prima | Complessità dopo |
 | --- | --- | --- | --- | --- | --- | --- |
-| ★ | 22 | 80 | 20 | 30 | 10 | 15 |
-| ★★ | 68 | 40 | 46 | 30 | 57 | 97 |
-| ★★★ | 18 | 30 | 38 | 33 | 36 | 36 |
-| ★★★★ | 0 | 6 | 4 | 56 | 5 | 6 |
-| ★★★★★ | 0 | 2 | 0 | 9 | 0 | 4 |
+| ★ | 22 | 105 | 20 | 53 | 10 | 17 |
+| ★★ | 68 | 68 | 46 | 47 | 57 | 130 |
+| ★★★ | 18 | 30 | 38 | 44 | 36 | 52 |
+| ★★★★ | 0 | 7 | 4 | 59 | 5 | 8 |
+| ★★★★★ | 0 | 3 | 0 | 10 | 0 | 6 |
 
 ### Reperibilità
 
 | Livello | Ricetta come scritta | Con le alternative indicate |
 | --- | --- | --- |
-| A — Spesa semplice | 113 (72%) | 157 (99%) |
-| B — Qualcosa di particolare | 31 (20%) | 1 (1%) |
-| C — Pastata sperimentale | 14 (9%) | 0 (0%) |
+| A — Spesa semplice | 159 (75%) | 212 (100%) |
+| B — Qualcosa di particolare | 40 (19%) | 1 (0%) |
+| C — Pastata sperimentale | 14 (7%) | 0 (0%) |
 
-Obiettivo: almeno l'85% realizzabile con una spesa normale o con una variante semplice documentata → 99% (raggiunto).
-Ricette con almeno un ingrediente specialistico (livello C): **14**: #29, #56, #57, #61, #62, #69, #71, #79, #81, #90, #98, #104, #107, #117.
+Obiettivo: almeno l'85% realizzabile con una spesa normale o con una variante semplice documentata → 100% (raggiunto).
+Ricette con almeno un ingrediente specialistico (livello C): **14**: #29, #56, #57, #61, #62, #69, #71, #79, #81, #90, #107, #117, #182, #190.
 
 ### Cucina (prima e dopo)
 
 | Cucina | Prima | Dopo |
 | --- | --- | --- |
-| americana | 10 | 12 |
-| cinese | 3 | 4 |
-| coreana | 3 | 2 |
+| americana | 10 | 15 |
+| cinese | 3 | 6 |
+| coreana | 3 | 3 |
 | filippina | 1 | 1 |
 | francese | 2 | 2 |
-| fusion | 8 | 7 |
-| giapponese | 4 | 3 |
-| greca | 4 | 5 |
+| fusion | 8 | 8 |
+| giapponese | 4 | 5 |
+| greca | 4 | 4 |
 | indiana | 2 | 3 |
-| internazionale | 16 | 17 |
-| italiana | 24 | 57 |
-| italiana-regionale | 25 | 37 |
-| mediorientale | 1 | 1 |
+| internazionale | 16 | 20 |
+| italiana | 24 | 80 |
+| italiana-regionale | 25 | 49 |
+| malese | 0 | 1 |
+| mediorientale | 1 | 3 |
 | messicana | 2 | 3 |
-| spagnola | 1 | 1 |
-| thai | 1 | 2 |
+| nordafricana | 0 | 2 |
+| peruviana | 0 | 1 |
+| spagnola | 1 | 2 |
+| thai | 1 | 3 |
 | turca | 1 | 1 |
+| ungherese | 0 | 1 |
 
 ### Prezzi del listino interno
 

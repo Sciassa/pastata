@@ -1,6 +1,6 @@
 {
  "candidate_id": "B1-25",
- "status": "corrected_pending_review",
+ "status": "verified",
  "reviewed_at": "2026-12-16",
  "source_read": "page",
  "source_url": "https://hovogliadidolce.it/pasta-alla-caprese",
@@ -13,8 +13,8 @@
   "allergeni": "glutine, latte"
  },
  "findings": [
+  "Conversione documentata (C4): la fonte elenca il sedano tra gli ingredienti ma nel procedimento usa il prezzemolo; vale l'elenco: sedano tritato nella marinata, prezzemolo tolto.",
   "Dosi per 2 precedenti (pomodori 300 g, fiordilatte 125 g, parmigiano 20 g) sostituite con quelle della fonte per 4; parmigiano, basilico e olio q.b.",
-  "Il sedano compare tra gli ingredienti della fonte ma non nel procedimento (che usa prezzemolo): non inserito, da verificare.",
   "Aggiunto il passaggio in padella di 3 minuti previsto dalla fonte.",
   "Olio della fonte: olio di oliva."
  ],
@@ -65,10 +65,11 @@
     "pantry": false
    },
    {
-    "name": "prezzemolo",
+    "name": "sedano",
     "qty": null,
     "unit": "qb",
     "group": "condimento",
+    "note": "tritato",
     "essential": false,
     "optional": false,
     "pantry": false
@@ -119,7 +120,7 @@
     "technique": "salt-water"
    },
    {
-    "text": "Lava i pomodori, tagliali a cubetti e condiscili in una ciotola con olio, sale, pepe e un po' di prezzemolo tritato; mettili in frigorifero per almeno 10 minuti.",
+    "text": "Lava i pomodori, tagliali a cubetti e condiscili in una ciotola con olio, sale, pepe e un po' di sedano tritato; mettili in frigorifero per almeno 10 minuti.",
     "minutes": 10,
     "timer_min": 10,
     "technique": "marinate"

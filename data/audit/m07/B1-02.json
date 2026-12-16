@@ -1,20 +1,20 @@
 {
  "candidate_id": "B1-02",
- "status": "corrected_pending_review",
+ "status": "verified",
  "reviewed_at": "2026-12-16",
  "source_read": "jsonld",
  "source_url": "https://cucchiaio.it/ricetta/orecchiette-con-sarde-olive-arancia-e-crumble-di-pane",
  "source_servings": 4,
  "checks": {
   "quantità": "trascritte dalla fonte",
-  "porzioni": "la fonte non dichiara le persone: 4 stimate (500 g di pasta fresca)",
+  "porzioni": "non dichiarate dalla fonte: 500 g di orecchiette fresche / 125 g = 4 (C2)",
   "tempi": "25/15 della fonte",
   "passaggi": "allineati alla fonte (sarde sminuzzate 5 min + 4-5 min)",
   "sicurezza": "pesce fresco cotto",
   "allergeni": "glutine, pesce"
  },
  "findings": [
-  "Resa non dichiarata dalla fonte: 4 persone stimate (500 g di orecchiette fresche).",
+  "Conversione documentata (C2): la fonte non dichiara le porzioni; 500 g di orecchiette fresche / 125 g = 4 porzioni.",
   "Dosi per 2 della versione precedente non corrispondevano (sarde 200 g, mollica 30 g ecc.): sostituite con quelle della fonte.",
   "Pasta fresca come nella fonte, non secca.",
   "Tempo totale 32 → 40 min: pulizia sarde e cottura della fonte."

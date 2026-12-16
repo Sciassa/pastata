@@ -1,12 +1,12 @@
 {
  "candidate_id": "B5-01",
- "status": "corrected_pending_review",
+ "status": "verified",
  "reviewed_at": "2026-12-16",
  "source_read": "jsonld",
  "source_url": "https://culturecheesemag.com/recipes/alplermagronen",
  "source_servings": 8,
  "checks": {
-  "quantità": "trascritte dalla fonte per 8 (1 lb = 453,6 g di pasta, 2 lb = 907,2 g di patate, 2 cups di panna = 480 ml); formaggio 4 cups grattugiato ≈ 430 g stimato",
+  "quantità": "trascritte dalla fonte per 8 (1 lb = 453,6 g di pasta, 2 lb = 907,2 g di patate, 2 cup di panna = 480 ml); formaggio 4 cup grattugiato → 452 g (C1, King Arthur)",
   "porzioni": "8 dichiarate dalla fonte",
   "tempi": "fonte senza tempi; cipolle 5 + 40 minuti, patate e pasta 13 in parallelo, salsa 3: 60",
   "passaggi": "metodo della fonte: cipolle caramellate 45 minuti, patate 3 minuti prima della pasta, panna e formaggio nella pentola",
@@ -14,8 +14,8 @@
   "allergeni": "glutine, latte"
  },
  "findings": [
+  "Conversione documentata (C1): formaggio grattugiato 4 cup = 452 g (King Arthur, Cheese grated: cheddar, jack, mozzarella, Swiss: 1 cup = 113 g).",
   "Dosi scalate a 2 sostituite con quelle della fonte per 8 (burro 2 cucchiai, non 80 g; cipolle 2, non 4).",
-  "Formaggio: 4 cups grattugiato ≈ 430 g (equivalenza USDA per formaggio svizzero grattugiato, 1 cup ≈ 108 g): stima da rivedere.",
   "Cipolle caramellate 40 minuti a fuoco basso come nella fonte (prima 20): tempo 35 → 60 min.",
   "Patate 3 minuti prima della pasta come nella fonte."
  ],
@@ -45,10 +45,11 @@
    },
    {
     "name": "formaggio d'alpeggio grattugiato (Appenzeller, Gruyère o Fontina)",
-    "qty": 430,
+    "qty": 452,
     "unit": "g",
     "group": "condimento",
     "essential": true,
+    "note": "4 cup",
     "optional": false,
     "pantry": false
    },

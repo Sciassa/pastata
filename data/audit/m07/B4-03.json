@@ -1,22 +1,22 @@
 {
  "candidate_id": "B4-03",
- "status": "corrected_pending_review",
+ "status": "verified",
  "reviewed_at": "2026-12-16",
  "source_read": "jsonld",
  "source_url": "https://kawalingpinoy.com/filipino-style-spaghetti",
  "source_servings": 8,
  "checks": {
-  "quantità": "trascritte dalla fonte per 8: 1 lb di spaghetti e di manzo → 454 g, 4 würstel, tomato sauce 2 cup → 480 ml, ketchup e brodo 1 cup → 240 ml (1 cup = 240 ml), concentrato 1/2 cup = 8 cucchiai; formaggio 1/2 cup ≈ 55 g (stima)",
+  "quantità": "trascritte dalla fonte per 8: 1 lb di spaghetti e di manzo → 454 g, 4 würstel, tomato sauce 2 cup → 480 ml, ketchup e brodo 1 cup → 240 ml (1 cup = 240 ml, misura legale USA per l'etichettatura), concentrato 1/2 cup = 8 cucchiai; formaggio 1/2 cup → 56,5 g (C1, King Arthur)",
   "tempi": "fonte 15/70/85: sugo coperto circa un'ora, confermato (l'app 35)",
   "passaggi": "metodo della fonte: würstel rosolati e rimessi negli ultimi 10 minuti, sugo cotto un'ora",
   "sicurezza": "carne macinata cotta a fondo",
   "allergeni": "glutine, latte, sedano (brodo), senape"
  },
  "findings": [
+  "Conversione documentata (C1): formaggio grattugiato 1/2 cup = 56,5 g (King Arthur, Cheese grated: cheddar, jack, mozzarella, Swiss: 1 cup = 113 g).",
   "Proposta scalata male (600 g di manzo, 8 würstel, 8 spicchi): dosi riscritte dalla fonte per 8.",
   "Peperone presente nella fonte: aggiunto.",
-  "Tempo di cottura del sugo 15 min → circa un'ora come nella fonte: totale 35 → 85 min.",
-  "Formaggio 1/2 cup convertito in grammi: stima."
+  "Tempo di cottura del sugo 15 min → circa un'ora come nella fonte: totale 35 → 85 min."
  ],
  "decision": "publish",
  "patch": {
@@ -127,10 +127,10 @@
    },
    {
     "name": "formaggio filante grattugiato (cheddar o emmental)",
-    "qty": 55,
+    "qty": 56.5,
     "unit": "g",
     "group": "guarnizione",
-    "note": "1/2 cup, circa 55 g",
+    "note": "1/2 cup",
     "essential": false,
     "optional": false,
     "pantry": false
