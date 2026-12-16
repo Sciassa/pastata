@@ -1,7 +1,8 @@
 # Metodologia dei rating
 
-I rating di PASTATA?! sono **valutazioni editoriali** sulla ricetta così come è scritta nel catalogo
-(dosi per 2 persone). Non sono recensioni degli utenti e non vanno confusi con i voti delle pastate
+I rating di PASTATA?! sono **valutazioni editoriali** sulla ricetta così come è scritta nel catalogo,
+riportata a 2 persone (dalla milestone 07 la ricetta conserva le dosi e le porzioni della fonte; il costo è
+ricalcolato per due, il tempo non dipende dalle persone). Non sono recensioni degli utenti e non vanno confusi con i voti delle pastate
 realmente cucinate, che vivono nel Diario.
 
 Tre dimensioni, sempre da 1 a 5 stelle, sempre accompagnate da un'etichetta testuale.
@@ -106,3 +107,22 @@ totale sotto `10 + minuti di cottura della pasta + 1`, salvo le one-pot. Le prep
 la pasta cuoce non si sommano. Il tempo dichiarato dalla fonte, quando noto, resta in `times.sourceTotal`; il tempo
 con le mani occupate, quando utile, in `times.active` ("Mani in pasta" nella scheda). Se la fonte non lo indica o è
 irrealistico, viene stimato e l'adattamento è dichiarato nel campo `adapted` della ricetta (visibile nella pagina).
+
+## Audit della fonte (milestone 07)
+
+Prima di ogni rating c'è il confronto con la fonte letta: porzioni dichiarate, ogni quantità, metodo, tempi, sicurezza,
+allergeni. L'esito sta in `data/audit/m07/<candidato>.json` e nella scheda (blocco Fonte):
+
+| Esito | Significato | In catalogo |
+| --- | --- | --- |
+| `verified` | dosi e metodo coincidono con la fonte; passaggi riscritti con parole nostre | sì |
+| `corrected_pending_review` | fonte letta, ma alcune dosi o tempi sono stime dichiarate (tazze di solidi in grammi, porzioni non dichiarate) | le storiche sì, con la nota; le nuove no |
+| `needs_review` | fonte non leggibile o diversa dalla ricetta | no (archiviata o in riserva) |
+
+Le porzioni della fonte sono la base delle dosi. Lo slider delle persone scala in modo lineare. Sale, pepe e "q.b."
+restano a occhio, gli ingredienti a pezzo restano interi e le uova contate si arrotondano al mezzo uovo. Tempi e
+temperature non cambiano.
+
+Il tempo totale segue la fonte quando è realistico. Se mancano riposi, ammolli, sughi lunghi o pulizia delle verdure,
+viene corretto e la correzione è scritta nei findings dell'audit. Le "pastate speciali" fatte a mano superano l'ora: è
+il loro tempo vero, non un errore.

@@ -2,6 +2,13 @@
 
 Formato: data · decisione · motivo.
 
+- 2026-12-16 · **M07: si pubblica solo ciò che è stato letto.** Le nuove candidate entrano solo con audit `verified`. Le storiche restano anche `corrected_pending_review`, con le stime dichiarate nella scheda; con fonte illeggibile diventano archiviate (risolvibili, non visibili). Il catalogo si ferma a 158 invece di 210: è la conseguenza voluta, non un incidente.
+- 2026-12-16 · **Dosi della fonte, persone a video.** Ogni ricetta salva le porzioni e le quantità della fonte. Lo slider (1–8, default 2) scala in modo lineare, arrotondando solo a video; le uova contate vanno al mezzo uovo e gli impasti si fanno a lotti. I tempi non cambiano con le persone.
+- 2026-12-16 · **Nota di adattamento ricavata dall'audit**, non più dagli estratti di ricerca: dopo la lettura della fonte "dosi stimate" non era più vero.
+- 2026-12-16 · **Fonti bloccate non aggirate**: 403, 404, 429 e 502 restano tali. Nessun proxy, nessuna copia in cache di terzi; la ricetta va in archivio o in riserva con il motivo scritto.
+- 2026-12-16 · **Catalogo ufficiale solo della proprietaria**, imposto dalle policy RLS. Collaboratori e membri propongono (`recipe_proposals`); le decisioni sulle candidate (`catalog_decisions`) sono leggibili in forma ridotta dall'anonimo, così il workflow mensile usa solo la chiave pubblica.
+- 2026-12-16 · **Approvazione legata all'impronta**: se il record di audit cambia dopo l'approvazione, la ricetta non passa finché non viene riapprovata. Il mensile non fa nulla senza approvazioni e ogni pubblicazione si può ritirare.
+- 2026-12-16 · **Catalogo come file JSON scaricato con fetch**, non come modulo JS: con 1,1 MB il parser JSON nativo libera il thread principale (home Lighthouse 77–81 → 82–83). Il service worker lo precarica come prima.
 - 2026-12-14 · **Foto #001 fuori dal repository.** Il repo `Sciassa/pastata` è pubblico. La foto vive in `private/` (gitignored) e si importa nello storage privato con `npm run import:pastata-001`.
 - 2026-12-14 · **Ricerca ricette parallela con 4 subagent** su partizioni di fonti disgiunte, per rispettare "una fonte = una ricetta" senza collisioni. Il codice di validazione/dedup è deterministico (script), non delegato al modello.
 - 2026-12-14 · **Livelli di verifica espliciti** per ogni fonte: `fetched` (pagina letta), `search_indexed` (vista solo nei risultati di ricerca), `not_accessible` (esclusa). Il report conta separatamente.

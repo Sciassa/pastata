@@ -1,7 +1,41 @@
 # Stato del lavoro
 
-Aggiornato: 15.12.2026. `main` contiene le milestone 01, 02 e 03 (pull request 1) e pubblica la demo su GitHub Pages.
-Le correzioni dopo la revisione di Pietro sono sul branch `claude/stoic-edison-67l0pd`, in una nuova pull request.
+Aggiornato: 16.12.2026. `main` contiene le milestone 01–03 e le correzioni dopo la revisione (pull request 1 e 2) e
+pubblica la demo su GitHub Pages. Milestone 04 e 07 sono sul branch `claude/stoic-edison-67l0pd`, in una pull request
+verso `main` da rivedere prima del merge.
+
+## Milestone 07 — Audit delle fonti, persone 1–8, catalogo vivo (16.12.2026)
+
+Dettagli e numeri: `docs/M07_STATO.md`, `docs/DATA_QUALITY_REPORT.md`.
+
+- **Audit ricetta per ricetta** contro la fonte letta: 235 record in `data/audit/m07/`. Dosi della fonte con le sue
+  porzioni, metodo riscritto con parole nostre, tempi realistici, allergeni e sicurezza ricontrollati.
+- **Catalogo: 158 ricette attive** (93 storiche + 65 nuove dal pacchetto M06), 10 storiche archiviate perché la fonte
+  non si legge. Altre 76 candidate restano in coda per la proprietaria. L'obiettivo di 210 non è raggiunto: le
+  ricette non verificate non sono state pubblicate.
+- **Persone da 1 a 8**, default 2, con slider: dosi lineari dalla base della fonte, uova al mezzo, impasti a lotti.
+  Valgono anche per la lista della spesa e la modalità cucina.
+- **Catalogo vivo**:
+  - scoperta settimanale da 10 feed di siti di ricette;
+  - Seppia approva o scarta nel pannello;
+  - pubblicazione mensile solo delle ricette approvate, con rollback.
+- **Ruoli**: solo la proprietaria modifica il catalogo, gli invitati propongono ricette. È imposto dal database e
+  coperto da test RLS.
+- **Home, guida, backup**:
+  - banner "Pastata #001 — Dove tutto è iniziato";
+  - nuova pagina "Guida alla pastata";
+  - backup con etichetta onesta: le foto non sono incluse.
+- **Prestazioni**: il catalogo è servito come file JSON, e la home passa da 77–81 a 82–83 su Lighthouse mobile.
+- **Test**:
+
+  | Suite | Esito |
+  | --- | --- |
+  | unit | 59/59 |
+  | E2E live | 68/68 |
+  | E2E demo | 18/18 |
+  | RLS | ok |
+  | build live e demo | ok |
+  | QA su 6 viewport | overflow 0 |
 
 ## Correzioni dopo la revisione della milestone 03 (15.12.2026)
 

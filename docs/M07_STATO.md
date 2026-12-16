@@ -15,32 +15,58 @@ Branch di lavoro: `claude/stoic-edison-67l0pd`, partito da `f784fd8` (= baseline
 | `npm run test:db` | tutti i test RLS superati (Postgres 16 locale) |
 | `npm run test:e2e` | 64 passati, **2 falliti**: `dettaglio: porzioni dinamiche…` (mobile e desktop) attende 160 g di pasta nella #1, il catalogo ha 180 g. Il 180 g viene dalla revisione M04; la fonte (320 g per 4) dà ragione al test: si corregge con l'audit, il test resta com'è. |
 
-## Matrice
+## Matrice (aggiornata a fine milestone, 16.12 sera)
 
-Legenda: **FATTO** esiste e funziona · **VERIFICARE** esiste ma va controllato contro il nuovo brief · **DA FARE** · **BLOCCATO** serve un intervento esterno.
+Legenda: **FATTO** esiste e funziona, con test · **PARZIALE** fatto in parte, il resto è scritto qui · **BLOCCATO** serve un intervento esterno.
 
 | Requisito | Stato | Dove / note |
 |---|---|---|
-| Catalogo 210 (103 + 107), max 215, riserve fuori | DA FARE | M06 in `data/staging/m06/`; pipeline `scripts/build-catalog.ts` |
-| Audit puntuale di ogni ricetta contro la fonte | DA FARE | `scripts/audit/` (fetch JSON-LD, confronto, record per ID); rete aperta il 16.12 |
-| Stati workflow (candidate → verified → published) e gate di pubblicazione | DA FARE | oggi esiste solo `verification` della fonte |
-| Nuovi formati (ravioli, culurgiones, tortellini, agnolotti, lorighittas, anelletti, cannelloni) | DA FARE | `src/domain/constants.ts`, `labels.ts`, `src/visual/plate.ts` |
-| Rating costo/velocità/complessità/reperibilità | FATTO, VERIFICARE | velocità derivata; costo da listino stimato (`scripts/lib/prices.ts`); prezzi da rilevare sui siti dei supermercati |
-| Selettore persone | VERIFICARE | esiste (1–12, pulsanti ±, `?porzioni=`); arrotondamenti non lineari per le spezie e a 5/10 g; manca slider, politiche per ingrediente, quantità nei passaggi |
-| Lista spesa con porzioni scelte | FATTO, VERIFICARE | `addToShopping(r.id, servings)` |
-| Cook mode con porzioni e timer | FATTO, VERIFICARE | `?porzioni=` passato; quantità nei passaggi non scalate |
-| Catalogo vivo (coda settimanale, publish mensile) | DA FARE | nessun workflow; `recipes` in Supabase esiste per le modifiche |
-| Solo l'owner modifica il catalogo ufficiale | DA FARE | oggi `recipes_editor_insert/update` consente anche al collaboratore; serve migrazione + proposte |
-| Proposte di ricette dagli invitati | DA FARE | |
-| Owner unico, protezione ultimo owner, inviti con email confermata | FATTO, VERIFICARE | migrazioni 2026121600000x, test RLS |
-| Backup | VERIFICARE | `Admin` scarica JSON di ricette e impostazioni; diario e foto no: non è un backup completo |
-| Banner home "Pastata #001 — Dove tutto è iniziato" → storia | VERIFICARE | oggi titolo "Dove tutto è iniziato." |
-| Guida alla pastata | DA FARE | nessuna pagina guida |
-| Diario, Hall of Fame, storia, regalo, PWA, dark mode | FATTO | M01–M03 |
-| Foto #001 privata, import con dry-run | FATTO, VERIFICARE | `scripts/import-private-photo.ts` |
-| Cartolina A6 e QR | FATTO | `print/`, QR solo con `--url` reale |
-| Deploy reale, Supabase, Google OAuth, dominio | BLOCCATO | servono account e credenziali di Pietro/Seppia |
-| Lighthouse ≥90/95/90 | VERIFICARE | ultima misura: prestazioni 78–93 a seconda della pagina e del metodo |
+| Catalogo 210, max 215, riserve fuori | **PARZIALE: 158 attive** | 93 storiche + 65 nuove M06. Le nuove entrano solo se `verified`. Le altre 76 candidate (riserve, stime dichiarate, fonti non lette) restano nella coda della proprietaria. Non ho pubblicato ricette non validate per arrivare a 210 |
+| Audit puntuale di ogni ricetta contro la fonte | FATTO | 235 record in `data/audit/m07/`: 148 da dati strutturati della pagina, 61 dal testo, 1 da fonte alternativa, 25 non lette (403/404/429/502, nessun aggiramento). 9 riserve non ancora esaminate |
+| Stati workflow e gate di pubblicazione | FATTO | `verified` / `corrected_pending_review` / `needs_review`; decisione `publish` / `archive` / `reserve`; impronta che lega l'esito alla versione esatta |
+| Storiche con fonte illeggibile | FATTO | 10 archiviate: non compaiono, ma diario e preferiti che le citano le ritrovano |
+| Nuovi formati | FATTO | ravioli, culurgiones, tortellini, agnolotti, lorighittas, anelletti, cannelloni nel generatore di illustrazioni |
+| Selettore persone 1–8, default 2, lineare | FATTO | slider e pulsanti, `?porzioni=`, lista spesa e modalità cucina. Uova contate al mezzo uovo, pezzi interi dove serve, impasti a lotti, note quando si esagera |
+| Catalogo vivo | FATTO (non provato su GitHub) | scoperta settimanale da 10 feed, coda, approvazione della proprietaria legata all'impronta, pubblicazione mensile solo degli approvati, no-op senza approvazioni, rollback |
+| Solo la proprietaria modifica il catalogo | FATTO | migrazione `20261217000001`, test RLS di regressione; gli invitati propongono |
+| Backup | FATTO | ricette, impostazioni, diario, raccolte, accessi, proposte, decisioni; le foto no, ed è scritto nel pannello |
+| Banner home "Pastata #001 — Dove tutto è iniziato" | FATTO | |
+| Guida alla pastata | FATTO | `/guida`, link in menu e piè di pagina |
+| Deploy reale, Supabase, Google OAuth, dominio | BLOCCATO | servono account di Pietro o Seppia (`DEPLOYMENT_GUIDE.md`) |
+| Lighthouse ≥ 90 | **non raggiunto** | vedi sotto |
+
+## Test eseguiti a fine milestone
+
+| Comando | Esito |
+|---|---|
+| `npx tsc -b` · `npx eslint .` | ok |
+| `npx vitest run` | 59/59 |
+| `npm run catalog:check` | 168 ricette valide (158 attive + 10 archiviate) |
+| `npm run test:db` | tutti i test RLS superati, anche proposte, decisioni e catalogo riservato alla proprietaria |
+| `npm run test:e2e` | 68/68 (il test dei 160 g ora passa grazie all'audit, senza modifiche al test) |
+| `npm run test:e2e:demo` | 18/18 |
+| `npm run build` · `npm run build:demo` | ok, controlli degli artifact superati (niente foto, segreti, codice demo nel live, Supabase nella demo) |
+| `node scripts/qa-m7-shots.mjs` | 6 viewport (320–1440): overflow 0, errori in console 0; slider 80/160/320 g per 1/2/4 persone; screenshot in `docs/qa/m7/` |
+
+## Lighthouse (registrato, non stimato)
+
+Lighthouse 12.8.2, preset mobile, Chromium headless, `vite preview` della build demo, 16.12.
+
+| Pagina | M03 | M07 prima | **M07 dopo** | Access. | Best pr. | LCP | TBT | CLS |
+|---|---|---|---|---|---|---|---|---|
+| / | 87 | 77 / 80 / 81 | **82 / 83** | 100 | 100 | 4,3 s | 150–180 ms | 0 |
+| /ricette | 80–83 | 72 | **72** | 100 | 100 | 4,9 s | 390 ms | 0 |
+| /guida | — | 82 | — | 100 | 100 | 4,3 s | 180 ms | 0 |
+| /ricette/… (scheda) | 85 | 82 | **80** | 100 | 100 | 5,0 s | 120 ms | 0 |
+
+"Prima" e "dopo" si riferiscono al catalogo servito come file JSON con `fetch` invece che come modulo JS da 784 kB. La home ha guadagnato 3–5 punti. La pagina Ricette perde circa 10 punti rispetto alla M03: con 158 ricette invece di 103 i rendering di React sono più lunghi (attività da 100–200 ms). L'obiettivo ≥ 90 non è raggiunto. Accessibilità e best practices sono a 100.
+
+## Limiti noti
+
+- Le fonti che bloccano le richieste automatiche (403/429) non sono state lette. Le loro ricette sono archiviate o in riserva, e possono rientrare dopo una lettura manuale.
+- 34 ricette attive sono `corrected_pending_review`: fonte letta, ma con stime dichiarate nella scheda (tazze di solidi convertite in grammi, porzioni non dichiarate, dose della pasta assente). Meritano un'ultima occhiata di Pietro.
+- Il costo resta stimato da un listino interno: nessun prezzo misurato sui siti dei supermercati.
+- I due workflow del catalogo vivo non sono ancora girati su GitHub con un database vero.
 
 ## Decisioni di metodo
 
