@@ -28,6 +28,7 @@
     "brand:assets": "tsx scripts/generate-brand-assets.mts",
     "print:postcard": "tsx scripts/generate-print.mts",
     "import:pastata-001": "tsx scripts/import-private-photo.ts",
+    "backup:photos": "tsx scripts/backup-photos.ts",
     "brand:mascots": "tsx scripts/generate-mascots.mts",
     "brand:preview-visuals": "tsx scripts/preview-visuals.mts"
   },
