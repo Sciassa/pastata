@@ -1,0 +1,148 @@
+{
+ "candidate_id": "B5-18",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "page",
+ "source_url": "https://donnahay.com.au/recipes/pasta-with-peas-and-torn-prosciutto",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "trascritte dalla pagina per 4 (300 g di tagliatelle fresche, 280 g di piselli, 250 g di crème fraîche, 8 fette di crudo)",
+  "tempi": "acqua 10 + pasta fresca 3 con i piselli in parallelo: 18",
+  "passaggi": "metodo della fonte: piselli cotti nella crème fraîche, schiacciati con l'acqua di cottura, crudo, menta e parmigiano sopra",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine, uova, latte"
+ },
+ "findings": [
+  "Dosi della fonte per 4 (prima stime per 2 con pasta secca); tagliatelle fresche come nella fonte.",
+  "Aglio 2 spicchi lasciato nel sugo; piselli cotti 2 minuti nella crème fraîche (non prima nell'olio).",
+  "Parmigiano e menta q.b. come nella fonte."
+ ],
+ "decision": "publish",
+ "patch": {
+  "ingredients": [
+   {
+    "name": "tagliatelle fresche",
+    "qty": 300,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "note": "o secche, con i tempi della confezione",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "aglio",
+    "qty": 2,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "schiacciato",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "sale marino e pepe nero macinato",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "piselli surgelati",
+    "qty": 280,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "crème fraîche",
+    "qty": 250,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "prosciutto crudo",
+    "qty": 8,
+    "unit": "fetta",
+    "group": "guarnizione",
+    "essential": true,
+    "note": "strappato",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "foglioline di menta",
+    "qty": null,
+    "unit": "qb",
+    "group": "guarnizione",
+    "optional": true,
+    "essential": false,
+    "pantry": false
+   },
+   {
+    "name": "parmigiano grattugiato fine",
+    "qty": null,
+    "unit": "qb",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Porta a bollore abbondante acqua salata. In una padella antiaderente larga scalda l'olio a fuoco medio con l'aglio, sale e pepe per un minuto.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Aggiungi piselli e crème fraîche, porta a sobbollire e cuoci 2 minuti.",
+    "minutes": 3,
+    "timer_min": 2,
+    "technique": "simmer"
+   },
+   {
+    "text": "Intanto cuoci le tagliatelle fresche 3 minuti, finché sono al dente; scolale tenendo da parte mezza tazza di acqua di cottura.",
+    "minutes": 3,
+    "timer_min": 3,
+    "technique": "boil"
+   },
+   {
+    "text": "Versa l'acqua tenuta da parte nei piselli e schiacciali leggermente; unisci la pasta e mescola.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "Servi con il prosciutto strappato, la menta, il parmigiano e pepe.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "prep_min": 3,
+  "cook_min": 15,
+  "total_min": 18,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://donnahay.com.au/recipes/pasta-with-peas-and-torn-prosciutto"
+ }
+}

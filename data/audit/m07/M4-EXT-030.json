@@ -1,0 +1,173 @@
+{
+ "candidate_id": "M4-EXT-030",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://www.foodnetwork.com/recipes/food-network-kitchen/classic-stovetop-macaroni-and-cheese-3562195",
+ "source_servings": 6,
+ "checks": {
+  "quantità": "dalla fonte per 6: 8 oz pasta (226,8 g), 2 cucchiai di burro e farina, 1 cucchiaino di senape in polvere, 1/4 di paprika, 1,5 cup di latte (360 ml), cheddar 4 oz (113,4 g), formaggio americano 3 oz (85,1 g), cream cheese 2 oz (56,7 g)",
+  "tempi": "fonte 15 di cottura, 35 totali: acqua, pasta, poi salsa nella stessa pentola",
+  "passaggi": "metodo della fonte: pasta prima, salsa nella stessa pentola, tre formaggi, acqua di cottura per allungare",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine, latte, senape"
+ },
+ "findings": [
+  "Dosi precedenti (600 ml latte, 60 g burro, 240 g cheddar, 3 cucchiaini di senape) non corrispondevano alla fonte: lista rifatta per 6.",
+  "Conversioni esatte: oz × 28,35 g; 1,5 cup di latte = 360 ml; cucchiai (tablespoon) e cucchiaini lasciati come tali.",
+  "Aggiunto il formaggio americano a fette della fonte; senape in polvere, non in crema.",
+  "Pepe non nella fonte: tolto.",
+  "Totale 28 → 35 min, come la fonte: la salsa si fa dopo la pasta nella stessa pentola."
+ ],
+ "decision": "publish",
+ "patch": {
+  "allergens": [
+   "glutine",
+   "latte",
+   "senape"
+  ],
+  "ingredients": [
+   {
+    "name": "maccheroni",
+    "qty": 226.8,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "note": "gomiti (elbow), 8 oz",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "latte intero",
+    "qty": 360,
+    "unit": "ml",
+    "group": "condimento",
+    "essential": true,
+    "note": "1 cup e mezza",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "cheddar",
+    "qty": 113.4,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "note": "stagionato, grattugiato (4 oz)",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "formaggio americano a fette",
+    "qty": 85.1,
+    "unit": "g",
+    "group": "condimento",
+    "note": "a dadini (3 oz)",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "formaggio fresco spalmabile",
+    "qty": 56.7,
+    "unit": "g",
+    "group": "condimento",
+    "note": "cream cheese a pezzetti (2 oz)",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "burro",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "farina 00",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "senape in polvere",
+    "qty": 1,
+    "unit": "cucchiaino",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "paprika",
+    "qty": 0.25,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 6,
+  "steps": [
+   {
+    "text": "Porta a bollore una pentola capiente d'acqua salata e grattugia il cheddar; taglia a dadini il formaggio a fette e a pezzetti il formaggio spalmabile.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "Cuoci i maccheroni per il tempo indicato sulla confezione, conserva un po' d'acqua di cottura e scolali.",
+    "minutes": 8,
+    "timer_min": 8,
+    "technique": "boil"
+   },
+   {
+    "text": "Nella stessa pentola sciogli il burro a fuoco medio, aggiungi farina, senape in polvere e paprika e cuoci per circa un minuto sbattendo con la frusta, finché il composto è liscio e appena più scuro.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "whisk"
+   },
+   {
+    "text": "Versa il latte a filo sbattendo e cuoci mescolando di tanto in tanto finché la salsa si addensa leggermente e sobbolle, 7-8 minuti.",
+    "minutes": 8,
+    "timer_min": 8,
+    "technique": "simmer"
+   },
+   {
+    "text": "Incorpora cheddar, formaggio a fette e formaggio spalmabile finché fondono, poi togli dal fuoco.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "whisk"
+   },
+   {
+    "text": "Unisci la pasta alla salsa e mescola, allungando con l'acqua di cottura tenuta da parte se serve; regola di sale.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "prep_min": 5,
+  "cook_min": 20,
+  "total_min": 35,
+  "source_total_min": 35,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://www.foodnetwork.com/recipes/food-network-kitchen/classic-stovetop-macaroni-and-cheese-3562195"
+ }
+}

@@ -1,0 +1,136 @@
+{
+ "candidate_id": "M5-EXT-060",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "page",
+ "source_url": "https://ilcalabresedelnord.com/blogs/ricette/maccheroni-freschi-sedano-rapa-noci",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 4 (500 g di maccheroni freschi, 400 g di sedano rapa, 50 g di noci, 180 ml d'acqua, 25 ml d'olio, 5 g di timo, 3 g di sale)",
+  "tempi": "la fonte non li dichiara: sedano rapa 18-20 min + crema + pasta fresca; totale 40",
+  "passaggi": "metodo della fonte: sedano rapa cotto coperto, frullato con olio e metà delle noci",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine, sedano, frutta a guscio (uova se i maccheroni freschi le contengono)"
+ },
+ "findings": [
+  "Fonte senza JSON-LD letta come pagina: lista completa trascritta per 4 persone.",
+  "Dosi per 2 dell'app sostituite con quelle della fonte; aggiunti acqua e sale di cottura del sedano rapa.",
+  "Sedano rapa cotto coperto in acqua, non saltato in olio; le noci vanno metà nella crema e metà tostate.",
+  "Totale 33 → 40 min (cottura del sedano rapa 18-20 min)."
+ ],
+ "decision": "publish",
+ "patch": {
+  "equipment": [
+   "pentola",
+   "casseruola con coperchio",
+   "padella",
+   "frullatore o mixer"
+  ],
+  "ingredients": [
+   {
+    "name": "maccheroni freschi",
+    "qty": 500,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sedano rapa",
+    "qty": 400,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "note": "pulito",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "noci sgusciate",
+    "qty": 50,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "acqua",
+    "qty": 180,
+    "unit": "ml",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "qty": 25,
+    "unit": "ml",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "timo",
+    "qty": 5,
+    "unit": "g",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sale",
+    "qty": 3,
+    "unit": "g",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "più quello per la pasta",
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Taglia il sedano rapa a cubetti e cuocilo coperto con l'acqua e il sale per 18-20 minuti, finché è tenero. Intanto metti a bollire l'acqua salata per la pasta.",
+    "minutes": 22,
+    "timer_min": 20,
+    "technique": "simmer"
+   },
+   {
+    "text": "Frulla il sedano rapa con l'olio e metà delle noci fino a ottenere una crema.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "blend"
+   },
+   {
+    "text": "Tosta in padella le noci rimaste e spezzettale.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "toast"
+   },
+   {
+    "text": "Lessa i maccheroni secondo la confezione e tieni da parte mezzo mestolo dell'acqua di cottura.",
+    "minutes": 6,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "Condisci la pasta con la crema allungata con l'acqua tenuta da parte e completa con le noci tostate e le foglie di timo.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "prep_min": 10,
+  "cook_min": 30,
+  "total_min": 40,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://ilcalabresedelnord.com/blogs/ricette/maccheroni-freschi-sedano-rapa-noci"
+ }
+}

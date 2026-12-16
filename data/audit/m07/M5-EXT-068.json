@@ -1,0 +1,129 @@
+{
+ "candidate_id": "M5-EXT-068",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://www.vegolosi.it/ricette-vegane/pesto-foglie-sedano/",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 4 (350 g di fusilli integrali, 70 g di foglie di sedano, 20 g di mandorle, 15 g di pinoli, 10 foglie di basilico, 70 g d'olio)",
+  "tempi": "fonte 5/10/15 senza il bollore: realistico 23",
+  "passaggi": "frutta secca tostata, pesto grossolano al tritatutto, pasta condita con acqua di cottura",
+  "sicurezza": "lavare bene le foglie di sedano",
+  "allergeni": "glutine, sedano, frutta a guscio"
+ },
+ "findings": [
+  "Dosi per 2 sostituite con quelle della fonte per 4.",
+  "Olio 70 g (non 3 cucchiai) e un pizzico di sale come nella fonte.",
+  "Totale 15 → 23 min: la fonte non conta il bollore dell'acqua."
+ ],
+ "decision": "publish",
+ "patch": {
+  "ingredients": [
+   {
+    "name": "fusilli integrali",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 350,
+    "unit": "g"
+   },
+   {
+    "name": "foglie di sedano",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 70,
+    "unit": "g"
+   },
+   {
+    "name": "mandorle",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 20,
+    "unit": "g"
+   },
+   {
+    "name": "pinoli",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 15,
+    "unit": "g"
+   },
+   {
+    "name": "basilico",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 10,
+    "unit": "foglia"
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": 70,
+    "unit": "g",
+    "note": "70 g, come nella fonte"
+   },
+   {
+    "name": "sale",
+    "qty": 1,
+    "unit": "pizzico",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Metti a bollire l'acqua salata; lava molto bene le foglie di sedano e il basilico.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "Tosta pinoli e mandorle in una padella antiaderente ben calda finché sono dorati.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "toast"
+   },
+   {
+    "text": "Metti nel tritatutto le foglie di sedano con il basilico, l'olio, il sale e la frutta secca e aziona a intermittenza fino a un pesto grossolano.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "blend"
+   },
+   {
+    "text": "Lessa i fusilli e scolali al dente, tenendo da parte una tazza d'acqua di cottura.",
+    "minutes": 10,
+    "timer_min": 10,
+    "technique": "boil"
+   },
+   {
+    "text": "Condisci i fusilli con il pesto, allungando con un goccio d'acqua di cottura se serve, e servi subito.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "prep_min": 5,
+  "cook_min": 18,
+  "total_min": 23,
+  "source_total_min": 15,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://www.vegolosi.it/ricette-vegane/pesto-foglie-sedano/"
+ }
+}

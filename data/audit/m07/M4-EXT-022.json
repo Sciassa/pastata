@@ -1,0 +1,129 @@
+{
+ "candidate_id": "M4-EXT-022",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://blog.giallozafferano.it/isaporidiethra/pasta-con-crema-di-piselli/",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "dalla fonte per 4: 340 g pasta, 400 g piselli, 200 g ricotta, 4 fette di bacon, mezza cipolla",
+  "tempi": "fonte 10+10, ma i piselli cuociono 15 min: con la pasta in parallelo 30",
+  "passaggi": "piselli frullati da soli, ricotta a pezzetti al servizio come nella fonte",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine, latte"
+ },
+ "findings": [
+  "Dosi già della fonte (4 persone).",
+  "Pepe non nella fonte: tolto.",
+  "La ricotta nella fonte non va nella crema ma a pezzetti sul piatto: passaggi corretti.",
+  "Tempi della fonte (20 min) incompatibili con i 15 min dei piselli: totale 30."
+ ],
+ "decision": "publish",
+ "patch": {
+  "ingredients": [
+   {
+    "name": "mezze maniche",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 340,
+    "unit": "g",
+    "note": "coccioli nella fonte"
+   },
+   {
+    "name": "piselli surgelati",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 400,
+    "unit": "g"
+   },
+   {
+    "name": "ricotta",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "name": "bacon",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 4,
+    "unit": "fetta"
+   },
+   {
+    "name": "cipolla",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 0.5,
+    "unit": "pz"
+   },
+   {
+    "name": "olio extravergine d’oliva",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "sale",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb"
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Affetta sottilmente la cipolla e metti a bollire l'acqua salata per la pasta.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "In una pentola scalda l'olio con la cipolla, aggiungi i piselli surgelati, sala e cuocili circa 15 minuti.",
+    "minutes": 15,
+    "timer_min": 15,
+    "technique": "simmer"
+   },
+   {
+    "text": "Frulla i piselli cotti con il frullatore a immersione fino a una crema liscia.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "blend"
+   },
+   {
+    "text": "Cuoci le mezze maniche; intanto rendi croccante il bacon in una padella ben calda.",
+    "minutes": 11,
+    "timer_min": 11,
+    "technique": "crisp"
+   },
+   {
+    "text": "Scola la pasta e saltala in padella con la crema di piselli. Servi con la ricotta a pezzetti e il bacon croccante.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "prep_min": 5,
+  "cook_min": 25,
+  "total_min": 30,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://blog.giallozafferano.it/isaporidiethra/pasta-con-crema-di-piselli/"
+ }
+}

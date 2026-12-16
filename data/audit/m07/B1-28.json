@@ -1,0 +1,180 @@
+{
+ "candidate_id": "B1-28",
+ "status": "needs_review",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://blog.giallozafferano.it/renatabriano/ricetta-spaghetti-alla-poverella",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "trascritte dalla fonte (320 g di spaghetti, 8 filetti, 60 g di noci, 60 g di pangrattato, 1 spicchio d'aglio)",
+  "porzioni": "la fonte dichiara «1» porzione per 320 g di spaghetti, evidente errore: 4 stimate",
+  "tempi": "fonte 10/12: totale 22 con l'acqua",
+  "passaggi": "metodo della fonte: pangrattato tostato a parte e aggiunto solo alla fine",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine, pesce, frutta a guscio"
+ },
+ "findings": [
+  "Resa dichiarata 1 con 320 g di pasta: 4 persone stimate.",
+  "Descrizione, errori, sicurezza, allergeni (uova, latte) e tag «vegetariana» si riferivano a un'altra poverella (uova fritte e pecorino): riscritti per questa ricetta.",
+  "Aglio presente nella fonte (non aggiunta editoriale); peperoncino facoltativo aggiunto.",
+  "Pangrattato tutto alla fine, come nella fonte; tolte le dosi nei passaggi."
+ ],
+ "decision": "reserve",
+ "reason": "La fonte dichiara 1 porzione per 320 g di spaghetti: resa incoerente, non correggibile con C2 (le porzioni dichiarate prevalgono) né con C4; il peperoncino era un'aggiunta editoriale.",
+ "patch": {
+  "description_it": "Acciughe sciolte nell'olio con aglio e peperoncino, noci tritate grossolanamente e, alla fine, pangrattato tostato a parte che resta croccante: il «formaggio dei poveri» al posto del formaggio.",
+  "mistakes": [
+   "Pangrattato aggiunto in mantecatura diventa molle: mettilo solo alla fine",
+   "Aglio bruciato rende amaro l'olio: fuoco dolce mentre si sciolgono le acciughe"
+  ],
+  "substitutions": [
+   "Noci → mandorle o pinoli leggermente tostati, come suggerisce la fonte",
+   "Acciughe → omesse, con qualche cappero tritato, per una versione vegetariana"
+  ],
+  "food_safety": [],
+  "allergens": [
+   "glutine",
+   "pesce",
+   "frutta-a-guscio"
+  ],
+  "tags": [
+   "dispensa",
+   "veloce",
+   "croccante",
+   "senza-lattosio"
+  ],
+  "ingredients": [
+   {
+    "name": "spaghetti",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 320,
+    "unit": "g"
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "group": "dispensa",
+    "essential": true,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "sale",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb",
+    "note": "poco, per l'acqua"
+   },
+   {
+    "name": "acciughe sott'olio",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "note": "filetti",
+    "qty": 8,
+    "unit": "pz"
+   },
+   {
+    "name": "gherigli di noce",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 60,
+    "unit": "g"
+   },
+   {
+    "name": "pangrattato",
+    "group": "guarnizione",
+    "essential": true,
+    "optional": false,
+    "pantry": true,
+    "qty": 60,
+    "unit": "g"
+   },
+   {
+    "name": "prezzemolo",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false,
+    "qty": 1,
+    "unit": "ciuffo"
+   },
+   {
+    "name": "aglio",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": 1,
+    "unit": "spicchio"
+   },
+   {
+    "name": "peperoncino",
+    "qty": null,
+    "unit": "qb",
+    "group": "condimento",
+    "optional": true,
+    "essential": false,
+    "pantry": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Porta a bollore abbondante acqua in una pentola capiente e salala poco: le acciughe sono già sapide.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "Intanto trita grossolanamente le noci, tenendo da parte qualche pezzetto più grande per servire; trita il prezzemolo e schiaccia l'aglio.",
+    "minutes": 4,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "In una padella tosta il pangrattato con un filo d'olio a fuoco medio-basso, mescolando spesso, finché è croccante; trasferiscilo subito in una ciotolina.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "toast"
+   },
+   {
+    "text": "Cuoci gli spaghetti al dente, tenendo da parte un po' d'acqua di cottura.",
+    "minutes": 10,
+    "timer_min": 10,
+    "technique": "boil"
+   },
+   {
+    "text": "Negli ultimi minuti scalda nella stessa padella l'olio rimasto a fuoco dolce con l'aglio e, se ti piace, il peperoncino; sciogli le acciughe senza far bruciare l'aglio e unisci le noci tritate per circa un minuto.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Scola gli spaghetti nella padella con qualche cucchiaio d'acqua di cottura e saltali un minuto, finché sono ben conditi e appena cremosi.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "Spegni, unisci il prezzemolo e distribuisci nei piatti; completa con il pangrattato croccante e i pezzetti di noce tenuti da parte.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://blog.giallozafferano.it/renatabriano/ricetta-spaghetti-alla-poverella"
+ }
+}

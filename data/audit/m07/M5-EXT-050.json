@@ -1,0 +1,247 @@
+{
+ "candidate_id": "M5-EXT-050",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "alt",
+ "source_url": "https://www.bbcgoodfood.com/recipes/prawn-orzo-saganaki-style",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "trascritte dalla fonte alternativa (BBC Good Food) per 4",
+  "tempi": "fonte 5/20/25; tritare cipolla, 5 spicchi d'aglio e prezzemolo richiede circa 10 min: totale 30",
+  "passaggi": "orzo cotto nel sugo in una sola padella, gamberi a fine cottura",
+  "sicurezza": "gamberi cotti fino a opachi",
+  "allergeni": "glutine, crostacei, latte, solfiti (vino), sedano (possibile nel brodo)"
+ },
+ "findings": [
+  "La fonte originaria (Olive Tomato) è un saganaki di gamberi in forno senza pasta: usata come fonte la ricetta completa 'Prawn orzo saganaki-style' di BBC Good Food (Ailsa Burt), stessa identità del piatto (orzo, gamberi, pomodoro, feta).",
+  "Dosi per 2 inventate sostituite con quelle della fonte per 4; aggiunti origano, concentrato, brodo e limone; ciabatta tostata facoltativa per servire.",
+  "Orzo cotto direttamente nel sugo col brodo, non lessato a parte.",
+  "Tempo totale 25 → 30 min per la preparazione degli aromi."
+ ],
+ "decision": "publish",
+ "patch": {
+  "description_it": "Orzo cotto in padella con pomodorini, vino e brodo, gamberi aggiunti a fine cottura, feta e prezzemolo: un saganaki in versione pasta.",
+  "source_publication": "BBC Good Food",
+  "source_author": "Ailsa Burt",
+  "source_evidence": "Ricetta BBC Good Food 'Prawn orzo saganaki-style' letta (JSON-LD): orzo, gamberi, pomodorini in scatola, vino, brodo, feta, per 4. La fonte iniziale Olive Tomato (gamberi saganaki in forno) non contiene pasta.",
+  "substitutions": [
+   "Risoni al posto dell'orzo; brodo vegetale al posto di quello di pollo."
+  ],
+  "equipment": [
+   "padella larga con bordi alti"
+  ],
+  "ingredients": [
+   {
+    "name": "orzo",
+    "qty": 300,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "gamberi crudi grandi sgusciati",
+    "qty": 350,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "pomodorini in scatola",
+    "qty": 2,
+    "unit": "scatola",
+    "group": "condimento",
+    "essential": true,
+    "note": "da 400 g",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "feta",
+    "qty": 50,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "note": "sbriciolata",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "cipolla",
+    "qty": 1,
+    "unit": "pz",
+    "group": "condimento",
+    "note": "grande, tritata fine",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "aglio",
+    "qty": 5,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "peperoncino in fiocchi",
+    "qty": 1,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "optional": true,
+    "essential": false
+   },
+   {
+    "name": "origano secco",
+    "qty": 2,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "concentrato di pomodoro",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "vino bianco",
+    "qty": 200,
+    "unit": "ml",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "brodo di pollo caldo",
+    "qty": 500,
+    "unit": "ml",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "prezzemolo",
+    "qty": 1,
+    "unit": "manciata",
+    "group": "guarnizione",
+    "note": "piccola, tritato fine",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "limone",
+    "qty": 0.5,
+    "unit": "pz",
+    "group": "guarnizione",
+    "note": "a spicchi",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "ciabatta tostata",
+    "qty": 4,
+    "unit": "fetta",
+    "group": "guarnizione",
+    "optional": true,
+    "note": "per servire (90 g)",
+    "essential": false,
+    "pantry": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pepe",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Trita fine la cipolla, l'aglio e il prezzemolo; sbriciola la feta e scalda il brodo.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "In una padella larga scalda l'olio a fuoco medio e fai appassire la cipolla con un pizzico di sale per 3-4 minuti.",
+    "minutes": 4,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Unisci aglio, peperoncino se lo usi, origano e concentrato e cuoci altri 2 minuti.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Alza la fiamma, versa il vino e fallo ridurre della metà, 3-5 minuti.",
+    "minutes": 4,
+    "timer_min": null,
+    "technique": "simmer"
+   },
+   {
+    "text": "Aggiungi i pomodorini, l'orzo e il brodo caldo, porta a sobbollire e cuoci l'orzo nel sugo, mescolando ogni tanto, finché è quasi tenero.",
+    "minutes": 7,
+    "timer_min": 7,
+    "technique": "boil"
+   },
+   {
+    "text": "Unisci i gamberi e cuoci 2-3 minuti, finché sono opachi e cotti; regola di sale e pepe.",
+    "minutes": 3,
+    "timer_min": 3,
+    "technique": "simmer"
+   },
+   {
+    "text": "Completa con prezzemolo e feta e servi con gli spicchi di limone e, a piacere, la ciabatta tostata.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "prep_min": 10,
+  "cook_min": 20,
+  "total_min": 30,
+  "source_total_min": 40,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://www.bbcgoodfood.com/recipes/prawn-orzo-saganaki-style"
+ }
+}

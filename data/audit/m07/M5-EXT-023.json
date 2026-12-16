@@ -1,0 +1,131 @@
+{
+ "candidate_id": "M5-EXT-023",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "page",
+ "source_url": "https://www.pastafrescamorena.it/ricette/le-vostre-ricette/scheda-ricetta/spaghetti-con-fave-e-pecorino",
+ "source_servings": 3,
+ "checks": {
+  "quantità": "dalla fonte: 250 g spaghetti, 150 g fave fresche sgranate, 1 spicchio, 80 g pecorino fresco",
+  "porzioni": "campo vuoto nella fonte: 3 con C2 (250 g / 100 g, arrotondato)",
+  "tempi": "fonte 20 min di preparazione; con acqua e pasta 25",
+  "passaggi": "metodo della fonte: fave sbollentate e pelate, ripassate con aglio, pecorino al servizio",
+  "allergeni": "glutine, latte"
+ },
+ "findings": [
+  "Fave fresche e pecorino fresco come nella fonte (prima surgelate e pecorino romano).",
+  "Pecorino spolverato sul piatto, non mantecato.",
+  "Conversione documentata: la fonte non dichiara le porzioni; 250 g di pasta secca / 100 g = 3 porzioni (C2) (2,5 arrotondato per eccesso); il campo «Persone» della fonte è vuoto."
+ ],
+ "decision": "publish",
+ "reason": "promossa M08: fonte letta (Pasta Fresca Morena), porzioni con conversione C2 (250 g di spaghetti = 3)",
+ "patch": {
+  "description_it": "Fave fresche sbollentate e pelate, ripassate in padella con aglio e olio e saltate con gli spaghetti; sopra, una spolverata generosa di pecorino fresco.",
+  "mistakes": [
+   "Lasciare la pellicina alle fave: resta coriacea",
+   "Mantecare il pecorino in padella bollente: va spolverato sul piatto"
+  ],
+  "substitutions": [
+   "Fave surgelate fuori stagione",
+   "Pecorino romano per un gusto più sapido"
+  ],
+  "ingredients": [
+   {
+    "name": "spaghetti",
+    "qty": 250,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "fave fresche sgranate",
+    "qty": 150,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "pecorino fresco",
+    "qty": 80,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "aglio",
+    "qty": 1,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pepe",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 3,
+  "steps": [
+   {
+    "text": "Metti a bollire l'acqua salata per la pasta. Sbollenta le fave in un pentolino d'acqua salata finché sono morbide, scolale e togli la pellicina.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "Cuoci gli spaghetti. Intanto fai imbiondire l'aglio in padella con un filo d'olio, aggiungi le fave e un po' d'acqua tiepida e cuoci circa 5 minuti.",
+    "minutes": 10,
+    "timer_min": 10,
+    "technique": "saute"
+   },
+   {
+    "text": "Unisci gli spaghetti scolati alle fave e regola con un pizzico di sale e pepe.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "Servi subito con una spolverata generosa di pecorino fresco su ogni piatto.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "prep_min": 10,
+  "cook_min": 15,
+  "total_min": 25,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://www.pastafrescamorena.it/ricette/le-vostre-ricette/scheda-ricetta/spaghetti-con-fave-e-pecorino"
+ }
+}

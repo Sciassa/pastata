@@ -11,10 +11,10 @@ export const RATING_LABELS: Record<RatingKind, Record<number, string>> = {
   speed: { 5: 'Lampo', 4: 'Rapida', 3: 'Svelta', 2: 'Con calma', 1: 'Da domenica' },
   complexity: {
     1: 'Elementare',
-    2: 'Facile',
-    3: 'Intermedia',
-    4: 'Richiede coordinazione',
-    5: 'La più impegnativa',
+    2: 'Semplice',
+    3: 'Richiede attenzione',
+    4: 'Tecnica delicata',
+    5: 'Elaborata',
   },
 };
 
@@ -31,12 +31,15 @@ export const RATING_HINT: Record<RatingKind, string> = {
   complexity: '1 = più semplice',
 };
 
-/** Velocità calcolata dal tempo totale reale (minuti). */
+/**
+ * Velocità calcolata dal tempo totale reale (minuti), scala M04: un catalogo di ricette rapide
+ * distingue bene tra 15, 25 e 35 minuti, non tra 8 e 12.
+ */
 export function speedFromMinutes(total: number): 1 | 2 | 3 | 4 | 5 {
-  if (total <= 10) return 5;
-  if (total <= 15) return 4;
-  if (total <= 20) return 3;
-  if (total <= 30) return 2;
+  if (total <= 20) return 5;
+  if (total <= 25) return 4;
+  if (total <= 30) return 3;
+  if (total <= 40) return 2;
   return 1;
 }
 

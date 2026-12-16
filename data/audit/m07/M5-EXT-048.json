@@ -1,0 +1,283 @@
+{
+ "candidate_id": "M5-EXT-048",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://www.feastingathome.com/thai-coconut-noodle-soup-khao-soi/",
+ "source_servings": 3,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 3: noodles 6-8 oz = 170-227 g, proteine 8-16 oz = 227-454 g, latte di cocco 1 lattina da 14 oz, brodo 1 cup = 240 ml",
+  "tempi": "15/20/35 della fonte, coerenti (pollo 10-12 min)",
+  "passaggi": "aromi, spezie, cocco e brodo, condimenti, pollo; noodles a parte e brodo versato sopra",
+  "sicurezza": "pollo a 74 °C al cuore",
+  "allergeni": "glutine, uova (noodles all'uovo), pesce, soia, sedano (possibile nel brodo)"
+ },
+ "findings": [
+  "Dosi per 2 sostituite con quelle della fonte per 3 (intervalli della fonte mantenuti).",
+  "Cipollotto non presente nella fonte: tolto; aggiunti citronella, curry giallo, cardamomo, salsa di pesce, zucchero, sambal, lime, peperone (facoltativo) e foglie di lime kaffir (facoltative).",
+  "Pasta di curry 2 cucchiai e aglio 4 spicchi come nella fonte.",
+  "Le guarnizioni suggerite (senape in salamoia, noodles croccanti, erbe) non hanno dose: non aggiunte."
+ ],
+ "decision": "publish",
+ "patch": {
+  "food_safety": [
+   "Cuoci completamente il pollame fino a 74 °C al cuore; separa utensili e superfici usati a crudo."
+  ],
+  "substitutions": [
+   "Gamberi (3-4 minuti nel brodo) o tofu croccante al posto del pollo; noodles di riso ammollati in acqua bollente al posto di quelli all'uovo."
+  ],
+  "ingredients": [
+   {
+    "name": "noodles all'uovo",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 170,
+    "unit": "g",
+    "qty_max": 227,
+    "note": "secchi; o noodles di riso"
+   },
+   {
+    "name": "petto di pollo",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 227,
+    "unit": "g",
+    "qty_max": 454,
+    "note": "crudo, oppure gamberi o tofu croccante"
+   },
+   {
+    "name": "latte di cocco",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 1,
+    "unit": "scatola",
+    "note": "intero, da 14 oz (circa 400 ml)"
+   },
+   {
+    "name": "brodo di pollo",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 240,
+    "unit": "ml",
+    "note": "o vegetale"
+   },
+   {
+    "name": "pasta di curry rosso thai",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 2,
+    "unit": "cucchiaio"
+   },
+   {
+    "name": "curcuma in polvere",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 0.5,
+    "unit": "cucchiaino"
+   },
+   {
+    "name": "scalogno",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 1,
+    "unit": "pz",
+    "note": "grande, tritato fine"
+   },
+   {
+    "name": "aglio",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": 4,
+    "unit": "spicchio"
+   },
+   {
+    "name": "foglie di lime kaffir",
+    "group": "condimento",
+    "essential": true,
+    "optional": true,
+    "pantry": false,
+    "qty": 6,
+    "unit": "foglia"
+   },
+   {
+    "name": "salsa di soia",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 2,
+    "unit": "cucchiaio"
+   },
+   {
+    "name": "olio di cocco o di arachidi",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": 1,
+    "unit": "cucchiaio"
+   },
+   {
+    "name": "citronella tritata",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "curry giallo in polvere",
+    "qty": 0.5,
+    "unit": "cucchiaino",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "cardamomo in polvere",
+    "qty": 0.5,
+    "unit": "cucchiaino",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "peperone rosso",
+    "qty": 1,
+    "unit": "pz",
+    "group": "condimento",
+    "optional": true,
+    "note": "a fettine sottili",
+    "essential": false,
+    "pantry": false
+   },
+   {
+    "name": "salsa di pesce",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "zucchero di canna o di palma",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "salsa sambal oelek",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "note": "peperoncino e aglio",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "lime",
+    "qty": 1,
+    "unit": "pz",
+    "group": "condimento",
+    "note": "più spicchi per servire",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pepe",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 3,
+  "steps": [
+   {
+    "text": "Trita scalogno, aglio e citronella; affetta il peperone e taglia il pollo a pezzi su un tagliere dedicato. Metti a bollire l'acqua per i noodles.",
+    "minutes": 12,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "In una pentola scalda l'olio a fuoco medio e soffriggi scalogno, aglio e citronella 3-4 minuti, finché sono profumati e dorati; unisci pasta di curry, curcuma, curry giallo e cardamomo e tosta 1 minuto.",
+    "minutes": 5,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Versa latte di cocco e brodo, aggiungi le foglie di lime e porta a leggero bollore mescolando; poi unisci salsa di pesce, zucchero, salsa di soia e sambal.",
+    "minutes": 4,
+    "timer_min": null,
+    "technique": "simmer"
+   },
+   {
+    "text": "Aggiungi il pollo e il peperone e cuoci coperto a fuoco dolce 10-12 minuti, finché il pollo è cotto al cuore.",
+    "minutes": 12,
+    "timer_min": 12,
+    "technique": "simmer"
+   },
+   {
+    "text": "Intanto cuoci i noodles come indicato sulla confezione e scolali.",
+    "minutes": 6,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "Spremi abbondante lime nel brodo e regola di sale, pepe e pasta di curry fino a un equilibrio tra salato, dolce, acido e piccante; riporta a bollore.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "simmer"
+   },
+   {
+    "text": "Dividi i noodles nelle ciotole, versaci sopra il brodo bollente e servi con spicchi di lime.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "prep_min": 15,
+  "cook_min": 20,
+  "total_min": 35,
+  "source_total_min": 35,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://www.feastingathome.com/thai-coconut-noodle-soup-khao-soi/"
+ }
+}

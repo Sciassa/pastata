@@ -1,0 +1,138 @@
+{
+ "candidate_id": "M5-EXT-013",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://blog.cookaround.com/reginasole/ricetta-pasta-crema-di-zucca-e-feta/",
+ "source_servings": 2,
+ "checks": {
+  "quantità": "dalla fonte per 2: 160 g pasta, 250 g zucca pulita, 1 spicchio, 3 cucchiai d'olio, 1 peperoncino facoltativo, 100 g feta, 1 ciuffo di prezzemolo",
+  "tempi": "fonte 10+20: 30",
+  "passaggi": "metodo della pagina: zucca stufata con aglio, frullata, feta sciolta nella crema, prezzemolo alla fine",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine, latte"
+ },
+ "findings": [
+  "JSON-LD senza procedimento: metodo letto nella pagina (2 persone).",
+  "Cipolla e rosmarino non nella fonte: tolti; aggiunti aglio, peperoncino facoltativo, prezzemolo e sale della fonte.",
+  "La feta si scioglie tutta nella crema (non sbriciolata sopra)."
+ ],
+ "decision": "publish",
+ "patch": {
+  "ingredients": [
+   {
+    "name": "rigatoni",
+    "qty": 160,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "note": "nella fonte pasta senza formato indicato",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "zucca pulita",
+    "qty": 250,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "feta",
+    "qty": 100,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "aglio",
+    "qty": 1,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "qty": 3,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "peperoncino",
+    "qty": 1,
+    "unit": "pz",
+    "group": "dispensa",
+    "pantry": true,
+    "optional": true,
+    "essential": false
+   },
+   {
+    "name": "prezzemolo",
+    "qty": 1,
+    "unit": "ciuffo",
+    "group": "guarnizione",
+    "note": "tritato",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 2,
+  "steps": [
+   {
+    "text": "Sbuccia la zucca, tagliala a cubetti piccoli, sciacquala e lasciala scolare. Metti a bollire abbondante acqua salata per la pasta.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "In un tegame antiaderente rosola leggermente l'aglio con l'olio e, se ti piace, il peperoncino.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Aggiungi la zucca e un goccio d'acqua e cuoci a fuoco lento con il coperchio per circa 10 minuti, eliminando l'aglio. Intanto cuoci i rigatoni.",
+    "minutes": 10,
+    "timer_min": 10,
+    "technique": "simmer"
+   },
+   {
+    "text": "Schiaccia la zucca con una forchetta, regola con poco sale, frullala e rimetti la crema nel tegame; scioglici la feta mescolando.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "blend"
+   },
+   {
+    "text": "Trasferisci la pasta al dente nel tegame con un mestolo forato, lascia insaporire un minuto e aggiungi il prezzemolo tritato. Servi subito.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "prep_min": 10,
+  "cook_min": 20,
+  "total_min": 30,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://blog.cookaround.com/reginasole/ricetta-pasta-crema-di-zucca-e-feta/"
+ }
+}

@@ -1,0 +1,88 @@
+{
+ "candidate_id": "M4-EXT-015",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "page",
+ "source_url": "https://www.identitagolose.it/sito/it/12/1506/ricette/cacio-e-pepe.html",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "dalla fonte per 4: 500 g bucatini, 300 g pecorino romano, pepe in grani q.b.",
+  "tempi": "la fonte non li dichiara; acqua 10 + pasta risottata 11-12 + mantecatura",
+  "passaggi": "metodo della fonte: acqua non salata, quasi tutta tolta e aggiunta a mestoli, pecorino e pepe a fine cottura",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine, latte"
+ },
+ "findings": [
+  "Pagina senza JSON-LD: ingredienti trascritti (4 persone).",
+  "Dosi per 2 precedenti (200 g / 80 g / 2 cucchiaini di pepe) sostituite con quelle della fonte.",
+  "Sale tolto: la fonte prescrive acqua non salata.",
+  "Metodo riscritto sulla fonte (pasta risottata con l'acqua di cottura tenuta calda), al posto di pepe tostato e crema stemperata in ciotola."
+ ],
+ "decision": "publish",
+ "patch": {
+  "ingredients": [
+   {
+    "name": "bucatini",
+    "qty": 500,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "pecorino romano",
+    "qty": 300,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "note": "grattugiato",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "pepe in grani misto",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": true,
+    "note": "verde, nero, bianco e rosso, macinato al momento",
+    "optional": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Porta a bollore una pentola capiente d'acqua senza salarla: il pecorino basta a insaporire. Grattugia il pecorino e spezza i bucatini in tre.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "Cala i bucatini; dopo pochi secondi, quando l'acqua si intorbidisce di amido, togline quasi tutta con un mestolo e versala in un pentolino tenuto caldo sul fornello accanto.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "reserve-water"
+   },
+   {
+    "text": "Continua la cottura mescolando e aggiungendo via via l'acqua del pentolino, finché i bucatini sono al dente.",
+    "minutes": 11,
+    "timer_min": 11,
+    "technique": "toss"
+   },
+   {
+    "text": "Aggiungi poco alla volta il pecorino e una macinata generosa di pepe, sempre mescolando, finché tutto il formaggio è amalgamato. Servi con altro pepe su ogni piatto.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "emulsify"
+   }
+  ],
+  "prep_min": 5,
+  "cook_min": 15,
+  "total_min": 25,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://www.identitagolose.it/sito/it/12/1506/ricette/cacio-e-pepe.html"
+ }
+}

@@ -1,0 +1,241 @@
+{
+  "candidate_id": "M5-EXT-032",
+  "status": "verified",
+  "reviewed_at": "2026-12-16",
+  "source_read": "jsonld",
+  "source_url": "https://www.koreanbapsang.com/japchae-korean-stir-fried-starch/",
+  "source_servings": 4,
+  "checks": {
+    "quantità": "dalla fonte per 4: 7 oz noodles (198,5 g), 4 oz manzo (113,4 g), 3-4 oz shiitake (85-113,4 g), 6 oz spinaci (170,1 g), salsa con 3,5 cucchiai di soia, 3 di zucchero, 2 di olio di sesamo",
+    "tempi": "fonte 15+20; con le cotture in sequenza 40",
+    "passaggi": "metodo della fonte: noodles conditi con parte della salsa, verdure saltate separatamente, spinaci sbollentati",
+    "sicurezza": "manzo cotto",
+    "allergeni": "glutine (salsa di soia), soia, sesamo (uova se si usa la guarnizione)"
+  },
+  "findings": [
+    "Dosi precedenti (300 g manzo, 200 g champignon, 2 carote) sostituite con quelle della fonte; conversioni oz × 28,35 g esatte.",
+    "Shiitake come nella fonte; aggiunti cipollotti, aglio, pepe e uovo facoltativo.",
+    "Totale 39 → 40 min."
+  ],
+  "decision": "publish",
+  "reason": "Rilascio approvato da Pietro nella revisione del 16.12 (candidata già verificata sulla fonte).",
+  "patch": {
+    "allergens": [
+      "glutine",
+      "soia",
+      "sesamo"
+    ],
+    "ingredients": [
+      {
+        "name": "noodles di fecola di patata dolce (dangmyeon)",
+        "qty": 198.5,
+        "unit": "g",
+        "group": "pasta",
+        "essential": true,
+        "note": "7 oz",
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "manzo magro",
+        "qty": 113.4,
+        "unit": "g",
+        "group": "condimento",
+        "essential": true,
+        "note": "4 oz, a striscioline; o lonza di maiale",
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "funghi shiitake freschi",
+        "qty": 85,
+        "qty_max": 113.4,
+        "unit": "g",
+        "group": "condimento",
+        "note": "3-4 oz; o 4-5 secchi reidratati",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "spinaci",
+        "qty": 170.1,
+        "unit": "g",
+        "group": "condimento",
+        "essential": true,
+        "note": "6 oz",
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "carota",
+        "qty": 1,
+        "unit": "pz",
+        "group": "condimento",
+        "note": "circa 85 g",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "cipolla",
+        "qty": 0.5,
+        "unit": "pz",
+        "group": "condimento",
+        "note": "media, dolce",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "cipollotti",
+        "qty": 2,
+        "unit": "pz",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "salsa di soia",
+        "qty": 3.5,
+        "unit": "cucchiaio",
+        "group": "condimento",
+        "component": "salsa",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "zucchero",
+        "qty": 3,
+        "unit": "cucchiaio",
+        "group": "dispensa",
+        "pantry": true,
+        "component": "salsa",
+        "essential": false,
+        "optional": false
+      },
+      {
+        "name": "olio di sesamo",
+        "qty": 2,
+        "unit": "cucchiaio",
+        "group": "condimento",
+        "component": "salsa",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "aglio tritato",
+        "qty": 2,
+        "unit": "cucchiaino",
+        "group": "dispensa",
+        "pantry": true,
+        "component": "salsa",
+        "essential": false,
+        "optional": false
+      },
+      {
+        "name": "semi di sesamo tostati",
+        "qty": 1,
+        "unit": "cucchiaio",
+        "group": "condimento",
+        "component": "salsa",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "pepe nero",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "pantry": true,
+        "component": "salsa",
+        "essential": false,
+        "optional": false
+      },
+      {
+        "name": "olio di semi",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "pantry": true,
+        "essential": false,
+        "optional": false
+      },
+      {
+        "name": "sale",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "pantry": true,
+        "essential": false,
+        "optional": false
+      },
+      {
+        "name": "uovo",
+        "qty": 1,
+        "unit": "pz",
+        "group": "guarnizione",
+        "optional": true,
+        "note": "per la frittatina sottile (jidan)",
+        "essential": false,
+        "pantry": false
+      }
+    ],
+    "servings": 4,
+    "steps": [
+      {
+        "text": "Taglia la carota a fiammiferi, affetta sottile la cipolla, taglia i cipollotti a tronchetti, togli il gambo agli shiitake e affettali, taglia il manzo a striscioline.",
+        "minutes": 10,
+        "timer_min": null,
+        "technique": "chop"
+      },
+      {
+        "text": "Mescola soia, zucchero, olio di sesamo, aglio, semi di sesamo e pepe finché lo zucchero si scioglie.",
+        "minutes": 2,
+        "timer_min": null,
+        "technique": "mix"
+      },
+      {
+        "text": "In una padella antiaderente porta a bollore l'acqua e cuoci i noodles finché sono trasparenti e morbidi, 6-8 minuti; scolali, sciacquali sotto l'acqua fredda, tagliali a pezzi lunghi e condiscili in una ciotola con una parte della salsa.",
+        "minutes": 10,
+        "timer_min": 7,
+        "technique": "boil"
+      },
+      {
+        "text": "Nella stessa padella sbollenta gli spinaci in poca acqua finché appassiscono, raffreddali in acqua fredda, strizzali, tagliuzzali e salali leggermente.",
+        "minutes": 3,
+        "timer_min": null,
+        "technique": "boil"
+      },
+      {
+        "text": "Salta i noodles con un filo d'olio a fuoco medio-alto per circa 4 minuti e rimettili nella ciotola. Con altro olio salta la carota con un pizzico di sale per un minuto, poi la cipolla finché è trasparente e infine i cipollotti; le verdure devono restare croccanti. Uniscile ai noodles.",
+        "minutes": 8,
+        "timer_min": null,
+        "technique": "saute"
+      },
+      {
+        "text": "Cuoci manzo e funghi con un po' della salsa per 2-3 minuti, finché la carne è cotta, e uniscili alla ciotola.",
+        "minutes": 3,
+        "timer_min": null,
+        "technique": "saute"
+      },
+      {
+        "text": "Aggiungi gli spinaci e la salsa rimasta e mescola bene con le mani; regola con poca soia o zucchero. Se vuoi, completa con l'uovo cotto in due frittatine sottili (albume e tuorlo) arrotolate e tagliate a strisce.",
+        "minutes": 3,
+        "timer_min": null,
+        "technique": "toss"
+      }
+    ],
+    "prep_min": 15,
+    "cook_min": 25,
+    "total_min": 40,
+    "source_total_min": 35,
+    "source_verification": "fetched",
+    "source_verified_at": "2026-12-16",
+    "source_url": "https://www.koreanbapsang.com/japchae-korean-stir-fried-starch/"
+  }
+}

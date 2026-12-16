@@ -32,9 +32,20 @@ function staticShell(base: string): Plugin {
   const d = /<path d="([^"]+)"/.exec(wm)![1]!;
   const [, , w, h] = vb.split(' ').map(Number) as [number, number, number, number];
   const svg = `<svg class="wordmark" viewBox="${vb}" height="20" width="${Math.round((20 * w) / h)}" aria-hidden="true"><path d="${d}" fill="currentColor"/></svg>`;
-  const shell = `<div id="root"><div class="shell"><header class="topbar"><div class="topbar__inner"><a class="topbar__brand" href="${base}" aria-label="PASTATA?! — home"><span class="topbar__mascot" aria-hidden="true"></span>${svg}</a></div></header></div></div>`;
+  // M08: sulla home il guscio contiene anche la scena (stesse classi della pagina React), visibile solo quando
+  // theme-init.js riconosce la home: l'immagine più grande (LCP) si disegna prima del JavaScript, che poi sostituisce
+  // tutto il contenuto di #root. Testo e pulsanti sono gli stessi della home, senza icone.
+  const heroSvg = `<svg class="wordmark hero__wordmark" viewBox="${vb}" height="96" width="${Math.round((96 * w) / h)}" aria-hidden="true"><path d="${d}" fill="currentColor"/></svg>`;
+  const hero = `<main class="main shell-home"><div class="home"><section class="hero"><div class="hero__inner wrap"><div class="hero__text"><p class="kicker">Il ricettario di Seppia</p><p class="hero__title">${heroSvg}</p><p class="hero__sub">Ricette di pasta, veloci, sfiziose e da rifare insieme.</p><div class="hero__ctas"><span class="btn btn--primary btn--xl btn--block hero__cta"><span>Estrai una pastata</span></span><span class="btn btn--outline btn--xl btn--block hero__cta"><span>Vai alle ricette</span></span></div></div><div class="hero__scene"><span class="shell-home__scene"></span></div></div></section></div></main>`;
+  const shell = `<div id="root"><div class="shell"><header class="topbar"><div class="topbar__inner"><a class="topbar__brand" href="${base}" aria-label="PASTATA?! — home"><span class="topbar__mascot" aria-hidden="true"></span>${svg}</a></div></header>${hero}</div></div>`;
   return {
     name: 'pastata-static-shell',
+    // Il catalogo in data/ è indentato per i diff; quello servito è compatto (meno byte da scaricare e leggere).
+    generateBundle(_, bundle) {
+      for (const f of Object.values(bundle))
+        if (f.type === 'asset' && /^assets\/recipes-[\w-]+\.json$/.test(f.fileName))
+          f.source = JSON.stringify(JSON.parse(String(typeof f.source === 'string' ? f.source : new TextDecoder().decode(f.source))));
+    },
     transformIndexHtml: {
       order: 'post',
       handler(html, ctx) {
@@ -47,6 +58,16 @@ function staticShell(base: string): Plugin {
           .filter(Boolean)
           .map((f, i) => `<link rel="preload" as="image" type="image/svg+xml" href="${base}${f}"${i === 0 ? ' fetchpriority="high"' : ''} />`);
         if (links.length) out = out.replace('</head>', `    ${links.join('\n    ')}\n  </head>`);
+        const scene = assets.find((f) => /^assets\/01-cucinano-hero-[\w-]+\.svg$/.test(f));
+        if (scene)
+          out = out.replace(
+            '<span class="shell-home__scene"></span>',
+            `<img class="mascot hero__mascots" src="${base}${scene}" width="2370" height="548" alt="" decoding="sync" fetchpriority="high" />`,
+          );
+        // M08: indirizzo del catalogo per theme-init.js, che lo precarica subito sulle pagine diverse dalla home
+        // (catalogo, scheda, guida): il download parte con l'HTML invece che dopo l'avvio di React.
+        const catalog = assets.find((f) => /^assets\/recipes-[\w-]+\.json$/.test(f));
+        if (catalog) out = out.replace('<head>', `<head>\n    <meta name="pastata-catalog" content="${base}${catalog}" />`);
         const head = assets.find((f) => /^assets\/02-seppia-[\w-]+\.svg$/.test(f));
         if (head) out = out.replace('<span class="topbar__mascot" aria-hidden="true"></span>', `<img class="mascot topbar__mascot" src="${base}${head}" width="44" height="41" alt="" />`);
         return out;
@@ -171,7 +192,7 @@ export default defineConfig(({ mode, command }) => {
           ],
         },
         workbox: {
-          globPatterns: ['**/*.{js,css,html,svg,png,woff2,webmanifest}'],
+          globPatterns: ['**/*.{js,css,html,svg,png,woff2,webmanifest,json}'],
           globIgnores: ['**/print/**', '**/icons/source/**'],
           maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
           cacheId: isDemo ? 'pastata-demo' : 'pastata',

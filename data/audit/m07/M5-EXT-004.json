@@ -1,0 +1,146 @@
+{
+ "candidate_id": "M5-EXT-004",
+ "status": "needs_review",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://blog.giallozafferano.it/fantasiaincucina/ricetta-pasta-con-broccoli-e-guanciale/",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "dalla fonte per 4: 1 broccolo siciliano, 80 g guanciale, 1 spicchio, peperoncino e pecorino q.b.; pasta senza dose",
+  "tempi": "fonte 15+15, ma i broccoli cuociono 15 min prima di mettere l'acqua della pasta: 45",
+  "passaggi": "metodo della fonte: broccoli lessati in acqua non salata, parte frullata, guanciale soffritto senza olio",
+  "allergeni": "glutine, latte"
+ },
+ "findings": [
+  "La fonte non indica la dose della pasta: 320 g stimati (80 g a testa), quindi resta in riserva.",
+  "L'olio è in lista ma il metodo dice «senza aggiungere olio»: non usato.",
+  "Aggiunti sale e pepe citati nel metodo.",
+  "Tempi della fonte (30) incompatibili con la sequenza: 45."
+ ],
+ "decision": "reserve",
+ "reason": "La fonte (Fantasia in cucina) elenca la pasta senza dose («pasta» q.b.): dose della pasta non ricavabile; 320 g erano una stima.",
+ "patch": {
+  "ingredients": [
+   {
+    "name": "mezze maniche",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 320,
+    "unit": "g",
+    "note": "dose stimata: la fonte non la indica (pasta lunga o corta)"
+   },
+   {
+    "name": "broccolo siciliano",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 1,
+    "unit": "pz",
+    "note": "uno intero"
+   },
+   {
+    "name": "guanciale",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 80,
+    "unit": "g"
+   },
+   {
+    "name": "pecorino romano",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": null,
+    "unit": "qb",
+    "note": "grattugiato, una manciata al servizio"
+   },
+   {
+    "name": "aglio",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": 1,
+    "unit": "spicchio"
+   },
+   {
+    "name": "peperoncino",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pepe",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Pulisci il broccolo eliminando l'estremità del gambo e taglialo grossolanamente.",
+    "minutes": 5,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "Cuocilo in acqua bollente non salata per circa 15 minuti, finché è morbido.",
+    "minutes": 15,
+    "timer_min": 15,
+    "technique": "boil"
+   },
+   {
+    "text": "Scolalo tenendo da parte l'acqua di cottura e frullane una parte con qualche cucchiaio di quest'acqua fino a una salsa molto fluida.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "blend"
+   },
+   {
+    "text": "Metti sul fuoco l'acqua salata per la pasta. Intanto soffriggi in padella, senza olio, il guanciale con l'aglio e il peperoncino a fiamma media.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "crisp"
+   },
+   {
+    "text": "Togli l'aglio, aggiungi la crema e i broccoli rimasti, lascia insaporire e regola di sale. Cuoci le mezze maniche al dente.",
+    "minutes": 11,
+    "timer_min": 11,
+    "technique": "simmer"
+   },
+   {
+    "text": "Scola la pasta nella padella e mantecala con la crema e il guanciale; spolvera di pepe e servi con una manciata di pecorino.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "prep_min": 10,
+  "cook_min": 35,
+  "total_min": 45,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://blog.giallozafferano.it/fantasiaincucina/ricetta-pasta-con-broccoli-e-guanciale/"
+ }
+}

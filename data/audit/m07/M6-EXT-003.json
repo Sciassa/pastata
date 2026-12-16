@@ -1,0 +1,172 @@
+{
+ "candidate_id": "M6-EXT-003",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://www.ifs-food.it/ricette/tortellini-bolognesi-in-brodo/",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 4 (300 g di farina, 3 uova + 1 piccolo, 75 g ciascuno di lombo, crudo e mortadella, 110 g di Parmigiano, 10 g di burro, 2 l di brodo)",
+  "tempi": "fonte: 1 h 50 di lavoro + 30 min di riposo della pasta + 2 h del ripieno; con la pasta impastata durante il riposo del ripieno: 235",
+  "passaggi": "metodo della fonte",
+  "sicurezza": "lombo cotto completamente; uovo crudo nel ripieno cotto nel brodo (71 °C), ripieno in frigorifero",
+  "allergeni": "glutine, uova, latte, sedano (possibile nel brodo)"
+ },
+ "findings": [
+  "Dosi per 2 della scheda sostituite con quelle della fonte per 4.",
+  "La proposta assegnava 3 uova anche al ripieno: corretto a 1 uovo piccolo; uova con scala byPiece.",
+  "Brodo di cappone pronto 2 l come nella fonte."
+ ],
+ "decision": "publish",
+ "patch": {
+  "ingredients": [
+   {
+    "name": "farina 00",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "name": "uova per la sfoglia",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 3,
+    "unit": "pz",
+    "scale": "byPiece"
+   },
+   {
+    "name": "lombo di maiale",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 75,
+    "unit": "g"
+   },
+   {
+    "name": "mortadella",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 75,
+    "unit": "g"
+   },
+   {
+    "name": "prosciutto crudo",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 75,
+    "unit": "g"
+   },
+   {
+    "name": "Parmigiano Reggiano",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 110,
+    "unit": "g"
+   },
+   {
+    "name": "uovo piccolo per il ripieno",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 1,
+    "unit": "pz",
+    "scale": "byPiece"
+   },
+   {
+    "name": "burro",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 10,
+    "unit": "g"
+   },
+   {
+    "name": "brodo di cappone già pronto",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 2000,
+    "unit": "ml"
+   },
+   {
+    "name": "noce moscata",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "sale",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb"
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Rosola il lombo nel burro e cuocilo completamente, 8-10 minuti; lascialo raffreddare.",
+    "minutes": 15,
+    "timer_min": 10,
+    "technique": "saute"
+   },
+   {
+    "text": "Trita finemente il lombo con prosciutto e mortadella, unisci il Parmigiano, l'uovo per il ripieno e la noce moscata; copri e tieni in frigorifero 2 ore.",
+    "minutes": 5,
+    "timer_min": null,
+    "technique": "mix"
+   },
+   {
+    "text": "Lascia riposare il ripieno in frigorifero; nell'ultima ora impasta la farina con le uova per la sfoglia, copri e lascia riposare la pasta 30 minuti.",
+    "minutes": 120,
+    "timer_min": 120,
+    "technique": "rest"
+   },
+   {
+    "text": "Tira una sfoglia sottile poca alla volta, tenendo coperta il resto perché non si asciughi, e ritaglia quadratini di circa 3 cm; metti poco ripieno su ciascuno.",
+    "minutes": 25,
+    "timer_min": null,
+    "technique": "roll"
+   },
+   {
+    "text": "Chiudi ogni quadratino a triangolo, poi avvolgilo attorno al dito unendo le punte e premendo bene. Intanto scalda il brodo.",
+    "minutes": 60,
+    "timer_min": null,
+    "technique": "shape"
+   },
+   {
+    "text": "Porta il brodo a lieve bollore, cuoci i tortellini 4-6 minuti secondo lo spessore, verifica il ripieno e servili nelle fondine con il brodo; regola di sale.",
+    "minutes": 10,
+    "timer_min": 5,
+    "technique": "boil"
+   }
+  ],
+  "prep_min": 105,
+  "cook_min": 20,
+  "total_min": 235,
+  "active_min": 130,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://www.ifs-food.it/ricette/tortellini-bolognesi-in-brodo/"
+ }
+}

@@ -1,0 +1,283 @@
+{
+ "candidate_id": "M5-EXT-042",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "alt",
+ "source_url": "https://www.theendlessmeal.com/lasagna-soup/",
+ "source_servings": 8,
+ "checks": {
+  "quantità": "trascritte dalla fonte alternativa (The Endless Meal) per 8; libbre, once e cup di liquidi convertite in modo esatto",
+  "tempi": "fonte 5/25/30; rosolatura di 680 g di carne 8, cipolla e concentrato 5, bollore 4, pasta 15, servizio 1, più 8 di preparazione: totale 41",
+  "passaggi": "carne rosolata, base di pomodoro e brodo, lasagne spezzate cotte nella zuppa, crema di ricotta a crudo",
+  "sicurezza": "salsiccia e macinato cotti completamente prima del brodo",
+  "allergeni": "glutine, latte, sedano (possibile nel brodo)"
+ },
+ "findings": [
+  "Fonte originale Cooking Classy non leggibile (403): usata 'Meaty Lasagna Soup with Ricotta' di The Endless Meal (Kristen Stevens), stesso piatto (zuppa di lasagne con carne e crema di ricotta).",
+  "Scheda riscritta sulla fonte per 8: salsiccia e manzo, pomodori a cubetti e concentrato al posto della passata, brodo di pollo, panna facoltativa, crema di ricotta con basilico, parmigiano, mozzarella e aglio.",
+  "Conversioni esatte: 1 lb = 453,6 g; 1/2 lb = 226,8 g; 28 oz = 793,8 g; 4 cup di brodo = 960 ml; 1/2 cup di panna = 120 ml.",
+  "Conversione documentata: C1, ricotta 1 cup = 227 g; parmigiano grattugiato 1/2 cup = 50 g; mozzarella grattugiata 1 cup = 113 g, quindi 1/2 cup = 56,5 g (King Arthur Baking, Ingredient Weight Chart).",
+  "Conversione documentata: C1, basilico tritato 1/2 cup = 21,2 g (USDA FoodData Central, Basil, fresh, fdcId 172232: 2 tbsp tritato = 5,3 g; 1/2 cup = 8 tbsp).",
+  "Pasta indicata dalla fonte a pezzi: 9 sfoglie di lasagna.",
+  "Tempo totale 30 → 41 min: la fonte sottostima rosolatura e bollore."
+ ],
+ "decision": "publish",
+ "reason": "promossa M08: fonte originale Cooking Classy bloccata (403); letta fonte alternativa dello stesso piatto (The Endless Meal), conversioni esatte da libbre, once e cup di liquidi, conversioni C1 documentate per i formaggi e il basilico",
+ "patch": {
+  "title_it": "Zuppa di lasagne con salsiccia, manzo e crema di ricotta",
+  "title_original": "Meaty Lasagna Soup with Ricotta",
+  "description_it": "Lasagne spezzate cotte in una zuppa di pomodoro con salsiccia e manzo, servite con una crema di ricotta, basilico, parmigiano e mozzarella.",
+  "source_publication": "The Endless Meal",
+  "source_author": "Kristen Stevens",
+  "source_evidence": "Ricetta The Endless Meal 'Meaty Lasagna Soup with Ricotta' letta (JSON-LD): 1 lb di salsiccia, 1/2 lb di manzo, pomodori 28 oz, 4 cup di brodo, 9 lasagne, crema di ricotta, per 8. La fonte iniziale Cooking Classy risponde 403.",
+  "complexity_rating": 2,
+  "complexity_why": "Una sola pentola e una crema a crudo: rosolatura e sobbollitura senza passaggi delicati.",
+  "substitutions": [
+   "Mafaldine spezzate al posto delle lasagne; brodo vegetale."
+  ],
+  "mistakes": [
+   "Non lasciare la pasta nella zuppa a lungo dopo la cottura: assorbe il brodo.",
+   "Rosola bene la carne prima di aggiungere i liquidi."
+  ],
+  "food_safety": [
+   "Per salsiccia e macinato raggiungi 71 °C al cuore prima di aggiungere il brodo."
+  ],
+  "equipment": [
+   "pentola capiente con coperchio",
+   "ciotola",
+   "coltello",
+   "tagliere",
+   "grattugia"
+  ],
+  "ingredients": [
+   {
+    "name": "lasagne secche",
+    "qty": 9,
+    "unit": "pz",
+    "group": "pasta",
+    "essential": true,
+    "note": "sfoglie, spezzate a pezzi da boccone",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "salsiccia dolce",
+    "qty": 453.6,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "note": "senza budello (1 lb)",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "manzo macinato magro",
+    "qty": 226.8,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "note": "1/2 lb",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "cipolla",
+    "qty": 1,
+    "unit": "pz",
+    "group": "condimento",
+    "note": "piccola, tritata fine",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "aglio",
+    "qty": 3,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "tritato",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "concentrato di pomodoro",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pomodori a cubetti in scatola",
+    "qty": 793.8,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "note": "28 oz, con il loro succo",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "brodo di pollo",
+    "qty": 960,
+    "unit": "ml",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "erbe italiane secche",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "miscela tipo Italian seasoning",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "sale",
+    "qty": 1,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pepe",
+    "qty": 1,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "panna fresca",
+    "qty": 120,
+    "unit": "ml",
+    "group": "condimento",
+    "optional": true,
+    "essential": false,
+    "pantry": false
+   },
+   {
+    "name": "ricotta",
+    "qty": 227,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "component": "crema di ricotta",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "basilico",
+    "qty": 21.2,
+    "unit": "g",
+    "group": "condimento",
+    "component": "crema di ricotta",
+    "note": "tritato; più qualche foglia per servire",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "parmigiano grattugiato",
+    "qty": 50,
+    "unit": "g",
+    "group": "condimento",
+    "component": "crema di ricotta",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "mozzarella grattugiata",
+    "qty": 56.5,
+    "unit": "g",
+    "group": "condimento",
+    "component": "crema di ricotta",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "aglio per la crema",
+    "qty": 1,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "pantry": true,
+    "component": "crema di ricotta",
+    "note": "tritato fine",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "sale e pepe per la crema",
+    "qty": 1,
+    "unit": "pizzico",
+    "group": "dispensa",
+    "pantry": true,
+    "component": "crema di ricotta",
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 8,
+  "steps": [
+   {
+    "text": "Trita fine la cipolla e l'aglio, tenendo a parte lo spicchio per la crema; trita il basilico; spezza le lasagne in pezzi da boccone; togli il budello alla salsiccia.",
+    "minutes": 8,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "In una pentola capiente a fuoco medio-alto rosola salsiccia e manzo, sgranandoli, finché sono ben dorati e cotti.",
+    "minutes": 8,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Aggiungi la cipolla e cuocila circa 3 minuti, finché è traslucida; unisci aglio e concentrato e cuoci circa 2 minuti, finché il concentrato scurisce e profuma.",
+    "minutes": 5,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Versa il brodo, i pomodori con il loro succo, le erbe secche, il sale e il pepe e porta a bollore.",
+    "minutes": 4,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "Unisci le lasagne spezzate, abbassa la fiamma, copri e cuoci le lasagne sobbollendo circa 15 minuti, finché sono morbide.",
+    "minutes": 15,
+    "timer_min": 15,
+    "technique": "simmer"
+   },
+   {
+    "text": "Intanto prepara la crema: in una ciotola mescola bene ricotta, basilico, parmigiano, mozzarella, l'aglio per la crema e il pizzico di sale e pepe.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "mix"
+   },
+   {
+    "text": "Togli la zuppa dal fuoco e incorpora la panna, se la usi. Servi ogni porzione con un po’ di crema di ricotta sopra e qualche foglia di basilico.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "prep_min": 8,
+  "cook_min": 33,
+  "total_min": 41,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://www.theendlessmeal.com/lasagna-soup/"
+ }
+}

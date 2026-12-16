@@ -4,7 +4,7 @@
  * Riproduce le regole di accesso principali delle policy RLS per poter testare l'interfaccia.
  */
 import type { RecipeRow } from '@/domain/reconcile';
-import { BackendError, PRIVATE_SETTINGS, type Backend, type DiaryEntry, type Invite, type Member, type Role, type SessionUser, type SettingKey } from './types';
+import { BackendError, PRIVATE_SETTINGS, type Backend, type CatalogDecision, type DiaryEntry, type Invite, type Proposal, type Member, type Role, type SessionUser, type SettingKey } from './types';
 
 interface Db {
   user: SessionUser | null;
@@ -15,6 +15,8 @@ interface Db {
   collections: Array<{ userId: string; recipeId: string; kind: 'favorite' | 'to_try' | 'cooked' }>;
   diary: DiaryEntry[];
   blobs: Record<string, string>;
+  proposals?: Proposal[];
+  decisions?: CatalogDecision[];
 }
 
 const KEY = 'pastata:e2e-db';
@@ -94,7 +96,7 @@ export function createMemoryBackend(): Backend {
       return db.recipes;
     },
     async upsertRecipe(row) {
-      need(isEditor() && (row.status !== 'deleted' || isOwner()));
+      need(isOwner()); // M07: catalogo solo dell'owner (come le RLS)
       db.recipes = db.recipes.filter((r) => r.id !== row.id).concat({ ...row, updated_at: now() });
       save();
     },
@@ -218,6 +220,35 @@ export function createMemoryBackend(): Backend {
     async deleteInvite(email) {
       need(isOwner());
       db.invites = db.invites.filter((i) => i.email !== email);
+      save();
+    },
+    async listProposals() {
+      need(isMember());
+      return (db.proposals ?? []).filter((p) => isOwner() || p.createdBy === db.user?.id);
+    },
+    async submitProposal(p) {
+      need(isMember());
+      db.proposals = [{ id: `p-${Date.now()}`, createdAt: now(), createdBy: db.user!.id, title: p.title, sourceUrl: p.sourceUrl, note: p.note, status: 'pending', ownerNote: null }, ...(db.proposals ?? [])];
+      save();
+    },
+    async reviewProposal(id, status, ownerNote) {
+      need(isOwner());
+      const p = (db.proposals ?? []).find((x) => x.id === id);
+      if (p) Object.assign(p, { status, ownerNote });
+      save();
+    },
+    async deleteProposal(id) {
+      const p = (db.proposals ?? []).find((x) => x.id === id);
+      need(Boolean(p) && (isOwner() || (p!.createdBy === db.user?.id && p!.status === 'pending')));
+      db.proposals = (db.proposals ?? []).filter((x) => x.id !== id);
+      save();
+    },
+    async listCatalogDecisions() {
+      return db.decisions ?? [];
+    },
+    async decideCandidate(candidateId, hash, decision, note) {
+      need(isOwner());
+      db.decisions = (db.decisions ?? []).filter((d) => !(d.candidateId === candidateId && d.hash === hash)).concat({ candidateId, hash, decision, decidedAt: now(), note });
       save();
     },
   };

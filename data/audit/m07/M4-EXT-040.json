@@ -1,0 +1,142 @@
+{
+  "candidate_id": "M4-EXT-040",
+  "status": "verified",
+  "reviewed_at": "2026-12-16",
+  "source_read": "jsonld",
+  "source_url": "https://altacucina.co/recipes/tagliatelle-con-crema-di-patate-e-fonduta-di-nduja",
+  "source_servings": 1,
+  "checks": {
+    "quantità": "dalla fonte per 1: 100 g tagliatelle, 150 g patate, 1 cucchiaino di 'nduja, mezzo dado; cipolla, formaggio, olio, sale e pepe q.b.",
+    "tempi": "fonte 20 min, troppo pochi per patate morbide più la pasta: 30",
+    "passaggi": "metodo della fonte: patate stufate e frullate col formaggio, pasta risottata nella crema, fonduta di 'nduja con acqua di cottura",
+    "sicurezza": "nessun rischio particolare",
+    "allergeni": "glutine, uova, latte"
+  },
+  "findings": [
+    "Dado vegetale (mezzo) e formaggio grattugiato generico come nella fonte, al posto di brodo e grana.",
+    "Pasta finita in padella con la crema dalla metà cottura, come nella fonte.",
+    "Le chips di patate sono un'aggiunta personale dell'autrice: non incluse.",
+    "Totale 20 della fonte irrealistico: 30."
+  ],
+  "decision": "publish",
+  "reason": "Rilascio approvato da Pietro nella revisione del 16.12 (candidata già verificata sulla fonte).",
+  "patch": {
+    "ingredients": [
+      {
+        "name": "tagliatelle secche all’uovo",
+        "qty": 100,
+        "unit": "g",
+        "group": "pasta",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "patate",
+        "qty": 150,
+        "unit": "g",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "’nduja",
+        "qty": 1,
+        "unit": "cucchiaino",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "dado vegetale",
+        "qty": 0.5,
+        "unit": "pz",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "cipolla",
+        "qty": null,
+        "unit": "qb",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "formaggio grattugiato",
+        "qty": null,
+        "unit": "qb",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "olio extravergine d’oliva",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "pantry": true,
+        "essential": false,
+        "optional": false
+      },
+      {
+        "name": "sale",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "pantry": true,
+        "essential": false,
+        "optional": false
+      },
+      {
+        "name": "pepe",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "pantry": true,
+        "essential": false,
+        "optional": false
+      }
+    ],
+    "servings": 1,
+    "steps": [
+      {
+        "text": "Metti a bollire l'acqua salata. Taglia finemente le patate e la cipolla e cuocile a fiamma medio-alta con l'olio, il pepe e il dado.",
+        "minutes": 10,
+        "timer_min": null,
+        "technique": "saute"
+      },
+      {
+        "text": "Aggiungi acqua di tanto in tanto finché le patate sono morbide, poi frullale con il formaggio grattugiato e il pepe fino a una crema.",
+        "minutes": 12,
+        "timer_min": null,
+        "technique": "blend"
+      },
+      {
+        "text": "Cuoci le tagliatelle e a metà cottura scolale nella padella con la crema di patate e un po' d'acqua di cottura; finisci la cottura a fiamma medio-alta.",
+        "minutes": 6,
+        "timer_min": null,
+        "technique": "toss"
+      },
+      {
+        "text": "Sciogli la 'nduja con un po' d'acqua di cottura mescolando fino a una salsina uniforme; impiatta la pasta e completa con la fonduta di 'nduja.",
+        "minutes": 2,
+        "timer_min": null,
+        "technique": "plate"
+      }
+    ],
+    "prep_min": 10,
+    "cook_min": 20,
+    "total_min": 30,
+    "source_total_min": 20,
+    "source_verification": "fetched",
+    "source_verified_at": "2026-12-16",
+    "source_url": "https://altacucina.co/recipes/tagliatelle-con-crema-di-patate-e-fonduta-di-nduja"
+  }
+}

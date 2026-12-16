@@ -1,0 +1,1745 @@
+[
+  {
+    "id_catalogo": "1",
+    "titolo_proposto": "Mezze maniche ricotta, limone ed erbe",
+    "fonte": "https://ricette.giallozafferano.it/Pasta-ricotta-e-limone.html",
+    "tipo_fonte": "originale",
+    "porzioni_fonte": 4,
+    "porzioni_proposta": 2,
+    "ingredienti_proposti": [
+      {
+        "nome": "mezze maniche rigate",
+        "quantita": 160,
+        "unita": "g"
+      },
+      {
+        "nome": "ricotta vaccina",
+        "quantita": 125,
+        "unita": "g"
+      },
+      {
+        "nome": "limone non trattato",
+        "quantita": 0.5,
+        "unita": "pz"
+      },
+      {
+        "nome": "aglio",
+        "quantita": 0.5,
+        "unita": "spicchio"
+      },
+      {
+        "nome": "peperoncino fresco",
+        "quantita": 0.5,
+        "unita": "pz"
+      },
+      {
+        "nome": "maggiorana",
+        "quantita": null,
+        "unita": "qb"
+      },
+      {
+        "nome": "origano",
+        "quantita": null,
+        "unita": "qb"
+      },
+      {
+        "nome": "menta",
+        "quantita": null,
+        "unita": "qb"
+      },
+      {
+        "nome": "olio extravergine di oliva",
+        "quantita": null,
+        "unita": "qb"
+      },
+      {
+        "nome": "sale",
+        "quantita": null,
+        "unita": "qb"
+      }
+    ],
+    "procedimento_riformulato": [
+      "Affetta il peperoncino e profuma l’olio con aglio e peperoncino per 3–4 minuti a fuoco dolce.",
+      "Lessa la pasta; stempera la ricotta nella padella con acqua di cottura, poi rimuovi l’aglio.",
+      "Incorpora metà del succo del mezzo limone disponibile, aggiungi la pasta e regola la cremosità con acqua di cottura.",
+      "Completa con la scorza del mezzo limone e le erbe."
+    ],
+    "tempi": {
+      "prep_fonte": 10,
+      "cottura_fonte": 12,
+      "somma_fonte": 22,
+      "tempo_app_da_freddo": "da validare"
+    },
+    "note": "La fonte è da 4: pasta 320 g → 160 g, limone 1 → 0,5 e aglio 1 → 0,5. Erbe e olio sono q.b.; i quantitativi prima inseriti erano editoriali. La fonte unisce la ricotta all’olio aromatico prima della pasta.",
+    "note_fonte": null,
+    "status": "PROPOSTA_DOCUMENTATA_DA_INTEGRARE_E_TESTARE",
+    "import_automatico": false,
+    "app_requirements": [
+      "riconciliare gruppi/flag ingredienti e unità con schema reale",
+      "ricontrollare allergeni, sostituzioni, note sicurezza e tempi timer",
+      "ricostruire costo e velocità secondo pipeline esistente",
+      "testare preservazione delle identità e differenze di titolo/formato"
+    ]
+  },
+  {
+    "id_catalogo": "3",
+    "titolo_proposto": "Mezze maniche e patate con olio alle erbe e Fiore Sardo",
+    "fonte": "https://salepepe.it/ricette/primi/pasta-secca/maccheroni-o-mezze-maniche/mezze-maniche-con-patate-ricetta",
+    "tipo_fonte": "originale",
+    "porzioni_fonte": 4,
+    "porzioni_proposta": 2,
+    "ingredienti_proposti": [
+      {
+        "nome": "mezze maniche",
+        "quantita": 125,
+        "unita": "g"
+      },
+      {
+        "nome": "patate",
+        "quantita": 100,
+        "unita": "g"
+      },
+      {
+        "nome": "erba cipollina",
+        "quantita": 5,
+        "unita": "g"
+      },
+      {
+        "nome": "Fiore Sardo",
+        "quantita": 20,
+        "unita": "g"
+      },
+      {
+        "nome": "limone",
+        "quantita": 0.5,
+        "unita": "pz"
+      },
+      {
+        "nome": "maggiorana",
+        "quantita": 1.5,
+        "unita": "rametto"
+      },
+      {
+        "nome": "timo",
+        "quantita": 2,
+        "unita": "rametto"
+      },
+      {
+        "nome": "olio extravergine di oliva",
+        "quantita": 25,
+        "unita": "ml"
+      },
+      {
+        "nome": "pepe nero in grani",
+        "quantita": 2.5,
+        "unita": "pz"
+      },
+      {
+        "nome": "sale",
+        "quantita": null,
+        "unita": "qb"
+      }
+    ],
+    "procedimento_riformulato": [
+      "Prepara il trito di erbe e lascialo in infusione nell’olio con la scorza di limone per 30 minuti.",
+      "Nel frattempo taglia le patate a cubetti e prepara l’acqua.",
+      "Cuoci insieme pasta e patate fino a quando entrambe sono pronte.",
+      "Condisci con l’olio alle erbe e il pepe pestato; aggiungi il fiore sardo in scaglie."
+    ],
+    "tempi": {
+      "prep_fonte": 20,
+      "cottura_fonte": 15,
+      "totale_fonte": 35,
+      "riposo_fonte": 30,
+      "tempo_app_da_freddo": "da ricalcolare considerando attività parallele"
+    },
+    "note": "Fonte: 250 g pasta, 200 g patate, 40 g Fiore Sardo per 4. L’olio alle erbe richiede 30 min di infusione. Il totale pubblicato di 35 min non rende esplicito il riposo: non promettere 24 min.",
+    "note_fonte": "Olio: 1/2 dl e scorza di 1/2 limone nel metodo originale; a due porzioni usare la scorza di circa 1/4 di limone, conservando il resto.",
+    "status": "PROPOSTA_DOCUMENTATA_DA_INTEGRARE_E_TESTARE",
+    "import_automatico": false,
+    "app_requirements": [
+      "riconciliare gruppi/flag ingredienti e unità con schema reale",
+      "ricontrollare allergeni, sostituzioni, note sicurezza e tempi timer",
+      "ricostruire costo e velocità secondo pipeline esistente",
+      "testare preservazione delle identità e differenze di titolo/formato"
+    ]
+  },
+  {
+    "id_catalogo": "10",
+    "titolo_proposto": "Spaghetti aglio, olio, peperoncino e gamberi",
+    "fonte": "https://www.gamberorosso.it/ricette/primi/spaghetti-rapidi-aglio-olio-e-gamberi/",
+    "tipo_fonte": "testo_indicizzato_originale",
+    "porzioni_fonte": 4,
+    "porzioni_proposta": 2,
+    "ingredienti_proposti": [
+      {
+        "nome": "spaghetti",
+        "quantita": 175,
+        "unita": "g"
+      },
+      {
+        "nome": "gamberi freschi",
+        "quantita": 125,
+        "unita": "g"
+      },
+      {
+        "nome": "olio extravergine di oliva",
+        "quantita": 1.5,
+        "unita": "cucchiaio"
+      },
+      {
+        "nome": "aglio",
+        "quantita": 1,
+        "unita": "spicchio"
+      },
+      {
+        "nome": "peperoncino",
+        "quantita": 0.5,
+        "unita": "pz"
+      },
+      {
+        "nome": "prezzemolo",
+        "quantita": null,
+        "unita": "qb"
+      },
+      {
+        "nome": "sale",
+        "quantita": null,
+        "unita": "qb"
+      }
+    ],
+    "procedimento_riformulato": [
+      "Pulisci e sguscia i gamberi, affetta aglio e peperoncino, prepara il prezzemolo.",
+      "Mentre lessi gli spaghetti, scalda l’olio con gli aromi senza bruciare l’aglio.",
+      "Cuoci i gamberi fino a completa cottura (la fonte indica 1–2 minuti, da adattare alla dimensione).",
+      "Salta la pasta nel condimento e termina con prezzemolo."
+    ],
+    "tempi": {
+      "prep_fonte": 18,
+      "cottura_fonte": 10,
+      "somma_fonte": 28
+    },
+    "note": "Fonte Gambero Rosso per 4: 350 g spaghetti, 250 g gamberi, 3 cucchiai olio. Prima le dosi erano arrotondate e il totale dichiarato 20 min anziché 28.",
+    "note_fonte": null,
+    "status": "PROPOSTA_DOCUMENTATA_DA_INTEGRARE_E_TESTARE",
+    "import_automatico": false,
+    "app_requirements": [
+      "riconciliare gruppi/flag ingredienti e unità con schema reale",
+      "ricontrollare allergeni, sostituzioni, note sicurezza e tempi timer",
+      "ricostruire costo e velocità secondo pipeline esistente",
+      "testare preservazione delle identità e differenze di titolo/formato"
+    ]
+  },
+  {
+    "id_catalogo": "11",
+    "titolo_proposto": "Spaghetti burro, acciughe e scorza di limone",
+    "fonte": "https://www.soniaperonaci.it/pasta-al-burro-acciughe-e-limone/",
+    "tipo_fonte": "testo_indicizzato_originale",
+    "porzioni_fonte": 4,
+    "porzioni_proposta": 2,
+    "ingredienti_proposti": [
+      {
+        "nome": "spaghetti",
+        "quantita": 160,
+        "unita": "g"
+      },
+      {
+        "nome": "burro",
+        "quantita": 75,
+        "unita": "g"
+      },
+      {
+        "nome": "acciughe sott’olio",
+        "quantita": 4,
+        "unita": "filetto"
+      },
+      {
+        "nome": "scorza di limone",
+        "quantita": 0.5,
+        "unita": "pz"
+      },
+      {
+        "nome": "sale",
+        "quantita": null,
+        "unita": "qb"
+      }
+    ],
+    "procedimento_riformulato": [
+      "Lessa la pasta in acqua moderatamente salata.",
+      "Sciogli il burro dolcemente in padella, aggiungi le acciughe e lasciale disfare.",
+      "Profuma il condimento con la scorza grattugiata, senza la parte bianca.",
+      "Unisci gli spaghetti e acqua di cottura sufficiente a legare il condimento."
+    ],
+    "tempi": {
+      "prep_fonte": 10,
+      "cottura_fonte": 20,
+      "somma_fonte": 30
+    },
+    "note": "Fonte Sonia Peronaci per 4: 320 g spaghetti, 150 g burro, 8 filetti, scorza di 1 limone. Il succo non compare; la scorza entra prima della mantecatura.",
+    "note_fonte": null,
+    "status": "PROPOSTA_DOCUMENTATA_DA_INTEGRARE_E_TESTARE",
+    "import_automatico": false,
+    "app_requirements": [
+      "riconciliare gruppi/flag ingredienti e unità con schema reale",
+      "ricontrollare allergeni, sostituzioni, note sicurezza e tempi timer",
+      "ricostruire costo e velocità secondo pipeline esistente",
+      "testare preservazione delle identità e differenze di titolo/formato"
+    ]
+  },
+  {
+    "id_catalogo": "39",
+    "titolo_proposto": "Rigatoni all'harissa e mascarpone con basilico",
+    "fonte": "https://www.deliciousmagazine.co.uk/recipes/harissa-mascarpone-and-basil-rigatoni/",
+    "tipo_fonte": "testo_indicizzato_originale",
+    "porzioni_fonte": 2,
+    "porzioni_proposta": 2,
+    "ingredienti_proposti": [
+      {
+        "nome": "rigatoni",
+        "quantita": 200,
+        "unita": "g"
+      },
+      {
+        "nome": "mascarpone",
+        "quantita": 100,
+        "unita": "g"
+      },
+      {
+        "nome": "harissa",
+        "quantita": 1,
+        "unita": "cucchiaio"
+      },
+      {
+        "nome": "basilico",
+        "quantita": 3,
+        "unita": "rametto"
+      },
+      {
+        "nome": "succo di limone",
+        "quantita": null,
+        "unita": "qb"
+      },
+      {
+        "nome": "parmigiano grattugiato",
+        "quantita": null,
+        "unita": "qb"
+      },
+      {
+        "nome": "sale",
+        "quantita": null,
+        "unita": "qb"
+      },
+      {
+        "nome": "pepe",
+        "quantita": null,
+        "unita": "qb"
+      }
+    ],
+    "procedimento_riformulato": [
+      "Cuoci i rigatoni secondo la confezione.",
+      "Mescola mascarpone e harissa in una ciotola resistente al calore sopra la pentola, sfruttando il vapore.",
+      "Condisci la pasta con la crema, aggiungi basilico, limone, sale e pepe.",
+      "Servi con parmigiano."
+    ],
+    "tempi": {
+      "tempo_attivo_fonte": 15,
+      "cottura_pasta_fonte": "8–10 min",
+      "totale_da_freddo": "non dichiarato"
+    },
+    "note": "Le tre dosi principali già coincidono con la fonte per due. Correggere basilico da 10 foglie a 3 rametti; limone e Parmigiano non hanno dose numerica.",
+    "note_fonte": null,
+    "status": "PROPOSTA_DOCUMENTATA_DA_INTEGRARE_E_TESTARE",
+    "import_automatico": false,
+    "app_requirements": [
+      "riconciliare gruppi/flag ingredienti e unità con schema reale",
+      "ricontrollare allergeni, sostituzioni, note sicurezza e tempi timer",
+      "ricostruire costo e velocità secondo pipeline esistente",
+      "testare preservazione delle identità e differenze di titolo/formato"
+    ]
+  },
+  {
+    "id_catalogo": "55",
+    "titolo_proposto": "Spaghetti alla thai \"kee mao\" con manzo e basilico",
+    "fonte": "https://hot-thai-kitchen.com/spaghetti-pad-kee-mao/",
+    "tipo_fonte": "testo_indicizzato_originale",
+    "porzioni_fonte": 1,
+    "porzioni_proposta": 2,
+    "ingredienti_proposti": [
+      {
+        "nome": "spaghetti",
+        "quantita": 160,
+        "unita": "g"
+      },
+      {
+        "nome": "manzo macinato",
+        "quantita": 200,
+        "unita": "g"
+      },
+      {
+        "nome": "aglio",
+        "quantita": 5,
+        "unita": "spicchio"
+      },
+      {
+        "nome": "peperoncino rosso delicato",
+        "quantita": 2,
+        "unita": "pz"
+      },
+      {
+        "nome": "peperoncini thai",
+        "quantita": 4,
+        "unita": "pz"
+      },
+      {
+        "nome": "fingerroot (facoltativo)",
+        "quantita": 2,
+        "unita": "cucchiaio"
+      },
+      {
+        "nome": "baby corn",
+        "quantita": 6,
+        "unita": "pz"
+      },
+      {
+        "nome": "broccoli cinesi",
+        "quantita": 4,
+        "unita": "gambo"
+      },
+      {
+        "nome": "zucchero",
+        "quantita": 2,
+        "unita": "cucchiaino"
+      },
+      {
+        "nome": "basilico thai o comune",
+        "quantita": 2,
+        "unita": "tazza"
+      },
+      {
+        "nome": "salsa di ostriche",
+        "quantita": 4,
+        "unita": "cucchiaino"
+      },
+      {
+        "nome": "salsa di pesce",
+        "quantita": 4,
+        "unita": "cucchiaino"
+      },
+      {
+        "nome": "salsa di soia",
+        "quantita": 2,
+        "unita": "cucchiaino"
+      },
+      {
+        "nome": "salsa di soia scura",
+        "quantita": 1.5,
+        "unita": "cucchiaino"
+      },
+      {
+        "nome": "pepe bianco",
+        "quantita": null,
+        "unita": "qb"
+      },
+      {
+        "nome": "olio vegetale",
+        "quantita": null,
+        "unita": "qb"
+      },
+      {
+        "nome": "sale",
+        "quantita": null,
+        "unita": "qb"
+      }
+    ],
+    "procedimento_riformulato": [
+      "Prepara verdure, pestato di aglio e peperoncino e unisci le quattro salse.",
+      "Lessa gli spaghetti in parallelo; rosola la carne nel wok fino a completa cottura e separala dal suo grasso in eccesso.",
+      "Soffriggi il pestato, aggiungi verdure, carne cotta e poco condimento.",
+      "Unisci spaghetti, salsa restante e zucchero; salta fino a legare, aggiungendo poca acqua se necessario.",
+      "A fuoco spento aggiungi il basilico e il pepe."
+    ],
+    "tempi": {
+      "totale_fonte": null,
+      "tempo_app_da_freddo": "da validare"
+    },
+    "note": "Fonte Pailin per una persona: 80 g spaghetti e 100 g carne; nel catalogo mancavano baby corn e fingerroot opzionale. La carne si cuoce separatamente prima del soffritto.",
+    "note_fonte": "La fonte indica 2–3 spicchi d’aglio e 2–3 peperoncini thai opzionali a persona; valori centrali o limite basso scelti, da indicare come intervalli 4–6 per due. Il fingerroot è opzionale.",
+    "status": "PROPOSTA_DOCUMENTATA_DA_INTEGRARE_E_TESTARE",
+    "import_automatico": false,
+    "app_requirements": [
+      "riconciliare gruppi/flag ingredienti e unità con schema reale",
+      "ricontrollare allergeni, sostituzioni, note sicurezza e tempi timer",
+      "ricostruire costo e velocità secondo pipeline esistente",
+      "testare preservazione delle identità e differenze di titolo/formato"
+    ]
+  },
+  {
+    "id_catalogo": "60",
+    "titolo_proposto": "Penne cremose vegane al miso e funghi, in una pentola",
+    "fonte": "https://www.okonomikitchen.com/creamy-miso-mushroom-pasta/",
+    "tipo_fonte": "testo_indicizzato_originale",
+    "porzioni_fonte": 2,
+    "porzioni_proposta": 2,
+    "ingredienti_proposti": [
+      {
+        "nome": "penne o farfalle",
+        "quantita": 168,
+        "unita": "g"
+      },
+      {
+        "nome": "porro giapponese o cipollotti",
+        "quantita": 1,
+        "unita": "pz"
+      },
+      {
+        "nome": "aglio facoltativo",
+        "quantita": 1,
+        "unita": "spicchio"
+      },
+      {
+        "nome": "funghi coltivati misti",
+        "quantita": 250,
+        "unita": "g"
+      },
+      {
+        "nome": "brodo vegetale",
+        "quantita": 500,
+        "unita": "ml"
+      },
+      {
+        "nome": "brodo vegetale aggiuntivo al bisogno",
+        "quantita": 250,
+        "unita": "ml"
+      },
+      {
+        "nome": "lievito alimentare in scaglie",
+        "quantita": 10,
+        "unita": "g"
+      },
+      {
+        "nome": "salsa di soia facoltativa",
+        "quantita": 1,
+        "unita": "cucchiaio"
+      },
+      {
+        "nome": "pasta di sesamo asiatica",
+        "quantita": 52,
+        "unita": "g"
+      },
+      {
+        "nome": "aceto di riso",
+        "quantita": 22,
+        "unita": "g"
+      },
+      {
+        "nome": "miso",
+        "quantita": 24,
+        "unita": "g"
+      }
+    ],
+    "procedimento_riformulato": [
+      "Rosola la parte bianca del porro e l’aglio; aggiungi i funghi e lascia ridurre l’acqua.",
+      "Versa pasta, brodo, soia e lievito alimentare; fai sobbollire mescolando circa 10–12 minuti, aggiungendo altro brodo poco per volta.",
+      "Fuori dal fuoco amalgama pasta di sesamo, miso, aceto e parte verde del porro; assaggia e servi."
+    ],
+    "tempi": {
+      "prep_fonte": 5,
+      "cottura_fonte": 20,
+      "totale_fonte": 25
+    },
+    "note": "La fonte usa penne/farfalle, brodo, pasta di sesamo e miso aggiunto fuori dal fuoco. La bevanda vegetale del catalogo sostituisce la pasta di sesamo senza supporto nella fonte. Restaurare la salsa originale; cambia il formato del piatto, quindi non sovrascrivere l’identità senza decisione di migrazione.",
+    "note_fonte": "Funghi: fonte 224–280 g, proposta 250 g all’interno del range. Aglio 1–2 facoltativi. Rivedere allergeni: sesamo, soia, glutine, possibili allergeni nel brodo.",
+    "status": "PROPOSTA_DOCUMENTATA_DA_INTEGRARE_E_TESTARE",
+    "import_automatico": false,
+    "app_requirements": [
+      "riconciliare gruppi/flag ingredienti e unità con schema reale",
+      "ricontrollare allergeni, sostituzioni, note sicurezza e tempi timer",
+      "ricostruire costo e velocità secondo pipeline esistente",
+      "testare preservazione delle identità e differenze di titolo/formato"
+    ]
+  },
+  {
+    "id_catalogo": "105",
+    "titolo_proposto": "Fettuccine Alfredo come all'origine: solo burro e Parmigiano Reggiano",
+    "fonte": "https://www.goodmorningamerica.com/gma/story/easy-recipe-authentic-italian-pasta-dish-national-fettuccine-75713950?userab=taboola_ads-322%2Avariant_a_controla-1301",
+    "tipo_fonte": "testo_indicizzato_originale",
+    "porzioni_fonte": 6,
+    "porzioni_proposta": 2,
+    "ingredienti_proposti": [
+      {
+        "nome": "fettuccine fresche",
+        "quantita": 220,
+        "unita": "g"
+      },
+      {
+        "nome": "burro",
+        "quantita": 40,
+        "unita": "g"
+      },
+      {
+        "nome": "Parmigiano Reggiano 24 mesi",
+        "quantita": 73.333333,
+        "unita": "g"
+      },
+      {
+        "nome": "sale",
+        "quantita": null,
+        "unita": "qb"
+      },
+      {
+        "nome": "olio extravergine di oliva",
+        "quantita": null,
+        "unita": "qb"
+      }
+    ],
+    "procedimento_riformulato": [
+      "Grattugia finemente il Parmigiano e prepara il burro in un piatto capiente.",
+      "Lessa le fettuccine fresche fino a cottura (la fonte indica 3–5 minuti).",
+      "Trasferisci la pasta sul burro insieme a un poco della sua acqua.",
+      "Incorpora il formaggio, muovi la pasta fino a ottenere una crema senza grumi."
+    ],
+    "tempi": {
+      "cottura_pasta_fonte": "3–5 min",
+      "totale_fonte": null,
+      "tempo_app_da_freddo": "da validare"
+    },
+    "note": "La ricetta dello storico Alfredo alla Scrofa riportata da GMA indica 660 g fettuccine fresche, 120 g burro e 220 g Parmigiano per sei. Scala a due, senza panna.",
+    "note_fonte": null,
+    "status": "PROPOSTA_DOCUMENTATA_DA_INTEGRARE_E_TESTARE",
+    "import_automatico": false,
+    "app_requirements": [
+      "riconciliare gruppi/flag ingredienti e unità con schema reale",
+      "ricontrollare allergeni, sostituzioni, note sicurezza e tempi timer",
+      "ricostruire costo e velocità secondo pipeline esistente",
+      "testare preservazione delle identità e differenze di titolo/formato"
+    ]
+  },
+  {
+    "id_catalogo": "M4-EXT-001",
+    "titolo_proposto": "Pasta alla cenere con gorgonzola e olive nere",
+    "fonte": "https://blog.giallozafferano.it/valeriaciccotti/pasta-alla-cenere/",
+    "tipo_fonte": "originale",
+    "porzioni_fonte": 4,
+    "porzioni_proposta": 2,
+    "ingredienti_proposti": [
+      {
+        "nome": "penne",
+        "quantita": 175,
+        "unita": "g"
+      },
+      {
+        "nome": "gorgonzola dolce",
+        "quantita": 75,
+        "unita": "g"
+      },
+      {
+        "nome": "olive nere denocciolate",
+        "quantita": 20,
+        "unita": "g"
+      },
+      {
+        "nome": "panna fresca liquida",
+        "quantita": 75,
+        "unita": "g"
+      },
+      {
+        "nome": "sale",
+        "quantita": null,
+        "unita": "qb"
+      },
+      {
+        "nome": "pepe",
+        "quantita": null,
+        "unita": "qb"
+      }
+    ],
+    "procedimento_riformulato": [
+      "Trita le olive e prepara il gorgonzola a cubetti.",
+      "Sciogli il formaggio con la panna a fuoco moderato, senza surriscaldare.",
+      "Lessa la pasta e trasferiscila nella crema, usando acqua di cottura se necessaria.",
+      "Incorpora le olive e termina con pepe."
+    ],
+    "tempi": {
+      "prep_fonte": 10,
+      "cottura_fonte": 10,
+      "somma_fonte": 20
+    },
+    "note": "Fonte per quattro: pasta 350 g, gorgonzola 150 g, olive 40 g, panna 150 g. I 190/90/30/70 del catalogo non sono una riduzione proporzionale; inoltre la panna è pesata in grammi.",
+    "note_fonte": null,
+    "status": "PROPOSTA_DOCUMENTATA_DA_INTEGRARE_E_TESTARE",
+    "import_automatico": false,
+    "app_requirements": [
+      "riconciliare gruppi/flag ingredienti e unità con schema reale",
+      "ricontrollare allergeni, sostituzioni, note sicurezza e tempi timer",
+      "ricostruire costo e velocità secondo pipeline esistente",
+      "testare preservazione delle identità e differenze di titolo/formato"
+    ]
+  },
+  {
+    "id_catalogo": "M5-EXT-025",
+    "titolo_proposto": "Fusilli con pesto di mandorle, mascarpone e fagiolini",
+    "fonte": "https://www.bonduelle.it/ricette/r/pasta-al-pesto-di-mandorle-e-mascarpone-fagiolini-e-pomodorini/itgp236",
+    "tipo_fonte": "testo_indicizzato_originale",
+    "porzioni_fonte": 4,
+    "porzioni_proposta": 2,
+    "ingredienti_proposti": [
+      {
+        "nome": "fusilli grossi",
+        "quantita": 160,
+        "unita": "g"
+      },
+      {
+        "nome": "fagiolini",
+        "quantita": 150,
+        "unita": "g"
+      },
+      {
+        "nome": "mascarpone",
+        "quantita": 50,
+        "unita": "g"
+      },
+      {
+        "nome": "mandorle con la buccia",
+        "quantita": 25,
+        "unita": "g"
+      },
+      {
+        "nome": "limone non trattato",
+        "quantita": 0.5,
+        "unita": "pz"
+      },
+      {
+        "nome": "aglio",
+        "quantita": 0.5,
+        "unita": "spicchio"
+      },
+      {
+        "nome": "pomodorini ciliegia",
+        "quantita": 100,
+        "unita": "g"
+      },
+      {
+        "nome": "timo",
+        "quantita": 1,
+        "unita": "rametto"
+      },
+      {
+        "nome": "zucchero",
+        "quantita": 0.5,
+        "unita": "cucchiaino"
+      },
+      {
+        "nome": "olio extravergine di oliva",
+        "quantita": null,
+        "unita": "qb"
+      },
+      {
+        "nome": "sale",
+        "quantita": null,
+        "unita": "qb"
+      },
+      {
+        "nome": "pepe",
+        "quantita": null,
+        "unita": "qb"
+      }
+    ],
+    "procedimento_riformulato": [
+      "Taglia i pomodorini a metà, insaporiscili con zucchero, sale e timo; cuocili in forno già caldo a 150 °C per 40 minuti.",
+      "Prepara i fagiolini secondo le istruzioni della confezione, se non già cotti.",
+      "Frulla mandorle, scorza di limone, aglio e mascarpone; regola di sale.",
+      "Lessa i fusilli e condiscili con pesto, fagiolini e pomodorini."
+    ],
+    "tempi": {
+      "totale_fonte": 50,
+      "forno_min": 40
+    },
+    "note": "Fonte Bonduelle: pomodorini canditi in forno a 150 °C per 40 minuti; la versione da 29 minuti li saltava in padella ed eliminava il timo e il limone. Ripristinare metodo e proporzioni.",
+    "note_fonte": "La fonte non dettaglia la cottura dei fagiolini: passaggio aggiunto esplicitamente per un prodotto non pronto.",
+    "status": "PROPOSTA_DOCUMENTATA_DA_INTEGRARE_E_TESTARE",
+    "import_automatico": false,
+    "app_requirements": [
+      "riconciliare gruppi/flag ingredienti e unità con schema reale",
+      "ricontrollare allergeni, sostituzioni, note sicurezza e tempi timer",
+      "ricostruire costo e velocità secondo pipeline esistente",
+      "testare preservazione delle identità e differenze di titolo/formato"
+    ]
+  },
+  {
+    "id_catalogo": "M6-EXT-002",
+    "titolo_proposto": "Culurgiones ogliastrini fatti a mano",
+    "fonte": "https://www.innovazioneinpentola.it/ricetta-culurgiones-ogliastrini-di-patate/",
+    "tipo_fonte": "originale",
+    "porzioni_fonte": 4,
+    "porzioni_proposta": 2,
+    "ingredienti_proposti": [
+      {
+        "nome": "farina 00",
+        "quantita": 62.5,
+        "unita": "g"
+      },
+      {
+        "nome": "semola rimacinata",
+        "quantita": 62.5,
+        "unita": "g"
+      },
+      {
+        "nome": "acqua",
+        "quantita": 65,
+        "unita": "g"
+      },
+      {
+        "nome": "olio extravergine di oliva per impasto",
+        "quantita": 5,
+        "unita": "g"
+      },
+      {
+        "nome": "patate farinose",
+        "quantita": 300,
+        "unita": "g"
+      },
+      {
+        "nome": "pecorino romano per ripieno",
+        "quantita": 25,
+        "unita": "g"
+      },
+      {
+        "nome": "menta fresca",
+        "quantita": 2.5,
+        "unita": "g"
+      },
+      {
+        "nome": "passata di pomodoro",
+        "quantita": 350,
+        "unita": "g"
+      },
+      {
+        "nome": "olio extravergine di oliva per sugo",
+        "quantita": 30,
+        "unita": "g"
+      },
+      {
+        "nome": "aglio",
+        "quantita": 0.5,
+        "unita": "spicchio"
+      },
+      {
+        "nome": "basilico",
+        "quantita": 4,
+        "unita": "foglia"
+      },
+      {
+        "nome": "pecorino per servizio",
+        "quantita": 40,
+        "unita": "g"
+      },
+      {
+        "nome": "sale e pepe",
+        "quantita": null,
+        "unita": "qb"
+      }
+    ],
+    "procedimento_riformulato": [
+      "Lessa e schiaccia le patate; falle raffreddare, poi amalgama formaggio, menta e sale.",
+      "Impasta le farine con acqua, olio e sale; fai riposare 30 minuti al coperto.",
+      "Stendi sottile, ritaglia dischi da circa 8 cm, farcisci e chiudi a spiga pizzicando i lembi in alternanza.",
+      "Prepara il sugo con olio, aglio, passata e basilico; cuoci a fuoco dolce per 20 minuti.",
+      "Lessa i culurgiones per circa 5–6 minuti e condisci con sugo e pecorino."
+    ],
+    "tempi": {
+      "prep_fonte": 80,
+      "riposo_fonte": 30,
+      "cottura_fonte": 50,
+      "somma_sequenziale": 160,
+      "tempo_app_da_freddo": "da verificare in relazione alle fasi parallele"
+    },
+    "note": "La fonte indica per 4: 125 g per ciascuna farina, 130 g acqua, 600 g patate, 50 g pecorino nel ripieno + 80 g per servizio, 700 g passata. Nel catalogo la pasta non era dimezzata ma patate sì; l’olio nell’impasto era assente.",
+    "note_fonte": null,
+    "status": "PROPOSTA_DOCUMENTATA_DA_INTEGRARE_E_TESTARE",
+    "import_automatico": false,
+    "app_requirements": [
+      "riconciliare gruppi/flag ingredienti e unità con schema reale",
+      "ricontrollare allergeni, sostituzioni, note sicurezza e tempi timer",
+      "ricostruire costo e velocità secondo pipeline esistente",
+      "testare preservazione delle identità e differenze di titolo/formato"
+    ]
+  },
+  {
+    "id_catalogo": "M6-EXT-005",
+    "titolo_proposto": "Biang biang noodles tirati a mano con olio piccante",
+    "fonte": "https://www.sainsburysmagazine.co.uk/recipes/mains/biang-biang-noodles",
+    "tipo_fonte": "originale",
+    "porzioni_fonte": 2,
+    "porzioni_proposta": 2,
+    "ingredienti_proposti": [
+      {
+        "nome": "farina di grano tenero",
+        "quantita": 300,
+        "unita": "g"
+      },
+      {
+        "nome": "acqua a temperatura ambiente (fino a)",
+        "quantita": 140,
+        "unita": "ml"
+      },
+      {
+        "nome": "sale fino",
+        "quantita": 0.5,
+        "unita": "cucchiaino"
+      },
+      {
+        "nome": "olio vegetale",
+        "quantita": 1,
+        "unita": "cucchiaio"
+      },
+      {
+        "nome": "olio vegetale per ungere",
+        "quantita": null,
+        "unita": "qb"
+      },
+      {
+        "nome": "olio cinese al peperoncino",
+        "quantita": 1,
+        "unita": "cucchiaio"
+      },
+      {
+        "nome": "cipollotti",
+        "quantita": 4,
+        "unita": "pz"
+      },
+      {
+        "nome": "aglio",
+        "quantita": 2,
+        "unita": "spicchio"
+      },
+      {
+        "nome": "salsa di soia",
+        "quantita": null,
+        "unita": "qb"
+      }
+    ],
+    "procedimento_riformulato": [
+      "Impasta farina, sale e acqua graduale 8–10 minuti, poi riposa 20 minuti.",
+      "Lavora ancora brevemente e fai riposare altri 20 minuti. Forma 12 filoncini e ungili; coprili per un’ora.",
+      "Appiattisci ogni filoncino, segna la linea centrale con una bacchetta, allunga e batti con delicatezza sul piano; dividi lungo la linea.",
+      "Lessa i nastri 2–3 minuti, distribuisci nelle ciotole con aglio e cipollotto. Scalda i due oli senza portarli a fumare e aggiungili con attenzione; termina con soia."
+    ],
+    "tempi": {
+      "totale_fonte_escluso_riposo": 55,
+      "riposi_min": [
+        20,
+        20,
+        60
+      ],
+      "totale_sequenziale": 155
+    },
+    "note": "Fonte per due: 300 g di farina e massimo 140 ml acqua; riposi 20 + 20 + 60 min, tempo indicato 55 min più riposo. Nel catalogo: 250 g, 130 ml, un riposo da 20 min mancante, aceto e cavolo non in fonte.",
+    "note_fonte": "Usare farina aggiuntiva q.b. per il piano; la modifica di non portare l’olio al fumo è prudenziale, non una tecnica aggiuntiva della fonte.",
+    "status": "PROPOSTA_DOCUMENTATA_DA_INTEGRARE_E_TESTARE",
+    "import_automatico": false,
+    "app_requirements": [
+      "riconciliare gruppi/flag ingredienti e unità con schema reale",
+      "ricontrollare allergeni, sostituzioni, note sicurezza e tempi timer",
+      "ricostruire costo e velocità secondo pipeline esistente",
+      "testare preservazione delle identità e differenze di titolo/formato"
+    ]
+  },
+  {
+    "id_catalogo": "M6-EXT-006",
+    "titolo_proposto": "Lorighittas di Morgongiori intrecciate a mano al pomodoro",
+    "fonte": "https://www.conad.it/ricette/primi-piatti/sfiziosi/lorighittas-al-pomodoro",
+    "tipo_fonte": "fonte_integrativa",
+    "porzioni_fonte": 4,
+    "porzioni_proposta": 2,
+    "ingredienti_proposti": [
+      {
+        "nome": "semola di grano duro",
+        "quantita": 200,
+        "unita": "g"
+      },
+      {
+        "nome": "acqua calda",
+        "quantita": 100,
+        "unita": "ml"
+      },
+      {
+        "nome": "passata di pomodoro datterino",
+        "quantita": 175,
+        "unita": "g"
+      },
+      {
+        "nome": "aglio",
+        "quantita": 0.5,
+        "unita": "spicchio"
+      },
+      {
+        "nome": "basilico",
+        "quantita": null,
+        "unita": "qb"
+      },
+      {
+        "nome": "olio extravergine di oliva",
+        "quantita": null,
+        "unita": "qb"
+      },
+      {
+        "nome": "sale",
+        "quantita": null,
+        "unita": "qb"
+      },
+      {
+        "nome": "pecorino sardo",
+        "quantita": null,
+        "unita": "qb"
+      }
+    ],
+    "procedimento_riformulato": [
+      "Impasta semola, sale e acqua gradualmente fino a ottenere un composto liscio. Riposa circa 15 minuti.",
+      "Ricava fili di circa 20 cm per 2 mm, avvolgili due volte sulle dita e intrecciali chiudendo l’anello.",
+      "Scalda olio e aglio, unisci il pomodoro e cuoci circa 20 minuti.",
+      "Lessa le lorighittas fino a cottura, condiscile con il sugo e termina con pecorino."
+    ],
+    "tempi": {
+      "prep_fonte": 30,
+      "cottura_fonte": 30,
+      "totale_fonte": 60,
+      "tempo_app_da_freddo": "verificare per cuoco non esperto"
+    },
+    "note": "Il Comune descrive la tecnica ma non fornisce dosi, condimento o tempi. Aggiunta fonte Conad completa che documenta 400 g semola, 200 ml acqua, 350 g passata per quattro. La formatura manuale può impiegare più del tempo pubblicato.",
+    "note_fonte": null,
+    "status": "PROPOSTA_DOCUMENTATA_DA_INTEGRARE_E_TESTARE",
+    "import_automatico": false,
+    "app_requirements": [
+      "riconciliare gruppi/flag ingredienti e unità con schema reale",
+      "ricontrollare allergeni, sostituzioni, note sicurezza e tempi timer",
+      "ricostruire costo e velocità secondo pipeline esistente",
+      "testare preservazione delle identità e differenze di titolo/formato"
+    ]
+  },
+  {
+    "id_catalogo": "27",
+    "titolo_proposto": "Linguine al topinambur, acciughe e pangrattato",
+    "fonte": "https://www.cortilia.it/ricette/inverno/linguine-al-topinambur",
+    "tipo_fonte": "sostituzione_documentata",
+    "porzioni_fonte": 4,
+    "porzioni_proposta": 2,
+    "ingredienti_proposti": [
+      {
+        "nome": "linguine",
+        "quantita": 160,
+        "unita": "g"
+      },
+      {
+        "nome": "topinambur",
+        "quantita": 150,
+        "unita": "g"
+      },
+      {
+        "nome": "olio extravergine di oliva",
+        "quantita": 3,
+        "unita": "cucchiaio"
+      },
+      {
+        "nome": "pangrattato",
+        "quantita": 2,
+        "unita": "cucchiaio"
+      },
+      {
+        "nome": "acciughe sott’olio",
+        "quantita": 2,
+        "unita": "pz"
+      },
+      {
+        "nome": "aglio",
+        "quantita": 0.5,
+        "unita": "spicchio"
+      },
+      {
+        "nome": "prezzemolo",
+        "quantita": null,
+        "unita": "qb"
+      },
+      {
+        "nome": "peperoncino macinato",
+        "quantita": null,
+        "unita": "qb"
+      },
+      {
+        "nome": "sale",
+        "quantita": null,
+        "unita": "qb"
+      }
+    ],
+    "procedimento_riformulato": [
+      "Sbuccia e affetta sottilmente i topinambur. Cuoci in padella con olio, aglio, acciughe e prezzemolo; aggiungi acqua se serve.",
+      "Tosta il pangrattato a parte e lessa le linguine.",
+      "Quando i tuberi sono morbidi schiacciali o frullali; manteca con la pasta e un poco di acqua di cottura.",
+      "Servi con pangrattato croccante e peperoncino a piacere."
+    ],
+    "tempi": {
+      "totale_fonte": 30
+    },
+    "note": "Non è stata recuperata la pagina originale di Cavoletto. Cortilia propone una versione completa affine, con linguine, topinambur, acciughe e pangrattato. Sostituzione esplicita, non attribuire questa ricetta a Cavoletto.",
+    "note_fonte": null,
+    "status": "PROPOSTA_DOCUMENTATA_DA_INTEGRARE_E_TESTARE",
+    "import_automatico": false,
+    "app_requirements": [
+      "riconciliare gruppi/flag ingredienti e unità con schema reale",
+      "ricontrollare allergeni, sostituzioni, note sicurezza e tempi timer",
+      "ricostruire costo e velocità secondo pipeline esistente",
+      "testare preservazione delle identità e differenze di titolo/formato"
+    ]
+  },
+  {
+    "id_catalogo": "42",
+    "titolo_proposto": "Pasta lampo al pesto di pomodori secchi, mandorle e ricotta",
+    "fonte": "https://blog.giallozafferano.it/cucinanonnavirgi/ricetta-pasta-al-pesto-di-pomodori-secchi/",
+    "tipo_fonte": "sostituzione_documentata",
+    "porzioni_fonte": 3,
+    "porzioni_proposta": 2,
+    "ingredienti_proposti": [
+      {
+        "nome": "pasta corta",
+        "quantita": 160,
+        "unita": "g"
+      },
+      {
+        "nome": "ricotta",
+        "quantita": 100,
+        "unita": "g"
+      },
+      {
+        "nome": "pomodori secchi sott’olio",
+        "quantita": 26.666667,
+        "unita": "g"
+      },
+      {
+        "nome": "mandorle pelate",
+        "quantita": 13.333333,
+        "unita": "g"
+      },
+      {
+        "nome": "olive denocciolate",
+        "quantita": 13.333333,
+        "unita": "g"
+      },
+      {
+        "nome": "capperi sott’aceto",
+        "quantita": 4.666667,
+        "unita": "g"
+      },
+      {
+        "nome": "aglio",
+        "quantita": 0.333333,
+        "unita": "spicchio"
+      },
+      {
+        "nome": "basilico fresco",
+        "quantita": 1.333333,
+        "unita": "foglia"
+      },
+      {
+        "nome": "olio extravergine di oliva",
+        "quantita": 20,
+        "unita": "g"
+      },
+      {
+        "nome": "origano",
+        "quantita": 0.666667,
+        "unita": "pizzico"
+      },
+      {
+        "nome": "sale per acqua",
+        "quantita": null,
+        "unita": "qb"
+      }
+    ],
+    "procedimento_riformulato": [
+      "Lessa la pasta e conserva acqua di cottura.",
+      "Frulla mandorle, capperi, olive e basilico; aggiungi pomodori secchi, origano, olio e l’aglio previsto tra gli ingredienti.",
+      "Mescola il pesto con la ricotta e poca acqua calda in una padella.",
+      "Unisci la pasta, amalgama e servi con basilico."
+    ],
+    "tempi": {
+      "prep_fonte": 5,
+      "cottura_fonte": 12,
+      "somma_fonte": 17
+    },
+    "note": "TikTok originale non recuperato. Nuova fonte con tutte le quantità per tre e metodo; la ricetta è affine ma contiene olive e capperi. Non presentarla come ricetta della creator originale.",
+    "note_fonte": "La fonte elenca l’aglio ma non lo colloca esplicitamente nel metodo. Inserimento nel pesto: scelta editoriale dichiarata.",
+    "status": "PROPOSTA_DOCUMENTATA_DA_INTEGRARE_E_TESTARE",
+    "import_automatico": false,
+    "app_requirements": [
+      "riconciliare gruppi/flag ingredienti e unità con schema reale",
+      "ricontrollare allergeni, sostituzioni, note sicurezza e tempi timer",
+      "ricostruire costo e velocità secondo pipeline esistente",
+      "testare preservazione delle identità e differenze di titolo/formato"
+    ]
+  },
+  {
+    "id_catalogo": "46",
+    "titolo_proposto": "Rigatoni alla zozzona con guanciale, pomodoro e tuorlo",
+    "fonte": "https://blog.giallozafferano.it/atavolacontea/ricetta-pasta-zozzona/",
+    "tipo_fonte": "sostituzione_documentata",
+    "porzioni_fonte": 4,
+    "porzioni_proposta": 2,
+    "ingredienti_proposti": [
+      {
+        "nome": "rigatoni",
+        "quantita": 175,
+        "unita": "g"
+      },
+      {
+        "nome": "cipolla dorata piccola",
+        "quantita": 0.5,
+        "unita": "pz"
+      },
+      {
+        "nome": "salsiccia",
+        "quantita": 125,
+        "unita": "g"
+      },
+      {
+        "nome": "guanciale",
+        "quantita": 100,
+        "unita": "g"
+      },
+      {
+        "nome": "passata di pomodoro",
+        "quantita": 250,
+        "unita": "ml"
+      },
+      {
+        "nome": "pecorino romano",
+        "quantita": 40,
+        "unita": "g"
+      },
+      {
+        "nome": "tuorli pastorizzati",
+        "quantita": 2,
+        "unita": "pz"
+      },
+      {
+        "nome": "olio extravergine di oliva",
+        "quantita": null,
+        "unita": "qb"
+      },
+      {
+        "nome": "sale e pepe",
+        "quantita": null,
+        "unita": "qb"
+      }
+    ],
+    "procedimento_riformulato": [
+      "Trita la cipolla, riduci il guanciale a strisce e sgrana la salsiccia.",
+      "Rosola cipolla e guanciale, poi aggiungi la salsiccia e cuocila completamente.",
+      "Unisci la passata, fai restringere per circa 10–15 minuti.",
+      "Lessa i rigatoni, scolali al dente e amalgamali al sugo.",
+      "A fiamma spenta incorpora pecorino e tuorli pastorizzati mescolando energicamente. Servi subito."
+    ],
+    "tempi": {
+      "prep_fonte": 10,
+      "cottura_fonte": 20,
+      "somma_fonte": 30
+    },
+    "note": "Fonte originale Gambero Rosso non recuperata con dosi. Si sostituisce con A Tavola con Tea, quattro porzioni, 350 g rigatoni e 4 tuorli; riportare anche salsiccia e cipolla.",
+    "note_fonte": "Tuorli pastorizzati come scelta prudenziale PASTATA?!; non è una prescrizione della fonte.",
+    "status": "PROPOSTA_DOCUMENTATA_DA_INTEGRARE_E_TESTARE",
+    "import_automatico": false,
+    "app_requirements": [
+      "riconciliare gruppi/flag ingredienti e unità con schema reale",
+      "ricontrollare allergeni, sostituzioni, note sicurezza e tempi timer",
+      "ricostruire costo e velocità secondo pipeline esistente",
+      "testare preservazione delle identità e differenze di titolo/formato"
+    ]
+  },
+  {
+    "id_catalogo": "32",
+    "titolo_proposto": "Spaghetti al concentrato tostato, miele e feta",
+    "fonte": "https://www.budgetbytes.com/tangy-tomato-pasta/",
+    "tipo_fonte": "originale",
+    "porzioni_fonte": 4,
+    "porzioni_proposta": 2,
+    "ingredienti_proposti": [
+      {
+        "nome": "spaghetti sottili",
+        "quantita": 113.4,
+        "unita": "g"
+      },
+      {
+        "nome": "olio extravergine di oliva",
+        "quantita": 1.5,
+        "unita": "cucchiaio"
+      },
+      {
+        "nome": "aglio",
+        "quantita": 0.5,
+        "unita": "spicchio"
+      },
+      {
+        "nome": "basilico secco",
+        "quantita": 0.25,
+        "unita": "cucchiaino"
+      },
+      {
+        "nome": "origano secco",
+        "quantita": 0.25,
+        "unita": "cucchiaino"
+      },
+      {
+        "nome": "rosmarino secco",
+        "quantita": 0.125,
+        "unita": "cucchiaino"
+      },
+      {
+        "nome": "timo secco",
+        "quantita": 0.125,
+        "unita": "cucchiaino"
+      },
+      {
+        "nome": "peperoncino in fiocchi",
+        "quantita": null,
+        "unita": "qb"
+      },
+      {
+        "nome": "sale",
+        "quantita": 0.25,
+        "unita": "cucchiaino"
+      },
+      {
+        "nome": "pepe",
+        "quantita": null,
+        "unita": "qb"
+      },
+      {
+        "nome": "concentrato di pomodoro",
+        "quantita": 42.5,
+        "unita": "g"
+      },
+      {
+        "nome": "miele",
+        "quantita": 0.25,
+        "unita": "cucchiaino"
+      },
+      {
+        "nome": "feta",
+        "quantita": 42.5,
+        "unita": "g"
+      }
+    ],
+    "procedimento_riformulato": [
+      "Mentre l’acqua si scalda, profuma l’olio con aglio, erbe, peperoncino e pepe per circa un minuto.",
+      "Unisci il concentrato; cuoci a fuoco medio-basso qualche minuto per intensificarne colore e sapore. Spegni e incorpora il miele.",
+      "Lessa la pasta e amalgamala alla salsa; conserva acqua di cottura al bisogno.",
+      "Aggiungi gran parte della feta sbriciolata e usa il resto per guarnire."
+    ],
+    "tempi": {
+      "prep_fonte": 5,
+      "cottura_fonte": 15,
+      "totale_fonte": 20
+    },
+    "note": "Budget Bytes per quattro: 8 oz spaghetti, 3 oz concentrato e 3 oz feta, 3 cucchiai olio, mezzo cucchiaino miele. Le dosi 180/70/70 non sono il dimezzamento: la porzione fonte è piccola; eventuale aumento uniforme deve essere dichiarato.",
+    "note_fonte": "Conversione oz → g con 28,3495 g/oz.",
+    "status": "PROPOSTA_DOCUMENTATA_DA_INTEGRARE_E_TESTARE",
+    "import_automatico": false,
+    "app_requirements": [
+      "riconciliare gruppi/flag ingredienti e unità con schema reale",
+      "ricontrollare allergeni, sostituzioni, note sicurezza e tempi timer",
+      "ricostruire costo e velocità secondo pipeline esistente",
+      "testare preservazione delle identità e differenze di titolo/formato"
+    ]
+  },
+  {
+    "id_catalogo": "5",
+    "titolo_proposto": "Trofie al pesto di pistacchi, robiola e mortadella croccante",
+    "fonte": "https://www.cookist.it/pasta-con-mortadella-e-pistacchi/",
+    "tipo_fonte": "originale",
+    "porzioni_fonte": 4,
+    "porzioni_proposta": 2,
+    "ingredienti_proposti": [
+      {
+        "nome": "trofie",
+        "quantita": 160,
+        "unita": "g"
+      },
+      {
+        "nome": "mortadella",
+        "quantita": 50,
+        "unita": "g"
+      },
+      {
+        "nome": "robiola",
+        "quantita": 40,
+        "unita": "g"
+      },
+      {
+        "nome": "Parmigiano grattugiato per pesto",
+        "quantita": 35,
+        "unita": "g"
+      },
+      {
+        "nome": "pistacchi sgusciati",
+        "quantita": 30,
+        "unita": "g"
+      },
+      {
+        "nome": "acqua",
+        "quantita": 20,
+        "unita": "ml"
+      },
+      {
+        "nome": "basilico per pesto",
+        "quantita": 6,
+        "unita": "foglia"
+      },
+      {
+        "nome": "olio extravergine di oliva per pesto",
+        "quantita": 2,
+        "unita": "cucchiaio"
+      },
+      {
+        "nome": "aglio",
+        "quantita": 0.25,
+        "unita": "spicchio"
+      },
+      {
+        "nome": "parmigiano per servizio",
+        "quantita": null,
+        "unita": "qb"
+      },
+      {
+        "nome": "olio extravergine di oliva per padella",
+        "quantita": null,
+        "unita": "qb"
+      },
+      {
+        "nome": "basilico per servizio",
+        "quantita": null,
+        "unita": "qb"
+      },
+      {
+        "nome": "sale",
+        "quantita": null,
+        "unita": "qb"
+      },
+      {
+        "nome": "pepe",
+        "quantita": null,
+        "unita": "qb"
+      }
+    ],
+    "procedimento_riformulato": [
+      "Frulla pistacchi, basilico, Parmigiano, aglio, acqua e olio fino a ottenere il pesto; aggiusta il sale.",
+      "Riduci la mortadella a listarelle e falle rosolare in padella.",
+      "Lessa le trofie; uniscile al condimento con robiola e pesto, usando acqua di cottura per regolare la crema.",
+      "Completa con formaggio e basilico."
+    ],
+    "tempi": {
+      "prep_fonte": 20,
+      "cottura_fonte": 12,
+      "somma_fonte": 32
+    },
+    "note": "Cookist per 4: 320 g trofie, 100 g mortadella, 80 g robiola, pesto con 60 g pistacchi, 70 g Parmigiano, 40 ml acqua, 12 foglie basilico, 4 cucchiai olio e mezzo spicchio aglio. Catalogo non proporzionale; totale fonte 32 minuti.",
+    "note_fonte": null,
+    "status": "PROPOSTA_DOCUMENTATA_DA_INTEGRARE_E_TESTARE",
+    "import_automatico": false,
+    "app_requirements": [
+      "riconciliare gruppi/flag ingredienti e unità con schema reale",
+      "ricontrollare allergeni, sostituzioni, note sicurezza e tempi timer",
+      "ricostruire costo e velocità secondo pipeline esistente",
+      "testare preservazione delle identità e differenze di titolo/formato"
+    ]
+  },
+  {
+    "id_catalogo": "88",
+    "titolo_proposto": "Spaghetti alla salsa di noci ligure",
+    "fonte": "https://blog.giallozafferano.it/ilchiccodimais/pasta-con-salsa-di-noci-ricetta-ligure",
+    "tipo_fonte": "originale",
+    "porzioni_fonte": 4,
+    "porzioni_proposta": 2,
+    "ingredienti_proposti": [
+      {
+        "nome": "spaghetti",
+        "quantita": 180,
+        "unita": "g"
+      },
+      {
+        "nome": "gherigli di noci",
+        "quantita": 100,
+        "unita": "g"
+      },
+      {
+        "nome": "pinoli",
+        "quantita": 30,
+        "unita": "g"
+      },
+      {
+        "nome": "mollica di pane",
+        "quantita": 20,
+        "unita": "g"
+      },
+      {
+        "nome": "latte intero",
+        "quantita": 50,
+        "unita": "ml"
+      },
+      {
+        "nome": "Parmigiano Reggiano",
+        "quantita": 30,
+        "unita": "g"
+      },
+      {
+        "nome": "olio extravergine di oliva",
+        "quantita": 1,
+        "unita": "cucchiaio"
+      },
+      {
+        "nome": "aglio",
+        "quantita": 0.5,
+        "unita": "spicchio"
+      },
+      {
+        "nome": "maggiorana",
+        "quantita": 2.5,
+        "unita": "foglia"
+      },
+      {
+        "nome": "sale",
+        "quantita": null,
+        "unita": "qb"
+      },
+      {
+        "nome": "pepe",
+        "quantita": null,
+        "unita": "qb"
+      }
+    ],
+    "procedimento_riformulato": [
+      "Ammolla la mollica nel latte e strizzala.",
+      "Frulla noci, pinoli, pane, parmigiano, aglio, erbe, olio e condimento; aggiungi poco latte dell’ammollo fino alla consistenza desiderata.",
+      "Lessa la pasta al dente e condiscila fuori dal fuoco, usando acqua di cottura per rendere omogenea la salsa."
+    ],
+    "tempi": {
+      "prep_fonte": 5,
+      "cottura_fonte": 10,
+      "somma_fonte": 15
+    },
+    "note": "Fonte per quattro: 360 g pasta, 200 g noci, 60 g pinoli, 40 g pane, 100 ml latte, 60 g Parmigiano, 2 cucchiai olio, aglio e maggiorana. Le quantità del catalogo per due non seguono il rapporto originale.",
+    "note_fonte": null,
+    "status": "PROPOSTA_DOCUMENTATA_DA_INTEGRARE_E_TESTARE",
+    "import_automatico": false,
+    "app_requirements": [
+      "riconciliare gruppi/flag ingredienti e unità con schema reale",
+      "ricontrollare allergeni, sostituzioni, note sicurezza e tempi timer",
+      "ricostruire costo e velocità secondo pipeline esistente",
+      "testare preservazione delle identità e differenze di titolo/formato"
+    ]
+  },
+  {
+    "id_catalogo": "62",
+    "titolo_proposto": "Noodles freddi al sesamo con olio di peperoncino",
+    "fonte": "https://omnivorescookbook.com/sesame-noodles",
+    "tipo_fonte": "originale",
+    "porzioni_fonte": 4,
+    "porzioni_proposta": 2,
+    "ingredienti_proposti": [
+      {
+        "nome": "noodles di grano secchi",
+        "quantita": 127.6,
+        "unita": "g"
+      },
+      {
+        "nome": "pasta di sesamo cinese",
+        "quantita": 2,
+        "unita": "cucchiaio"
+      },
+      {
+        "nome": "acqua tiepida",
+        "quantita": 1,
+        "unita": "cucchiaio"
+      },
+      {
+        "nome": "salsa di soia",
+        "quantita": 1,
+        "unita": "cucchiaio"
+      },
+      {
+        "nome": "aceto nero Chinkiang",
+        "quantita": 1,
+        "unita": "cucchiaio"
+      },
+      {
+        "nome": "sciroppo d’acero o zucchero",
+        "quantita": 0.5,
+        "unita": "cucchiaio"
+      },
+      {
+        "nome": "olio al peperoncino",
+        "quantita": 1,
+        "unita": "cucchiaino"
+      },
+      {
+        "nome": "olio di sesamo",
+        "quantita": 0.5,
+        "unita": "cucchiaino"
+      },
+      {
+        "nome": "zenzero",
+        "quantita": 0.5,
+        "unita": "cucchiaino"
+      },
+      {
+        "nome": "aglio",
+        "quantita": 1,
+        "unita": "spicchio"
+      },
+      {
+        "nome": "pepe di Sichuan",
+        "quantita": 0.0625,
+        "unita": "cucchiaino"
+      },
+      {
+        "nome": "cetriolo facoltativo",
+        "quantita": null,
+        "unita": "qb"
+      },
+      {
+        "nome": "semi di sesamo facoltativi",
+        "quantita": null,
+        "unita": "qb"
+      }
+    ],
+    "procedimento_riformulato": [
+      "Stemperare la pasta di sesamo con acqua tiepida aggiunta poco per volta.",
+      "Incorporare soia, aceto, dolcificante, olio piccante e di sesamo uno alla volta; aggiungere aglio, zenzero e pepe di Sichuan.",
+      "Cuocere i noodles secondo confezione, scolarli e raffreddarli sotto acqua corrente potabile.",
+      "Servire subito con la salsa, eventualmente aggiungendo cetriolo e sesamo."
+    ],
+    "tempi": {
+      "prep_fonte": 10,
+      "cottura_fonte": 10,
+      "totale_fonte": 20
+    },
+    "note": "Omnivore’s Cookbook per quattro: 9 oz noodles secchi, 1/4 tazza pasta sesamo, 2–4 cucchiai acqua, 2 cucchiai soia, 2 aceto, 1 sciroppo, 2 cucchiaini olio piccante, 1 cucchiaino olio sesamo. Il catalogo aumenta notevolmente soia, sesamo e peperoncino.",
+    "note_fonte": "Acqua fonte per due 1–2 cucchiai; iniziare da 1 e aggiustare. 9 oz diviso due = 127,57 g.",
+    "status": "PROPOSTA_DOCUMENTATA_DA_INTEGRARE_E_TESTARE",
+    "import_automatico": false,
+    "app_requirements": [
+      "riconciliare gruppi/flag ingredienti e unità con schema reale",
+      "ricontrollare allergeni, sostituzioni, note sicurezza e tempi timer",
+      "ricostruire costo e velocità secondo pipeline esistente",
+      "testare preservazione delle identità e differenze di titolo/formato"
+    ]
+  },
+  {
+    "id_catalogo": "M5-EXT-050",
+    "titolo_proposto": "Orzo con gamberi, feta e pomodoro stile saganaki",
+    "fonte": "https://www.bbcgoodfood.com/recipes/prawn-orzo-saganaki-style",
+    "tipo_fonte": "sostituzione_documentata",
+    "porzioni_fonte": 4,
+    "porzioni_proposta": 2,
+    "ingredienti_proposti": [
+      {
+        "nome": "orzo pasta",
+        "quantita": 150,
+        "unita": "g"
+      },
+      {
+        "nome": "olio extravergine di oliva",
+        "quantita": 1,
+        "unita": "cucchiaio"
+      },
+      {
+        "nome": "cipolla grande",
+        "quantita": 0.5,
+        "unita": "pz"
+      },
+      {
+        "nome": "aglio",
+        "quantita": 2.5,
+        "unita": "spicchio"
+      },
+      {
+        "nome": "peperoncino in fiocchi facoltativo",
+        "quantita": 0.5,
+        "unita": "cucchiaino"
+      },
+      {
+        "nome": "origano secco",
+        "quantita": 1,
+        "unita": "cucchiaino"
+      },
+      {
+        "nome": "concentrato di pomodoro",
+        "quantita": 1,
+        "unita": "cucchiaio"
+      },
+      {
+        "nome": "vino bianco",
+        "quantita": 100,
+        "unita": "ml"
+      },
+      {
+        "nome": "pomodorini in scatola",
+        "quantita": 400,
+        "unita": "g"
+      },
+      {
+        "nome": "brodo di pollo caldo",
+        "quantita": 250,
+        "unita": "ml"
+      },
+      {
+        "nome": "gamberoni crudi sgusciati",
+        "quantita": 175,
+        "unita": "g"
+      },
+      {
+        "nome": "prezzemolo",
+        "quantita": null,
+        "unita": "qb"
+      },
+      {
+        "nome": "feta",
+        "quantita": 25,
+        "unita": "g"
+      },
+      {
+        "nome": "limone a spicchi",
+        "quantita": 0.25,
+        "unita": "pz"
+      },
+      {
+        "nome": "sale e pepe",
+        "quantita": null,
+        "unita": "qb"
+      },
+      {
+        "nome": "ciabatta tostata opzionale",
+        "quantita": 45,
+        "unita": "g"
+      }
+    ],
+    "procedimento_riformulato": [
+      "Ammorbidisci la cipolla nell’olio, poi aggiungi aglio, origano, peperoncino e concentrato.",
+      "Versa il vino e fallo ridurre di circa metà.",
+      "Incorpora pomodorini, orzo e brodo caldo; fai sobbollire mescolando finché la pasta è quasi tenera.",
+      "Aggiungi i gamberi e portali a completa cottura; termina con feta, prezzemolo e limone."
+    ],
+    "tempi": {
+      "prep_fonte": 5,
+      "cottura_fonte": 20,
+      "somma_fonte": 25
+    },
+    "note": "Olive Tomato non prevede pasta. La sostituzione con Good Food di Ailsa Burt documenta invece orzo e gamberi stile saganaki, con quantità e procedura complete per quattro; stessa idea culinaria ma nuova fonte.",
+    "note_fonte": "La fonte prevede ciabatta di accompagnamento, qui indicata separatamente; quantità e metodo di pasta documentati.",
+    "status": "PROPOSTA_DOCUMENTATA_DA_INTEGRARE_E_TESTARE",
+    "import_automatico": false,
+    "app_requirements": [
+      "riconciliare gruppi/flag ingredienti e unità con schema reale",
+      "ricontrollare allergeni, sostituzioni, note sicurezza e tempi timer",
+      "ricostruire costo e velocità secondo pipeline esistente",
+      "testare preservazione delle identità e differenze di titolo/formato"
+    ]
+  }
+]

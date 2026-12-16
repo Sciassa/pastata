@@ -1,0 +1,176 @@
+{
+ "candidate_id": "M5-EXT-078",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://blog.giallozafferano.it/gioiatraifornelli/ricetta-spaghetti-cremosi-ricetta-veloce-con-cannellini-e-pomodori-secchi/",
+ "source_servings": 3,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 3 (240 g di spaghettoni, 200 g di cannellini, 8 pomodori secchi, una manciata di mandorle; il resto q.b.)",
+  "tempi": "fonte 2/10 senza bollore: realistico 24",
+  "passaggi": "crema frullata a crudo, mollica tostata, mantecatura con acqua di cottura",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine, frutta a guscio"
+ },
+ "findings": [
+  "Dosi per 2 sostituite con quelle della fonte per 3.",
+  "Mandorle 'una manciata'; aglio liofilizzato, olio, mollica q.b. come nella fonte.",
+  "Limone (scorza), prezzemolo e timo compaiono solo nel procedimento, senza dose: q.b.",
+  "Aggiunte granella di pistacchi e sale della fonte."
+ ],
+ "decision": "publish",
+ "patch": {
+  "ingredients": [
+   {
+    "name": "spaghettoni",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 240,
+    "unit": "g"
+   },
+   {
+    "name": "fagioli cannellini già cotti",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "name": "pomodori secchi sott'olio",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 8,
+    "unit": "pz"
+   },
+   {
+    "name": "mandorle pelate",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 1,
+    "unit": "manciata"
+   },
+   {
+    "name": "limone",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": null,
+    "unit": "qb",
+    "note": "solo la scorza grattugiata; citato nel procedimento senza dose"
+   },
+   {
+    "name": "aglio liofilizzato",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "mollica di pane",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "prezzemolo",
+    "group": "guarnizione",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": null,
+    "unit": "qb",
+    "note": "citato nel procedimento senza dose"
+   },
+   {
+    "name": "timo",
+    "group": "guarnizione",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": null,
+    "unit": "qb",
+    "note": "citato nel procedimento senza dose"
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "granella di pistacchi",
+    "qty": null,
+    "unit": "qb",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   }
+  ],
+  "servings": 3,
+  "steps": [
+   {
+    "text": "Metti a bollire l'acqua salata. Frulla i cannellini con i pomodori secchi, le mandorle, la scorza grattugiata del limone, l'aglio liofilizzato, un filo d'olio e un pizzico di sale fino a una crema liscia.",
+    "minutes": 8,
+    "timer_min": null,
+    "technique": "blend"
+   },
+   {
+    "text": "Tosta la mollica di pane in una padellina con un filo d'olio, finché è dorata e croccante.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "toast"
+   },
+   {
+    "text": "Cuoci gli spaghettoni al dente, tenendo da parte un po' d'acqua di cottura.",
+    "minutes": 12,
+    "timer_min": 12,
+    "technique": "boil"
+   },
+   {
+    "text": "Trasferiscili in una padella capiente con la crema, aggiungi un mestolo d'acqua di cottura e manteca bene.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "Impiatta e completa con prezzemolo e timo tritati, la mollica croccante e la granella di pistacchi.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "prep_min": 5,
+  "cook_min": 19,
+  "total_min": 24,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://blog.giallozafferano.it/gioiatraifornelli/ricetta-spaghetti-cremosi-ricetta-veloce-con-cannellini-e-pomodori-secchi/"
+ }
+}

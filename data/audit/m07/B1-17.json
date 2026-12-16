@@ -1,0 +1,158 @@
+{
+ "candidate_id": "B1-17",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://lacucinaimperfetta.com/pasta-con-i-carciofi",
+ "source_servings": 2,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 2 (160 g di spaghetti, 600 g di carciofi, 3 cucchiai d'olio)",
+  "tempi": "fonte 20/20/40: pulizia dei carciofi inclusa",
+  "passaggi": "metodo della fonte: carciofi a fettine, gambi lessati e frullati, menta sui carciofi",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine"
+ },
+ "findings": [
+  "Limone senza dose nella fonte (solo per l'acqua acidulata): q.b.",
+  "Carciofi a fettine come nella fonte; menta sui carciofi a fine cottura, non nel frullato.",
+  "Tolta la dose assoluta (mezzo limone, una tazza) dai passaggi.",
+  "Totale 35 → 40 min come la fonte."
+ ],
+ "decision": "publish",
+ "patch": {
+  "ingredients": [
+   {
+    "name": "spaghetti",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 160,
+    "unit": "g"
+   },
+   {
+    "name": "carciofi medi",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 600,
+    "unit": "g"
+   },
+   {
+    "name": "scalogno",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false,
+    "qty": 1,
+    "unit": "pz"
+   },
+   {
+    "name": "menta fresca",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "limone",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false,
+    "note": "il succo, per l'acqua acidulata",
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": 3,
+    "unit": "cucchiaio"
+   },
+   {
+    "name": "sale",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "pepe nero",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb"
+   }
+  ],
+  "servings": 2,
+  "steps": [
+   {
+    "text": "Metti sul fuoco l'acqua per la pasta e salala quando bolle; in un pentolino porta a bollore altra acqua salata per i gambi.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "Intanto prepara una ciotola d'acqua con il succo del limone. Pulisci i carciofi togliendo foglie esterne dure, punte ed eventuale barba e tagliali a fettine; pela i gambi eliminando la parte esterna. Tieni tutto nell'acqua acidulata.",
+    "minutes": 15,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "Taglia i gambi a rondelle e lessali nel pentolino per circa 10 minuti, finché sono teneri.",
+    "minutes": 10,
+    "timer_min": 10,
+    "technique": "simmer"
+   },
+   {
+    "text": "Nel frattempo affetta sottilmente lo scalogno, fallo dorare nell'olio, aggiungi le fettine di carciofo sgocciolate, sala e portale a cottura in 10-12 minuti, con un mestolino d'acqua calda se serve; alla fine profumale con qualche foglia di menta.",
+    "minutes": 12,
+    "timer_min": 12,
+    "technique": "simmer"
+   },
+   {
+    "text": "Frulla i gambi con un po' della loro acqua fino a una crema liscia, uniscila ai carciofi e regola di sale e pepe.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "blend"
+   },
+   {
+    "text": "Quando i carciofi sono quasi pronti cuoci gli spaghetti al dente, tenendo da parte un po' d'acqua di cottura.",
+    "minutes": 10,
+    "timer_min": 10,
+    "technique": "boil"
+   },
+   {
+    "text": "Scola la pasta nel condimento e amalgama per un minuto con un pochino d'acqua di cottura, allungando se la crema è troppo densa.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "Completa con pepe e menta fresca spezzettata.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "prep_min": 20,
+  "cook_min": 20,
+  "total_min": 40,
+  "active_min": 25,
+  "source_total_min": 40,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://lacucinaimperfetta.com/pasta-con-i-carciofi"
+ }
+}

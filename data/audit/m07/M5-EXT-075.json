@@ -1,0 +1,16 @@
+{
+ "candidate_id": "M5-EXT-075",
+ "status": "needs_review",
+ "reviewed_at": "2026-12-16",
+ "source_read": "none",
+ "source_url": "https://www.agrodolce.it/ricette/pasta-con-tofu-affumicato",
+ "source_servings": null,
+ "checks": {},
+ "findings": [
+  "Rilettura M08: HTTP 403, non aggirata.",
+  "Ricerca di alternative: solo piatti diversi (zuppa di noodles al tofu affumicato Cookidoo, tofu saltato con anacardi Dissapore)."
+ ],
+ "decision": "reserve",
+ "reason": "Riserva: la fonte (Agrodolce) risponde 403 anche con la rete attiva e non c'è una ricetta alternativa con noodles, tofu affumicato, carote e anacardi insieme.",
+ "patch": {}
+}

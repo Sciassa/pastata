@@ -1,0 +1,19 @@
+{
+ "candidate_id": "M4-EXT-043",
+ "status": "needs_review",
+ "reviewed_at": "2026-12-16",
+ "source_read": "none",
+ "source_url": "https://www.sicilianicreativiincucina.it/pasta-tonno-cipolla/",
+ "source_servings": null,
+ "checks": {
+  "quantità": "non verificabili",
+  "tempi": "non verificabili"
+ },
+ "findings": [
+  "M08: fonte riletta due volte, sempre 502.",
+  "Cercate alternative dello stesso piatto: si trovano paste con tonno in scatola e cipolla o la tunnina agrodolce (senza pasta), non la combinazione della scheda con tonno fresco, menta e pistacchi."
+ ],
+ "decision": "reserve",
+ "reason": "fonte (sicilianicreativiincucina.it) ancora in errore 502 in M08 e nessuna fonte alternativa con tonno fresco, cipolla agrodolce e menta: dosi e metodo non verificabili",
+ "patch": {}
+}

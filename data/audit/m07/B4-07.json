@@ -1,0 +1,219 @@
+{
+ "candidate_id": "B4-07",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://okonomikitchen.com/creamy-miso-mushroom-pasta",
+ "source_servings": 2,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 2 (168 g di pasta, brodo 500-750 ml)",
+  "tempi": "fonte 5/20/25; somma dei passaggi 27",
+  "passaggi": "metodo one-pot della fonte: la pasta cuoce nel brodo, miso e tahina a fuoco spento",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine, soia, sesamo"
+ },
+ "findings": [
+  "La scheda era ricostruita senza fonte: penne (non spaghetti spezzati) e brodo vegetale invece di acqua e bevanda di soia, come nella fonte.",
+  "Aggiunti pasta di sesamo 3,5 cucchiai, pepe sansho e semi di sesamo; lievito 1 cucchiaio colmo; aceto di riso 1,5 cucchiai.",
+  "Tolti olio, bevanda di soia, acqua e cipollotto non presenti nella fonte.",
+  "Miso, tahina e aceto aggiunti a fuoco spento come nella fonte."
+ ],
+ "decision": "publish",
+ "patch": {
+  "title_it": "Penne cremose vegane al miso e funghi, in una pentola",
+  "description_it": "Porro e funghi rosolati, poi la pasta cuoce nel brodo nella stessa padella; a fuoco spento miso, pasta di sesamo e aceto di riso la rendono cremosa e umami.",
+  "pasta_shape": "penne",
+  "pasta_alternatives": [
+   "farfalle",
+   "fusilli"
+  ],
+  "substitutions": [
+   "Porro giapponese → 2-3 cipollotti",
+   "Pasta di sesamo cinese → tahina",
+   "Pepe sansho → pepe nero",
+   "Salsa di soia → un pizzico di sale"
+  ],
+  "complexity_rating": 2,
+  "complexity_why": "Una sola pentola: rosolatura e cottura della pasta nel brodo, salsa a fuoco spento.",
+  "ingredients": [
+   {
+    "name": "penne",
+    "qty": 168,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "note": "o farfalle",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "porro giapponese",
+    "qty": 1,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": true,
+    "note": "affettato, parte bianca e verde separate; o 2-3 cipollotti",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "aglio",
+    "qty": 1,
+    "qty_max": 2,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "pantry": true,
+    "optional": true,
+    "note": "tritato",
+    "essential": false
+   },
+   {
+    "name": "funghi coltivati (shimeji, shiitake, pleurotus)",
+    "qty": 224,
+    "qty_max": 280,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "brodo vegetale",
+    "qty": 500,
+    "qty_max": 750,
+    "unit": "ml",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "lievito alimentare in scaglie",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "note": "colmo, circa 10 g",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "pasta di sesamo (o tahina)",
+    "qty": 3.5,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "aceto di riso",
+    "qty": 1.5,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "miso",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "salsa di soia",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "optional": true,
+    "note": "o un pizzico di sale",
+    "essential": false,
+    "pantry": false
+   },
+   {
+    "name": "pepe sansho",
+    "qty": 0.25,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "optional": true,
+    "note": "o pepe nero",
+    "essential": false,
+    "pantry": false
+   },
+   {
+    "name": "pepe nero",
+    "qty": null,
+    "unit": "qb",
+    "group": "guarnizione",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "semi di sesamo",
+    "qty": null,
+    "unit": "qb",
+    "group": "guarnizione",
+    "optional": true,
+    "essential": false,
+    "pantry": false
+   }
+  ],
+  "servings": 2,
+  "steps": [
+   {
+    "text": "Affetta il porro tenendo separate la parte bianca e quella verde, trita l'aglio e pulisci i funghi.",
+    "minutes": 5,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "In una padella larga a fuoco medio-alto cuoci la parte bianca del porro con l'aglio finché prende un leggero colore.",
+    "minutes": 4,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Aggiungi i funghi e cuocili circa 3 minuti, finché iniziano a rilasciare acqua e a ridursi.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Unisci le penne, due terzi del brodo e il lievito alimentare e porta a bollore.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "simmer"
+   },
+   {
+    "text": "Cuoci le penne scoperte a fuoco medio-basso per 10-12 minuti, finché sono al dente, aggiungendo il brodo rimasto poco alla volta se serve.",
+    "minutes": 11,
+    "timer_min": 11,
+    "technique": "simmer"
+   },
+   {
+    "text": "Spegni e incorpora la parte verde del porro, l'aceto di riso, la pasta di sesamo, il miso, la salsa di soia e il pepe sansho; assaggia e regola.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "mix"
+   },
+   {
+    "text": "Servi con pepe nero macinato e semi di sesamo.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "prep_min": 5,
+  "cook_min": 22,
+  "total_min": 27,
+  "source_total_min": 25,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://okonomikitchen.com/creamy-miso-mushroom-pasta"
+ }
+}

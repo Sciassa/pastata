@@ -1,0 +1,22 @@
+{
+ "candidate_id": "B1-24",
+ "status": "needs_review",
+ "reviewed_at": "2026-12-16",
+ "source_read": "page",
+ "source_url": "https://ricettasprint.it/con-solo-2-euro-fai-gli-spaghetti-allassassina-pronti-in-appena-10-minuti",
+ "source_servings": null,
+ "checks": {
+  "fonte": "letta, ma descrive un'altra preparazione (spaghetti lessati, conditi e gratinati al grill)"
+ },
+ "findings": [
+  "La fonte collegata non corrisponde alla ricetta: 450 g di spaghetti lessati, sugo cotto 15 minuti, teglia sotto il grill.",
+  "Nessuna fonte leggibile del metodo in padella: resta fuori catalogo."
+ ],
+ "decision": "archive",
+ "reason": "la pagina letta (ricettasprint.it) è una variante al forno con pasta lessata, non il metodo in padella di ferro della scheda: dosi e metodo non verificabili",
+ "patch": {
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://ricettasprint.it/con-solo-2-euro-fai-gli-spaghetti-allassassina-pronti-in-appena-10-minuti"
+ }
+}

@@ -1,0 +1,172 @@
+{
+ "candidate_id": "M5-EXT-012",
+ "status": "needs_review",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://www.despar.it/it/casa-di-vita-ricetta/1332/pasta-mista-risottata-vellutata-cannellini-seppia-pomodoro-secco-polvere-rosmarino",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "dalla fonte per 4: 300 g pasta integrale, 1 scalogno, 150 g cannellini, 2 rametti di rosmarino fresco e 1 cucchiaio di secco, 2 seppie, 6 pomodori secchi, 1 cucchiaio di aceto di mele",
+  "tempi": "non dichiarati: stima con cannellini già lessati",
+  "passaggi": "metodo della fonte: vellutata setacciata, pasta risottata con i tentacoli, cubetti di seppia alla fine, battuto di pomodori e rosmarino in polvere",
+  "sicurezza": "seppia cotta",
+  "allergeni": "glutine, molluschi"
+ },
+ "findings": [
+  "Dosi precedenti (320 g cannellini, aceto di vino, olio d'oliva) sostituite con quelle della fonte: 150 g cannellini, aceto di mele, olio di vinacciolo.",
+  "Aggiunti rosmarino secco in polvere e prezzemolo della fonte.",
+  "Seppia: corpi a cubetti aggiunti alla fine e tentacoli rosolati con la pasta, come nella fonte.",
+  "Stato dei cannellini e tempi non dichiarati: stima."
+ ],
+ "decision": "reserve",
+ "reason": "La fonte (Despar Casa di Vita) non dice se i cannellini sono secchi o già lessati né quanto cuociono («cuocili»): tempo di una cottura attiva non ricavabile, C3 non applicabile.",
+ "patch": {
+  "ingredients": [
+   {
+    "name": "pasta mista integrale",
+    "qty": 300,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "cannellini lessati",
+    "qty": 150,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "note": "la fonte non precisa se secchi o già cotti",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "seppie medie",
+    "qty": 2,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "pomodori secchi sott'olio",
+    "qty": 6,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "scalogno",
+    "qty": 1,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "rosmarino fresco",
+    "qty": 2,
+    "unit": "rametto",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "rosmarino secco",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "aceto di mele",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "olio di semi di vinacciolo",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "prezzemolo",
+    "qty": null,
+    "unit": "qb",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Trita lo scalogno e fallo appassire a fuoco dolce in una casseruola con un filo d'olio; aggiungi un rametto di rosmarino legato con lo spago e i cannellini, copri con acqua poco salata e cuoci.",
+    "minutes": 20,
+    "timer_min": null,
+    "technique": "simmer"
+   },
+   {
+    "text": "Togli il rosmarino, tieni da parte un mestolo di fagioli interi e frulla il resto; passa la crema al setaccio per togliere le bucce.",
+    "minutes": 5,
+    "timer_min": null,
+    "technique": "blend"
+   },
+   {
+    "text": "Pulisci le seppie separando i corpi dai tentacoli: taglia i corpi a cubetti di 5 mm e trita finemente i tentacoli. Trita a coltello i pomodori secchi e condiscili con olio e prezzemolo; polverizza il rosmarino secco.",
+    "minutes": 15,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "In una casseruola rosola i tentacoli con l'olio, sfuma con l'aceto e aggiungi la pasta; cuocila come un risotto, versando acqua calda poco alla volta e mescolando.",
+    "minutes": 12,
+    "timer_min": 12,
+    "technique": "simmer"
+   },
+   {
+    "text": "A cottura quasi ultimata aggiungi la crema di cannellini, i fagioli interi e la seppia a cubetti e finisci la cottura.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "Servi nei piatti fondi con il battuto di pomodori secchi qua e là e una spolverata di rosmarino in polvere.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "prep_min": 20,
+  "cook_min": 40,
+  "total_min": 60,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://www.despar.it/it/casa-di-vita-ricetta/1332/pasta-mista-risottata-vellutata-cannellini-seppia-pomodoro-secco-polvere-rosmarino"
+ }
+}

@@ -1,0 +1,142 @@
+{
+ "candidate_id": "B5-24",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "page",
+ "source_url": "https://senzalinea.it/giornale/calamarata-ricetta-classica-napoletana",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "trascritte dalla pagina per 4 (300 g di calamarata, 500 g di calamari, 600 g di pomodorini, 50 ml d'olio)",
+  "tempi": "fonte senza tempi; pomodorini 10 + calamari 10 + asciugatura, pasta in parallelo: 40",
+  "passaggi": "metodo della fonte: pomodorini coperti 10 minuti, calamari stufati coperti 10 minuti, pasta mantecata nel sugo",
+  "sicurezza": "calamari freschissimi o decongelati in frigorifero",
+  "allergeni": "glutine, molluschi"
+ },
+ "findings": [
+  "Dosi scalate a 2 sostituite con quelle della fonte per 4 (aglio 1 spicchio, olio 50 ml).",
+  "Metodo della fonte: i calamari cuociono 10 minuti coperti nel sugo di pomodorini (non scottati 2 minuti e tolti).",
+  "Tempo 30 → 40 min."
+ ],
+ "decision": "publish",
+ "patch": {
+  "mistakes": [
+   "Calamari tagliati troppo sottili: in 10 minuti di cottura si restringono, falli larghi come la pasta",
+   "Sugo troppo liquido: scopri la padella e fallo asciugare prima di unire la pasta"
+  ],
+  "description_it": "Anelli di pasta e anelli di calamaro nella stessa padella: pomodorini stufati con aglio e peperoncino, calamari cotti nel sugo, prezzemolo a crudo. Un piatto di mare napoletano.",
+  "ingredients": [
+   {
+    "name": "calamarata",
+    "qty": 300,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "calamari",
+    "qty": 500,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "note": "puliti, ad anelli larghi come la pasta, tentacoli a pezzetti",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "pomodorini del Piennolo o Piccadilly",
+    "qty": 600,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "aglio",
+    "qty": 1,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "peperoncino",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "qty": 50,
+    "unit": "ml",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "prezzemolo tritato",
+    "qty": null,
+    "unit": "qb",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Pulisci i calamari (o falli pulire dal pescivendolo), tagliali ad anelli larghi come la pasta e i tentacoli a pezzetti. Lava i pomodorini e togli i semi.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "In una padella capiente soffriggi nell'olio lo spicchio d'aglio intero con il peperoncino; aggiungi i pomodorini, copri e cuoci una decina di minuti a fuoco moderato. Intanto metti sul fuoco l'acqua salata per la pasta.",
+    "minutes": 12,
+    "timer_min": 10,
+    "technique": "simmer"
+   },
+   {
+    "text": "Quando i pomodorini sono morbidi aggiungi i calamari, sala e cuoci coperto circa 10 minuti; poi scopri e fai asciugare un po' il sugo.",
+    "minutes": 12,
+    "timer_min": 10,
+    "technique": "simmer"
+   },
+   {
+    "text": "Cuoci la calamarata al dente; versa un goccio d'acqua di cottura nel sugo.",
+    "minutes": 12,
+    "timer_min": 12,
+    "technique": "boil"
+   },
+   {
+    "text": "Scola la pasta nella padella con i calamari, aggiungi il prezzemolo e mescola; spegni, togli l'aglio e servi ben caldo.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "prep_min": 10,
+  "cook_min": 30,
+  "total_min": 40,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://senzalinea.it/giornale/calamarata-ricetta-classica-napoletana"
+ }
+}

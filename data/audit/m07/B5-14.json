@@ -1,0 +1,147 @@
+{
+ "candidate_id": "B5-14",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://blog.giallozafferano.it/spuntidibonta/ricetta-pasta-con-sgombro-in-scatola",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 4 (200 g di fusilli, 250 g di pomodorini, 85 g di sgombro sgocciolato, 20 olive)",
+  "tempi": "fonte 30/10 senza totale; acqua 10 + pasta 11 con il sugo in parallelo: 25",
+  "passaggi": "metodo della fonte: aglio dorato e tolto, pomodorini a faccia in giù poi schiacciati, sgombro e olive, sugo allungato con acqua di cottura",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine, pesce"
+ },
+ "findings": [
+  "Dosi già quelle della fonte per 4.",
+  "Peperoncino non presente nella fonte: tolto; prezzemolo non facoltativo.",
+  "Lo sgombro va con i pomodorini prima della pasta e il sugo sobbolle allungato con acqua di cottura, come nella fonte."
+ ],
+ "decision": "publish",
+ "patch": {
+  "mistakes": [
+   "Olio caldo quando metti i pomodorini: schizza, abbassa o spegni la fiamma",
+   "Salare troppo: sgombro e olive sono già sapidi"
+  ],
+  "ingredients": [
+   {
+    "name": "fusilli",
+    "qty": 200,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "pomodorini",
+    "qty": 250,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "aglio",
+    "qty": 1,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "olive taggiasche",
+    "qty": 20,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sgombro in scatola",
+    "qty": 85,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "note": "peso sgocciolato (125 g lordi)",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "prezzemolo",
+    "qty": null,
+    "unit": "qb",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Metti a bollire abbondante acqua salata. Intanto taglia a metà per il lungo pomodorini e olive.",
+    "minutes": 5,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "Schiaccia lo spicchio d'aglio e fallo dorare in padella con un filo d'olio, girandolo; poi toglilo.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Abbassa al minimo (o spegni, perché l'olio non schizzi) e adagia i pomodorini con la polpa verso il fondo; sala e cuocili a fuoco medio-basso finché sono morbidi, poi schiacciali col cucchiaio perché rilascino il succo.",
+    "minutes": 7,
+    "timer_min": null,
+    "technique": "simmer"
+   },
+   {
+    "text": "Aggiungi lo sgombro sgocciolato e mescola, poi le olive.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "mix"
+   },
+   {
+    "text": "Quando l'acqua bolle cuoci i fusilli per il tempo indicato sulla confezione; intanto allunga il sugo con un po' d'acqua di cottura alla volta e lascialo sobbollire, e trita il prezzemolo.",
+    "minutes": 11,
+    "timer_min": 11,
+    "technique": "boil"
+   },
+   {
+    "text": "Scola i fusilli al dente nella padella, aggiungi il prezzemolo, mescola e servi.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "prep_min": 5,
+  "cook_min": 20,
+  "total_min": 25,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://blog.giallozafferano.it/spuntidibonta/ricetta-pasta-con-sgombro-in-scatola"
+ }
+}

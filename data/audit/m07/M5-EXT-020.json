@@ -1,0 +1,20 @@
+{
+ "candidate_id": "M5-EXT-020",
+ "status": "needs_review",
+ "reviewed_at": "2026-12-16",
+ "source_read": "none",
+ "source_url": "https://www.lamolisana.it/ricette/quadrotto-cozze-nduja/",
+ "source_servings": null,
+ "checks": {
+  "quantità": "non verificabili",
+  "tempi": "non verificabili"
+ },
+ "findings": [
+  "M08: fonte riletta, 403.",
+  "Alternative cercate: impepata di cozze e 'nduja (senza pasta), paste con 'nduja e pomodoro senza cozze; la versione di America's Test Kitchen con cozze e 'nduja è riservata agli abbonati.",
+  "Cozze: se verificata servirà la nota di sicurezza sui molluschi."
+ ],
+ "decision": "reserve",
+ "reason": "fonte (lamolisana.it) ancora 403 in M08 e nessuna fonte alternativa leggibile di pasta con cozze e 'nduja: dosi e metodo non verificabili",
+ "patch": {}
+}

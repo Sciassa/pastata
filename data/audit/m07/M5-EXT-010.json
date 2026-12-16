@@ -1,0 +1,159 @@
+{
+ "candidate_id": "M5-EXT-010",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "page",
+ "source_url": "https://www.gorgonzola.com/ricette/linguine-con-salsa-al-gorgonzola-dop-e-crema-di-broccoli/",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "dalla fonte per 4: 150 g gorgonzola, 320 g linguine, 350 g broccoli cotti, 100 ml panna, 1 limone, 20 g mandorle a lamelle",
+  "tempi": "fonte 15 min con i broccoli già cotti; con l'acqua 25",
+  "passaggi": "metodo della fonte: salsa di gorgonzola a parte, crema di broccoli frullata con acqua di cottura, salsa e mandorle al servizio",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine, latte, frutta a guscio"
+ },
+ "findings": [
+  "Pagina senza JSON-LD: ingredienti trascritti (4 persone).",
+  "Dosi per 2 precedenti (190/250/75 g, 50 ml) sostituite con quelle della fonte.",
+  "Broccoli già cotti il giorno prima come nella fonte (prima lessati al momento); aggiunti basilico, olio, sale e pepe della fonte.",
+  "Il gorgonzola si scioglie nella panna e si serve sopra la pasta condita con la crema di broccoli.",
+  "Totale 29 → 25 min: nella fonte i broccoli sono già cotti."
+ ],
+ "decision": "publish",
+ "patch": {
+  "ingredients": [
+   {
+    "name": "linguine",
+    "qty": 320,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "broccoli già cotti",
+    "qty": 350,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "note": "cotti il giorno prima",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "gorgonzola DOP",
+    "qty": 150,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "panna fresca",
+    "qty": 100,
+    "unit": "ml",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "limone non trattato",
+    "qty": 1,
+    "unit": "pz",
+    "group": "guarnizione",
+    "note": "solo la scorza",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "mandorle a lamelle",
+    "qty": 20,
+    "unit": "g",
+    "group": "guarnizione",
+    "note": "tostate",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "basilico",
+    "qty": null,
+    "unit": "qb",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pepe",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Metti a bollire l'acqua salata per la pasta. In un pentolino scalda la panna, unisci il gorgonzola e fallo sciogliere a fuoco basso; aggiungi il pepe e tieni da parte.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "Cuoci le linguine. Intanto tosta le mandorle in una padella asciutta.",
+    "minutes": 10,
+    "timer_min": 10,
+    "technique": "toast"
+   },
+   {
+    "text": "Frulla i broccoli con l'olio, il sale, il basilico, il pepe e un po' d'acqua di cottura; versa la crema in una padella e scaldala.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "blend"
+   },
+   {
+    "text": "Scola la pasta al dente e saltala nella crema di broccoli.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "Servi con la salsa al gorgonzola, le mandorle tostate e la scorza di limone grattugiata.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "prep_min": 5,
+  "cook_min": 15,
+  "total_min": 25,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://www.gorgonzola.com/ricette/linguine-con-salsa-al-gorgonzola-dop-e-crema-di-broccoli/"
+ }
+}

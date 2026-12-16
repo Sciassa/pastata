@@ -1,0 +1,110 @@
+{
+ "candidate_id": "M5-EXT-064",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "page",
+ "source_url": "https://www.ricettafacileconcinzia.it/pasta-con-zucchine-e-curry/",
+ "source_servings": 1,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 1 porzione (55 g di pasta all'uovo, 110 g di zucchine, mezzo cucchiaio d'olio, curry q.b.)",
+  "tempi": "fonte 5/15/20; con il bollore realistico 22",
+  "passaggi": "zucchine rosolate, curry sciolto in acqua, tagliatelle mantecate in padella",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine, uova"
+ },
+ "findings": [
+  "Fonte senza JSON-LD letta come pagina: dosi per 1 porzione ('dosi calcolate sulla ricetta base per 1 porzione').",
+  "Dosi per 2 dell'app (180 g di pasta, 300 g di zucchine, 1 cucchiaino di curry, 2 cucchiai d'olio) sostituite con quelle della fonte; curry q.b. come nella fonte.",
+  "Zucchine a cubetti, non a mezzaluna; tolta l'avvertenza sulle uova crude, non pertinente."
+ ],
+ "decision": "publish",
+ "patch": {
+  "food_safety": [],
+  "ingredients": [
+   {
+    "name": "tagliatelle all'uovo",
+    "qty": 55,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "zucchine",
+    "qty": 110,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "qty": 0.5,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "curry in polvere",
+    "qty": null,
+    "unit": "qb",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 1,
+  "steps": [
+   {
+    "text": "Metti a bollire l'acqua per la pasta; spunta, lava e taglia le zucchine a cubetti regolari.",
+    "minutes": 5,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "Scalda l'olio in una padella antiaderente e cuoci le zucchine a fuoco moderato circa 5 minuti, mescolando spesso; sala e lasciale rosolare bene.",
+    "minutes": 5,
+    "timer_min": 5,
+    "technique": "saute"
+   },
+   {
+    "text": "Sciogli il curry in poca acqua calda, versalo sulle zucchine e prosegui la cottura finché sono cotte e si è formato un sughetto cremoso.",
+    "minutes": 5,
+    "timer_min": null,
+    "technique": "simmer"
+   },
+   {
+    "text": "Sala l'acqua e cuoci le tagliatelle al dente.",
+    "minutes": 7,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "Scolale direttamente nella padella e mescola bene, aggiungendo se serve un po' d'acqua di cottura; servi ben calda.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "prep_min": 5,
+  "cook_min": 17,
+  "total_min": 22,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://www.ricettafacileconcinzia.it/pasta-con-zucchine-e-curry/"
+ }
+}

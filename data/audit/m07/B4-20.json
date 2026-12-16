@@ -1,0 +1,143 @@
+{
+ "candidate_id": "B4-20",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://kalofagas.ca/2022/06/14/spaghetti-with-brown-butter",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "trascritte dalla fonte (200 g di spaghetti); burro 2 cup → 454 g (C1, King Arthur); tazze di erbe e formaggi in cucchiai (1 cup = 16 cucchiai, cambio d'unità esatto)",
+  "porzioni": "la fonte dichiara 4-6 porzioni: tenuto il valore minimo, 4",
+  "tempi": "fonte 30/40/70 sovrastimata: burro 8, acqua 10, pasta 9, mantecatura; totale 30",
+  "passaggi": "metodo della fonte: burro nocciola fatto prima, pasta mantecata con un mestolo di burro e acqua di cottura, mizithra sopra",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine, latte"
+ },
+ "findings": [
+  "Porzioni: la fonte dichiara 4-6; tenuto 4, il minimo dichiarato.",
+  "Conversione documentata (C1): burro 2 cup = 454 g (King Arthur, Butter: 1/2 cup = 113 g).",
+  "Conversione documentata (C4): l'elenco indica 2 cup di burro, il procedimento ne usa «un mestolo o più»; vale l'elenco, con la nota che il burro imbrunito avanza.",
+  "Formaggi ½ cup ciascuno = 8 cucchiai (non 60 g stimati); erbe ½ e ¼ cup = 8 e 4 cucchiai.",
+  "Tempi della fonte (70 min) non realistici: 30."
+ ],
+ "decision": "publish",
+ "patch": {
+  "ingredients": [
+   {
+    "name": "spaghetti",
+    "qty": 200,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "burro non salato",
+    "qty": 454,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "scale": "asNeeded",
+    "note": "2 cup di burro fuso; la fonte lo imbrunisce tutto ma ne usa un mestolo o più: il resto avanza",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "cipollotto o erba cipollina tritati",
+    "qty": 8,
+    "unit": "cucchiaio",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "prezzemolo tritato",
+    "qty": 4,
+    "unit": "cucchiaio",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "kefalotyri o pecorino romano grattugiato",
+    "qty": 8,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "mizithra secca grattugiata (o ricotta salata)",
+    "qty": 8,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "pepe nero",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "sale grosso",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "abbondante, per l'acqua",
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "In un pentolino sciogli il burro a fuoco medio e sorveglialo: la schiuma sale e sparisce, poi il burro passa in fretta dal giallo al nocciola. Appena è color nocciola toglilo dal fuoco e versalo in una ciotola perché smetta di scurire.",
+    "minutes": 8,
+    "timer_min": null,
+    "technique": "crisp"
+   },
+   {
+    "text": "Porta a bollore abbondante acqua, salala bene e cuoci gli spaghetti al dente secondo la confezione; intanto grattugia i formaggi e trita cipollotto e prezzemolo.",
+    "minutes": 20,
+    "timer_min": 9,
+    "technique": "boil"
+   },
+   {
+    "text": "Scola gli spaghetti tenendo da parte un paio di mestoli di acqua di cottura e rimettili nella pentola; aggiungi un mestolo di burro nocciola caldo e mescola (altro se ti piace).",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "Unisci un mestolo di acqua di cottura e mescola finché diventa cremoso (un secondo mestolo se serve); aggiungi il kefalotyri, il prezzemolo e il cipollotto, togli dal fuoco e amalgama delicatamente.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "emulsify"
+   },
+   {
+    "text": "Dividi nei piatti, copri con la mizithra grattugiata, pepa e servi.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "prep_min": 5,
+  "cook_min": 25,
+  "total_min": 30,
+  "source_total_min": 70,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://kalofagas.ca/2022/06/14/spaghetti-with-brown-butter"
+ }
+}

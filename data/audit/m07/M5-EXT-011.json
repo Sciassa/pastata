@@ -1,0 +1,147 @@
+{
+ "candidate_id": "M5-EXT-011",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://www.cucinarefacile.com/ricette/primi/spaghetti-al-salmone-7647/",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "dalla fonte: 400 g spaghetti, 250 g salmone, 1 scalogno, 3 pomodori medi, 3-4 pomodori secchi",
+  "porzioni": "non dichiarate: 4 con C2 (400 g / 100 g)",
+  "tempi": "non dichiarati: acqua 10 + pasta 11 con il sugo in parallelo",
+  "passaggi": "metodo della fonte: soffritto con pomodori secchi, pomodori freschi 3-4 min, salmone 2-3 min",
+  "allergeni": "glutine, pesce"
+ },
+ "findings": [
+  "Pomodori medi della fonte (non pomodorini); aggiunto il sale della fonte.",
+  "Conversione documentata: la fonte non dichiara le porzioni; 400 g di pasta secca / 100 g = 4 porzioni (C2).",
+  "Le dosi erano già quelle della fonte ma con servings 2: incoerenza corretta."
+ ],
+ "decision": "publish",
+ "reason": "promossa M08: fonte letta (Cucinare Facile), porzioni con conversione C2 (400 g di spaghetti = 4)",
+ "patch": {
+  "description_it": "Salmone fresco a cubetti scottato per pochi minuti in un sugo veloce di scalogno, pomodori secchi e pomodori freschi a tocchetti, con prezzemolo tritato alla fine.",
+  "substitutions": [
+   "Salmone surgelato scongelato in frigorifero",
+   "Trota salmonata al posto del salmone"
+  ],
+  "ingredients": [
+   {
+    "name": "spaghetti",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 400,
+    "unit": "g"
+   },
+   {
+    "name": "salmone fresco",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 250,
+    "unit": "g",
+    "note": "spinato, a cubetti"
+   },
+   {
+    "name": "pomodori",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 3,
+    "unit": "pz",
+    "note": "medi, a tocchetti"
+   },
+   {
+    "name": "pomodori secchi",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 3,
+    "unit": "pz",
+    "qty_max": 4,
+    "note": "tritati"
+   },
+   {
+    "name": "scalogno",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 1,
+    "unit": "pz"
+   },
+   {
+    "name": "prezzemolo",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": null,
+    "unit": "qb",
+    "note": "tritato"
+   },
+   {
+    "name": "olio d'oliva",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Metti a bollire l'acqua salata e cuoci gli spaghetti. Intanto controlla le lische e taglia il salmone a cubetti, i pomodori a tocchetti, trita i pomodori secchi, lo scalogno e il prezzemolo.",
+    "minutes": 6,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "In una padella fai un soffritto con l'olio, un pizzico di sale, lo scalogno e i pomodori secchi e lascialo colorire 2 minuti.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Aggiungi i pomodori e cuoci 3-4 minuti.",
+    "minutes": 4,
+    "timer_min": null,
+    "technique": "simmer"
+   },
+   {
+    "text": "Quando la pasta è quasi cotta aggiungi il salmone e cuocilo 2-3 minuti, finché è opaco.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Scola gli spaghetti, saltali nel sugo e completa con il prezzemolo tritato.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "prep_min": 6,
+  "cook_min": 20,
+  "total_min": 26,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://www.cucinarefacile.com/ricette/primi/spaghetti-al-salmone-7647/"
+ }
+}

@@ -1,0 +1,165 @@
+{
+ "candidate_id": "M4-EXT-016",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "page",
+ "source_url": "https://cucinaregionaleitaliana.it/portfolio-items/pasta-alla-puttanesca-ricette-tradizionali/",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "dalla fonte, versione romana per 4: 360 g penne, 300 g pelati, 100 g olive, 4-8 acciughe, 1 cucchiaio di capperi, 2 spicchi, 1 peperoncino",
+  "tempi": "la fonte non li dichiara; sugo 10-15 min dopo soffritto e acciughe, pasta in parallelo: 33",
+  "passaggi": "metodo della fonte: acciughe sciolte, pomodoro, olive e prezzemolo alla fine, pasta finita in padella",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine, pesce"
+ },
+ "findings": [
+  "Pagina senza JSON-LD: trascritta la versione romana (con acciughe) per 4 persone.",
+  "Dosi per 2 precedenti sostituite con quelle della fonte; pelati 300 g, alternativa dei pomodori freschi in nota.",
+  "Olive e prezzemolo aggiunti a fine cottura del sugo come nella fonte, non insieme ai pelati.",
+  "Totale 25 → 33 min."
+ ],
+ "decision": "publish",
+ "patch": {
+  "ingredients": [
+   {
+    "name": "penne rigate",
+    "qty": 360,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "pomodori pelati",
+    "qty": 300,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "note": "o 500 g di pomodori freschi senza pelle",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olive di Gaeta denocciolate",
+    "qty": 100,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "acciughe sott’olio",
+    "qty": 4,
+    "qty_max": 8,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": true,
+    "note": "o sotto sale, dissalate; secondo dimensione e gusto",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "capperi sotto sale",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "note": "dissalati",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "aglio",
+    "qty": 2,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "peperoncino",
+    "qty": 1,
+    "unit": "pz",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "prezzemolo",
+    "qty": null,
+    "unit": "qb",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio extravergine d’oliva",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Metti a bollire l'acqua salata per la pasta; trita finemente l'aglio, il peperoncino e il prezzemolo, dissala i capperi e spezzetta le acciughe (se sotto sale, dissalale e diliscale).",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "In una padella rosola l'aglio nell'olio.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Aggiungi le acciughe e falle sciogliere a fuoco moderato mescolando, poi unisci il peperoncino e i capperi.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Aggiungi i pelati spezzati, porta a bollore a fiamma alta e cuoci a fuoco basso 10-15 minuti, finché il sugo è denso. Intanto cuoci le penne.",
+    "minutes": 15,
+    "timer_min": 12,
+    "technique": "simmer"
+   },
+   {
+    "text": "Aggiungi le olive e abbondante prezzemolo; assaggia prima di salare.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "mix"
+   },
+   {
+    "text": "Scola le penne due minuti prima del dente nella padella e saltale con un po' d'acqua di cottura fino a cottura.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "prep_min": 10,
+  "cook_min": 23,
+  "total_min": 33,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://cucinaregionaleitaliana.it/portfolio-items/pasta-alla-puttanesca-ricette-tradizionali/"
+ }
+}

@@ -1,0 +1,83 @@
+{
+ "candidate_id": "M4-EXT-001",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://blog.giallozafferano.it/valeriaciccotti/pasta-alla-cenere/",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "fonte per 4: 350/150/40/150 → 175/75/20/75 a 2",
+  "tempi": "acqua 10 + pasta 11 + mantecatura",
+  "allergeni": "glutine, latte"
+ },
+ "findings": [
+  "Dosi per 2 precedenti (190/90/30/70) sostituite con quelle della fonte per 4.",
+  "Panna in grammi come nella fonte."
+ ],
+ "decision": "publish",
+ "patch": {
+  "ingredients": [
+   {
+    "name": "penne",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 350,
+    "unit": "g"
+   },
+   {
+    "name": "gorgonzola dolce",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "name": "olive nere denocciolate",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 40,
+    "unit": "g"
+   },
+   {
+    "name": "panna fresca",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "name": "sale",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "pepe",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb"
+   }
+  ],
+  "servings": 4,
+  "prep_min": 10,
+  "cook_min": 12,
+  "total_min": 24,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://blog.giallozafferano.it/valeriaciccotti/pasta-alla-cenere/"
+ }
+}

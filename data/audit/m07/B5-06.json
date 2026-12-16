@@ -1,0 +1,179 @@
+{
+ "candidate_id": "B5-06",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://blog.giallozafferano.it/ilchiccodimais/pasta-con-salsa-di-noci-ricetta-ligure",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 4: coincidevano, aggiunta la maggiorana",
+  "tempi": "fonte 5/10 senza totale; acqua 10 + pasta 10 + condimento: 22",
+  "passaggi": "metodo della fonte: parmigiano, maggiorana e aglio nella salsa, latte aggiunto poco alla volta, pasta condita in insalatiera",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine, latte, frutta a guscio"
+ },
+ "findings": [
+  "Aggiunte le 5 foglie di maggiorana della fonte; aglio non facoltativo.",
+  "Il parmigiano va nella salsa (non solo sopra) come nella fonte; spolverata finale facoltativa.",
+  "Tolto '3-4 cucchiai' dal passaggio (dose assoluta)."
+ ],
+ "decision": "publish",
+ "patch": {
+  "ingredients": [
+   {
+    "name": "spaghetti",
+    "qty": 360,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "note": "o altra pasta",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "gherigli di noci",
+    "qty": 200,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "pinoli",
+    "qty": 60,
+    "unit": "g",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "mollica di pane",
+    "qty": 40,
+    "unit": "g",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "latte",
+    "qty": 100,
+    "unit": "ml",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "parmigiano reggiano grattugiato",
+    "qty": 60,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "aglio",
+    "qty": 1,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "maggiorana fresca",
+    "qty": 5,
+    "unit": "foglia",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pepe",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "parmigiano per servire",
+    "qty": null,
+    "unit": "qb",
+    "group": "guarnizione",
+    "optional": true,
+    "essential": false,
+    "pantry": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Metti sul fuoco abbondante acqua. Ammolla la mollica di pane nel latte.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "mix"
+   },
+   {
+    "text": "Nel mixer o nel mortaio metti pinoli e noci, il parmigiano, un bel pizzico di sale, il pepe, l'olio, la maggiorana, l'aglio sbucciato e schiacciato e la mollica strizzata; frulla per qualche secondo.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "blend"
+   },
+   {
+    "text": "Aggiungi un po' del latte dell'ammollo e frulla ancora, unendo altro latte poco alla volta fino a una salsa cremosa; assaggia e regola di sale.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "blend"
+   },
+   {
+    "text": "Quando l'acqua bolle salala e cuoci gli spaghetti al dente, tenendo da parte un po' di acqua di cottura.",
+    "minutes": 10,
+    "timer_min": 10,
+    "technique": "boil"
+   },
+   {
+    "text": "In un'insalatiera condisci la pasta con la salsa di noci, aggiungendo un po' di acqua di cottura per amalgamarla bene.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "Servi subito con una spolverata di parmigiano o una macinata di pepe.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "prep_min": 5,
+  "cook_min": 17,
+  "total_min": 22,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://blog.giallozafferano.it/ilchiccodimais/pasta-con-salsa-di-noci-ricetta-ligure"
+ }
+}

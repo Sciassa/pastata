@@ -1,0 +1,17 @@
+{
+ "candidate_id": "B1-06",
+ "status": "needs_review",
+ "reviewed_at": "2026-12-16",
+ "source_read": "none",
+ "source_url": "https://fattoincasadabenedetta.it/ricetta/pasta-zucca-e-salsiccia",
+ "source_servings": null,
+ "checks": {
+  "fonte": "non letta: HTTP 403"
+ },
+ "findings": [
+  "Fonte non leggibile: nessun confronto possibile."
+ ],
+ "decision": "archive",
+ "reason": "fonte (fattoincasadabenedetta.it) non leggibile (HTTP 403) e nessuna alternativa: dosi e metodo non verificabili",
+ "patch": {}
+}

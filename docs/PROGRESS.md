@@ -1,7 +1,73 @@
 # Stato del lavoro
 
-Aggiornato: 15.12.2026. `main` contiene le milestone 01, 02 e 03 (pull request 1) e pubblica la demo su GitHub Pages.
-Le correzioni dopo la revisione di Pietro sono sul branch `claude/stoic-edison-67l0pd`, in una nuova pull request.
+Aggiornato: 16.12.2026. `main` contiene le milestone 01–03 e le correzioni dopo la revisione (pull request 1 e 2) e
+pubblica la demo su GitHub Pages. Milestone 04, 07 e 08 sono sul branch `claude/stoic-edison-67l0pd`, in una pull request
+verso `main` da rivedere prima del merge.
+
+## Milestone 08 — Catalogo definitivo, catalogo vivo blindato, rilascio (16.12.2026)
+
+- **Catalogo: 213 ricette attive, tutte `verified`** (lette sulla fonte o su una fonte alternativa letta), nessuna
+  `corrected_pending_review`. `npm run catalog:check` ora fallisce se una ricetta attiva non è verificata, se un
+  passaggio contiene una dose assoluta (non seguirebbe le persone) o se le attive superano 215.
+  - Le 34 pendenti: 29 confermate, 5 archiviate (restano consultabili da diario e preferiti).
+  - Nuove: 60 (15 candidate già verificate + 45 recuperate dalle riserve con fonte letta o fonte alternativa).
+  - 16 candidate restano in riserva (`needs_review`): fonte non leggibile, dose della pasta assente o ricetta diversa.
+  - Conversioni ammesse e dichiarate nei findings: pesi da tabelle King Arthur / USDA, porzioni = pasta/100 g,
+    "una notte" = 8 h, elenco ingredienti prevale sul procedimento.
+  - Ricette da 5 di complessità: 6 (recuperati raviolone al tuorlo e lorighittas).
+  - 21 ricette hanno porzioni dedotte dalla quantità di pasta (la fonte non le dichiara): la scheda lo dice accanto
+    allo slider e nel blocco Fonte, con il calcolo; le quantità restano quelle della fonte.
+  - Entro 25 minuti 69 (32%, prima 65 su 158), entro 35 minuti 137 (64%, prima 114). Tempi non ritoccati.
+- **Prezzi**: 30 voci del listino rilevate a scaffale (catalogo online ALDI Italia, 16.12, con URL e data); 92
+  restano stime dichiarate. Carrefour, Esselunga, Conad, Coop non leggibili senza aggirare protezioni.
+- **Catalogo vivo**:
+  - tetto di 215 attive con un solo conteggio in app, database e pubblicazione mensile (archiviare o eliminare libera
+    un posto, riattivare lo occupa); trigger con lock e test con due scritture concorrenti;
+  - rollback: le ricette tolte restano `archived`, non spariscono;
+  - il workflow settimanale avvia il deploy della demo quando cambia la coda;
+  - l'impronta di approvazione copre ricetta grezza, revisione e audit completo: ogni modifica richiede una nuova
+    approvazione;
+  - il database rifiuta ricette senza titolo, ingredienti, passaggi o porzioni valide, anche da modifiche dirette.
+- **Backup foto**: `npm run backup:photos -- export|verify|restore` (manifest con SHA-256, solo in `private/` o fuori
+  dal repository, ripristino solo additivo).
+- **Prestazioni** (Lighthouse mobile simulato, demo locale): home 82–86, catalogo 76 (era 72), scheda 86 (era 80),
+  guida 83 (era 82). Shell statica della home, card memoizzate, catalogo precaricato e compatto. 90 non è raggiunto:
+  il contenuto più grande è disegnato da React; servirebbe prerendering (cambio di architettura, non fatto).
+- **Test**: unit 79/79, E2E live 68/68, E2E demo 18/18, RLS + concorrenza ok, build live e demo ok, QA 6 viewport
+  senza overflow né errori console.
+
+## Milestone 07 — Audit delle fonti, persone 1–8, catalogo vivo (16.12.2026)
+
+Dettagli e numeri: `docs/M07_STATO.md`, `docs/DATA_QUALITY_REPORT.md`.
+
+- **Audit ricetta per ricetta** contro la fonte letta: 235 record in `data/audit/m07/`. Dosi della fonte con le sue
+  porzioni, metodo riscritto con parole nostre, tempi realistici, allergeni e sicurezza ricontrollati.
+- **Catalogo: 158 ricette attive** (93 storiche + 65 nuove dal pacchetto M06), 10 storiche archiviate perché la fonte
+  non si legge. Altre 76 candidate restano in coda per la proprietaria. L'obiettivo di 210 non è raggiunto: le
+  ricette non verificate non sono state pubblicate.
+- **Persone da 1 a 8**, default 2, con slider: dosi lineari dalla base della fonte, uova al mezzo, impasti a lotti.
+  Valgono anche per la lista della spesa e la modalità cucina.
+- **Catalogo vivo**:
+  - scoperta settimanale da 10 feed di siti di ricette;
+  - Seppia approva o scarta nel pannello;
+  - pubblicazione mensile solo delle ricette approvate, con rollback.
+- **Ruoli**: solo la proprietaria modifica il catalogo, gli invitati propongono ricette. È imposto dal database e
+  coperto da test RLS.
+- **Home, guida, backup**:
+  - banner "Pastata #001 — Dove tutto è iniziato";
+  - nuova pagina "Guida alla pastata";
+  - backup con etichetta onesta: le foto non sono incluse.
+- **Prestazioni**: il catalogo è servito come file JSON, e la home passa da 77–81 a 82–83 su Lighthouse mobile.
+- **Test**:
+
+  | Suite | Esito |
+  | --- | --- |
+  | unit | 59/59 |
+  | E2E live | 68/68 |
+  | E2E demo | 18/18 |
+  | RLS | ok |
+  | build live e demo | ok |
+  | QA su 6 viewport | overflow 0 |
 
 ## Correzioni dopo la revisione della milestone 03 (15.12.2026)
 

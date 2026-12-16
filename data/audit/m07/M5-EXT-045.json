@@ -1,0 +1,231 @@
+{
+ "candidate_id": "M5-EXT-045",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "alt",
+ "source_url": "https://themom100.com/recipe/chicken-paprikash",
+ "source_servings": 8,
+ "checks": {
+  "quantità": "dalla fonte alternativa per 8 con conversioni esatte: 12 oz = 340 g, 4 lb = 1814 g, lattina da 14 oz = 397 g, 2 cup di brodo = 480 ml, 3/4 cup di panna acida = 170 g (C1)",
+  "tempi": "fonte 10/45/55: coerente (rosolatura 16 min, sugo, 20 min di cottura; pasta in parallelo)",
+  "passaggi": "come nella fonte",
+  "sicurezza": "pollo cotto al cuore",
+  "allergeni": "glutine, uova, latte"
+ },
+ "findings": [
+  "La fonte originaria (paprikás di pollo per 6) dice solo 'serve with homemade dumplings or pasta': dose della pasta assente. Usata come fonte alternativa la ricetta di Katie Workman (The Mom 100), stesso piatto con egg noodles dosati, pomodoro, brodo, farina e panna acida.",
+  "Conversione documentata: C1, panna acida 3/4 di cup = 170 g dalla tabella King Arthur Baking (sour cream, 1 cup = 227 g).",
+  "Conversione documentata: oz e lb in grammi (28,35 g e 453,6 g), cup di brodo a 240 ml.",
+  "L'app usava pollo disossato a bocconcini e passata per 2: sostituiti con le cosce con osso e i pomodori frantumati della fonte."
+ ],
+ "decision": "publish",
+ "reason": "Promossa M08: la fonte originaria non dosa la pasta; fonte alternativa letta (The Mom 100, 8 persone, egg noodles dosati), conversioni oz/lb e C1 documentate.",
+ "patch": {
+  "title_it": "Tagliatelle con pollo alla paprika, stile paprikás",
+  "description_it": "Cosce di pollo rosolate e cotte in un sugo di cipolle, paprika dolce, pomodoro e brodo, legato con panna acida e servito sulle tagliatelle all'uovo.",
+  "source_publication": "The Mom 100",
+  "source_author": "Katie Workman",
+  "source_evidence": "Ricetta 'Chicken Paprikash' letta (JSON-LD, The Mom 100): 8 persone, 4 lb di cosce di pollo, 2 cipolle, paprika dolce, lattina di pomodori da 14 oz, 2 cup di brodo, 3/4 cup di panna acida, 12 oz di egg noodles. La fonte iniziale non dosava la pasta.",
+  "food_safety": [
+   "Il pollo deve arrivare a 74 °C al cuore; dopo la rosolatura non è ancora cotto."
+  ],
+  "equipment": [
+   "padella grande e profonda",
+   "pentola",
+   "colapasta"
+  ],
+  "allergens": [
+   "glutine",
+   "uova",
+   "latte"
+  ],
+  "ingredients": [
+   {
+    "name": "tagliatelle all'uovo secche",
+    "qty": 340,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "note": "12 oz di egg noodles nella fonte",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "cosce di pollo con osso e pelle",
+    "qty": 1814,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "note": "4 lb, circa 8 pezzi grandi",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pepe nero",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "olio di semi",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "cipolle grandi",
+    "qty": 2,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": true,
+    "scale": "byPiece",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "aglio",
+    "qty": 2,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "farina",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "paprika dolce",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": true,
+    "note": "preferibilmente ungherese",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "paprika affumicata o piccante",
+    "qty": 1,
+    "unit": "cucchiaino",
+    "group": "condimento",
+    "optional": true,
+    "essential": false,
+    "pantry": false
+   },
+   {
+    "name": "alloro",
+    "qty": 2,
+    "unit": "foglia",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pomodori frantumati",
+    "qty": 397,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "note": "1 lattina da 14 oz",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "brodo di pollo",
+    "qty": 480,
+    "unit": "ml",
+    "group": "dispensa",
+    "note": "a basso contenuto di sale",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "panna acida",
+    "qty": 170,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "note": "3/4 di cup",
+    "optional": false,
+    "pantry": false
+   }
+  ],
+  "servings": 8,
+  "steps": [
+   {
+    "text": "Sala e pepa il pollo. Scalda l'olio di semi in una padella grande e profonda a fuoco medio-alto e cuoci le cosce di pollo con la pelle verso il basso per circa 8 minuti, finché è croccante; girale e cuoci altri 8 minuti circa: dentro non saranno ancora cotte. Mettile da parte.",
+    "minutes": 17,
+    "timer_min": 8,
+    "technique": "saute"
+   },
+   {
+    "text": "Elimina il grasso lasciandone circa un cucchiaio; a fuoco medio rosola le cipolle a fettine sottili per circa 5 minuti, finché sono morbide e un po' dorate, poi aggiungi l'aglio tritato per un minuto.",
+    "minutes": 6,
+    "timer_min": 5,
+    "technique": "saute"
+   },
+   {
+    "text": "Incorpora la farina, la paprika dolce e, se la usi, la paprika affumicata o piccante, mescolando per un minuto. Aggiungi l'alloro, i pomodori frantumati e il brodo di pollo e porta a sobbollore.",
+    "minutes": 4,
+    "timer_min": null,
+    "technique": "simmer"
+   },
+   {
+    "text": "Rimetti il pollo nel sugo con la pelle verso l'alto e cuoci ancora 20 minuti, finché è cotto al cuore.",
+    "minutes": 20,
+    "timer_min": 20,
+    "technique": "simmer"
+   },
+   {
+    "text": "Intanto cuoci le tagliatelle all'uovo secondo la confezione e scolale.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "Togli il pollo, elimina l'alloro e incorpora la panna acida nel sugo.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "Disponi il pollo sulle tagliatelle calde e versa sopra il sugo.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "prep_min": 10,
+  "cook_min": 45,
+  "total_min": 55,
+  "active_min": 30,
+  "source_total_min": 60,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://themom100.com/recipe/chicken-paprikash"
+ }
+}

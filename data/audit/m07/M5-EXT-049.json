@@ -1,0 +1,258 @@
+{
+ "candidate_id": "M5-EXT-049",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://rasamalaysia.com/recipe-indian-mee-goreng/",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "fonte per 4: 500 g di noodles, 4 calamari, 1 patata, 3 pezzi di tofu fritto, 2 uova, 10 peperoncini secchi; germogli 104 g con C1",
+  "tempi": "fonte 15/5/20; con la pasta di peperoncino 25",
+  "passaggi": "metodo della fonte: pasta di peperoncino soffritta, salto di aglio, patata, tofu e calamari, noodles con la salsa, uova strapazzate a lato, germogli alla fine",
+  "sicurezza": "calamari e uova cotti",
+  "allergeni": "glutine, uova, molluschi, soia"
+ },
+ "findings": [
+  "Dosi per 2 sostituite con quelle della fonte per 4 (1 lb / 500 g di noodles gialli).",
+  "Aggiunti pasta di peperoncini secchi frullati e soffritti, tofu fritto, soia scura, zucchero, lattuga: lista rifatta dalla fonte.",
+  "Patata già lessata, pelata e affettata come nella fonte (la lessatura non è nel tempo); wok unico con uova strapazzate tra i noodles: passaggi riscritti.",
+  "La fonte usa 3 cucchiai della pasta di peperoncino ottenuta: nei passaggi «gran parte».",
+  "Conversione documentata: germogli di soia 1 cup = 104 g (non in tabella King Arthur; USDA FoodData Central 169957, Mung beans, sprouted, raw: 1 cup = 104 g).",
+  "Tempi della fonte 15/5/20; con pasta di peperoncino e salto in sequenza 25."
+ ],
+ "decision": "publish",
+ "reason": "promossa M08: fonte letta (Rasa Malaysia, 4 porzioni), conversione C1 documentata per i germogli, lista e passaggi riscritti dalla fonte",
+ "patch": {
+  "title_it": "Mee goreng indiano con calamari, tofu e patate",
+  "description_it": "Il mee goreng della Malesia indiana: noodles gialli saltati nel wok con pasta di peperoncini secchi, calamari, tofu fritto e patata lessata, salsa di soia e ketchup, uova strapazzate e germogli; lattuga e lime per finire.",
+  "mistakes": [
+   "Pasta di peperoncino non soffritta abbastanza: deve cuocere finché l'olio si separa",
+   "Wok non abbastanza caldo o troppo pieno: i noodles stufano invece di saltare"
+  ],
+  "substitutions": [
+   "Kecap manis al posto della soia scura, come indica la fonte",
+   "Tofu compatto fritto al posto del tofu già fritto"
+  ],
+  "food_safety": [
+   "Calamari cotti finché sono bianchi e opachi; uova strapazzate ben rapprese.",
+   "La fonte salta i germogli un minuto: per bambini, anziani, donne in gravidanza e persone fragili cuocili più a lungo."
+  ],
+  "ingredients": [
+   {
+    "name": "noodles gialli di grano",
+    "qty": 500,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "note": "freschi, sciacquati e sgocciolati; 1 lb",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "calamari",
+    "qty": 4,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": true,
+    "note": "puliti, ad anelli",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "patata lessata",
+    "qty": 1,
+    "unit": "pz",
+    "group": "condimento",
+    "note": "già lessata, pelata e affettata",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "tofu fritto",
+    "qty": 3,
+    "unit": "pz",
+    "group": "condimento",
+    "note": "o tofu compatto fritto, a pezzi",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "uova",
+    "qty": 2,
+    "unit": "pz",
+    "group": "condimento",
+    "note": "grandi",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "germogli di soia",
+    "qty": 104,
+    "unit": "g",
+    "group": "condimento",
+    "note": "1 cup, sciacquati e sgocciolati",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "aglio",
+    "qty": 2,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "olio di semi",
+    "qty": 2.5,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "per saltare",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "peperoncini rossi secchi",
+    "qty": 10,
+    "unit": "pz",
+    "group": "condimento",
+    "component": "pasta di peperoncino",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio di semi per la pasta di peperoncino",
+    "qty": 1.5,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "component": "pasta di peperoncino",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "acqua",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "component": "pasta di peperoncino",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "salsa di soia",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "component": "salsa",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "salsa di soia scura o kecap manis",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "component": "salsa",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "ketchup",
+    "qty": 3,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "component": "salsa",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "zucchero",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "component": "salsa",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "lattuga",
+    "qty": null,
+    "unit": "qb",
+    "group": "guarnizione",
+    "note": "a striscioline",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "lime",
+    "qty": 1,
+    "unit": "pz",
+    "group": "guarnizione",
+    "note": "a spicchi",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Prepara la pasta di peperoncino: frulla nel mixer i peperoncini rossi secchi con l'olio di semi per la pasta di peperoncino e l'acqua fino a una pasta omogenea.",
+    "minutes": 4,
+    "timer_min": null,
+    "technique": "blend"
+   },
+   {
+    "text": "Scalda il wok, aggiungi la pasta di peperoncino e saltala finché l'olio si separa dal peperoncino; mettila da parte.",
+    "minutes": 4,
+    "timer_min": null,
+    "technique": "fry"
+   },
+   {
+    "text": "In una ciotola mescola la salsa di soia, la salsa di soia scura, il ketchup e lo zucchero a gusto. Trita l'aglio, taglia il tofu fritto a pezzi e i calamari ad anelli, affetta la patata lessata; sciacqua e scola i noodles gialli e i germogli di soia.",
+    "minutes": 8,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "Scalda il wok a fiamma alta con gran parte dell'olio di semi, aggiungi l'aglio, gran parte della pasta di peperoncino, la patata, il tofu e i calamari e salta finché profumano e i calamari sono cotti. Unisci i noodles e la salsa e cuoci i noodles mescolando, poi spingili sul bordo del wok.",
+    "minutes": 5,
+    "timer_min": null,
+    "technique": "fry"
+   },
+   {
+    "text": "Versa l'olio rimasto al centro, rompi le uova e strapazzale, poi mescolale ai noodles. Aggiungi i germogli di soia e salta velocemente per circa un minuto.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "Servi con la lattuga a striscioline e gli spicchi di lime, spremendo un po' di succo sui noodles.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "prep_min": 15,
+  "cook_min": 10,
+  "total_min": 25,
+  "source_total_min": 20,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://rasamalaysia.com/recipe-indian-mee-goreng/"
+ }
+}

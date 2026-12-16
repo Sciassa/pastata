@@ -1,0 +1,169 @@
+{
+ "candidate_id": "M5-EXT-070",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://www.corriere.it/cook/ricette/primi-piatti/25_gennaio_09/pastina-crema-patate-dolci-d38ef48e-bd61-11ef-b23f-dcc9ecbdd0cb.shtml",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 4 (360 g di gnocchetti di grano saraceno, 2 patate dolci, 200 g di pioppini, 200 g di taleggio, 200 g di latte)",
+  "tempi": "la fonte dichiara 15 min ma prevede 20-25 min di forno: realistico 50 (forno + crema + pasta con fonduta)",
+  "passaggi": "patate dolci in forno e frullate, funghi trifolati con salvia, fonduta di taleggio, pasta finita nella crema",
+  "sicurezza": "funghi coltivati cotti; fonduta a fuoco lento",
+  "allergeni": "glutine, latte"
+ },
+ "findings": [
+  "Dosi per 2 sostituite con quelle della fonte per 4.",
+  "Pasta: gnocchetti di grano saraceno come nella fonte (prima gnocchetti sardi).",
+  "Patate dolci cotte in forno a 180 °C per 20-25 minuti e frullate, non stufate a cubetti in padella.",
+  "Tempo dichiarato dalla fonte (15 min) irrealistico: totale 50 min (attivi 30)."
+ ],
+ "decision": "publish",
+ "patch": {
+  "title_it": "Gnocchetti di grano saraceno con crema di patate dolci, pioppini e fonduta di taleggio",
+  "description_it": "Gnocchetti di grano saraceno finiti in una crema di patate dolci arrosto, con pioppini trifolati alla salvia e fonduta di taleggio.",
+  "equipment": [
+   "forno",
+   "teglia",
+   "pentola",
+   "padella",
+   "tegame",
+   "frullatore o mixer",
+   "colapasta"
+  ],
+  "substitutions": [
+   "Champignon al posto dei pioppini; gnocchetti di semola se non trovi quelli di grano saraceno."
+  ],
+  "ingredients": [
+   {
+    "name": "gnocchetti di grano saraceno",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 360,
+    "unit": "g"
+   },
+   {
+    "name": "patate dolci",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 2,
+    "unit": "pz"
+   },
+   {
+    "name": "funghi pioppini coltivati",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "name": "taleggio",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "name": "latte",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 200,
+    "unit": "g",
+    "note": "200 g, come nella fonte"
+   },
+   {
+    "name": "salvia fresca",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pepe",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Accendi il forno statico a 180 °C. Taglia a metà per il lungo le patate dolci, condiscile con sale e pepe e disponile su una teglia.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "Cuoci le patate dolci in forno per 20-25 minuti, finché sono morbide.",
+    "minutes": 25,
+    "timer_min": 25,
+    "technique": "roast"
+   },
+   {
+    "text": "Nel frattempo pulisci i funghi e saltali in padella con abbondante olio e la salvia per 10 minuti, finché sono teneri; sala, pepa e tienili da parte. Metti a bollire l'acqua salata.",
+    "minutes": 10,
+    "timer_min": 10,
+    "technique": "saute"
+   },
+   {
+    "text": "Scava le patate dolci, frullane la polpa fino a una crema e mettila in una padella larga.",
+    "minutes": 4,
+    "timer_min": null,
+    "technique": "blend"
+   },
+   {
+    "text": "Lessa gli gnocchetti di grano saraceno e intanto prepara la fonduta: sciogli a fuoco lento il taleggio a pezzetti con il latte, mescolando fino a una crema liscia (se serve passala col mixer).",
+    "minutes": 8,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "Scola gli gnocchetti al dente e termina la cottura nella padella con la crema di patate e qualche cucchiaio d'acqua di cottura; spegni, completa con i funghi e la salvia e finisci con la fonduta.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "prep_min": 10,
+  "cook_min": 40,
+  "total_min": 50,
+  "active_min": 30,
+  "source_total_min": 15,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://www.corriere.it/cook/ricette/primi-piatti/25_gennaio_09/pastina-crema-patate-dolci-d38ef48e-bd61-11ef-b23f-dcc9ecbdd0cb.shtml"
+ }
+}

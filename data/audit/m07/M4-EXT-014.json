@@ -1,0 +1,140 @@
+{
+ "candidate_id": "M4-EXT-014",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://www.lacucinaitaliana.it/ricetta/primi/bucatini-all-amatriciana-ricetta-originale/",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "dalla fonte per 4: 500 g pomodori, 320 g bucatini, 80 g guanciale, 80 g pecorino",
+  "tempi": "fonte 45 min; sugo 25-30 min dopo il guanciale: realistici",
+  "passaggi": "guanciale tolto e rimesso a fine cottura, pecorino e pepe alla fine come nella fonte",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine, latte"
+ },
+ "findings": [
+  "Dosi già della fonte (4 persone).",
+  "Aggiunti olio (filo per il guanciale) e pepe, presenti nella fonte e mancanti.",
+  "Guanciale interamente tolto e rimesso nel sugo a fine cottura, non una parte tenuta croccante.",
+  "Sugo 25-30 minuti come nella fonte: totale 38 → 45 min."
+ ],
+ "decision": "publish",
+ "patch": {
+  "ingredients": [
+   {
+    "name": "bucatini",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 320,
+    "unit": "g"
+   },
+   {
+    "name": "pomodori pelati",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 500,
+    "unit": "g",
+    "note": "o pomodori freschi"
+   },
+   {
+    "name": "guanciale",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 80,
+    "unit": "g",
+    "note": "preferibilmente di Amatrice"
+   },
+   {
+    "name": "pecorino romano",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 80,
+    "unit": "g",
+    "note": "grattugiato; o pecorino di Amatrice"
+   },
+   {
+    "name": "peperoncino",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "sale",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "olio extravergine d’oliva",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pepe",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Taglia il guanciale a bastoncini e, se usi i pelati, spezzettali.",
+    "minutes": 5,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "Fai appassire il guanciale in un tegame con un filo d'olio finché è croccante ma non troppo secco; toglilo dal tegame.",
+    "minutes": 7,
+    "timer_min": 7,
+    "technique": "crisp"
+   },
+   {
+    "text": "Versa i pomodori nel tegame con il fondo del guanciale, aggiungi un pizzico di sale e il peperoncino e cuoci 25-30 minuti mescolando ogni tanto. Nel frattempo metti a bollire l'acqua salata e cuoci i bucatini al dente.",
+    "minutes": 28,
+    "timer_min": 25,
+    "technique": "simmer"
+   },
+   {
+    "text": "A fine cottura rimetti il guanciale nel sugo.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "mix"
+   },
+   {
+    "text": "Passa i bucatini scolati nel tegame con il sugo, completa con il pecorino grattugiato e una macinata di pepe e servi subito.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "prep_min": 5,
+  "cook_min": 40,
+  "total_min": 45,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://www.lacucinaitaliana.it/ricetta/primi/bucatini-all-amatriciana-ricetta-originale/"
+ }
+}

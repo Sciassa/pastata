@@ -1,0 +1,200 @@
+{
+ "candidate_id": "M5-EXT-025",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://www.bonduelle.it/ricette/r/pasta-al-pesto-di-mandorle-e-mascarpone-fagiolini-e-pomodorini/itgp236",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 4 (320 g di fusilli grossi)",
+  "tempi": "pomodorini 40 min a 150 °C inclusi; pasta e fagiolini durante il forno; totale 55",
+  "passaggi": "metodo della fonte: pomodorini canditi in forno, pesto frullato a crudo",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine, latte, frutta a guscio"
+ },
+ "findings": [
+  "Dosi per 2 sostituite con quelle della fonte per 4.",
+  "Pasta: fusilli grossi come nella fonte (prima penne).",
+  "Basilico non presente nella fonte: tolto; aggiunti limone (scorza), aglio, timo, zucchero, sale e pepe della fonte.",
+  "Pomodorini canditi in forno 40 min a 150 °C come nella fonte, non saltati in padella: totale 29 → 55 min.",
+  "La fonte elenca l'olio senza dose né uso esplicito: q.b. sui pomodorini; la cottura dei fagiolini surgelati non è descritta: secondo confezione."
+ ],
+ "decision": "publish",
+ "patch": {
+  "title_it": "Fusilli con pesto di mandorle e mascarpone, fagiolini e pomodorini canditi",
+  "description_it": "Fusilli con un pesto a crudo di mandorle, mascarpone e scorza di limone, fagiolini fini e pomodorini canditi in forno al timo.",
+  "pasta_shape": "fusilli",
+  "pasta_alternatives": [
+   "penne",
+   "rigatoni"
+  ],
+  "complexity_why": "Pomodorini in forno, pesto frullato a crudo e fagiolini da cuocere.",
+  "equipment": [
+   "forno",
+   "teglia",
+   "pentola",
+   "colapasta",
+   "frullatore o mixer"
+  ],
+  "source_evidence": "Ricetta Bonduelle letta (JSON-LD): fusilli grossi, fagiolini fini, pesto di mandorle, mascarpone, limone e aglio, pomodorini canditi in forno a 150 °C per 40 minuti.",
+  "ingredients": [
+   {
+    "name": "fusilli grossi",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 320,
+    "unit": "g"
+   },
+   {
+    "name": "mandorle",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 50,
+    "unit": "g",
+    "note": "con la buccia"
+   },
+   {
+    "name": "mascarpone",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "name": "fagiolini fini surgelati",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "name": "pomodorini ciliegia",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "limone non trattato",
+    "qty": 1,
+    "unit": "pz",
+    "group": "condimento",
+    "note": "solo la scorza grattugiata",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "aglio",
+    "qty": 1,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "piccolo, senza anima",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "timo",
+    "qty": 2,
+    "unit": "rametto",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "zucchero",
+    "qty": 1,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pepe nero",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Accendi il forno a 150 °C. Lava i pomodorini, tagliali a metà e disponili su una teglia con carta da forno; cospargili con lo zucchero, un pizzico di sale, le foglioline di timo e un filo d'olio.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "Cuoci i pomodorini in forno per 40 minuti, finché sono appassiti e canditi.",
+    "minutes": 40,
+    "timer_min": 40,
+    "technique": "roast"
+   },
+   {
+    "text": "Nel frattempo frulla le mandorle con la scorza grattugiata del limone, l'aglio sbucciato e privato dell'anima e il mascarpone; regola di sale e pepe.",
+    "minutes": 5,
+    "timer_min": null,
+    "technique": "blend"
+   },
+   {
+    "text": "Cuoci i fagiolini surgelati come indicato sulla confezione e scolali.",
+    "minutes": 8,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "Porta a bollore l'acqua salata e cuoci i fusilli al dente.",
+    "minutes": 12,
+    "timer_min": 12,
+    "technique": "boil"
+   },
+   {
+    "text": "Scola la pasta e condiscila con il pesto di mandorle, i fagiolini e i pomodorini.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "prep_min": 10,
+  "cook_min": 45,
+  "total_min": 55,
+  "active_min": 25,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://www.bonduelle.it/ricette/r/pasta-al-pesto-di-mandorle-e-mascarpone-fagiolini-e-pomodorini/itgp236"
+ }
+}

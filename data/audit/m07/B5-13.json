@@ -1,0 +1,177 @@
+{
+ "candidate_id": "B5-13",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://grantourismotravels.com/russian-navy-style-macaroni-recipe-%D0%BC%D0%B0%D0%BA%D0%B0%D1%80%D0%BE%D0%BD%D1%8B-%D0%BF%D0%BE-%D1%84%D0%BB%D0%BE%D1%82%D1%81%D0%BA%D0%B8",
+ "source_servings": 2,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 2 (150 g di pasta, 180 g di manzo, 220 g di cipolla, 50 g di aneto)",
+  "tempi": "fonte 55/25/80 irrealistica: acqua 10 + pasta 8 con la carne in parallelo: 23",
+  "passaggi": "metodo della fonte: cipolla morbida, poi carne con sale e aglio, spezie, pasta e metà dell'aneto in padella",
+  "sicurezza": "macinato cotto finché non resta rosa",
+  "allergeni": "glutine"
+ },
+ "findings": [
+  "Olio di semi 3 cucchiai (non olio d'oliva); olio d'oliva 1 cucchiaio facoltativo alla fine.",
+  "Peperoncino in polvere 1 cucchiaino (non un pizzico); aneto 50 g, metà nella pasta.",
+  "La cipolla si ammorbidisce senza dorare e la carne si cuoce appena, come nella fonte; tempo della fonte (80 min) non realistico."
+ ],
+ "decision": "publish",
+ "patch": {
+  "mistakes": [
+   "Mettere la carne con la cipolla ancora cruda: la cipolla resta dura",
+   "Cuocere troppo il macinato: diventa secco, basta che sia appena cotto"
+  ],
+  "ingredients": [
+   {
+    "name": "maccheroni",
+    "qty": 150,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio di semi",
+    "qty": 3,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "cipolla dorata grande",
+    "qty": 220,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "note": "tritata fine",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sale marino",
+    "qty": 1,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "più un pizzico per l'acqua",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "aglio in polvere",
+    "qty": 0.5,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "manzo macinato",
+    "qty": 180,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "cumino in polvere",
+    "qty": 3,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "paprika",
+    "qty": 1,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "peperoncino in polvere",
+    "qty": 1,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "optional": true,
+    "essential": false
+   },
+   {
+    "name": "aneto fresco",
+    "qty": 50,
+    "unit": "g",
+    "group": "guarnizione",
+    "essential": true,
+    "note": "tritato grossolanamente",
+    "optional": false,
+    "pantry": false
+   }
+  ],
+  "servings": 2,
+  "steps": [
+   {
+    "text": "Porta a bollore l'acqua, salala e cuoci i maccheroni al dente, circa 8 minuti o secondo la confezione. Intanto trita la cipolla.",
+    "minutes": 18,
+    "timer_min": 8,
+    "technique": "boil"
+   },
+   {
+    "text": "Mentre la pasta cuoce scalda l'olio di semi in padella o wok a fuoco medio e cuoci la cipolla qualche minuto, mescolando, finché è morbida e quasi trasparente.",
+    "minutes": 5,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Aggiungi sale, aglio in polvere e macinato e sgranalo bene con il cucchiaio.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Unisci cumino, paprika e peperoncino e salta finché la carne è appena cotta e le spezie ben distribuite; assaggia, regola e abbassa al minimo.",
+    "minutes": 4,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Scola i maccheroni tenendo da parte un po' d'acqua e uniscili alla carne; se è asciutto aggiungi l'olio d'oliva e un goccio d'acqua di cottura, poi metà dell'aneto e mescola.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "Servi con l'aneto rimasto sopra.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "prep_min": 5,
+  "cook_min": 18,
+  "total_min": 23,
+  "source_total_min": 80,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://grantourismotravels.com/russian-navy-style-macaroni-recipe-%D0%BC%D0%B0%D0%BA%D0%B0%D1%80%D0%BE%D0%BD%D1%8B-%D0%BF%D0%BE-%D1%84%D0%BB%D0%BE%D1%82%D1%81%D0%BA%D0%B8"
+ }
+}

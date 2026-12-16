@@ -1,0 +1,223 @@
+{
+ "candidate_id": "B5-25",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://hadiaslebanesecuisine.com/blog/harak-osbao",
+ "source_servings": 3,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 3; 8 cup d'acqua = 1920 ml, ½ cup d'olio = 120 ml (1 cup = 240 ml, misura legale USA per l'etichettatura); lenticchie, fettuccine spezzate, coriandolo e melograno da cup a grammi con USDA FoodData Central (C1)",
+  "tempi": "fonte 20/60; cipolle 20, lenticchie 50, pasta 10: 100",
+  "passaggi": "metodo della fonte: cipolle caramellate, aglio e coriandolo, lenticchie secche cotte 50 minuti, pasta cotta nelle lenticchie, pane fritto",
+  "sicurezza": "frittura del pane in poco olio caldo",
+  "allergeni": "glutine"
+ },
+ "findings": [
+  "Conversione documentata (C1): lenticchie secche 2 cup = 384 g (USDA FoodData Central 172420, Lentils, raw: 1 cup = 192 g).",
+  "Conversione documentata (C1): fettuccine spezzate 1½ cup = 136,5 g (USDA FoodData Central 169736, Pasta, dry, enriched: 1 cup spaghetti = 91 g, la forma lunga più vicina; le fettuccine non hanno una voce propria).",
+  "Conversione documentata (C1): coriandolo fresco 2 cup = 32 g (USDA FoodData Central 169997, Coriander (cilantro) leaves, raw: 1/4 cup = 4 g).",
+  "Conversione documentata (C1): chicchi di melograno 1/2 cup = 87 g (USDA FoodData Central 169134, Pomegranates, raw: 1/2 cup arils = 87 g).",
+  "La scheda usava lenticchie in scatola e pasta lessata a parte: ripristinato il metodo della fonte (lenticchie secche 50 minuti, pasta cotta nella zuppa); tempo 35 → 100 min.",
+  "Dosi della fonte per 3 (prima scalate ×1,5): aglio 8, cipolle 4, melassa 4 cucchiai, limone 5 cucchiai, olio 120 + 120 ml.",
+  "Aggiunto il cumino; il pane si frigge in olio di colza a parte."
+ ],
+ "decision": "publish",
+ "patch": {
+  "description_it": "Pasta e lenticchie alla maniera siriana: lenticchie marroni cotte con aglio e coriandolo, pasta spezzata cotta nella zuppa, melassa di melograno e limone, e sopra cipolle caramellate, pane fritto e chicchi di melograno. Agrodolce e vegana.",
+  "mistakes": [
+   "Aggiungere pane e cipolle in anticipo: si inzuppano e il piatto perde il contrasto",
+   "Lenticchie non cotte del tutto prima della pasta: restano dure",
+   "Bruciare l'aglio con il coriandolo: bastano pochi secondi"
+  ],
+  "complexity_rating": 3,
+  "complexity_why": "Più componenti da sincronizzare: cipolle caramellate, zuppa lunga e pane fritto.",
+  "ingredients": [
+   {
+    "name": "lenticchie marroni o verdi secche",
+    "qty": 384,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "acqua",
+    "qty": 1920,
+    "unit": "ml",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "fettuccine di semola spezzate",
+    "qty": 136.5,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "note": "1½ cup, in pezzi di 2,5 cm",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "aglio",
+    "qty": 8,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "schiacciato",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "cipolle",
+    "qty": 4,
+    "unit": "pz",
+    "group": "condimento",
+    "note": "medie, a fettine sottili",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "coriandolo fresco tritato",
+    "qty": 32,
+    "unit": "g",
+    "group": "condimento",
+    "note": "2 cup, più un po' per guarnire",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "pane arabo o pita",
+    "qty": 1,
+    "qty_max": 2,
+    "unit": "pz",
+    "group": "guarnizione",
+    "note": "1 pane libanese o 2 pite, a quadratini",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "qty": 120,
+    "unit": "ml",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "olio di semi di colza per friggere",
+    "qty": 120,
+    "unit": "ml",
+    "group": "dispensa",
+    "pantry": true,
+    "scale": "asNeeded",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "cumino in polvere",
+    "qty": 0.25,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sale",
+    "qty": 0.5,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "chicchi di melograno",
+    "qty": 87,
+    "unit": "g",
+    "group": "guarnizione",
+    "note": "1/2 cup",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "melassa di melograno",
+    "qty": 4,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "succo di limone",
+    "qty": 5,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   }
+  ],
+  "servings": 3,
+  "steps": [
+   {
+    "text": "Controlla le lenticchie eliminando eventuali sassolini e sciacquale bene sotto l'acqua fredda.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "In una pentola capiente scalda l'olio d'oliva, aggiungi le cipolle e cuocile a fuoco medio, mescolando ogni pochi minuti, finché sono ben caramellate; toglile con una schiumarola e tienile da parte.",
+    "minutes": 20,
+    "timer_min": null,
+    "technique": "fry"
+   },
+   {
+    "text": "Nella stessa pentola metti aglio e coriandolo e saltali pochi secondi, finché il coriandolo appassisce; aggiungi lenticchie e cumino e mescola.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Versa l'acqua e porta a bollore; abbassa, copri e sobbolli circa 50 minuti, finché le lenticchie sono tenere.",
+    "minutes": 55,
+    "timer_min": 50,
+    "technique": "simmer"
+   },
+   {
+    "text": "Intanto scalda l'olio di colza in padella e friggi i quadratini di pane poco alla volta, mescolando, finché sono dorati e croccanti; scolali.",
+    "minutes": 8,
+    "timer_min": null,
+    "technique": "fry"
+   },
+   {
+    "text": "Quando le lenticchie sono cotte aggiungi le fettuccine spezzate, copri e cuoci la pasta circa 10 minuti, finché è tenera; unisci sale, melassa di melograno e succo di limone e regola: deve essere una zuppa densa.",
+    "minutes": 10,
+    "timer_min": 10,
+    "technique": "simmer"
+   },
+   {
+    "text": "Versa in un piatto da portata, disponi il pane fritto sui bordi e completa con le cipolle, coriandolo fresco e chicchi di melograno.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "prep_min": 20,
+  "cook_min": 85,
+  "total_min": 100,
+  "active_min": 40,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://hadiaslebanesecuisine.com/blog/harak-osbao"
+ }
+}

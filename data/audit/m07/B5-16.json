@@ -1,0 +1,218 @@
+{
+ "candidate_id": "B5-16",
+ "status": "needs_review",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://sunglowkitchen.com/vegetarian-rasta-pasta",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 4 (8 oz = 226,8 g di penne, mezza lattina di latte di cocco, jerk 1-2 cucchiai, farina 1 cucchiaio); formaggio '½' interpretato come ½ cup = 8 cucchiai",
+  "tempi": "fonte 10/15/25 confermati",
+  "passaggi": "metodo della fonte: peperoni rosolati a parte, roux con jerk, latte di cocco, pasta con acqua, formaggio e peperoni",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine"
+ },
+ "findings": [
+  "Dosi della fonte per 4: latte di cocco mezza lattina (non 400 ml), cipollotti e aglio 3, lievito alimentare 2 cucchiai facoltativo, farina 1 cucchiaio.",
+  "Formaggio vegano non facoltativo; dose '½' ambigua nella fonte, letta come ½ cup: da rivedere.",
+  "Aggiunto succo di lime facoltativo; peperoni rosolati e tolti come nella fonte."
+ ],
+ "decision": "reserve",
+ "reason": "La fonte indica «½ shredded cheese» senza unità: leggerla come 1/2 cup sarebbe un'interpretazione, non una conversione C1–C4. Promuovibile se si accetta quella lettura (1/2 cup = 56,5 g, King Arthur).",
+ "patch": {
+  "ingredients": [
+   {
+    "name": "penne",
+    "qty": 226.8,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sale marino per l'acqua",
+    "qty": 1,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "peperone rosso",
+    "qty": 0.5,
+    "unit": "pz",
+    "group": "condimento",
+    "note": "medio, a listarelle",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "peperone giallo",
+    "qty": 0.5,
+    "unit": "pz",
+    "group": "condimento",
+    "note": "medio, a listarelle",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "peperone verde",
+    "qty": 0.5,
+    "unit": "pz",
+    "group": "condimento",
+    "note": "medio, a listarelle",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "burro vegetale",
+    "qty": 2.5,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "note": "½ per i peperoni, 2 per la salsa",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "cipollotti",
+    "qty": 3,
+    "unit": "pz",
+    "group": "condimento",
+    "note": "parte bianca e verde separate",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "aglio",
+    "qty": 3,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "tritato",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "condimento jerk in polvere",
+    "qty": 1,
+    "qty_max": 2,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "farina",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "o amido di mais / farina di riso",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "latte di cocco intero",
+    "qty": 0.5,
+    "unit": "scatola",
+    "group": "condimento",
+    "essential": true,
+    "note": "mezza lattina da 425 g",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "lievito alimentare in scaglie",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "optional": true,
+    "essential": false,
+    "pantry": false
+   },
+   {
+    "name": "formaggio vegano filante grattugiato",
+    "qty": 8,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "note": "tipo mozzarella",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sale e pepe nero",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "succo di lime",
+    "qty": 0.5,
+    "unit": "pz",
+    "group": "condimento",
+    "optional": true,
+    "note": "di mezzo lime",
+    "essential": false,
+    "pantry": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Porta a bollore abbondante acqua con il sale marino e cuoci le penne al dente secondo la confezione.",
+    "minutes": 20,
+    "timer_min": 11,
+    "technique": "boil"
+   },
+   {
+    "text": "Intanto scalda una padella larga a fuoco alto con un po' del burro vegetale e rosola i peperoni 3-4 minuti, mescolando poco perché dorino; toglili e tienili da parte.",
+    "minutes": 4,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Nella stessa padella a fuoco medio sciogli il burro rimasto e soffriggi la parte bianca dei cipollotti e l'aglio per 30-60 secondi; aggiungi jerk e farina mescolando con la frusta fino a una pasta e tostala 30-60 secondi.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toast"
+   },
+   {
+    "text": "Versa il latte di cocco a filo sbattendo di continuo finché non ci sono grumi; unisci il lievito alimentare, sale e pepe.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "whisk"
+   },
+   {
+    "text": "Scola la pasta tenendo da parte una tazza d'acqua di cottura; metti in padella la pasta con metà dell'acqua tenuta da parte, il formaggio vegano e i peperoni.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "A fuoco basso mescola 2-3 minuti finché la pasta assorbe un po' di salsa e si addensa; aggiungi il succo di lime e servi subito con la parte verde dei cipollotti.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "simmer"
+   }
+  ],
+  "prep_min": 10,
+  "cook_min": 15,
+  "total_min": 25,
+  "source_total_min": 25,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://sunglowkitchen.com/vegetarian-rasta-pasta"
+ }
+}

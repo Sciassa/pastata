@@ -1,0 +1,126 @@
+{
+  "candidate_id": "M4-EXT-034",
+  "status": "verified",
+  "reviewed_at": "2026-12-16",
+  "source_read": "jsonld",
+  "source_url": "https://blog.giallozafferano.it/cucinavistamare/ricetta-pasta-con-funghi-e-castagne/",
+  "source_servings": 2,
+  "checks": {
+    "quantità": "dalla fonte per 2: 200 g pasta, 200 g funghi, 1 spicchio, 100 g castagne bollite, 2 cucchiai d'olio",
+    "tempi": "fonte 30+45, comprensivi della lessatura delle castagne",
+    "passaggi": "metodo della fonte: funghi 10-15 min con aglio, castagne sbriciolate e maggiorana",
+    "sicurezza": "funghi cotti",
+    "allergeni": "glutine, uova (pasta all'uovo)"
+  },
+  "findings": [
+    "Dosi già della fonte (2 persone).",
+    "Pepe non nella fonte: tolto.",
+    "Castagne lessate come nella fonte (prima sottovuoto): tempi 26 → 75 min, attivi 30."
+  ],
+  "decision": "publish",
+  "reason": "Rilascio approvato da Pietro nella revisione del 16.12 (candidata già verificata sulla fonte).",
+  "patch": {
+    "ingredients": [
+      {
+        "name": "tagliatelle secche all’uovo",
+        "group": "pasta",
+        "essential": true,
+        "optional": false,
+        "pantry": false,
+        "qty": 200,
+        "unit": "g",
+        "note": "o rigatoni, come nella fonte"
+      },
+      {
+        "name": "funghi misti",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false,
+        "qty": 200,
+        "unit": "g",
+        "note": "freschi o surgelati"
+      },
+      {
+        "name": "castagne lessate",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false,
+        "qty": 100,
+        "unit": "g",
+        "note": "sbucciate"
+      },
+      {
+        "name": "maggiorana",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false,
+        "qty": null,
+        "unit": "qb"
+      },
+      {
+        "name": "aglio",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true,
+        "qty": 1,
+        "unit": "spicchio"
+      },
+      {
+        "name": "olio extravergine d’oliva",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true,
+        "qty": 2,
+        "unit": "cucchiaio"
+      },
+      {
+        "name": "sale",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true,
+        "qty": null,
+        "unit": "qb"
+      }
+    ],
+    "servings": 2,
+    "steps": [
+      {
+        "text": "Lessa le castagne e sbucciale; metti a bollire l'acqua salata per la pasta.",
+        "minutes": 40,
+        "timer_min": null,
+        "technique": "boil"
+      },
+      {
+        "text": "In una casseruola scalda l'olio e fai dorare l'aglio, poi aggiungi i funghi e cuocili finché sono morbidi ma ancora sodi, 10-15 minuti.",
+        "minutes": 15,
+        "timer_min": 12,
+        "technique": "saute"
+      },
+      {
+        "text": "Unisci le castagne sbriciolate, tenendone qualcuna intera per decorare; profuma con la maggiorana e regola di sale. Intanto cuoci le tagliatelle.",
+        "minutes": 8,
+        "timer_min": null,
+        "technique": "mix"
+      },
+      {
+        "text": "Scola la pasta, saltala nel condimento e servila ben calda con le castagne intere.",
+        "minutes": 2,
+        "timer_min": null,
+        "technique": "toss"
+      }
+    ],
+    "prep_min": 30,
+    "cook_min": 45,
+    "total_min": 75,
+    "active_min": 30,
+    "source_verification": "fetched",
+    "source_verified_at": "2026-12-16",
+    "source_url": "https://blog.giallozafferano.it/cucinavistamare/ricetta-pasta-con-funghi-e-castagne/"
+  }
+}

@@ -1,0 +1,296 @@
+{
+ "candidate_id": "M4-EXT-009",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "alt",
+ "source_url": "https://www.foodiecrush.com/mushroom-stroganoff/",
+ "source_servings": 6,
+ "checks": {
+  "quantità": "trascritte dalla fonte alternativa (FoodieCrush) per 6; once e cup di liquidi convertite in modo esatto",
+  "tempi": "fonte 10/25/35; forno da scaldare, funghi arrostiti 20 min prima del sugo (circa 9 min): totale 40",
+  "passaggi": "funghi arrostiti in forno, sugo con farina, sherry, brodo, soia e senape, crème fraîche a fine cottura",
+  "sicurezza": "funghi coltivati cotti completamente",
+  "allergeni": "glutine, uova (pappardelle all'uovo), latte, soia, senape, solfiti (sherry), sedano (possibile nel brodo)"
+ },
+ "findings": [
+  "Fonte originale Riverford non leggibile (403): usata la ricetta 'Roasted Mushroom Stroganoff' di FoodieCrush (Heidi Larsen), stesso piatto (stroganoff di funghi con pappardelle).",
+  "Scheda riscritta sulla fonte: via yogurt greco, concentrato, paprika affumicata, limone e prezzemolo; funghi arrostiti in forno, sherry, salsa di soia, senape di Digione e crème fraîche.",
+  "Conversioni esatte: 2 lb = 907,2 g; 12 oz = 340,2 g; 1 cup di liquido = 240 ml (sherry, brodo), 1/2 cup = 120 ml (crème fraîche), 1/4 cup = 60 ml (panna).",
+  "Conversione documentata: C1, erba cipollina 1/4 cup = 10,5 g (King Arthur Baking, Ingredient Weight Chart: chives fresh 1/2 cup = 21 g).",
+  "Tempo totale 35 → 40 min: la fonte non conta il forno da scaldare."
+ ],
+ "decision": "publish",
+ "reason": "promossa M08: fonte originale Riverford bloccata (403); letta fonte alternativa dello stesso piatto (FoodieCrush), conversioni esatte da once e cup di liquidi, conversione C1 documentata per l'erba cipollina",
+ "patch": {
+  "title_it": "Pappardelle allo stroganoff di funghi arrostiti",
+  "title_original": "Roasted Mushroom Stroganoff",
+  "description_it": "Funghi arrostiti in forno con il timo, poi legati in padella con sherry, brodo, soia, senape e crème fraîche: uno stroganoff vegetariano per pappardelle.",
+  "source_publication": "FoodieCrush",
+  "source_author": "Heidi Larsen",
+  "source_evidence": "Ricetta FoodieCrush 'Roasted Mushroom Stroganoff' letta (JSON-LD): funghi cremini arrostiti, pappardelle, scalogno, sherry, brodo vegetale, soia, Digione, crème fraîche, per 6. La fonte iniziale Riverford risponde 403.",
+  "complexity_rating": 2,
+  "complexity_why": "Funghi in forno e sugo in padella con farina: passaggi semplici in parallelo alla pasta.",
+  "substitutions": [
+   "Tagliatelle larghe al posto delle pappardelle, come suggerisce la fonte; funghi misti coltivati."
+  ],
+  "mistakes": [
+   "Non affollare le teglie: i funghi devono arrostire, non lessarsi.",
+   "Fai ridurre il liquido prima di aggiungere la crème fraîche."
+  ],
+  "food_safety": [
+   "Usa funghi coltivati e cuocili completamente. Controlla gli allergeni di brodo e salsa di soia."
+  ],
+  "equipment": [
+   "forno",
+   "2 teglie",
+   "pentola",
+   "padella larga",
+   "ciotola",
+   "frusta",
+   "coltello",
+   "tagliere"
+  ],
+  "allergens": [
+   "glutine",
+   "uova",
+   "latte",
+   "soia",
+   "senape",
+   "solfiti",
+   "sedano"
+  ],
+  "ingredients": [
+   {
+    "name": "pappardelle secche all’uovo",
+    "qty": 340.2,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "note": "12 oz",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "funghi cremini",
+    "qty": 907.2,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "note": "o champignon bruni, a fette spesse (2 lb)",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio extravergine d’oliva",
+    "qty": 6,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "diviso tra le due teglie",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "sale",
+    "qty": 1,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "per i funghi, diviso tra le due teglie",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pepe nero macinato",
+    "qty": 0.5,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "per i funghi, diviso tra le due teglie",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "timo fresco",
+    "qty": 6,
+    "unit": "rametto",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "foglie di timo",
+    "qty": 1,
+    "unit": "cucchiaino",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "burro",
+    "qty": 3,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "scalogno",
+    "qty": 1,
+    "unit": "pz",
+    "group": "condimento",
+    "note": "grande, tritato fine",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "aglio",
+    "qty": 3,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "tritato",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "farina 00",
+    "qty": 3,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "sherry secco",
+    "qty": 240,
+    "unit": "ml",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "brodo vegetale",
+    "qty": 240,
+    "unit": "ml",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "salsa di soia a basso contenuto di sodio",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "senape di Digione",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "crème fraîche",
+    "qty": 120,
+    "unit": "ml",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "panna fresca",
+    "qty": 60,
+    "unit": "ml",
+    "group": "condimento",
+    "optional": true,
+    "essential": false,
+    "pantry": false
+   },
+   {
+    "name": "erba cipollina",
+    "qty": 10.5,
+    "unit": "g",
+    "group": "guarnizione",
+    "note": "tritata, per servire",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sale grosso",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "per l'acqua della pasta",
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 6,
+  "steps": [
+   {
+    "text": "Scalda il forno a 190 °C. Affetta spessi i funghi, trita fine lo scalogno e l'aglio, trita l'erba cipollina.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "Dividi i funghi su due teglie grandi; condisci ciascuna con metà dell'olio, del sale e del pepe, mescola bene e appoggia sopra i rametti di timo. Arrostisci per 15-20 minuti.",
+    "minutes": 20,
+    "timer_min": 18,
+    "technique": "roast"
+   },
+   {
+    "text": "Intanto porta a bollore l'acqua, salala bene con il sale grosso e cuoci le pappardelle al dente; scolale senza sciacquarle.",
+    "minutes": 10,
+    "timer_min": 9,
+    "technique": "boil"
+   },
+   {
+    "text": "In una padella larga sciogli il burro a fuoco medio e fai appassire lo scalogno con un pizzico di sale e di pepe per circa 5 minuti; aggiungi l'aglio e cuoci ancora 1 minuto.",
+    "minutes": 6,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Unisci i funghi arrostiti con il loro fondo e le foglie di timo, spolvera con la farina e mescola per 1 minuto.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "In una ciotola sbatti sherry, brodo, salsa di soia e senape; versa sui funghi e lascia ridurre finché il sugo si addensa, circa 5 minuti. Incorpora la crème fraîche e, se la usi, la panna.",
+    "minutes": 6,
+    "timer_min": 5,
+    "technique": "simmer"
+   },
+   {
+    "text": "Aggiungi le pappardelle poco per volta, mescolando con delicatezza; regola di sale e pepe e completa con l'erba cipollina.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "prep_min": 10,
+  "cook_min": 30,
+  "total_min": 40,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://www.foodiecrush.com/mushroom-stroganoff/"
+ }
+}

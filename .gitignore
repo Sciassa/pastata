@@ -39,3 +39,6 @@ dist-demo
 test-results/
 print/*.html
 plates-preview.png
+
+# cache locale delle pagine fonte (testi integrali: mai nel repository)
+.cache/

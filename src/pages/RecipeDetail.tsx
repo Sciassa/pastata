@@ -1,6 +1,6 @@
 import { appUrl } from '@/lib/env';
 import { useMemo } from 'react';
-import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
+import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router';
 import { Bookmark, Check, ChefHat, ExternalLink, Heart, Minus, Pencil, Plus, Share2, ShoppingBasket } from 'lucide-react';
 import { useCatalog } from '@/state/catalog';
 import { useCollections } from '@/state/collections';
@@ -9,10 +9,11 @@ import { useToast } from '@/state/toast';
 import { addToShopping } from '@/state/shopping';
 import { CATEGORY_LABELS } from '@/domain/constants';
 import type { Ingredient, Recipe } from '@/domain/schema';
-import { scaleIngredients, formatQuantity } from '@/domain/scaling';
-import { ALLERGEN_LABEL, BASIS_LABEL, CUISINE_LABEL, DIET_LABEL, PASTA_LABEL, PLATFORM_LABEL, TECHNIQUE_LABEL } from '@/domain/labels';
+import { scaleIngredients, formatQuantity, scalingNotes, servingsFromParam, clampServings, SERVINGS_DEFAULT, SERVINGS_MAX, SERVINGS_MIN } from '@/domain/scaling';
+import { ALLERGEN_LABEL, AUDIT_LABEL, BASIS_LABEL, CUISINE_LABEL, DIET_LABEL, PASTA_LABEL, PLATFORM_LABEL, TECHNIQUE_LABEL } from '@/domain/labels';
 import { RecipeVisual } from '@/components/RecipeVisual';
 import { RecipeNumber } from '@/components/Brand';
+import { AVAILABILITY_HINTS, AVAILABILITY_LABELS } from '@/domain/availability';
 import { RatingRow } from '@/components/Rating';
 import { RecipeCard } from '@/components/RecipeCard';
 import { TechniqueGlyph } from '@/components/TechniqueGlyph';
@@ -60,6 +61,8 @@ export default function RecipeDetail() {
   usePageTitle(recipe?.title ?? (ready ? 'Ricetta non trovata' : undefined));
 
   if (!ready) return <Loading label="Apro la ricetta" />;
+  // Link a una ricetta poi accorpata: si apre quella che la sostituisce, con il suo indirizzo.
+  if (recipe && recipe.slug !== slug) return <Navigate to={`/ricette/${recipe.slug}`} replace />;
   if (!recipe)
     return (
       <div className="page wrap">
@@ -84,14 +87,17 @@ function Detail({ recipe: r, all }: { recipe: Recipe; all: Recipe[] }) {
   const toast = useToast();
   const { has, toggle } = useCollections();
   const { can } = useAuth();
-  const servings = Math.min(12, Math.max(1, Number(params.get('porzioni')) || r.servings));
+  // Persone (M07): 1–8, default 2. Le dosi salvate sono quelle della fonte; la vista ricalcola sempre dalla base.
+  const servings = servingsFromParam(params.get('porzioni'));
   const setServings = (n: number) => {
     const p = new URLSearchParams(params);
-    if (n === r.servings) p.delete('porzioni');
-    else p.set('porzioni', String(n));
+    const v = clampServings(n);
+    if (v === SERVINGS_DEFAULT) p.delete('porzioni');
+    else p.set('porzioni', String(v));
     setParams(p, { replace: true, preventScrollReset: true });
   };
   const ings = useMemo(() => scaleIngredients(r.ingredients, r.servings, servings), [r, servings]);
+  const notes = useMemo(() => scalingNotes(r.ingredients, r.servings, servings), [r, servings]);
   const rel = useMemo(() => related(all, r), [all, r]);
   const fav = has('favorite', r.id);
   const toTry = has('to_try', r.id);
@@ -121,9 +127,17 @@ function Detail({ recipe: r, all }: { recipe: Recipe; all: Recipe[] }) {
           <h1 className="t-h1 recipe-hero__title">{r.title}</h1>
           {archived && <p className="pill">Archiviata</p>}
           <p className="recipe-hero__desc">{r.description}</p>
+          {r.tags.includes('pastata-001') && (
+            <p className="t-small">
+              <Link to="/la-nostra-storia" className="link-more">
+                Ispirata alla Pastata #001 · la nostra storia
+              </Link>
+            </p>
+          )}
           <ul className="meta-list t-small" aria-label="In breve">
             <li>{PASTA_LABEL[r.pasta.shape]}</li>
             <li>{CUISINE_LABEL[r.cuisine] ?? r.cuisine}</li>
+            <li title={AVAILABILITY_HINTS[r.availability.level]}>{AVAILABILITY_LABELS[r.availability.level]}</li>
             {r.diets.map((d) => (
               <li key={d}>{DIET_LABEL[d]}</li>
             ))}
@@ -133,6 +147,7 @@ function Detail({ recipe: r, all }: { recipe: Recipe; all: Recipe[] }) {
             <RatingRow kind="speed" value={r.ratings.speed} extra={`${r.times.total} min`} />
             <RatingRow kind="complexity" value={r.ratings.complexity} />
           </dl>
+          {r.editorial.complexityWhy && <p className="t-small t-muted recipe-hero__why">{r.editorial.complexityWhy}</p>}
           <dl className="times t-small">
             <div>
               <dt>Preparazione</dt>
@@ -142,6 +157,12 @@ function Detail({ recipe: r, all }: { recipe: Recipe; all: Recipe[] }) {
               <dt>Cottura</dt>
               <dd className="t-data">{r.times.cook} min</dd>
             </div>
+            {r.times.active != null && (
+              <div>
+                <dt>Mani in pasta</dt>
+                <dd className="t-data">{r.times.active} min</dd>
+              </div>
+            )}
             <div>
               <dt>In tutto</dt>
               <dd className="t-data">{r.times.total} min</dd>
@@ -152,7 +173,7 @@ function Detail({ recipe: r, all }: { recipe: Recipe; all: Recipe[] }) {
       </header>
 
       <div className="action-bar wrap" role="group" aria-label="Azioni sulla ricetta">
-        <Link to={`/ricette/${r.slug}/cucina${servings !== r.servings ? `?porzioni=${servings}` : ''}`} className="btn btn--primary action-bar__main">
+        <Link to={`/ricette/${r.slug}/cucina${servings !== SERVINGS_DEFAULT ? `?porzioni=${servings}` : ''}`} className="btn btn--primary action-bar__main">
           <ChefHat size={18} strokeWidth={1.75} aria-hidden="true" /> Cucina adesso
         </Link>
         <button type="button" className={`tool ${fav ? 'is-on' : ''}`} aria-pressed={fav} onClick={() => void toggle('favorite', r.id)}>
@@ -196,21 +217,42 @@ function Detail({ recipe: r, all }: { recipe: Recipe; all: Recipe[] }) {
             <h2 id="h-ing" className="t-h2">
               Ingredienti
             </h2>
-            <div className="stepper" role="group" aria-label="Porzioni">
-              <button type="button" className="icon-btn" aria-label="Una porzione in meno" disabled={servings <= 1} onClick={() => setServings(servings - 1)}>
+            <div className="stepper" role="group" aria-label="Persone">
+              <button type="button" className="icon-btn" aria-label="Una persona in meno" disabled={servings <= SERVINGS_MIN} onClick={() => setServings(servings - 1)}>
                 <Minus size={18} aria-hidden="true" />
               </button>
               <output className="stepper__value" aria-live="polite">
                 <span className="t-data">{servings}</span> {servings === 1 ? 'persona' : 'persone'}
               </output>
-              <button type="button" className="icon-btn" aria-label="Una porzione in più" disabled={servings >= 12} onClick={() => setServings(servings + 1)}>
+              <button type="button" className="icon-btn" aria-label="Una persona in più" disabled={servings >= SERVINGS_MAX} onClick={() => setServings(servings + 1)}>
                 <Plus size={18} aria-hidden="true" />
               </button>
             </div>
           </div>
-          {servings !== r.servings && (
-            <p className="t-small t-faint">Quantità ricalcolate da {r.servings}. Sale, pepe e “q.b.” restano a occhio; le spezie crescono un po' meno.</p>
-          )}
+          <label className="servings-slider">
+            <span className="sr-only">Persone</span>
+            <input
+              type="range"
+              min={SERVINGS_MIN}
+              max={SERVINGS_MAX}
+              step={1}
+              value={servings}
+              aria-valuetext={`${servings} ${servings === 1 ? 'persona' : 'persone'}`}
+              onChange={(e) => setServings(Number(e.currentTarget.value))}
+            />
+          </label>
+          <p className="t-small t-faint">
+            {r.audit?.servingsEstimated
+              ? `Quantità della fonte; le porzioni (${r.servings}) sono una nostra stima, perché la fonte non le dichiara. `
+              : ''}
+            {servings === r.servings ? 'Sono le dosi originali della ricetta.' : `Ricalcolate dalle dosi originali (per ${r.servings}${r.audit?.servingsEstimated ? ', stimate' : ''}).`}{' '}
+            Sale, pepe e “q.b.” restano a occhio; tempi e temperature non cambiano.
+          </p>
+          {notes.map((n) => (
+            <p key={n} className="t-small t-muted">
+              {n}
+            </p>
+          ))}
           {GROUPS.map(([g, label]) => {
             const list = ings.filter((i) => i.group === g);
             if (!list.length) return null;
@@ -220,7 +262,7 @@ function Detail({ recipe: r, all }: { recipe: Recipe; all: Recipe[] }) {
                 <ul className="ing-list">
                   {list.map((i, k) => (
                     <li key={k} className={`ing ${i.optional ? 'ing--optional' : ''}`}>
-                      <span className="ing__qty t-data">{formatQuantity(i.qty, i.unit)}</span>
+                      <span className="ing__qty t-data">{formatQuantity(i.qty, i.unit, i.qtyMax)}</span>
                       <span className="ing__name">
                         {i.name}
                         {i.optional && <span className="ing__tag"> facoltativo</span>}
@@ -232,6 +274,20 @@ function Detail({ recipe: r, all }: { recipe: Recipe; all: Recipe[] }) {
               </div>
             );
           })}
+          {r.availability.special.length > 0 && (
+            <div className="ing-group ing-special">
+              <h3 className="ing-group__title">Da cercare</h3>
+              <ul className="ing-special__list t-small">
+                {r.availability.special.map((sp) => (
+                  <li key={sp.name}>
+                    <strong>{sp.name}</strong>
+                    {sp.level === 'C' ? ' — negozio specializzato. ' : ' — supermercato ben fornito. '}
+                    {sp.alternative ? `In alternativa: ${sp.alternative}.` : 'Nessuna alternativa che regga.'}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
           {r.pasta.alternatives.length > 0 && (
             <p className="t-small t-muted">
               Al posto di {PASTA_LABEL[r.pasta.shape].toLowerCase()}: {r.pasta.alternatives.map((a) => PASTA_LABEL[a].toLowerCase()).join(', ')}.
@@ -340,10 +396,12 @@ function Detail({ recipe: r, all }: { recipe: Recipe; all: Recipe[] }) {
             <span className="t-small t-faint"> {r.source.domain}</span>
           </a>
         </p>
-        <p className={`t-small ${r.source.contentBasis === 'title' ? 'basis-warn' : 't-muted'}`}>{BASIS_LABEL[r.source.contentBasis]}.</p>
+        <p className={`t-small ${r.source.contentBasis === 'title' ? 'basis-warn' : 't-muted'}`}>
+          {BASIS_LABEL[r.source.contentBasis]}.{r.audit ? ` ${AUDIT_LABEL[r.audit.status]}.` : ''}
+        </p>
         {r.editorial.adapted && <p className="t-small t-muted">Adattamento: {r.editorial.adapted}</p>}
         <p className="t-small t-faint">
-          Testo riscritto da PASTATA?!; dosi per {r.servings} persone{r.editorial.estimated ? ', tempi e quantità in parte stimati' : ''}. Fonte controllata il{' '}
+          Testo riscritto da PASTATA?!; dosi originali per {r.servings} {r.servings === 1 ? 'porzione' : 'porzioni'}{r.audit?.servingsEstimated ? ' (porzioni stimate da noi, la fonte non le dichiara)' : ''}{r.editorial.estimated ? ', tempi e quantità in parte stimati' : ''}. Fonte controllata il{' '}
           <span className="t-data">{r.source.verifiedAt.split('-').reverse().join('.')}</span>.
         </p>
       </section>

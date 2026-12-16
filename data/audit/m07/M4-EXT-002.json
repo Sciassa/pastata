@@ -1,0 +1,143 @@
+{
+ "candidate_id": "M4-EXT-002",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "page",
+ "source_url": "https://www.cademartori.it/it/ricette/pasta-radicchio-taleggio/",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "trascritte dalla pagina per 4 (350 g di pasta, 1 cespo, 100 g taleggio, 50 g noci, 1 bicchiere di vino)",
+  "tempi": "la fonte non li dichiara; acqua 10 + stufatura in parallelo + pasta 11 + mantecatura",
+  "passaggi": "metodo della fonte: cipolla dorata, radicchio, vino a stufare, taleggio a dadini in padella, noci tritate",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine, latte, frutta a guscio, solfiti (vino)"
+ },
+ "findings": [
+  "Pagina senza JSON-LD: ingredienti trascritti dal testo (4 persone).",
+  "Dosi per 2 precedenti (190/180/75/25 g) sostituite con quelle della fonte.",
+  "Olio q.b. nella lista ma «un cucchiaio» nel procedimento: 1 cucchiaio.",
+  "Formato: maccheroni nella fonte, rigatoni mantenuti con nota.",
+  "Radicchio stufato con il vino (non solo sfumato) e taleggio unito in padella come nella fonte."
+ ],
+ "decision": "publish",
+ "patch": {
+  "ingredients": [
+   {
+    "name": "rigatoni",
+    "qty": 350,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "note": "maccheroni nella fonte",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "radicchio",
+    "qty": 1,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": true,
+    "note": "un cespo",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "taleggio",
+    "qty": 100,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "gherigli di noce",
+    "qty": 50,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "cipolla",
+    "qty": 1,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "vino rosso",
+    "qty": 1,
+    "unit": "bicchiere",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio extravergine d’oliva",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pepe",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Metti a bollire l'acqua salata per la pasta; monda e lava il radicchio e affettalo, trita finemente la cipolla e trita i gherigli di noce.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "Fai dorare la cipolla in una padella antiaderente con l'olio, poi aggiungi il radicchio e mescola per insaporire.",
+    "minutes": 5,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Sfuma con il vino rosso e lascia stufare il radicchio, regolando di sale e pepe e aggiungendo un mestolo d'acqua di cottura se serve; intanto cuoci i rigatoni al dente.",
+    "minutes": 8,
+    "timer_min": null,
+    "technique": "simmer"
+   },
+   {
+    "text": "Scola la pasta e trasferiscila in padella, aggiungi il taleggio a dadini e mescola finché fonde. Completa con le noci tritate e servi.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "prep_min": 10,
+  "cook_min": 17,
+  "total_min": 27,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://www.cademartori.it/it/ricette/pasta-radicchio-taleggio/"
+ }
+}

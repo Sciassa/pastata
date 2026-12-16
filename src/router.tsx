@@ -4,7 +4,14 @@ import { RouteError } from './pages/RouteError';
 import HomePage from './pages/Home';
 import { Loading } from './components/States';
 
-const lazy = (load: () => Promise<{ default: React.ComponentType }>) => async () => ({ Component: (await load()).default });
+import { loadStaticCatalog } from './state/catalog';
+
+// Ogni pagina (tranne la home, che disegna subito la scena) si monta quando anche il catalogo statico è pronto.
+// Se il catalogo non arriva la pagina si apre lo stesso e mostra il suo stato d'errore.
+const lazy = (load: () => Promise<{ default: React.ComponentType }>) => async () => {
+  const [m] = await Promise.all([load(), loadStaticCatalog().catch(() => null)]);
+  return { Component: m.default };
+};
 
 const routes: RouteObject[] = [
   {
@@ -28,6 +35,7 @@ const routes: RouteObject[] = [
       { path: 'admin', lazy: lazy(() => import('./pages/Admin')) },
       { path: 'admin/ricette/nuova', lazy: lazy(() => import('./pages/RecipeEditor')) },
       { path: 'admin/ricette/:id', lazy: lazy(() => import('./pages/RecipeEditor')) },
+      { path: 'guida', lazy: lazy(() => import('./pages/Guide')) },
       { path: 'la-nostra-storia', lazy: lazy(() => import('./pages/Story')) },
       { path: 'regalo', lazy: lazy(() => import('./pages/Gift')) },
       { path: 'profilo', lazy: lazy(() => import('./pages/Profile')) },

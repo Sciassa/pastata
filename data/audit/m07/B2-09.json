@@ -1,0 +1,191 @@
+{
+ "candidate_id": "B2-09",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "page",
+ "source_url": "https://dailyherald.com/20240312/food/crispy-fried-pasta-pairs-a-savory-crunch-with-chickpeas",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 4: 9 oz di fettuccine → 255 g, scatola di ceci 15½ oz → 439 g, 1/4 cup d'olio → 60 ml, 3/4 cup di liquido → 180 ml, 2¼ cup d'acqua → 540 ml (1 cup = 240 ml), 2 foglie d'alloro; prezzemolo 1/2 cup → 30 g (C1, USDA)",
+  "tempi": "tostatura 12-14 min + ceci + 6 min di cottura: totale 30 (fonte 35)",
+  "passaggi": "metodo della fonte, tutto in una pentola",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine, uova"
+ },
+ "findings": [
+  "Conversione documentata (C1): prezzemolo 1/2 cup = 30 g (USDA FoodData Central 170416, Parsley, fresh: 1 cup chopped = 60 g; la tabella King Arthur non lo riporta).",
+  "Metodo dell'app diverso dalla fonte (un terzo della pasta fritto, resto lessato a parte, aglio e peperoncino): rifatto come nella fonte, tutto in una pentola.",
+  "Aglio e peperoncino non presenti nella fonte: tolti.",
+  "Liquidi convertiti con 1 cup = 240 ml."
+ ],
+ "decision": "publish",
+ "patch": {
+  "description_it": "Ispirata ai ciceri e tria pugliesi: metà delle fettuccine fresche si tosta nell'olio finché croccante, l'altra metà cuoce nella stessa pentola con i ceci, l'alloro e il loro liquido. Scorza di limone e prezzemolo alla fine.",
+  "mistakes": [
+   "Olio non abbastanza caldo: la pasta assorbe olio e resta molle",
+   "Fuoco troppo alto durante la tostatura: la pasta brucia fuori prima di diventare croccante"
+  ],
+  "substitutions": [
+   "Fettuccine fresche → pappardelle secche all'uovo in nidi, come suggerisce la fonte (si tostano in circa 8 minuti)",
+   "Alloro → rosmarino"
+  ],
+  "equipment": [
+   "pentola larga",
+   "schiumarola",
+   "ciotola"
+  ],
+  "ingredients": [
+   {
+    "name": "fettuccine fresche all'uovo",
+    "qty": 255,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "note": "9 oz",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "ceci in scatola",
+    "qty": 439,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "pantry": true,
+    "note": "una scatola da 15½ oz, scolati; liquido tenuto da parte",
+    "optional": false
+   },
+   {
+    "name": "liquido dei ceci",
+    "qty": 180,
+    "unit": "ml",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "3/4 di cup; integra con acqua se non basta",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "acqua",
+    "qty": 540,
+    "unit": "ml",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "2 cup e 1/4",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "qty": 60,
+    "unit": "ml",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "1/4 di cup",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "alloro",
+    "qty": 2,
+    "unit": "foglia",
+    "group": "condimento",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "scorza di limone grattugiata",
+    "qty": 2,
+    "unit": "cucchiaino",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "succo di limone",
+    "qty": 1,
+    "unit": "cucchiaino",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "prezzemolo",
+    "qty": 30,
+    "unit": "g",
+    "group": "guarnizione",
+    "note": "1/2 cup di foglie poco pressate, tritate",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sale",
+    "qty": 1,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "kosher nella fonte",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pepe nero",
+    "qty": 0.75,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Taglia le fettuccine in pezzi di circa 5 cm e dividile in due metà; scola i ceci tenendo da parte il liquido; trita il prezzemolo e grattugia la scorza del limone.",
+    "minutes": 4,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "In una pentola larga a fuoco medio metti l'olio e metà della pasta e cuoci mescolando di tanto in tanto finché è croccante e ben dorata, 12-14 minuti. Trasferiscila con una schiumarola in una ciotola.",
+    "minutes": 13,
+    "timer_min": 13,
+    "technique": "fry"
+   },
+   {
+    "text": "Nell'olio rimasto aggiungi i ceci e l'alloro e cuoci mescolando 2-4 minuti, finché i ceci si scuriscono appena e l'alloro è tostato.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "toast"
+   },
+   {
+    "text": "Unisci la pasta rimasta, il liquido dei ceci, l'acqua, il sale e il pepe; porta a sobbollire a fuoco medio-alto e cuoci i pezzi di pasta circa 2 minuti, finché si ammorbidiscono.",
+    "minutes": 4,
+    "timer_min": 2,
+    "technique": "simmer"
+   },
+   {
+    "text": "Aggiungi la pasta croccante e cuoci a fuoco dolce, mescolando spesso, finché la pasta morbida è al dente e il sugo vela, circa 4 minuti.",
+    "minutes": 4,
+    "timer_min": 4,
+    "technique": "simmer"
+   },
+   {
+    "text": "Togli dal fuoco ed elimina l'alloro; unisci scorza e succo di limone e prezzemolo, assaggia e regola di sale e pepe.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "mix"
+   }
+  ],
+  "prep_min": 4,
+  "cook_min": 26,
+  "total_min": 30,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://dailyherald.com/20240312/food/crispy-fried-pasta-pairs-a-savory-crunch-with-chickpeas"
+ }
+}

@@ -1,0 +1,166 @@
+{
+ "candidate_id": "M5-EXT-062",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "page",
+ "source_url": "https://www.evabaldini.it/post/primo-piatto-pasta-con-merluzzo-pomodorini-e-olive",
+ "source_servings": 2,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 2 (120 g di pasta integrale, 200 g di merluzzo, 180-200 g di pomodorini, 25-30 g di olive)",
+  "tempi": "non dichiarati dalla fonte: acqua 10 + pasta integrale 10 + mantecatura; totale 25",
+  "passaggi": "pomodorini con aglio e poca acqua, merluzzo, olive; olio solo a crudo come nella fonte",
+  "sicurezza": "pesce cotto fino a opaco (63 °C)",
+  "allergeni": "glutine, pesce"
+ },
+ "findings": [
+  "Fonte senza JSON-LD letta come pagina (2 porzioni): lista trascritta.",
+  "Pasta 190 g dell'app ridotta a 120 g di pasta integrale come nella fonte; merluzzo 220 → 200 g.",
+  "Pomodorini cotti con aglio e poca acqua, olio a crudo alla fine (l'app usava olio in cottura).",
+  "Limone: solo scorza grattugiata q.b."
+ ],
+ "decision": "publish",
+ "patch": {
+  "title_it": "Pasta integrale con merluzzo, olive nere e pomodorini",
+  "pasta_alternatives": [
+   "penne",
+   "mezze-maniche",
+   "spaghetti",
+   "linguine"
+  ],
+  "ingredients": [
+   {
+    "name": "pasta corta integrale",
+    "qty": 120,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "note": "fusilli o altro formato corto",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "filetti di merluzzo",
+    "qty": 200,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "pomodorini",
+    "qty": 180,
+    "qty_max": 200,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olive nere o taggiasche denocciolate",
+    "qty": 25,
+    "qty_max": 30,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "aglio",
+    "qty": 1,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "piccolo",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "scorza di limone non trattato",
+    "qty": null,
+    "unit": "qb",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "prezzemolo fresco",
+    "qty": null,
+    "unit": "qb",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pepe",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 2,
+  "steps": [
+   {
+    "text": "Metti a bollire l'acqua leggermente salata. Lava e dimezza i pomodorini; taglia il merluzzo a bocconcini (se surgelato, scongelalo in frigorifero e tamponalo).",
+    "minutes": 8,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "Cuoci i pomodorini in una padella capiente con l'aglio e poca acqua a fuoco medio per qualche minuto, finché sono morbidi e hanno rilasciato il succo.",
+    "minutes": 6,
+    "timer_min": null,
+    "technique": "simmer"
+   },
+   {
+    "text": "Unisci il merluzzo e cuocilo pochi minuti mescolando con delicatezza; aggiungi le olive e prosegui ancora qualche minuto, schiacciando alcuni pomodorini; regola di sale e pepe.",
+    "minutes": 6,
+    "timer_min": null,
+    "technique": "simmer"
+   },
+   {
+    "text": "Nel frattempo lessa la pasta e scolala al dente, tenendo da parte un po' d'acqua di cottura.",
+    "minutes": 10,
+    "timer_min": 10,
+    "technique": "boil"
+   },
+   {
+    "text": "Salta la pasta nel condimento per qualche istante, allungando con poca acqua di cottura se serve; spegni e completa con prezzemolo tritato, scorza di limone grattugiata e un filo d'olio a crudo.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "prep_min": 8,
+  "cook_min": 17,
+  "total_min": 25,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://www.evabaldini.it/post/primo-piatto-pasta-con-merluzzo-pomodorini-e-olive"
+ }
+}

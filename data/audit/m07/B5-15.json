@@ -1,0 +1,152 @@
+{
+ "candidate_id": "B5-15",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://blog.giallozafferano.it/chezbibia/ricetta-pasta-cacio-e-uova",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 4 (350 g di ditali, 4 uova, 50 + 50 g di formaggi); burro, prezzemolo e aglio come nella fonte",
+  "tempi": "fonte 5/10 senza totale; acqua 10 + pasta 10 + mantecatura: 22",
+  "passaggi": "metodo della fonte: uova e formaggi in ciotola, burro all'aglio, mantecatura a fiamma bassa con un mestolo d'acqua",
+  "sicurezza": "uova freschissime o pastorizzate; mantecare a fiamma bassa finché la crema si rapprende (≥ 70 °C)",
+  "allergeni": "glutine, uova, latte"
+ },
+ "findings": [
+  "Dosi già quelle della fonte per 4.",
+  "Mantecatura a fiamma bassa come nella fonte (non a fuoco spento); aglio lasciato in padella; tolto '2 cucchiai' dal passaggio.",
+  "Complessità 4 → 3: una sola emulsione sensibile."
+ ],
+ "decision": "publish",
+ "patch": {
+  "complexity_rating": 3,
+  "complexity_why": "Una sola fase delicata: la crema di uova va rappresa a fiamma bassa senza strapparla.",
+  "food_safety": [
+   "Usa uova freschissime o pastorizzate e manteca a fiamma bassa finché la crema si rapprende leggermente (almeno 70 °C); servi subito e non conservare gli avanzi."
+  ],
+  "ingredients": [
+   {
+    "name": "ditali rigati",
+    "qty": 350,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "uova",
+    "qty": 4,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": true,
+    "note": "freschissime o pastorizzate",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "pecorino grattugiato",
+    "qty": 50,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "parmigiano grattugiato",
+    "qty": 50,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "aglio",
+    "qty": 1,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "burro",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "note": "una noce",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "prezzemolo tritato",
+    "qty": null,
+    "unit": "qb",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pepe nero",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Porta a bollore abbondante acqua salata e cuoci i ditali al dente.",
+    "minutes": 20,
+    "timer_min": 10,
+    "technique": "boil"
+   },
+   {
+    "text": "Intanto in una ciotola sbatti le uova con un pizzico di sale, poi incorpora pecorino, parmigiano e un po' di prezzemolo tritato.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "whisk"
+   },
+   {
+    "text": "In una padella ampia sciogli una noce di burro e lascia dorare lo spicchio d'aglio sbucciato.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Scola la pasta al dente tenendo da parte un po' di acqua di cottura; versala nella padella con un mestolo d'acqua di cottura e il composto di uova e manteca a fiamma bassa, finché le uova si rapprendono leggermente intorno alla pasta senza seccarsi.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "emulsify"
+   },
+   {
+    "text": "Servi subito con altro prezzemolo e pepe macinato al momento.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "prep_min": 4,
+  "cook_min": 18,
+  "total_min": 22,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://blog.giallozafferano.it/chezbibia/ricetta-pasta-cacio-e-uova"
+ }
+}

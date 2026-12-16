@@ -1,0 +1,212 @@
+{
+ "candidate_id": "B4-25",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://minimalistbaker.com/creamy-vegan-pink-pasta-30-minutes",
+ "source_servings": 5,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 5 (12 oz = 340,2 g di pasta; anacardi 90 g come da fonte; 15 oz = 425,2 g di pomodori; 1 cup d'acqua = 240 ml); cipolla 1 cup a dadini → 142 g (C1, King Arthur)",
+  "tempi": "fonte 10/20/30 confermati: ammollo durante la cottura del sugo",
+  "passaggi": "metodo della fonte: sugo coperto 10 minuti, crema di anacardi frullata con acqua e unita al sugo, acqua di cottura per la densità",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine, frutta a guscio (anacardi)"
+ },
+ "findings": [
+  "Conversione documentata (C1): cipolla a dadini 1 cup = 142 g (King Arthur, Onions fresh diced; prima stimata 160 g).",
+  "Dosi per 2 stimate sostituite con quelle della fonte per 5 (pomodori 425 g, non 625; olio 2 cucchiai; anacardi 90 g).",
+  "Basilico solo per guarnire come nella fonte; il concentrato va con i pomodori, non tostato col soffritto; aggiunto peperoncino in fiocchi della fonte.",
+  "Ammollo in acqua (non bollente) come nella fonte."
+ ],
+ "decision": "publish",
+ "patch": {
+  "complexity_rating": 2,
+  "complexity_why": "Sugo semplice e crema di anacardi frullata, senza fasi delicate.",
+  "ingredients": [
+   {
+    "name": "penne",
+    "qty": 340.2,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sale grosso",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "per l'acqua della pasta",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "anacardi crudi",
+    "qty": 90,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "cipolla bianca o dorata a dadini",
+    "qty": 142,
+    "unit": "g",
+    "group": "condimento",
+    "pantry": true,
+    "note": "1 cup",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "aglio",
+    "qty": 4,
+    "qty_max": 5,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "tritato",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "peperoncino in fiocchi",
+    "qty": 0.5,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pomodori frantumati",
+    "qty": 425.2,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "concentrato di pomodoro",
+    "qty": 1.5,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "sale fino",
+    "qty": 0.75,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "lievito alimentare in scaglie",
+    "qty": 1.5,
+    "qty_max": 2,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "acqua per la crema",
+    "qty": 240,
+    "unit": "ml",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "basilico fresco",
+    "qty": null,
+    "unit": "qb",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "formaggio vegano grattugiato",
+    "qty": null,
+    "unit": "qb",
+    "group": "guarnizione",
+    "optional": true,
+    "note": "tipo parmigiano",
+    "essential": false,
+    "pantry": false
+   }
+  ],
+  "servings": 5,
+  "steps": [
+   {
+    "text": "Metti gli anacardi in una ciotola, coprili con abbondante acqua e lasciali in ammollo. Metti sul fuoco una pentola d'acqua ben salata per la pasta e trita cipolla e aglio.",
+    "minutes": 5,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "In una padella larga a bordi alti scalda l'olio a fuoco medio e cuoci la cipolla 4-5 minuti, finché è tenera; aggiungi aglio e peperoncino e cuoci 30 secondi, finché profumano.",
+    "minutes": 5,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Unisci pomodori frantumati, concentrato e sale fino e porta a bollore; abbassa, copri e sobbolli 10 minuti, finché il sugo si addensa.",
+    "minutes": 11,
+    "timer_min": 10,
+    "technique": "simmer"
+   },
+   {
+    "text": "Quando l'acqua bolle cuoci le penne al dente secondo la confezione, mescolando all'inizio; conserva mezza tazza di acqua di cottura e scola.",
+    "minutes": 11,
+    "timer_min": 11,
+    "technique": "boil"
+   },
+   {
+    "text": "Scola gli anacardi e frullali con il lievito alimentare e l'acqua per la crema fino a una crema liscia.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "blend"
+   },
+   {
+    "text": "Versa la crema di anacardi nel sugo e mescola; aggiungi acqua di cottura poca alla volta finché la salsa è densa ma versabile. Assaggia e regola con concentrato, lievito, peperoncino o sale.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "mix"
+   },
+   {
+    "text": "Unisci le penne alla salsa e mescola: devono essere ben condite. Servi con basilico e, se vuoi, formaggio vegano.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "prep_min": 10,
+  "cook_min": 20,
+  "total_min": 30,
+  "source_total_min": 30,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://minimalistbaker.com/creamy-vegan-pink-pasta-30-minutes"
+ }
+}

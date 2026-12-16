@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { makeRecipe } from '@/test/fixtures';
-import { scaleIngredients, formatQuantity, formatNumber } from './scaling';
+import { scaleIngredients, formatQuantity, formatNumber, scalingNotes, servingsFromParam } from './scaling';
 import { speedFromMinutes, ratingLabel } from './ratings';
 import { applyFilters, EMPTY_FILTERS, filtersToParams, paramsToFilters, searchScore } from './filters';
 import { drawRecipe, seeded } from './draw';
@@ -8,55 +8,85 @@ import { aggregate, shoppingText } from './shopping';
 import { matchPantry } from './pantry';
 import { normalizeIngredient, dietFlags, shoppingCategory } from './ingredients';
 import { findDuplicates } from './dedup';
-import { reconcile } from './reconcile';
+import { countActive, reconcile } from './reconcile';
 import { canonicalUrl, slugify, shortHash } from './text';
-import { CATEGORIES, DIETS } from './schema';
+import { CATEGORIES, DIETS, type Ingredient } from './schema';
 import { DEFAULT_STORY, readStory, storyParts } from './settings';
+import { classifyAvailability } from './availability';
 
-describe('porzioni', () => {
-  const r = makeRecipe();
-  it('scala linearmente grammi e arrotonda in modo da cucina', () => {
-    const s = scaleIngredients(r.ingredients, 2, 3);
-    expect(s[0]!.qty).toBe(270);
-    expect(s[1]!.qty).toBe(380); // 375 → 380
+describe('porzioni (M07: lineare dalla base, arrotondato solo a video)', () => {
+  const ing = (name: string, qty: number | null, unit: Ingredient['unit'], extra: Partial<Ingredient> = {}): Ingredient => ({
+    name, qty, unit, group: 'condimento', essential: false, optional: false, pantry: false, ...extra,
   });
-  it('non tocca il q.b. e non scende sotto 1 spicchio', () => {
-    const s = scaleIngredients(r.ingredients, 2, 1);
-    expect(s[3]!.qty).toBeNull();
+  // Pasta alla cenere, dosi della fonte per 4.
+  const cenere = [ing('penne', 350, 'g', { group: 'pasta' }), ing('gorgonzola dolce', 150, 'g'), ing('olive nere', 40, 'g'), ing('panna fresca', 150, 'g'), ing('sale', null, 'qb')];
+  const show = (servings: number) => scaleIngredients(cenere, 4, servings).slice(0, 4).map((i) => formatQuantity(i.qty, i.unit));
+  it('tabella della pasta alla cenere: 1, 2, 3, 4, 6 persone', () => {
+    expect(show(1)).toEqual(['87,5 g', '37,5 g', '10 g', '37,5 g']);
+    expect(show(2)).toEqual(['175 g', '75 g', '20 g', '75 g']);
+    expect(show(3)).toEqual(['262,5 g', '112,5 g', '30 g', '112,5 g']);
+    expect(show(4)).toEqual(['350 g', '150 g', '40 g', '150 g']);
+    expect(show(6)).toEqual(['525 g', '225 g', '60 g', '225 g']);
+  });
+  it('2 → 1 → 8 → 2 torna esattamente alla base: si calcola sempre dalla fonte', () => {
+    let view = scaleIngredients(cenere, 4, 2);
+    for (const n of [1, 8, 2]) view = scaleIngredients(cenere, 4, n);
+    expect(view.map((i) => i.qty)).toEqual([175, 75, 20, 75, null]);
+    expect(scaleIngredients(cenere, 4, 4)).toEqual(cenere);
+  });
+  it('q.b., pizzichi e acqua di cottura non cambiano; unità, note e facoltativi restano', () => {
+    const list = [ing('sale', null, 'qb'), ing('noce moscata', 1, 'pizzico'), ing('acqua di cottura', 1, 'bicchiere', { scale: 'asNeeded' }), ing('pinoli', 20, 'g', { optional: true, note: 'tostati' })];
+    const s = scaleIngredients(list, 2, 6);
+    expect(s[0]!.qty).toBeNull();
+    expect(s[1]!.qty).toBe(1);
     expect(s[2]!.qty).toBe(1);
+    expect(s[3]).toMatchObject({ qty: 60, unit: 'g', optional: true, note: 'tostati' });
   });
-  it('le spezie in cucchiaini crescono meno che linearmente', () => {
-    const [x] = scaleIngredients(
-      [{ name: 'paprika', qty: 1, unit: 'cucchiaino', group: 'dispensa', essential: false, optional: false, pantry: true }],
-      2,
-      4,
-    );
-    expect(x!.qty).toBe(2); // 1.75 → 2 (al mezzo)
-    const [y] = scaleIngredients(
-      [{ name: 'paprika', qty: 1, unit: 'cucchiaino', group: 'dispensa', essential: false, optional: false, pantry: true }],
-      2,
-      3,
-    );
-    expect(y!.qty).toBe(1.5);
+  it('intervalli: entrambi gli estremi si scalano', () => {
+    const [x] = scaleIngredients([ing('olio', 2, 'cucchiaio', { qtyMax: 3 })], 2, 4);
+    expect(x).toMatchObject({ qty: 4, qtyMax: 6 });
+    expect(formatQuantity(x!.qty, x!.unit, x!.qtyMax)).toBe('4–6 cucchiai');
   });
-  it('formatta frazioni e plurali', () => {
-    expect(formatNumber(1.5)).toBe('1 ½');
-    expect(formatNumber(0.25)).toBe('¼');
+  it('mezzi spicchi, mezze uova e cucchiaini frazionari si mostrano come frazioni', () => {
+    const s = scaleIngredients([ing('aglio', 1, 'spicchio'), ing('uova', 1, 'pz'), ing('paprika', 1, 'cucchiaino')], 4, 2);
+    expect(s.map((i) => formatQuantity(i.qty, i.unit))).toEqual(['½ spicchio', '½', '½ cucchiaino']);
     expect(formatQuantity(1.5, 'cucchiaio')).toBe('1 ½ cucchiai');
-    expect(formatQuantity(1, 'spicchio')).toBe('1 spicchio');
-    expect(formatQuantity(null, 'qb')).toBe('q.b.');
-    expect(formatQuantity(1200, 'g')).toBe('1 kg'.replace('1', '1,2'));
+  });
+  it('un tuorlo per raviolone resta intero (politica per pezzo)', () => {
+    const list = [ing('tuorli', 4, 'pz', { scale: 'byPiece' }), ing('farina 00', 400, 'g', { scale: 'byBatch', component: 'impasto' })];
+    const s = scaleIngredients(list, 4, 3);
+    expect(s[0]!.qty).toBe(3);
+    expect(scaleIngredients(list, 4, 1)[0]!.qty).toBe(1);
+    expect(s[1]!.qty).toBe(300); // impasto: proporzionale, idratazione invariata
+    expect(scalingNotes(list, 4, 8).join(' ')).toMatch(/lotti/);
+  });
+  it('uova contate a pezzi: al mezzo uovo, almeno mezzo (mai "¼ uova" o "2 ¾ tuorli")', () => {
+    const list = [ing('uova', 1, 'pz'), ing('tuorli', 11, 'pz'), ing('cipolla', 1, 'pz'), ing('uova', 100, 'g')];
+    const s = scaleIngredients(list, 8, 2);
+    expect(s[0]!.qty).toBe(0.5); // 0,25 → almeno mezzo
+    expect(s[1]!.qty).toBe(3); // 2,75 → 3
+    expect(s[2]!.qty).toBe(0.25); // la cipolla si può dividere
+    expect(s[3]!.qty).toBe(25); // a peso resta proporzionale
+  });
+  it('farine e pesi piccoli con precisione al decimo', () => {
+    expect(formatQuantity(7.25, 'g')).toBe('7,3 g');
+    expect(formatQuantity(1200, 'g')).toBe('1,2 kg');
     expect(formatQuantity(3, 'pz')).toBe('3');
+    expect(formatQuantity(null, 'qb')).toBe('q.b.');
+    expect(formatNumber(0.25)).toBe('¼');
+  });
+  it('persone: 1–8, default 2', () => {
+    expect([null, '0', '1', '5', '8', '12', 'abc'].map(servingsFromParam)).toEqual([2, 2, 1, 5, 8, 8, 2]);
   });
 });
 
 describe('rating', () => {
   it('velocità dai minuti, con i confini della metodologia', () => {
-    expect([10, 11, 15, 16, 20, 21, 30, 31].map(speedFromMinutes)).toEqual([5, 4, 4, 3, 3, 2, 2, 1]);
+    expect([10, 20, 21, 25, 26, 30, 31, 40, 41, 60].map(speedFromMinutes)).toEqual([5, 5, 4, 4, 3, 3, 2, 2, 1, 1]);
   });
   it('etichette leggibili', () => {
     expect(ratingLabel('cost', 1)).toBe('Estremamente economica');
-    expect(ratingLabel('complexity', 4)).toBe('Richiede coordinazione');
+    expect(ratingLabel('complexity', 4)).toBe('Tecnica delicata');
   });
 });
 
@@ -242,6 +272,40 @@ describe('riconciliazione catalogo statico ↔ backend', () => {
     expect(arch.recipes).toEqual([]);
     expect(arch.archived[0]!.id).toBe(a.id);
   });
+  it('una scrittura diretta non pubblica candidate, non riattiva archiviate, non supera il tetto (M08)', () => {
+    const arch = makeRecipe({ id: 'archiviata', number: 600 });
+    const res = reconcile(
+      [a],
+      [
+        { id: 'candidata-coda', status: 'active', origin: 'catalog', data: makeRecipe({ id: 'candidata-coda', number: 601 }), updated_at: '1' },
+        { id: 'archiviata', status: 'active', origin: 'catalog', data: arch, updated_at: '2' },
+        { id: a.id, status: 'active', origin: 'custom', data: { ...a, title: 'Furto di id' }, updated_at: '3' },
+      ],
+      { staticArchivedIds: new Set(['archiviata']) },
+    );
+    expect(res.recipes.map((r) => r.id)).toEqual([a.id]);
+    expect(res.recipes[0]!.title).toBe(a.title);
+    expect(res.archived.map((r) => r.id)).toEqual(['archiviata']);
+    expect(res.invalid).toEqual(['candidata-coda', a.id]);
+    const n1 = makeRecipe({ id: 'n1', number: 701 });
+    const n2 = makeRecipe({ id: 'n2', number: 702 });
+    const cap = reconcile(
+      [a, b],
+      [
+        { id: 'n2', status: 'active', origin: 'custom', data: n2, updated_at: '2026-12-02' },
+        { id: 'n1', status: 'active', origin: 'custom', data: n1, updated_at: '2026-12-01' },
+      ],
+      { max: 3 },
+    );
+    expect(cap.recipes.map((r) => r.id)).toEqual([a.id, b.id, 'n1']);
+    expect(cap.archived.map((r) => r.id)).toEqual(['n2']);
+  });
+  it('ricalcola la velocità delle righe salvate con la scala precedente', () => {
+    const old = makeRecipe({ id: 'vecchia', number: 501 });
+    const saved = { ...old, times: { ...old.times, total: 18 }, ratings: { ...old.ratings, speed: 3 } };
+    const res = reconcile([], [{ id: 'vecchia', status: 'active', origin: 'custom', data: saved, updated_at: '' }]);
+    expect(res.recipes[0]!.ratings.speed).toBe(5);
+  });
 });
 
 describe('testo', () => {
@@ -280,5 +344,54 @@ describe('la nostra storia', () => {
     expect(p.closing).toBe('Il resto è ancora da cucinare.');
     expect(p.body).toHaveLength(4);
     expect(storyParts('Uno.\n\nDue.')).toEqual({ headline: 'Uno.', body: ['Due.'], closing: null });
+  });
+});
+
+describe('reperibilità', () => {
+  const ing = (name: string, optional = false) => ({ name, optional });
+  it('spesa semplice, particolare e sperimentale, con le alternative', () => {
+    expect(classifyAvailability([ing('spaghetti'), ing('aglio')]).level).toBe('A');
+    const b = classifyAvailability([ing('spaghetti'), ing('gochujang')]);
+    expect([b.level, b.adaptedLevel]).toEqual(['B', 'A']);
+    const c = classifyAvailability([ing('noodles'), ing('aceto nero di Chinkiang')]);
+    expect([c.level, c.adaptedLevel]).toEqual(['C', 'A']);
+    expect(classifyAvailability([ing('kimchi di cavolo')]).adaptedLevel).toBe('B');
+  });
+  it('un ingrediente facoltativo o con alternativa comune nel nome non alza il livello', () => {
+    expect(classifyAvailability([ing('panko', true)]).level).toBe('A');
+    expect(classifyAvailability([ing('kefalotyri o pecorino grattugiato')]).level).toBe('A');
+  });
+  it('filtro e URL', () => {
+    const plain = makeRecipe();
+    const exotic = makeRecipe({ availability: { level: 'C', adaptedLevel: 'A', special: [] } });
+    const f = { ...EMPTY_FILTERS, availMax: 'B' as const };
+    expect(applyFilters([plain, exotic], f)).toEqual([plain]);
+    expect(paramsToFilters(filtersToParams(f), { categories: [], diets: [] }).availMax).toBe('B');
+  });
+});
+
+describe('tetto di 215: conteggio unico di app, database e pubblicazione (M08)', () => {
+  const S = ['s1', 's2', 's3'];
+  const row = (id: string, origin: 'catalog' | 'custom', status: 'active' | 'archived' | 'deleted') => ({ id, origin, status });
+  it('conta statiche attive e nuove attive', () => {
+    expect(countActive(S, [])).toBe(3);
+    expect(countActive(S, [row('n1', 'custom', 'active'), row('n2', 'custom', 'archived')])).toBe(4);
+  });
+  it('archiviare o eliminare una statica libera un posto; modificarla no', () => {
+    expect(countActive(S, [row('s1', 'catalog', 'archived')])).toBe(2);
+    expect(countActive(S, [row('s2', 'catalog', 'deleted')])).toBe(2);
+    expect(countActive(S, [row('s3', 'catalog', 'active')])).toBe(3);
+  });
+  it('archiviare una nuova libera un posto; una nuova con id statico non conta due volte', () => {
+    expect(countActive(S, [row('n1', 'custom', 'archived')])).toBe(3);
+    expect(countActive(S, [row('s1', 'custom', 'active')])).toBe(3);
+  });
+  it('coincide con il catalogo riconciliato dell’app', () => {
+    const stat = S.map((id, i) => makeRecipe({ id, slug: id, number: i + 1 }));
+    const rows = [
+      { ...row('s1', 'catalog', 'archived'), data: null, updated_at: '2026-12-16T10:00:00Z' },
+      { ...row('n1', 'custom', 'active'), data: { ...makeRecipe({ id: 'n1', slug: 'n1', number: 9 }) }, updated_at: '2026-12-16T11:00:00Z' },
+    ];
+    expect(reconcile(stat, rows).recipes.length).toBe(countActive(S, rows));
   });
 });

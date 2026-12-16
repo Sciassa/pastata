@@ -1,0 +1,22 @@
+{
+ "candidate_id": "M5-EXT-077",
+ "status": "needs_review",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://ricetta.it/spaghetti-peperoni-e-crema-di-tonno",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "fonte per 4: 400 g di spaghetti, 1 peperone rosso, 120 g di tonno, 10 g di pomodorini (sic), 3 alici, 1 cucchiaio di capperi, 1 manciata di olive taggiasche, 1 spicchio d'aglio"
+ },
+ "findings": [
+  "Fonte letta (JSON-LD e pagina): '10 g di pomodorini' anche nel testo della pagina; non è un'incoerenza interna rimediabile con C4.",
+  "Il resto della ricetta è trascrivibile: basterebbe una conferma della dose dei pomodorini."
+ ],
+ "decision": "reserve",
+ "reason": "Riserva: la fonte (Ricetta.it, 4 persone) indica '10 g di pomodorini', dose palesemente errata e non correggibile senza inventare; olive a manciata.",
+ "patch": {
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://ricetta.it/spaghetti-peperoni-e-crema-di-tonno"
+ }
+}

@@ -53,7 +53,7 @@ function Entry() {
     );
   const recipe = e.recipeId ? byId.get(e.recipeId) : undefined;
   const title = entryTitle(e, byId);
-  const canEdit = can('editRecipes') || e.createdBy === user?.id;
+  const canEdit = can('editDiary') || e.createdBy === user?.id;
   const avg = averageScore(e);
 
   const download = async (p: DiaryPhoto) => {
@@ -102,7 +102,7 @@ function Entry() {
                 <button type="button" className="icon-btn icon-btn--sm" aria-label="Scarica foto" onClick={() => void download(p)}>
                   <Download size={16} aria-hidden="true" />
                 </button>
-                {(can('editRecipes') || p.createdBy === user?.id) && (
+                {(can('editDiary') || p.createdBy === user?.id) && (
                   <button type="button" className="icon-btn icon-btn--sm" aria-label="Elimina foto" onClick={() => setDelPhoto(p)}>
                     <Trash2 size={16} aria-hidden="true" />
                   </button>

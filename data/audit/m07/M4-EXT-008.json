@@ -1,0 +1,154 @@
+{
+ "candidate_id": "M4-EXT-008",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://altacucina.co/recipes/spaghetti-tonno-limone-pistacchio",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "dalla fonte per 4: 360 g spaghetti, 280 g tonno, 1 limone, 1 cucchiaio di pistacchi, 2 spicchi, 1 ciuffo di prezzemolo",
+  "tempi": "la fonte dichiara 15 min, irrealistici con l'acqua da portare a bollore: 22",
+  "passaggi": "metodo della fonte: acqua aromatizzata alla scorza, soffritto con succo e pistacchi, pasta risottata in padella, tonno a fine cottura",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine, pesce, frutta a guscio"
+ },
+ "findings": [
+  "Dosi per 2 precedenti (190/120 g) sostituite con quelle della fonte per 4; limone uno intero, aglio 2 spicchi.",
+  "Pepe di Sichuan come nella fonte (prima pepe generico).",
+  "Metodo riallineato: pasta finita in padella con acqua di cottura, tonno solo nell'ultimo minuto, pistacchi metà nel soffritto e metà al servizio.",
+  "Totale 15 della fonte irrealistico: 22 min."
+ ],
+ "decision": "publish",
+ "patch": {
+  "ingredients": [
+   {
+    "name": "spaghetti",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 360,
+    "unit": "g"
+   },
+   {
+    "name": "tonno al naturale sgocciolato",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 280,
+    "unit": "g"
+   },
+   {
+    "name": "limone non trattato",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 1,
+    "unit": "pz",
+    "note": "scorza e succo"
+   },
+   {
+    "name": "pistacchi sgusciati",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 1,
+    "unit": "cucchiaio"
+   },
+   {
+    "name": "prezzemolo",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 1,
+    "unit": "ciuffo"
+   },
+   {
+    "name": "aglio",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": 2,
+    "unit": "spicchio"
+   },
+   {
+    "name": "olio extravergine d’oliva",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "sale",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "pepe di Sichuan",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb"
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Metti a bollire l'acqua per la pasta con la scorza di metà dei limoni; affetta l'aglio a rondelle, separa i gambi del prezzemolo dalle foglie e trita le foglie, trita grossolanamente i pistacchi.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "In un'ampia padella scalda a fiamma bassa un giro generoso d'olio con l'aglio, i gambi del prezzemolo e una scorzetta di limone; aggiungi il succo del limone e metà dei pistacchi e cuoci per qualche minuto.",
+    "minutes": 4,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Quando l'acqua bolle togli le scorze di limone, salala con metà del sale abituale e cala gli spaghetti.",
+    "minutes": 5,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "A metà cottura trasferisci gli spaghetti nella padella e portali al dente aggiungendo man mano acqua di cottura bollente.",
+    "minutes": 5,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "Un minuto prima della fine unisci il tonno sgocciolato e spezzettato, parte del prezzemolo tritato, un filo d'olio e il pepe di Sichuan e manteca velocemente.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "Servi con i pistacchi rimasti, il prezzemolo restante, altro pepe a piacere e un po' di scorza di limone grattugiata.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "prep_min": 5,
+  "cook_min": 17,
+  "total_min": 22,
+  "source_total_min": 15,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://altacucina.co/recipes/spaghetti-tonno-limone-pistacchio"
+ }
+}

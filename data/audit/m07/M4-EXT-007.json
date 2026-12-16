@@ -1,0 +1,195 @@
+{
+ "candidate_id": "M4-EXT-007",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://www.casapappagallo.it/ricette/pasta-con-pesto-di-rucola-pomodorini-e-tonno",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "dalla fonte per 4: 400 g pasta, 600 g pomodorini, 300 g tonno, 40 g pinoli, 80 g rucola, 40 g parmigiano, mezzo spicchio per il pesto",
+  "tempi": "fonte 40 min complessivi: pesto, pomodorini da tagliare, acqua e pasta con il sugo in parallelo; valore plausibile, mantenuto",
+  "passaggi": "metodo della fonte: pesto senza pinoli, pomodorini saltati con aglio in camicia, tonno, pesto fuori dal fuoco, pinoli interi",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine, latte, pesce, frutta a guscio"
+ },
+ "findings": [
+  "La versione precedente toglieva il tonno, ingrediente principale della fonte: ripristinato (300 g) con titolo conforme.",
+  "Dosi per 2 precedenti sostituite con quelle della fonte per 4.",
+  "I pinoli nella fonte non vanno nel pesto: metà in padella e metà sui piatti.",
+  "Olio per il pesto «80 quanto basta» nella fonte, unità non indicata: q.b. con nota.",
+  "Totale 25 → 40 min, come la fonte."
+ ],
+ "decision": "publish",
+ "patch": {
+  "title_it": "Casarecce con pesto di rucola, pomodorini e tonno",
+  "description_it": "Pesto di rucola a crudo, pomodorini saltati e tonno, con pinoli interi sul piatto.",
+  "complexity_why": "Pesto a crudo e sugo veloce di pomodorini e tonno in parallelo alla pasta.",
+  "mistakes": [
+   "Non scaldare il pesto: va unito fuori dal fuoco.",
+   "Non cuocere il tonno a lungo: basta scaldarlo nel sugo."
+  ],
+  "visual": {
+   "sauce": "verde",
+   "hero": [
+    "greens",
+    "cherry-tomato",
+    "tuna"
+   ]
+  },
+  "adapted_append": "Revisione M07: ripristinato il tonno della fonte e le dosi originali per 4.",
+  "ingredients": [
+   {
+    "name": "casarecce",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 400,
+    "unit": "g",
+    "note": "nella fonte pasta senza formato indicato"
+   },
+   {
+    "name": "rucola",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 80,
+    "unit": "g",
+    "component": "pesto"
+   },
+   {
+    "name": "pomodorini",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 600,
+    "unit": "g",
+    "component": "sugo"
+   },
+   {
+    "name": "Parmigiano Reggiano",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 40,
+    "unit": "g",
+    "component": "pesto",
+    "note": "grattugiato"
+   },
+   {
+    "name": "pinoli",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 40,
+    "unit": "g",
+    "note": "interi, metà in padella e metà sui piatti"
+   },
+   {
+    "name": "aglio",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": 1,
+    "unit": "spicchio",
+    "component": "sugo",
+    "note": "in camicia"
+   },
+   {
+    "name": "olio extravergine d’oliva",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": 4,
+    "unit": "cucchiaio",
+    "component": "sugo"
+   },
+   {
+    "name": "sale",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "tonno sott'olio sgocciolato",
+    "qty": 300,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "component": "sugo",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "aglio per il pesto",
+    "qty": 0.5,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "pantry": true,
+    "component": "pesto",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "olio extravergine d’oliva per il pesto",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "component": "pesto",
+    "note": "qualche cucchiaio, secondo la densità",
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Frulla la rucola con un pizzico di sale, il parmigiano, l'aglio per il pesto e parte dell'olio per il pesto fino a un pesto omogeneo; regola la densità con altro olio e aggiusta di sale.",
+    "minutes": 5,
+    "timer_min": null,
+    "technique": "blend"
+   },
+   {
+    "text": "Metti a bollire l'acqua salata per la pasta; lava i pomodorini e tagliali a metà, sgocciola il tonno.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "Cuoci le casarecce. Intanto scalda l'olio in padella con lo spicchio d'aglio in camicia, fallo imbiondire, aggiungi i pomodorini e saltali a fiamma alta per pochi minuti.",
+    "minutes": 5,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Togli l'aglio, regola di sale, unisci il tonno e mescola tenendo il fuoco al minimo.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Scola la pasta al dente nella padella, ammorbidisci con poca acqua di cottura e lascia insaporire qualche istante; fuori dal fuoco aggiungi il pesto e metà dei pinoli e mescola. Servi con i pinoli rimasti sui piatti.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "prep_min": 15,
+  "cook_min": 25,
+  "total_min": 40,
+  "source_total_min": 40,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://www.casapappagallo.it/ricette/pasta-con-pesto-di-rucola-pomodorini-e-tonno"
+ }
+}

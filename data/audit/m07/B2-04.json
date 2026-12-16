@@ -1,0 +1,17 @@
+{
+ "candidate_id": "B2-04",
+ "status": "needs_review",
+ "reviewed_at": "2026-12-16",
+ "source_read": "none",
+ "source_url": "https://food52.com/recipes/84316-ditalini-herbs-chickpeas-yogurt-recipe",
+ "source_servings": null,
+ "checks": {
+  "fonte": "non letta: HTTP 429; alternativa PDF non in cache"
+ },
+ "findings": [
+  "Fonte non leggibile: nessun confronto possibile."
+ ],
+ "decision": "archive",
+ "reason": "fonte (food52.com) non leggibile (HTTP 429) e alternativa (PDF) non scaricabile: dosi e metodo non verificabili",
+ "patch": {}
+}

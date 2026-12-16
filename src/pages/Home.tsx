@@ -81,15 +81,15 @@ export default function HomePage() {
       </section>
 
       <section className="wrap home-block" aria-label="La prima pastata">
-        <Link to="/la-nostra-storia" className="story-banner">
+        <Link to="/la-nostra-storia" className="story-banner" aria-label="Pastata #001 — Dove tutto è iniziato">
           <span className="story-banner__art">
             <img src={STORY_ART} alt="" width={320} height={200} loading="lazy" decoding="async" />
             <Swoosh variant="banner" className="story-banner__swoosh" />
             <span className="story-banner__tag">Illustrazione</span>
           </span>
           <span className="story-banner__text">
-            <span className="kicker kicker--red">Pastata #001</span>
-            <span className="story-banner__title">Dove tutto è iniziato.</span>
+            <span className="kicker kicker--red">Pastata #001 —</span>
+            <span className="story-banner__title">Dove tutto è iniziato</span>
           </span>
           <ArrowRight size={26} strokeWidth={2} aria-hidden="true" className="story-banner__arrow" />
         </Link>
@@ -196,6 +196,7 @@ export default function HomePage() {
             <Link to="/la-nostra-storia">La nostra storia</Link>
             <Link to="/hall-of-fame">Hall of Fame</Link>
             <Link to="/in-casa">Cosa abbiamo in casa</Link>
+            <Link to="/guida">Guida alla pastata</Link>
             <Link to="/profilo">Profilo e app</Link>
           </nav>
         </div>

@@ -1,0 +1,148 @@
+{
+  "candidate_id": "M5-EXT-014",
+  "status": "verified",
+  "reviewed_at": "2026-12-16",
+  "source_read": "jsonld",
+  "source_url": "https://blog.giallozafferano.it/lacucinadimarge/ricetta-pasta-al-forno-alla-pizzaiola/",
+  "source_servings": 4,
+  "checks": {
+    "quantità": "dalla fonte per 4: 320 g pasta, 700 g passata, 300 g mozzarella, 1 spicchio",
+    "tempi": "fonte 10+60; sugo 15, pasta in parallelo, forno 15-20: 55 realistici",
+    "passaggi": "metodo della fonte: sugo con origano e basilico, pasta molto al dente, due terzi di mozzarella dentro e il resto sopra, forno a 180 °C",
+    "sicurezza": "nessun rischio particolare",
+    "allergeni": "glutine, latte"
+  },
+  "findings": [
+    "Dosi già della fonte (4 persone); aggiunti sale e pepe della fonte.",
+    "Forno a 180 °C come nella fonte (prima 200 °C).",
+    "Totale 43 → 55 min: sugo 15 e forno 15-20."
+  ],
+  "decision": "publish",
+  "reason": "Rilascio approvato da Pietro nella revisione del 16.12 (candidata già verificata sulla fonte).",
+  "patch": {
+    "ingredients": [
+      {
+        "name": "penne",
+        "group": "pasta",
+        "essential": true,
+        "optional": false,
+        "pantry": false,
+        "qty": 320,
+        "unit": "g",
+        "note": "nella fonte pasta senza formato indicato"
+      },
+      {
+        "name": "passata di pomodoro",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false,
+        "qty": 700,
+        "unit": "g"
+      },
+      {
+        "name": "mozzarella",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false,
+        "qty": 300,
+        "unit": "g",
+        "note": "a cubetti"
+      },
+      {
+        "name": "aglio",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true,
+        "qty": 1,
+        "unit": "spicchio"
+      },
+      {
+        "name": "origano",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false,
+        "qty": null,
+        "unit": "qb"
+      },
+      {
+        "name": "basilico",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false,
+        "qty": null,
+        "unit": "qb"
+      },
+      {
+        "name": "olio extravergine d'oliva",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": true,
+        "qty": null,
+        "unit": "qb"
+      },
+      {
+        "name": "sale",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "pantry": true,
+        "essential": false,
+        "optional": false
+      },
+      {
+        "name": "pepe",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "pantry": true,
+        "essential": false,
+        "optional": false
+      }
+    ],
+    "servings": 4,
+    "steps": [
+      {
+        "text": "In una padella capiente scalda un giro d'olio con l'aglio, versa la passata, regola di sale e pepe e aggiungi un'abbondante manciata di origano e le foglie di basilico; cuoci a fuoco medio-basso circa 15 minuti, poi togli l'aglio. Intanto porta a bollore l'acqua salata e accendi il forno a 180 °C.",
+        "minutes": 15,
+        "timer_min": 15,
+        "technique": "simmer"
+      },
+      {
+        "text": "Cuoci le penne e scolale molto al dente, 2-3 minuti prima del tempo indicato.",
+        "minutes": 8,
+        "timer_min": 8,
+        "technique": "boil"
+      },
+      {
+        "text": "Tieni da parte un po' di sugo per il fondo della teglia, versa la pasta nella padella e mescola; aggiungi due terzi della mozzarella.",
+        "minutes": 3,
+        "timer_min": null,
+        "technique": "mix"
+      },
+      {
+        "text": "Sporca il fondo di una pirofila con il sugo tenuto da parte, versa la pasta, copri con la mozzarella rimasta e un pizzico di origano.",
+        "minutes": 3,
+        "timer_min": null,
+        "technique": "plate"
+      },
+      {
+        "text": "Inforna a 180 °C per 15-20 minuti, finché la mozzarella è fusa e dorata; se vuoi la crosticina, usa il grill negli ultimi 3 minuti.",
+        "minutes": 20,
+        "timer_min": 18,
+        "technique": "bake"
+      }
+    ],
+    "prep_min": 10,
+    "cook_min": 45,
+    "total_min": 55,
+    "source_verification": "fetched",
+    "source_verified_at": "2026-12-16",
+    "source_url": "https://blog.giallozafferano.it/lacucinadimarge/ricetta-pasta-al-forno-alla-pizzaiola/"
+  }
+}

@@ -1,0 +1,151 @@
+{
+ "candidate_id": "M5-EXT-081",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://blog.giallozafferano.it/ricettedilibellula/ricetta-pasta-alla-vesuviana/",
+ "source_servings": 2,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 2",
+  "tempi": "fonte 10/20, ma il procedimento somma 5+15+10 min di sugo: totale 40, con la pasta in parallelo",
+  "passaggi": "come nella fonte",
+  "allergeni": "glutine, latte"
+ },
+ "findings": [
+  "Fonte letta (JSON-LD, 2 persone, Ricette di Libellula su GialloZafferano): 200 g di pasta, 350 g di pelati, 20 g di olive nere, 15 g di capperi, 1 peperoncino, 50 g di fiordilatte, 1 spicchio d'aglio, olio e sale q.b.",
+  "La fonte usa pasta generica: penne come nell'app. Dosi app (300 g di pelati, 30 g di olive, 100 g di fiordilatte) sostituite con quelle della fonte.",
+  "Tempi della fonte (cottura 20) inferiori alla somma dei passaggi: totale portato a 40."
+ ],
+ "decision": "publish",
+ "reason": "Promossa M08: fonte letta (JSON-LD, 2 persone), dosi della fonte.",
+ "patch": {
+  "source_author": "Ricette di Libellula",
+  "source_evidence": "Ricetta letta (JSON-LD): pasta alla vesuviana per 2 con pelati, olive, capperi, peperoncino e fiordilatte a fuoco spento.",
+  "ingredients": [
+   {
+    "name": "penne",
+    "qty": 200,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "note": "la fonte indica pasta generica",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "pomodori pelati",
+    "qty": 350,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olive nere",
+    "qty": 20,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "capperi",
+    "qty": 15,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "peperoncino",
+    "qty": 1,
+    "unit": "pz",
+    "group": "condimento",
+    "scale": "byPiece",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "fiordilatte",
+    "qty": 50,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "aglio",
+    "qty": 1,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "un filo",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 2,
+  "steps": [
+   {
+    "text": "In una padella versa un filo d'olio, l'aglio e il peperoncino tritato e cuoci 5 minuti a fuoco medio.",
+    "minutes": 5,
+    "timer_min": 5,
+    "technique": "saute"
+   },
+   {
+    "text": "Unisci i pomodori pelati schiacciati, sciacqua il barattolo con un po' d'acqua e versala nella padella; copri e cuoci 15 minuti a fuoco dolce.",
+    "minutes": 15,
+    "timer_min": 15,
+    "technique": "simmer"
+   },
+   {
+    "text": "Taglia le olive nere a metà, uniscile al sugo con i capperi e prosegui la cottura per altri 10 minuti; alla fine aggiusta di sale.",
+    "minutes": 10,
+    "timer_min": 10,
+    "technique": "simmer"
+   },
+   {
+    "text": "Cuoci le penne in abbondante acqua bollente salata, scolale al dente e versale nella padella con il sugo.",
+    "minutes": 11,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "Taglia il fiordilatte a cubetti, sgocciolalo e strizzalo bene, poi uniscilo alla pasta a fuoco spento; mescola velocemente e servi.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "prep_min": 8,
+  "cook_min": 32,
+  "total_min": 40,
+  "active_min": 20,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://blog.giallozafferano.it/ricettedilibellula/ricetta-pasta-alla-vesuviana/"
+ }
+}

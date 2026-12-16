@@ -1,0 +1,141 @@
+{
+ "candidate_id": "M5-EXT-030",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://www.saltandlavender.com/chicken-pesto-pasta/",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 4: 8 oz = 227 g di pasta (28,35 g/oz), 1 cup di pesto e di panna = 240 ml",
+  "tempi": "10/15/25 della fonte, coerenti con acqua + pasta",
+  "passaggi": "pollo scottato 3-4 min, poi 5 min in pesto e panna",
+  "sicurezza": "pollo a 74 °C al cuore",
+  "allergeni": "glutine, latte, frutta a guscio (pesto)"
+ },
+ "findings": [
+  "Dosi per 2 sostituite con quelle della fonte per 4.",
+  "Conversioni: 8 oz → 227 g; 1 cup di pesto e 1 cup di panna → 240 ml ciascuno (volume).",
+  "Pollo: 2 petti come nella fonte, non in grammi.",
+  "Parmigiano facoltativo q.b. come nella fonte; aggiunti sale e pepe della fonte."
+ ],
+ "decision": "publish",
+ "patch": {
+  "ingredients": [
+   {
+    "name": "penne",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 227,
+    "unit": "g"
+   },
+   {
+    "name": "petto di pollo",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 2,
+    "unit": "pz",
+    "note": "tagliati a strisce"
+   },
+   {
+    "name": "pesto",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 240,
+    "unit": "ml",
+    "note": "1 cup; anche già pronto"
+   },
+   {
+    "name": "panna fresca",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 240,
+    "unit": "ml",
+    "note": "panna da montare (heavy cream)"
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": 0.5,
+    "unit": "cucchiaio"
+   },
+   {
+    "name": "parmigiano grattugiato",
+    "group": "condimento",
+    "essential": false,
+    "optional": true,
+    "pantry": false,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pepe",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Porta a bollore abbondante acqua salata e taglia il pollo a strisce sottili su un tagliere dedicato.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "Cuoci le penne al dente secondo la confezione.",
+    "minutes": 11,
+    "timer_min": 11,
+    "technique": "boil"
+   },
+   {
+    "text": "Intanto scalda l'olio in padella, unisci il pollo e saltalo a fuoco medio-alto 3-4 minuti, finché non è più rosa fuori: finirà di cuocere nella salsa.",
+    "minutes": 4,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Aggiungi pesto e panna, mescola e fai sobbollire 5 minuti, finché il pollo è cotto al cuore.",
+    "minutes": 5,
+    "timer_min": 5,
+    "technique": "simmer"
+   },
+   {
+    "text": "Scola le penne, saltale nella salsa, regola di sale e pepe e completa a piacere con il parmigiano.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "prep_min": 10,
+  "cook_min": 15,
+  "total_min": 25,
+  "source_total_min": 25,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://www.saltandlavender.com/chicken-pesto-pasta/"
+ }
+}

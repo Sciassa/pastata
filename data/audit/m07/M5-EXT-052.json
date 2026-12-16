@@ -1,0 +1,260 @@
+{
+ "candidate_id": "M5-EXT-052",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://www.spendwithpennies.com/easy-tuna-casserole/",
+ "source_servings": 6,
+ "checks": {
+  "quantità": "fonte per 6, once convertite; piselli 89,3 g, cheddar 113 + 56,5 g, panko 25 g con C1",
+  "tempi": "fonte 15/18/33; con acqua e pasta 40",
+  "passaggi": "metodo della fonte: copertura di panko, noodles al dente e raffreddati, cipolla e sedano nel burro, tutto in ciotola, forno 220 °C 18-20 min",
+  "allergeni": "glutine, uova, latte, pesce, sedano"
+ },
+ "findings": [
+  "Fonte letta (Spend With Pennies, 6 persone): noodles all'uovo, tonno, piselli, sedano, cipolla, zuppa condensata di funghi, latte, cheddar, copertura di panko; forno 425 °F (220 °C) per 18-20 minuti.",
+  "La scheda dell'app (fusilli, champignon freschi, besciamella) non era la ricetta della fonte: lista e passaggi riscritti dalla fonte.",
+  "Conversioni: oz × 28,35 g (noodles 6 oz = 170,1 g, tonno 5 oz = 141,75 g, zuppa 10,5 oz = 297,7 g); latte 1/3 cup = 80 ml.",
+  "Conversione documentata: piselli surgelati 2/3 cup = 89,3 g (non in tabella King Arthur; USDA FoodData Central 170016, Peas, green, frozen, unprepared: 1 cup = 134 g).",
+  "Conversione documentata: cheddar grattugiato 1 cup = 113 g e 1/2 cup = 56,5 g (King Arthur Ingredient Weight Chart, Cheese grated cheddar: 1 cup = 113 g).",
+  "Conversione documentata: panko 1/2 cup = 25 g (King Arthur Ingredient Weight Chart, Breadcrumbs Japanese Panko: 1 cup = 50 g).",
+  "Tempi della fonte 15/18/33 senza il bollore dell'acqua: 40."
+ ],
+ "decision": "publish",
+ "reason": "promossa M08: fonte letta (Spend With Pennies, 6 porzioni), conversioni C1 documentate (piselli, cheddar, panko), lista e passaggi riscritti dalla fonte",
+ "patch": {
+  "title_it": "Tuna casserole con noodles all'uovo, tonno e piselli",
+  "description_it": "Il classico pasticcio americano di tonno: noodles all'uovo al dente con cipolla e sedano, piselli, zuppa condensata di funghi, latte e cheddar, sotto una copertura croccante di panko e cheddar. In forno 20 minuti.",
+  "pasta_shape": "noodles",
+  "pasta_alternatives": [
+   "fettuccine",
+   "pappardelle"
+  ],
+  "allergens": [
+   "glutine",
+   "uova",
+   "latte",
+   "pesce",
+   "sedano"
+  ],
+  "mistakes": [
+   "Noodles cotti del tutto: in forno si scuociono, scolali al dente",
+   "Copertura senza burro: il panko non dora"
+  ],
+  "substitutions": [
+   "Fettuccine all'uovo spezzate al posto degli egg noodles",
+   "Se non trovi la zuppa condensata, una besciamella densa con funghi trifolati: risultato diverso dalla fonte"
+  ],
+  "equipment": [
+   "pentola",
+   "padella",
+   "colapasta",
+   "ciotola grande",
+   "pirofila da 2 litri",
+   "forno"
+  ],
+  "food_safety": [],
+  "complexity_rating": 2,
+  "complexity_why": "Pasta al dente, verdure ammorbidite e tutto mescolato in forno: nessuna salsa da legare.",
+  "ingredients": [
+   {
+    "name": "noodles all'uovo",
+    "qty": 170.1,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "note": "egg noodles secchi, 3 cup (circa 6 oz)",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "burro",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "cipolla",
+    "qty": 1,
+    "unit": "pz",
+    "group": "condimento",
+    "note": "piccola, a dadini",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sedano",
+    "qty": 2,
+    "unit": "pz",
+    "group": "condimento",
+    "note": "coste, a dadini",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "piselli surgelati",
+    "qty": 89.3,
+    "unit": "g",
+    "group": "condimento",
+    "note": "scongelati; 2/3 di cup",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "tonno in scatola",
+    "qty": 141.75,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "note": "1 scatoletta da 5 oz, sgocciolato",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "zuppa condensata di funghi",
+    "qty": 297.7,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "note": "cream of mushroom, 1 lattina da 10,5 oz",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "latte",
+    "qty": 80,
+    "unit": "ml",
+    "group": "condimento",
+    "note": "1/3 di cup",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "cheddar grattugiato",
+    "qty": 113,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "note": "1 cup",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "prezzemolo fresco tritato",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "note": "o 1 cucchiaino di secco",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "panko",
+    "qty": 25,
+    "unit": "g",
+    "group": "condimento",
+    "component": "copertura",
+    "note": "1/2 cup",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "burro fuso",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "component": "copertura",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "cheddar grattugiato per la copertura",
+    "qty": 56.5,
+    "unit": "g",
+    "group": "condimento",
+    "component": "copertura",
+    "note": "1/2 cup",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "prezzemolo fresco tritato per la copertura",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "component": "copertura",
+    "note": "o 1 cucchiaino di secco",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "per l'acqua della pasta",
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 6,
+  "steps": [
+   {
+    "text": "Accendi il forno a 220 °C e metti a bollire l'acqua salata. Per la copertura mescola il panko con il burro fuso, il cheddar grattugiato per la copertura e il prezzemolo fresco tritato per la copertura.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "Cuoci i noodles all'uovo al dente secondo la confezione, scolali e passali sotto l'acqua fredda.",
+    "minutes": 7,
+    "timer_min": 7,
+    "technique": "boil"
+   },
+   {
+    "text": "Intanto cuoci la cipolla e il sedano a dadini nel burro finché sono teneri, 5-7 minuti.",
+    "minutes": 7,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "In una ciotola grande unisci noodles, cipolla e sedano, piselli surgelati scongelati, zuppa condensata di funghi, latte, cheddar grattugiato, tonno in scatola sgocciolato e prezzemolo fresco tritato; mescola bene.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "mix"
+   },
+   {
+    "text": "Stendi il composto nella pirofila e copri con la copertura di panko.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "plate"
+   },
+   {
+    "text": "Cuoci in forno 18-20 minuti, finché bolle.",
+    "minutes": 18,
+    "timer_min": 18,
+    "technique": "bake"
+   }
+  ],
+  "prep_min": 15,
+  "cook_min": 25,
+  "total_min": 40,
+  "source_total_min": 33,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://www.spendwithpennies.com/easy-tuna-casserole/"
+ }
+}

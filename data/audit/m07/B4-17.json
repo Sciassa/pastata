@@ -1,0 +1,205 @@
+{
+ "candidate_id": "B4-17",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://themediterraneandish.com/mediterranean-olive-oil-pasta",
+ "source_servings": 6,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 6 (1 lb = 453,6 g di spaghetti; ½ cup olio = 120 ml; 12 oz = 340,2 g di pomodorini; 6 oz = 170,1 g di carciofini); tazze di prezzemolo, olive e feta convertite in cucchiai (1 cup = 16)",
+  "tempi": "fonte 5/9/14 senza l'acqua: acqua 10 + pasta 8 + 2; totale 20",
+  "passaggi": "metodo della fonte: aglio 10 secondi nell'olio caldo, pomodori e erbe appena scaldati, condimenti a crudo alla fine",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine, latte"
+ },
+ "findings": [
+  "Dosi scalate a 2 sostituite con quelle della fonte per 6 (olio 120 ml, aglio 4, feta ¼ cup = 4 cucchiai, olive ¼ cup = 4 cucchiai, scorza di 1 limone).",
+  "Feta 150 g e 24 olive della versione precedente non corrispondevano alla fonte.",
+  "Aglio scaldato nell'olio già caldo per 10 secondi come nella fonte; pomodori e prezzemolo scaldati in padella prima della pasta."
+ ],
+ "decision": "publish",
+ "patch": {
+  "ingredients": [
+   {
+    "name": "spaghetti",
+    "qty": 453.6,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "qty": 120,
+    "unit": "ml",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "aglio",
+    "qty": 4,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "schiacciato",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "prezzemolo fresco tritato",
+    "qty": 16,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "pomodorini",
+    "qty": 340.2,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "note": "tagliati a metà",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "cipollotti",
+    "qty": 3,
+    "unit": "pz",
+    "group": "condimento",
+    "note": "parte bianca e verde, tritati",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "pepe nero",
+    "qty": 1,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "carciofini marinati",
+    "qty": 170.1,
+    "unit": "g",
+    "group": "condimento",
+    "note": "sgocciolati",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olive Kalamata denocciolate",
+    "qty": 4,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "note": "a metà",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "feta sbriciolata",
+    "qty": 4,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "note": "anche di più",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "basilico fresco",
+    "qty": 10,
+    "qty_max": 15,
+    "unit": "foglia",
+    "group": "guarnizione",
+    "note": "spezzettato",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "limone non trattato (scorza)",
+    "qty": 1,
+    "unit": "pz",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "peperoncino in fiocchi",
+    "qty": null,
+    "unit": "qb",
+    "group": "guarnizione",
+    "optional": true,
+    "essential": false,
+    "pantry": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 6,
+  "steps": [
+   {
+    "text": "Porta a bollore abbondante acqua salata; intanto dimezza i pomodorini, trita prezzemolo e cipollotti, schiaccia l'aglio e dimezza le olive.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "Cuoci gli spaghetti al dente secondo la confezione.",
+    "minutes": 8,
+    "timer_min": 8,
+    "technique": "boil"
+   },
+   {
+    "text": "Quando la pasta è quasi pronta scalda l'olio in una padella grande a fuoco medio; appena luccica aggiungi l'aglio con un pizzico di sale e cuoci 10 secondi mescolando.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Abbassa la fiamma, unisci prezzemolo, pomodorini e cipollotti e scaldali appena, 30-60 secondi.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Scola gli spaghetti nella padella e mescola bene; aggiungi il pepe e mescola ancora.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "Unisci carciofini, olive, feta, basilico, scorza di limone e peperoncino a piacere, mescola un'ultima volta e servi subito, con altra feta e basilico se vuoi.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "prep_min": 10,
+  "cook_min": 10,
+  "total_min": 20,
+  "source_total_min": 14,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://themediterraneandish.com/mediterranean-olive-oil-pasta"
+ }
+}

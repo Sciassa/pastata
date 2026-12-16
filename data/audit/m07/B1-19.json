@@ -1,0 +1,160 @@
+{
+ "candidate_id": "B1-19",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://labna.it/pasta-con-asparagi-uova-strapazzate-e-ricotta.html",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 4 (300 g di spaghetti, 400 g di asparagi, 4 uova, 200 g di ricotta, 3 cucchiai di burro)",
+  "tempi": "fonte 5/10/15 senza acqua: totale realistico 25",
+  "passaggi": "metodo della fonte: asparagi lessati a parte, burro diviso tra cremina al parmigiano e uova",
+  "sicurezza": "uova strapazzate portate a cottura con la pasta",
+  "allergeni": "glutine, latte, uova"
+ },
+ "findings": [
+  "Metodo riallineato alla fonte: asparagi lessati a parte, metà del burro per la cremina con parmigiano, uova strapazzate un minuto e finite con la pasta.",
+  "Totale 22 → 25 min con acqua e due cotture parallele."
+ ],
+ "decision": "publish",
+ "patch": {
+  "description_it": "Asparagi lessati, uova strapazzate morbide nel burro, una cremina di burro, acqua di cottura e parmigiano e una quenelle di ricotta fresca su ogni piatto: un primo veloce che sembra una colazione salata.",
+  "food_safety": [
+   "Usa uova freschissime e finisci la cottura con la pasta finché non sono più liquide"
+  ],
+  "ingredients": [
+   {
+    "name": "spaghetti",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 300,
+    "unit": "g",
+    "note": "circa"
+   },
+   {
+    "name": "asparagi",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 400,
+    "unit": "g"
+   },
+   {
+    "name": "uova",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 4,
+    "unit": "pz",
+    "note": "freschissime"
+   },
+   {
+    "name": "ricotta fresca",
+    "group": "guarnizione",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "name": "burro",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false,
+    "qty": 3,
+    "unit": "cucchiaio"
+   },
+   {
+    "name": "parmigiano grattugiato",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "sale",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "pepe nero",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb"
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Porta a bollore abbondante acqua in una pentola capiente e salala; scalda anche un pentolino d'acqua salata per gli asparagi.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "salt-water"
+   },
+   {
+    "text": "Lava gli asparagi, elimina la parte legnosa e tagliali a tocchetti.",
+    "minutes": 4,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "Lessa gli asparagi nel pentolino finché sono teneri, scolali e tienili da parte.",
+    "minutes": 5,
+    "timer_min": 5,
+    "technique": "boil"
+   },
+   {
+    "text": "Cuoci gli spaghetti al dente e tieni da parte un po' d'acqua di cottura.",
+    "minutes": 10,
+    "timer_min": 10,
+    "technique": "boil"
+   },
+   {
+    "text": "Nel frattempo sciogli il burro in una padella capiente e versane metà in una ciotolina; mescolalo con un po' d'acqua di cottura e il parmigiano fino a una cremina.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "emulsify"
+   },
+   {
+    "text": "Rompi le uova nella padella con il burro rimasto e strapazzale con un cucchiaio per circa un minuto, lasciandole indietro di cottura.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "whisk"
+   },
+   {
+    "text": "Unisci la pasta scolata alle uova con gli asparagi e la crema di burro e mescola a fuoco dolce finché le uova sono rapprese ma morbide; regola di sale e pepe.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "Servi con una quenelle di ricotta su ogni piatto.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "prep_min": 6,
+  "cook_min": 14,
+  "total_min": 25,
+  "source_total_min": 15,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://labna.it/pasta-con-asparagi-uova-strapazzate-e-ricotta.html"
+ }
+}

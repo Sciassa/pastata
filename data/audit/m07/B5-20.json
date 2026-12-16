@@ -1,0 +1,227 @@
+{
+ "candidate_id": "B5-20",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "page",
+ "source_url": "https://vetricommunity.org/recipes/chimichurri-pasta-salad",
+ "source_servings": 2,
+ "checks": {
+  "quantità": "trascritte dalla pagina (6 oz = 170,1 g di pasta, 15,5 oz = 439,4 g di fagioli, ½ cup di aceto = 120 ml, ¾ cup d'olio = 180 ml, 1 cup = 240 ml, misura legale USA per l'etichettatura); erbe in cucchiai (1 cup = 16); spinacino 2 cup → 60 g e pomodorini 1 pint → 298 g (C1, USDA)",
+  "porzioni": "non dichiarate: 170,1 g di pasta / 100 g = 1,7 → 2 (C2)",
+  "tempi": "fonte senza tempi; salsa 5, acqua e pasta 21, raffreddamento e verdure: 30",
+  "passaggi": "metodo della fonte: salsa frullata, pasta raffreddata sotto l'acqua, verdure crude, salsa aggiunta a piacere",
+  "sicurezza": "conservare in frigo",
+  "allergeni": "glutine, solfiti (aceto)"
+ },
+ "findings": [
+  "Pagina letta: è una «garlic herb pasta salad» con salsa tipo chimichurri.",
+  "Conversione documentata (C2): la fonte non dichiara le porzioni; 6 oz di pasta (170,1 g) / 100 g = 1,7, arrotondato a 2 porzioni (prima 4 stimate).",
+  "Conversione documentata (C1): spinacino 2 cup = 60 g (USDA FoodData Central 168462, Spinach, raw: 1 cup = 30 g).",
+  "Conversione documentata (C1): pomodorini 1 pint (2 cup) = 298 g (USDA FoodData Central 170457, Tomatoes, red, ripe: 1 cup cherry tomatoes = 149 g).",
+  "La salsa è abbondante (olio 180 ml, aceto 120 ml): la fonte la aggiunge a piacere, il resto si conserva.",
+  "Pasta normale (non integrale) 170 g; fagioli una lattina intera; cipolla rossa, 2 zucchine, un peperone intero come nella fonte; aggiunto il coriandolo non facoltativo."
+ ],
+ "decision": "publish",
+ "patch": {
+  "title_it": "Insalata di fusilli, fagioli bianchi e verdure con salsa alle erbe tipo chimichurri",
+  "description_it": "Una salsa di erbe, aglio, cipolla rossa, origano e aceto di vino rosso condisce pasta fredda, fagioli bianchi e verdure crude. Vegana, si prepara in anticipo e regge bene in frigo.",
+  "mistakes": [
+   "Condire la pasta ancora calda: lo spinacino appassisce e le erbe diventano scure",
+   "Versare tutta la salsa: è abbondante, aggiungila poco alla volta"
+  ],
+  "food_safety": [
+   "Conserva in frigorifero in un contenitore chiuso: la fonte indica fino a una settimana."
+  ],
+  "ingredients": [
+   {
+    "name": "fusilli",
+    "qty": 170.1,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "note": "o farfalle, penne",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "aceto di vino rosso",
+    "qty": 120,
+    "unit": "ml",
+    "group": "condimento",
+    "component": "salsa",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sale kosher",
+    "qty": 0.5,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "component": "salsa",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "aglio",
+    "qty": 3,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "pantry": true,
+    "component": "salsa",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "cipolla rossa",
+    "qty": 1,
+    "unit": "pz",
+    "group": "condimento",
+    "note": "un quarto nella salsa, il resto affettato o a dadini",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "peperoncino in fiocchi",
+    "qty": 1,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "component": "salsa",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "coriandolo fresco",
+    "qty": 8,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "component": "salsa",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "prezzemolo a foglia piatta",
+    "qty": 16,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "note": "metà nella salsa, metà tritato nell'insalata",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "origano secco",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "component": "salsa",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "qty": 180,
+    "unit": "ml",
+    "group": "dispensa",
+    "pantry": true,
+    "component": "salsa",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "peperone",
+    "qty": 1,
+    "unit": "pz",
+    "group": "condimento",
+    "note": "a dadini",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "spinacino",
+    "qty": 60,
+    "unit": "g",
+    "group": "condimento",
+    "note": "2 cup, tritato grossolanamente",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "pomodorini",
+    "qty": 298,
+    "unit": "g",
+    "group": "condimento",
+    "note": "1 pint, a metà o in quarti",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "zucchine piccole",
+    "qty": 2,
+    "unit": "pz",
+    "group": "condimento",
+    "note": "a dadini o a fettine sottili",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "fagioli bianchi in scatola",
+    "qty": 439.4,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "note": "scolati e sciacquati",
+    "optional": false,
+    "pantry": false
+   }
+  ],
+  "servings": 2,
+  "steps": [
+   {
+    "text": "Per la salsa frulla aceto, sale, aglio, un quarto della cipolla rossa, peperoncino, coriandolo, metà del prezzemolo, origano e olio fino alla consistenza che preferisci (o trita finemente erbe e verdure e mescola). Assaggia e tieni da parte.",
+    "minutes": 5,
+    "timer_min": null,
+    "technique": "blend"
+   },
+   {
+    "text": "Porta a bollore abbondante acqua salata e cuoci i fusilli secondo la confezione.",
+    "minutes": 21,
+    "timer_min": 11,
+    "technique": "boil"
+   },
+   {
+    "text": "Scolali e passali sotto l'acqua fredda per fermare la cottura e raffreddarli.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "drain"
+   },
+   {
+    "text": "Intanto in una ciotola capiente unisci la cipolla rimasta, peperone, spinacino, pomodorini, il prezzemolo rimasto tritato, zucchine e fagioli.",
+    "minutes": 8,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "Aggiungi la pasta fredda e condisci con la salsa, cominciando da circa un terzo e aggiungendone a piacere; il resto si conserva in frigo fino a una settimana.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "mix"
+   }
+  ],
+  "prep_min": 15,
+  "cook_min": 15,
+  "total_min": 30,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://vetricommunity.org/recipes/chimichurri-pasta-salad"
+ }
+}

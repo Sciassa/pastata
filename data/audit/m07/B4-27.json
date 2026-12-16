@@ -1,0 +1,278 @@
+{
+ "candidate_id": "B4-27",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "page",
+ "source_url": "https://huangkitchen.com/spaghetti-with-meat-sauce-malaysian-taste",
+ "source_servings": 6,
+ "checks": {
+  "quantità": "trascritte dalla scheda della pagina per 6 (400 g di spaghetti, 400 g di macinato, 150 g + 57 g di burro, 200 g di cheddar)",
+  "tempi": "fonte 15/45/60; soffritto 7 + carne 10 + bollore e 30 di sobbollitura + formaggio, pasta in parallelo: 65",
+  "passaggi": "metodo della fonte: curry fritto con le foglie nel burro, carne 10 minuti, verdure e brodo 30 minuti coperti, metà cheddar nel ragù",
+  "sicurezza": "carne cotta a fondo; foglie di curry asciutte (schizzano nel grasso caldo)",
+  "allergeni": "glutine, latte, sedano; verificare il brodo granulare e il curry in etichetta"
+ },
+ "findings": [
+  "Pagina letta senza JSON-LD: la scheda era ricostruita, dosi sostituite con quelle della fonte per 6.",
+  "Aggiunto il cheddar (200 g, metà nel ragù) della fonte; burro 150 g nel ragù e 57 g sulla pasta.",
+  "Funghi in scatola, sedano, carote, pomodori, cipolle e passata con le quantità della fonte; foglie di curry non facoltative.",
+  "Ragù sobbollito 30 minuti coperto con 1 l di brodo: tempo 38 → 65 min."
+ ],
+ "decision": "publish",
+ "patch": {
+  "description_it": "La bolognese come la si fa in Malesia: macinato cotto nel burro con curry per carne e foglie di curry, poi stufato con verdure e brodo e legato col cheddar. Profumata, leggermente piccante e diversa da ogni ragù italiano.",
+  "mistakes": [
+   "Curry non fritto nel burro: il sugo sa di spezia cruda",
+   "Verdure tagliate grosse: restano dure, vanno a dadini piccoli",
+   "Pasta cotta troppo presto: assorbe l'acqua e scuoce, cuocila a ragù quasi pronto"
+  ],
+  "food_safety": [
+   "Le foglie di curry schizzano nel grasso caldo: asciugale bene e tieniti a distanza"
+  ],
+  "ingredients": [
+   {
+    "name": "spaghetti",
+    "qty": 400,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sale per l'acqua",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "burro per la pasta",
+    "qty": 57,
+    "unit": "g",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "burro per il ragù",
+    "qty": 150,
+    "unit": "g",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "carne macinata di maiale, pollo o manzo",
+    "qty": 400,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "acqua per il brodo",
+    "qty": 1,
+    "unit": "l",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "brodo di pollo granulare",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "note": "facoltativo: si può usare solo acqua",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "funghi champignon in scatola",
+    "qty": 0.5,
+    "unit": "scatola",
+    "group": "condimento",
+    "note": "circa 10 funghi, a fettine",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sedano",
+    "qty": 2,
+    "unit": "pz",
+    "group": "condimento",
+    "note": "coste, a dadini",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "pomodori",
+    "qty": 4,
+    "unit": "pz",
+    "group": "condimento",
+    "note": "senza semi, a dadini",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "carota",
+    "qty": 2,
+    "unit": "pz",
+    "group": "condimento",
+    "note": "a dadini",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "curry in polvere per carne (malese)",
+    "qty": 5,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "acqua per la pasta di curry",
+    "qty": 5,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "foglie di curry fresche",
+    "qty": 3,
+    "unit": "rametto",
+    "group": "condimento",
+    "note": "nei negozi indiani; anche surgelate",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "aglio",
+    "qty": 4,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "tritato",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "cipolle",
+    "qty": 3,
+    "unit": "pz",
+    "group": "condimento",
+    "pantry": true,
+    "note": "grandi, a dadini",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "passata di pomodoro",
+    "qty": 50,
+    "unit": "g",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "cheddar grattugiato",
+    "qty": 200,
+    "unit": "g",
+    "group": "condimento",
+    "note": "metà nel ragù, metà per servire",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sale",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "a piacere",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pepe macinato",
+    "qty": 1,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "a piacere",
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 6,
+  "steps": [
+   {
+    "text": "Taglia a dadini piccoli funghi, carote, sedano e pomodori; trita l'aglio e taglia a dadini le cipolle. Stempera il curry in polvere con l'acqua per la pasta di curry e sciogli il brodo granulare nell'acqua per il brodo.",
+    "minutes": 15,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "In una casseruola sciogli il burro per il ragù e soffriggi aglio e cipolle; aggiungi le foglie di curry e la pasta di curry e friggi a fuoco medio finché profumano.",
+    "minutes": 7,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Unisci il macinato, mescola bene e cuoci 10 minuti.",
+    "minutes": 10,
+    "timer_min": 10,
+    "technique": "saute"
+   },
+   {
+    "text": "Aggiungi passata, brodo e tutte le verdure a dadini e porta a bollore; copri e sobbolli a fuoco basso 30 minuti, mescolando spesso, finché le verdure sono tenere.",
+    "minutes": 33,
+    "timer_min": 30,
+    "technique": "simmer"
+   },
+   {
+    "text": "Poco prima che il ragù sia pronto porta a bollore l'acqua con il sale e cuoci gli spaghetti un minuto meno di quanto indicato sulla confezione; scolali e condiscili col burro per la pasta.",
+    "minutes": 12,
+    "timer_min": 11,
+    "technique": "boil"
+   },
+   {
+    "text": "Incorpora nel ragù metà del cheddar e regola di sale e pepe, mescolando finché il formaggio è sciolto.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "mix"
+   },
+   {
+    "text": "Metti gli spaghetti nei piatti, coprili con il ragù caldo e completa con il cheddar rimasto; mescola prima di mangiare.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "prep_min": 15,
+  "cook_min": 50,
+  "total_min": 65,
+  "active_min": 35,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://huangkitchen.com/spaghetti-with-meat-sauce-malaysian-taste"
+ }
+}

@@ -1,0 +1,194 @@
+{
+ "candidate_id": "B4-09",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://omnivorescookbook.com/sesame-noodles",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 4 (9 oz = 255,2 g di noodles); ¼ cup di pasta di sesamo = 4 cucchiai",
+  "tempi": "fonte 10/10/20: acqua 10, noodles 4, salsa in parallelo",
+  "passaggi": "salsa preparata come nella fonte, noodles sciacquati, salsa servita a parte",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine, soia, sesamo"
+ },
+ "findings": [
+  "Proporzioni stimate per 2 sostituite con quelle della fonte per 4: pasta di sesamo 4 cucchiai, soia 2, aceto 2, sciroppo 1 cucchiaio, olio di peperoncino 2 cucchiaini, zenzero 1 cucchiaino, Sichuan ⅛ cucchiaino.",
+  "L'olio di peperoncino va nella salsa come nella fonte; cipollotto non presente: tolto, aggiunti semi di sesamo.",
+  "Tolto 'un cucchiaio alla volta' dal passaggio (dose assoluta)."
+ ],
+ "decision": "publish",
+ "patch": {
+  "ingredients": [
+   {
+    "name": "noodles di grano secchi",
+    "qty": 255.2,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "note": "o 450 g di noodles freschi",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "pasta di sesamo (o tahina)",
+    "qty": 4,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": true,
+    "note": "o burro di arachidi naturale non salato",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "acqua calda",
+    "qty": 2,
+    "qty_max": 4,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "salsa di soia chiara",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "aceto nero di Chinkiang",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "note": "o aceto di riso con qualche goccia di aceto balsamico",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sciroppo d'acero o zucchero",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio di peperoncino",
+    "qty": 2,
+    "unit": "cucchiaino",
+    "group": "condimento",
+    "note": "o a piacere",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio di sesamo tostato",
+    "qty": 1,
+    "unit": "cucchiaino",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "zenzero fresco tritato",
+    "qty": 1,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "aglio grattugiato",
+    "qty": 2,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pepe di Sichuan macinato",
+    "qty": 0.125,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "cetriolo a julienne",
+    "qty": null,
+    "unit": "qb",
+    "group": "guarnizione",
+    "optional": true,
+    "note": "o carota, ravanello",
+    "essential": false,
+    "pantry": false
+   },
+   {
+    "name": "semi di sesamo tostati",
+    "qty": null,
+    "unit": "qb",
+    "group": "guarnizione",
+    "optional": true,
+    "essential": false,
+    "pantry": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Porta a bollore abbondante acqua con il coperchio.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "Intanto in una ciotola stempera la pasta di sesamo con metà dell'acqua calda, poca alla volta, finché è una crema liscia.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "whisk"
+   },
+   {
+    "text": "Aggiungi un liquido alla volta, mescolando bene ogni volta: soia, aceto nero, sciroppo d'acero, olio di peperoncino e olio di sesamo; poi zenzero, aglio e pepe di Sichuan. Se è troppo densa allunga con l'acqua rimasta.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "mix"
+   },
+   {
+    "text": "Cuoci i noodles secondo la confezione.",
+    "minutes": 4,
+    "timer_min": 4,
+    "technique": "boil"
+   },
+   {
+    "text": "Scolali e sciacquali sotto l'acqua del rubinetto per fermare la cottura; sgocciolali bene e dividili nelle ciotole.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "drain"
+   },
+   {
+    "text": "Servi con la salsa a parte, cetriolo e semi di sesamo: ognuno aggiunge qualche cucchiaiata di salsa e mescola.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "prep_min": 10,
+  "cook_min": 10,
+  "total_min": 20,
+  "source_total_min": 20,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://omnivorescookbook.com/sesame-noodles"
+ }
+}

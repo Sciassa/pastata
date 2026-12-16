@@ -1,0 +1,161 @@
+{
+  "candidate_id": "M4-EXT-029",
+  "status": "verified",
+  "reviewed_at": "2026-12-16",
+  "source_read": "jsonld",
+  "source_url": "https://carthagefood.com.tn/en/recettes/makrouna-sauce-tomate",
+  "source_servings": 4,
+  "checks": {
+    "quantità": "dalla fonte per 4: 400 g spaghetti, 400 g salsa di pomodoro all'aglio, 1 cipolla, 3 cucchiai d'olio, 1 cucchiaino ciascuno di harissa, carvi e paprika, 50 g formaggio facoltativo",
+    "tempi": "fonte 5+20 = 25",
+    "passaggi": "metodo della fonte: spezie tostate 30 secondi, salsa 8 min, pasta finita nel sugo con acqua di cottura",
+    "sicurezza": "nessun rischio particolare",
+    "allergeni": "glutine (latte con il formaggio)"
+  },
+  "findings": [
+    "Spaghetti come nella fonte (prima penne); salsa di pomodoro all'aglio in latta invece di passata più 4 spicchi.",
+    "Carvi macinato, non cumino; aggiunti pepe e formaggio grattugiato facoltativo.",
+    "Olio 4 → 3 cucchiai come nella fonte."
+  ],
+  "decision": "publish",
+  "reason": "Rilascio approvato da Pietro nella revisione del 16.12 (candidata già verificata sulla fonte).",
+  "patch": {
+    "pasta_shape": "spaghetti",
+    "ingredients": [
+      {
+        "name": "spaghetti",
+        "qty": 400,
+        "unit": "g",
+        "group": "pasta",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "salsa di pomodoro all'aglio",
+        "qty": 400,
+        "unit": "g",
+        "group": "condimento",
+        "essential": true,
+        "note": "una latta; o al basilico",
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "cipolla",
+        "qty": 1,
+        "unit": "pz",
+        "group": "condimento",
+        "note": "media",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "harissa",
+        "qty": 1,
+        "unit": "cucchiaino",
+        "group": "condimento",
+        "optional": true,
+        "essential": false,
+        "pantry": false
+      },
+      {
+        "name": "carvi macinato",
+        "qty": 1,
+        "unit": "cucchiaino",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "paprika",
+        "qty": 1,
+        "unit": "cucchiaino",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "olio d'oliva",
+        "qty": 3,
+        "unit": "cucchiaio",
+        "group": "dispensa",
+        "pantry": true,
+        "essential": false,
+        "optional": false
+      },
+      {
+        "name": "sale grosso",
+        "qty": 1,
+        "unit": "cucchiaio",
+        "group": "dispensa",
+        "pantry": true,
+        "note": "per l'acqua",
+        "scale": "asNeeded",
+        "essential": false,
+        "optional": false
+      },
+      {
+        "name": "pepe nero",
+        "qty": 1,
+        "unit": "pizzico",
+        "group": "dispensa",
+        "pantry": true,
+        "essential": false,
+        "optional": false
+      },
+      {
+        "name": "formaggio grattugiato",
+        "qty": 50,
+        "unit": "g",
+        "group": "guarnizione",
+        "optional": true,
+        "essential": false,
+        "pantry": false
+      }
+    ],
+    "servings": 4,
+    "steps": [
+      {
+        "text": "Porta a bollore l'acqua in una pentola capiente con il sale grosso; trita finemente la cipolla.",
+        "minutes": 10,
+        "timer_min": null,
+        "technique": "boil"
+      },
+      {
+        "text": "Intanto rosola la cipolla nell'olio in una padella larga e profonda a fuoco medio per 4 minuti.",
+        "minutes": 4,
+        "timer_min": 4,
+        "technique": "saute"
+      },
+      {
+        "text": "Aggiungi harissa, carvi e paprika, mescola per 30 secondi, poi versa la salsa di pomodoro e fai sobbollire a fuoco basso 8 minuti.",
+        "minutes": 9,
+        "timer_min": 8,
+        "technique": "simmer"
+      },
+      {
+        "text": "Cuoci gli spaghetti due minuti meno del tempo indicato sulla confezione; tieni da parte un po' d'acqua di cottura e scolali.",
+        "minutes": 8,
+        "timer_min": 8,
+        "technique": "boil"
+      },
+      {
+        "text": "Versa pasta e acqua tenuta da parte nel sugo e mescola a fuoco medio per 2 minuti, finché il sugo la avvolge. Completa con il pepe e il formaggio grattugiato e servi subito.",
+        "minutes": 2,
+        "timer_min": null,
+        "technique": "toss"
+      }
+    ],
+    "prep_min": 5,
+    "cook_min": 20,
+    "total_min": 25,
+    "source_total_min": 25,
+    "source_verification": "fetched",
+    "source_verified_at": "2026-12-16",
+    "source_url": "https://carthagefood.com.tn/en/recettes/makrouna-sauce-tomate"
+  }
+}

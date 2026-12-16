@@ -1,0 +1,133 @@
+{
+ "candidate_id": "M4-EXT-023",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "page",
+ "source_url": "https://www.bertolli.it/ricetta/insalata-di-pasta-fredda-alla-bresaola/",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "dalla fonte per 4: 350 g fusilli, 150 g bresaola, 5 cucchiai d'olio, 1 mazzetto di rucola, 100 g grana, 100 g pomodorini",
+  "tempi": "fonte 10 min di sola preparazione; con acqua e cottura 26",
+  "passaggi": "pasta raffreddata sotto l'acqua e condita con l'olio, poi gli altri ingredienti come nella fonte",
+  "sicurezza": "servire subito o conservare in frigorifero",
+  "allergeni": "glutine, latte"
+ },
+ "findings": [
+  "Pagina senza JSON-LD: ingredienti trascritti (4 persone).",
+  "Dosi per 2 precedenti (190/75/45 g) sostituite con quelle della fonte.",
+  "Olio 5 cucchiai (3 sulla pasta, il resto sui piatti); rucola «un mazzetto» reso come 1 pezzo con nota.",
+  "La fonte è una pasta fredda raffreddata sotto l'acqua: titolo corretto da «tiepidi» a «freddi»."
+ ],
+ "decision": "publish",
+ "patch": {
+  "title_it": "Fusilli freddi con bresaola, rucola e grana",
+  "ingredients": [
+   {
+    "name": "fusilli",
+    "qty": 350,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "bresaola",
+    "qty": 150,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "grana in scaglie",
+    "qty": 100,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "pomodorini",
+    "qty": 100,
+    "unit": "g",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "rucola",
+    "qty": 1,
+    "unit": "pz",
+    "group": "condimento",
+    "note": "un mazzetto",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio extravergine d’oliva",
+    "qty": 5,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pepe nero",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Metti a bollire l'acqua salata; taglia la bresaola a listarelle e i pomodorini a metà, lava e spezzetta la rucola.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "Cuoci i fusilli al dente e scolali.",
+    "minutes": 11,
+    "timer_min": 11,
+    "technique": "boil"
+   },
+   {
+    "text": "Raffredda la pasta sotto l'acqua corrente per fermare la cottura, sgocciolala bene e condiscila con buona parte dell'olio.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "drain"
+   },
+   {
+    "text": "Unisci bresaola, pomodorini, rucola, il grana in scaglie e una macinata di pepe nero; servi con un filo dell'olio restante su ogni piatto.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "mix"
+   }
+  ],
+  "prep_min": 5,
+  "cook_min": 13,
+  "total_min": 26,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://www.bertolli.it/ricetta/insalata-di-pasta-fredda-alla-bresaola/"
+ }
+}

@@ -1,0 +1,146 @@
+{
+ "candidate_id": "M5-EXT-006",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "page",
+ "source_url": "https://www.ricettecondivise.it/ricetta-orecchiette-melanzane-salsiccia-e-pomodorini/",
+ "source_servings": 2,
+ "checks": {
+  "quantità": "dalla fonte per 2: 200 g orecchiette, 2 melanzane piccole, 2 salsicce, 10 pomodorini, 2 spicchi, 3 cucchiai d'olio",
+  "tempi": "fonte 30 min indicativi: plausibili",
+  "passaggi": "metodo della fonte: melanzane fritte 5 min nell'olio all'aglio, salsiccia rosolata a parte, pasta finita nel condimento",
+  "sicurezza": "salsiccia ben rosolata",
+  "allergeni": "glutine"
+ },
+ "findings": [
+  "JSON-LD vuoto: ingredienti trascritti dalla pagina (2 persone), a pezzi come nella fonte.",
+  "Dosi precedenti (190 g pasta, 300 g melanzana, 140 g salsiccia, 180 g pomodorini, 1 spicchio) sostituite con quelle della fonte.",
+  "Aggiunti sale e pepe della fonte; salsiccia rosolata in una padella a parte.",
+  "Totale 31 → 30 min, come la fonte."
+ ],
+ "decision": "publish",
+ "patch": {
+  "ingredients": [
+   {
+    "name": "orecchiette",
+    "qty": 200,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "melanzane piccole",
+    "qty": 2,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "salsiccia",
+    "qty": 2,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "pomodorini",
+    "qty": 10,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "aglio",
+    "qty": 2,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "qty": 3,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "prezzemolo",
+    "qty": null,
+    "unit": "qb",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pepe",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 2,
+  "steps": [
+   {
+    "text": "Metti a bollire l'acqua salata per la pasta. Intanto scalda in padella l'olio con l'aglio sbucciato e schiacciato; lava melanzane e pomodorini e tagliali a pezzetti.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "Togli l'aglio appena colorito e frigi le melanzane a fuoco vivace per 5 minuti, facendole saltare spesso. Intanto cuoci le orecchiette.",
+    "minutes": 5,
+    "timer_min": 5,
+    "technique": "fry"
+   },
+   {
+    "text": "Aggiungi i pomodorini, dopo un minuto sala e pepa e tieni a fiamma bassa.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "In una padella antiaderente ben calda rosola la salsiccia spellata e sbriciolata, poi uniscila a melanzane e pomodorini; trita il prezzemolo.",
+    "minutes": 6,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Scola la pasta molto al dente e finisci la cottura nella padella del condimento con un po' d'acqua di cottura; unisci parte del prezzemolo, mescola e servi con il prezzemolo restante.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "prep_min": 10,
+  "cook_min": 20,
+  "total_min": 30,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://www.ricettecondivise.it/ricetta-orecchiette-melanzane-salsiccia-e-pomodorini/"
+ }
+}

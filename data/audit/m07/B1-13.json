@@ -1,0 +1,179 @@
+{
+ "candidate_id": "B1-13",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://ilclubdellericette.it/ricetta/pasta-alla-mattacchiona",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 4 (360 g di ditalini, 160 g di guanciale, 70 g di pecorino, 60 ml di vino)",
+  "tempi": "fonte 10/15/25: confermati",
+  "passaggi": "metodo della fonte: aglio nell'olio, guanciale, vino, basilico a fuoco spento, pecorino fuori dal fuoco in padella",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine, latte, solfiti"
+ },
+ "findings": [
+  "Metodo riallineato alla fonte: niente crema di pecorino in ciotola, mantecatura in padella fuori dal fuoco; basilico unito al guanciale a fuoco spento.",
+  "La fonte non specifica il tipo di pecorino.",
+  "Totale 23 → 25 min come la fonte."
+ ],
+ "decision": "publish",
+ "patch": {
+  "description_it": "Guanciale croccante sfumato con vino bianco, basilico a striscioline unito a fuoco spento e crema di pecorino fatta fuori dal fuoco con l'acqua di cottura. Un primo laziale poco noto, vicino alla gricia ma con una nota fresca.",
+  "ingredients": [
+   {
+    "name": "ditalini rigati",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 360,
+    "unit": "g"
+   },
+   {
+    "name": "guanciale",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 160,
+    "unit": "g"
+   },
+   {
+    "name": "pecorino grattugiato",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 70,
+    "unit": "g"
+   },
+   {
+    "name": "basilico",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "vino bianco secco",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false,
+    "qty": 60,
+    "unit": "ml"
+   },
+   {
+    "name": "aglio",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": 1,
+    "unit": "spicchio",
+    "note": "in camicia"
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": 1,
+    "unit": "cucchiaio"
+   },
+   {
+    "name": "pepe nero",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "sale grosso",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "note": "solo per l'acqua",
+    "qty": null,
+    "unit": "qb"
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Porta a bollore abbondante acqua e salala con il sale grosso.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "salt-water"
+   },
+   {
+    "text": "Togli al guanciale la cotenna e la parte esterna più dura, taglialo a fette di mezzo centimetro e poi a listarelle; schiaccia leggermente l'aglio lasciandolo con la buccia.",
+    "minutes": 4,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "In una padella larga scalda l'olio a fiamma media e fai insaporire l'aglio finché è appena dorato.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Unisci il guanciale e rosolalo mescolando spesso, finché il grasso è trasparente e le listarelle sono dorate e croccanti ai bordi.",
+    "minutes": 6,
+    "timer_min": null,
+    "technique": "crisp"
+   },
+   {
+    "text": "Sfuma con il vino a fiamma vivace finché l'alcol è evaporato, poi togli l'aglio e spegni.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "simmer"
+   },
+   {
+    "text": "Tampona il basilico con carta appena umida, tieni da parte qualche foglia intera, taglia il resto a striscioline e uniscilo subito al guanciale a fuoco spento.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "Cuoci i ditalini scolandoli un paio di minuti prima del tempo indicato e tieni da parte un mestolo abbondante d'acqua di cottura.",
+    "minutes": 9,
+    "timer_min": 9,
+    "technique": "boil"
+   },
+   {
+    "text": "Trasferisci la pasta nella padella, riaccendi la fiamma e saltala per circa un minuto perché si insaporisca.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "Togli dal fuoco, cospargi con gran parte del pecorino e una generosa macinata di pepe e aggiungi poca acqua di cottura alla volta, mescolando con energia fino a una crema liscia.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "emulsify"
+   },
+   {
+    "text": "Servi subito con il pecorino rimasto e le foglie di basilico intere.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "prep_min": 8,
+  "cook_min": 15,
+  "total_min": 25,
+  "source_total_min": 25,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://ilclubdellericette.it/ricetta/pasta-alla-mattacchiona"
+ }
+}

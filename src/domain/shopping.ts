@@ -1,3 +1,4 @@
+import { resolveRecipeId } from './aliases';
 import type { Recipe, Unit } from './schema';
 import { normalizeIngredient, shoppingCategory, SHOPPING_ORDER, type ShoppingCategory } from './ingredients';
 import { scaleIngredients, formatQuantity } from './scaling';
@@ -25,13 +26,15 @@ const BASE: Partial<Record<Unit, [Unit, number]>> = { kg: ['g', 1000], l: ['ml',
 export function aggregate(recipes: Recipe[], sources: ShoppingSource[]): ShoppingItem[] {
   const map = new Map<string, ShoppingItem>();
   for (const src of sources) {
-    const r = recipes.find((x) => x.id === src.recipeId);
+    const id = resolveRecipeId(src.recipeId);
+    const r = recipes.find((x) => x.id === id);
     if (!r) continue;
     for (const ing of scaleIngredients(r.ingredients, r.servings, src.servings)) {
       const norm = normalizeIngredient(ing.name);
       if (norm === 'acqua di cottura' || norm === 'acqua') continue;
       const [unit, mul] = BASE[ing.unit] ?? [ing.unit, 1];
-      const qty = ing.qty === null ? null : ing.qty * mul;
+      // Intervalli ("2–3 cucchiai"): per la spesa conta l'estremo alto.
+      const qty = ing.qty === null ? null : (ing.qtyMax ?? ing.qty) * mul;
       const summable = qty !== null && unit !== 'qb' && unit !== 'pizzico';
       const key = `${norm}|${summable ? unit : 'qb'}`;
       const prev = map.get(key);
@@ -61,18 +64,25 @@ export function aggregate(recipes: Recipe[], sources: ShoppingSource[]): Shoppin
     }
   }
   return [...map.values()].sort(
-    (a, b) => SHOPPING_ORDER.indexOf(a.category) - SHOPPING_ORDER.indexOf(b.category) || a.name.localeCompare(b.name, 'it'),
+    (a, b) =>
+      SHOPPING_ORDER.indexOf(a.category) - SHOPPING_ORDER.indexOf(b.category) ||
+      a.name.localeCompare(b.name, 'it'),
   );
 }
 
-export function groupByCategory<T extends { category: ShoppingCategory }>(items: T[]): Array<[ShoppingCategory, T[]]> {
-  return SHOPPING_ORDER.map((c) => [c, items.filter((i) => i.category === c)] as [ShoppingCategory, T[]]).filter(
-    ([, l]) => l.length > 0,
-  );
+export function groupByCategory<T extends { category: ShoppingCategory }>(
+  items: T[],
+): Array<[ShoppingCategory, T[]]> {
+  return SHOPPING_ORDER.map(
+    (c) => [c, items.filter((i) => i.category === c)] as [ShoppingCategory, T[]],
+  ).filter(([, l]) => l.length > 0);
 }
 
 /** Testo semplice per WhatsApp / appunti. */
-export function shoppingText(items: Array<ShoppingItem & { done?: boolean }>, title = 'Spesa — PASTATA?!'): string {
+export function shoppingText(
+  items: Array<ShoppingItem & { done?: boolean }>,
+  title = 'Spesa — PASTATA?!',
+): string {
   const lines = [title, ''];
   for (const [cat, list] of groupByCategory(items.filter((i) => !i.done))) {
     lines.push(cat.toUpperCase());

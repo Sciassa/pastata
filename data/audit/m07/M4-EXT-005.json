@@ -1,0 +1,159 @@
+{
+ "candidate_id": "M4-EXT-005",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://blog.giallozafferano.it/annal/pasta-con-zucchine-speck-e-stracchino/",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "dalla fonte per 4: 400 g pasta, 3 zucchine, 70 g speck, 140 g stracchino, 30 g parmigiano, 1 cipolla piccola",
+  "tempi": "fonte 15+20; zucchine a dadini e speck 15 di preparazione con l'acqua in parallelo; totale 30",
+  "passaggi": "speck cotto con la cipolla (non croccante a parte) come nella fonte; pasta mantecata sul fuoco",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine, latte"
+ },
+ "findings": [
+  "Dosi per 2 precedenti (200/250/60/70 g) sostituite con quelle della fonte per 4.",
+  "Basilico e olio q.b. come nella fonte (prima 4 foglie e 1 cucchiaio).",
+  "Lo speck nella fonte cuoce con la cipolla: tolto il passaggio di speck croccante tenuto a parte.",
+  "Formato: fonte fusilli bucati corti «o altro formato»; penne mantenute.",
+  "Totale 25 → 30 min."
+ ],
+ "decision": "publish",
+ "patch": {
+  "ingredients": [
+   {
+    "name": "penne",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 400,
+    "unit": "g",
+    "note": "nella fonte fusilli bucati corti o altro formato"
+   },
+   {
+    "name": "zucchine",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 3,
+    "unit": "pz"
+   },
+   {
+    "name": "speck",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 70,
+    "unit": "g",
+    "note": "in un'unica fetta"
+   },
+   {
+    "name": "stracchino",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 140,
+    "unit": "g"
+   },
+   {
+    "name": "cipolla",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 1,
+    "unit": "pz",
+    "note": "piccola"
+   },
+   {
+    "name": "Parmigiano Reggiano",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 30,
+    "unit": "g"
+   },
+   {
+    "name": "basilico",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "olio extravergine d’oliva",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "sale",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "pepe",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb"
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Metti sul fuoco l'acqua salata per la pasta; lava le zucchine, spuntale e tagliale a dadini piccoli, trita finemente la cipolla e taglia lo speck a dadini.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "In una padella capiente metti un giro abbondante d'olio, la cipolla e lo speck e cuoci finché la cipolla diventa trasparente.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Aggiungi le zucchine e rosolale a fiamma media mescolando spesso; sala poco e pepa. Intanto cuoci le penne due minuti meno del tempo indicato sulla confezione.",
+    "minutes": 8,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Quando le zucchine sono dorate spegni e unisci lo stracchino e il parmigiano grattugiato.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "mix"
+   },
+   {
+    "text": "Rimetti il condimento sul fuoco, scolaci la pasta, aggiungi un po' d'acqua di cottura e il basilico spezzettato e manteca mescolando finché si forma una crema.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "prep_min": 15,
+  "cook_min": 15,
+  "total_min": 30,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://blog.giallozafferano.it/annal/pasta-con-zucchine-speck-e-stracchino/"
+ }
+}

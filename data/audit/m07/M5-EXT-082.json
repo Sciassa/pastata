@@ -1,0 +1,120 @@
+{
+ "candidate_id": "M5-EXT-082",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://atavolacolnutrizionista.it/ricette/pasta-tonno-e-cipolla/",
+ "source_servings": 2,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 2 (150 g di pasta, 400 g di cipolle, 110 g di tonno al naturale, 4 cucchiai d'olio)",
+  "tempi": "la fonte non dà tempi: cipolle stufate coperte circa 15-20 min, pasta in parallelo; totale 30",
+  "passaggi": "come nella fonte (pasta scolata in anticipo e finita in padella)",
+  "allergeni": "glutine, pesce"
+ },
+ "findings": [
+  "Fonte letta (JSON-LD, 2 persone, A tavola col nutrizionista): il parser leggeva male le dosi ('Pasta: 150g di'); valori corretti 150 g di pasta, 400 g di cipolle, 110 g di tonno al naturale, 4 cucchiai d'olio.",
+  "L'olio è diviso dalla fonte: 2 cucchiai per stufare le cipolle, il resto a crudo.",
+  "Dosi app (190 g di pasta, 250 g di cipolle) non della fonte: sostituite."
+ ],
+ "decision": "publish",
+ "reason": "Promossa M08: fonte letta (JSON-LD, 2 persone), dosi della fonte; tempi assenti nella fonte, stimati dai passaggi.",
+ "patch": {
+  "source_publication": "A tavola col nutrizionista",
+  "source_evidence": "Ricetta letta (JSON-LD): pasta tonno e cipolla per 2 con 150 g di pasta, 400 g di cipolle, 110 g di tonno al naturale, 4 cucchiai d'olio divisi tra cottura e crudo.",
+  "ingredients": [
+   {
+    "name": "tortiglioni",
+    "qty": 150,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "note": "la fonte indica pasta generica",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "cipolle",
+    "qty": 400,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "tonno al naturale",
+    "qty": 110,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "qty": 4,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "metà in cottura, metà a crudo",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 2,
+  "steps": [
+   {
+    "text": "Affetta le cipolle e cuocile coperte a fuoco medio in una padella dai bordi alti con metà dell'olio, un po' d'acqua e un pizzico di sale.",
+    "minutes": 18,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Nel frattempo porta a bollore una pentola di abbondante acqua salata.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "salt-water"
+   },
+   {
+    "text": "Quando le cipolle sono ben appassite, aggiungi il tonno al naturale e fallo insaporire.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Cuoci i tortiglioni e scolali un paio di minuti prima della fine della cottura.",
+    "minutes": 9,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "Completa la cottura dei tortiglioni in padella con il condimento, allungando con acqua di cottura.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "A fuoco spento condisci con l'olio restante.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "prep_min": 5,
+  "cook_min": 25,
+  "total_min": 30,
+  "active_min": 15,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://atavolacolnutrizionista.it/ricette/pasta-tonno-e-cipolla/"
+ }
+}

@@ -1,0 +1,179 @@
+{
+ "candidate_id": "B1-02",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://cucchiaio.it/ricetta/orecchiette-con-sarde-olive-arancia-e-crumble-di-pane",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "trascritte dalla fonte",
+  "porzioni": "non dichiarate dalla fonte: 500 g di orecchiette fresche / 125 g = 4 (C2)",
+  "tempi": "25/15 della fonte",
+  "passaggi": "allineati alla fonte (sarde sminuzzate 5 min + 4-5 min)",
+  "sicurezza": "pesce fresco cotto",
+  "allergeni": "glutine, pesce"
+ },
+ "findings": [
+  "Conversione documentata (C2): la fonte non dichiara le porzioni; 500 g di orecchiette fresche / 125 g = 4 porzioni.",
+  "Dosi per 2 della versione precedente non corrispondevano (sarde 200 g, mollica 30 g ecc.): sostituite con quelle della fonte.",
+  "Pasta fresca come nella fonte, non secca.",
+  "Tempo totale 32 → 40 min: pulizia sarde e cottura della fonte."
+ ],
+ "decision": "publish",
+ "patch": {
+  "ingredients": [
+   {
+    "name": "orecchiette fresche",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "note": "con le secche la cottura è più lunga",
+    "qty": 500,
+    "unit": "g"
+   },
+   {
+    "name": "sarde fresche",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "note": "meglio già aperte e spinate dal pescivendolo",
+    "qty": 400,
+    "unit": "g"
+   },
+   {
+    "name": "arancia non trattata",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 2,
+    "unit": "pz"
+   },
+   {
+    "name": "olive leccine denocciolate",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false,
+    "qty": 2,
+    "unit": "cucchiaio"
+   },
+   {
+    "name": "finocchietto selvatico",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false,
+    "note": "in alternativa le barbe di un finocchio",
+    "qty": 1,
+    "unit": "ciuffo"
+   },
+   {
+    "name": "aglio",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": 1,
+    "unit": "spicchio"
+   },
+   {
+    "name": "mollica di pane raffermo",
+    "group": "guarnizione",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 50,
+    "unit": "g"
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": 50,
+    "unit": "ml",
+    "note": "mezzo decilitro per il sugo"
+   },
+   {
+    "name": "sale",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "olio extravergine d'oliva per la mollica",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Porta a bollore abbondante acqua in una pentola capiente e salala.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "Frulla la mollica senza polverizzarla e tostala in padella con l'olio per la mollica, mescolando, finché è dorata e croccante; tienila da parte.",
+    "minutes": 4,
+    "timer_min": null,
+    "technique": "toast"
+   },
+   {
+    "text": "Pulisci le sarde eliminando testa, interiora e lisca, sciacquale e asciugale; salta il passaggio se le hai comprate già aperte.",
+    "minutes": 8,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "Grattugia la scorza di metà delle arance e spremile; pela a vivo le altre facendo cadere il succo in una ciotola e ricava gli spicchi.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "zest"
+   },
+   {
+    "text": "Cuoci le orecchiette fresche per il tempo indicato sulla confezione.",
+    "minutes": 8,
+    "timer_min": 8,
+    "technique": "boil"
+   },
+   {
+    "text": "Nel frattempo scalda l'olio del sugo con l'aglio schiacciato, unisci le sarde e cuocile circa 5 minuti sminuzzandole col cucchiaio; aggiungi succo, scorza e spicchi d'arancia, olive e finocchietto tritato, sala e lascia insaporire 4-5 minuti a fuoco dolce.",
+    "minutes": 7,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Scola le orecchiette al dente e saltale nel condimento con un goccio d'acqua di cottura per un minuto, muovendo la padella senza rompere troppo le sarde.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "Servi cospargendo con la mollica croccante solo all'ultimo momento.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "prep_min": 25,
+  "cook_min": 15,
+  "total_min": 40,
+  "source_total_min": 40,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://cucchiaio.it/ricetta/orecchiette-con-sarde-olive-arancia-e-crumble-di-pane"
+ }
+}

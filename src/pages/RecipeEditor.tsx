@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
 import { ArrowLeft, ArrowRight, Plus, Trash2, ChevronUp, ChevronDown } from 'lucide-react';
 import { useCatalog } from '@/state/catalog';
 import { useAuth } from '@/state/auth';
@@ -22,14 +22,16 @@ import {
 } from '@/domain/schema';
 import { ALLERGEN_LABEL, CUISINE_LABEL, PASTA_LABEL, TECHNIQUE_LABEL } from '@/domain/labels';
 import { RATING_LABELS, speedFromMinutes } from '@/domain/ratings';
+import { classifyAvailability } from '@/domain/availability';
 import { dietFlags } from '@/domain/ingredients';
-import { nextNumber } from '@/domain/reconcile';
+import { MAX_ACTIVE_RECIPES, nextNumber } from '@/domain/reconcile';
 import { canonicalUrl, shortHash, slugify } from '@/domain/text';
 import { MembersOnly } from '@/components/Gate';
 import { ChipToggle } from '@/components/Filters';
 import { RecipeVisual } from '@/components/RecipeVisual';
 import { EmptyState } from '@/components/States';
 import { usePageTitle } from '@/lib/usePageTitle';
+import { syncCatalogLimits } from '@/lib/catalogLimits';
 
 const STEPS = ['Fonte', 'Base', 'Ingredienti', 'Procedimento', 'Valutazioni', 'Controllo'] as const;
 const lines = (s: string) => s.split('\n').map((x) => x.trim()).filter(Boolean);
@@ -63,11 +65,11 @@ function blank(number: number): Recipe {
     pasta: { shape: 'spaghetti', alternatives: [] },
     servings: 2,
     ingredients: [
-      { name: '', qty: 160, unit: 'g', group: 'pasta', essential: true, optional: false, pantry: false },
+      { name: '', qty: 200, unit: 'g', group: 'pasta', essential: true, optional: false, pantry: false },
       { name: '', qty: null, unit: 'g', group: 'condimento', essential: true, optional: false, pantry: false },
     ],
-    times: { prep: 5, cook: 10, total: 15 },
-    ratings: { cost: 2, speed: 4, complexity: 2 },
+    times: { prep: 5, cook: 12, total: 20 },
+    ratings: { cost: 2, speed: 5, complexity: 2 },
     steps: [
       { text: '', minutes: null, timerMin: null, technique: 'boil' },
       { text: '', minutes: null, timerMin: null, technique: 'toss' },
@@ -92,6 +94,7 @@ function blank(number: number): Recipe {
     },
     visual: { kind: 'illustration', sauce: 'rosso', hero: ['tomato'] },
     editorial: { adapted: '', estimated: false },
+    availability: { level: 'A', adaptedLevel: 'A', special: [] },
     status: 'active',
   };
 }
@@ -111,15 +114,29 @@ export default function RecipeEditor() {
 function Gatekeeper({ id }: { id?: string }) {
   const { can } = useAuth();
   const { byId, recipes, archived } = useCatalog();
+  const [params] = useSearchParams();
   if (!can('editRecipes'))
     return (
-      <EmptyState title="Serve il ruolo di collaboratore o proprietario" pose="scimmia">
-        <p>Il proprietario può cambiarti ruolo dal pannello, sezione Accessi.</p>
+      <EmptyState title="Il catalogo lo modifica la proprietaria" pose="scimmia">
+        <p>
+          Hai una ricetta da suggerire? <Link to="/profilo#proponi">Proponila dal profilo</Link>: arriva nel pannello della proprietaria.
+        </p>
       </EmptyState>
     );
   const existing = id ? byId.get(id) : undefined;
   if (id && !existing) return <EmptyState title="Ricetta non trovata" action={<Link to="/admin" className="btn btn--ink">Pannello</Link>} />;
-  return <Wizard key={id ?? 'new'} initial={existing ?? blank(nextNumber([...recipes, ...archived]))} isNew={!existing} />;
+  // ?fonte=… dalla coda del catalogo o da una proposta: precompila solo il link (il resto si scrive a mano).
+  const fonte = params.get('fonte');
+  const fresh = blank(nextNumber([...recipes, ...archived]));
+  if (!existing && fonte && /^https:\/\/\S+$/.test(fonte)) {
+    fresh.source.url = fonte.slice(0, 500);
+    try {
+      fresh.source.domain = new URL(fonte).hostname.replace(/^www\./, '');
+    } catch {
+      /* link non valido: resta vuoto */
+    }
+  }
+  return <Wizard key={id ?? 'new'} initial={existing ?? fresh} isNew={!existing} />;
 }
 
 function Wizard({ initial, isNew }: { initial: Recipe; isNew: boolean }) {
@@ -132,7 +149,9 @@ function Wizard({ initial, isNew }: { initial: Recipe; isNew: boolean }) {
   const [spicy, setSpicy] = useState(initial.diets.includes('piccante'));
   const [saving, setSaving] = useState(false);
   const { backend } = useAuth();
-  const { reload, staticRecipes } = useCatalog();
+  const { reload, staticRecipes, recipes: activeRecipes } = useCatalog();
+  // M08: tetto di 215 attive (lo impone anche il database); una modifica a una ricetta esistente passa sempre.
+  const full = isNew && activeRecipes.length >= MAX_ACTIVE_RECIPES;
   const toast = useToast();
   const navigate = useNavigate();
   const set = (patch: Partial<Recipe>) => setR((x) => ({ ...x, ...patch }));
@@ -170,6 +189,7 @@ function Wizard({ initial, isNew }: { initial: Recipe; isNew: boolean }) {
       foodSafety: lines(safety),
       equipment: lines(equip),
       ingredients: r.ingredients.filter((i) => i.name.trim()),
+      availability: classifyAvailability(r.ingredients.filter((i) => i.name.trim())),
       steps: r.steps.filter((s) => s.text.trim()),
       source: isNew
         ? { ...r.source, url, domain: domainOf(url), platform: platformOf(url), authorKey: slugify(r.source.author || r.source.publication || 'owner', 40) || 'owner' }
@@ -181,9 +201,10 @@ function Wizard({ initial, isNew }: { initial: Recipe; isNew: boolean }) {
   const issues = check.success ? [] : check.error.issues.map((i) => `${i.path.join(' › ')}: ${i.message}`);
 
   const save = async () => {
-    if (!check.success || !backend) return;
+    if (!check.success || !backend || full) return;
     setSaving(true);
     try {
+      await syncCatalogLimits(backend, staticRecipes);
       await backend.upsertRecipe({ id: final.id, status: 'active', origin: staticRecipes.some((x) => x.id === final.id) ? 'catalog' : 'custom', data: check.data });
       await reload();
       toast.show(isNew ? 'Ricetta aggiunta al catalogo.' : 'Ricetta aggiornata.');
@@ -475,6 +496,11 @@ function Wizard({ initial, isNew }: { initial: Recipe; isNew: boolean }) {
             <p className="t-small t-muted">
               N. {final.number} · {final.ingredients.length} ingredienti · {final.steps.length} passaggi · {final.times.total} min
             </p>
+            {full && (
+              <div className="callout callout--warn" role="alert">
+                <p>Il catalogo è pieno: {MAX_ACTIVE_RECIPES} ricette attive. Per aggiungerne una, archiviane prima un'altra dal pannello.</p>
+              </div>
+            )}
             {issues.length ? (
               <div className="callout callout--warn" role="alert">
                 <p>Prima di salvare manca qualcosa:</p>
@@ -500,7 +526,7 @@ function Wizard({ initial, isNew }: { initial: Recipe; isNew: boolean }) {
             Avanti <ArrowRight size={18} aria-hidden="true" />
           </button>
         ) : (
-          <button type="button" className="btn btn--primary" onClick={() => void save()} disabled={!check.success || saving}>
+          <button type="button" className="btn btn--primary" onClick={() => void save()} disabled={!check.success || saving || full}>
             {saving ? 'Salvo…' : 'Salva ricetta'}
           </button>
         )}

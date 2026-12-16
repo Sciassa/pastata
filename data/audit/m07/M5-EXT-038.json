@@ -1,0 +1,25 @@
+{
+ "candidate_id": "M5-EXT-038",
+ "status": "needs_review",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://www.chelseasmessyapron.com/mexican-street-corn-pasta-salad-2/comment-page-7/",
+ "source_servings": 6,
+ "checks": {
+  "quantità": "non convertibili: pasta in cup, assente dalla tabella King Arthur e dalle porzioni USDA disponibili",
+  "tempi": "non verificati"
+ },
+ "findings": [
+  "Fonte (Chelsea's Messy Apron, 6 persone): insalata fredda di mini farfalle con mais, bacon, cotija, fagioli neri, avocado, condimento di maionese, lime e sriracha.",
+  "La scheda (yogurt greco, feta, senza bacon, servita tiepida) non corrisponde alla fonte.",
+  "M08: gli altri ingredienti a cup sarebbero convertibili con la tabella C1, ma non la pasta: la dose della pasta non è ricavabile, quindi la ricetta non è riscrivibile.",
+  "URL della fonte è una pagina di commenti: da sostituire con quella canonica."
+ ],
+ "decision": "reserve",
+ "reason": "fonte letta ma diversa dalla scheda e la dose della pasta (2 cup di mini farfalle crude) non è convertibile con le tabelle ammesse; da riscrivere solo con una fonte in grammi",
+ "patch": {
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://www.chelseasmessyapron.com/mexican-street-corn-pasta-salad-2/comment-page-7/"
+ }
+}

@@ -1,0 +1,161 @@
+{
+ "candidate_id": "M5-EXT-065",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "page",
+ "source_url": "https://www.mauriziomoscatelli.it/2021/06/05/mezzemaniche-su-crema-di-ceci-e-baccala/",
+ "source_servings": 2,
+ "checks": {
+  "quantità": "trascritte dalla fonte",
+  "porzioni": "non dichiarate: 2 con C2 (160 g / 100 g)",
+  "tempi": "ceci 2-3 + 10 min, baccalà 5 min, pasta risottata: circa 35",
+  "allergeni": "glutine, pesce",
+  "passaggi": "metodo della fonte: ceci insaporiti e cotti 10 min, due terzi frullati, baccalà 5 min, pasta finita in padella, crema alla base"
+ },
+ "findings": [
+  "Conversione documentata: la fonte non dichiara le porzioni; 160 g di pasta secca / 100 g = 2 porzioni (C2) (1,6 arrotondato).",
+  "Rosmarino 2 rametti, limone solo scorza q.b.; parte della crema di ceci tenuta per la base del piatto.",
+  "Pasta scolata a metà cottura e finita in padella, crema di ceci alla base del piatto: passaggi riscritti dalla fonte."
+ ],
+ "decision": "publish",
+ "reason": "promossa M08: fonte letta (Maurizio Moscatelli), porzioni con C2 (160 g di mezze maniche = 2), passaggi riscritti dalla fonte",
+ "patch": {
+  "description_it": "Un piatto del Gargano per la vigilia di Natale: baccalà a tocchetti cotto con ceci, aglio e rosmarino, mezze maniche finite in padella e servite su una crema di ceci, con scorza di limone.",
+  "mistakes": [
+   "Usare baccalà sotto sale non ammollato: va tenuto a bagno almeno due giorni cambiando l'acqua, il tempo non è compreso",
+   "Cuocere la pasta del tutto in acqua: a metà cottura va finita nel sugo"
+  ],
+  "substitutions": [
+   "Ceci in scatola sciacquati, come suggerisce la fonte",
+   "Merluzzo fresco per una variante meno sapida"
+  ],
+  "ingredients": [
+   {
+    "name": "mezze maniche",
+    "qty": 160,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "ceci già lessati",
+    "qty": 200,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "baccalà già ammollato",
+    "qty": 200,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "rosmarino",
+    "qty": 2,
+    "unit": "rametto",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "aglio",
+    "qty": 1,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "scorza di limone grattugiata",
+    "qty": null,
+    "unit": "qb",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pepe",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 2,
+  "steps": [
+   {
+    "text": "Metti a bollire l'acqua e salala leggermente. Togli la pelle al baccalà già ammollato e taglialo a tocchetti non troppo piccoli.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "In una padella soffriggi l'aglio nell'olio, unisci i ceci già lessati, il rosmarino, un pizzico di sale e una macinata di pepe e lascia insaporire 2-3 minuti; aggiungi un goccio d'acqua e cuoci 10 minuti.",
+    "minutes": 13,
+    "timer_min": 10,
+    "technique": "simmer"
+   },
+   {
+    "text": "Preleva due terzi dei ceci e frullali con un filo d'olio e poca acqua fino a una crema abbastanza densa.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "blend"
+   },
+   {
+    "text": "Aggiungi il baccalà nella padella con i ceci rimasti e cuoci il sugo 5 minuti; unisci una cucchiaiata di crema di ceci per porzione e tieni il resto in caldo.",
+    "minutes": 5,
+    "timer_min": 5,
+    "technique": "simmer"
+   },
+   {
+    "text": "Cuoci le mezze maniche; a metà cottura scolale direttamente nella padella e finisci di cuocerle nel sugo con mezzo mestolo della loro acqua.",
+    "minutes": 12,
+    "timer_min": 6,
+    "technique": "boil"
+   },
+   {
+    "text": "Metti alla base del piatto un po' della crema di ceci tenuta da parte, adagia sopra la pasta con il sugo e completa con un filo d'olio, una macinata di pepe, un rametto di rosmarino e la scorza di limone grattugiata.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "prep_min": 10,
+  "cook_min": 25,
+  "total_min": 35,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://www.mauriziomoscatelli.it/2021/06/05/mezzemaniche-su-crema-di-ceci-e-baccala/"
+ }
+}

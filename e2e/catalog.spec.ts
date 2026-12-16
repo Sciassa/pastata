@@ -48,8 +48,8 @@ test('dettaglio: porzioni dinamiche, preferiti, spesa', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Mezze maniche ricotta');
   const pasta = page.locator('.ing').filter({ hasText: 'mezze maniche rigate' }).locator('.ing__qty');
   await expect(pasta).toHaveText('160 g');
-  await page.getByRole('button', { name: 'Una porzione in più' }).click();
-  await page.getByRole('button', { name: 'Una porzione in più' }).click();
+  await page.getByRole('button', { name: 'Una persona in più' }).click();
+  await page.getByRole('button', { name: 'Una persona in più' }).click();
   await expect(page.getByText('4 persone')).toBeVisible();
   await expect(pasta).toHaveText('320 g');
   await expect(page).toHaveURL(/porzioni=4/);
@@ -131,4 +131,14 @@ test('storia: dal banner della home a /la-nostra-storia, senza foto privata per 
   await expect(page.locator('img[src*="pastata-001"], img[src$=".jpg"]')).toHaveCount(0);
   await page.getByRole('link', { name: 'Vai al diario' }).click();
   await expect(page).toHaveURL(/\/diario$/);
+});
+
+test('storia ↔ ricetta della #001 (crema di peperoni, robiola, speck)', async ({ page }) => {
+  await fresh(page);
+  await page.goto('/la-nostra-storia');
+  await page.getByRole('link', { name: /Rifarla: la nostra versione/ }).click();
+  await expect(page.getByRole('heading', { level: 1, name: /crema di peperoni, robiola e speck croccante/ })).toBeVisible();
+  await expect(page.getByText('Spesa semplice')).toBeVisible();
+  await page.getByRole('link', { name: /Ispirata alla Pastata #001/ }).click();
+  await expect(page).toHaveURL(/\/la-nostra-storia$/);
 });

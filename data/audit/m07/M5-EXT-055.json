@@ -1,0 +1,175 @@
+{
+ "candidate_id": "M5-EXT-055",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "page",
+ "source_url": "https://loscrignodellebonta.altervista.org/pasta-con-calamari-e-piselli/",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "trascritte dalla fonte",
+  "porzioni": "non dichiarate: 4 con C2 (350 g / 100 g, arrotondato)",
+  "tempi": "non dichiarati: calamari coperti 10-15 min + asciugatura",
+  "allergeni": "glutine, molluschi, solfiti",
+  "passaggi": "metodo della fonte: soffritto, calamari a fuoco vivace, vino, zenzero, piselli e pomodoro, cottura coperta e asciugatura"
+ },
+ "findings": [
+  "Conversione documentata: la fonte non dichiara le porzioni; 350 g di pasta secca / 100 g = 4 porzioni (C2) (3,5 arrotondato per eccesso).",
+  "Piselli già lessati nella fonte (non surgelati crudi); zenzero q.b.; vino mezzo bicchiere.",
+  "Calamari cotti coperti almeno 10-15 minuti e poi asciugati, come nella fonte: passaggi riscritti e tempo 35 minuti."
+ ],
+ "decision": "publish",
+ "reason": "promossa M08: fonte letta (Lo scrigno delle bontà), porzioni con conversione C2 (350 g di linguine = 4), passaggi riscritti dalla fonte",
+ "patch": {
+  "description_it": "Linguine con calamari ad anelli sottili sfumati al vino bianco, piselli già lessati e polpa di pomodoro, profumati con un pizzico di zenzero in polvere: una pasta di mare in versione veneziana.",
+  "mistakes": [
+   "Calamari cotti pochi minuti e poi lasciati nel sugo: o pochissimo o almeno 10-15 minuti coperti, se no restano gommosi",
+   "Sugo non asciugato: la pasta risulta acquosa"
+  ],
+  "substitutions": [
+   "Calamari surgelati scongelati in frigorifero",
+   "Piselli surgelati lessati qualche minuto prima"
+  ],
+  "ingredients": [
+   {
+    "name": "linguine",
+    "qty": 350,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "calamari freschi",
+    "qty": 4,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": true,
+    "note": "puliti, ad anelli sottili",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "piselli già lessati",
+    "qty": 200,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "polpa di pomodoro a pezzi",
+    "qty": 5,
+    "qty_max": 6,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "scalogno",
+    "qty": 1,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "aglio",
+    "qty": 0.5,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "zenzero in polvere",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "vino bianco",
+    "qty": 0.5,
+    "unit": "bicchiere",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "prezzemolo",
+    "qty": null,
+    "unit": "qb",
+    "group": "guarnizione",
+    "optional": true,
+    "essential": false,
+    "pantry": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Metti a bollire l'acqua salata. Pulisci ed eviscera i calamari freschi e tagliali ad anelli sottili; trita grossolanamente lo scalogno e l'aglio.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "In una padella capiente rosola scalogno e aglio in un filo d'olio; appena prendono colore aggiungi i calamari e cuocili qualche minuto a fuoco vivace.",
+    "minutes": 4,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Bagna con il vino bianco e lascialo evaporare, insaporisci con lo zenzero in polvere, mescola e unisci i piselli già lessati e la polpa di pomodoro.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "simmer"
+   },
+   {
+    "text": "Copri e cuoci almeno 10-15 minuti. Intanto cuoci le linguine al dente.",
+    "minutes": 12,
+    "timer_min": 12,
+    "technique": "simmer"
+   },
+   {
+    "text": "Scoperchia e fai asciugare il liquido di cottura, poi scola le linguine nella padella e saltale a fuoco vivace; a piacere profuma con un pizzico di prezzemolo tritato.",
+    "minutes": 4,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "prep_min": 10,
+  "cook_min": 25,
+  "total_min": 35,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://loscrignodellebonta.altervista.org/pasta-con-calamari-e-piselli/"
+ }
+}

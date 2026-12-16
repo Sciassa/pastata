@@ -1,0 +1,130 @@
+{
+ "candidate_id": "M4-EXT-037",
+ "status": "needs_review",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://blog.giallozafferano.it/ilaria95/ricetta-fusilli-con-crema-di-mais-e-pancetta-croccante-il-primo-piatto-estivo-dorato-e-sfizioso/",
+ "source_servings": 2,
+ "checks": {
+  "quantità": "dalla fonte per 2: 200 g mais, 80 g pancetta, mezzo scalogno, 1 cucchiaio d'olio; pasta non indicata",
+  "tempi": "fonte 10+10; con acqua e pasta 25",
+  "passaggi": "metodo della pagina: pancetta senza grassi, scalogno nel suo fondo, crema setacciata, metà pancetta nella pasta e metà sopra",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine"
+ },
+ "findings": [
+  "JSON-LD senza procedimento: metodo letto nella pagina (2 persone).",
+  "La fonte non indica la dose dei fusilli: 190 g dell'app mantenuti come stima, per questo resta in riserva.",
+  "Crema passata al colino come nella fonte; pancetta divisa fra pasta e superficie."
+ ],
+ "decision": "reserve",
+ "reason": "La fonte non indica la dose dei fusilli né altrove nel testo: dose della pasta non ricavabile (C2 non applicabile).",
+ "patch": {
+  "ingredients": [
+   {
+    "name": "fusilli",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 190,
+    "unit": "g",
+    "note": "dose stimata: la fonte non la indica"
+   },
+   {
+    "name": "mais in scatola sgocciolato",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "name": "pancetta tesa a striscioline",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 80,
+    "unit": "g",
+    "note": "o guanciale"
+   },
+   {
+    "name": "scalogno",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 0.5,
+    "unit": "pz"
+   },
+   {
+    "name": "olio extravergine d’oliva",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": 1,
+    "unit": "cucchiaio"
+   },
+   {
+    "name": "sale",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "pepe nero",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb"
+   }
+  ],
+  "servings": 2,
+  "steps": [
+   {
+    "text": "Metti a bollire l'acqua salata per la pasta, trita finissimo lo scalogno e sgocciola bene il mais.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "In una padella antiaderente ben calda, senza grassi, cuoci la pancetta a fuoco medio-alto finché è dorata e croccante; mettila su carta assorbente e tieni da parte la padella con il grasso.",
+    "minutes": 5,
+    "timer_min": 5,
+    "technique": "crisp"
+   },
+   {
+    "text": "Nel grasso della pancetta aggiungi l'olio e lo scalogno e fallo appassire a fuoco dolce; unisci il mais, regola di sale e pepe e lascia insaporire 3-4 minuti a fuoco medio.",
+    "minutes": 6,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Cala i fusilli. Frulla il mais con un mestolino d'acqua di cottura fino a una crema liscia, passala al colino per togliere le pellicine e rimettila in padella a fuoco minimo.",
+    "minutes": 4,
+    "timer_min": null,
+    "technique": "blend"
+   },
+   {
+    "text": "Scola i fusilli ben al dente nella padella e mescola a fuoco spento con metà della pancetta e una generosa macinata di pepe; servi con la pancetta restante sopra.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "prep_min": 5,
+  "cook_min": 15,
+  "total_min": 25,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://blog.giallozafferano.it/ilaria95/ricetta-fusilli-con-crema-di-mais-e-pancetta-croccante-il-primo-piatto-estivo-dorato-e-sfizioso/"
+ }
+}

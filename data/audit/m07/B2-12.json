@@ -1,0 +1,183 @@
+{
+ "candidate_id": "B2-12",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://thedailymeal.com/recipes/pasta-anchovies-garlic-lemon-and-breadcrumbs-recipe",
+ "source_servings": 2,
+ "checks": {
+  "quantità": "trascritte dalla fonte: 1/2 lb di pasta → 227 g, 2 cucchiai d'olio, 2 spicchi, 5-6 acciughe, 2 cucchiai di pangrattato, 1 mazzetto di prezzemolo",
+  "porzioni": "non dichiarate: 227 g di pasta / 100 g = 2,27 → 2 (C2)",
+  "tempi": "acqua 10 + pasta 9: totale 21",
+  "passaggi": "metodo della fonte: salsa di acciughe, limone e prezzemolo, pasta trasferita con la pinza",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine, pesce (latte se si aggiunge il formaggio)"
+ },
+ "findings": [
+  "Conversione documentata (C2): la fonte non dichiara le porzioni; mezza libbra di pasta (227 g) / 100 g = 2 porzioni.",
+  "Pangrattato 2 cucchiai (non 30 g) e olio 2 cucchiai come nella fonte; prezzemolo non facoltativo; aggiunti pepe e formaggio facoltativo.",
+  "Il prezzemolo va nella salsa, non nel pangrattato; tolte le dosi nei passaggi."
+ ],
+ "decision": "publish",
+ "patch": {
+  "description_it": "Acciughe sciolte nell'olio con aglio e peperoncino, scorza e succo di limone e tanto prezzemolo; pangrattato tostato sopra: la pasta povera che sa di mare con ingredienti di dispensa.",
+  "substitutions": [
+   "Pangrattato → mollica di pane raffermo sbriciolata",
+   "Parmigiano o pecorino facoltativi, come nella fonte"
+  ],
+  "ingredients": [
+   {
+    "name": "spaghetti",
+    "qty": 227,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "pantry": true,
+    "note": "o linguine",
+    "optional": false
+   },
+   {
+    "name": "filetti di acciuga sott'olio",
+    "qty": 5,
+    "qty_max": 6,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio d'oliva",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "aglio",
+    "qty": 2,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "peperoncino in fiocchi",
+    "qty": 0.5,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "limone",
+    "qty": 1,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": true,
+    "note": "scorza e succo di metà",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "prezzemolo",
+    "qty": 1,
+    "unit": "ciuffo",
+    "group": "condimento",
+    "note": "un mazzetto, tritato",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "pangrattato",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "guarnizione",
+    "pantry": true,
+    "note": "tostato",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "parmigiano o pecorino grattugiato",
+    "qty": null,
+    "unit": "qb",
+    "group": "guarnizione",
+    "optional": true,
+    "essential": false,
+    "pantry": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pepe nero",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 2,
+  "steps": [
+   {
+    "text": "Porta a bollore abbondante acqua e salala con moderazione. Intanto trita l'aglio e il prezzemolo.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "salt-water"
+   },
+   {
+    "text": "Cuoci gli spaghetti al dente.",
+    "minutes": 9,
+    "timer_min": 9,
+    "technique": "boil"
+   },
+   {
+    "text": "Mentre la pasta cuoce tosta il pangrattato in un padellino asciutto, mescolando, finché è dorato; tienilo da parte.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "toast"
+   },
+   {
+    "text": "In una padella ampia scalda piano l'olio con l'aglio e il peperoncino a fuoco medio-basso per circa un minuto, senza far bruciare l'aglio.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Aggiungi le acciughe e lasciale sciogliere 1-2 minuti; grattugia sopra la scorza del limone, aggiungi metà del succo e il prezzemolo.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Trasferisci gli spaghetti con una pinza nella padella e mescola bene; regola di sale e pepe.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "Servi subito con il pangrattato e, se ti piace, parmigiano o pecorino grattugiato.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://thedailymeal.com/recipes/pasta-anchovies-garlic-lemon-and-breadcrumbs-recipe"
+ }
+}

@@ -1,0 +1,168 @@
+{
+ "candidate_id": "B1-01",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://ricette.giallozafferano.it/Pasta-ricotta-e-limone.html",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 4 (320 g di pasta → 160 g a 2 persone)",
+  "tempi": "10/12 della fonte; totale 24 con l'acqua",
+  "passaggi": "metodo della fonte; crema di ricotta preparata in ciotola invece che in padella (equivalente)",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine, latte"
+ },
+ "findings": [
+  "Pasta 180 g a 2 persone non corrispondeva alla fonte (320 g per 4): corretta.",
+  "Pepe nero non presente nella fonte: tolto.",
+  "Erbe e olio q.b. come nella fonte."
+ ],
+ "decision": "publish",
+ "patch": {
+  "ingredients": [
+   {
+    "name": "mezze maniche rigate",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 320,
+    "unit": "g"
+   },
+   {
+    "name": "ricotta vaccina",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 250,
+    "unit": "g"
+   },
+   {
+    "name": "limone non trattato",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "note": "scorza grattugiata e succo di metà",
+    "qty": 1,
+    "unit": "pz"
+   },
+   {
+    "name": "aglio",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": 1,
+    "unit": "spicchio"
+   },
+   {
+    "name": "peperoncino fresco",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false,
+    "qty": 1,
+    "unit": "pz"
+   },
+   {
+    "name": "maggiorana fresca",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "menta fresca",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "origano",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "sale",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb"
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Porta a bollore abbondante acqua in una pentola capiente e salala.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "Intanto trita le foglie di maggiorana e di menta, affetta il peperoncino a rondelle e schiaccia l'aglio.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "Cuoci le mezze maniche per il tempo indicato sulla confezione meno un minuto.",
+    "minutes": 11,
+    "timer_min": 11,
+    "technique": "boil"
+   },
+   {
+    "text": "Intanto scalda l'olio in padella a fuoco dolce con l'aglio schiacciato e il peperoncino a rondelle per 2 minuti, poi elimina l'aglio.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "In una ciotola lavora la ricotta con un mestolo d'acqua di cottura, il succo di metà dei limoni e un pizzico di sale fino a ottenere una crema liscia.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "mix"
+   },
+   {
+    "text": "Scola la pasta tenendo da parte una tazza d'acqua di cottura e versala nella padella con l'olio aromatico; a fuoco spento aggiungi la crema di ricotta e mescola, allungando con acqua se è troppo densa.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "Completa con la scorza di limone grattugiata, le erbe tritate e un pizzico di origano, e servi subito.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "zest"
+   }
+  ],
+  "prep_min": 10,
+  "cook_min": 12,
+  "total_min": 24,
+  "source_total_min": 22,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://ricette.giallozafferano.it/Pasta-ricotta-e-limone.html"
+ }
+}

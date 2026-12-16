@@ -1,0 +1,229 @@
+{
+ "candidate_id": "M5-EXT-026",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "alt",
+ "source_url": "https://blog.giallozafferano.it/ricettedilibellula/pasta-pecorara-ricetta-abruzzese/",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "trascritte dalla fonte alternativa per 4; ricotta salata usata nel sugo e grattugiata sopra, come nel procedimento",
+  "tempi": "fonte 15/30; verdure in parallelo al sugo (cipolla e guanciale 6, sugo 20), pasta in parallelo agli ultimi minuti, mantecatura 2: totale 45",
+  "passaggi": "verdure cotte a parte, sugo con guanciale e passata, verdure, olive e ricotta a fine cottura",
+  "sicurezza": "nessun punto critico",
+  "allergeni": "glutine, latte (ricotta e pecorino)"
+ },
+ "findings": [
+  "Fonte originale Abruzzo Sera non leggibile (verifica anti-bot): usata la ricetta abruzzese del blog Giallo Zafferano 'Le ricette di Libellula', stesso piatto (pasta alla pecorara con verdure, ricotta di pecora e pecorino).",
+  "Scheda riscritta sulla fonte per 4: anellini, melanzana, zucchina, peperone, guanciale, olive nere, ricotta di pecora salata; tolti carota e sedano, assenti.",
+  "La fonte usa la ricotta sia nel sugo sia grattugiata sopra, senza dividere la dose: la scheda fa lo stesso.",
+  "Tempi della fonte (15 + 30) confermati: totale 45."
+ ],
+ "decision": "publish",
+ "reason": "promossa M08: fonte originale Abruzzo Sera bloccata (verifica anti-bot); letta fonte alternativa dello stesso piatto (blog Giallo Zafferano 'Le ricette di Libellula') con dosi per 4",
+ "patch": {
+  "title_it": "Anellini alla pecorara con verdure e ricotta",
+  "title_original": "Pasta alla pecorara - Ricetta abruzzese",
+  "description_it": "Il piatto dei pastori abruzzesi: anellini con sugo di guanciale e pomodoro, verdure a cubetti, olive nere, ricotta di pecora e pecorino.",
+  "pasta_shape": "anelletti",
+  "pasta_alternatives": [
+   "rigatoni",
+   "mezze-maniche"
+  ],
+  "region": "Abruzzo",
+  "source_publication": "Giallo Zafferano (blog Le ricette di Libellula)",
+  "source_author": "Le ricette di Libellula",
+  "source_evidence": "Ricetta 'Pasta alla pecorara - Ricetta abruzzese' del blog Le ricette di Libellula letta (JSON-LD): 500 g di anellini, melanzana, zucchina, peperone, 80 g di guanciale, 200 ml di passata, olive, 50 g di ricotta di pecora, per 4. La fonte iniziale Abruzzo Sera mostra solo una verifica anti-bot.",
+  "substitutions": [
+   "Rigatoni al posto degli anellini; ricotta salata vaccina se non trovi quella di pecora."
+  ],
+  "mistakes": [
+   "Cuoci le verdure a fuoco lento e separatamente: devono restare a cubetti, non sfaldarsi.",
+   "Aggiungi la ricotta solo negli ultimi minuti."
+  ],
+  "food_safety": [],
+  "equipment": [
+   "2 pentole",
+   "pentola per la pasta",
+   "coltello",
+   "tagliere",
+   "colapasta",
+   "grattugia"
+  ],
+  "allergens": [
+   "glutine",
+   "latte"
+  ],
+  "ingredients": [
+   {
+    "name": "anellini",
+    "qty": 500,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "note": "formato abruzzese ad anello; in alternativa rigatoni",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "melanzana",
+    "qty": 1,
+    "unit": "pz",
+    "group": "condimento",
+    "note": "piccola",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "zucchina",
+    "qty": 1,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "peperone rosso",
+    "qty": 1,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "guanciale",
+    "qty": 80,
+    "unit": "g",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "passata di pomodoro",
+    "qty": 200,
+    "unit": "ml",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "basilico",
+    "qty": 4,
+    "unit": "foglia",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olive nere",
+    "qty": 40,
+    "unit": "g",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "ricotta di pecora salata stagionata",
+    "qty": 50,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "pecorino grattugiato",
+    "qty": null,
+    "unit": "qb",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "cipolla",
+    "qty": 1,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio extravergine d’oliva",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Lava e monda melanzana, zucchina e peperone. Taglia a cubetti melanzana e zucchina; togli picciolo e semi al peperone e taglialo a cubetti. Trita la cipolla, taglia il guanciale a cubetti e le olive a rondelle.",
+    "minutes": 15,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "In una pentola scalda un po' d'olio e cuoci le verdure a cubetti a fuoco lento finché sono morbide.",
+    "minutes": 15,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "In un'altra pentola fai appassire la cipolla con un filo d'olio, poi aggiungi il guanciale e fallo rosolare.",
+    "minutes": 6,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Aggiungi la passata e il basilico, sala e cuoci a fuoco moderato per circa 20 minuti.",
+    "minutes": 15,
+    "timer_min": null,
+    "technique": "simmer"
+   },
+   {
+    "text": "Cinque minuti prima della fine unisci al sugo le verdure, le olive e la ricotta sbriciolata, tenendone da parte un poco, e mescola. Intanto cuoci gli anellini in abbondante acqua salata.",
+    "minutes": 5,
+    "timer_min": 5,
+    "technique": "simmer"
+   },
+   {
+    "text": "Scola la pasta al dente, versala nella pentola con il condimento e manteca per un paio di minuti.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "Servi con il pecorino grattugiato e la ricotta tenuta da parte, grattugiata sopra.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "prep_min": 15,
+  "cook_min": 30,
+  "total_min": 45,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://blog.giallozafferano.it/ricettedilibellula/pasta-pecorara-ricetta-abruzzese/"
+ }
+}

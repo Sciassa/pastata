@@ -1,0 +1,215 @@
+{
+ "candidate_id": "M6-EXT-002",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://www.innovazioneinpentola.it/ricetta-culurgiones-ogliastrini-di-patate/",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 4 (olio della pasta e del sugo distinti, pecorino del ripieno e del servizio distinti)",
+  "tempi": "fonte 80 di preparazione, 30 di riposo, 50 di cottura; con riposo durante la cottura delle patate e sugo durante la formatura: 150",
+  "passaggi": "metodo della fonte: patate lessate con la buccia, impasto con olio, dischi da 8 cm, chiusura a spiga, sugo 20 min",
+  "sicurezza": "ripieno freddo, cottura completa della pasta",
+  "allergeni": "glutine, latte"
+ },
+ "findings": [
+  "Dosi per 2 della scheda (300 g di patate, 220 g di passata) sostituite con quelle della fonte per 4.",
+  "Pecorino romano per il ripieno (non sardo) e 80 g di pecorino per servire, come nella fonte; aggiunti olio per il sugo (60 g) e basilico.",
+  "Tolto l'olio aromatizzato all'aglio nel ripieno: non previsto dalla fonte; l'olio della pasta va nell'impasto."
+ ],
+ "decision": "publish",
+ "patch": {
+  "ingredients": [
+   {
+    "name": "farina 00",
+    "qty": 125,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "component": "pasta",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "semola rimacinata",
+    "qty": 125,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "component": "pasta",
+    "note": "più poca per il piano",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "acqua",
+    "qty": 130,
+    "unit": "g",
+    "group": "pasta",
+    "component": "pasta",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio extravergine d'oliva per la pasta",
+    "qty": 10,
+    "unit": "g",
+    "group": "dispensa",
+    "pantry": true,
+    "component": "pasta",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "patate farinose",
+    "qty": 600,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "component": "ripieno",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "pecorino romano per il ripieno",
+    "qty": 50,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "component": "ripieno",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "menta fresca",
+    "qty": 5,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "component": "ripieno",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "passata di pomodoro",
+    "qty": 700,
+    "unit": "g",
+    "group": "condimento",
+    "component": "sugo",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio extravergine d'oliva per il sugo",
+    "qty": 60,
+    "unit": "g",
+    "group": "dispensa",
+    "pantry": true,
+    "component": "sugo",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "aglio",
+    "qty": 1,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "pantry": true,
+    "component": "sugo",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "basilico",
+    "qty": 8,
+    "unit": "foglia",
+    "group": "condimento",
+    "component": "sugo",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "pecorino per il servizio",
+    "qty": 80,
+    "unit": "g",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pepe",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Lessa le patate con la buccia finché sono tenere, sbucciale e schiacciale; lasciale raffreddare.",
+    "minutes": 40,
+    "timer_min": 35,
+    "technique": "boil"
+   },
+   {
+    "text": "Intanto impasta farina e semola con l'acqua, l'olio per la pasta e poco sale fino a un impasto liscio; copri e lascia riposare 30 minuti.",
+    "minutes": 15,
+    "timer_min": 30,
+    "technique": "knead"
+   },
+   {
+    "text": "Amalgama le patate fredde con il pecorino per il ripieno, la menta tritata, sale e pepe: il ripieno deve restare freddo e compatto.",
+    "minutes": 5,
+    "timer_min": null,
+    "technique": "mix"
+   },
+   {
+    "text": "Stendi la pasta a circa 1 mm e ritaglia dischi da 8 cm.",
+    "minutes": 20,
+    "timer_min": null,
+    "technique": "roll"
+   },
+   {
+    "text": "Metti poco ripieno su ogni disco, avvicina i lembi e pizzicali alternativamente da un lato e dall'altro, avanzando fino a chiudere la spiga e facendo uscire l'aria.",
+    "minutes": 60,
+    "timer_min": null,
+    "technique": "shape"
+   },
+   {
+    "text": "Nel frattempo scalda l'olio per il sugo con l'aglio, aggiungi passata e basilico e cuoci dolcemente 20 minuti; sala ed elimina l'aglio.",
+    "minutes": 20,
+    "timer_min": 20,
+    "technique": "simmer"
+   },
+   {
+    "text": "Lessa i culurgiones in acqua salata per circa 5-6 minuti, assaggiando; scolali con delicatezza e servili con il sugo e il pecorino per il servizio.",
+    "minutes": 8,
+    "timer_min": 6,
+    "technique": "boil"
+   }
+  ],
+  "prep_min": 95,
+  "cook_min": 55,
+  "total_min": 150,
+  "active_min": 100,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://www.innovazioneinpentola.it/ricetta-culurgiones-ogliastrini-di-patate/"
+ }
+}

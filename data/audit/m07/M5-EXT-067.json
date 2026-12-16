@@ -1,0 +1,170 @@
+{
+ "candidate_id": "M5-EXT-067",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://blog.giallozafferano.it/piovonoricette/ricetta-pasta-con-cavolo-nero-e-salsiccia/",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 4; olio, vino e pecorino q.b. come nella fonte",
+  "tempi": "fonte 15/25, totale 40",
+  "passaggi": "come nella fonte",
+  "sicurezza": "salsiccia cotta a fondo",
+  "allergeni": "glutine, latte, solfiti"
+ },
+ "findings": [
+  "Fonte letta (JSON-LD, 4 persone, blog Piovono ricette su GialloZafferano): 360 g di orecchiette, 200 g di cavolo nero, 300 g di pomodorini, 300 g di salsiccia, 1 cipolla rossa; olio, vino, pecorino e sale q.b.",
+  "Dosi dell'app per 2 (190 g di orecchiette, 40 ml di vino, 25 g di pecorino) non della fonte: sostituite."
+ ],
+ "decision": "publish",
+ "reason": "Promossa M08: fonte letta (JSON-LD, 4 persone), dosi della fonte.",
+ "patch": {
+  "source_author": "Piovono ricette",
+  "source_evidence": "Ricetta letta (JSON-LD): pasta con cavolo nero e salsiccia per 4, orecchiette, pomodorini, cipolla rossa, vino bianco e pecorino romano.",
+  "ingredients": [
+   {
+    "name": "orecchiette",
+    "qty": 360,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "cavolo nero",
+    "qty": 200,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "pomodorini",
+    "qty": 300,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "salsiccia",
+    "qty": 300,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "cipolla rossa",
+    "qty": 1,
+    "unit": "pz",
+    "group": "condimento",
+    "scale": "byPiece",
+    "note": "o uno scalogno",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "vino bianco",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "un goccio",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pecorino romano",
+    "qty": null,
+    "unit": "qb",
+    "group": "condimento",
+    "note": "abbondante, grattugiato",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Lava le foglie di cavolo nero, elimina la parte più coriacea del gambo e sminuzzale grossolanamente.",
+    "minutes": 6,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "Togli il budello alla salsiccia, condiscila in una ciotola con un filo d'olio e sgranala con le mani.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "mix"
+   },
+   {
+    "text": "In una padella capiente rosola la cipolla rossa tritata finemente in un goccio d'olio; aggiungi la salsiccia a piccoli mucchietti e cuocila sgranandola finché inizia a dorarsi.",
+    "minutes": 8,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Sfuma con un goccio di vino bianco e lascia evaporare.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Unisci i pomodorini tagliati a metà e cuocili qualche minuto mescolando spesso; aggiungi il cavolo nero e un pizzico di sale e cuoci 5-6 minuti a fiamma bassa, con un goccio d'acqua calda se serve.",
+    "minutes": 9,
+    "timer_min": 5,
+    "technique": "simmer"
+   },
+   {
+    "text": "Intanto porta a bollore l'acqua, salala e cuoci le orecchiette.",
+    "minutes": 13,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "Prima di scolarle versa un mestolo di acqua di cottura nella padella, unisci le orecchiette e manteca finché il condimento lega.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "A fuoco spento aggiungi abbondante pecorino romano grattugiato e, se serve, altra acqua di cottura; mescola fino a ottenere una cremina.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "prep_min": 15,
+  "cook_min": 25,
+  "total_min": 40,
+  "active_min": 30,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://blog.giallozafferano.it/piovonoricette/ricetta-pasta-con-cavolo-nero-e-salsiccia/"
+ }
+}

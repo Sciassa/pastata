@@ -61,6 +61,7 @@ export default function Catalog() {
   const activeChips: Array<{ label: string; clear: () => void }> = [
     ...f.ingredients.map((i) => ({ label: i, clear: () => set({ ingredients: f.ingredients.filter((x) => x !== i) }) })),
     ...(f.timeMax ? [{ label: `≤ ${f.timeMax} min`, clear: () => set({ timeMax: null }) }] : []),
+    ...(f.availMax ? [{ label: f.availMax === 'A' ? 'Spesa semplice' : 'Niente sperimentali', clear: () => set({ availMax: null }) }] : []),
     ...(f.costMax ? [{ label: `Costo ≤ ${f.costMax}`, clear: () => set({ costMax: null }) }] : []),
     ...(f.speedMin ? [{ label: `Velocità ≥ ${f.speedMin}`, clear: () => set({ speedMin: null }) }] : []),
     ...(f.complexityMax ? [{ label: `Complessità ≤ ${f.complexityMax}`, clear: () => set({ complexityMax: null }) }] : []),

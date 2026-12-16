@@ -1,0 +1,161 @@
+{
+ "candidate_id": "M4-EXT-042",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://blog.giallozafferano.it/annatorte/ricetta-pasta-alla-boscaiola/",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "dalla fonte per 4: 400 g pasta, 400 g pelati, 2 cucchiai d'olio, mezza cipolla, 200 g salsiccia, 100 g pancetta affumicata, 350 g funghi, 2 pizzichi di sale e di pepe",
+  "tempi": "fonte 15+30, ma il sugo cuoce almeno 30 min dopo soffritto e rosolature: 60",
+  "passaggi": "metodo della fonte: cipolla, pancetta, salsiccia, funghi, pelati 30 min, pasta saltata nel sugo",
+  "sicurezza": "funghi cotti a lungo; salsiccia ben cotta",
+  "allergeni": "glutine"
+ },
+ "findings": [
+  "Dosi già della fonte (4 persone); cipolla mezza invece di q.b.",
+  "La fonte ripete «incorporate la pancetta» nel secondo passaggio: interpretato come la salsiccia, unico ingrediente altrimenti non usato.",
+  "Funghi misti a scelta come nella fonte; pancetta affumicata.",
+  "Il sugo cuoce almeno 30 minuti: totale 35 → 60 min.",
+  "Complessità 3 → 2: rosolature e sugo semplice, nessuna tecnica delicata."
+ ],
+ "decision": "publish",
+ "patch": {
+  "complexity_rating": 2,
+  "complexity_why": "Rosolature in sequenza e un sugo che cuoce da solo; nessuna tecnica delicata.",
+  "ingredients": [
+   {
+    "name": "penne",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 400,
+    "unit": "g",
+    "note": "nella fonte pasta a scelta"
+   },
+   {
+    "name": "funghi misti",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 350,
+    "unit": "g",
+    "note": "a scelta, anche champignon"
+   },
+   {
+    "name": "salsiccia",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "name": "pancetta affumicata",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "name": "pomodori pelati",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 400,
+    "unit": "g"
+   },
+   {
+    "name": "cipolla",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 0.5,
+    "unit": "pz"
+   },
+   {
+    "name": "prezzemolo",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": null,
+    "unit": "qb",
+    "note": "tritato"
+   },
+   {
+    "name": "olio extravergine d’oliva",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": 2,
+    "unit": "cucchiaio"
+   },
+   {
+    "name": "sale",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": 2,
+    "unit": "pizzico"
+   },
+   {
+    "name": "pepe nero",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": 2,
+    "unit": "pizzico"
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Togli il budello alla salsiccia e sbriciolala, taglia la pancetta a pezzetti e trita la cipolla; pulisci i funghi dal terriccio senza bagnarli, passali con un panno umido e affettali.",
+    "minutes": 15,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "In una padella capiente soffriggi la cipolla con l'olio; quando è trasparente aggiungi la pancetta e falla rosolare.",
+    "minutes": 5,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Unisci la salsiccia e rosolala a fiamma alta per qualche minuto, poi aggiungi i funghi, mescola e sala leggermente.",
+    "minutes": 5,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Aggiungi i pelati schiacciati a pezzi e cuoci il sugo almeno 30 minuti, mescolando ogni tanto. Nel frattempo porta a bollore l'acqua salata e cuoci le penne al dente.",
+    "minutes": 30,
+    "timer_min": 30,
+    "technique": "simmer"
+   },
+   {
+    "text": "Scola la pasta direttamente nella padella del sugo, condisci con il pepe e il prezzemolo e salta pochi istanti; servi subito.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "prep_min": 15,
+  "cook_min": 45,
+  "total_min": 60,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://blog.giallozafferano.it/annatorte/ricetta-pasta-alla-boscaiola/"
+ }
+}

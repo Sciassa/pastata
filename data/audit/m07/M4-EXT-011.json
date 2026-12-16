@@ -1,0 +1,305 @@
+{
+ "candidate_id": "M4-EXT-011",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "alt",
+ "source_url": "https://www.kosher.com/recipe/pasta-shakshuka/",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "trascritte dalla fonte alternativa (Kosher.com); resa dichiarata 4-6, usate 4 porzioni con uova da 4 a 6",
+  "tempi": "fonte 60 min totali; somma realistica: taglio 8, soffritto e pomodorini 8, liquidi da portare a sobbollire e pasta 20, uova 7: totale 50",
+  "passaggi": "pasta cotta nel brodo con panna e latte, pomodoro e spezie, uova cotte coperte nel sugo",
+  "sicurezza": "uova cotte coperte finché l'albume è rappreso",
+  "allergeni": "glutine, latte, uova, sedano (possibile nel brodo)"
+ },
+ "findings": [
+  "Fonte originale Akis Petretzikis non leggibile (403): usata 'Pasta Shakshuka' di Kosher.com (Sima Kazarnovsky), stesso piatto (pasta in sugo di pomodoro e peperone con uova cotte nel sugo).",
+  "Scheda riscritta sulla fonte: pasta cotta direttamente in brodo, panna e latte; polpa di pomodoro, pomodorini, spezie secche; feta o mozzarella al posto dell'emmental; tolto il cipollotto, assente.",
+  "Resa 4-6: usate 4 porzioni (estremo basso), uova 4-6 come nella fonte.",
+  "Conversioni esatte: 2 cup di brodo = 480 ml; 1 cup di panna e di latte = 240 ml ciascuna; 16 oz di pomodori = 450 g (indicati anche in grammi dalla fonte).",
+  "Conversione documentata: C1, pomodorini 1 cup = 149 g (USDA FoodData Central, Tomatoes, red, ripe, raw, fdcId 170457: 1 cup cherry tomatoes = 149 g).",
+  "La fonte indica pasta a scelta: mantenute le conchiglie.",
+  "Tempo totale 60 → 50 min: la somma dei passaggi non arriva all'ora dichiarata."
+ ],
+ "decision": "publish",
+ "reason": "promossa M08: fonte originale Akis Petretzikis bloccata (403); letta fonte alternativa dello stesso piatto (Kosher.com), conversioni esatte da once e cup di liquidi, conversione C1 documentata per i pomodorini",
+ "patch": {
+  "title_it": "Conchiglie alla shakshuka con peperone e uova",
+  "title_original": "Pasta Shakshuka",
+  "description_it": "Conchiglie cotte direttamente in brodo, panna e latte con peperone, pomodorini e spezie, poi uova rotte nel sugo e cotte coperte.",
+  "source_publication": "Kosher.com",
+  "source_author": "Sima Kazarnovsky",
+  "source_evidence": "Ricetta Kosher.com 'Pasta Shakshuka' letta (JSON-LD): 450 g di pasta, peperone, pomodorini, 2 cup di brodo, 1 cup di panna, 1 cup di latte, 450 g di pomodori frantumati, spezie, 4-6 uova, resa 4-6. La fonte iniziale Akis Petretzikis risponde 403.",
+  "complexity_rating": 3,
+  "complexity_why": "Pasta cotta nel liquido da sorvegliare e uova da portare al punto giusto nel sugo.",
+  "substitutions": [
+   "Altra pasta corta al posto delle conchiglie, come consente la fonte.",
+   "Solo feta oppure solo mozzarella."
+  ],
+  "mistakes": [
+   "Mescola spesso mentre la pasta cuoce nel liquido: tende ad attaccare.",
+   "Copri la padella dopo aver aggiunto le uova, altrimenti l'albume resta crudo in superficie."
+  ],
+  "food_safety": [
+   "Usa uova freschissime e cuocile finché l'albume è del tutto rappreso; se preferisci il tuorlo sodo prolunga la cottura coperta. Controlla gli allergeni del brodo."
+  ],
+  "equipment": [
+   "padella larga e alta con coperchio",
+   "coltello",
+   "tagliere",
+   "cucchiaio di legno"
+  ],
+  "allergens": [
+   "glutine",
+   "latte",
+   "uova",
+   "sedano"
+  ],
+  "ingredients": [
+   {
+    "name": "conchiglie",
+    "qty": 450,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "note": "la fonte indica una confezione da 450 g di pasta a scelta",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio d'oliva",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "cipolla",
+    "qty": 1,
+    "unit": "pz",
+    "group": "condimento",
+    "note": "a dadini",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "aglio",
+    "qty": 4,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "a lamelle sottili",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "peperone rosso",
+    "qty": 1,
+    "unit": "pz",
+    "group": "condimento",
+    "note": "a dadini",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sale",
+    "qty": 1,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "più quello per regolare",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pepe nero macinato",
+    "qty": 0.25,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "più quello per regolare",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pomodorini",
+    "qty": 149,
+    "unit": "g",
+    "group": "condimento",
+    "note": "tagliati a metà",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "pomodori secchi",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "optional": true,
+    "note": "tritati",
+    "essential": false,
+    "pantry": false
+   },
+   {
+    "name": "brodo vegetale",
+    "qty": 480,
+    "unit": "ml",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "panna fresca",
+    "qty": 240,
+    "unit": "ml",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "latte",
+    "qty": 240,
+    "unit": "ml",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "polpa di pomodoro",
+    "qty": 450,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "note": "pomodori frantumati",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "aglio in polvere",
+    "qty": 1,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "basilico secco",
+    "qty": 1,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "origano secco",
+    "qty": 1,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "peperoncino in fiocchi",
+    "qty": 0.5,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "paprika",
+    "qty": 0.5,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "uova",
+    "qty": 4,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": true,
+    "qty_max": 6,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "feta o mozzarella",
+    "qty": null,
+    "unit": "qb",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "prezzemolo secco",
+    "qty": 1,
+    "unit": "cucchiaino",
+    "group": "guarnizione",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Taglia a dadini cipolla e peperone, affetta sottili gli spicchi d'aglio, dimezza i pomodorini e trita i pomodori secchi se li usi.",
+    "minutes": 8,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "In una padella larga e alta scalda l'olio; quando è caldo aggiungi cipolla, aglio, peperone, il sale e il pepe e fai saltare per 2 minuti. Unisci i pomodorini e i pomodori secchi e cuoci altri 5-7 minuti.",
+    "minutes": 8,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Aggiungi le conchiglie crude e mescola; versa piano brodo, panna e latte e abbassa a fuoco dolce. Regola di sale e pepe e cuoci le conchiglie per 15-20 minuti, mescolando spesso, finché sono morbide.",
+    "minutes": 20,
+    "timer_min": 18,
+    "technique": "simmer"
+   },
+   {
+    "text": "Incorpora la polpa di pomodoro, l'aglio in polvere, il basilico, l'origano, il peperoncino e la paprika.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "mix"
+   },
+   {
+    "text": "Quando il sugo riprende a sobbollire, forma nella pasta tante conche quante sono le uova e rompici dentro le uova. Alza la fiamma, copri e cuoci circa 5 minuti, finché l'albume è rappreso e opaco in superficie.",
+    "minutes": 7,
+    "timer_min": 5,
+    "technique": "simmer"
+   },
+   {
+    "text": "Sala e pepa i tuorli, spolvera con feta o mozzarella e con il prezzemolo secco e servi.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "prep_min": 8,
+  "cook_min": 42,
+  "total_min": 50,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://www.kosher.com/recipe/pasta-shakshuka/"
+ }
+}

@@ -1,0 +1,279 @@
+{
+ "candidate_id": "B4-04",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://indianhealthyrecipes.com/masala-pasta",
+ "source_servings": 2,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 2 (120 g di penne); tazze convertite solo dove la fonte dà i grammi o in cucchiai (¼ cup = 4 cucchiai)",
+  "tempi": "fonte 15/15/30; acqua e pasta in parallelo al sugo",
+  "passaggi": "ordine della fonte: cumino, aglio-zenzero, cipolla, verdure, spezie, pomodoro, acqua di cottura, kasuri methi e pasta",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine, latte (panna facoltativa)"
+ },
+ "findings": [
+  "Pasta 180 g → 120 g come nella fonte (dose per 2).",
+  "Aggiunti cumino, curcuma, ketchup e mais presenti nella fonte; 'verdure miste' sostituite da carota, piselli e peperone con le dosi della fonte (¼ cup = 4 cucchiai).",
+  "Olio d'oliva (non di semi) 2-2,5 cucchiai; kasuri methi 1 cucchiaio e non facoltativo; pomodori 120 g (fonte).",
+  "Zenzero ½ pollice = 1,3 cm.",
+  "Metodo riallineato: spezie con le verdure prima del pomodoro, poi acqua di cottura e kasuri methi con la pasta."
+ ],
+ "decision": "publish",
+ "patch": {
+  "complexity_rating": 2,
+  "complexity_why": "Soffritto con spezie e sugo di pomodoro semplice, pasta lessata a parte.",
+  "ingredients": [
+   {
+    "name": "penne",
+    "qty": 120,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio d'oliva",
+    "qty": 2,
+    "qty_max": 2.5,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "oppure 1,5 cucchiai d'olio e 1 di burro",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "cumino in semi",
+    "qty": 0.5,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "aglio",
+    "qty": 2,
+    "qty_max": 3,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "grattugiato o tritato",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "zenzero fresco",
+    "qty": 1.3,
+    "unit": "cm",
+    "group": "dispensa",
+    "optional": true,
+    "note": "pelato e grattugiato",
+    "essential": false,
+    "pantry": false
+   },
+   {
+    "name": "sale",
+    "qty": 0.5,
+    "qty_max": 0.75,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "più quello per l'acqua della pasta",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "peperoncino rosso del Kashmir in polvere",
+    "qty": 0.5,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "note": "o paprika dolce con un pizzico di peperoncino; regola a piacere",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "curcuma",
+    "qty": 0.125,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "optional": true,
+    "essential": false,
+    "pantry": false
+   },
+   {
+    "name": "garam masala",
+    "qty": 0.5,
+    "unit": "cucchiaino",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "foglie di fieno greco secche (kasuri methi)",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "note": "nei negozi etnici; in alternativa 1 cucchiaino di erbe italiane",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "ketchup",
+    "qty": 1,
+    "qty_max": 1.5,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "optional": true,
+    "note": "o 2 cucchiai di passata",
+    "essential": false,
+    "pantry": false
+   },
+   {
+    "name": "panna fresca",
+    "qty": 2,
+    "qty_max": 3,
+    "unit": "cucchiaio",
+    "group": "guarnizione",
+    "optional": true,
+    "note": "o formaggio grattugiato",
+    "essential": false,
+    "pantry": false
+   },
+   {
+    "name": "coriandolo fresco",
+    "qty": 1,
+    "qty_max": 2,
+    "unit": "cucchiaio",
+    "group": "guarnizione",
+    "note": "tritato fine",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "cipolla",
+    "qty": 1,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": true,
+    "pantry": true,
+    "note": "media, tritata fine",
+    "optional": false
+   },
+   {
+    "name": "pomodori maturi",
+    "qty": 120,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "note": "a pezzetti o frullati, non acidi",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "carota",
+    "qty": 1,
+    "unit": "pz",
+    "group": "condimento",
+    "optional": true,
+    "note": "media, a dadini",
+    "essential": false,
+    "pantry": false
+   },
+   {
+    "name": "piselli",
+    "qty": 4,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "optional": true,
+    "note": "surgelati o già lessati",
+    "essential": false,
+    "pantry": false
+   },
+   {
+    "name": "peperone",
+    "qty": 4,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "optional": true,
+    "note": "a dadini",
+    "essential": false,
+    "pantry": false
+   },
+   {
+    "name": "mais dolce in chicchi",
+    "qty": 2,
+    "qty_max": 4,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "optional": true,
+    "essential": false,
+    "pantry": false
+   }
+  ],
+  "servings": 2,
+  "steps": [
+   {
+    "text": "Porta a bollore abbondante acqua, salala e cuoci le penne al dente (8-9 minuti); conserva una tazza di acqua di cottura e scola. Intanto trita cipolla, aglio e zenzero e taglia a dadini carota e peperone.",
+    "minutes": 18,
+    "timer_min": 9,
+    "technique": "boil"
+   },
+   {
+    "text": "In padella scalda l'olio; quando è caldo aggiungi il cumino e lascialo sfrigolare.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "toast"
+   },
+   {
+    "text": "Unisci aglio e zenzero e falli insaporire un minuto, poi aggiungi la cipolla e rosolala a fuoco medio-alto finché è dorata.",
+    "minutes": 5,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Aggiungi carota, piselli, peperone e mais e salta 2-3 minuti; unisci peperoncino del Kashmir, curcuma, garam masala e il sale.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Versa i pomodori e il ketchup, mescola e cuoci a fuoco medio finché il pomodoro perde il sapore di crudo, l'olio si separa ai bordi e le verdure sono cotte (se serve copri e abbassa la fiamma).",
+    "minutes": 6,
+    "timer_min": null,
+    "technique": "simmer"
+   },
+   {
+    "text": "Allunga con un mestolo di acqua di cottura e cuoci qualche minuto finché il sugo è denso e avvolgente, senza stracuocerlo.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "simmer"
+   },
+   {
+    "text": "Sbriciola il fieno greco nel sugo, unisci le penne, assaggia e regola di sale; copri e scalda 2-3 minuti a fuoco medio.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "Se vuoi incorpora la panna, poi completa con il coriandolo tritato e servi caldo.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "prep_min": 15,
+  "cook_min": 20,
+  "total_min": 30,
+  "source_total_min": 30,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://indianhealthyrecipes.com/masala-pasta"
+ }
+}

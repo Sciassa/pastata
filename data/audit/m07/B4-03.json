@@ -1,0 +1,217 @@
+{
+ "candidate_id": "B4-03",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://kawalingpinoy.com/filipino-style-spaghetti",
+ "source_servings": 8,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 8: 1 lb di spaghetti e di manzo → 454 g, 4 würstel, tomato sauce 2 cup → 480 ml, ketchup e brodo 1 cup → 240 ml (1 cup = 240 ml, misura legale USA per l'etichettatura), concentrato 1/2 cup = 8 cucchiai; formaggio 1/2 cup → 56,5 g (C1, King Arthur)",
+  "tempi": "fonte 15/70/85: sugo coperto circa un'ora, confermato (l'app 35)",
+  "passaggi": "metodo della fonte: würstel rosolati e rimessi negli ultimi 10 minuti, sugo cotto un'ora",
+  "sicurezza": "carne macinata cotta a fondo",
+  "allergeni": "glutine, latte, sedano (brodo), senape"
+ },
+ "findings": [
+  "Conversione documentata (C1): formaggio grattugiato 1/2 cup = 56,5 g (King Arthur, Cheese grated: cheddar, jack, mozzarella, Swiss: 1 cup = 113 g).",
+  "Proposta scalata male (600 g di manzo, 8 würstel, 8 spicchi): dosi riscritte dalla fonte per 8.",
+  "Peperone presente nella fonte: aggiunto.",
+  "Tempo di cottura del sugo 15 min → circa un'ora come nella fonte: totale 35 → 85 min."
+ ],
+ "decision": "publish",
+ "patch": {
+  "description_it": "Il piatto delle feste filippine: un ragù di manzo con peperone, dolce e rotondo grazie al ketchup di banana, cotto un'ora, con würstel a rondelle e formaggio grattugiato sopra.",
+  "ingredients": [
+   {
+    "name": "spaghetti",
+    "qty": 454,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "carne macinata di manzo",
+    "qty": 454,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "würstel",
+    "qty": 4,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": true,
+    "note": "in stile filippino, a rondelle oblique",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "cipolla",
+    "qty": 1,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "aglio",
+    "qty": 3,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "peperone",
+    "qty": 1,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "passata di pomodoro",
+    "qty": 480,
+    "unit": "ml",
+    "group": "condimento",
+    "essential": true,
+    "note": "2 cup di tomato sauce",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "concentrato di pomodoro",
+    "qty": 8,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "1/2 cup",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "ketchup di banana",
+    "qty": 240,
+    "unit": "ml",
+    "group": "condimento",
+    "essential": true,
+    "note": "1 cup, meglio dolce-piccante; nei negozi asiatici",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "brodo di manzo",
+    "qty": 240,
+    "unit": "ml",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "zucchero",
+    "qty": 1,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "formaggio filante grattugiato (cheddar o emmental)",
+    "qty": 56.5,
+    "unit": "g",
+    "group": "guarnizione",
+    "note": "1/2 cup",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio di semi",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "sale e pepe",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 8,
+  "steps": [
+   {
+    "text": "Trita cipolla e aglio, taglia il peperone a pezzetti dopo aver tolto semi e filamenti e affetta i würstel in diagonale.",
+    "minutes": 8,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "In una casseruola larga scalda l'olio e rosola i würstel 1-2 minuti, finché sono appena dorati; toglili e tienili da parte.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Nello stesso fondo fai appassire cipolla, aglio e peperone.",
+    "minutes": 5,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Aggiungi la carne e rosolala sgranandola finché è leggermente dorata; elimina il grasso in eccesso.",
+    "minutes": 6,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Unisci passata, concentrato, ketchup di banana, brodo e zucchero; porta a bollore, poi abbassa e cuoci coperto per circa 50 minuti, finché il sugo si addensa. Se si asciuga troppo aggiungi acqua poco alla volta.",
+    "minutes": 50,
+    "timer_min": 50,
+    "technique": "simmer"
+   },
+   {
+    "text": "Rimetti i würstel, cuoci altri 10 minuti e regola di sale e pepe.",
+    "minutes": 10,
+    "timer_min": 10,
+    "technique": "simmer"
+   },
+   {
+    "text": "Intanto porta a bollore l'acqua salata e cuoci gli spaghetti al dente, 7-9 minuti; scolali bene.",
+    "minutes": 9,
+    "timer_min": 9,
+    "technique": "boil"
+   },
+   {
+    "text": "Servi gli spaghetti con il sugo sopra e il formaggio grattugiato.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "prep_min": 10,
+  "cook_min": 75,
+  "total_min": 85,
+  "active_min": 25,
+  "source_total_min": 85,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://kawalingpinoy.com/filipino-style-spaghetti"
+ }
+}

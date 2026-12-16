@@ -11,8 +11,82 @@ import { useToast } from '@/state/toast';
 import { useInstall } from '@/lib/install';
 import { backendConfigured } from '@/lib/env';
 import { SignInButton } from '@/components/Gate';
+import type { Proposal } from '@/lib/backend';
 import { Confirm } from '@/components/Sheet';
 import { usePageTitle } from '@/lib/usePageTitle';
+
+const PROPOSAL_STATUS: Record<Proposal['status'], string> = {
+  pending: 'inviata',
+  reviewing: 'in valutazione',
+  accepted: 'accolta',
+  rejected: 'non accolta',
+};
+
+/** M07: i membri propongono, la proprietaria decide dal pannello (anche il database lo impone). */
+function Propose() {
+  const { can, backend } = useAuth();
+  const toast = useToast();
+  const [title, setTitle] = useState('');
+  const [url, setUrl] = useState('');
+  const [note, setNote] = useState('');
+  const [mine, setMine] = useState<Proposal[] | null>(null);
+  const [busy, setBusy] = useState(false);
+  const allowed = can('propose');
+  useEffect(() => {
+    if (allowed && backend) backend.listProposals().then(setMine, () => setMine([]));
+  }, [allowed, backend]);
+  if (!allowed || !backend) return null;
+  const urlOk = !url.trim() || /^https:\/\/\S+$/.test(url.trim());
+  const submit = async () => {
+    setBusy(true);
+    try {
+      await backend.submitProposal({ title: title.trim(), sourceUrl: url.trim() || null, note: note.trim() || null });
+      setTitle('');
+      setUrl('');
+      setNote('');
+      setMine(await backend.listProposals());
+      toast.show('Proposta inviata alla proprietaria.');
+    } catch {
+      toast.show('Proposta non inviata: controlla connessione e link.', { tone: 'error' });
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <section className="band form" id="proponi" aria-labelledby="h-prop">
+      <h2 id="h-prop" className="t-h3">
+        Proponi una ricetta
+      </h2>
+      <p className="t-small t-muted">Hai visto una pasta da provare? Mandala alla proprietaria: decide lei se entra nel ricettario.</p>
+      <div className="field">
+        <label htmlFor="p-title">Nome della ricetta</label>
+        <input id="p-title" className="input" value={title} maxLength={120} onChange={(e) => setTitle(e.target.value)} />
+      </div>
+      <div className="field">
+        <label htmlFor="p-url">Link (facoltativo)</label>
+        <input id="p-url" className="input" type="url" inputMode="url" placeholder="https://…" value={url} maxLength={500} aria-invalid={!urlOk} onChange={(e) => setUrl(e.target.value)} />
+        {!urlOk && <p className="field__error t-small">Il link deve iniziare con https://</p>}
+      </div>
+      <div className="field">
+        <label htmlFor="p-note">Perché (facoltativo)</label>
+        <textarea id="p-note" className="input" rows={2} value={note} maxLength={1000} onChange={(e) => setNote(e.target.value)} />
+      </div>
+      <button type="button" className="btn btn--ink" disabled={busy || title.trim().length < 3 || !urlOk} onClick={() => void submit()}>
+        Invia la proposta
+      </button>
+      {mine && mine.length > 0 && (
+        <ul className="t-small t-muted proposals-mine">
+          {mine.slice(0, 8).map((p) => (
+            <li key={p.id}>
+              {p.title} — {PROPOSAL_STATUS[p.status]}
+              {p.ownerNote ? `: ${p.ownerNote}` : ''}
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  );
+}
 
 export default function Profile() {
   usePageTitle('Profilo');
@@ -26,6 +100,7 @@ export default function Profile() {
         <h1 className="t-h1">Profilo</h1>
       </header>
       <Account />
+      <Propose />
       <Collections />
       <Appearance />
       <Install />

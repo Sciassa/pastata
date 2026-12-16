@@ -1857,11 +1857,16 @@ textarea.input {
 }
 .times {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
   border: 1px solid var(--c-line);
   border-radius: var(--r-md);
   overflow: hidden;
   background: var(--c-surface);
+}
+.recipe-hero__why {
+  margin-top: calc(var(--s-2) * -1);
+  max-width: 46ch;
 }
 .times > div {
   padding: var(--s-2) var(--s-3);
@@ -1988,6 +1993,17 @@ textarea.input {
 .stepper--sm {
   border-color: var(--c-line);
 }
+/* Slider persone (M07): stesso valore dei pulsanti ±, area tattile ampia. */
+.servings-slider {
+  display: block;
+  margin-block: var(--s-2) var(--s-1);
+}
+.servings-slider input {
+  width: 100%;
+  min-height: 44px;
+  accent-color: var(--c-red);
+  cursor: pointer;
+}
 .stepper--sm output {
   min-width: 1.5rem;
   text-align: center;
@@ -2004,6 +2020,18 @@ textarea.input {
   color: var(--c-red-text);
   padding-bottom: var(--s-1);
   border-bottom: 2px solid var(--c-red);
+}
+.ing-special__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: var(--s-1);
+  color: var(--c-ink-2, inherit);
+}
+.ing-special__list li {
+  padding-block: var(--s-1);
+  border-bottom: 1px solid var(--c-line);
 }
 .ing-list {
   list-style: none;
@@ -3691,4 +3719,91 @@ a.timeline__what:hover {
 .grid-cards__more {
   grid-column: 1 / -1;
   height: 1px;
+}
+
+/* Guida alla pastata (M07): testo lungo, misura di lettura comoda. */
+.guide {
+  max-width: 46rem;
+}
+.guide__block {
+  margin-block: var(--s-6);
+}
+.guide__block h2 {
+  margin-bottom: var(--s-2);
+}
+.guide__block p + p {
+  margin-top: var(--s-2);
+}
+.guide__list {
+  display: grid;
+  gap: var(--s-2);
+  padding-left: 1.2rem;
+  list-style: disc;
+}
+.guide a {
+  color: var(--c-red-text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Pannello: coda del catalogo e proposte (M07). */
+.btn--sm {
+  min-height: 36px;
+  padding: 0 var(--s-3);
+  font-size: var(--t-small);
+}
+@media (pointer: coarse) {
+  .btn--sm {
+    min-height: var(--tap);
+  }
+}
+.queue-list {
+  display: grid;
+  gap: var(--s-3);
+  margin-top: var(--s-4);
+}
+.queue-card {
+  display: grid;
+  gap: var(--s-2);
+  padding: var(--s-4);
+  border: 1.5px solid var(--c-line);
+  border-radius: var(--r-md);
+  background: var(--c-surface);
+}
+.queue-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-2);
+}
+.queue-card__notes {
+  padding-left: 1.1rem;
+  list-style: disc;
+}
+.queue-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+}
+.queue-card__hash {
+  margin-left: auto;
+  font-size: 0.75rem;
+}
+.queue-row {
+  flex-wrap: wrap;
+}
+.proposals-mine {
+  margin-top: var(--s-3);
+  padding-left: 1.1rem;
+  list-style: disc;
+}
+
+/* Guscio statico della home (index.html): visibile solo sulla home prima che React prenda il posto di #root. */
+.shell-home {
+  display: none;
+}
+.is-home .shell-home {
+  display: block;
 }

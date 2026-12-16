@@ -4,7 +4,7 @@ import { ArrowLeft, ArrowRight, Pause, Play, Plus, Timer, X } from 'lucide-react
 import { useCatalog } from '@/state/catalog';
 import { useCollections } from '@/state/collections';
 import { useAuth } from '@/state/auth';
-import { scaleIngredients, formatQuantity } from '@/domain/scaling';
+import { scaleIngredients, formatQuantity, servingsFromParam } from '@/domain/scaling';
 import { TECHNIQUE_LABEL } from '@/domain/labels';
 import type { Recipe } from '@/domain/schema';
 import { TechniqueGlyph } from '@/components/TechniqueGlyph';
@@ -79,7 +79,7 @@ function Cook({ recipe: r }: { recipe: Recipe }) {
   const navigate = useNavigate();
   const { has, toggle } = useCollections();
   const { can } = useAuth();
-  const servings = Math.min(12, Math.max(1, Number(params.get('porzioni')) || r.servings));
+  const servings = servingsFromParam(params.get('porzioni'));
   const ings = useMemo(() => scaleIngredients(r.ingredients, r.servings, servings), [r, servings]);
   const [state, setState] = useState<CookState>(() => loadState(r.id));
   const [now, setNow] = useState(() => Date.now());
@@ -225,7 +225,7 @@ function Cook({ recipe: r }: { recipe: Recipe }) {
                         onChange={() => setState((st) => ({ ...st, checked: on ? st.checked.filter((x) => x !== k) : [...st.checked, k] }))}
                       />
                       <span className="check__box" aria-hidden="true" />
-                      <span className="check__qty t-data">{formatQuantity(i.qty, i.unit)}</span>
+                      <span className="check__qty t-data">{formatQuantity(i.qty, i.unit, i.qtyMax)}</span>
                       <span className="check__name">
                         {i.name}
                         {i.optional ? <span className="t-faint"> (facoltativo)</span> : null}

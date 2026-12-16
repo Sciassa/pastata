@@ -1,0 +1,17 @@
+{
+ "candidate_id": "B1-10",
+ "status": "needs_review",
+ "reviewed_at": "2026-12-16",
+ "source_read": "none",
+ "source_url": "https://gamberorosso.it/ricette/primi/spaghetti-rapidi-aglio-olio-e-gamberi",
+ "source_servings": null,
+ "checks": {
+  "fonte": "non letta: HTTP 403"
+ },
+ "findings": [
+  "Fonte non leggibile: nessun confronto possibile."
+ ],
+ "decision": "archive",
+ "reason": "fonte (gamberorosso.it) non leggibile (HTTP 403) e nessuna alternativa: dosi e metodo non verificabili",
+ "patch": {}
+}

@@ -13,8 +13,10 @@ import { Confirm } from '@/components/Sheet';
 import { EmptyState, ErrorState, Loading } from '@/components/States';
 import { pad3 } from '@/components/Brand';
 import { usePageTitle } from '@/lib/usePageTitle';
+import { syncCatalogLimits } from '@/lib/catalogLimits';
+import { ProposalsTab, QueueTab } from './admin/Queue';
 
-type Tab = 'ricette' | 'contenuti' | 'accessi' | 'dati';
+type Tab = 'ricette' | 'coda' | 'proposte' | 'contenuti' | 'accessi' | 'dati';
 
 export default function Admin() {
   usePageTitle('Pannello', { noindex: true });
@@ -31,15 +33,33 @@ export default function Admin() {
 }
 
 function Panel() {
-  const { can, role } = useAuth();
+  const { can, role, backend } = useAuth();
+  const { staticRecipes, ready } = useCatalog();
   const [params, setParams] = useSearchParams();
   const owner = can('settings');
-  const tabs: Array<[Tab, string]> = [['ricette', 'Ricette'], ...(owner ? ([['contenuti', 'Contenuti'], ['accessi', 'Accessi'], ['dati', 'Dati e backup']] as Array<[Tab, string]>) : [])];
+  // M08: il database conosce il tetto (215) ma non il catalogo statico: l'app della proprietaria gli comunica quali
+  // statiche sono attive, così il trigger e la pubblicazione mensile contano come l'app (vedi countActive).
+  useEffect(() => {
+    if (!owner || !backend || !ready || !staticRecipes.length) return;
+    void syncCatalogLimits(backend, staticRecipes).catch(() => undefined);
+  }, [owner, backend, ready, staticRecipes]);
+  const tabs: Array<[Tab, string]> = [
+    ['ricette', 'Ricette'],
+    ['coda', 'Candidate'],
+    ['proposte', 'Proposte'],
+    ['contenuti', 'Contenuti'],
+    ['accessi', 'Accessi'],
+    ['dati', 'Dati e backup'],
+  ];
   const tab = (tabs.find(([k]) => k === params.get('tab'))?.[0] ?? 'ricette') as Tab;
-  if (!can('editRecipes'))
+  // M07: il pannello (catalogo, coda, accessi) è solo della proprietaria; gli altri propongono dal profilo.
+  if (!owner)
     return (
-      <EmptyState title="Il pannello è per proprietario e collaboratori" pose="scimmia">
-        <p>Il tuo ruolo è {role ? ROLE_LABELS[role].toLowerCase() : 'nessuno'}: puoi usare diario e raccolte.</p>
+      <EmptyState title="Il pannello è della proprietaria" pose="scimmia">
+        <p>
+          Il tuo ruolo è {role ? ROLE_LABELS[role].toLowerCase() : 'nessuno'}: puoi usare diario e raccolte, e{' '}
+          <Link to="/profilo#proponi">proporre una ricetta</Link>.
+        </p>
       </EmptyState>
     );
   return (
@@ -54,6 +74,8 @@ function Panel() {
       </div>
       <div role="tabpanel" id={`panel-${tab}`} aria-labelledby={`tab-${tab}`} className="tabpanel">
         {tab === 'ricette' && <RecipesTab />}
+        {tab === 'coda' && <QueueTab />}
+        {tab === 'proposte' && <ProposalsTab />}
         {tab === 'contenuti' && owner && <ContentTab />}
         {tab === 'accessi' && owner && <AccessTab />}
         {tab === 'dati' && owner && <DataTab />}
@@ -78,6 +100,7 @@ function RecipesTab() {
 
   const setStatus = async (r: Recipe, status: 'active' | 'archived' | 'deleted') => {
     try {
+      if (status === 'active') await syncCatalogLimits(backend!, staticRecipes);
       await backend!.upsertRecipe({ id: r.id, status, origin: isStatic(r.id) ? 'catalog' : 'custom', data: isStatic(r.id) && status === 'deleted' ? null : r });
       await reload();
       toast.show(status === 'archived' ? 'Archiviata: non compare più in catalogo ed estrazione.' : status === 'deleted' ? 'Ricetta eliminata.' : 'Ripristinata.');
@@ -331,7 +354,7 @@ function AccessTab() {
             </li>
           ))}
         </ul>
-        <p className="t-small t-faint">Membro: diario e raccolte. Collaboratore: anche modifica delle ricette. Proprietario: tutto, compresi accessi e dati.</p>
+        <p className="t-small t-faint">Membro: diario, raccolte e proposte di ricette. Collaboratore: anche correzione delle voci del diario di tutti. Proprietario: catalogo, candidate, accessi e dati.</p>
       </section>
 
       <section className="form">
@@ -413,13 +436,15 @@ function DataTab() {
   const exportAll = async () => {
     setBusy(true);
     try {
-      const [rows, settings, diary, collections, members, invites] = await Promise.all([
+      const [rows, settings, diary, collections, members, invites, proposals, decisions] = await Promise.all([
         backend!.listRecipeRows(),
         backend!.getSettings(),
         backend!.listDiary(),
         backend!.listCollections(),
         backend!.listMembers(),
         backend!.listInvites(),
+        backend!.listProposals(),
+        backend!.listCatalogDecisions(),
       ]);
       download(`pastata-backup-${stamp()}.json`, {
         format: 'pastata-backup',
@@ -434,6 +459,8 @@ function DataTab() {
         collections,
         members,
         invites,
+        proposals,
+        catalogDecisions: decisions,
       });
       toast.show('Backup scaricato.');
     } catch {
@@ -473,8 +500,8 @@ function DataTab() {
   return (
     <div className="admin-sections">
       <section className="form">
-        <h2 className="t-h3">Backup completo</h2>
-        <p className="t-small t-muted">Ricette modificate o aggiunte, impostazioni, diario con voti, raccolte e accessi, in un file JSON. Conservalo in un posto privato: contiene dati personali.</p>
+        <h2 className="t-h3">Backup dei dati</h2>
+        <p className="t-small t-muted">Ricette modificate o aggiunte, impostazioni, diario con voti, raccolte, accessi, proposte e decisioni sulle candidate, in un file JSON. Le foto non sono incluse. Conservalo in un posto privato: contiene dati personali.</p>
         <button type="button" className="btn btn--ink" disabled={busy} onClick={() => void exportAll()}>
           <Download size={18} aria-hidden="true" /> Scarica backup
         </button>

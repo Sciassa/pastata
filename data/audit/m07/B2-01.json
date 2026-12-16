@@ -1,0 +1,154 @@
+{
+ "candidate_id": "B2-01",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "page",
+ "source_url": "https://smittenkitchen.com/2021/06/zucchini-butter-spaghetti",
+ "source_servings": 2,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 2 porzioni abbondanti (225 g di spaghetti, 570 g di zucchine, 85 g di burro, 4 spicchi, 45 g di parmigiano); grammi indicati dalla fonte",
+  "porzioni": "la fonte: 2 abbondanti o 4 piccole; usate 2",
+  "tempi": "fonte 25; zucchine 15-17 min più mantecatura: totale 27",
+  "passaggi": "metodo della fonte; pasta cotta in parallelo invece che prima",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine, latte"
+ },
+ "findings": [
+  "Dosi per 2 precedenti (180 g di spaghetti, 500 g di zucchine, 60 g di burro, 3 spicchi, 40 g di parmigiano) sostituite con quelle della fonte per 2 porzioni abbondanti.",
+  "Sale: la fonte indica 1 cucchiaino e mezzo di sale kosher per le zucchine, non convertibile esattamente: q.b.",
+  "Acqua di cottura: metà prima della pasta, il resto per allungare, come nella fonte."
+ ],
+ "decision": "publish",
+ "patch": {
+  "ingredients": [
+   {
+    "name": "spaghetti",
+    "qty": 225,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "zucchine",
+    "qty": 570,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "note": "grattugiate a fori grossi",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "burro",
+    "qty": 85,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "note": "non salato",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "aglio",
+    "qty": 4,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "tritato",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "peperoncino in fiocchi",
+    "qty": 0.25,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "o più, a piacere",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "parmigiano grattugiato",
+    "qty": 45,
+    "unit": "g",
+    "group": "guarnizione",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "basilico",
+    "qty": 1,
+    "unit": "manciata",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "per l'acqua e per le zucchine",
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 2,
+  "steps": [
+   {
+    "text": "Metti sul fuoco l'acqua per la pasta e salala bene quando bolle.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "salt-water"
+   },
+   {
+    "text": "Grattugia le zucchine con la grattugia a fori grossi e trita l'aglio.",
+    "minutes": 5,
+    "timer_min": null,
+    "technique": "grate"
+   },
+   {
+    "text": "Sciogli il burro in una padella ampia a fuoco medio-alto e mescola l'aglio nel burro per un minuto.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Aggiungi le zucchine, il sale e il peperoncino e cuoci 13-15 minuti mescolando di tanto in tanto: prima rilasciano liquido, poi asciugano e diventano morbide; se scuriscono abbassa un po' la fiamma. Mescola spesso per altri 2 minuti, spezzettandole con il bordo del cucchiaio, finché sono quasi spalmabili.",
+    "minutes": 17,
+    "timer_min": 15,
+    "technique": "saute"
+   },
+   {
+    "text": "Nel frattempo cuoci gli spaghetti un minuto meno del tempo indicato, in modo che siano pronti insieme al condimento, e tieni da parte un po' d'acqua di cottura.",
+    "minutes": 9,
+    "timer_min": 9,
+    "technique": "boil"
+   },
+   {
+    "text": "Versa nella padella metà dell'acqua tenuta da parte staccando il fondo, aggiungi la pasta scolata e cuoci insieme 2 minuti, girando spesso e allungando con altra acqua se serve.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "Unisci metà del parmigiano e del basilico a striscioline, mescola e servi con il resto sopra.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "prep_min": 7,
+  "cook_min": 20,
+  "total_min": 27,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://smittenkitchen.com/2021/06/zucchini-butter-spaghetti"
+ }
+}

@@ -1,0 +1,136 @@
+{
+ "candidate_id": "M5-EXT-080",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://www.presidentformaggi.it/ricette/bucatini-brie-e-pomodorini/",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 4 (320 g di bucatini, 160 g di pomodorini, 150 g di brie; il resto q.b.)",
+  "tempi": "la fonte dichiara 10 min ma prevede 2 ore di riposo del condimento: totale 152 (attivi 15)",
+  "passaggi": "condimento a crudo marinato 2 ore, pasta scolata nella ciotola",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine, latte"
+ },
+ "findings": [
+  "Dosi per 2 sostituite con quelle della fonte per 4 (pomodorini 160 g, non 220 g a 2).",
+  "Ripristinato il riposo di 2 ore del condimento previsto dalla fonte (la versione espressa lo toglieva): totale 25 → 152 min.",
+  "Basilico e olio q.b., aglio uno spicchio come nella fonte."
+ ],
+ "decision": "publish",
+ "patch": {
+  "mistakes": [
+   "Non saltare il riposo del condimento: in 2 ore pomodorini e brie si insaporiscono a vicenda."
+  ],
+  "source_evidence": "Ricetta Président letta (JSON-LD e pagina): bucatini, pomodorini, brie, basilico, aglio e olio; condimento a crudo con riposo di 2 ore.",
+  "ingredients": [
+   {
+    "name": "bucatini",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 320,
+    "unit": "g"
+   },
+   {
+    "name": "brie",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "name": "pomodorini",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 160,
+    "unit": "g"
+   },
+   {
+    "name": "basilico",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "aglio",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": 1,
+    "unit": "spicchio"
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pepe",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Lava i pomodorini, tagliali a spicchi e mettili in una ciotola con il brie a dadini, il basilico spezzettato, l'aglio tritato, sale, pepe e olio; mescola.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "Lascia riposare il condimento per 2 ore.",
+    "minutes": 120,
+    "timer_min": 120,
+    "technique": "marinate"
+   },
+   {
+    "text": "Porta a bollore l'acqua, salala e cuoci i bucatini.",
+    "minutes": 20,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "Scolali bene, uniscili al condimento nella ciotola, gira e servi caldi.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "prep_min": 10,
+  "cook_min": 22,
+  "total_min": 152,
+  "active_min": 15,
+  "source_total_min": 10,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://www.presidentformaggi.it/ricette/bucatini-brie-e-pomodorini/"
+ }
+}

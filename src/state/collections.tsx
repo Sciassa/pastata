@@ -3,6 +3,7 @@ import type { CollectionKind } from '@/lib/backend';
 import { useAuth } from './auth';
 import { createStore, useStore } from './storage';
 import { useToast } from './toast';
+import { resolveRecipeId } from '@/domain/aliases';
 
 type LocalCollections = Record<CollectionKind, string[]>;
 const EMPTY: LocalCollections = { favorite: [], to_try: [], cooked: [] };
@@ -52,7 +53,11 @@ export function CollectionsProvider({ children }: { children: ReactNode }) {
 
   const source = synced ? remote! : local;
   const sets = useMemo(
-    () => ({ favorite: new Set(source.favorite), to_try: new Set(source.to_try), cooked: new Set(source.cooked) }),
+    () => ({
+      favorite: new Set(source.favorite.map(resolveRecipeId)),
+      to_try: new Set(source.to_try.map(resolveRecipeId)),
+      cooked: new Set(source.cooked.map(resolveRecipeId)),
+    }),
     [source],
   );
 
@@ -61,12 +66,15 @@ export function CollectionsProvider({ children }: { children: ReactNode }) {
       const on = !sets[kind].has(id);
       const apply = (c: LocalCollections): LocalCollections => ({
         ...c,
-        [kind]: on ? [...c[kind].filter((x) => x !== id), id] : c[kind].filter((x) => x !== id),
+        // Togliendo si tolgono anche i vecchi id accorpati in questa ricetta.
+        [kind]: on ? [...c[kind].filter((x) => x !== id), id] : c[kind].filter((x) => resolveRecipeId(x) !== id),
       });
       if (synced && backend) {
+        const stale = on ? [] : (remote?.[kind] ?? []).filter((x) => x !== id && resolveRecipeId(x) === id);
         setRemote((r) => (r ? apply(r) : r)); // ottimistico
         try {
           await backend.setCollection(id, kind, on);
+          for (const old of stale) await backend.setCollection(old, kind, false);
         } catch {
           setRemote((r) => (r ? { ...r, [kind]: on ? r[kind].filter((x) => x !== id) : [...r[kind], id] } : r));
           toast.show('Non salvato: controlla la connessione.', { tone: 'error' });
@@ -75,7 +83,7 @@ export function CollectionsProvider({ children }: { children: ReactNode }) {
         localCollections.set(apply);
       }
     },
-    [sets, synced, backend, toast],
+    [sets, synced, backend, toast, remote],
   );
 
   const localPending = synced ? local.favorite.length + local.to_try.length + local.cooked.length : 0;

@@ -1,0 +1,134 @@
+{
+ "candidate_id": "M5-EXT-008",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://blog.giallozafferano.it/cucinaconpassione/pasta-con-panna-prosciutto-e-piselli/",
+ "source_servings": 2,
+ "checks": {
+  "quantità": "dalla fonte per 2: 170 g pasta, 120 g piselli, 100 g prosciutto cotto, 140 g panna",
+  "tempi": "fonte 10+10; con l'acqua 24",
+  "passaggi": "metodo della fonte: piselli lessati 5 min, ripassati con il prosciutto, panna e pasta mantecate insieme",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine, latte"
+ },
+ "findings": [
+  "Dosi già della fonte (2 persone); panna da cucina in grammi come nella fonte.",
+  "Aggiunti sale e pepe della fonte; olio «un filo» del procedimento.",
+  "Piselli lessati in acqua e poi ripassati, come nella fonte.",
+  "Formato: rigatoni nella fonte, farfalle mantenute con nota."
+ ],
+ "decision": "publish",
+ "patch": {
+  "ingredients": [
+   {
+    "name": "farfalle",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 170,
+    "unit": "g",
+    "note": "rigatoni nella fonte"
+   },
+   {
+    "name": "piselli surgelati",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 120,
+    "unit": "g"
+   },
+   {
+    "name": "prosciutto cotto",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "name": "panna da cucina",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 140,
+    "unit": "g"
+   },
+   {
+    "name": "prezzemolo",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": null,
+    "unit": "qb",
+    "note": "tritato"
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb",
+    "note": "un filo, citato nel procedimento"
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pepe",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 2,
+  "steps": [
+   {
+    "text": "Metti i piselli in un pentolino coperti d'acqua fredda e cuocili 5 minuti dal bollore. Metti a bollire l'acqua salata per la pasta.",
+    "minutes": 7,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "Cuoci le farfalle. Intanto taglia il prosciutto cotto a cubetti piccoli.",
+    "minutes": 10,
+    "timer_min": 10,
+    "technique": "boil"
+   },
+   {
+    "text": "Scola i piselli in una padella con un filo d'olio e scaldali qualche minuto; unisci il prosciutto e cuoci un paio di minuti, regolando di sale e pepe.",
+    "minutes": 4,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Versa la panna, scola subito dentro la pasta e manteca energicamente, aggiungendo un po' d'acqua di cottura se è asciutta; completa con il prezzemolo tritato.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "prep_min": 5,
+  "cook_min": 17,
+  "total_min": 24,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://blog.giallozafferano.it/cucinaconpassione/pasta-con-panna-prosciutto-e-piselli/"
+ }
+}

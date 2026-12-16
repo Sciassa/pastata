@@ -1,0 +1,514 @@
+{
+  "baseline_commit": "f784fd80205ace5bfe960639ff9b5044de08186a",
+  "baseline_active_count": 103,
+  "target_active_count": 210,
+  "target_reserve_count": 25,
+  "selection_status": "PROVISIONAL_REQUIRES_PIPELINE_AND_OWNER_APPROVAL",
+  "instructions": [
+    "Questo pacchetto completo sostituisce sia il pacchetto 200 sia il batch-7: importare in modo idempotente per ID, MAI appenderli una seconda volta.",
+    "Obiettivo 210 attive (103 baseline + 107 candidati); limite assoluto 215. Le 25 riserve e i 9 buffer restano fuori dal catalogo pubblico.",
+    "Applicare le correzioni di complessità alla baseline solo per ID e numero corrispondenti; non migrare diario, preferiti, immagini o slug. La #34 cambia rating solo con adattamento cotto approvato.",
+    "Prima di importare M6 estendere esplicitamente enum dei formati, filtri, label, renderer/icona e test. Non classificare la pasta ripiena con un formato inesatto. Le ricette da zero hanno ingredienti matematicamente trattati come componenti dell’impasto, non come pasta pronta; niente doppio conteggio.",
+    "Non sostituire ricette 5 stelle con varianti a base di pasta pronta o eliminare le fasi critiche: in quel caso ricalcolare le stelle. Non pubblicare prima delle verifiche fonte, diritti, schema, costo M04, sicurezza e allergeni.",
+    "Per ogni sostituzione di un candidato iniziale garantire qualità, mantenere il target massimo e preferire difficoltà comparabile. Se i gate non passano, ridurre il catalogo invece di forzare quantità.",
+    "Non usare la durata per calcolare la complessità. I punteggi costo dei nuovi record sono provvisori; ricalcolare velocità dal totale. Tempi di riposo inclusi, verificare sia somma sequenziale sia sovrapposizioni."
+  ],
+  "initial_candidates": [
+    "M4-EXT-001",
+    "M4-EXT-002",
+    "M4-EXT-003",
+    "M4-EXT-004",
+    "M4-EXT-005",
+    "M4-EXT-006",
+    "M4-EXT-007",
+    "M4-EXT-008",
+    "M4-EXT-009",
+    "M4-EXT-010",
+    "M4-EXT-011",
+    "M4-EXT-012",
+    "M4-EXT-013",
+    "M4-EXT-014",
+    "M4-EXT-015",
+    "M4-EXT-016",
+    "M4-EXT-017",
+    "M4-EXT-018",
+    "M4-EXT-019",
+    "M4-EXT-020",
+    "M4-EXT-021",
+    "M4-EXT-022",
+    "M4-EXT-023",
+    "M4-EXT-024",
+    "M4-EXT-026",
+    "M4-EXT-030",
+    "M4-EXT-031",
+    "M4-EXT-032",
+    "M4-EXT-035",
+    "M4-EXT-037",
+    "M4-EXT-038",
+    "M4-EXT-039",
+    "M4-EXT-041",
+    "M4-EXT-042",
+    "M4-EXT-043",
+    "M4-EXT-044",
+    "M4-EXT-045",
+    "M4-EXT-046",
+    "M5-EXT-001",
+    "M5-EXT-002",
+    "M5-EXT-003",
+    "M5-EXT-004",
+    "M5-EXT-006",
+    "M5-EXT-008",
+    "M5-EXT-009",
+    "M5-EXT-010",
+    "M5-EXT-011",
+    "M5-EXT-013",
+    "M5-EXT-016",
+    "M5-EXT-018",
+    "M5-EXT-019",
+    "M5-EXT-020",
+    "M5-EXT-022",
+    "M5-EXT-023",
+    "M5-EXT-025",
+    "M5-EXT-026",
+    "M5-EXT-027",
+    "M5-EXT-030",
+    "M5-EXT-031",
+    "M5-EXT-034",
+    "M5-EXT-035",
+    "M5-EXT-036",
+    "M5-EXT-037",
+    "M5-EXT-038",
+    "M5-EXT-039",
+    "M5-EXT-043",
+    "M5-EXT-044",
+    "M5-EXT-048",
+    "M5-EXT-049",
+    "M5-EXT-050",
+    "M5-EXT-051",
+    "M5-EXT-052",
+    "M5-EXT-054",
+    "M5-EXT-055",
+    "M5-EXT-056",
+    "M5-EXT-057",
+    "M5-EXT-058",
+    "M5-EXT-059",
+    "M5-EXT-060",
+    "M5-EXT-061",
+    "M5-EXT-062",
+    "M5-EXT-063",
+    "M5-EXT-064",
+    "M5-EXT-065",
+    "M5-EXT-066",
+    "M5-EXT-068",
+    "M5-EXT-069",
+    "M5-EXT-070",
+    "M5-EXT-071",
+    "M5-EXT-072",
+    "M5-EXT-073",
+    "M5-EXT-074",
+    "M5-EXT-075",
+    "M5-EXT-076",
+    "M5-EXT-078",
+    "M5-EXT-079",
+    "M5-EXT-080",
+    "M6-EXT-001",
+    "M6-EXT-002",
+    "M6-EXT-003",
+    "M6-EXT-004",
+    "M6-EXT-005",
+    "M6-EXT-006",
+    "M6-EXT-007",
+    "M6-EXT-008",
+    "M6-EXT-009",
+    "M6-EXT-010"
+  ],
+  "reserve_candidates": [
+    "M4-EXT-025",
+    "M4-EXT-027",
+    "M4-EXT-028",
+    "M4-EXT-029",
+    "M4-EXT-034",
+    "M4-EXT-036",
+    "M4-EXT-040",
+    "M4-EXT-047",
+    "M5-EXT-005",
+    "M5-EXT-012",
+    "M5-EXT-014",
+    "M5-EXT-017",
+    "M5-EXT-021",
+    "M5-EXT-024",
+    "M5-EXT-028",
+    "M5-EXT-029",
+    "M5-EXT-032",
+    "M5-EXT-033",
+    "M5-EXT-040",
+    "M5-EXT-041",
+    "M5-EXT-042",
+    "M5-EXT-045",
+    "M5-EXT-046",
+    "M5-EXT-047",
+    "M5-EXT-053"
+  ],
+  "buffer_candidates": [
+    "M4-EXT-033",
+    "M5-EXT-007",
+    "M5-EXT-015",
+    "M5-EXT-067",
+    "M5-EXT-077",
+    "M5-EXT-081",
+    "M5-EXT-082",
+    "M5-EXT-083",
+    "M5-EXT-084"
+  ],
+  "stats": {
+    "all": {
+      "count": 141,
+      "source_status": {
+        "fetched": 74,
+        "search_indexed": 67
+      },
+      "cuisines": {
+        "italiana": 68,
+        "internazionale": 8,
+        "americana": 7,
+        "mediorientale": 2,
+        "italiana-regionale": 30,
+        "cinese": 3,
+        "fusion": 5,
+        "spagnola": 1,
+        "giapponese": 2,
+        "nordafricana": 2,
+        "thai": 3,
+        "coreana": 1,
+        "indiana": 1,
+        "peruviana": 1,
+        "messicana": 2,
+        "latinoamericana": 1,
+        "ungherese": 1,
+        "vietnamita": 1,
+        "malese": 1,
+        "greca": 1
+      },
+      "categories": {
+        "cremose": 27,
+        "mare": 25,
+        "pesto-salse-verdi": 6,
+        "speziate": 12,
+        "pomodoro": 7,
+        "carne-salumi": 14,
+        "regionali-rivisitate": 12,
+        "salvacena": 7,
+        "fusion-asiatiche": 12,
+        "verdure": 5,
+        "formaggi": 7,
+        "gourmet-accessibili": 7
+      },
+      "time": {
+        "under_or_equal_25": 35,
+        "under_or_equal_35": 114,
+        "above_35": 27
+      },
+      "cost": {
+        "2": 64,
+        "3": 51,
+        "1": 20,
+        "4": 6
+      },
+      "complexity": {
+        "1": 10,
+        "2": 84,
+        "3": 37,
+        "4": 4,
+        "5": 6
+      }
+    },
+    "new_only": {
+      "count": 84,
+      "source_status": {
+        "fetched": 25,
+        "search_indexed": 59
+      },
+      "cuisines": {
+        "italiana-regionale": 10,
+        "italiana": 47,
+        "mediorientale": 1,
+        "fusion": 3,
+        "thai": 3,
+        "coreana": 1,
+        "cinese": 1,
+        "indiana": 1,
+        "peruviana": 1,
+        "messicana": 2,
+        "americana": 5,
+        "internazionale": 3,
+        "latinoamericana": 1,
+        "ungherese": 1,
+        "vietnamita": 1,
+        "malese": 1,
+        "greca": 1,
+        "nordafricana": 1
+      },
+      "categories": {
+        "carne-salumi": 8,
+        "pomodoro": 4,
+        "cremose": 17,
+        "mare": 16,
+        "formaggi": 6,
+        "speziate": 8,
+        "gourmet-accessibili": 6,
+        "pesto-salse-verdi": 2,
+        "regionali-rivisitate": 2,
+        "fusion-asiatiche": 8,
+        "salvacena": 4,
+        "verdure": 3
+      },
+      "time": {
+        "under_or_equal_25": 15,
+        "under_or_equal_35": 71,
+        "above_35": 13
+      },
+      "cost": {
+        "2": 39,
+        "1": 13,
+        "3": 32
+      },
+      "complexity": {
+        "1": 5,
+        "2": 56,
+        "3": 23,
+        "4": 0,
+        "5": 0
+      }
+    },
+    "new_M6": {
+      "count": 10,
+      "source_status": {
+        "fetched": 10
+      },
+      "cuisines": {
+        "italiana-regionale": 9,
+        "cinese": 1
+      },
+      "categories": {
+        "gourmet-accessibili": 1,
+        "regionali-rivisitate": 7,
+        "fusion-asiatiche": 1,
+        "mare": 1
+      },
+      "time": {
+        "under_or_equal_25": 0,
+        "under_or_equal_35": 0,
+        "above_35": 10
+      },
+      "cost": {
+        "3": 4,
+        "2": 2,
+        "4": 2,
+        "1": 2
+      },
+      "complexity": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 4,
+        "5": 6
+      }
+    },
+    "initial": {
+      "count": 107,
+      "source_status": {
+        "fetched": 63,
+        "search_indexed": 44
+      },
+      "cuisines": {
+        "italiana": 52,
+        "internazionale": 4,
+        "americana": 5,
+        "mediorientale": 1,
+        "italiana-regionale": 27,
+        "cinese": 2,
+        "fusion": 5,
+        "giapponese": 1,
+        "thai": 3,
+        "indiana": 1,
+        "peruviana": 1,
+        "messicana": 2,
+        "latinoamericana": 1,
+        "malese": 1,
+        "greca": 1
+      },
+      "categories": {
+        "cremose": 24,
+        "mare": 18,
+        "pesto-salse-verdi": 6,
+        "speziate": 6,
+        "pomodoro": 4,
+        "carne-salumi": 11,
+        "regionali-rivisitate": 12,
+        "salvacena": 5,
+        "fusion-asiatiche": 8,
+        "formaggi": 5,
+        "verdure": 3,
+        "gourmet-accessibili": 5
+      },
+      "time": {
+        "under_or_equal_25": 31,
+        "under_or_equal_35": 91,
+        "above_35": 16
+      },
+      "cost": {
+        "2": 51,
+        "3": 36,
+        "1": 15,
+        "4": 5
+      },
+      "complexity": {
+        "1": 8,
+        "2": 65,
+        "3": 24,
+        "4": 4,
+        "5": 6
+      }
+    },
+    "reserve": {
+      "count": 25,
+      "source_status": {
+        "fetched": 10,
+        "search_indexed": 15
+      },
+      "cuisines": {
+        "internazionale": 4,
+        "spagnola": 1,
+        "giapponese": 1,
+        "nordafricana": 2,
+        "italiana": 9,
+        "italiana-regionale": 1,
+        "mediorientale": 1,
+        "coreana": 1,
+        "cinese": 1,
+        "americana": 2,
+        "ungherese": 1,
+        "vietnamita": 1
+      },
+      "categories": {
+        "verdure": 2,
+        "mare": 4,
+        "fusion-asiatiche": 4,
+        "speziate": 5,
+        "carne-salumi": 2,
+        "cremose": 3,
+        "pomodoro": 2,
+        "gourmet-accessibili": 2,
+        "formaggi": 1
+      },
+      "time": {
+        "under_or_equal_25": 2,
+        "under_or_equal_35": 14,
+        "above_35": 11
+      },
+      "cost": {
+        "1": 3,
+        "4": 1,
+        "2": 7,
+        "3": 14
+      },
+      "complexity": {
+        "1": 2,
+        "2": 10,
+        "3": 13,
+        "4": 0,
+        "5": 0
+      }
+    },
+    "buffer": {
+      "count": 9,
+      "source_status": {
+        "fetched": 1,
+        "search_indexed": 8
+      },
+      "cuisines": {
+        "italiana": 7,
+        "italiana-regionale": 2
+      },
+      "categories": {
+        "salvacena": 2,
+        "mare": 3,
+        "speziate": 1,
+        "carne-salumi": 1,
+        "pomodoro": 1,
+        "formaggi": 1
+      },
+      "time": {
+        "under_or_equal_25": 2,
+        "under_or_equal_35": 9,
+        "above_35": 0
+      },
+      "cost": {
+        "1": 2,
+        "2": 6,
+        "3": 1
+      },
+      "complexity": {
+        "1": 0,
+        "2": 9,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      }
+    },
+    "active_total": {
+      "before_200": {
+        "1": 24,
+        "2": 126,
+        "3": 43,
+        "4": 7,
+        "5": 0
+      },
+      "proposed_210": {
+        "1": 13,
+        "2": 131,
+        "3": 54,
+        "4": 6,
+        "5": 6
+      },
+      "conditional_baseline_34": true,
+      "changed_ratings_existing_active": 22
+    }
+  },
+  "max_active_count": 215,
+  "complexity_rubric": [
+    "1 — Elementare: pasta lessata e condimento a crudo, pronto o appena scaldato; alta tolleranza agli errori.",
+    "2 — Facile: normali tagli, rosolature, sughi semplici, cotture lente o frullature; tempi e consistenza recuperabili.",
+    "3 — Intermedia: una tecnica non banale (emulsione sensibile, frittura rapida, risottatura, wok) oppure più componenti da sincronizzare con cura.",
+    "4 — Avanzata: due o più lavorazioni tecnicamente impegnative in combinazione, gestione stretta di più cotture delicate, oppure tecnica specialistica con rischio alto di rovinare il piatto.",
+    "5 — Esperto: manualità specialistica e precisione ripetuta, lavorazione dell’impasto e formatura difficile o ripieno fragile, più fasi critiche concatenate; poco recuperabile. Non basta una mantecatura.",
+    "Valutare il procedimento effettivamente scritto, non la reputazione del piatto, il costo, il numero di ingredienti o i minuti di attesa. Il prodotto acquistato pronto non equivale al prodotto preparato da zero.",
+    "Non usare una somma automatica dei tempi o dei passaggi; le stelle sono ordinali e richiedono motivazione tecnica. Nessuna quota artificiale."
+  ],
+  "integration_requirements": {
+    "new_pasta_shapes": [
+      "ravioli",
+      "culurgiones",
+      "tortellini",
+      "agnolotti",
+      "lorighittas",
+      "anelletti",
+      "cannelloni"
+    ],
+    "shape_labels": {
+      "ravioli": "Ravioli e ravioloni",
+      "culurgiones": "Culurgiones",
+      "tortellini": "Tortellini",
+      "agnolotti": "Agnolotti",
+      "lorighittas": "Lorighittas",
+      "anelletti": "Anelletti",
+      "cannelloni": "Cannelloni"
+    },
+    "homemade_dough": "I candidati M6-EXT-001–007 e 010 contengono ingredienti crudi nel gruppo pasta, inclusi acqua o uova; supportare quantità e unità reali. Ingredienti con funzioni distinte (farina per sfoglia e besciamella) normalizzati separatamente per il costo, senza perdere le istruzioni. Nessuna pasta pronta fittizia.",
+    "empty_alternatives": "Nessuna alternativa automaticamente equivalente per i formati tradizionali; se la validazione richiede alternative non vuote, estenderla o impiegare lo stesso formato acquistato come variante dichiarata da ricalcolare. Non falsificare.",
+    "timers": "Verificare supporto tempi fino a 240 min, riposi fino a 120 min e sovrapposizioni; nessun timer lungo imposto come cottura attiva.",
+    "cook_mode": "Le istruzioni di tiratura e formatura usano il tag esistente plate/mix come fallback provvisorio; preferire tag knead/shape/roll se supportati con testi e test.",
+    "visual": "Aggiungere asset coerenti o fallback neutro; non cambiare layout o immagini ricette preesistenti.",
+    "status": "REQUIRES_PIPELINE_QA"
+  }
+}

@@ -31,6 +31,8 @@ export const CATEGORY_LABELS: Record<(typeof CATEGORIES)[number], string> = {
 export const TECHNIQUES = [
   'boil', 'salt-water', 'chop', 'grate', 'saute', 'fry', 'toast', 'simmer', 'blend', 'whisk', 'roast', 'drain',
   'reserve-water', 'toss', 'emulsify', 'plate', 'rest', 'marinate', 'bake', 'mix', 'zest', 'crisp',
+  // M07: pasta fatta a mano
+  'knead', 'roll', 'shape',
 ] as const;
 
 export const SAUCES = ['rosso', 'arancio', 'crema', 'bianco', 'verde', 'giallo', 'nero', 'marrone', 'rosa', 'olio'] as const;
@@ -49,6 +51,8 @@ export const PASTA_SHAPES = [
   'rigatoni', 'mezze-maniche', 'penne', 'paccheri', 'calamarata', 'fusilli', 'casarecce', 'trofie', 'strozzapreti',
   'orecchiette', 'farfalle', 'conchiglie', 'lumache', 'ditalini', 'orzo', 'gnocchetti-sardi', 'tortiglioni', 'ziti',
   'lasagne', 'noodles', 'udon', 'ramen', 'radiatori', 'gemelli', 'cavatappi', 'maccheroni',
+  // M07: paste ripiene e fatte a mano (pacchetto M06)
+  'ravioli', 'culurgiones', 'tortellini', 'agnolotti', 'lorighittas', 'anelletti', 'cannelloni',
 ] as const;
 
 export const ALLERGENS = [
@@ -61,7 +65,8 @@ export const DIETS = ['vegetariana', 'vegana', 'senza-carne', 'senza-lattosio', 
 export const CUISINES = [
   'italiana', 'italiana-regionale', 'giapponese', 'coreana', 'cinese', 'thai', 'vietnamita', 'indiana',
   'mediorientale', 'messicana', 'filippina', 'americana', 'francese', 'spagnola', 'greca', 'turca', 'nordafricana',
-  'fusion', 'internazionale', 'britannica', 'portoghese', 'malese', 'indonesiana',
+  'fusion', 'internazionale', 'britannica', 'portoghese', 'malese', 'indonesiana', 'ungherese', 'cajun',
+  'latinoamericana', 'peruviana', 'somala', 'siriana', 'svizzera',
 ] as const;
 
 export type Category = (typeof CATEGORIES)[number];

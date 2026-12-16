@@ -1,0 +1,24 @@
+{
+ "candidate_id": "M5-EXT-044",
+ "status": "needs_review",
+ "reviewed_at": "2026-12-16",
+ "source_read": "page",
+ "source_url": "https://receitas.globo.com/tipos-de-prato/macarrao/macarrao-com-requeijao-e-frango-4d50d85d52e0b252bc007cb0.ghtml",
+ "source_servings": null,
+ "checks": {
+  "quantità": "non convertibili (copo, lata, dadi)",
+  "tempi": "non verificabili"
+ },
+ "findings": [
+  "Fonte letta: 500 g di spaghetti, 200 g di pollo sfilacciato già condito, 1 copo di requeijão, 1 lata di mais, 1 lata di piselli, 1 lata di sugo, 1 l d'acqua, 2 dadi, 300 g di mozzarella grattugiata, per 6.",
+  "La scheda usa maccheroni lessati a parte, pollo crudo, formaggio spalmabile e niente mozzarella: è un adattamento, non la ricetta della fonte.",
+  "M08: alternative brasiliane cercate (TudoGostoso): stesse misure a pacote e lata, non convertibili."
+ ],
+ "decision": "reserve",
+ "reason": "fonte (Receitas Globo) diversa dalla scheda e non riscrivibile: misure a copo e lata non convertibili, procedimento in una riga senza cottura della pasta",
+ "patch": {
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://receitas.globo.com/tipos-de-prato/macarrao/macarrao-com-requeijao-e-frango-4d50d85d52e0b252bc007cb0.ghtml"
+ }
+}

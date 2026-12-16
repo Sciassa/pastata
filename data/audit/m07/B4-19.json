@@ -1,0 +1,290 @@
+{
+ "candidate_id": "B4-19",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://giverecipe.com/turkish-pasta",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 4 (300 g di pasta, 450 g di manzo, 200 g di yogurt)",
+  "tempi": "fonte 5/20/25; cipolla, carne e sugo 19 min con la pasta in parallelo, più trito: 30",
+  "passaggi": "metodo della fonte: carne rosolata, spezie e pomodoro, yogurt condito a parte, burro con menta e paprika; ordine nel piatto pasta-carne-yogurt-burro",
+  "sicurezza": "carne macinata cotta a fondo",
+  "allergeni": "glutine, latte"
+ },
+ "findings": [
+  "Unità errate (300 pz, 200 pz) → grammi.",
+  "Dosi scalate a 2 sostituite con quelle della fonte per 4: manzo 450 g, aglio 2+2, sale 1,5+1 cucchiaino, burro 2 cucchiai con 1 di olio, menta e paprika 2 cucchiaini ciascuna nel burro.",
+  "Aggiunti succo di limone nello yogurt e prezzemolo per guarnire; menta secca non facoltativa.",
+  "Ordine nel piatto corretto: carne sotto lo yogurt come nella fonte."
+ ],
+ "decision": "publish",
+ "patch": {
+  "ingredients": [
+   {
+    "name": "conchiglie",
+    "qty": 300,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio extravergine d'oliva per il sugo",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "cipolla",
+    "qty": 1,
+    "unit": "pz",
+    "group": "condimento",
+    "pantry": true,
+    "note": "grande, tritata",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "aglio per il sugo",
+    "qty": 2,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "tritato",
+    "component": "sugo",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "concentrato di pomodoro",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "carne macinata di manzo",
+    "qty": 450,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sale per il sugo",
+    "qty": 1.5,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pepe nero",
+    "qty": 0.5,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "cumino in polvere",
+    "qty": 1,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "paprika per il sugo",
+    "qty": 2,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "origano secco",
+    "qty": 2,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pul biber (peperoncino turco in fiocchi)",
+    "qty": 1,
+    "unit": "cucchiaino",
+    "group": "condimento",
+    "note": "più un po' per servire, a piacere",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "pomodori",
+    "qty": 2,
+    "unit": "pz",
+    "group": "condimento",
+    "note": "medi, frullati (o 180 ml di pomodori in scatola)",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "yogurt",
+    "qty": 200,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "note": "a temperatura ambiente",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "aglio per lo yogurt",
+    "qty": 2,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "schiacciato",
+    "component": "yogurt",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "sale per lo yogurt",
+    "qty": 1,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "succo di limone",
+    "qty": 0.5,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio extravergine d'oliva per il burro",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "burro",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "menta secca",
+    "qty": 2,
+    "unit": "cucchiaino",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "paprika per il burro",
+    "qty": 2,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "prezzemolo tritato",
+    "qty": null,
+    "unit": "qb",
+    "group": "guarnizione",
+    "optional": true,
+    "essential": false,
+    "pantry": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Metti sul fuoco abbondante acqua salata per la pasta; trita la cipolla e l'aglio per il sugo e frulla i pomodori.",
+    "minutes": 8,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "In padella scalda l'olio per il sugo e appassisci la cipolla finché è morbida e trasparente; aggiungi l'aglio e il concentrato e mescola un minuto.",
+    "minutes": 6,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Unisci il macinato, sgranalo bene e cuocilo finché è rosolato e un po' croccante.",
+    "minutes": 6,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Aggiungi sale, pepe, cumino, paprika, origano e pul biber, poi i pomodori frullati; lascia sobbollire 5-7 minuti e spegni.",
+    "minutes": 7,
+    "timer_min": 6,
+    "technique": "simmer"
+   },
+   {
+    "text": "Mentre il sugo sobbolle cuoci le conchiglie secondo la confezione e scolale.",
+    "minutes": 11,
+    "timer_min": 11,
+    "technique": "boil"
+   },
+   {
+    "text": "In una ciotola mescola lo yogurt con l'aglio schiacciato, il sale e il succo di limone fino a una crema liscia.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "mix"
+   },
+   {
+    "text": "In un pentolino sciogli il burro con l'olio a fuoco medio, aggiungi menta e paprika e cuoci 5-10 secondi, solo finché profumano.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "fry"
+   },
+   {
+    "text": "Distribuisci la pasta nei piatti, coprila con il sugo di carne, poi con lo yogurt all'aglio e infine con il burro speziato; completa con prezzemolo e altro pul biber a piacere.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "prep_min": 10,
+  "cook_min": 20,
+  "total_min": 30,
+  "source_total_min": 25,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://giverecipe.com/turkish-pasta"
+ }
+}

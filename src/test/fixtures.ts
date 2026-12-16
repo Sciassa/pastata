@@ -51,6 +51,7 @@ export function makeRecipe(over: Partial<Recipe> = {}): Recipe {
     },
     visual: { kind: 'illustration', sauce: 'rosso', hero: ['tomato'] },
     editorial: { adapted: '', estimated: false },
+    availability: { level: 'A', adaptedLevel: 'A', special: [] },
     status: 'active',
   };
   return { ...base, ...over };

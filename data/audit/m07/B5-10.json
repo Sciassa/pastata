@@ -1,0 +1,174 @@
+{
+ "candidate_id": "B5-10",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://brianlagerstrom.com/recipes/brown-butter-pasta",
+ "source_servings": 2,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 2 (225 g di pasta, 100 g di burro, 50 g di pinoli, 50 g di parmigiano)",
+  "tempi": "fonte 15/15/30; forno da scaldare e zucca 10 minuti, pasta in parallelo: 35",
+  "passaggi": "metodo della fonte: zucca e pinoli in forno a 230 °C, burro nocciola con salvia nella pentola della pasta, 250 ml di acqua di cottura",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine, latte, frutta a guscio"
+ },
+ "findings": [
+  "Conversione documentata (C4): burro 100 g nell'elenco della fonte, 50 g nel procedimento; vale l'elenco, 100 g (prima 50).",
+  "Zucca: il collo intero della butternut (la fonte riempie una teglia), non 100 g; arrostita in forno a 230 °C invece che in padella.",
+  "Pinoli 50 g e parmigiano 50 g nella pasta come nella fonte; aggiunti limone e peperoncino.",
+  "L'acqua di cottura va nel burro con la pasta, mantecata a fuoco basso."
+ ],
+ "decision": "publish",
+ "patch": {
+  "ingredients": [
+   {
+    "name": "campanelle (o radiatori)",
+    "qty": 225,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "zucca butternut, il collo",
+    "qty": 1,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": true,
+    "note": "pelato, a triangolini spessi 0,5 cm",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pinoli",
+    "qty": 50,
+    "unit": "g",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "salvia fresca",
+    "qty": 5,
+    "qty_max": 6,
+    "unit": "foglia",
+    "group": "condimento",
+    "note": "affettata sottile",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "burro non salato",
+    "qty": 100,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "note": "il procedimento della fonte ne nomina 50 g: vale l'elenco",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "parmigiano reggiano grattugiato",
+    "qty": 50,
+    "unit": "g",
+    "group": "condimento",
+    "note": "più altro per servire",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "limone",
+    "qty": null,
+    "unit": "qb",
+    "group": "guarnizione",
+    "note": "una spruzzata di succo",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "peperoncino in fiocchi",
+    "qty": null,
+    "unit": "qb",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sale e pepe",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 2,
+  "steps": [
+   {
+    "text": "Accendi il forno a 230 °C. Togli picciolo e parte bombata della zucca, pela il collo e taglialo a triangolini spessi mezzo centimetro.",
+    "minutes": 12,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "Stendi la zucca su una teglia con carta forno, condiscila con olio, sale e pepe e arrostiscila 10 minuti; in un'altra teglietta tosta i pinoli in forno 5-6 minuti.",
+    "minutes": 10,
+    "timer_min": 10,
+    "technique": "roast"
+   },
+   {
+    "text": "Porta a bollore abbondante acqua salata e cuoci le campanelle al dente; tieni da parte una tazza di acqua di cottura e scola.",
+    "minutes": 20,
+    "timer_min": 11,
+    "technique": "boil"
+   },
+   {
+    "text": "Rimetti la pentola vuota a fuoco medio, sciogli il burro con la salvia e friggila circa 90 secondi, finché il burro è nocciola.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "fry"
+   },
+   {
+    "text": "Versa l'acqua tenuta da parte e la pasta, abbassa al minimo e mescola scuotendo la pentola per circa un minuto, finché la salsa è setosa.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "emulsify"
+   },
+   {
+    "text": "Fuori dal fuoco unisci metà dei pinoli, tutta la zucca e il parmigiano e mescola delicatamente finché il formaggio si scioglie.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "mix"
+   },
+   {
+    "text": "Impiatta e completa con limone, altro parmigiano, peperoncino, i pinoli rimasti e un filo d'olio.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "prep_min": 15,
+  "cook_min": 20,
+  "total_min": 35,
+  "source_total_min": 30,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://brianlagerstrom.com/recipes/brown-butter-pasta"
+ }
+}

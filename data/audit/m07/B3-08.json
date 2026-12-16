@@ -1,0 +1,323 @@
+{
+ "candidate_id": "B3-08",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://chefjeanpierre.com/?p=25802",
+ "source_servings": 6,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 6: 1 lb di pasta → 454 g, 2 oz di burro e di farina → 57 g, vino 2 cup → 480 ml e panna 1/2 cup → 120 ml (1 cup = 240 ml, misura legale USA per l'etichettatura), brodi 12 fl oz → 355 ml; gruviera e parmigiano con la tabella King Arthur (C1)",
+  "tempi": "caramellatura 30 min + sugo 20 min + finitura: totale realistico 73 (l'app 45)",
+  "passaggi": "metodo della fonte: roux, vino, balsamico, brodi 20 min, porri all'amido fritti a 140 °C, pasta all'80% finita nella salsa",
+  "sicurezza": "frittura",
+  "allergeni": "glutine, latte, solfiti, sedano (brodo)"
+ },
+ "findings": [
+  "Conversione documentata (C1): gruviera grattugiato 1 cup = 113 g (King Arthur, Cheese grated: cheddar, jack, mozzarella, Swiss).",
+  "Conversione documentata (C1): parmigiano grattugiato 1/2 cup = 50 g (King Arthur, Parmesan cheese grated).",
+  "Proposta inutilizzabile (6 cipolle, 180 ml di vino): ingredienti riscritti dalla fonte per 6 (2 cipolle grandi, 4 scalogni, 480 ml di vino).",
+  "Aggiunti olio, timo, aglio, farina per il roux, porto facoltativo, amido per i porri; brodo diviso tra pollo e manzo.",
+  "Totale 45 → 73 min; complessità 3 → 4 (roux, caramellatura lunga e frittura)."
+ ],
+ "decision": "publish",
+ "patch": {
+  "description_it": "La zuppa di cipolle francese diventa un condimento: cipolle caramellate a lungo, scalogni, roux, vino e brodo, poi panna, gruviera e parmigiano, con porro fritto croccante sopra. Lunga, ma in buona parte in attesa.",
+  "complexity_rating": 4,
+  "complexity_why": "Cipolle caramellate a lungo, salsa legata con roux e formaggi e porri fritti a temperatura controllata.",
+  "food_safety": [
+   "Olio per friggere: non lasciarlo incustodito e asciuga bene i porri prima di friggerli"
+  ],
+  "equipment": [
+   "pentola larga",
+   "pentola",
+   "pentolino per friggere",
+   "schiumarola",
+   "carta assorbente"
+  ],
+  "ingredients": [
+   {
+    "name": "mezze maniche",
+    "qty": 454,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "note": "la fonte usa casarecce o altra pasta corta",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "cipolle",
+    "qty": 2,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": true,
+    "note": "grandi",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "scalogno",
+    "qty": 4,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "burro",
+    "qty": 57,
+    "unit": "g",
+    "group": "condimento",
+    "note": "non salato",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio d'oliva",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "timo fresco",
+    "qty": 2,
+    "unit": "cucchiaino",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "aglio tritato",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "farina 00",
+    "qty": 57,
+    "unit": "g",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "vino bianco secco",
+    "qty": 480,
+    "unit": "ml",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "aceto balsamico",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "porto o sherry",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "optional": true,
+    "essential": false,
+    "pantry": false
+   },
+   {
+    "name": "brodo di pollo",
+    "qty": 355,
+    "unit": "ml",
+    "group": "condimento",
+    "note": "12 fl oz",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "brodo di manzo",
+    "qty": 355,
+    "unit": "ml",
+    "group": "condimento",
+    "note": "12 fl oz; o tutto brodo di pollo",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "panna fresca",
+    "qty": 120,
+    "unit": "ml",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "gruviera (Gruyère)",
+    "qty": 113,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "note": "grattugiato, 1 cup",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "Parmigiano Reggiano grattugiato",
+    "qty": 50,
+    "unit": "g",
+    "group": "condimento",
+    "note": "1/2 cup, più altro per servire",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "porri",
+    "qty": 2,
+    "unit": "pz",
+    "group": "guarnizione",
+    "note": "parte bianca e verde chiaro",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "amido di mais",
+    "qty": 1,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "olio di semi per friggere",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "scale": "asNeeded",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "prezzemolo",
+    "qty": null,
+    "unit": "qb",
+    "group": "guarnizione",
+    "optional": true,
+    "essential": false,
+    "pantry": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pepe nero",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 6,
+  "steps": [
+   {
+    "text": "Taglia le cipolle a fettine medie nel senso della lunghezza; affetta gli scalogni.",
+    "minutes": 8,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "In una pentola larga sciogli il burro con l'olio d'oliva, aggiungi le cipolle e un pizzico di sale e falle caramellare a fuoco medio-basso, mescolando ogni tanto, finché sono ben dorate.",
+    "minutes": 30,
+    "timer_min": 30,
+    "technique": "saute"
+   },
+   {
+    "text": "Aggiungi gli scalogni, il timo e l'aglio e mescola per qualche minuto.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Spolvera con la farina e mescola per formare un roux.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "mix"
+   },
+   {
+    "text": "Versa il vino e lascia ridurre per qualche minuto, poi aggiungi l'aceto balsamico e, se lo usi, il porto o lo sherry.",
+    "minutes": 4,
+    "timer_min": null,
+    "technique": "simmer"
+   },
+   {
+    "text": "Unisci i due brodi, mescola e lascia sobbollire dolcemente 20 minuti; regola di sale e pepe.",
+    "minutes": 20,
+    "timer_min": 20,
+    "technique": "simmer"
+   },
+   {
+    "text": "Intanto pulisci i porri, tagliali a julienne finissima, sciacquali se c'è terra e asciugali bene; passali nell'amido di mais.",
+    "minutes": 8,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "Scalda l'olio di semi a circa 140 °C e friggi i porri a piccole porzioni finché sono appena dorati; scolali su carta e salali subito.",
+    "minutes": 8,
+    "timer_min": null,
+    "technique": "fry"
+   },
+   {
+    "text": "Nel frattempo porta a bollore l'acqua, salala e cuoci le mezze maniche per circa l'80% del tempo indicato.",
+    "minutes": 8,
+    "timer_min": 8,
+    "technique": "boil"
+   },
+   {
+    "text": "Scola la pasta nella salsa di cipolle e incorpora panna, gruviera e gran parte del parmigiano finché si sciolgono in una crema; se è troppo liquida cuoci ancora un po', se è troppo densa allunga con poca acqua di cottura.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "emulsify"
+   },
+   {
+    "text": "Servi con il parmigiano rimasto, i porri croccanti sopra, prezzemolo tritato se ti piace e pepe.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "prep_min": 10,
+  "cook_min": 63,
+  "total_min": 73,
+  "active_min": 40,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://chefjeanpierre.com/?p=25802"
+ }
+}

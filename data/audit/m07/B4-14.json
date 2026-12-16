@@ -1,0 +1,284 @@
+{
+  "candidate_id": "B4-14",
+  "status": "verified",
+  "reviewed_at": "2026-12-16",
+  "source_read": "jsonld",
+  "source_url": "https://veganricha.com/vegan-lemon-asparagus-pasta",
+  "source_servings": 4,
+  "checks": {
+    "quantità": "trascritte dalla fonte per 4 (8 oz = 226,8 g di pasta, 1 lb = 453,6 g di asparagi, 7 oz = 198,5 g di tofu); 1 cup di bevanda = 240 ml; ⅓ cup di cipolla ≈ 5 cucchiai",
+    "tempi": "fonte 10/30/40; pasta cotta prima, poi salsa: totale realistico 35",
+    "passaggi": "metodo della fonte: asparagi stufati coperti, salsa frullata cotta in padella, riposo coperto di 2 minuti",
+    "sicurezza": "nessun rischio particolare",
+    "allergeni": "glutine, soia, senape"
+  },
+  "findings": [
+    "La scheda era ricostruita: dosi sostituite con quelle della fonte per 4.",
+    "Aggiunti cipolla, funghi (facoltativi), farina, erbe secche, fettine di limone e sale della fonte; senape in polvere ¼ cucchiaino (non 1 cucchiaino in crema).",
+    "Olio 2 cucchiaini (non 4 cucchiai); nessun olio nella crema frullata.",
+    "Metodo della fonte: la crema si porta a bollore in padella e la pasta riposa coperta fuori dal fuoco; fusilli al posto delle fettuccine come consentito dalla fonte."
+  ],
+  "decision": "publish",
+  "patch": {
+    "complexity_rating": 2,
+    "complexity_why": "Verdure in padella e salsa frullata, senza fasi delicate.",
+    "mistakes": [
+      "Asparagi cotti troppo: perdono colore e croccantezza, bastano 3 minuti coperti",
+      "Crema troppo densa: allungala con un goccio di bevanda vegetale"
+    ],
+    "description_it": "Asparagi stufati in padella e una salsa di tofu frullato con limone, senape, erbe e lievito alimentare: cremosa e fresca, senza anacardi né panna.",
+    "ingredients": [
+      {
+        "name": "fusilli",
+        "qty": 226.8,
+        "unit": "g",
+        "group": "pasta",
+        "essential": true,
+        "note": "la fonte usa fettuccine o altra pasta",
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "asparagi",
+        "qty": 453.6,
+        "unit": "g",
+        "group": "condimento",
+        "essential": true,
+        "note": "senza la parte dura, a pezzi di 5 cm",
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "olio d'oliva",
+        "qty": 2,
+        "unit": "cucchiaino",
+        "group": "dispensa",
+        "pantry": true,
+        "note": "metà per gli asparagi, metà per la salsa",
+        "essential": false,
+        "optional": false
+      },
+      {
+        "name": "aglio",
+        "qty": 4,
+        "qty_max": 5,
+        "unit": "spicchio",
+        "group": "dispensa",
+        "pantry": true,
+        "note": "tritato: 1 per gli asparagi, il resto per la salsa",
+        "essential": false,
+        "optional": false
+      },
+      {
+        "name": "cipolla tritata",
+        "qty": 5,
+        "unit": "cucchiaio",
+        "group": "condimento",
+        "pantry": true,
+        "essential": false,
+        "optional": false
+      },
+      {
+        "name": "funghi affettati",
+        "qty": 56.7,
+        "unit": "g",
+        "group": "condimento",
+        "optional": true,
+        "essential": false,
+        "pantry": false
+      },
+      {
+        "name": "tofu compatto (o setoso)",
+        "qty": 198.5,
+        "unit": "g",
+        "group": "condimento",
+        "essential": true,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "bevanda vegetale non zuccherata (soia o mandorla)",
+        "qty": 240,
+        "unit": "ml",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "succo di limone",
+        "qty": 2,
+        "unit": "cucchiaio",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "limone non trattato (scorza)",
+        "qty": 1,
+        "unit": "pz",
+        "group": "condimento",
+        "note": "metà della scorza nella salsa frullata, metà alla fine",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "fettine sottili di limone",
+        "qty": 3,
+        "qty_max": 4,
+        "unit": "fetta",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "cipolla in polvere",
+        "qty": 0.25,
+        "unit": "cucchiaino",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "senape in polvere",
+        "qty": 0.25,
+        "unit": "cucchiaino",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "lievito alimentare in scaglie",
+        "qty": 1,
+        "qty_max": 2,
+        "unit": "cucchiaio",
+        "group": "condimento",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "sale",
+        "qty": 0.5,
+        "unit": "cucchiaino",
+        "group": "dispensa",
+        "pantry": true,
+        "note": "più un pizzico per gli asparagi",
+        "essential": false,
+        "optional": false
+      },
+      {
+        "name": "farina",
+        "qty": 1,
+        "unit": "cucchiaino",
+        "group": "dispensa",
+        "pantry": true,
+        "note": "o amido / farina di riso per la versione senza glutine",
+        "essential": false,
+        "optional": false
+      },
+      {
+        "name": "erbe italiane secche (basilico, prezzemolo, rosmarino)",
+        "qty": 2,
+        "unit": "cucchiaino",
+        "group": "dispensa",
+        "essential": false,
+        "optional": false,
+        "pantry": false
+      },
+      {
+        "name": "pepe nero",
+        "qty": null,
+        "unit": "qb",
+        "group": "dispensa",
+        "pantry": true,
+        "essential": false,
+        "optional": false
+      },
+      {
+        "name": "peperoncino in fiocchi",
+        "qty": null,
+        "unit": "qb",
+        "group": "guarnizione",
+        "optional": true,
+        "essential": false,
+        "pantry": false
+      },
+      {
+        "name": "basilico fresco",
+        "qty": null,
+        "unit": "qb",
+        "group": "guarnizione",
+        "optional": true,
+        "essential": false,
+        "pantry": false
+      },
+      {
+        "name": "formaggio vegetale grattugiato",
+        "qty": null,
+        "unit": "qb",
+        "group": "guarnizione",
+        "optional": true,
+        "essential": false,
+        "pantry": false
+      }
+    ],
+    "servings": 4,
+    "steps": [
+      {
+        "text": "Porta a bollore abbondante acqua salata e cuoci i fusilli secondo la confezione; scolali, passali sotto l'acqua fredda e tienili da parte. Intanto taglia gli asparagi e trita aglio e cipolla.",
+        "minutes": 20,
+        "timer_min": 11,
+        "technique": "boil"
+      },
+      {
+        "text": "In padella a fuoco medio scalda metà dell'olio con un quarto dell'aglio tritato per mezzo minuto; aggiungi gli asparagi con un pizzico di sale e pepe, copri e cuoci 3 minuti, finché sono verde brillante. Trasferiscili in una ciotola.",
+        "minutes": 4,
+        "timer_min": 3,
+        "technique": "saute"
+      },
+      {
+        "text": "Nella stessa padella scalda l'olio rimasto, aggiungi il resto dell'aglio per qualche secondo, poi cipolla e funghi e cuoci 2 minuti.",
+        "minutes": 2,
+        "timer_min": null,
+        "technique": "saute"
+      },
+      {
+        "text": "Intanto frulla fino a una crema liscia tofu, bevanda vegetale, succo di limone, metà della scorza, cipolla in polvere, senape, lievito alimentare, sale e farina.",
+        "minutes": 2,
+        "timer_min": null,
+        "technique": "blend"
+      },
+      {
+        "text": "Versa la crema in padella, aggiungi le erbe secche e porta a leggero bollore; unisci la scorza rimasta e le fettine di limone, assaggia e regola di sale e pepe.",
+        "minutes": 3,
+        "timer_min": null,
+        "technique": "simmer"
+      },
+      {
+        "text": "Unisci la pasta e due terzi degli asparagi, mescola, copri, togli dal fuoco e lascia insaporire 2 minuti.",
+        "minutes": 2,
+        "timer_min": 2,
+        "technique": "rest"
+      },
+      {
+        "text": "Servi con gli asparagi rimasti, peperoncino, pepe nero, basilico fresco e, se vuoi, formaggio vegetale.",
+        "minutes": 1,
+        "timer_min": null,
+        "technique": "plate"
+      }
+    ],
+    "prep_min": 10,
+    "cook_min": 25,
+    "total_min": 35,
+    "source_total_min": 40,
+    "source_verification": "fetched",
+    "source_verified_at": "2026-12-16",
+    "source_url": "https://veganricha.com/vegan-lemon-asparagus-pasta"
+  }
+}

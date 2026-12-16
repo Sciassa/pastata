@@ -20,6 +20,8 @@ import {
   type Role,
   type SessionUser,
   type SettingKey,
+  type Proposal,
+  type CatalogDecision,
 } from './types';
 
 // La CSP vieta eval: Zod non prova nemmeno a compilare i validatori con new Function.
@@ -43,7 +45,7 @@ export interface DemoPersona {
 /** Persone di prova. Indirizzi nel dominio riservato .invalid: non sono e non possono essere email reali. */
 export const DEMO_PERSONAS: readonly DemoPersona[] = [
   { id: 'seppia', name: 'Seppia', role: 'owner', blurb: 'Proprietario: ricette, diario, accessi, backup.' },
-  { id: 'pietro', name: 'Pietro', role: 'collaborator', blurb: 'Collaboratore: modifica le ricette e scrive nel diario.' },
+  { id: 'pietro', name: 'Pietro', role: 'collaborator', blurb: 'Collaboratore: scrive e corregge il diario, propone ricette.' },
   { id: 'ospite', name: 'Ospite', role: 'member', blurb: 'Invitato: legge e scrive nel diario, niente pannello.' },
 ];
 const personaUser = (p: DemoPersona): SessionUser => ({ id: `demo-${p.id}`, email: `${p.id}@demo.invalid`, name: p.name });
@@ -57,6 +59,9 @@ interface DemoState {
   settings: Partial<Record<SettingKey, unknown>>;
   collections: Array<{ userId: string; recipeId: string; kind: CollectionKind }>;
   diary: DiaryEntry[];
+  /** M07: assenti negli stati salvati prima di questa versione (si leggono come vuoti). */
+  proposals?: Proposal[];
+  decisions?: CatalogDecision[];
 }
 
 const now = () => new Date().toISOString();
@@ -164,7 +169,7 @@ const ExportSchema = z.object({
   }),
   photos: z.array(z.object({ path: z.string().regex(PHOTO_PATH), dataUrl: z.string() })).max(5000),
 });
-const SETTING_KEYS: readonly SettingKey[] = ['dedication', 'categories', 'featured', 'profile', 'story'];
+const SETTING_KEYS: readonly SettingKey[] = ['dedication', 'categories', 'featured', 'profile', 'story', 'catalog_limits'];
 
 export interface DemoControls {
   readonly personas: readonly DemoPersona[];
@@ -348,7 +353,7 @@ export function createDemoBackend(): Backend & { demo: DemoControls } {
     },
     async upsertRecipe(row) {
       const a = await access();
-      need(a.editor && (row.status !== 'deleted' || a.owner));
+      need(a.owner); // M07: catalogo solo dell'owner (come le RLS)
       await commit((s) => {
         s.recipes = s.recipes.filter((r) => r.id !== row.id).concat({ ...row, updated_at: now() });
       });
@@ -519,6 +524,50 @@ export function createDemoBackend(): Backend & { demo: DemoControls } {
       need((await access()).owner);
       await commit((s) => {
         s.invites = s.invites.filter((i) => i.email !== email);
+      });
+    },
+    async listProposals() {
+      const a = await access();
+      need(a.member);
+      return structuredClone((a.s.proposals ?? []).filter((p) => a.owner || p.createdBy === a.uid));
+    },
+    async submitProposal(p) {
+      const a = await access();
+      need(a.member);
+      const title = p.title.trim().slice(0, 120);
+      if (title.length < 3) throw new BackendError('Scrivi almeno un titolo.', 'invalid');
+      if (p.sourceUrl && !/^https:\/\/\S+$/.test(p.sourceUrl)) throw new BackendError('Il link deve iniziare con https://', 'invalid');
+      await commit((s) => {
+        s.proposals = [
+          { id: crypto.randomUUID(), createdAt: now(), createdBy: a.uid, title, sourceUrl: p.sourceUrl || null, note: p.note?.slice(0, 1000) || null, status: 'pending', ownerNote: null },
+          ...(s.proposals ?? []),
+        ];
+      });
+    },
+    async reviewProposal(id, status, ownerNote) {
+      need((await access()).owner);
+      await commit((s) => {
+        const p = (s.proposals ?? []).find((x) => x.id === id);
+        if (p) Object.assign(p, { status, ownerNote: ownerNote?.slice(0, 1000) || null });
+      });
+    },
+    async deleteProposal(id) {
+      const a = await access();
+      const p = (a.s.proposals ?? []).find((x) => x.id === id);
+      need(Boolean(p) && a.member && (a.owner || (p!.createdBy === a.uid && p!.status === 'pending')));
+      await commit((s) => {
+        s.proposals = (s.proposals ?? []).filter((x) => x.id !== id);
+      });
+    },
+    async listCatalogDecisions() {
+      return structuredClone((await load()).decisions ?? []);
+    },
+    async decideCandidate(candidateId, hash, decision, note) {
+      need((await access()).owner);
+      await commit((s) => {
+        s.decisions = (s.decisions ?? [])
+          .filter((d) => !(d.candidateId === candidateId && d.hash === hash))
+          .concat({ candidateId, hash, decision, decidedAt: now(), note: note?.slice(0, 500) || null });
       });
     },
   };

@@ -1,0 +1,148 @@
+{
+ "candidate_id": "B5-26",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "page",
+ "source_url": "https://quechoisir.org/conseils-recette-de-cuisine-tagliatelle-et-poireaux-a-la-creme-n113394",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "trascritte dalla pagina per 4 (400 g di tagliatelle fresche, 2 porri, 15 cl = 150 ml di crème fraîche, 4 cucchiai di parmigiano)",
+  "tempi": "fonte 15/20; porri 5 + 10, pasta 3: 30",
+  "passaggi": "metodo della fonte: porri nell'olio 5 minuti senza colore, poi stufati con mezzo bicchiere d'acqua 10 minuti, crème fraîche ed erba cipollina, parmigiano sopra",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine, uova, latte"
+ },
+ "findings": [
+  "Burro e panna non presenti: olio d'oliva 1 cucchiaio e crème fraîche densa 150 ml come nella fonte.",
+  "Aggiunto il parmigiano (4 cucchiai) della fonte; dosi per 4 al posto delle stime per 2.",
+  "L'erba cipollina va nella salsa con la crème fraîche."
+ ],
+ "decision": "publish",
+ "patch": {
+  "description_it": "Porri stufati dolcemente nell'olio fino a diventare morbidissimi, legati con crème fraîche ed erba cipollina e mescolati a tagliatelle fresche, con parmigiano sopra. Un classico di casa francese con pochi ingredienti.",
+  "mistakes": [
+   "Non lavare bene i porri: la terra tra gli strati finisce nel piatto",
+   "Rosolare i porri a fuoco vivo: si colorano e diventano amarognoli invece di fondere"
+  ],
+  "ingredients": [
+   {
+    "name": "tagliatelle fresche all'uovo",
+    "qty": 400,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "porri",
+    "qty": 2,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "erba cipollina tagliuzzata",
+    "qty": 1.5,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "note": "da mezzo mazzetto",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio d'oliva",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "acqua",
+    "qty": 0.5,
+    "unit": "bicchiere",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "crème fraîche densa",
+    "qty": 150,
+    "unit": "ml",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "parmigiano grattugiato",
+    "qty": 4,
+    "unit": "cucchiaio",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sale e pepe",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Elimina l'estremità verde dei porri, lavali sotto l'acqua corrente aprendo le foglie e tagliali a rondelle sottili. Sciacqua e taglia l'erba cipollina.",
+    "minutes": 8,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "Scalda l'olio in un wok o in una padella alta, aggiungi i porri, sala e pepa e cuoci 5 minuti a fuoco dolce mescolando, senza farli colorire.",
+    "minutes": 5,
+    "timer_min": 5,
+    "technique": "saute"
+   },
+   {
+    "text": "Aggiungi l'acqua e lascia stufare a fuoco dolce 10 minuti. Intanto porta a bollore l'acqua salata per la pasta.",
+    "minutes": 10,
+    "timer_min": 10,
+    "technique": "simmer"
+   },
+   {
+    "text": "Unisci la crème fraîche e l'erba cipollina, mescola, copri e tieni in caldo.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "mix"
+   },
+   {
+    "text": "Cuoci le tagliatelle 3 minuti in acqua bollente salata e scolale.",
+    "minutes": 3,
+    "timer_min": 3,
+    "technique": "boil"
+   },
+   {
+    "text": "Versa la pasta nel wok, mescola delicatamente e servi con il parmigiano sopra.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "prep_min": 10,
+  "cook_min": 20,
+  "total_min": 30,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://quechoisir.org/conseils-recette-de-cuisine-tagliatelle-et-poireaux-a-la-creme-n113394"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "candidate_id": "M5-EXT-047",
+ "status": "needs_review",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://vickypham.com/blog/bun-cha-hanoi/",
+ "source_servings": 4,
+ "checks": {},
+ "findings": [
+  "Fonte riletta (JSON-LD, Vicky Pham, 4 persone): 1½ lb di maiale, 14 oz di vermicelli, ¼ cup di citronella, 2 cup di papaya verde a fettine, salsa con ¾ cup di zucchero, ¾ cup di salsa di pesce e 2 cup di soda al cocco.",
+  "La scheda dell'app (polpettine, carote, cetriolo) andrebbe riscritta per intero; il passaggio della salamoia ('mix with water sugar and vinegar') non dice quale acqua."
+ ],
+ "decision": "reserve",
+ "reason": "Riserva: la fonte (bún chả Hanoi, 4 persone) è diversa dalla scheda (papaya verde in salamoia, soda al cocco, riso tostato in polvere) e misura la papaya verde a cup: nessuna voce adatta nelle tabelle C1 (King Arthur no, USDA solo papaya matura).",
+ "patch": {
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://vickypham.com/blog/bun-cha-hanoi/"
+ }
+}

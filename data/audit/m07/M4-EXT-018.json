@@ -1,0 +1,159 @@
+{
+ "candidate_id": "M4-EXT-018",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "page",
+ "source_url": "https://livesicilia.it/ricetta-del-giorno-spaghetti-alle-vongole/",
+ "source_servings": 2,
+ "checks": {
+  "quantità": "dalla fonte per 2: 200 g spaghetti, 700 g vongole veraci, 1 spicchio, mezzo bicchiere di vino; limone, prezzemolo, pepe e olio q.b.",
+  "tempi": "la fonte non li dichiara; apertura, sgusciatura e filtratura prima del sugo, pasta finita in padella: 35",
+  "passaggi": "metodo della fonte: vongole aperte a secco, sgusciate, liquido filtrato, pasta finita nel condimento",
+  "sicurezza": "molluschi: scartare quelli aperti prima e chiusi dopo la cottura",
+  "allergeni": "glutine, molluschi, solfiti (vino)"
+ },
+ "findings": [
+  "Pagina senza JSON-LD: ingredienti trascritti (2 persone).",
+  "Vongole 600 → 700 g e vino mezzo bicchiere come nella fonte.",
+  "Peperoncino non nella fonte: sostituito dal pepe nero della fonte; limone solo scorza q.b.",
+  "Metodo riallineato: vongole sgusciate e liquido filtrato prima del sugo.",
+  "Totale 32 → 35 min."
+ ],
+ "decision": "publish",
+ "patch": {
+  "food_safety": [
+   "Vongole: scarta quelle rotte o aperte prima della cottura e quelle rimaste chiuse dopo."
+  ],
+  "ingredients": [
+   {
+    "name": "spaghetti",
+    "qty": 200,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "vongole veraci",
+    "qty": 700,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "note": "già spurgate",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "vino bianco secco",
+    "qty": 0.5,
+    "unit": "bicchiere",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "limone non trattato",
+    "qty": null,
+    "unit": "qb",
+    "group": "guarnizione",
+    "note": "solo la scorza",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "prezzemolo",
+    "qty": null,
+    "unit": "qb",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "aglio",
+    "qty": 1,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "olio d'oliva",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pepe nero",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "per l'acqua di cottura",
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 2,
+  "steps": [
+   {
+    "text": "Metti a bollire l'acqua salata per la pasta. Lava le vongole scartando quelle rotte o aperte che non si chiudono al tocco; trita il prezzemolo.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "Metti le vongole in una casseruola larga, copri e cuoci a fiamma media finché si aprono; scarta quelle rimaste chiuse.",
+    "minutes": 5,
+    "timer_min": null,
+    "technique": "simmer"
+   },
+   {
+    "text": "Togli dal fuoco e sguscia le vongole, tenendo con il guscio alcune delle più grandi per decorare; filtra il liquido con un colino foderato da un tovagliolo di cotone.",
+    "minutes": 6,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "In una padella capiente soffriggi l'aglio nell'olio, poi aggiungi il liquido filtrato, un pezzetto di scorza di limone e il vino; quando l'alcol è evaporato unisci le vongole e parte del prezzemolo e togli dal fuoco. Intanto cuoci gli spaghetti.",
+    "minutes": 4,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Tre minuti prima della fine trasferisci gli spaghetti nel condimento e finisci la cottura, aggiungendo acqua di cottura se serve.",
+    "minutes": 3,
+    "timer_min": 3,
+    "technique": "toss"
+   },
+   {
+    "text": "Servi decorando con le vongole col guscio, il prezzemolo restante, il pepe nero e la scorza di limone grattugiata.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "prep_min": 10,
+  "cook_min": 25,
+  "total_min": 35,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://livesicilia.it/ricetta-del-giorno-spaghetti-alle-vongole/"
+ }
+}

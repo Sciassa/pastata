@@ -1,0 +1,162 @@
+{
+ "candidate_id": "M5-EXT-074",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://blog.giallozafferano.it/lericettedisimo/pasta-con-funghi-champignon-e-pomodorini/",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 4 (350 g di fettuccine, 300 g di champignon, 300 g di pomodorini, 50 g di vino, 4 cucchiai d'olio)",
+  "tempi": "fonte 5/10 non coerente con 10 min di funghi + 10 min di pomodorini: realistico 30",
+  "passaggi": "aglio, funghi 10 min, vino, pomodorini 10 min, origano e basilico a fine cottura",
+  "sicurezza": "champignon coltivati cotti",
+  "allergeni": "glutine, uova, solfiti"
+ },
+ "findings": [
+  "Dosi per 2 sostituite con quelle della fonte per 4.",
+  "Tempi della fonte (5+10) incoerenti col suo procedimento: totale 30 min.",
+  "Basilico: un mazzetto, parte a fine cottura e parte tritato a finire; origano q.b.",
+  "Tolta l'avvertenza sulle uova non pertinente (pasta all'uovo cotta)."
+ ],
+ "decision": "publish",
+ "patch": {
+  "food_safety": [
+   "Usa funghi coltivati di provenienza sicura e cuocili bene."
+  ],
+  "ingredients": [
+   {
+    "name": "fettuccine all'uovo",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 350,
+    "unit": "g",
+    "note": "o altro formato"
+   },
+   {
+    "name": "funghi champignon",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 300,
+    "unit": "g",
+    "note": "già puliti"
+   },
+   {
+    "name": "pomodorini",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "name": "aglio",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": 1,
+    "unit": "spicchio"
+   },
+   {
+    "name": "vino bianco secco",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 50,
+    "unit": "g",
+    "note": "50 g, come nella fonte"
+   },
+   {
+    "name": "basilico",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 1,
+    "unit": "ciuffo",
+    "note": "un mazzetto"
+   },
+   {
+    "name": "origano secco",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": 4,
+    "unit": "cucchiaio"
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pepe",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Metti a bollire l'acqua salata; trita l'aglio, affetta i funghi e taglia i pomodorini.",
+    "minutes": 6,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "In una padella antiaderente rosola l'aglio nell'olio, unisci i funghi e cuocili a fuoco medio una decina di minuti, finché hanno rilasciato la loro acqua.",
+    "minutes": 10,
+    "timer_min": 10,
+    "technique": "saute"
+   },
+   {
+    "text": "Sfuma con il vino e, quando è evaporato, unisci i pomodorini e lascia insaporire una decina di minuti; intanto lessa le fettuccine al dente.",
+    "minutes": 10,
+    "timer_min": 10,
+    "technique": "simmer"
+   },
+   {
+    "text": "A fine cottura regola di sale e pepe e aggiungi l'origano e qualche foglia di basilico.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "simmer"
+   },
+   {
+    "text": "Scola le fettuccine, condiscile con il sugo e servile con altro basilico tritato.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "prep_min": 6,
+  "cook_min": 24,
+  "total_min": 30,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://blog.giallozafferano.it/lericettedisimo/pasta-con-funghi-champignon-e-pomodorini/"
+ }
+}

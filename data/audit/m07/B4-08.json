@@ -1,0 +1,227 @@
+{
+ "candidate_id": "B4-08",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://thewoksoflife.com/spicy-crispy-pork-noodles",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 4 (8 oz = 226,8 g di spaghetti e di maiale); olio ¼ cup = 60 ml",
+  "tempi": "fonte 10/35/45 sovrastimata: acqua 10 + pasta 9 + wok in parallelo e salto finale; totale realistico 30",
+  "passaggi": "metodo della fonte: olio aromatizzato, maiale appena cotto, condimenti, salto a fuoco alto",
+  "sicurezza": "maiale cotto a fondo",
+  "allergeni": "glutine, soia, arachidi, sesamo"
+ },
+ "findings": [
+  "Dosi per 2 stimate sostituite con quelle della fonte per 4 (maiale 226,8 g, soia 1 cucchiaio, zucchero ½ cucchiaino, salsa Lao Gan Ma 2 cucchiai).",
+  "Aggiunti peperoncini, zenzero, aglio e pepe di Sichuan della fonte; l'olio di peperoncino croccante è la salsa di fagioli neri Lao Gan Ma.",
+  "Arachidi: ⅓ cup ≈ 5 cucchiai (volume), facoltative.",
+  "Metodo della fonte: il maiale cuoce sgranato negli aromi, non a crosta; tempo 45 → 30 (realistico)."
+ ],
+ "decision": "publish",
+ "patch": {
+  "complexity_rating": 3,
+  "complexity_why": "Salto in wok a fuoco alto con aromi e carne da sincronizzare con la pasta.",
+  "description_it": "Spaghetti saltati in wok con maiale macinato cotto in un olio aromatizzato a peperoncino, zenzero e aglio, salsa di fagioli neri al peperoncino, arachidi, cipollotto e verdura a foglia.",
+  "ingredients": [
+   {
+    "name": "spaghetti",
+    "qty": 226.8,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio di semi",
+    "qty": 60,
+    "unit": "ml",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "peperoncini rossi freschi o secchi",
+    "qty": 1,
+    "qty_max": 3,
+    "unit": "pz",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "zenzero fresco",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "note": "tritato finissimo",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "pepe di Sichuan macinato",
+    "qty": 0.5,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "optional": true,
+    "essential": false,
+    "pantry": false
+   },
+   {
+    "name": "aglio",
+    "qty": 5,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "tritato",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "carne macinata di maiale",
+    "qty": 226.8,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "vino Shaoxing",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "note": "o sherry secco",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "zucchero",
+    "qty": 0.5,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pepe bianco",
+    "qty": 0.5,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "salsa di soia",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "note": "più a piacere",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio di sesamo tostato",
+    "qty": 0.5,
+    "unit": "cucchiaino",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "salsa di fagioli neri al peperoncino (tipo Lao Gan Ma)",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": true,
+    "note": "cucchiai colmi; nei negozi asiatici",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "arachidi tostate tritate",
+    "qty": 5,
+    "unit": "cucchiaio",
+    "group": "guarnizione",
+    "optional": true,
+    "essential": false,
+    "pantry": false
+   },
+   {
+    "name": "cipollotto",
+    "qty": 1,
+    "unit": "pz",
+    "group": "guarnizione",
+    "note": "tritato",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "verdura a foglia (pak choi o spinaci)",
+    "qty": 1,
+    "qty_max": 2,
+    "unit": "manciata",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Porta a bollore abbondante acqua e cuoci gli spaghetti secondo la confezione; scolali. Intanto trita zenzero, aglio e cipollotto e lava la verdura.",
+    "minutes": 20,
+    "timer_min": 9,
+    "technique": "boil"
+   },
+   {
+    "text": "Versa l'olio nel wok a fuoco medio con i peperoncini e lascialo insaporire un minuto; aggiungi lo zenzero e il pepe di Sichuan e friggi un altro minuto.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "fry"
+   },
+   {
+    "text": "Aggiungi l'aglio per 30 secondi, poi il macinato: cuocilo mescolando e sgranandolo finché è appena cotto.",
+    "minutes": 4,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Unisci vino Shaoxing, zucchero, pepe bianco, salsa di soia e olio di sesamo, poi la salsa di fagioli neri al peperoncino; mescola e cuoci un minuto.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "simmer"
+   },
+   {
+    "text": "Alza la fiamma al massimo e aggiungi spaghetti, arachidi, cipollotto e verdura; salta velocemente qualche minuto, muovendo di continuo perché la pasta non attacchi, finché la verdura è appassita.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "Servi subito.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "prep_min": 10,
+  "cook_min": 20,
+  "total_min": 30,
+  "source_total_min": 45,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://thewoksoflife.com/spicy-crispy-pork-noodles"
+ }
+}

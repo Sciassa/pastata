@@ -1,0 +1,155 @@
+{
+ "candidate_id": "M4-EXT-033",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "page",
+ "source_url": "https://www.lacucinaitaliana.it/storie/piatti-tipici/spaghetti-al-pomodoro-con-il-burro/",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 4 (350 g di spaghetti, 400 ml d'acqua, 5 g di sale, 40 g di burro, 40 g di cipolla, 70 g di concentrato, 100 g di Parmigiano)",
+  "tempi": "fonte senza tempi totali: pasta 12 min, soffritto 5, sugo 5; con l'acqua da portare a bollore totale 25",
+  "passaggi": "sugo frullato e versato sulla pasta impiattata, come nella fonte",
+  "allergeni": "glutine, latte"
+ },
+ "findings": [
+  "Fonte letta come pagina (La Cucina Italiana): spaghetti al pomodoro con il burro degli chef Alessandro Negrini e Fabio Pisani, presentati a Identità Golose 2019; 4 persone.",
+  "Le dosi dell'app per 2 (190 g di spaghetti, 35 g di concentrato, 200 ml d'acqua) non erano della fonte: sostituite con quelle della fonte.",
+  "La fonte frulla il sugo e lo versa sulle porzioni; l'app mescolava pasta e sugo in padella."
+ ],
+ "decision": "publish",
+ "reason": "Promossa M08: fonte letta (La Cucina Italiana, ricetta degli chef Negrini e Pisani, 4 persone), dosi e metodo trascritti.",
+ "patch": {
+  "description_it": "Il sugo del Nord del dopoguerra rifatto dagli chef Negrini e Pisani: cipolla nel burro, concentrato allungato con acqua e frullato, Parmigiano sopra.",
+  "source_publication": "La Cucina Italiana",
+  "source_author": "Alessandro Negrini e Fabio Pisani (testo di Margo Schachter)",
+  "source_evidence": "Pagina La Cucina Italiana letta: ingredienti per 4 (350 g di spaghetti, 400 ml d'acqua, 5 g di sale, 40 g di burro, 40 g di cipolla bianca, 70 g di concentrato, 100 g di Parmigiano 24 mesi) e procedimento con sugo frullato.",
+  "equipment": [
+   "pentola",
+   "casseruola",
+   "frullatore a immersione",
+   "coltello",
+   "tagliere"
+  ],
+  "mistakes": [
+   "Non bruciare il concentrato; frulla il sugo finché è liscio."
+  ],
+  "ingredients": [
+   {
+    "name": "spaghetti",
+    "qty": 350,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "acqua per il sugo",
+    "qty": 400,
+    "unit": "ml",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "sale per il sugo",
+    "qty": 5,
+    "unit": "g",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "sale grosso per l'acqua della pasta",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "la fonte indica 10 g per litro d'acqua",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "burro",
+    "qty": 40,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "note": "d'alpeggio nella fonte",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "cipolla bianca",
+    "qty": 40,
+    "unit": "g",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "concentrato di pomodoro",
+    "qty": 70,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "note": "la fonte usa 'u strattu' siciliano fatto a mano",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "Parmigiano Reggiano",
+    "qty": 100,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "note": "24 mesi, grattugiato",
+    "optional": false,
+    "pantry": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Porta a bollore l'acqua per la pasta, salala con il sale grosso e cuoci gli spaghetti per 12 minuti.",
+    "minutes": 14,
+    "timer_min": 12,
+    "technique": "boil"
+   },
+   {
+    "text": "Mentre la pasta cuoce, trita finemente la cipolla bianca e soffriggila dolcemente nel burro in una casseruola per 5 minuti.",
+    "minutes": 6,
+    "timer_min": 5,
+    "technique": "saute"
+   },
+   {
+    "text": "Aggiungi il concentrato di pomodoro e l'acqua per il sugo, cuoci 5 minuti a fuoco moderato e aggiusta con il sale per il sugo.",
+    "minutes": 5,
+    "timer_min": 5,
+    "technique": "simmer"
+   },
+   {
+    "text": "Frulla il sugo con il frullatore a immersione fino a renderlo liscio.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "blend"
+   },
+   {
+    "text": "Scola bene gli spaghetti, disponili nei piatti, versa il sugo su ogni porzione e finisci con il Parmigiano Reggiano grattugiato.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "prep_min": 5,
+  "cook_min": 20,
+  "total_min": 25,
+  "active_min": 15,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://www.lacucinaitaliana.it/storie/piatti-tipici/spaghetti-al-pomodoro-con-il-burro/"
+ }
+}

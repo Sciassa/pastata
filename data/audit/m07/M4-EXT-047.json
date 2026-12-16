@@ -1,0 +1,180 @@
+{
+ "candidate_id": "M4-EXT-047",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://www.epicurious.com/recipes/food/views/pasta-with-sausage-and-red-grapes-366833",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "dalla fonte per 4: 10 oz pasta (283,5 g), 6 oz salsiccia (170,1 g), 1 cup di brodo (240 ml), 2 cucchiai di parmigiano; uva 302 g e prezzemolo 15 g con C1",
+  "tempi": "non dichiarati: salsiccia 15 + cipolla 3 + uva 10, pasta in parallelo: 40",
+  "passaggi": "metodo della fonte: salsiccia dorata e tolta, uva cotta nel brodo, salto finale a fiamma alta",
+  "allergeni": "glutine, latte"
+ },
+ "findings": [
+  "Dosi precedenti (280 g salsiccia, 200 ml brodo di carne, 50 g parmigiano) sostituite con quelle della fonte.",
+  "Conversioni: oz × 28,35 g (pasta 283,5 g, salsiccia 170,1 g); brodo 1 cup = 240 ml.",
+  "Conversione documentata: uva 2 cup = 302 g (non in tabella King Arthur; USDA FoodData Central 174683, Grapes, red or green, raw: 1 cup = 151 g).",
+  "Conversione documentata: prezzemolo tritato 1/4 cup = 15 g (USDA FoodData Central 170416, Parsley, fresh: 1 cup chopped = 60 g).",
+  "Brodo di pollo poco salato, cipolla rossa, peperoncino in fiocchi come nella fonte."
+ ],
+ "decision": "publish",
+ "reason": "promossa M08: fonte letta (Epicurious, 4 porzioni), conversione C1 documentata per uva e prezzemolo",
+ "patch": {
+  "description_it": "Salsiccia dolce rosolata, cipolla rossa e uva rossa cotta nel brodo finché gli acini scoppiano e il fondo si addensa. Dolce e sapida, senza panna, con parmigiano e prezzemolo sul piatto.",
+  "substitutions": [
+   "Orecchiette integrali, farfalle o penne al posto dei rigatoni, come nella fonte",
+   "Basilico al posto del prezzemolo, in dose doppia"
+  ],
+  "food_safety": [
+   "Salsiccia cotta fino al cuore, ben dorata."
+  ],
+  "ingredients": [
+   {
+    "name": "rigatoni",
+    "qty": 283.5,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "note": "10 oz; nella fonte orecchiette integrali o altra pasta corta",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "salsiccia",
+    "qty": 170.1,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "note": "6 oz, dolce, a pezzi",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "uva rossa senza semi",
+    "qty": 302,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "note": "2 cup",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "cipolla rossa",
+    "qty": 1,
+    "unit": "pz",
+    "group": "condimento",
+    "note": "piccola",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "brodo di pollo",
+    "qty": 240,
+    "unit": "ml",
+    "group": "condimento",
+    "note": "poco salato; 1 cup",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "Parmigiano Reggiano",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "guarnizione",
+    "note": "grattugiato",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "prezzemolo tritato",
+    "qty": 15,
+    "unit": "g",
+    "group": "guarnizione",
+    "note": "1/4 di cup; o il doppio di basilico",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "aglio",
+    "qty": 2,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "peperoncino in fiocchi",
+    "qty": 0.25,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "olio extravergine d’oliva",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Metti a bollire l'acqua. In una padella larga cuoci la salsiccia a fuoco medio, sbriciolandola, finché è ben dorata; mettila su carta assorbente.",
+    "minutes": 15,
+    "timer_min": 15,
+    "technique": "saute"
+   },
+   {
+    "text": "Aggiungi l'olio nella padella e cuoci cipolla affettata e aglio tritato con un pizzico di sale per 2-3 minuti, finché sono morbidi e dorati.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Unisci uva, brodo e peperoncino, alza la fiamma e cuoci circa 10 minuti, finché gli acini si ammorbidiscono o scoppiano e il liquido si addensa. Rimetti la salsiccia e spegni.",
+    "minutes": 10,
+    "timer_min": 10,
+    "technique": "simmer"
+   },
+   {
+    "text": "Quando l'acqua bolle salala e cuoci i rigatoni per il tempo indicato sulla confezione.",
+    "minutes": 11,
+    "timer_min": 11,
+    "technique": "boil"
+   },
+   {
+    "text": "Scola la pasta nella padella, accendi a fiamma alta e mescola 30-60 secondi finché la salsiccia è calda e la pasta condita. Servi con parmigiano e prezzemolo su ogni piatto.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "prep_min": 5,
+  "cook_min": 35,
+  "total_min": 40,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://www.epicurious.com/recipes/food/views/pasta-with-sausage-and-red-grapes-366833"
+ }
+}

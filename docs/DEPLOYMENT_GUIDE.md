@@ -59,6 +59,8 @@ Il catalogo funziona; diario e login mostrano "backend non configurato".
    3. `supabase/migrations/20261215000001_diary_unknown_recipe.sql`
    4. `supabase/migrations/20261216000001_story_and_created_by.sql` (pagina "La nostra storia", autore delle voci non modificabile)
    5. `supabase/migrations/20261216000002_claim_invite_confirmed_email.sql` (gli inviti si accettano solo con email confermata dal server)
+   6. `supabase/migrations/20261217000001_catalog_owner_and_proposals.sql` (solo la proprietaria modifica il catalogo; proposte e decisioni sulle candidate)
+   7. `supabase/migrations/20261217000002_catalog_cap_and_validation.sql` (tetto di 215 ricette attive contando anche quelle aggiunte dal pannello, controllo di forma su ogni ricetta salvata)
 
    In alternativa, con la Supabase CLI: `supabase link` e poi `supabase db push`. Le migrazioni sono idempotenti: rieseguirle non duplica nulla.
 3. **Bucket.** La seconda migrazione crea il bucket privato `diary-photos`. Verifica in *Storage* che sia segnato come **Private**.
@@ -171,21 +173,30 @@ npm run print:postcard -- --url https://dominio/regalo
 
 - **Dall'app** (owner): *Pannello → Dati e backup → Scarica backup*. Contiene ricette modificate e nuove, eliminazioni, impostazioni, diario (con voti e riferimenti alle foto), raccolte, membri e inviti. Le foto vanno scaricate a parte (vedi sotto). *Ripristina* reimporta ricette e impostazioni, non il diario.
 - **Database completo**: Supabase → *Database → Backups*. Il piano Free ha backup giornalieri limitati; in alternativa `pg_dump` con la connection string, conservando il file **fuori** dal repository.
-- **Foto**: Supabase → *Storage → diary-photos* → download; oppure la CLI (`supabase storage cp -r ss:///diary-photos ./backup-foto`).
+- **Foto** (script, dal computer di Seppia o di Pietro). La chiave di servizio sta solo nella shell, per quel comando:
+
+```bash
+SUPABASE_URL=https://<ref>.supabase.co SUPABASE_SERVICE_ROLE_KEY=<secret> npm run backup:photos -- export private/backup-foto-2026-12-22
+```
+
+  Scarica tutte le foto del diario con un `manifest.json` (impronte SHA-256, voce del diario, dimensioni, didascalia). La cartella deve stare in `private/` (ignorata da git) o fuori dal repository: altrimenti lo script si rifiuta. Poi copia la cartella su un disco o un cloud personale.
+  - Controllo del backup, senza rete: `npm run backup:photos -- verify <cartella>`.
+  - Ripristino: prima `npm run backup:photos -- restore <cartella> --dry-run` (mostra il piano), poi senza `--dry-run`. È solo additivo: ricarica le foto mancanti e ricollega le righe del diario, non sovrascrive e non cancella nulla. Le foto di voci del diario non più esistenti vengono ignorate.
+  - In alternativa, a mano: Supabase → *Storage → diary-photos* → download.
 - **Progetto in pausa** (dopo 1 settimana senza uso): Supabase → progetto → *Restore project*. Il sito resta online e il catalogo funziona anche durante la pausa.
 - **Ripristino da zero** (nuovo progetto Supabase):
   1. Ripeti i passi 1–2.
   2. Ricrea l'invito owner.
   3. Accedi.
   4. *Pannello → Ripristina* con il JSON.
-  5. Ricarica le foto: per la #001 c'è lo script; per le altre, dal diario.
-  6. Il diario non si reimporta dal pannello: le voci si ricreano dall'app, oppure si ripristina un dump `pg_dump`.
+  5. Il diario non si reimporta dal pannello: ripristina il dump `pg_dump` (voci, voti, righe delle foto) oppure ricrea le voci dall'app.
+  6. Ricarica le foto con `npm run backup:photos -- restore <cartella>`: le voci devono già esistere, con gli stessi id del dump.
 
 ## 8. Aggiornare il sito
 
 Ogni push sul branch di produzione collegato a Cloudflare Pages avvia un nuovo deploy. Agli utenti l'app installata mostra "È disponibile una nuova versione di PASTATA?!", senza ricaricare la pagina di nascosto.
 
-Per aggiungere ricette al catalogo statico: file in `data/raw/`, poi `npm run catalog:build && npm run catalog:report`. Il formato è in `docs/RECIPE_RAW_FORMAT.md`. Più semplice: *Pannello → Ricette → Nuova ricetta*, senza codice.
+Le ricette nuove arrivano dalla coda: il workflow *Catalogo settimanale* aggiorna le candidate (e avvia il deploy, così compaiono nel pannello), Seppia le approva, il workflow *Catalogo mensile* le pubblica il 1° del mese (variabili del repository `SUPABASE_URL` e `SUPABASE_ANON_KEY`, vedi `OWNER_HANDOVER.md`). Per aggiungerne a mano al catalogo statico: file in `data/raw/`, poi `npm run catalog:build && npm run catalog:report`. Il formato è in `docs/RECIPE_RAW_FORMAT.md`. Più semplice: *Pannello → Ricette → Nuova ricetta*, senza codice.
 
 ## 9. Riepilogo: cosa serve da Pietro
 

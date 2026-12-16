@@ -1,0 +1,20 @@
+{
+ "candidate_id": "M5-EXT-056",
+ "status": "needs_review",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://www.findus.it/ricette/ricette-merluzzo/tagliolini-alla-mediterranea-con-merluzzo",
+ "source_servings": 2,
+ "checks": {},
+ "findings": [
+  "Fonte riletta (JSON-LD, 2 persone): 100 g di tagliolini, 1 confezione/filetti di merluzzo, 2 limoni, olio senza dose; tempi e cottura del pesce 'come da indicazioni sul retro pacco'.",
+  "Non rimediabile con C1–C4: dose del pesce e cottura dipendono da un prodotto confezionato."
+ ],
+ "decision": "reserve",
+ "reason": "Riserva: la fonte (Findus) rimanda alle istruzioni sul retro della confezione per scongelamento e cottura del merluzzo e dosa '1 filetto' e '1 olio'; nessuna alternativa con lo stesso piatto letta.",
+ "patch": {
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://www.findus.it/ricette/ricette-merluzzo/tagliolini-alla-mediterranea-con-merluzzo"
+ }
+}

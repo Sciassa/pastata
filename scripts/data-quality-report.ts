@@ -1,11 +1,14 @@
 /**
  * Report di qualità del catalogo → docs/DATA_QUALITY_REPORT.md.
- * Tutti i numeri sono calcolati da data/recipes.json, data/build-log.json e data/curation.json: niente a mano.
+ * Tutti i numeri sono calcolati da data/recipes.json, data/build-log.json, data/curation.json e data/audit/m07: niente a mano.
  */
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { CatalogSchema, CATEGORY_LABELS, type Recipe } from '../src/domain/schema';
 import { canonicalUrl } from '../src/domain/text';
+import { execSync } from 'node:child_process';
+import { PRICES } from './lib/prices';
+import { AVAILABILITY_LABELS } from '../src/domain/availability';
 
 const root = join(import.meta.dirname, '..');
 const read = <T>(p: string): T => JSON.parse(readFileSync(join(root, p), 'utf8')) as T;
@@ -13,7 +16,10 @@ const read = <T>(p: string): T => JSON.parse(readFileSync(join(root, p), 'utf8')
 const raw = read<unknown>('data/recipes.json');
 const parsed = CatalogSchema.safeParse(raw);
 const all = (raw as { recipes: unknown[] }).recipes;
-const recipes: Recipe[] = parsed.success ? parsed.data.recipes : [];
+const everything: Recipe[] = parsed.success ? parsed.data.recipes : [];
+// Le statistiche riguardano il catalogo visibile: le archiviate restano nel file solo per diario e preferiti.
+const recipes: Recipe[] = everything.filter((r) => r.status === 'active');
+const archivedRecs: Recipe[] = everything.filter((r) => r.status !== 'active');
 const log = read<{
   candidates: number;
   map: Record<string, string>;
@@ -26,7 +32,7 @@ const curation = read<{ reportNotes?: Record<string, string>; reportGeneral?: st
   'data/curation.json',
 );
 const idToCandidate = Object.fromEntries(Object.entries(log.map).map(([c, id]) => [id, c]));
-const byId = new Map(recipes.map((r) => [r.id, r]));
+const byId = new Map(everything.map((r) => [r.id, r]));
 const label = (id: string) => {
   const r = byId.get(id);
   return r ? `#${String(r.number).padStart(3, '0')} ${r.title}` : id;
@@ -62,16 +68,65 @@ const titleOnly = recipes.filter((r) => r.source.contentBasis === 'title');
 const t = recipes.map((r) => r.times.total);
 const within = (m: number) => t.filter((x) => x <= m).length;
 
+// Fasce allineate alla scala della velocità M04 (20/25/30/40) più il limite dei 35 minuti degli obiettivi.
 const timeBands: Array<[string, (x: number) => boolean]> = [
-  ['≤ 10 min', (x) => x <= 10],
-  ['11–15 min', (x) => x > 10 && x <= 15],
-  ['16–20 min', (x) => x > 15 && x <= 20],
+  ['≤ 20 min', (x) => x <= 20],
   ['21–25 min', (x) => x > 20 && x <= 25],
   ['26–30 min', (x) => x > 25 && x <= 30],
   ['31–35 min', (x) => x > 30 && x <= 35],
-  ['36–45 min', (x) => x > 35 && x <= 45],
+  ['36–40 min', (x) => x > 35 && x <= 40],
+  ['41–45 min', (x) => x > 40 && x <= 45],
   ['> 45 min', (x) => x > 45],
 ];
+
+// ---------- Milestone 04: confronto con la baseline edd0588 (catalogo prima della revisione) ----------
+const BASELINE = 'edd0588d5c8b24f43f63fc616254df0a6fd1df03';
+let before: Recipe[] = [];
+try {
+  before = (JSON.parse(execSync(`git show ${BASELINE}:data/recipes.json`, { cwd: root, maxBuffer: 64e6 }).toString()) as { recipes: Recipe[] }).recipes;
+} catch {
+  /* baseline non disponibile (clone superficiale): la sezione lo dice */
+}
+const review = (() => {
+  try {
+    return read<Record<string, Record<string, unknown>>>('data/review-m4.json');
+  } catch {
+    return {};
+  }
+})();
+const cur2 = read<{ exclude: Array<{ candidate_id: string; reason: string; merged_into?: string }> }>('data/curation.json');
+const ids = read<Record<string, string>>('data/ids.json');
+const merged = cur2.exclude.filter((e) => e.merged_into);
+const archivedM4 = cur2.exclude.filter((e) => !e.merged_into && /M04|archiviata/i.test(e.reason));
+const added = recipes.filter((r) => (idToCandidate[r.id] ?? '').startsWith('M4'));
+const beforeById = new Map(before.map((r) => [r.id, r]));
+const kept = recipes.filter((r) => beforeById.has(r.id));
+const changedRating = (k: 'cost' | 'speed' | 'complexity') => kept.filter((r) => beforeById.get(r.id)!.ratings[k] !== r.ratings[k]).length;
+const changedTime = kept.filter((r) => beforeById.get(r.id)!.times.total !== r.times.total).length;
+const reviewedIds = new Set(Object.keys(review).map((c) => ids[c]).filter(Boolean));
+const distRow = (xs: Recipe[], f: (r: Recipe) => number, s: number) => xs.filter((r) => f(r) === s).length;
+const within2 = (xs: Recipe[], m: number) => xs.filter((r) => r.times.total <= m).length;
+
+// ---------- Milestone 07: audit per ricetta ----------
+type AuditFile = { candidate_id: string; status: string; decision: string; source_read: string; reason?: string; findings?: string[] };
+const auditDir = join(root, 'data', 'audit', 'm07');
+const audits: AuditFile[] = existsSync(auditDir)
+  ? readdirSync(auditDir).filter((f) => f.endsWith('.json')).sort().map((f) => read<AuditFile>(`data/audit/m07/${f}`))
+  : [];
+const auditBy = (f: (a: AuditFile) => string) => count(audits.map(f));
+const activeByAudit = count(recipes.map((r) => r.audit?.status ?? 'senza audit'));
+const queue = (() => {
+  try {
+    return read<{ items: Array<{ candidate_id: string; audit?: { status: string; decision: string } | null }> }>('data/queue/candidates.json').items;
+  } catch {
+    return [];
+  }
+})();
+const READ_LABEL: Record<string, string> = { jsonld: 'pagina con dati strutturati', page: 'pagina (testo)', alt: 'fonte alternativa', none: 'non letta' };
+const pctOf = (n: number, d: number) => (d ? `${Math.round((n / d) * 100)}%` : '—');
+const specialist = recipes.filter((r) => r.availability.special.some((s) => s.level === 'C'));
+const priceBasis = count(PRICES.map((p) => p.basis));
+const levelCount = (l: 'A' | 'B' | 'C', k: 'level' | 'adaptedLevel') => recipes.filter((r) => r.availability[k] === l).length;
 
 const incomplete = recipes.filter(
   (r) =>
@@ -134,7 +189,7 @@ ${table(
 
 ### Cosa significa "verificata"
 
-L'ambiente di sviluppo non può aprire i siti di cucina (il proxy di rete li blocca); lo strumento di ricerca web invece funziona. Per questo:
+Dalla milestone 07 ogni ricetta del catalogo ha un record di audit (\`data/audit/m07/\`) scritto dopo aver letto la pagina della fonte: dati strutturati della ricetta quando c'erano, altrimenti il testo. Le fonti che rispondono 403, 404 o 429 non sono state aggirate: quelle ricette sono archiviate o in riserva. Per questo:
 
 - **fetched** (pagina letta direttamente): **${fetched}**.
 - **search_indexed** (URL e contenuto visti nei risultati del motore di ricerca: titolo, autore, estratti con ingredienti e tempi): **${indexed}**.
@@ -268,6 +323,128 @@ ${(curation.reportGeneral ?? []).map((n) => `- ${n}`).join('\n')}
 ${titleOnly.map((r) => `- ${label(r.id)} — ${r.source.publication} (${r.source.domain})`).join('\n')}
 
 </details>
+
+## Milestone 07: audit delle fonti, ricetta per ricetta
+
+Ogni record in \`data/audit/m07/<candidato>.json\` dice come è stata letta la fonte, le porzioni dichiarate, cosa è stato corretto e la decisione. La pipeline applica le correzioni e lega l'esito a un'impronta: se il record cambia, cambia l'impronta. Le nuove candidate entrano solo se **verified**; le storiche restano anche se **corrected_pending_review** (stime dichiarate nella scheda), altrimenti vengono archiviate.
+
+${table(
+  ['Voce', 'Valore'],
+  [
+    ['Record di audit', audits.length],
+    ['Ricette attive', N],
+    ['…verified', activeByAudit.find(([k]) => k === 'verified')?.[1] ?? 0],
+    ['…corrected_pending_review (stime dichiarate)', activeByAudit.find(([k]) => k === 'corrected_pending_review')?.[1] ?? 0],
+    ['Archiviate (fonte non leggibile o diversa dalla scheda)', archivedRecs.length],
+    ['Candidate in coda per la proprietaria (riserve e non verificate)', queue.length],
+  ],
+)}
+
+${table(
+  ['Lettura della fonte', 'Record'],
+  auditBy((a) => a.source_read).map(([k, v]) => [READ_LABEL[k] ?? k, v]),
+)}
+
+${table(
+  ['Esito / decisione', 'Record'],
+  auditBy((a) => `${a.status} / ${a.decision}`).map(([k, v]) => [k, v]),
+)}
+
+<details><summary>Archiviate (${archivedRecs.length})</summary>
+
+${archivedRecs
+  .map((r) => {
+    const cid = Object.keys(ids).find((c) => ids[c] === r.id);
+    const a = audits.find((x) => x.candidate_id === cid);
+    return `- ${label(r.id)}: ${a?.reason ?? a?.findings?.[0] ?? 'fonte non verificabile'}`;
+  })
+  .join('\n')}
+
+</details>
+
+## Milestone 04: prima e dopo
+
+Baseline: catalogo al commit \`${BASELINE.slice(0, 7)}\` (${before.length || 'non disponibile'} ricette). Revisione senza i file di audit esterni (non ricevuti nella sessione): le correzioni sono patch per ricetta in \`data/review-m4.json\`, applicate dalla pipeline e tracciate nel log.
+
+${table(
+  ['Voce', 'Prima', 'Dopo'],
+  [
+    ['Ricette attive', before.length, N],
+    ['Ricette revisionate (patch M04)', '—', reviewedIds.size],
+    ['Ricette aggiunte', '—', added.length],
+    ['Ricette accorpate in un\'altra (id conservato come alias)', '—', merged.length],
+    ['Ricette archiviate', '—', archivedM4.length],
+    ['Fonti editoriali indipendenti', new Set(before.map((r) => r.source.authorKey)).size, authors.size],
+    ['Fonti lette direttamente', before.filter((r) => r.source.verification === 'fetched').length, fetched],
+    ['Fonti viste solo negli estratti di ricerca', before.filter((r) => r.source.verification === 'search_indexed').length, indexed],
+    ['…di cui ricostruite dal solo titolo', before.filter((r) => r.source.contentBasis === 'title').length, titleOnly.length],
+    ['Fonti non verificabili', before.filter((r) => r.source.verification === 'not_accessible').length, recipes.filter((r) => r.source.verification === 'not_accessible').length],
+    ['Entro 25 minuti', `${within2(before, 25)} (${pctOf(within2(before, 25), before.length)})`, `${within(25)} (${pct(within(25))})`],
+    ['Entro 35 minuti', `${within2(before, 35)} (${pctOf(within2(before, 35), before.length)})`, `${within(35)} (${pct(within(35))})`],
+    ['Tempo totale cambiato (ricette presenti prima e dopo)', '—', changedTime],
+    ['Stelle del costo cambiate', '—', changedRating('cost')],
+    ['Stelle della velocità cambiate (anche per la nuova scala)', '—', changedRating('speed')],
+    ['Stelle della complessità cambiate', '—', changedRating('complexity')],
+    ['Con motivazione della complessità', before.filter((r) => r.editorial.complexityWhy).length, recipes.filter((r) => r.editorial.complexityWhy).length],
+  ],
+)}
+
+### Valutazioni prima e dopo
+
+La velocità "prima" usa la scala precedente (10/15/20/30 minuti), "dopo" la scala M04 (20/25/30/40).
+
+${table(
+  ['Stelle', 'Costo prima', 'Costo dopo', 'Velocità prima', 'Velocità dopo', 'Complessità prima', 'Complessità dopo'],
+  [1, 2, 3, 4, 5].map((s) => [
+    '★'.repeat(s),
+    distRow(before, (r) => r.ratings.cost, s),
+    distRow(recipes, (r) => r.ratings.cost, s),
+    distRow(before, (r) => r.ratings.speed, s),
+    distRow(recipes, (r) => r.ratings.speed, s),
+    distRow(before, (r) => r.ratings.complexity, s),
+    distRow(recipes, (r) => r.ratings.complexity, s),
+  ]),
+)}
+
+### Reperibilità
+
+${table(
+  ['Livello', 'Ricetta come scritta', 'Con le alternative indicate'],
+  (['A', 'B', 'C'] as const).map((l) => [`${l} — ${AVAILABILITY_LABELS[l]}`, `${levelCount(l, 'level')} (${pct(levelCount(l, 'level'))})`, `${levelCount(l, 'adaptedLevel')} (${pct(levelCount(l, 'adaptedLevel'))})`]),
+)}
+
+Obiettivo: almeno l'85% realizzabile con una spesa normale o con una variante semplice documentata → ${pct(levelCount('A', 'adaptedLevel'))} (${target(levelCount('A', 'adaptedLevel') / N >= 0.85)}).
+Ricette con almeno un ingrediente specialistico (livello C): **${specialist.length}**${specialist.length ? ': ' + specialist.map((r) => `#${r.number}`).join(', ') : ''}.
+
+### Cucina (prima e dopo)
+
+${table(
+  ['Cucina', 'Prima', 'Dopo'],
+  [...new Set([...before.map((r) => r.cuisine), ...recipes.map((r) => r.cuisine)])]
+    .sort()
+    .map((c) => [c, before.filter((r) => r.cuisine === c).length, recipes.filter((r) => r.cuisine === c).length]),
+)}
+
+### Prezzi del listino interno
+
+Le stelle del costo sono calcolate da \`scripts/lib/prices.ts\` sulle quantità per due persone (non sulle confezioni intere); fasce 3/5/8/12 euro. Gli euro restano in \`data/cost-report.json\` e non entrano mai nell'app.
+
+${table(
+  ['Base del prezzo', 'Voci del listino'],
+  priceBasis.map(([k, v]) => [k, v]),
+)}
+
+${(() => {
+  const cr = read<{ recipes: Record<string, { basis: string }> }>('data/cost-report.json').recipes;
+  const act = new Set(recipes.map((r) => r.id));
+  const rows = Object.values(cr).filter((x) => act.has((x as unknown as { id: string }).id));
+  const misto = rows.filter((x) => x.basis === 'misto').length;
+  return `Prezzi **misurati** (basis \`misurato\`): rilevati a scaffale sul catalogo online di un supermercato italiano, con negozio, URL del prodotto e data nel listino. Gli altri sono **stime** dichiarate. Ricette il cui costo usa almeno un prezzo misurato: **${misto}** su ${rows.length}; le restanti ${rows.length - misto} si basano solo su stime. Il negozio misurato è un discount: i suoi prezzi stanno sotto la media di un supermercato di fascia media, quindi le stelle del costo sono leggermente ottimistiche. Frutta e verdura fresche, Parmigiano, pepe e aceto restano stime (non presenti nel catalogo online usato).`;
+})()}
+
+### Accorpamenti
+
+${merged.length ? table(['Ricetta accorpata', 'In', 'Motivo'], merged.map((e) => [e.candidate_id, e.merged_into ? label(ids[e.merged_into] ?? e.merged_into) : '', e.reason.replace(/\|/g, '/')])) : 'Nessuno.'}
 
 ## File
 

@@ -187,6 +187,48 @@ function piece(shape: PastaShape, c: Cols): { body: string; size: number } {
         size: 28,
       };
     }
+    // M07: paste ripiene e fatte a mano
+    case 'cannelloni':
+      return tube(36, 17, 0, 0);
+    case 'anelletti':
+      return {
+        body: `<circle r="6" fill="none" stroke="${c.edge}" stroke-width="5.4"/><circle r="6" fill="none" stroke="${c.base}" stroke-width="3.6"/>`,
+        size: 15,
+      };
+    case 'lorighittas': {
+      let twist = '';
+      for (let i = 0; i < 8; i++) {
+        const a = (i / 8) * Math.PI * 2;
+        twist += `<path d="M${f(Math.cos(a) * 7.2)},${f(Math.sin(a) * 7.2)} L${f(Math.cos(a + 0.35) * 11.8)},${f(Math.sin(a + 0.35) * 11.8)}" stroke="${c.dark}" stroke-width="1.1" opacity=".6"/>`;
+      }
+      return {
+        body: `<circle r="9.5" fill="none" stroke="${c.edge}" stroke-width="7"/><circle r="9.5" fill="none" stroke="${c.base}" stroke-width="5"/>${twist}`,
+        size: 24,
+      };
+    }
+    case 'ravioli':
+      return {
+        body: `<rect x="-12" y="-12" width="24" height="24" rx="3" fill="${c.base}" ${st} stroke-dasharray="2.4 1.6"/><rect x="-7" y="-7" width="14" height="14" rx="6" fill="${c.light}" opacity=".7"/><path d="M-5,-4 Q0,-7 5,-4" stroke="${c.dark}" stroke-width="1" fill="none" opacity=".5"/>`,
+        size: 24,
+      };
+    case 'agnolotti':
+      return {
+        body: `<path d="M-9,-6 L9,-6 Q11,0 9,6 L-9,6 Q-11,0 -9,-6Z" fill="${c.base}" ${st}/><path d="M-9,-6 L-7,-3 L-5,-6 L-3,-3 L-1,-6 L1,-3 L3,-6 L5,-3 L7,-6 L9,-3" stroke="${c.dark}" stroke-width="1" fill="none" opacity=".6"/><ellipse rx="5" ry="2.6" cy="1" fill="${c.light}" opacity=".6"/>`,
+        size: 20,
+      };
+    case 'tortellini':
+      return {
+        body: `<path d="M-9,2 C-11,-8 11,-8 9,2 C7,8 2,4 0,7 C-2,4 -7,8 -9,2Z" fill="${c.base}" ${st}/><circle cx="0" cy="0" r="2.6" fill="${c.hole}"/><path d="M-6,-3 Q0,-7 6,-3" stroke="${c.light}" stroke-width="1.4" fill="none" stroke-linecap="round"/>`,
+        size: 20,
+      };
+    case 'culurgiones': {
+      let braid = '';
+      for (let i = -4; i <= 4; i++) braid += `<path d="M${f(i * 2.6 - 1.2)},-2.4 L${f(i * 2.6 + 1.2)},2.4" stroke="${c.dark}" stroke-width="1.2" opacity=".65"/>`;
+      return {
+        body: `<path d="M-14,0 C-10,-10 10,-10 14,0 C10,10 -10,10 -14,0Z" fill="${c.base}" ${st}/>${braid}<path d="M-9,-5 Q0,-9 9,-5" stroke="${c.light}" stroke-width="1.4" fill="none" stroke-linecap="round"/>`,
+        size: 28,
+      };
+    }
     default:
       return tube(24, 10, 0, 0);
   }

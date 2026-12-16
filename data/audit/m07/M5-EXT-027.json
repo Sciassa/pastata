@@ -1,0 +1,160 @@
+{
+ "candidate_id": "M5-EXT-027",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "page",
+ "source_url": "https://www.cucinario.it/index.php/ricette-della-nonna/2863-pasta-con-fagioli-e-salsiccia",
+ "source_servings": 3,
+ "checks": {
+  "quantità": "trascritte dalla fonte (260 g di pasta, 200 g di salsiccia, 1 barattolo di fagioli)",
+  "porzioni": "non dichiarate: 3 con C2 (260 g / 100 g)",
+  "tempi": "la fonte non li dichiara: stima 30 min",
+  "allergeni": "glutine, latte"
+ },
+ "findings": [
+  "Conversione documentata: la fonte non dichiara le porzioni; 260 g di pasta secca / 100 g = 3 porzioni (C2) (2,6 arrotondato).",
+  "Dosi per 2 dell'app (150 g di ditalini, 140 g di salsiccia, 200 g di borlotti) sostituite con quelle della fonte.",
+  "Olio, rosmarino e grana q.b. come nella fonte; un rametto di rosmarino dal procedimento.",
+  "Tolto lo schiacciamento dei fagioli, non previsto: la fonte allunga con mezzo bicchiere d'acqua calda."
+ ],
+ "decision": "publish",
+ "reason": "promossa M08: fonte letta (Cucinario), porzioni con conversione C2 (260 g di pasta = 3)",
+ "patch": {
+  "title_it": "Pasta con fagioli e salsiccia",
+  "description_it": "Salsiccia sgranata e rosolata con aglio e concentrato di pomodoro, fagioli in barattolo insaporiti con il rosmarino e pasta corta scolata direttamente nella casseruola. Un piatto della nonna, pronto in mezz'ora.",
+  "mistakes": [
+   "Salsiccia non dorata bene: il fondo resta pallido e senza sapore",
+   "Fondo troppo asciutto: allunga con un po' d'acqua calda prima di unire la pasta"
+  ],
+  "substitutions": [
+   "Borlotti o cannellini, come indica la fonte",
+   "Pecorino al posto del grana"
+  ],
+  "ingredients": [
+   {
+    "name": "pasta corta",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 260,
+    "unit": "g",
+    "note": "ditalini o altro formato corto"
+   },
+   {
+    "name": "salsiccia fresca di maiale",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "name": "fagioli borlotti o cannellini in barattolo",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 1,
+    "unit": "scatola"
+   },
+   {
+    "name": "concentrato di pomodoro",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 1,
+    "unit": "cucchiaio"
+   },
+   {
+    "name": "aglio",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": 1,
+    "unit": "spicchio"
+   },
+   {
+    "name": "rosmarino",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 1,
+    "unit": "rametto"
+   },
+   {
+    "name": "grana grattugiato",
+    "group": "condimento",
+    "essential": false,
+    "optional": true,
+    "pantry": false,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pepe",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 3,
+  "steps": [
+   {
+    "text": "Spella la salsiccia e sgranala con una forchetta; scola i fagioli dal liquido e sciacquali. Metti a bollire l'acqua salata.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "In una casseruola scalda un filo d'olio con l'aglio schiacciato e rosola la salsiccia a fiamma vivace, mescolando, finché è dorata e cotta.",
+    "minutes": 7,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Unisci il concentrato e mescola perché si leghi al fondo, aggiungi il rosmarino e i fagioli e lascia insaporire qualche minuto; se serve allunga con mezzo bicchiere d'acqua calda.",
+    "minutes": 5,
+    "timer_min": null,
+    "technique": "simmer"
+   },
+   {
+    "text": "Cuoci la pasta al dente, scolala direttamente nella casseruola e mescola bene; regola di sale e pepe e completa a piacere con il grana.",
+    "minutes": 10,
+    "timer_min": 10,
+    "technique": "toss"
+   }
+  ],
+  "prep_min": 10,
+  "cook_min": 20,
+  "total_min": 30,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://www.cucinario.it/index.php/ricette-della-nonna/2863-pasta-con-fagioli-e-salsiccia"
+ }
+}

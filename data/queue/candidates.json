@@ -1,0 +1,593 @@
+{
+ "note": "Candidate non pubblicate. Approvabili solo se verificate; l'approvazione vale per l'impronta indicata.",
+ "maxActive": 215,
+ "active": 213,
+ "items": [
+  {
+   "id": "M4-EXT-026",
+   "title": "Spaghetti saltati con manzo, cipolla e pomodoro stile peruviano",
+   "description": "Un incontro fra pasta, wok e cucina chifa peruviana: sapido, acidulo e ricco di verdure.",
+   "url": "https://en.ceciliatupac.com/post/peruvian-beef-tallarin-saltado",
+   "domain": "en.ceciliatupac.com",
+   "author": "Cecilia Tupac",
+   "cuisine": "fusion",
+   "shape": "spaghetti",
+   "servings": 5,
+   "totalMin": 35,
+   "ingredients": [
+    "spaghetti",
+    "controfiletto di manzo",
+    "pasta d'aglio per la carne",
+    "salsa di soia per la carne",
+    "pepe nero macinato",
+    "cumino in polvere",
+    "sale",
+    "olio di semi",
+    "pasta d'aglio",
+    "estratto di zenzero",
+    "cipolle rosse",
+    "pomodori",
+    "peperone arancione",
+    "aceto di vino"
+   ],
+   "role": "iniziale",
+   "audit": {
+    "status": "needs_review",
+    "decision": "reserve",
+    "hash": "0000018lsmbw",
+    "findings": [
+     "Ingredienti trascritti dalla pagina, che non dichiara porzioni né procedimento: 5 porzioni stimate.",
+     "La versione precedente (dosi per 2, peperone al posto dell'ají, senza coriandolo, origano, salsa di ostriche) non era la trascrizione della fonte: lista rifatta.",
+     "Brodo «1/4» senza unità: q.b. con nota.",
+     "Resta in riserva: metodo e porzioni non verificabili."
+    ],
+    "reason": "La pagina (Cecilia Tupac) riporta solo gli ingredienti: procedimento assente, brodo «1/4» senza unità; il metodo non è ricavabile dalla fonte."
+   },
+   "approvable": false
+  },
+  {
+   "id": "M4-EXT-037",
+   "title": "Fusilli con crema di mais e pancetta croccante",
+   "description": "Mais dolce e pancetta croccante: una crema dorata con ingredienti da dispensa.",
+   "url": "https://blog.giallozafferano.it/ilaria95/ricetta-fusilli-con-crema-di-mais-e-pancetta-croccante-il-primo-piatto-estivo-dorato-e-sfizioso/",
+   "domain": "blog.giallozafferano.it",
+   "author": "Ilaria95",
+   "cuisine": "italiana",
+   "shape": "fusilli",
+   "servings": 2,
+   "totalMin": 25,
+   "ingredients": [
+    "fusilli",
+    "mais in scatola sgocciolato",
+    "pancetta tesa a striscioline",
+    "scalogno",
+    "olio extravergine d’oliva",
+    "sale",
+    "pepe nero"
+   ],
+   "role": "iniziale",
+   "audit": {
+    "status": "needs_review",
+    "decision": "reserve",
+    "hash": "000000ntj5a6",
+    "findings": [
+     "JSON-LD senza procedimento: metodo letto nella pagina (2 persone).",
+     "La fonte non indica la dose dei fusilli: 190 g dell'app mantenuti come stima, per questo resta in riserva.",
+     "Crema passata al colino come nella fonte; pancetta divisa fra pasta e superficie."
+    ],
+    "reason": "La fonte non indica la dose dei fusilli né altrove nel testo: dose della pasta non ricavabile (C2 non applicabile)."
+   },
+   "approvable": false
+  },
+  {
+   "id": "M4-EXT-043",
+   "title": "Spaghetti con tonno fresco, cipolla rossa agrodolce e menta",
+   "description": "Cipolla rossa morbida, tonno fresco e menta: un profilo siciliano distinto dalle paste al tonno in scatola.",
+   "url": "https://www.sicilianicreativiincucina.it/pasta-tonno-cipolla/",
+   "domain": "sicilianicreativiincucina.it",
+   "author": "Ada Parisi",
+   "cuisine": "italiana-regionale",
+   "shape": "spaghetti",
+   "servings": 2,
+   "totalMin": 30,
+   "ingredients": [
+    "spaghetti",
+    "tonno fresco",
+    "cipolla rossa",
+    "vino bianco secco",
+    "pistacchi sgusciati",
+    "menta fresca",
+    "zucchero",
+    "olio extravergine d’oliva",
+    "sale",
+    "pepe"
+   ],
+   "role": "iniziale",
+   "audit": {
+    "status": "needs_review",
+    "decision": "reserve",
+    "hash": "0000003dxkj3",
+    "findings": [
+     "M08: fonte riletta due volte, sempre 502.",
+     "Cercate alternative dello stesso piatto: si trovano paste con tonno in scatola e cipolla o la tunnina agrodolce (senza pasta), non la combinazione della scheda con tonno fresco, menta e pistacchi."
+    ],
+    "reason": "fonte (sicilianicreativiincucina.it) ancora in errore 502 in M08 e nessuna fonte alternativa con tonno fresco, cipolla agrodolce e menta: dosi e metodo non verificabili"
+   },
+   "approvable": false
+  },
+  {
+   "id": "M5-EXT-004",
+   "title": "Mezze maniche con broccoli, guanciale e pecorino",
+   "description": "Mezze maniche con broccoli, guanciale e pecorino. Il condimento valorizza broccoli, guanciale, pecorino romano.",
+   "url": "https://blog.giallozafferano.it/fantasiaincucina/ricetta-pasta-con-broccoli-e-guanciale/",
+   "domain": "blog.giallozafferano.it",
+   "author": "Fantasia in cucina",
+   "cuisine": "italiana",
+   "shape": "mezze-maniche",
+   "servings": 4,
+   "totalMin": 45,
+   "ingredients": [
+    "mezze maniche",
+    "broccolo siciliano",
+    "guanciale",
+    "pecorino romano",
+    "aglio",
+    "peperoncino",
+    "sale",
+    "pepe"
+   ],
+   "role": "iniziale",
+   "audit": {
+    "status": "needs_review",
+    "decision": "reserve",
+    "hash": "000000ld856u",
+    "findings": [
+     "La fonte non indica la dose della pasta: 320 g stimati (80 g a testa), quindi resta in riserva.",
+     "L'olio è in lista ma il metodo dice «senza aggiungere olio»: non usato.",
+     "Aggiunti sale e pepe citati nel metodo.",
+     "Tempi della fonte (30) incompatibili con la sequenza: 45."
+    ],
+    "reason": "La fonte (Fantasia in cucina) elenca la pasta senza dose («pasta» q.b.): dose della pasta non ricavabile; 320 g erano una stima."
+   },
+   "approvable": false
+  },
+  {
+   "id": "M5-EXT-012",
+   "title": "Pasta mista con crema di cannellini, seppia e pomodori secchi",
+   "description": "Pasta mista con crema di cannellini, seppia e pomodori secchi. Il condimento valorizza cannellini cotti sgocciolati, seppia pulita, pomodori secchi.",
+   "url": "https://www.despar.it/it/casa-di-vita-ricetta/1332/pasta-mista-risottata-vellutata-cannellini-seppia-pomodoro-secco-polvere-rosmarino",
+   "domain": "www.despar.it",
+   "author": "Casa di Vita Despar",
+   "cuisine": "italiana",
+   "shape": "ditalini",
+   "servings": 4,
+   "totalMin": 60,
+   "ingredients": [
+    "pasta mista integrale",
+    "cannellini lessati",
+    "seppie medie",
+    "pomodori secchi sott'olio",
+    "scalogno",
+    "rosmarino fresco",
+    "rosmarino secco",
+    "aceto di mele",
+    "olio di semi di vinacciolo",
+    "prezzemolo",
+    "sale"
+   ],
+   "role": "riserva",
+   "audit": {
+    "status": "needs_review",
+    "decision": "reserve",
+    "hash": "000000zs8h06",
+    "findings": [
+     "Dosi precedenti (320 g cannellini, aceto di vino, olio d'oliva) sostituite con quelle della fonte: 150 g cannellini, aceto di mele, olio di vinacciolo.",
+     "Aggiunti rosmarino secco in polvere e prezzemolo della fonte.",
+     "Seppia: corpi a cubetti aggiunti alla fine e tentacoli rosolati con la pasta, come nella fonte.",
+     "Stato dei cannellini e tempi non dichiarati: stima."
+    ],
+    "reason": "La fonte (Despar Casa di Vita) non dice se i cannellini sono secchi o già lessati né quanto cuociono («cuocili»): tempo di una cottura attiva non ricavabile, C3 non applicabile."
+   },
+   "approvable": false
+  },
+  {
+   "id": "M5-EXT-020",
+   "title": "Rigatoni con cozze e 'nduja",
+   "description": "Rigatoni con cozze e 'nduja. Il condimento valorizza cozze sgusciate surgelate, passata di pomodoro, 'nduja.",
+   "url": "https://www.lamolisana.it/ricette/quadrotto-cozze-nduja/",
+   "domain": "www.lamolisana.it",
+   "author": "La Molisana",
+   "cuisine": "italiana",
+   "shape": "rigatoni",
+   "servings": 2,
+   "totalMin": 33,
+   "ingredients": [
+    "rigatoni",
+    "cozze sgusciate surgelate",
+    "passata di pomodoro",
+    "'nduja",
+    "aglio",
+    "finocchietto o prezzemolo",
+    "olio extravergine d'oliva"
+   ],
+   "role": "iniziale",
+   "audit": {
+    "status": "needs_review",
+    "decision": "reserve",
+    "hash": "0000009ac1mg",
+    "findings": [
+     "M08: fonte riletta, 403.",
+     "Alternative cercate: impepata di cozze e 'nduja (senza pasta), paste con 'nduja e pomodoro senza cozze; la versione di America's Test Kitchen con cozze e 'nduja è riservata agli abbonati.",
+     "Cozze: se verificata servirà la nota di sicurezza sui molluschi."
+    ],
+    "reason": "fonte (lamolisana.it) ancora 403 in M08 e nessuna fonte alternativa leggibile di pasta con cozze e 'nduja: dosi e metodo non verificabili"
+   },
+   "approvable": false
+  },
+  {
+   "id": "M5-EXT-034",
+   "title": "Spaghetti con pollo, arachidi e verdure croccanti",
+   "description": "Spaghetti con pollo, arachidi e verdure croccanti. Il condimento valorizza petto di pollo, cavolo cappuccio, carota.",
+   "url": "https://damndelicious.net/2017/03/06/thai-peanut-chicken-noodles/",
+   "domain": "damndelicious.net",
+   "author": "Chungah Rhee",
+   "cuisine": "thai",
+   "shape": "spaghetti",
+   "servings": 2,
+   "totalMin": 29,
+   "ingredients": [
+    "spaghetti",
+    "petto di pollo",
+    "cavolo cappuccio",
+    "carota",
+    "cipollotto",
+    "burro di arachidi puro",
+    "salsa di soia",
+    "miele",
+    "zenzero",
+    "aceto di vino",
+    "aglio",
+    "olio di semi"
+   ],
+   "role": "iniziale",
+   "audit": {
+    "status": "needs_review",
+    "decision": "reserve",
+    "hash": "0000010azen7",
+    "findings": [
+     "Digest: FONTE NON LETTA; nessuna alternativa indicata.",
+     "Ricerca web non disponibile in questa sessione."
+    ],
+    "reason": "Fonte (Damn Delicious) non letta e nessuna fonte alternativa leggibile: dosi e metodo non confrontabili."
+   },
+   "approvable": false
+  },
+  {
+   "id": "M5-EXT-038",
+   "title": "Fusilli tiepidi con mais, avocado e lime stile elote",
+   "description": "Fusilli tiepidi con mais, avocado e lime stile elote. Il condimento valorizza mais in scatola sgocciolato, avocado, feta.",
+   "url": "https://www.chelseasmessyapron.com/mexican-street-corn-pasta-salad-2/comment-page-7/",
+   "domain": "www.chelseasmessyapron.com",
+   "author": "Chelsea Lords",
+   "cuisine": "messicana",
+   "shape": "fusilli",
+   "servings": 2,
+   "totalMin": 27,
+   "ingredients": [
+    "fusilli",
+    "mais in scatola sgocciolato",
+    "avocado",
+    "feta",
+    "yogurt greco",
+    "lime",
+    "cipollotto",
+    "paprika",
+    "peperoncino",
+    "olio extravergine d'oliva"
+   ],
+   "role": "iniziale",
+   "audit": {
+    "status": "needs_review",
+    "decision": "reserve",
+    "hash": "000001pchy7d",
+    "findings": [
+     "Fonte (Chelsea's Messy Apron, 6 persone): insalata fredda di mini farfalle con mais, bacon, cotija, fagioli neri, avocado, condimento di maionese, lime e sriracha.",
+     "La scheda (yogurt greco, feta, senza bacon, servita tiepida) non corrisponde alla fonte.",
+     "M08: gli altri ingredienti a cup sarebbero convertibili con la tabella C1, ma non la pasta: la dose della pasta non è ricavabile, quindi la ricetta non è riscrivibile.",
+     "URL della fonte è una pagina di commenti: da sostituire con quella canonica."
+    ],
+    "reason": "fonte letta ma diversa dalla scheda e la dose della pasta (2 cup di mini farfalle crude) non è convertibile con le tabelle ammesse; da riscrivere solo con una fonte in grammi"
+   },
+   "approvable": false
+  },
+  {
+   "id": "M5-EXT-040",
+   "title": "Penne con pollo, salsa piccante e formaggio stile Buffalo",
+   "description": "Penne con pollo, salsa piccante e formaggio stile Buffalo. Il condimento valorizza petto di pollo, carota, sedano.",
+   "url": "https://www.closetcooking.com/buffalo-chicken-pasta/",
+   "domain": "www.closetcooking.com",
+   "author": "Kevin Lynch, Closet Cooking",
+   "cuisine": "americana",
+   "shape": "penne",
+   "servings": 2,
+   "totalMin": 33,
+   "ingredients": [
+    "penne",
+    "petto di pollo",
+    "carota",
+    "sedano",
+    "cipolla",
+    "formaggio spalmabile",
+    "cheddar",
+    "salsa piccante all'aceto",
+    "brodo vegetale",
+    "olio extravergine d'oliva"
+   ],
+   "role": "riserva",
+   "audit": {
+    "status": "needs_review",
+    "decision": "reserve",
+    "hash": "000001h8g2ew",
+    "findings": [
+     "Fonte letta come pagina (4 persone).",
+     "Mancano nell'app panna, aglio, blue cheese (facoltativo), cipollotti e condimento ranch (facoltativo); burro al posto dell'olio.",
+     "Cipolla, carota, sedano, cheddar e pollo in cup: equivalenze in grammi da stimare."
+    ],
+    "reason": "Riserva: la fonte (4 persone) misura a cup solidi (cipolla, carota, sedano, cheddar, pollo già cotto sfilacciato) e prevede pollo già cotto, panna e blue cheese; l'app cuoce pollo crudo e usa brodo vegetale: servirebbero stime e riscrittura."
+   },
+   "approvable": false
+  },
+  {
+   "id": "M5-EXT-041",
+   "title": "Tagliatelle con polpettine svedesi e funghi",
+   "description": "Tagliatelle con polpettine svedesi e funghi. Il condimento valorizza manzo macinato, uovo, pangrattato.",
+   "url": "https://chefelizabethreese.com/one-pot-swedish-meatball-pasta/",
+   "domain": "chefelizabethreese.com",
+   "author": "Elizabeth Reese",
+   "cuisine": "internazionale",
+   "shape": "tagliatelle",
+   "servings": 2,
+   "totalMin": 41,
+   "ingredients": [
+    "tagliatelle secche all'uovo",
+    "manzo macinato",
+    "uovo",
+    "pangrattato",
+    "cipolla",
+    "champignon",
+    "brodo di carne",
+    "panna fresca",
+    "paprika",
+    "burro",
+    "prezzemolo"
+   ],
+   "role": "riserva",
+   "audit": {
+    "status": "needs_review",
+    "decision": "reserve",
+    "hash": "0000010c0nxu",
+    "findings": [
+     "Digest: FONTE NON LETTA; nessuna alternativa indicata.",
+     "Ricerca web non disponibile in questa sessione."
+    ],
+    "reason": "Riserva: fonte non letta e nessuna fonte alternativa leggibile; dosi e metodo non confrontabili."
+   },
+   "approvable": false
+  },
+  {
+   "id": "M5-EXT-044",
+   "title": "Maccheroni brasiliani con pollo, mais e crema di formaggio",
+   "description": "Maccheroni brasiliani con pollo, mais e crema di formaggio. Il condimento valorizza petto di pollo, mais in scatola, piselli surgelati.",
+   "url": "https://receitas.globo.com/tipos-de-prato/macarrao/macarrao-com-requeijao-e-frango-4d50d85d52e0b252bc007cb0.ghtml",
+   "domain": "receitas.globo.com",
+   "author": "Receitas Globo",
+   "cuisine": "latinoamericana",
+   "shape": "maccheroni",
+   "servings": 2,
+   "totalMin": 34,
+   "ingredients": [
+    "maccheroni",
+    "petto di pollo",
+    "mais in scatola",
+    "piselli surgelati",
+    "passata di pomodoro",
+    "formaggio spalmabile",
+    "brodo vegetale",
+    "cipolla",
+    "olio extravergine d'oliva"
+   ],
+   "role": "iniziale",
+   "audit": {
+    "status": "needs_review",
+    "decision": "reserve",
+    "hash": "000000pf9oon",
+    "findings": [
+     "Fonte letta: 500 g di spaghetti, 200 g di pollo sfilacciato già condito, 1 copo di requeijão, 1 lata di mais, 1 lata di piselli, 1 lata di sugo, 1 l d'acqua, 2 dadi, 300 g di mozzarella grattugiata, per 6.",
+     "La scheda usa maccheroni lessati a parte, pollo crudo, formaggio spalmabile e niente mozzarella: è un adattamento, non la ricetta della fonte.",
+     "M08: alternative brasiliane cercate (TudoGostoso): stesse misure a pacote e lata, non convertibili."
+    ],
+    "reason": "fonte (Receitas Globo) diversa dalla scheda e non riscrivibile: misure a copo e lata non convertibili, procedimento in una riga senza cottura della pasta"
+   },
+   "approvable": false
+  },
+  {
+   "id": "M5-EXT-047",
+   "title": "Noodles di riso con polpettine vietnamite, carote e cetriolo",
+   "description": "Noodles di riso con polpettine vietnamite, carote e cetriolo. Il condimento valorizza maiale macinato, carota, cetriolo.",
+   "url": "https://vickypham.com/blog/bun-cha-hanoi/",
+   "domain": "vickypham.com",
+   "author": "Vicky Pham",
+   "cuisine": "vietnamita",
+   "shape": "noodles",
+   "servings": 2,
+   "totalMin": 40,
+   "ingredients": [
+    "vermicelli di riso",
+    "maiale macinato",
+    "carota",
+    "cetriolo",
+    "scalogno",
+    "aglio",
+    "salsa di pesce",
+    "zucchero",
+    "aceto di riso",
+    "lime",
+    "lattuga",
+    "olio di semi"
+   ],
+   "role": "riserva",
+   "audit": {
+    "status": "needs_review",
+    "decision": "reserve",
+    "hash": "000000tywhmr",
+    "findings": [
+     "Fonte riletta (JSON-LD, Vicky Pham, 4 persone): 1½ lb di maiale, 14 oz di vermicelli, ¼ cup di citronella, 2 cup di papaya verde a fettine, salsa con ¾ cup di zucchero, ¾ cup di salsa di pesce e 2 cup di soda al cocco.",
+     "La scheda dell'app (polpettine, carote, cetriolo) andrebbe riscritta per intero; il passaggio della salamoia ('mix with water sugar and vinegar') non dice quale acqua."
+    ],
+    "reason": "Riserva: la fonte (bún chả Hanoi, 4 persone) è diversa dalla scheda (papaya verde in salamoia, soda al cocco, riso tostato in polvere) e misura la papaya verde a cup: nessuna voce adatta nelle tabelle C1 (King Arthur no, USDA solo papaya matura)."
+   },
+   "approvable": false
+  },
+  {
+   "id": "M5-EXT-056",
+   "title": "Tagliolini con merluzzo al limone",
+   "description": "Tagliolini con merluzzo al limone. Il condimento valorizza filetti di merluzzo scongelati, limone, olio extravergine d'oliva.",
+   "url": "https://www.findus.it/ricette/ricette-merluzzo/tagliolini-alla-mediterranea-con-merluzzo",
+   "domain": "www.findus.it",
+   "author": "Findus",
+   "cuisine": "italiana",
+   "shape": "tagliatelle",
+   "servings": 2,
+   "totalMin": 27,
+   "ingredients": [
+    "tagliolini freschi all'uovo",
+    "filetti di merluzzo scongelati",
+    "limone",
+    "olio extravergine d'oliva",
+    "prezzemolo"
+   ],
+   "role": "iniziale",
+   "audit": {
+    "status": "needs_review",
+    "decision": "reserve",
+    "hash": "00000029tt5q",
+    "findings": [
+     "Fonte riletta (JSON-LD, 2 persone): 100 g di tagliolini, 1 confezione/filetti di merluzzo, 2 limoni, olio senza dose; tempi e cottura del pesce 'come da indicazioni sul retro pacco'.",
+     "Non rimediabile con C1–C4: dose del pesce e cottura dipendono da un prodotto confezionato."
+    ],
+    "reason": "Riserva: la fonte (Findus) rimanda alle istruzioni sul retro della confezione per scongelamento e cottura del merluzzo e dosa '1 filetto' e '1 olio'; nessuna alternativa con lo stesso piatto letta."
+   },
+   "approvable": false
+  },
+  {
+   "id": "M5-EXT-075",
+   "title": "Noodles con tofu affumicato, carote e anacardi",
+   "description": "Noodles con tofu affumicato, carote e anacardi. Il condimento valorizza tofu affumicato, carote, anacardi.",
+   "url": "https://www.agrodolce.it/ricette/pasta-con-tofu-affumicato",
+   "domain": "www.agrodolce.it",
+   "author": "Roberta Favazzo",
+   "cuisine": "fusion",
+   "shape": "noodles",
+   "servings": 2,
+   "totalMin": 29,
+   "ingredients": [
+    "noodles di grano",
+    "tofu affumicato",
+    "carote",
+    "anacardi",
+    "peperoncino",
+    "aglio",
+    "salsa di soia",
+    "olio extravergine d'oliva",
+    "coriandolo o prezzemolo"
+   ],
+   "role": "iniziale",
+   "audit": {
+    "status": "needs_review",
+    "decision": "reserve",
+    "hash": "000001vvffxd",
+    "findings": [
+     "Rilettura M08: HTTP 403, non aggirata.",
+     "Ricerca di alternative: solo piatti diversi (zuppa di noodles al tofu affumicato Cookidoo, tofu saltato con anacardi Dissapore)."
+    ],
+    "reason": "Riserva: la fonte (Agrodolce) risponde 403 anche con la rete attiva e non c'è una ricetta alternativa con noodles, tofu affumicato, carote e anacardi insieme."
+   },
+   "approvable": false
+  },
+  {
+   "id": "M5-EXT-076",
+   "title": "Rigatoni con salsiccia e crema di mela, patata e curcuma",
+   "description": "Rigatoni con salsiccia e crema di mela, patata e curcuma. Il condimento valorizza mela, patata, salsiccia.",
+   "url": "https://gusto.giornaledibrescia.it/recipes/2535/pasta-mela-e-salsiccia",
+   "domain": "gusto.giornaledibrescia.it",
+   "author": "Nicola Zanardelli",
+   "cuisine": "italiana",
+   "shape": "rigatoni",
+   "servings": 2,
+   "totalMin": 38,
+   "ingredients": [
+    "rigatoni",
+    "mela",
+    "patata",
+    "salsiccia",
+    "curcuma",
+    "brodo vegetale",
+    "scalogno",
+    "vino rosso",
+    "rosmarino",
+    "parmigiano",
+    "burro",
+    "olio extravergine d'oliva"
+   ],
+   "role": "iniziale",
+   "audit": {
+    "status": "needs_review",
+    "decision": "reserve",
+    "hash": "0000016s6zmx",
+    "findings": [
+     "Fonte riletta: per 4 persone 320 g di pasta, 30 g di parmigiano, 10 g di burro acidulato; il resto senza dosi e la patata manca dall'elenco.",
+     "Non rimediabile con C1–C4: ingredienti principali senza dose."
+    ],
+    "reason": "Riserva: la fonte (Giornale di Brescia) non dosa gli ingredienti principali (1 salsiccia e 1 mela per 4, patata solo nel procedimento, brodo, curcuma e zucchero senza quantità): dosi a sentimento."
+   },
+   "approvable": false
+  },
+  {
+   "id": "M5-EXT-077",
+   "title": "Spaghetti con peperoni e crema di tonno e capperi",
+   "description": "Spaghetti con peperoni e crema di tonno e capperi. Il condimento valorizza peperone rosso, tonno sott'olio sgocciolato, pomodorini.",
+   "url": "https://ricetta.it/spaghetti-peperoni-e-crema-di-tonno",
+   "domain": "ricetta.it",
+   "author": "Carola Leardi",
+   "cuisine": "italiana",
+   "shape": "spaghetti",
+   "servings": 2,
+   "totalMin": 29,
+   "ingredients": [
+    "spaghetti",
+    "peperone rosso",
+    "tonno sott'olio sgocciolato",
+    "pomodorini",
+    "alici sott'olio",
+    "capperi",
+    "olive taggiasche",
+    "aglio",
+    "prezzemolo",
+    "peperoncino",
+    "olio extravergine d'oliva"
+   ],
+   "role": "riserva",
+   "audit": {
+    "status": "needs_review",
+    "decision": "reserve",
+    "hash": "000001t8xm7f",
+    "findings": [
+     "Fonte letta (JSON-LD e pagina): '10 g di pomodorini' anche nel testo della pagina; non è un'incoerenza interna rimediabile con C4.",
+     "Il resto della ricetta è trascrivibile: basterebbe una conferma della dose dei pomodorini."
+    ],
+    "reason": "Riserva: la fonte (Ricetta.it, 4 persone) indica '10 g di pomodorini', dose palesemente errata e non correggibile senza inventare; olive a manciata."
+   },
+   "approvable": false
+  }
+ ]
+}

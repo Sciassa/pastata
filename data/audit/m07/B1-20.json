@@ -1,0 +1,180 @@
+{
+ "candidate_id": "B1-20",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://buonissimo.it/lericette/pasta-alla-eoliana-279500",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 4 (400 g di spaghetti, 250 g di tonno, 15 pomodorini, 15 olive); capperi, peperoncino e olio q.b.",
+  "tempi": "sugo 15 min avviato mentre l'acqua bolle: totale 23 (fonte 25)",
+  "passaggi": "metodo della fonte: sugo cotto 10 minuti, tonno e prezzemolo alla fine",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine, pesce"
+ },
+ "findings": [
+  "Pepe presente nella fonte: aggiunto.",
+  "Cottura del sugo 10 minuti come nella fonte (l'app 5-6).",
+  "Olive denocciolate e a pezzetti come nella fonte."
+ ],
+ "decision": "publish",
+ "patch": {
+  "ingredients": [
+   {
+    "name": "spaghetti",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 400,
+    "unit": "g"
+   },
+   {
+    "name": "tonno sott'olio",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "note": "la fonte dice solo «tonno», a tocchetti",
+    "qty": 250,
+    "unit": "g"
+   },
+   {
+    "name": "pomodorini ciliegini",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 15,
+    "unit": "pz"
+   },
+   {
+    "name": "olive nere",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false,
+    "qty": 15,
+    "unit": "pz",
+    "note": "denocciolate"
+   },
+   {
+    "name": "capperi",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "note": "dissalati se sotto sale",
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "aglio",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": 1,
+    "unit": "spicchio"
+   },
+   {
+    "name": "peperoncino fresco",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "prezzemolo",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false,
+    "qty": 1,
+    "unit": "ciuffo",
+    "note": "un mazzetto"
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "sale",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "pepe nero",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Porta a bollore abbondante acqua in una pentola capiente e salala.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "salt-water"
+   },
+   {
+    "text": "Taglia a metà i pomodorini, trita aglio e prezzemolo, sciacqua i capperi (dissalali se sono sotto sale), denocciola le olive e tagliale a pezzetti; taglia il tonno a tocchetti.",
+    "minutes": 6,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "Metti i pomodorini in padella con l'olio e l'aglio e lasciali insaporire qualche minuto.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Unisci capperi, olive e peperoncino, regola di sale e pepe e cuoci per 10 minuti.",
+    "minutes": 10,
+    "timer_min": 10,
+    "technique": "simmer"
+   },
+   {
+    "text": "Intanto cuoci gli spaghetti al dente.",
+    "minutes": 10,
+    "timer_min": 10,
+    "technique": "boil"
+   },
+   {
+    "text": "Alza la fiamma, aggiungi al sugo il tonno e gran parte del prezzemolo e cuoci altri 2 minuti.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "simmer"
+   },
+   {
+    "text": "Scola la pasta, mantecala nel sugo e servi con il prezzemolo rimasto.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "prep_min": 6,
+  "cook_min": 15,
+  "total_min": 23,
+  "source_total_min": 25,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://buonissimo.it/lericette/pasta-alla-eoliana-279500"
+ }
+}

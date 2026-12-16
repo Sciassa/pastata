@@ -1,0 +1,165 @@
+{
+ "candidate_id": "B2-06",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://jamieoliver.com/recipes/pasta/sicilian-tuna-pasta",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 4 (300 g di conchiglie, 500 g di pomodorini, 220 g di tonno, 4 cucchiaini colmi di capperi, 1 cucchiaio di origano)",
+  "tempi": "fonte 14 di cottura; con l'acqua totale 24",
+  "passaggi": "metodo della fonte: capperi fritti in olio d'oliva, tonno sgocciolato, due mestoli d'acqua di cottura",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine, pesce"
+ },
+ "findings": [
+  "Capperi fritti in un cucchiaio d'olio d'oliva, non nell'olio del tonno: il tonno va sgocciolato come nella fonte.",
+  "Origano 1 cucchiaio; olio separato tra frittura (1 cucchiaio) e filo finale (1 cucchiaino); pepe aggiunto.",
+  "Tolte le dosi nei passaggi (una tazza, un cucchiaio)."
+ ],
+ "decision": "publish",
+ "patch": {
+  "description_it": "Capperi fritti nell'olio finché croccanti, pomodorini con origano e tonno sbriciolato che sobbollono con l'acqua di cottura mentre la pasta finisce di cuocere.",
+  "ingredients": [
+   {
+    "name": "conchiglie",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": true,
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "name": "tonno sott'olio",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": true,
+    "note": "un vasetto, sgocciolato",
+    "qty": 220,
+    "unit": "g"
+   },
+   {
+    "name": "pomodorini misti",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 500,
+    "unit": "g"
+   },
+   {
+    "name": "capperi piccoli",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": true,
+    "note": "cucchiaini colmi, ben asciugati",
+    "qty": 4,
+    "unit": "cucchiaino"
+   },
+   {
+    "name": "origano secco",
+    "group": "dispensa",
+    "essential": true,
+    "optional": false,
+    "pantry": true,
+    "qty": 1,
+    "unit": "cucchiaio"
+   },
+   {
+    "name": "olio d'oliva",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": 1,
+    "unit": "cucchiaio",
+    "note": "per i capperi"
+   },
+   {
+    "name": "sale",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "qty": 1,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "a crudo",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pepe nero",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Porta a bollore abbondante acqua in una pentola capiente e salala.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "salt-water"
+   },
+   {
+    "text": "Intanto taglia a metà i pomodorini e asciuga bene i capperi.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "Cuoci le conchiglie per il tempo indicato sulla confezione.",
+    "minutes": 12,
+    "timer_min": 12,
+    "technique": "boil"
+   },
+   {
+    "text": "Nel frattempo scalda l'olio d'oliva in una padella antiaderente ampia a fuoco medio-alto e friggi i capperi finché sono molto croccanti; toglili e tienili da parte, lasciando l'olio in padella.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "crisp"
+   },
+   {
+    "text": "Aggiungi i pomodorini e gran parte dell'origano.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Sgocciola il tonno e sbriciolalo nella padella, aggiungi due mestoli d'acqua di cottura e lascia sobbollire finché la pasta è pronta.",
+    "minutes": 6,
+    "timer_min": null,
+    "technique": "simmer"
+   },
+   {
+    "text": "Scola la pasta tenendo da parte un po' d'acqua e saltala nel sugo, allungando con un goccio d'acqua se serve; regola di sale e pepe.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "Servi con i capperi croccanti, l'origano rimasto sparso dall'alto e un filo d'olio extravergine.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://jamieoliver.com/recipes/pasta/sicilian-tuna-pasta"
+ }
+}

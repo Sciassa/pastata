@@ -1,0 +1,161 @@
+{
+ "candidate_id": "B1-22",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://dissapore.com/ricette/pasta-e-cavolfiore",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 4 (1 cavolfiore, 400 g di pasta, 2 spicchi d'aglio, 5 cucchiai d'olio); acqua e pecorino q.b.",
+  "tempi": "fonte 20/15/35: totale confermato",
+  "passaggi": "metodo della fonte: aglio tolto dall'olio, cavolfiore stufato e schiacciato, pasta cotta coperta 10 minuti",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine, latte"
+ },
+ "findings": [
+  "Pasta: unità «pz» della bozza corretta in g (400 g).",
+  "Cavolfiore intero come nella fonte (la nota indicava mezzo).",
+  "Acqua senza dose nella fonte: q.b. al posto di 1,5 l; tolti i ml dai passaggi.",
+  "Pecorino in superficie come nella fonte, senza mantecatura."
+ ],
+ "decision": "publish",
+ "patch": {
+  "ingredients": [
+   {
+    "name": "mezze maniche o pasta mista",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 400,
+    "unit": "g"
+   },
+   {
+    "name": "cavolfiore",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "note": "in cimette",
+    "qty": 1,
+    "unit": "pz"
+   },
+   {
+    "name": "aglio",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": 2,
+    "unit": "spicchio"
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": 5,
+    "unit": "cucchiaio"
+   },
+   {
+    "name": "peperoncino secco",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": 1,
+    "unit": "pizzico"
+   },
+   {
+    "name": "pecorino romano grattugiato",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "acqua bollente",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb",
+    "scale": "asNeeded"
+   },
+   {
+    "name": "sale",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "pepe nero",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb"
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Metti a scaldare una pentola d'acqua e tienila bollente per tutta la cottura.",
+    "minutes": 5,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "Lava il cavolfiore e ricava le cimette, scartando foglie e torsolo; sbuccia l'aglio, togli l'eventuale germoglio e affettalo.",
+    "minutes": 5,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "In una casseruola scalda l'olio con l'aglio e il peperoncino finché l'olio prende sapore, poi togli le fettine d'aglio.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Rosola le cimette nell'olio per 2 minuti, aggiungi un mestolo d'acqua bollente, copri e cuoci finché il cavolfiore si schiaccia con la forchetta.",
+    "minutes": 12,
+    "timer_min": 12,
+    "technique": "simmer"
+   },
+   {
+    "text": "Schiaccia il cavolfiore con la forchetta fino a una crema grossolana.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "mix"
+   },
+   {
+    "text": "Aggiungi le mezze maniche (o la pasta mista), il sale e almeno due mestoli d'acqua bollente; copri e cuoci per 10 minuti, unendo altra acqua se serve, poi scopri e fai evaporare il liquido in eccesso.",
+    "minutes": 12,
+    "timer_min": 10,
+    "technique": "simmer"
+   },
+   {
+    "text": "Servi con una macinata di pepe e una spolverata di pecorino.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "prep_min": 8,
+  "cook_min": 27,
+  "total_min": 35,
+  "source_total_min": 35,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://dissapore.com/ricette/pasta-e-cavolfiore"
+ }
+}

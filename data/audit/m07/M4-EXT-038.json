@@ -1,0 +1,136 @@
+{
+ "candidate_id": "M4-EXT-038",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://www.lacucinaitaliana.it/ricetta/primibigoli-in-salsa/",
+ "source_servings": 2,
+ "checks": {
+  "quantità": "dalla fonte per 2: 150 g bigoli, 40 g acciughe, 1 cipolla piccola; vino «un bicchiere scarso» dal procedimento",
+  "tempi": "fonte 30 min; la pasta si cuoce dopo la salsa: 38 realistici",
+  "passaggi": "metodo della fonte: cipolla con vino e acqua, acciughe sciolte, tre quarti della salsa frullati con acqua di cottura",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine, pesce, solfiti (vino)"
+ },
+ "findings": [
+  "Dosi già della fonte (2 persone); vino q.b. → «un bicchiere scarso» del procedimento.",
+  "Pepe non nella fonte: tolto; aggiunto il sale (poco) per l'acqua, presente nella fonte.",
+  "Frullatura di tre quarti della salsa con acqua di cottura, prima facoltativa e parziale.",
+  "Formato: bigoli nella fonte, spaghettoni mantenuti con nota.",
+  "Totale 35 → 38 min."
+ ],
+ "decision": "publish",
+ "patch": {
+  "ingredients": [
+   {
+    "name": "spaghettoni",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 150,
+    "unit": "g",
+    "note": "bigoli nella fonte"
+   },
+   {
+    "name": "cipolla dorata",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 1,
+    "unit": "pz",
+    "note": "piccola"
+   },
+   {
+    "name": "acciughe sott’olio",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 40,
+    "unit": "g"
+   },
+   {
+    "name": "vino bianco secco",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 1,
+    "unit": "bicchiere",
+    "note": "scarso"
+   },
+   {
+    "name": "olio extravergine d’oliva",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "poco, per l'acqua",
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 2,
+  "steps": [
+   {
+    "text": "Trita la cipolla e metti a bollire l'acqua per la pasta, salandola meno del solito perché la salsa è già sapida.",
+    "minutes": 5,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "Soffriggi dolcemente la cipolla in padella con un velo d'olio.",
+    "minutes": 5,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Aggiungi il vino e un po' d'acqua bollente e lascia asciugare a fuoco basso.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "simmer"
+   },
+   {
+    "text": "Unisci le acciughe con ancora un po' d'acqua bollente e mescola finché si sciolgono; spegni.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Cuoci gli spaghettoni al dente.",
+    "minutes": 12,
+    "timer_min": 12,
+    "technique": "boil"
+   },
+   {
+    "text": "Trasferisci tre quarti della salsa in una ciotola, aggiungi un mestolo d'acqua di cottura e frulla con il frullatore a immersione.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "blend"
+   },
+   {
+    "text": "Riaccendi il fuoco sotto la padella con la salsa rimasta, unisci gli spaghettoni scolati e la salsa frullata, mescola e servi.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "prep_min": 5,
+  "cook_min": 33,
+  "total_min": 38,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://www.lacucinaitaliana.it/ricetta/primibigoli-in-salsa/"
+ }
+}

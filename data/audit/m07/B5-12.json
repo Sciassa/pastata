@@ -1,0 +1,201 @@
+{
+ "candidate_id": "B5-12",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://blog.giallozafferano.it/maniamore/pasta-con-le-sarde-a-mare",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 4 (280 g di bucatini, 6 acciughe, 1 cucchiaio di uvetta e pinoli, mezzo bicchiere di vino, 40 ml d'olio)",
+  "tempi": "fonte senza tempi; acqua 10, finocchietto 8, sugo 10 in parallelo, pasta 11: 40",
+  "passaggi": "metodo della fonte: finocchietto lessato nell'acqua della pasta, sugo con acciughe, uvetta, pinoli, zafferano e vino, mollica tostata con olio, sale e zucchero",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine, pesce, frutta a guscio, solfiti"
+ },
+ "findings": [
+  "Uvetta 1 cucchiaio (non 2) e vino mezzo bicchiere come nella fonte.",
+  "Mollica atturrata con un cucchiaino d'olio, un pizzico di sale e uno di zucchero (non a secco); non facoltativa.",
+  "Ordine della fonte: uvetta, pinoli, acqua del finocchietto, concentrato e zafferano, poi finocchietto e vino; cottura 10 minuti."
+ ],
+ "decision": "publish",
+ "patch": {
+  "ingredients": [
+   {
+    "name": "bucatini",
+    "qty": 280,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "finocchietto selvatico",
+    "qty": 2,
+    "unit": "ciuffo",
+    "group": "condimento",
+    "essential": true,
+    "note": "due mazzetti; in alternativa le barbe verdi dei finocchi",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "cipolla",
+    "qty": 1,
+    "unit": "pz",
+    "group": "condimento",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "acciughe sott'olio",
+    "qty": 6,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "zafferano",
+    "qty": 2,
+    "unit": "pz",
+    "group": "condimento",
+    "note": "bustine",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "pinoli",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "uvetta",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "vino bianco",
+    "qty": 0.5,
+    "unit": "bicchiere",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "concentrato di pomodoro",
+    "qty": 1,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "qty": 40,
+    "unit": "ml",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "sale e pepe",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pangrattato",
+    "qty": 50,
+    "unit": "g",
+    "group": "guarnizione",
+    "component": "mollica",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio extravergine per la mollica",
+    "qty": 1,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "component": "mollica",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "zucchero",
+    "qty": 1,
+    "unit": "pizzico",
+    "group": "dispensa",
+    "pantry": true,
+    "component": "mollica",
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Pulisci il finocchietto e taglialo a pezzi. Lessalo in abbondante acqua salata finché è tenero, poi scolalo senza buttare l'acqua (servirà per la pasta) e sminuzzalo finemente.",
+    "minutes": 18,
+    "timer_min": 8,
+    "technique": "boil"
+   },
+   {
+    "text": "Trita la cipolla e soffriggila nell'olio in una padella capiente; aggiungi le acciughe e falle sciogliere mescolando con un cucchiaio di legno.",
+    "minutes": 6,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Unisci uvetta, pinoli, un mestolo dell'acqua del finocchietto, il concentrato e lo zafferano; aggiungi il finocchietto, sala, pepa e sfuma con il vino. Cuoci una decina di minuti.",
+    "minutes": 10,
+    "timer_min": 10,
+    "technique": "simmer"
+   },
+   {
+    "text": "Intanto scalda l'olio per la mollica in un padellino, aggiungi il pangrattato con un pizzico di sale e lo zucchero e fallo abbrustolire circa 2 minuti senza bruciarlo.",
+    "minutes": 2,
+    "timer_min": 2,
+    "technique": "toast"
+   },
+   {
+    "text": "Riporta a bollore l'acqua del finocchietto e cuoci i bucatini al dente.",
+    "minutes": 11,
+    "timer_min": 11,
+    "technique": "boil"
+   },
+   {
+    "text": "Scola la pasta, condiscila con il sugo e servi con la mollica abbrustolita.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "prep_min": 10,
+  "cook_min": 30,
+  "total_min": 40,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://blog.giallozafferano.it/maniamore/pasta-con-le-sarde-a-mare"
+ }
+}

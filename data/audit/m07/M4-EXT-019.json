@@ -1,0 +1,140 @@
+{
+ "candidate_id": "M4-EXT-019",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://blog.giallozafferano.it/unavitaincucina/ricetta-pasta-con-crema-di-melanzane-e-ricotta/",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "dalla fonte per 4: 360 g pasta, 2 melanzane, 250 g ricotta, 30 g parmigiano, 1 spicchio",
+  "tempi": "fonte 20+25; rosolatura 15 min, pasta in parallelo: 35",
+  "passaggi": "melanzane pelate e rosolate (senza acqua né coperchio) come nella fonte",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine, latte"
+ },
+ "findings": [
+  "Dosi già della fonte (4 persone); aglio in spicchi.",
+  "Melanzane pelate e solo rosolate 15 minuti: tolta la cottura coperta con acqua.",
+  "Totale 29 → 35 min."
+ ],
+ "decision": "publish",
+ "patch": {
+  "ingredients": [
+   {
+    "name": "fusilli",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 360,
+    "unit": "g",
+    "note": "nella fonte pasta senza formato indicato"
+   },
+   {
+    "name": "melanzane",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 2,
+    "unit": "pz"
+   },
+   {
+    "name": "ricotta",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 250,
+    "unit": "g"
+   },
+   {
+    "name": "Parmigiano Reggiano",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 30,
+    "unit": "g"
+   },
+   {
+    "name": "basilico",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "aglio",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": 1,
+    "unit": "spicchio"
+   },
+   {
+    "name": "olio extravergine d’oliva",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "sale",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "pepe nero",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb"
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Spunta e pela le melanzane e riducile in dadini piccoli. Metti sul fuoco l'acqua per la pasta.",
+    "minutes": 15,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "In padella fai appassire l'aglio nell'olio, unisci le melanzane e rosolale circa 15 minuti; sala. Intanto sala l'acqua e cuoci i fusilli al dente.",
+    "minutes": 15,
+    "timer_min": 15,
+    "technique": "saute"
+   },
+   {
+    "text": "Frulla quasi tutte le melanzane con la ricotta, il parmigiano, il basilico e il pepe nero fino a una crema e rimettila in padella.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "blend"
+   },
+   {
+    "text": "Unisci la pasta scolata al condimento e completa con le melanzane tenute da parte.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "prep_min": 15,
+  "cook_min": 20,
+  "total_min": 35,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://blog.giallozafferano.it/unavitaincucina/ricetta-pasta-con-crema-di-melanzane-e-ricotta/"
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "candidate_id": "B4-01",
+ "status": "needs_review",
+ "reviewed_at": "2026-12-16",
+ "source_read": "none",
+ "source_url": "https://justonecookbook.com/miso-butter-pasta-with-tuna-cabbage",
+ "source_servings": null,
+ "checks": {
+  "fonte": "non letta: HTTP 403"
+ },
+ "findings": [
+  "Fonte non leggibile: nessun confronto possibile."
+ ],
+ "decision": "archive",
+ "reason": "fonte (justonecookbook.com) non leggibile (HTTP 403, rete non consentita) e nessuna alternativa: dosi e metodo non verificabili",
+ "patch": {}
+}

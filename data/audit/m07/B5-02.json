@@ -1,0 +1,123 @@
+{
+ "candidate_id": "B5-02",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "page",
+ "source_url": "https://offbeatbudapest.com/hungarian-food-recipes/cottage-cheese-noodles-turos-csusza",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "trascritte dalla pagina per 4 (350 g di pasta, 225 g di pancetta, 500 g di túró, 400 g di panna acida)",
+  "tempi": "fonte 20; acqua 10 + pasta 8 + condimento: 22",
+  "passaggi": "metodo della fonte: pasta passata nel grasso, túró e panna acida mescolati a fuoco basso, ciccioli sopra",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine, uova, latte"
+ },
+ "findings": [
+  "Dosi ridotte 'per un piatto equilibrato' sostituite con quelle della fonte per 4.",
+  "Pasta della fonte: csusza o lasagne spezzate (non tagliatelle).",
+  "Panna acida e formaggio si mescolano alla pasta a fuoco basso, non sopra a crudo; tolti aneto, erba cipollina e pepe non presenti."
+ ],
+ "decision": "publish",
+ "patch": {
+  "pasta_shape": "lasagne",
+  "pasta_alternatives": [
+   "tagliatelle",
+   "farfalle"
+  ],
+  "mistakes": [
+   "Usare un formaggio fresco molto umido: il condimento diventa acquoso invece che granuloso",
+   "Fuoco alto dopo panna acida e túró: si separano",
+   "Pancetta tolta troppo presto: i ciccioli devono essere croccanti"
+  ],
+  "ingredients": [
+   {
+    "name": "csusza o lasagne secche all'uovo spezzate",
+    "qty": 350,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "note": "lasagne spezzate in pezzi di circa 4 cm",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "pancetta affumicata (o lardo affumicato, bacon)",
+    "qty": 225,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "note": "senza cotenna, a cubetti di 1 cm",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "túró o quark ben asciutto",
+    "qty": 500,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "note": "in alternativa fiocchi di latte sgranati e scolati",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "panna acida",
+    "qty": 400,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sale",
+    "qty": 1,
+    "unit": "pizzico",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "abbondante, più quello per l'acqua",
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Metti la pancetta a cubetti in una padella larga e falla sciogliere a fuoco medio 8-10 minuti, finché è dorata e croccante; toglila con una schiumarola e tieni il grasso in padella.",
+    "minutes": 10,
+    "timer_min": 9,
+    "technique": "crisp"
+   },
+   {
+    "text": "Intanto porta a bollore acqua salata e cuoci al dente la csusza o le lasagne spezzate, 7-8 minuti.",
+    "minutes": 18,
+    "timer_min": 8,
+    "technique": "boil"
+   },
+   {
+    "text": "Scola la pasta, versala nella padella e mescolala bene col grasso caldo finché è lucida (se vuoi lascia abbrustolire un po' i bordi a fuoco medio-alto).",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "Abbassa al minimo, aggiungi panna acida, túró e il sale e mescola bene con la pasta.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "mix"
+   },
+   {
+    "text": "Distribuisci nei piatti, cospargi con i ciccioli di pancetta e servi subito.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "prep_min": 5,
+  "cook_min": 18,
+  "total_min": 22,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://offbeatbudapest.com/hungarian-food-recipes/cottage-cheese-noodles-turos-csusza"
+ }
+}

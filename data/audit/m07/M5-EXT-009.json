@@ -1,0 +1,166 @@
+{
+ "candidate_id": "M5-EXT-009",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://www.prodottitipicitoscani.it/ricette-con-pasta/ricetta-con-carciofi/spaghetti-con-carciofi-e-pancetta",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "trascritte dalla fonte (JSON-LD) per 4",
+  "tempi": "fonte 45 min totali: pulizia e sbollentatura dei carciofi, rosolatura, stufatura e pasta",
+  "passaggi": "carciofi freschi sbollentati e poi stufati con pancetta e cipolla, sfumati col vino, pasta mantecata con acqua di cottura e parmigiano",
+  "sicurezza": "nessun punto critico",
+  "allergeni": "glutine, latte (parmigiano), solfiti (vino)"
+ },
+ "findings": [
+  "Fonte ora leggibile (429 in M07): ricetta per circa 4 persone.",
+  "Dosi per 2 sostituite con quelle della fonte: 350 g di spaghetti, 3 carciofi freschi (non cuori surgelati), 80 g di pancetta, 3 cucchiai di vino, 1,5 di olio, 4 cucchiaini di parmigiano; aggiunti sale e peperoncino, presenti nella fonte.",
+  "Metodo della fonte: carciofi mondati, affettati e sbollentati prima della stufatura; la pancetta resta nel condimento.",
+  "Tempo totale 30 → 45 min, come dichiara la fonte: la pulizia dei carciofi freschi richiede tempo."
+ ],
+ "decision": "publish",
+ "reason": "promossa M08: fonte originale (Prodotti Tipici Toscani) ora letta, dosi per 4 dichiarate",
+ "patch": {
+  "description_it": "Carciofi freschi sbollentati e stufati con pancetta, cipolla e un pizzico di peperoncino, sfumati col vino e finiti con il parmigiano.",
+  "source_publication": "Prodotti Tipici Toscani",
+  "source_evidence": "Ricetta 'Spaghetti con carciofi e pancetta' di prodottitipicitoscani.it letta (JSON-LD): 350 g di spaghetti, 3 carciofi, 80 g di pancetta, cipolla, vino, parmigiano, per circa 4; tempo totale 45 min.",
+  "substitutions": [
+   "Cuori di carciofo surgelati al posto dei carciofi freschi, senza sbollentarli."
+  ],
+  "mistakes": [
+   "Non lasciare asciugare troppo i carciofi: aggiungi poca acqua se serve.",
+   "Tieni da parte l'acqua di cottura per mantecare."
+  ],
+  "equipment": [
+   "2 pentole",
+   "padella",
+   "coltello",
+   "tagliere",
+   "colapasta"
+  ],
+  "ingredients": [
+   {
+    "name": "spaghetti",
+    "qty": 350,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "carciofi",
+    "qty": 3,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "pancetta a cubetti",
+    "qty": 80,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "cipolla",
+    "qty": 1,
+    "unit": "pz",
+    "group": "condimento",
+    "note": "piccola",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "vino bianco secco",
+    "qty": 3,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio extravergine d’oliva",
+    "qty": 1.5,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "peperoncino piccante",
+    "qty": 1,
+    "unit": "pizzico",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "parmigiano grattugiato",
+    "qty": 4,
+    "unit": "cucchiaino",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Monda i carciofi togliendo foglie esterne dure, punte e barba, affettali e sbollentali per qualche minuto in acqua bollente; scolali. Trita la cipolla a dadini.",
+    "minutes": 12,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "In una padella scalda l'olio, unisci la pancetta e la cipolla e falle rosolare a fuoco vivace per qualche minuto, facendole saltare.",
+    "minutes": 4,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Aggiungi i carciofi affettati con un po' d'acqua, sala e unisci il peperoncino; lasciali cuocere finché sono teneri. Intanto porta a bollore l'acqua per la pasta.",
+    "minutes": 8,
+    "timer_min": null,
+    "technique": "simmer"
+   },
+   {
+    "text": "Sfuma i carciofi con il vino bianco e intanto cuoci gli spaghetti in acqua salata.",
+    "minutes": 10,
+    "timer_min": 10,
+    "technique": "boil"
+   },
+   {
+    "text": "Scola gli spaghetti tenendo da parte un po' d'acqua di cottura, uniscili al condimento e amalgama aggiungendo qualche cucchiaio d'acqua di cottura; spolvera con il parmigiano e servi subito.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "prep_min": 15,
+  "cook_min": 30,
+  "total_min": 45,
+  "source_total_min": 45,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://www.prodottitipicitoscani.it/ricette-con-pasta/ricetta-con-carciofi/spaghetti-con-carciofi-e-pancetta"
+ }
+}
