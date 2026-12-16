@@ -1,0 +1,279 @@
+{
+ "candidate_id": "M4-EXT-026",
+ "status": "corrected_pending_review",
+ "reviewed_at": "2026-12-16",
+ "source_read": "page",
+ "source_url": "https://en.ceciliatupac.com/post/peruvian-beef-tallarin-saltado",
+ "source_servings": 5,
+ "checks": {
+  "quantità": "trascritte dalla pagina (500 g spaghetti, 500 g manzo, condimento della carne e del saltato)",
+  "porzioni": "non dichiarate: 5 stimate (100 g di pasta a testa)",
+  "tempi": "non dichiarati: stima editoriale",
+  "passaggi": "la pagina descrive solo la sequenza (carne condita e fritta, poi saltata con pasta e verdure): passaggi editoriali",
+  "allergeni": "glutine, soia, molluschi (salsa di ostriche, facoltativa), sesamo (facoltativo)"
+ },
+ "findings": [
+  "Ingredienti trascritti dalla pagina, che non dichiara porzioni né procedimento: 5 porzioni stimate.",
+  "La versione precedente (dosi per 2, peperone al posto dell'ají, senza coriandolo, origano, salsa di ostriche) non era la trascrizione della fonte: lista rifatta.",
+  "Brodo «1/4» senza unità: q.b. con nota.",
+  "Resta in riserva: metodo e porzioni non verificabili."
+ ],
+ "decision": "reserve",
+ "reason": "la pagina riporta solo gli ingredienti: porzioni e procedimento non dichiarati, brodo «1/4» senza unità",
+ "patch": {
+  "allergens": [
+   "glutine",
+   "soia",
+   "molluschi",
+   "sesamo"
+  ],
+  "ingredients": [
+   {
+    "name": "spaghetti",
+    "qty": 500,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "controfiletto di manzo",
+    "qty": 500,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "component": "carne",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "pasta d'aglio per la carne",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "component": "carne",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "salsa di soia per la carne",
+    "qty": 3,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "component": "carne",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "pepe nero macinato",
+    "qty": 1,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "component": "carne",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "cumino in polvere",
+    "qty": 1,
+    "unit": "cucchiaino",
+    "group": "condimento",
+    "component": "carne",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "olio di semi",
+    "qty": 4,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pasta d'aglio",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "estratto di zenzero",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "cipolle rosse",
+    "qty": 2,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "pomodori",
+    "qty": 4,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "peperone arancione",
+    "qty": 1,
+    "unit": "pz",
+    "group": "condimento",
+    "note": "o 2 ají amarillo",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "aceto di vino",
+    "qty": 3,
+    "qty_max": 4,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "note": "rosso o bianco",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "salsa di soia",
+    "qty": 6,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "salsa di ostriche",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "optional": true,
+    "essential": false,
+    "pantry": false
+   },
+   {
+    "name": "brodo di manzo o di pollo",
+    "qty": null,
+    "unit": "qb",
+    "group": "condimento",
+    "note": "«1/4» senza unità nella fonte",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "cipollotto",
+    "qty": 1,
+    "unit": "pz",
+    "group": "guarnizione",
+    "note": "solo la parte verde",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "coriandolo tritato",
+    "qty": 2,
+    "qty_max": 3,
+    "unit": "cucchiaio",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "origano secco",
+    "qty": 1,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "olio di sesamo",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "optional": true,
+    "note": "2-3 gocce",
+    "essential": false,
+    "pantry": false
+   }
+  ],
+  "servings": 5,
+  "steps": [
+   {
+    "text": "Metti a bollire l'acqua salata per gli spaghetti. Taglia il manzo a striscioline e condiscilo con la pasta d'aglio per la carne, la salsa di soia per la carne, il pepe nero, il cumino e il sale.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "marinate"
+   },
+   {
+    "text": "Taglia le cipolle e i pomodori a spicchi e il peperone a listarelle; trita il verde del cipollotto.",
+    "minutes": 5,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "Cuoci gli spaghetti al dente e scolali.",
+    "minutes": 10,
+    "timer_min": 10,
+    "technique": "boil"
+   },
+   {
+    "text": "In un wok o in una padella molto calda scalda parte dell'olio e rosola il manzo a fuoco vivo per pochi minuti; tienilo da parte.",
+    "minutes": 4,
+    "timer_min": null,
+    "technique": "fry"
+   },
+   {
+    "text": "Nell'olio restante salta la pasta d'aglio e lo zenzero, poi le cipolle e il peperone per un paio di minuti; aggiungi i pomodori, l'aceto, la salsa di soia, la salsa di ostriche, il brodo e l'origano.",
+    "minutes": 4,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Rimetti il manzo, aggiungi gli spaghetti e salta a fuoco vivo finché il condimento li avvolge; completa con cipollotto, coriandolo e qualche goccia di olio di sesamo.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "prep_min": 15,
+  "cook_min": 20,
+  "total_min": 35,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://en.ceciliatupac.com/post/peruvian-beef-tallarin-saltado"
+ }
+}

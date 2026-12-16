@@ -1,0 +1,172 @@
+{
+ "candidate_id": "B1-09",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://tavolartegusto.it/ricetta/orecchiette-alle-cime-di-rapa",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 4 (320 g di orecchiette fresche, 1 kg di cime di rapa, 6 acciughe, 70 g di olio)",
+  "tempi": "fonte 20/20/40: pulizia di 1 kg di cime e cottura in sequenza",
+  "passaggi": "metodo della fonte: cime 7-8 min, poi pasta nella stessa acqua, mantecatura in padella",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine, pesce"
+ },
+ "findings": [
+  "Pasta fresca come nella fonte (l'app indicava secche): tempi delle secche in nota.",
+  "Olio 70 g della fonte diviso in 50 g per il pangrattato e 20 g per il soffritto.",
+  "Sale: la bozza l'aveva abbinato alla riga del pangrattato; reso q.b. (sale grosso per l'acqua).",
+  "Ordine dei passaggi riallineato alla fonte (cime 7-8 minuti prima della pasta); tolte le dosi nei passaggi.",
+  "Totale 30 → 40 min come nella fonte."
+ ],
+ "decision": "publish",
+ "patch": {
+  "ingredients": [
+   {
+    "name": "orecchiette fresche",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "note": "con le secche la cottura è di 8-10 minuti",
+    "qty": 320,
+    "unit": "g"
+   },
+   {
+    "name": "cime di rapa",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "note": "peso lordo",
+    "qty": 1000,
+    "unit": "g"
+   },
+   {
+    "name": "acciughe sott'olio",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "note": "filetti",
+    "qty": 6,
+    "unit": "pz"
+   },
+   {
+    "name": "aglio",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": 1,
+    "unit": "spicchio"
+   },
+   {
+    "name": "peperoncino",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false,
+    "qty": 1,
+    "unit": "pz",
+    "note": "fresco, o 2 secchi"
+   },
+   {
+    "name": "pangrattato",
+    "group": "guarnizione",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 50,
+    "unit": "g"
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": 20,
+    "unit": "g",
+    "note": "per il soffritto, più un filo in mantecatura"
+   },
+   {
+    "name": "sale",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb",
+    "note": "grosso, per l'acqua"
+   },
+   {
+    "name": "olio extravergine d'oliva per il pangrattato",
+    "qty": 50,
+    "unit": "g",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Pulisci le cime di rapa tenendo solo cimette e parti tenere, eliminando i gambi duri anche al centro delle foglie; tagliale in pezzi di 3 cm al massimo e lavale.",
+    "minutes": 15,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "Metti sul fuoco una pentola con abbondante acqua e il sale grosso.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "salt-water"
+   },
+   {
+    "text": "In una padella antiaderente scalda l'olio per il pangrattato e tosta il pangrattato per circa 2 minuti, finché è dorato; tienilo da parte.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "toast"
+   },
+   {
+    "text": "In una padella grande metti l'olio, l'aglio schiacciato, il peperoncino intero (a pezzetti se lo vuoi più piccante) e le acciughe; soffriggi 2 minuti a fuoco dolce finché le acciughe si sciolgono, poi togli il peperoncino.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Al bollore cala le cime di rapa e cuocile 7-8 minuti, finché sono morbide.",
+    "minutes": 8,
+    "timer_min": 8,
+    "technique": "boil"
+   },
+   {
+    "text": "Aggiungi le orecchiette nella stessa pentola e cuocile al dente: 3-5 minuti se fresche, 8-10 se secche.",
+    "minutes": 5,
+    "timer_min": 5,
+    "technique": "boil"
+   },
+   {
+    "text": "Con un mestolo forato trasferisci pasta e cime nella padella del soffritto su fuoco dolce, tenendo l'acqua di cottura; salta a fuoco vivace con qualche cucchiaio d'acqua di cottura e un filo d'olio finché si forma una cremina, aggiungendo acqua se resta asciutto.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "Scalda un attimo il pangrattato e servi le orecchiette ben calde con il pangrattato croccante sopra.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "prep_min": 20,
+  "cook_min": 20,
+  "total_min": 40,
+  "source_total_min": 40,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://tavolartegusto.it/ricetta/orecchiette-alle-cime-di-rapa"
+ }
+}

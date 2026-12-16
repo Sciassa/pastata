@@ -1,0 +1,106 @@
+{
+ "candidate_id": "M5-EXT-001",
+ "status": "corrected_pending_review",
+ "reviewed_at": "2026-12-16",
+ "source_read": "page",
+ "source_url": "https://www.turismoroma.it/it/pagina/il-sapore-della-tradizione-la-gricia",
+ "source_servings": 2,
+ "checks": {
+  "quantità": "la fonte elenca solo gli ingredienti, senza dosi: quantità dell'app mantenute come stima",
+  "porzioni": "non dichiarate: 2 stimate",
+  "tempi": "non dichiarati: acqua 10 + pasta 10 + mantecatura",
+  "passaggi": "metodo della fonte: guanciale rosolato durante la cottura, pecorino a freddo"
+ },
+ "findings": [
+  "Fonte leggibile ma senza dosi né porzioni: resta in riserva.",
+  "Pepe passato da 1 cucchiaino a q.b. (la fonte non dà dosi); aggiunto il sale della fonte.",
+  "Guanciale rosolato finché il grasso diventa trasparente, non croccante; pecorino a freddo come nella fonte."
+ ],
+ "decision": "reserve",
+ "reason": "la fonte (Turismo Roma) non indica dosi né porzioni («a sentimento»): quantità solo editoriali",
+ "patch": {
+  "ingredients": [
+   {
+    "name": "spaghetti",
+    "qty": 200,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "note": "dose editoriale; la fonte indica anche rigatoni o mezze maniche",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "guanciale",
+    "qty": 90,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "note": "dose editoriale",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "pecorino romano",
+    "qty": 55,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "note": "grattugiato; dose editoriale",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "pepe nero",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 2,
+  "steps": [
+   {
+    "text": "Porta a bollore abbondante acqua, salala e cala gli spaghetti.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "Mentre la pasta cuoce, taglia il guanciale a strisce non troppo spesse e rosolalo in padella finché il grasso diventa trasparente.",
+    "minutes": 8,
+    "timer_min": null,
+    "technique": "crisp"
+   },
+   {
+    "text": "Scola la pasta ancora al dente e mantecala in padella con il guanciale e un po' d'acqua di cottura fino a renderla cremosa.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "Fuori dal fuoco aggiungi il pecorino, perché non faccia grumi, e una spolverata di pepe; servi.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "emulsify"
+   }
+  ],
+  "prep_min": 5,
+  "cook_min": 15,
+  "total_min": 25,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://www.turismoroma.it/it/pagina/il-sapore-della-tradizione-la-gricia"
+ }
+}

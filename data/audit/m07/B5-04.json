@@ -1,0 +1,152 @@
+{
+ "candidate_id": "B5-04",
+ "status": "corrected_pending_review",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://sbs.com.au/food/recipe/peruvian-style-spaghetti-pesto-tallarines-verdes/52p9ot8l8",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 4 (400 g di spaghetti, 200 g di spinaci, 125 ml di latte evaporato, 25 g di noci, 150 g di formaggio); basilico 3 cups ≈ 72 g stimato",
+  "tempi": "fonte 10/15 senza totale; acqua 10 + pasta 10 + condimento: 25",
+  "passaggi": "metodo della fonte: soffritto raffreddato e frullato con il resto, pasta condita nella pentola con 60 ml d'acqua",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine, latte, frutta a guscio"
+ },
+ "findings": [
+  "Le dosi erano già quelle della fonte per 4; corretti olio (60 ml), formaggio (150 g) e noci (25 g).",
+  "Basilico: 3 cups di foglie ≈ 72 g (USDA, 1 cup = 24 g): stima da rivedere.",
+  "Tutto il formaggio va nel frullato come nella fonte; queso fresco indicato per primo."
+ ],
+ "decision": "publish",
+ "patch": {
+  "ingredients": [
+   {
+    "name": "spaghetti",
+    "qty": 400,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "qty": 60,
+    "unit": "ml",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "cipolla",
+    "qty": 1,
+    "unit": "pz",
+    "group": "condimento",
+    "pantry": true,
+    "note": "affettata sottile",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "aglio",
+    "qty": 2,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "tritato",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "spinaci novelli",
+    "qty": 200,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "basilico fresco",
+    "qty": 72,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "note": "solo foglie",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "latte evaporato non zuccherato",
+    "qty": 125,
+    "unit": "ml",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "gherigli di noci tostati",
+    "qty": 25,
+    "unit": "g",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "queso fresco (o feta)",
+    "qty": 150,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "note": "sbriciolato",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sale e pepe",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Metti sul fuoco abbondante acqua salata. Scalda l'olio in un tegame a fuoco medio e cuoci cipolla e aglio per circa 6 minuti, mescolando, finché sono morbidi; lascia raffreddare.",
+    "minutes": 8,
+    "timer_min": 6,
+    "technique": "saute"
+   },
+   {
+    "text": "Intanto cuoci gli spaghetti al dente.",
+    "minutes": 10,
+    "timer_min": 10,
+    "technique": "boil"
+   },
+   {
+    "text": "Nel frullatore metti il soffritto freddo con spinaci, basilico, latte evaporato, noci e queso fresco sbriciolato e frulla fino a una purea densa; regola di sale e pepe.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "blend"
+   },
+   {
+    "text": "Scola la pasta tenendo da parte un mestolino d'acqua di cottura; rimetti gli spaghetti nella pentola con l'acqua tenuta da parte e il pesto e mescola finché sono ben conditi. Servi subito.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "prep_min": 10,
+  "cook_min": 15,
+  "total_min": 25,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://sbs.com.au/food/recipe/peruvian-style-spaghetti-pesto-tallarines-verdes/52p9ot8l8"
+ }
+}

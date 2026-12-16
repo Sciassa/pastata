@@ -1,0 +1,125 @@
+{
+ "candidate_id": "B1-14",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://vegolosi.it/ricette-vegane/pesto-ceci-lime-menta",
+ "source_servings": 6,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 6 (500 g di fusilli integrali, 350 g di hummus, 1 limone, 1 lime, 1 pompelmo)",
+  "tempi": "fonte 5/10/15 senza l'acqua: totale 21 confermato",
+  "passaggi": "metodo della fonte",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine, sesamo (tahina nell'hummus)"
+ },
+ "findings": [
+  "Olio e pepe non presenti nella fonte: tolti.",
+  "Succo di pompelmo unito tutto come nella fonte, non a piacere.",
+  "Resa della fonte 6 persone: dosi della fonte."
+ ],
+ "decision": "publish",
+ "patch": {
+  "ingredients": [
+   {
+    "name": "fusilli integrali",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 500,
+    "unit": "g"
+   },
+   {
+    "name": "hummus di ceci",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 350,
+    "unit": "g"
+   },
+   {
+    "name": "limone non trattato",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "note": "scorza e succo",
+    "qty": 1,
+    "unit": "pz"
+   },
+   {
+    "name": "lime",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false,
+    "note": "scorza e succo",
+    "qty": 1,
+    "unit": "pz"
+   },
+   {
+    "name": "pompelmo non trattato",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false,
+    "note": "scorza e succo",
+    "qty": 1,
+    "unit": "pz"
+   },
+   {
+    "name": "sale",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb",
+    "note": "per l'acqua"
+   }
+  ],
+  "servings": 6,
+  "steps": [
+   {
+    "text": "Porta a bollore abbondante acqua in una pentola capiente e salala.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "Cuoci i fusilli integrali per il tempo indicato sulla confezione.",
+    "minutes": 10,
+    "timer_min": 10,
+    "technique": "boil"
+   },
+   {
+    "text": "Nel frattempo lava limone, lime e pompelmo, grattugia le scorze e spremi i succhi.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "zest"
+   },
+   {
+    "text": "In una ciotola capiente mescola bene l'hummus con le scorze e i succhi dei tre agrumi.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "mix"
+   },
+   {
+    "text": "Scola la pasta tenendo un po' d'acqua di cottura e condiscila con l'hummus agrumato, ammorbidendolo con l'acqua di cottura se serve finché è morbido e cremoso.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "Impiatta e servi subito.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://vegolosi.it/ricette-vegane/pesto-ceci-lime-menta"
+ }
+}

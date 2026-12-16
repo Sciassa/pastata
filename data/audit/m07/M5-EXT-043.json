@@ -1,0 +1,18 @@
+{
+ "candidate_id": "M5-EXT-043",
+ "status": "needs_review",
+ "reviewed_at": "2026-12-16",
+ "source_read": "none",
+ "source_url": "https://www.coop.co.uk/recipes/goat-cheese-and-walnut-pasta",
+ "source_servings": null,
+ "checks": {
+  "quantità": "non verificabili"
+ },
+ "findings": [
+  "Pagina in cache = 'Pardon Our Interruption', nessun testo della ricetta.",
+  "Nessuna fonte alternativa nel digest; ricerca web non disponibile in questa sessione."
+ ],
+ "decision": "reserve",
+ "reason": "Fonte (Co-op UK) non leggibile: la pagina restituisce un blocco anti-bot e non c'è fonte alternativa; dosi e metodo non confrontabili.",
+ "patch": {}
+}

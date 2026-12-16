@@ -1,0 +1,202 @@
+{
+ "candidate_id": "M5-EXT-031",
+ "status": "corrected_pending_review",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://www.onceuponachef.com/recipes/pad-thai.html",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "fonte per 4; 8 oz → 227 g, 3/4 lb → 340 g; germogli 1 cup → 100 g stimati",
+  "tempi": "25/20/45 della fonte (ammollo noodles 5-10 min)",
+  "allergeni": "crostacei, pesce, uova, soia, arachidi"
+ },
+ "findings": [
+  "Dosi per 2 sostituite con quelle della fonte per 4.",
+  "Germogli 1 cup → 100 g: equivalenza stimata.",
+  "Noodles ammollati in acqua bollente fuori dal fuoco, non cotti: passaggi da riscrivere prima della pubblicazione.",
+  "Mancavano acqua della salsa, peperoncino, aglio e coriandolo; zucchero è di canna (1/4 cup = 4 cucchiai)."
+ ],
+ "decision": "reserve",
+ "reason": "La fonte misura a cup solidi (germogli di soia, arachidi, zucchero di canna, coriandolo): servono equivalenze in grammi stimate; la candidata nuova resta in riserva.",
+ "patch": {
+  "ingredients": [
+   {
+    "name": "noodles di riso",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 227,
+    "unit": "g",
+    "note": "piatti, larghezza linguine"
+   },
+   {
+    "name": "gamberi sgusciati",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 340,
+    "unit": "g",
+    "note": "3/4 lb, grandi, puliti"
+   },
+   {
+    "name": "uova",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 2,
+    "unit": "pz"
+   },
+   {
+    "name": "germogli di soia",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 100,
+    "unit": "g",
+    "note": "1 cup, equivalenza stimata"
+   },
+   {
+    "name": "cipollotto",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 3,
+    "unit": "pz"
+   },
+   {
+    "name": "arachidi tostate salate",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 4,
+    "unit": "cucchiaio",
+    "note": "1/4 cup, tritate grossolanamente"
+   },
+   {
+    "name": "lime",
+    "group": "condimento",
+    "essential": true,
+    "optional": true,
+    "pantry": false,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "salsa di pesce",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 2.5,
+    "unit": "cucchiaio"
+   },
+   {
+    "name": "salsa di soia",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 1,
+    "unit": "cucchiaio"
+   },
+   {
+    "name": "aceto di riso",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 1,
+    "unit": "cucchiaio"
+   },
+   {
+    "name": "ketchup",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 1.5,
+    "unit": "cucchiaio"
+   },
+   {
+    "name": "zucchero di canna chiaro",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": 4,
+    "unit": "cucchiaio",
+    "note": "1/4 cup pressato"
+   },
+   {
+    "name": "olio di semi",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": 4,
+    "unit": "cucchiaio",
+    "note": "più 1 cucchiaino per le uova"
+   },
+   {
+    "name": "acqua per la salsa",
+    "qty": 90,
+    "unit": "ml",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "1/4 cup + 2 cucchiai",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "peperoncino in fiocchi",
+    "qty": 0.25,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "aglio",
+    "qty": 2,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "coriandolo fresco tritato",
+    "qty": 4,
+    "unit": "cucchiaio",
+    "group": "guarnizione",
+    "optional": true,
+    "essential": false,
+    "pantry": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 4,
+  "prep_min": 25,
+  "cook_min": 20,
+  "total_min": 45,
+  "source_total_min": 45,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://www.onceuponachef.com/recipes/pad-thai.html"
+ }
+}

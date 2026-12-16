@@ -1,0 +1,18 @@
+{
+ "candidate_id": "B1-05",
+ "status": "needs_review",
+ "reviewed_at": "2026-12-16",
+ "source_read": "none",
+ "source_url": "https://cookist.it/pasta-con-mortadella-e-pistacchi",
+ "source_servings": null,
+ "checks": {
+  "fonte": "non letta: HTTP 404"
+ },
+ "findings": [
+  "Pagina fonte rimossa (404): nessun confronto possibile.",
+  "I passaggi dell'app contengono dosi assolute (un cucchiaio, due cucchiai) da riscrivere se la ricetta verrà recuperata."
+ ],
+ "decision": "archive",
+ "reason": "fonte (cookist.it) non più disponibile (HTTP 404) e nessuna alternativa leggibile: dosi e metodo non verificabili",
+ "patch": {}
+}

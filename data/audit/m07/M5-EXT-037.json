@@ -1,0 +1,162 @@
+{
+ "candidate_id": "M5-EXT-037",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://www.isabeleats.com/sopa-de-fideo/",
+ "source_servings": 6,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 6: 8 oz = 227 g di fideo; 6 cup di brodo = 1440 ml (240 ml/cup); 1 scatola da 14,5 oz",
+  "tempi": "5/30/35 della fonte",
+  "passaggi": "frullato filtrato, pasta tostata, 5 min di sugo, 10 min nel brodo",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine (sedano possibile nel brodo/dado)"
+ },
+ "findings": [
+  "Dosi per 2 sostituite con quelle della fonte per 6.",
+  "Conversioni: 8 oz → 227 g; 6 cup di brodo → 1440 ml.",
+  "Pomodori a cubetti arrostiti in scatola come nella fonte (non pelati); aggiunti dado facoltativo e sale.",
+  "Aggiunto il filtraggio del frullato, previsto dalla fonte."
+ ],
+ "decision": "publish",
+ "patch": {
+  "equipment": [
+   "pentola capiente",
+   "frullatore",
+   "colino a maglie fitte"
+  ],
+  "ingredients": [
+   {
+    "name": "fideo o spaghetti sottili spezzati",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 227,
+    "unit": "g"
+   },
+   {
+    "name": "pomodori a cubetti arrostiti in scatola",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 1,
+    "unit": "scatola",
+    "note": "da 411 g (14,5 oz)"
+   },
+   {
+    "name": "brodo vegetale o di pollo",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 1440,
+    "unit": "ml"
+   },
+   {
+    "name": "cipolla",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 1,
+    "unit": "pz",
+    "note": "media, in quarti"
+   },
+   {
+    "name": "aglio",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": 2,
+    "unit": "spicchio"
+   },
+   {
+    "name": "cumino in polvere",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 0.5,
+    "unit": "cucchiaino"
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": 1,
+    "unit": "cucchiaio"
+   },
+   {
+    "name": "dado",
+    "qty": 1,
+    "unit": "pz",
+    "group": "dispensa",
+    "pantry": true,
+    "optional": true,
+    "note": "vegetale o di pollo",
+    "essential": false
+   },
+   {
+    "name": "sale",
+    "qty": 2,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "kosher, poi a gusto",
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 6,
+  "steps": [
+   {
+    "text": "Frulla i pomodori con la cipolla, l'aglio, il cumino e circa un sesto del brodo fino a ottenere una crema liscia.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "blend"
+   },
+   {
+    "text": "Filtra il frullato con un colino a maglie fitte, schiacciando, e tienilo da parte.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "blend"
+   },
+   {
+    "text": "Scalda l'olio in una pentola capiente a fuoco medio-alto e tosta il fideo (o gli spaghetti sottili spezzati) 3-4 minuti, mescolando, finché è appena dorata e con qualche bolla.",
+    "minutes": 4,
+    "timer_min": null,
+    "technique": "toast"
+   },
+   {
+    "text": "Versa con cautela il frullato, che schizza, e cuoci 5 minuti mescolando ogni tanto.",
+    "minutes": 5,
+    "timer_min": 5,
+    "technique": "simmer"
+   },
+   {
+    "text": "Aggiungi il resto del brodo, il dado se lo usi e il sale, mescola e porta a bollore.",
+    "minutes": 5,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "Abbassa la fiamma e cuoci scoperto circa 10 minuti, finché la pasta è tenera; regola di sale e servi subito come zuppa.",
+    "minutes": 10,
+    "timer_min": 10,
+    "technique": "simmer"
+   }
+  ],
+  "prep_min": 5,
+  "cook_min": 30,
+  "total_min": 35,
+  "source_total_min": 35,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://www.isabeleats.com/sopa-de-fideo/"
+ }
+}

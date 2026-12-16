@@ -1,0 +1,214 @@
+{
+ "candidate_id": "B4-28",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://tarasmulticulturaltable.com/macarrones-con-chorizo-spanish-pasta-with-chorizo",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 4 (450 g di penne, 227 g di chorizo, 515 g di pomodori, 113 g di manchego, 57 g di parmigiano: grammi indicati dalla fonte)",
+  "tempi": "fonte 10/60/70 confermati: sugo 30, forno 20-30",
+  "passaggi": "metodo della fonte: chorizo tolto e rimesso, vino sfumato, sugo 15 minuti, pasta al forno a 180 °C",
+  "sicurezza": "pirofila bollente: lascia intiepidire un minuto prima di servire",
+  "allergeni": "glutine, latte, solfiti (vino)"
+ },
+ "findings": [
+  "La scheda era ricostruita (versione sul fornello): la fonte è una pasta al forno, ripristinata con forno a 180 °C per 20-30 minuti.",
+  "Dosi della fonte per 4: chorizo 227 g (non 160), pomodori frantumati 515 g, manchego 113 g e parmigiano 57 g.",
+  "Aggiunti aglio, vino bianco e origano della fonte; tolta la paprika affumicata non presente.",
+  "Penne come nella fonte; tempo 35 → 70 min."
+ ],
+ "decision": "publish",
+ "patch": {
+  "title_it": "Macarrones con chorizo alla spagnola, al forno",
+  "pasta_shape": "penne",
+  "pasta_alternatives": [
+   "maccheroni",
+   "mezze-maniche"
+  ],
+  "description_it": "Il piatto di casa delle famiglie spagnole: penne in un sugo di pomodoro con chorizo, cipolla e vino bianco, coperte di manchego e parmigiano e gratinate in forno.",
+  "mistakes": [
+   "Aggiungere olio in abbondanza: il chorizo rilascia già molto grasso",
+   "Pasta cotta del tutto prima del forno: scuoce, va scolata appena tenera"
+  ],
+  "equipment": [
+   "casseruola larga",
+   "pentola",
+   "pirofila 23x33 cm"
+  ],
+  "ingredients": [
+   {
+    "name": "penne",
+    "qty": 450,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "qty": 30,
+    "unit": "ml",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "più un filo per ungere la pirofila",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "chorizo spagnolo stagionato",
+    "qty": 227,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "note": "a dadini",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "cipolla",
+    "qty": 1,
+    "unit": "pz",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "media, a dadini",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "aglio",
+    "qty": 2,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "tritato",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "vino bianco secco",
+    "qty": 60,
+    "unit": "ml",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "pomodori frantumati",
+    "qty": 515,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sale",
+    "qty": 0.5,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "più quello per l'acqua",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "origano secco",
+    "qty": 0.5,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "manchego grattugiato",
+    "qty": 113,
+    "unit": "g",
+    "group": "guarnizione",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "parmigiano grattugiato",
+    "qty": 57,
+    "unit": "g",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "prezzemolo fresco",
+    "qty": null,
+    "unit": "qb",
+    "group": "guarnizione",
+    "optional": true,
+    "essential": false,
+    "pantry": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Taglia il chorizo a dadini, la cipolla a dadini e trita l'aglio.",
+    "minutes": 8,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "In una casseruola larga scalda l'olio a fuoco medio e cuoci il chorizo circa 4 minuti, mescolando, finché inizia a fare la crosticina; toglilo con una schiumarola lasciando l'olio.",
+    "minutes": 4,
+    "timer_min": null,
+    "technique": "crisp"
+   },
+   {
+    "text": "Nello stesso grasso cuoci la cipolla circa 8 minuti, finché inizia a dorare; aggiungi l'aglio per 30-60 secondi.",
+    "minutes": 9,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Sfuma con il vino raschiando il fondo e lascialo quasi evaporare; versa i pomodori, condisci con origano e sale e rimetti il chorizo.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "simmer"
+   },
+   {
+    "text": "Abbassa e sobbolli 15 minuti mescolando spesso; se si addensa troppo aggiungi poca acqua. Regola di sapore.",
+    "minutes": 15,
+    "timer_min": 15,
+    "technique": "simmer"
+   },
+   {
+    "text": "Intanto porta a bollore abbondante acqua salata e cuoci le penne finché iniziano appena ad ammorbidirsi (qualche minuto meno della confezione); scolale. Accendi il forno a 180 °C e ungi una pirofila da 23x33 cm.",
+    "minutes": 18,
+    "timer_min": 8,
+    "technique": "boil"
+   },
+   {
+    "text": "Mescola le penne con il sugo al chorizo e versale nella pirofila; copri con il manchego e poi con il parmigiano.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "Inforna finché il formaggio è fuso e inizia a fare le bolle, 20-30 minuti. Servi caldo con prezzemolo a piacere.",
+    "minutes": 25,
+    "timer_min": 25,
+    "technique": "bake"
+   }
+  ],
+  "prep_min": 10,
+  "cook_min": 60,
+  "total_min": 70,
+  "active_min": 35,
+  "source_total_min": 70,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://tarasmulticulturaltable.com/macarrones-con-chorizo-spanish-pasta-with-chorizo"
+ }
+}

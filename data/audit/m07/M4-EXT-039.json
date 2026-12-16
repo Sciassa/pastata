@@ -1,0 +1,134 @@
+{
+ "candidate_id": "M4-EXT-039",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "page",
+ "source_url": "https://blog.giallozafferano.it/ricettedilula/pasta-zafferano-salsiccia/",
+ "source_servings": 2,
+ "checks": {
+  "quantità": "dalla fonte per 2: 180 g pasta, 120 g salsiccia, 1 bustina di zafferano, 1 tazzina di vino; parmigiano, olio, sale e pepe q.b.",
+  "tempi": "la fonte non li dichiara; acqua 10 + pasta 11 + mantecatura",
+  "passaggi": "metodo della fonte: salsiccia sfumata, zafferano sciolto in un mestolo d'acqua di cottura, mantecatura veloce",
+  "sicurezza": "salsiccia ben rosolata",
+  "allergeni": "glutine, latte, solfiti (vino)"
+ },
+ "findings": [
+  "Pagina senza JSON-LD: ingredienti trascritti (2 persone).",
+  "Dosi per 2 precedenti (190 g pasta, 140 g salsiccia, 0,2 g zafferano, 30 ml vino, 30 g parmigiano) sostituite con quelle della fonte: zafferano «una bustina», vino «una tazzina», parmigiano abbondante q.b.",
+  "Formato: penne mantenute (la fonte indica spaghetti, fusilli o pasta all'uovo)."
+ ],
+ "decision": "publish",
+ "patch": {
+  "ingredients": [
+   {
+    "name": "penne",
+    "qty": 180,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "note": "nella fonte spaghetti, fusilli o pasta all'uovo",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "salsiccia fresca",
+    "qty": 120,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "zafferano",
+    "qty": 1,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": true,
+    "note": "una bustina",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "vino bianco secco",
+    "qty": null,
+    "unit": "qb",
+    "group": "condimento",
+    "note": "una tazzina per 2",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "Parmigiano Reggiano",
+    "qty": null,
+    "unit": "qb",
+    "group": "condimento",
+    "note": "grattugiato, abbondante; o pecorino",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio extravergine d’oliva",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pepe",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 2,
+  "steps": [
+   {
+    "text": "Metti a bollire abbondante acqua salata e togli la pelle alla salsiccia.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "Sbriciola la salsiccia in padella con un filo d'olio e rosolala, poi sfuma con il vino bianco; quando il vino è assorbito spegni.",
+    "minutes": 6,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Cuoci le penne; prendi un mestolo d'acqua di cottura e sciogli lo zafferano.",
+    "minutes": 11,
+    "timer_min": 11,
+    "technique": "boil"
+   },
+   {
+    "text": "Scola la pasta al dente nella padella con la salsiccia, unisci lo zafferano sciolto, un pizzico di pepe e abbondante parmigiano e amalgama velocemente; togli dal fuoco e servi.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "prep_min": 5,
+  "cook_min": 20,
+  "total_min": 25,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://blog.giallozafferano.it/ricettedilula/pasta-zafferano-salsiccia/"
+ }
+}

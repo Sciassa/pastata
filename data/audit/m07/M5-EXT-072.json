@@ -1,0 +1,126 @@
+{
+ "candidate_id": "M5-EXT-072",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "page",
+ "source_url": "https://www.patpuglia.it/it/12/Pasta_con_i_fagiolini/5_376_N",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "trascritte dalla scheda PAT per 4 (700 g di fagiolini, 500 g di pasta); salsa, cacioricotta e basilico senza dose nella fonte",
+  "tempi": "non dichiarati: acqua 10 + fagiolini a metà cottura + 8-10 min insieme alla pasta; totale 28",
+  "passaggi": "fagiolini e pasta cotti nella stessa acqua, conditi in terrina con salsa e cacioricotta",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine, latte"
+ },
+ "findings": [
+  "Fonte PAT Puglia letta come pagina (4 persone): fagiolini freschi 700 g, pasta 500 g.",
+  "Dosi per 2 dell'app sostituite con quelle della fonte; salsa di pomodoro fresco, cacioricotta e basilico q.b. come nella fonte.",
+  "Tolti aglio, olio e la salsa di passata cotta dell'app: non nella fonte (l'aglio compare solo in una variante).",
+  "Fagiolini freschi teneri come nella fonte, non surgelati."
+ ],
+ "decision": "publish",
+ "patch": {
+  "description_it": "La pasta con i fagiolini pugliese: spaghetti cotti nella stessa acqua dei fagiolini, conditi con salsa di pomodoro fresco al basilico e cacioricotta.",
+  "substitutions": [
+   "Ricotta salata al posto del cacioricotta; per la variante della fonte, ripassa pasta e fagiolini in un soffritto di aglio e pomodorini."
+  ],
+  "mistakes": [
+   "Non buttare la pasta troppo presto: i fagiolini devono essere già a metà cottura."
+  ],
+  "equipment": [
+   "pentola",
+   "colapasta",
+   "terrina"
+  ],
+  "ingredients": [
+   {
+    "name": "spaghetti",
+    "qty": 500,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "note": "o altra pasta",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "fagiolini teneri",
+    "qty": 700,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "salsa di pomodoro fresco",
+    "qty": null,
+    "unit": "qb",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "cacioricotta grattugiato",
+    "qty": null,
+    "unit": "qb",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "basilico",
+    "qty": null,
+    "unit": "qb",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Metti a bollire abbondante acqua salata. Lava i fagiolini, togli i fili e spuntali alle due estremità.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "Cuoci i fagiolini nell'acqua bollente finché sono a metà cottura.",
+    "minutes": 6,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "Aggiungi gli spaghetti e cuocili insieme ai fagiolini per altri 8-10 minuti.",
+    "minutes": 10,
+    "timer_min": 9,
+    "technique": "boil"
+   },
+   {
+    "text": "Scola tutto in una terrina e condisci con la salsa di pomodoro fresco profumata col basilico; completa con abbondante cacioricotta grattugiato.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "prep_min": 10,
+  "cook_min": 18,
+  "total_min": 28,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://www.patpuglia.it/it/12/Pasta_con_i_fagiolini/5_376_N"
+ }
+}

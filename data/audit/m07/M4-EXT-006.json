@@ -1,0 +1,144 @@
+{
+ "candidate_id": "M4-EXT-006",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://blog.giallozafferano.it/ilcaldosaporedelsud/pasta-al-salmone-affumicato-e-limone/",
+ "source_servings": 3,
+ "checks": {
+  "quantità": "dalla fonte per 3 (3-4 porzioni): 300 g pasta secca, 200 g salmone, 200 ml panna, 100 g cipolla, 30 ml vino, 1 limone",
+  "tempi": "fonte 30 min di cottura comprensivi; acqua 10 + appassimento e sughetto in parallelo con la pasta 11 + mantecatura: 28",
+  "passaggi": "succo e scorza fatti evaporare, panna fuori fuoco, pasta mantecata con acqua di cottura come nella fonte",
+  "sicurezza": "salmone affumicato pronto, cotto brevemente",
+  "allergeni": "glutine, latte, pesce, solfiti (vino)"
+ },
+ "findings": [
+  "Resa della fonte 3-4 porzioni: assunte 3 (prima voce).",
+  "Farfalle secche: 300 g, l'alternativa indicata dalla fonte ai 500 g di pasta fresca.",
+  "Limone: uno intero (succo e scorza) come nella fonte, prima mezzo.",
+  "Pepe non nella fonte: tolto; sale tenuto solo per l'acqua.",
+  "Aggiunti il succo di limone fatto evaporare e la panna fuori fuoco."
+ ],
+ "decision": "publish",
+ "patch": {
+  "ingredients": [
+   {
+    "name": "farfalle",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 300,
+    "unit": "g",
+    "note": "secche; la fonte indica 500 g di pasta fresca o 300 g di secca"
+   },
+   {
+    "name": "salmone affumicato",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "name": "panna da cucina",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 200,
+    "unit": "ml"
+   },
+   {
+    "name": "cipolla",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "name": "vino bianco secco",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 30,
+    "unit": "ml"
+   },
+   {
+    "name": "limone non trattato",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 1,
+    "unit": "pz",
+    "note": "succo e scorza"
+   },
+   {
+    "name": "prezzemolo",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "olio extravergine d’oliva",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "sale",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb",
+    "note": "per l'acqua di cottura"
+   }
+  ],
+  "servings": 3,
+  "steps": [
+   {
+    "text": "Metti a bollire l'acqua salata per la pasta; trita la cipolla e il prezzemolo, taglia il salmone a pezzetti, grattugia la scorza del limone e spremine il succo.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "Fai appassire la cipolla in padella con un buon giro d'olio, aggiungi il salmone e sfuma con il vino bianco. Intanto cuoci le farfalle.",
+    "minutes": 6,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Quando il vino è evaporato aggiungi il succo e gran parte della scorza del limone e lascia evaporare ancora; togli dal fuoco, unisci la panna e il resto della scorza.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "simmer"
+   },
+   {
+    "text": "Diluisci il condimento con un po' d'acqua di cottura, versaci la pasta al dente raccolta con la schiumarola e manteca aggiungendo acqua se serve; finisci con il prezzemolo e lascia addensare fino a una consistenza cremosa.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "prep_min": 10,
+  "cook_min": 18,
+  "total_min": 28,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://blog.giallozafferano.it/ilcaldosaporedelsud/pasta-al-salmone-affumicato-e-limone/"
+ }
+}

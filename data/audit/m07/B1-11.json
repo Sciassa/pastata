@@ -1,0 +1,121 @@
+{
+ "candidate_id": "B1-11",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://soniaperonaci.it/pasta-al-burro-acciughe-e-limone",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 4 (320 g di spaghetti, 150 g di burro, 8 filetti, scorza di 1 limone)",
+  "tempi": "acqua 10 + pasta finita in padella 11-12: totale 24 (fonte 30)",
+  "passaggi": "metodo della fonte: pasta a metà cottura finita nel condimento, scorza nel burro",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine, latte, pesce"
+ },
+ "findings": [
+  "Burro 70 g a 2 persone non corrispondeva alla fonte (150 g per 4): dosi della fonte.",
+  "Succo di limone non presente nella fonte: tolto.",
+  "Metodo corretto: nella fonte gli spaghetti si scolano a metà cottura e finiscono in padella.",
+  "Tempo totale 24 min (fonte 30, comprensivo di margine)."
+ ],
+ "decision": "publish",
+ "patch": {
+  "description_it": "Acciughe sciolte nel burro con la scorza di limone, spaghetti scolati a metà cottura e finiti in padella con l'acqua di cottura fino a una cremina lucida e sapida.",
+  "ingredients": [
+   {
+    "name": "spaghetti",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 320,
+    "unit": "g"
+   },
+   {
+    "name": "burro",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "name": "acciughe sott'olio",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "note": "filetti",
+    "qty": 8,
+    "unit": "pz"
+   },
+   {
+    "name": "limone non trattato",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "note": "solo la scorza",
+    "qty": 1,
+    "unit": "pz"
+   },
+   {
+    "name": "sale",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb",
+    "note": "per l'acqua, con moderazione"
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Porta a bollore abbondante acqua e salala con moderazione: le acciughe sono già sapide.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "salt-water"
+   },
+   {
+    "text": "Cuoci gli spaghetti per circa metà del tempo indicato sulla confezione.",
+    "minutes": 5,
+    "timer_min": 5,
+    "technique": "boil"
+   },
+   {
+    "text": "Nel frattempo sciogli il burro a fuoco dolce in una padella ampia, senza farlo sfrigolare né colorire; aggiungi le acciughe e schiacciale con un cucchiaio di legno finché si sciolgono in un condimento uniforme e lucido.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Grattugia nel condimento la scorza del limone, solo la parte gialla, e aggiungi un goccio d'acqua di cottura.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "zest"
+   },
+   {
+    "text": "Scola gli spaghetti direttamente nella padella e tieni da parte un paio di mestoli d'acqua di cottura.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "drain"
+   },
+   {
+    "text": "Porta a cottura a fuoco medio mescolando e aggiungendo l'acqua tenuta da parte poco alla volta, finché la pasta è al dente e avvolta da una cremina densa; servi subito ben calda.",
+    "minutes": 6,
+    "timer_min": 6,
+    "technique": "emulsify"
+   }
+  ],
+  "prep_min": 5,
+  "cook_min": 13,
+  "total_min": 24,
+  "source_total_min": 30,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://soniaperonaci.it/pasta-al-burro-acciughe-e-limone"
+ }
+}

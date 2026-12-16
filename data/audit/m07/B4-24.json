@@ -1,0 +1,250 @@
+{
+ "candidate_id": "B4-24",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://rainbowplantlife.com/10-ingredient-vegan-red-lentil-bolognese",
+ "source_servings": 6,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 6 (pasta 340-454 g, lenticchie 185 g, noci 32 g, pomodori 410 g, concentrato 150 g, brodo 720 ml, vino 120 ml: grammi e ml indicati dalla fonte)",
+  "tempi": "fonte 10/45/55 senza ammollo; ammollo 30 (con la cipolla avviata verso la fine), cipolla 10, concentrato 4, 20 + 18 di sobbollitura: 80",
+  "passaggi": "metodo della fonte: ammollo, cipolla deglassata con acqua, concentrato caramellato, lenticchie e noci nel brodo, poi pomodori, balsamico alla fine",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine, frutta a guscio, solfiti (vino, aceto); sedano possibile nel brodo pronto"
+ },
+ "findings": [
+  "Dosi per 2 stimate sostituite con quelle della fonte per 6 (olio 1,5 cucchiai, non 6; brodo 720 ml, non 1050).",
+  "Ammollo di 30 minuti delle lenticchie ripristinato come nella fonte: tempo 40 → 80 min.",
+  "La fonte usa pasta lunga e larga: pappardelle secche di semola invece degli spaghetti.",
+  "Origano e timo separati, 1 cucchiaino ciascuno; sale 1,5 cucchiaini."
+ ],
+ "decision": "publish",
+ "patch": {
+  "title_it": "Pappardelle con bolognese vegana di lenticchie rosse e noci",
+  "pasta_shape": "pappardelle",
+  "pasta_alternatives": [
+   "tagliatelle",
+   "rigatoni"
+  ],
+  "description_it": "Un ragù vegetale: lenticchie rosse ammollate e noci tritate cotte lentamente con cipolla dorata, concentrato caramellato, brodo e pomodoro, chiuso da un filo di balsamico. Corposo e proteico.",
+  "adapted_append": "Audit M07: dosi e ammollo di 30 minuti ripristinati come nella fonte.",
+  "ingredients": [
+   {
+    "name": "pappardelle secche di semola",
+    "qty": 340,
+    "qty_max": 454,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "note": "o altra pasta lunga e larga senza uova",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "lenticchie rosse decorticate",
+    "qty": 185,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "noci sgusciate",
+    "qty": 32,
+    "unit": "g",
+    "group": "condimento",
+    "note": "o noci pecan, tritati finemente",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "pomodori pelati schiacciati o frantumati",
+    "qty": 410,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "concentrato di pomodoro",
+    "qty": 150,
+    "unit": "g",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "brodo vegetale",
+    "qty": 720,
+    "unit": "ml",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "cipolla",
+    "qty": 1,
+    "unit": "pz",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "grande, a dadini",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "aglio",
+    "qty": 4,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "tritato",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "origano secco",
+    "qty": 1,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "timo secco",
+    "qty": 1,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "note": "o altro origano",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sale",
+    "qty": 1.5,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "sale grosso kosher, più un pizzico per la cipolla",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pepe nero",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "vino rosso secco",
+    "qty": 120,
+    "unit": "ml",
+    "group": "condimento",
+    "optional": true,
+    "essential": false,
+    "pantry": false
+   },
+   {
+    "name": "aceto balsamico",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "qty": 1.5,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "prezzemolo o basilico fresco",
+    "qty": null,
+    "unit": "qb",
+    "group": "guarnizione",
+    "optional": true,
+    "essential": false,
+    "pantry": false
+   }
+  ],
+  "servings": 6,
+  "steps": [
+   {
+    "text": "Metti in ammollo le lenticchie in acqua per 30 minuti (fino a 60). Intanto trita cipolla, aglio e noci.",
+    "minutes": 30,
+    "timer_min": 30,
+    "technique": "rest"
+   },
+   {
+    "text": "In una casseruola larga scalda l'olio a fuoco medio-alto; quando luccica aggiungi la cipolla con un pizzico di sale e cuocila circa 5 minuti, finché si forma un fondo dorato. Deglassa con qualche cucchiaio d'acqua e continua, aggiungendo acqua ogni pochi minuti, finché la cipolla è morbida e dorata (9-10 minuti in tutto).",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Aggiungi aglio, timo, origano, il sale e pepe e cuoci 60-90 secondi mescolando.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Unisci il concentrato e caramellalo 2-3 minuti mescolando spesso, finché diventa rosso scuro. Se usi il vino, sfuma raschiando il fondo e cuoci 1-2 minuti finché l'odore d'alcol sparisce.",
+    "minutes": 4,
+    "timer_min": null,
+    "technique": "toast"
+   },
+   {
+    "text": "Versa il brodo mescolando, aggiungi le lenticchie scolate e le noci, porta a bollore e poi tieni un sobbollire vivace a fuoco medio-basso per 20 minuti, mescolando ogni tanto.",
+    "minutes": 23,
+    "timer_min": 20,
+    "technique": "simmer"
+   },
+   {
+    "text": "Unisci i pomodori e cuoci altri 15-20 minuti, finché le lenticchie sono tenere ma ancora intere; se attacca aggiungi poca acqua o abbassa la fiamma.",
+    "minutes": 20,
+    "timer_min": 18,
+    "technique": "simmer"
+   },
+   {
+    "text": "Nel frattempo porta a bollore abbondante acqua ben salata e cuoci le pappardelle appena al dente; conserva un mestolo d'acqua di cottura e scolale senza sciacquarle.",
+    "minutes": 20,
+    "timer_min": 9,
+    "technique": "boil"
+   },
+   {
+    "text": "Assaggia il ragù, regola di sale e pepe e completa con l'aceto balsamico.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "mix"
+   },
+   {
+    "text": "Unisci la pasta calda al ragù e mescola, aggiungendo un po' d'acqua di cottura se serve; servi con prezzemolo o basilico.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "prep_min": 10,
+  "cook_min": 60,
+  "total_min": 80,
+  "active_min": 35,
+  "source_total_min": 55,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://rainbowplantlife.com/10-ingredient-vegan-red-lentil-bolognese"
+ }
+}

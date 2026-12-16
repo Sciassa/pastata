@@ -1,0 +1,209 @@
+{
+ "candidate_id": "B5-05",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://scattidigusto.it/ricette/busiate-alla-trapanese-la-ricetta-del-piatto-autentico-siciliano",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 4 (400 g di semola, 200 ml d'acqua, 250 g di perini, 50 g di mandorle, 50 g di basilico, 1 cucchiaio di pecorino)",
+  "tempi": "fonte 60/5/65 senza la formatura: impasto 10, riposo 60 (pesto nel frattempo), formatura 30, cottura 5: 110",
+  "passaggi": "metodo della fonte: busiate fatte a mano col buso, mandorle e pomodori sbollentati e pelati, pesto al mortaio, pecorino e olio alla fine",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine, latte, frutta a guscio"
+ },
+ "findings": [
+  "La fonte fa le busiate a mano (semola 400 g e acqua 200 ml, riposo 60 minuti, formatura col buso): ripristinate al posto delle busiate secche.",
+  "Pomodori perini sbollentati, pelati e senza semi (non pomodorini crudi); mandorle con la buccia sbollentate e pelate.",
+  "La fonte non indica la cottura della pasta: 5 minuti dal tempo di cottura dichiarato, condimento a crudo.",
+  "Tempo 25 → 110 min (65 nella fonte senza la formatura a mano)."
+ ],
+ "decision": "publish",
+ "patch": {
+  "complexity_rating": 4,
+  "complexity_why": "Pasta fresca di semola formata a mano col buso; il pesto a crudo è semplice.",
+  "description_it": "Busiate fatte a mano col ferretto e condite con il pesto crudo di Trapani: pomodori perini pelati, mandorle, aglio rosso e basilico pestati al mortaio, pecorino e olio solo alla fine.",
+  "equipment": [
+   "spianatoia",
+   "buso (ferretto) o spiedino lungo",
+   "mortaio o mixer",
+   "pentola"
+  ],
+  "mistakes": [
+   "Impasto troppo asciutto: le busiate si spaccano mentre le avvolgi, deve essere liscio e tenero",
+   "Frullare a lungo i pomodori: il pesto diventa liquido e rosa",
+   "Mettere il pecorino nel pesto prima del tempo: va aggiunto alla fine"
+  ],
+  "ingredients": [
+   {
+    "name": "semola di grano duro",
+    "qty": 400,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "component": "impasto",
+    "scale": "byBatch",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "acqua fredda",
+    "qty": 200,
+    "unit": "ml",
+    "group": "pasta",
+    "component": "impasto",
+    "scale": "byBatch",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sale per l'impasto",
+    "qty": 1,
+    "unit": "pizzico",
+    "group": "dispensa",
+    "pantry": true,
+    "component": "impasto",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pomodori perini",
+    "qty": 250,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "component": "pesto",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "mandorle con la buccia",
+    "qty": 50,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "component": "pesto",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "basilico fresco",
+    "qty": 50,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "component": "pesto",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "pecorino grattugiato",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "component": "pesto",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "aglio rosso",
+    "qty": 1,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "pantry": true,
+    "component": "pesto",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "component": "pesto",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pepe nero",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "optional": true,
+    "essential": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Disponi la semola a fontana con il sale per l'impasto, versa l'acqua al centro poco alla volta e impasta fino a un panetto liscio e tenero.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "knead"
+   },
+   {
+    "text": "Lascia riposare il panetto 60 minuti in una ciotola coperta da un panno.",
+    "minutes": 60,
+    "timer_min": 60,
+    "technique": "rest"
+   },
+   {
+    "text": "Durante il riposo sbollenta le mandorle circa 3 minuti, scolale e spellale strofinandole tra le dita; incidi a croce i pomodori, immergili 2 minuti in acqua bollente, pelali, togli il picciolo e spremili per eliminare acqua e semi.",
+    "minutes": 10,
+    "timer_min": 3,
+    "technique": "boil"
+   },
+   {
+    "text": "Grattugia il pecorino, pulisci il basilico senza bagnarlo e affetta l'aglio.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "Nel mortaio pesta con colpi decisi, senza strisciare, prima le mandorle, poi pomodori, aglio e basilico fino a un composto corposo (o usa un mixer a impulsi brevi: deve restare granuloso). Solo alla fine aggiungi il pecorino e un filo d'olio, poi sala e pepa a piacere.",
+    "minutes": 8,
+    "timer_min": null,
+    "technique": "blend"
+   },
+   {
+    "text": "Infarina il piano, stacca pezzetti d'impasto e rotolali in cilindri lunghi e sottili; avvolgili attorno al buso (ferretto) per dare la forma a spirale delle busiate e sfilali.",
+    "minutes": 30,
+    "timer_min": null,
+    "technique": "shape"
+   },
+   {
+    "text": "Porta a bollore abbondante acqua salata e cuoci le busiate fresche circa 5 minuti.",
+    "minutes": 5,
+    "timer_min": 5,
+    "technique": "boil"
+   },
+   {
+    "text": "Scolale e condiscile subito con il pesto alla trapanese, allungando con poca acqua di cottura se serve.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "prep_min": 100,
+  "cook_min": 10,
+  "total_min": 110,
+  "active_min": 50,
+  "source_total_min": 65,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://scattidigusto.it/ricette/busiate-alla-trapanese-la-ricetta-del-piatto-autentico-siciliano"
+ }
+}

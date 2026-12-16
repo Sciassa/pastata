@@ -1,0 +1,194 @@
+{
+ "candidate_id": "B4-15",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://avirtualvegan.com/skinny-cauliflower-alfredo",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 4 (400 g di fettuccine, 350 g di cavolfiore); ¼ cup = 60 ml come indica la fonte",
+  "tempi": "fonte 10/15/25; con le due acque in parallelo e il frullatore: 30",
+  "passaggi": "metodo della fonte: cavolfiore lessato, cipolla e aglio appassiti a parte, frullato con condimenti, latte vegetale aggiunto alla fine",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine, soia"
+ },
+ "findings": [
+  "Cavolfiore 700 g → 350 g e bevanda vegetale 300 ml → 60 ml come nella fonte per 4.",
+  "Aggiunti brodo, paprika affumicata e miso (facoltativo) della fonte; tolti succo di limone, noce moscata e prezzemolo non presenti.",
+  "Cipolla e aglio appassiti in padella, non lessati col cavolfiore.",
+  "Pasta 396,9 g → 400 g (la fonte indica i grammi)."
+ ],
+ "decision": "publish",
+ "patch": {
+  "substitutions": [
+   "Bevanda vegetale → bevanda d'avena non zuccherata",
+   "Miso → omettibile (salsa meno sapida)",
+   "Cavolfiore fresco → surgelato"
+  ],
+  "description_it": "Cavolfiore lessato e frullato con cipolla e aglio appassiti, lievito alimentare, miso e paprika affumicata: una salsa bianca vellutata e leggera che avvolge le fettuccine.",
+  "ingredients": [
+   {
+    "name": "fettuccine secche di semola",
+    "qty": 400,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "note": "senza uova per la versione vegana",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "cavolfiore",
+    "qty": 350,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "note": "mezzo cavolfiore medio, cimette e gambi; va bene surgelato",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "cipolla",
+    "qty": 1,
+    "unit": "pz",
+    "group": "condimento",
+    "pantry": true,
+    "note": "piccola, tritata fine",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "aglio",
+    "qty": 4,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "tritato",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "brodo vegetale",
+    "qty": 60,
+    "unit": "ml",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "lievito alimentare in scaglie",
+    "qty": 4,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sale fino",
+    "qty": 1,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "più quello per l'acqua della pasta",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pepe nero macinato",
+    "qty": 0.5,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "paprika affumicata",
+    "qty": 0.25,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "miso bianco",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "optional": true,
+    "note": "consigliato",
+    "essential": false,
+    "pantry": false
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "optional": true,
+    "note": "o burro vegetale",
+    "essential": false
+   },
+   {
+    "name": "bevanda vegetale non zuccherata",
+    "qty": 60,
+    "unit": "ml",
+    "group": "condimento",
+    "note": "circa, a seconda della densità",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Porta a bollore una pentola d'acqua e cuoci il cavolfiore circa 7 minuti, finché si buca con la forchetta senza disfarsi; scolalo nel frullatore.",
+    "minutes": 10,
+    "timer_min": 7,
+    "technique": "simmer"
+   },
+   {
+    "text": "Mentre il cavolfiore cuoce, fai appassire dolcemente la cipolla per circa 5 minuti finché è trasparente, poi aggiungi l'aglio per un altro minuto e uniscili al cavolfiore.",
+    "minutes": 6,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Aggiungi brodo, lievito alimentare, sale, pepe, paprika, miso e olio e frulla fino a una crema liscissima; poi versa la bevanda vegetale poca alla volta fino alla densità che preferisci.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "blend"
+   },
+   {
+    "text": "Porta a bollore abbondante acqua salata e cuoci le fettuccine al dente secondo la confezione.",
+    "minutes": 18,
+    "timer_min": 9,
+    "technique": "boil"
+   },
+   {
+    "text": "Mentre la pasta cuoce, scalda dolcemente la salsa in un pentolino.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "simmer"
+   },
+   {
+    "text": "Scola le fettuccine, rimettile nella pentola, versa la salsa che serve e mescola delicatamente. Servi subito.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "prep_min": 10,
+  "cook_min": 20,
+  "total_min": 30,
+  "source_total_min": 25,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://avirtualvegan.com/skinny-cauliflower-alfredo"
+ }
+}

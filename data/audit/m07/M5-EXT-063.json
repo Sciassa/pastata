@@ -1,0 +1,184 @@
+{
+ "candidate_id": "M5-EXT-063",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://blog.giallozafferano.it/paola67/ricetta-pasta-con-pollo-e-crema-di-funghi/",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 4 (300 g di pasta, 200 g di pollo, 200 g di funghi puliti, 100 ml di panna, 40 ml di vino, 15 g di grana)",
+  "tempi": "fonte 15/20, totale non dichiarato: 35",
+  "passaggi": "crema di funghi frullata con panna e senape, pollo rosolato e sfumato a parte, pasta unita al pollo",
+  "sicurezza": "pollo cotto a fondo (74 °C); champignon coltivati cotti",
+  "allergeni": "glutine, latte, senape, solfiti"
+ },
+ "findings": [
+  "Dosi per 2 sostituite con quelle della fonte per 4; pasta 300 g (la proposta l'aveva resa q.b.).",
+  "La cipolla è nel procedimento ma non nella lista della fonte, senza dose: aggiunta q.b.",
+  "Funghi tutti frullati nella crema (l'app ne frullava metà); pollo sfumato col vino come nella fonte."
+ ],
+ "decision": "publish",
+ "patch": {
+  "ingredients": [
+   {
+    "name": "pasta",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 300,
+    "unit": "g",
+    "note": "formato a piacere, ad esempio penne"
+   },
+   {
+    "name": "petto di pollo",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 200,
+    "unit": "g",
+    "note": "a fette sottili"
+   },
+   {
+    "name": "funghi champignon",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 200,
+    "unit": "g",
+    "note": "peso pulito"
+   },
+   {
+    "name": "panna fresca liquida",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 100,
+    "unit": "ml"
+   },
+   {
+    "name": "senape",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 1,
+    "unit": "cucchiaino"
+   },
+   {
+    "name": "vino bianco secco",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 40,
+    "unit": "ml"
+   },
+   {
+    "name": "Grana Padano grattugiato",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 15,
+    "unit": "g",
+    "note": "o parmigiano"
+   },
+   {
+    "name": "erba cipollina",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": null,
+    "unit": "qb",
+    "note": "qualche stelo"
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "cipolla",
+    "qty": null,
+    "unit": "qb",
+    "group": "condimento",
+    "note": "citata nel procedimento senza dose",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pepe nero",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Metti a bollire l'acqua salata. Pulisci i funghi eliminando la parte terrosa, lavali velocemente e affettali; trita grossolanamente la cipolla; taglia il pollo a striscioline e poi a pezzetti su un tagliere dedicato.",
+    "minutes": 12,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "In un tegame soffriggi la cipolla in metà dell'olio, aggiungi i funghi con una generosa presa di sale e abbondante pepe e cuoci a fiamma bassa una decina di minuti, mescolando ogni tanto.",
+    "minutes": 12,
+    "timer_min": 10,
+    "technique": "saute"
+   },
+   {
+    "text": "Frulla i funghi con la panna e la senape fino a una crema omogenea; rimettila nel tegame con l'erba cipollina tagliuzzata e lascia insaporire un paio di minuti a fiamma dolce, regolando di sale e pepe.",
+    "minutes": 4,
+    "timer_min": null,
+    "technique": "blend"
+   },
+   {
+    "text": "In un tegame capiente scalda il resto dell'olio e rosola il pollo a fiamma viva per un paio di minuti; quando ha cambiato colore sfuma col vino e cuoci altri 4-5 minuti, mescolando spesso, finché è dorato e cotto.",
+    "minutes": 7,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Intanto lessa la pasta al dente, tieni da parte un po' d'acqua di cottura e trasferiscila nel tegame del pollo.",
+    "minutes": 10,
+    "timer_min": 10,
+    "technique": "boil"
+   },
+   {
+    "text": "Unisci la crema di funghi e il Grana Padano grattugiato e mescola con cura, diluendo se serve con qualche cucchiaio d'acqua di cottura; servi con altra erba cipollina e pepe macinato al momento.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "prep_min": 15,
+  "cook_min": 20,
+  "total_min": 35,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://blog.giallozafferano.it/paola67/ricetta-pasta-con-pollo-e-crema-di-funghi/"
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "candidate_id": "M5-EXT-038",
+ "status": "needs_review",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://www.chelseasmessyapron.com/mexican-street-corn-pasta-salad-2/comment-page-7/",
+ "source_servings": 6,
+ "checks": {
+  "quantità": "fonte per 6 a cup (pasta, mais, cotija, fagioli): non convertibili senza stime"
+ },
+ "findings": [
+  "Fonte letta (Chelsea's Messy Apron, 6 persone come contorno): mini farfalle, mais, bacon, cotija, fagioli neri, avocado, condimento di maionese, lime, sriracha e spezie.",
+  "Nell'app mancano bacon, maionese, cotija, fagioli neri, jalapeño, coriandolo; ci sono yogurt greco e feta non della fonte.",
+  "URL della fonte è una pagina di commenti: da sostituire con quella canonica."
+ ],
+ "decision": "reserve",
+ "reason": "La scheda dell'app (yogurt, feta, senza bacon, servita tiepida) non corrisponde alla fonte (insalata fredda con maionese, bacon, cotija, fagioli neri) e la fonte misura a cup i solidi: andrebbe riscritta con stime.",
+ "patch": {
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://www.chelseasmessyapron.com/mexican-street-corn-pasta-salad-2/comment-page-7/"
+ }
+}

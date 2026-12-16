@@ -1,0 +1,156 @@
+{
+ "candidate_id": "M5-EXT-057",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://blog.giallozafferano.it/cuochinprogress/ricetta-penne-al-baffo/",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 4 (360 g di penne, 150 g di cotto, 400 ml di passata, 200 g di panna, 40 ml di vino)",
+  "tempi": "fonte 5/20; acqua in parallelo al soffritto: totale 25",
+  "passaggi": "soffritto, cotto, vino, passata 10 min, panna 2-3 min, mantecatura",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine, latte, solfiti"
+ },
+ "findings": [
+  "Dosi per 2 sostituite con quelle della fonte per 4.",
+  "Cipolla: mezza cipolla dorata, come nella fonte (la proposta l'aveva resa q.b.).",
+  "Panna in grammi come nella fonte; aggiunti sale e pepe."
+ ],
+ "decision": "publish",
+ "patch": {
+  "ingredients": [
+   {
+    "name": "penne rigate",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 360,
+    "unit": "g"
+   },
+   {
+    "name": "prosciutto cotto",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 150,
+    "unit": "g",
+    "note": "in un'unica fetta"
+   },
+   {
+    "name": "passata di pomodoro",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 400,
+    "unit": "ml"
+   },
+   {
+    "name": "panna da cucina o fresca",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "name": "cipolla dorata",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 0.5,
+    "unit": "pz"
+   },
+   {
+    "name": "vino bianco",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 40,
+    "unit": "ml"
+   },
+   {
+    "name": "prezzemolo",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 1,
+    "unit": "ciuffo",
+    "note": "un mazzetto"
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pepe nero",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Metti a bollire l'acqua salata; trita finemente la cipolla e taglia il prosciutto cotto a listarelle o cubetti.",
+    "minutes": 8,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "In una padella capiente fai appassire la cipolla nell'olio a fuoco dolce per qualche minuto, poi unisci il prosciutto e rosolalo 2-3 minuti mescolando.",
+    "minutes": 5,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Sfuma con il vino e lascia evaporare, aggiungi la passata, regola di sale e pepe e cuoci circa 10 minuti a fuoco moderato; intanto lessa le penne.",
+    "minutes": 10,
+    "timer_min": 10,
+    "technique": "simmer"
+   },
+   {
+    "text": "Versa la panna e cuoci altri 2-3 minuti, finché la salsa è cremosa e rosata.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "simmer"
+   },
+   {
+    "text": "Scola le penne al dente tenendo un mestolino d'acqua di cottura e saltale nella padella a fuoco vivace per un minuto, allungando se serve; completa con prezzemolo tritato e una macinata di pepe.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "prep_min": 5,
+  "cook_min": 20,
+  "total_min": 25,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://blog.giallozafferano.it/cuochinprogress/ricetta-penne-al-baffo/"
+ }
+}

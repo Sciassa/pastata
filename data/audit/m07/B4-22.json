@@ -1,0 +1,153 @@
+{
+ "candidate_id": "B4-22",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://foodfromportugal.com/recipes/spaghetti-shrimps-seafood-delights",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 4 (200 g di spaghetti, 350 g di gamberi)",
+  "tempi": "fonte 10/35/45 sovrastimata: acqua 10 + pasta 9 con i gamberi in parallelo; 25",
+  "passaggi": "metodo della fonte: gamberi nel burro con aglio in polvere e paprika, poi pasta e prezzemolo, limone e parmigiano alla fine",
+  "sicurezza": "gamberi surgelati scongelati in frigo o sotto acqua fredda corrente",
+  "allergeni": "glutine, crostacei, latte"
+ },
+ "findings": [
+  "Unità della pasta errata (200 pz) → 200 g; dosi per 2 sostituite con quelle della fonte per 4.",
+  "Aglio in polvere e paprika della fonte al posto di aglio fresco; tolti olio e peperoncino non presenti; burro ½ cucchiaio.",
+  "Limone, prezzemolo e parmigiano q.b. come nella fonte; nessuna acqua di cottura.",
+  "Cottura dei gamberi 7-8 minuti a fuoco medio come nella fonte."
+ ],
+ "decision": "publish",
+ "patch": {
+  "description_it": "Gamberi cotti nel burro con aglio in polvere e paprika, poi saltati con gli spaghetti e il prezzemolo e finiti con succo di limone e un velo di parmigiano. Una cena di mare veloce anche con gamberi surgelati.",
+  "mistakes": [
+   "Gamberi bagnati in padella: rilasciano acqua e restano lessi, asciugali bene",
+   "Troppo parmigiano: copre il gambero, basta un velo"
+  ],
+  "ingredients": [
+   {
+    "name": "spaghetti",
+    "qty": 200,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "gamberi sgusciati (anche surgelati)",
+    "qty": 350,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "burro",
+    "qty": 0.5,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "aglio in polvere",
+    "qty": 1,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "paprika",
+    "qty": 0.5,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "prezzemolo tritato",
+    "qty": null,
+    "unit": "qb",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sale",
+    "qty": 2,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "metà per l'acqua, metà per i gamberi",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "succo di limone",
+    "qty": null,
+    "unit": "qb",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "parmigiano grattugiato",
+    "qty": null,
+    "unit": "qb",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Porta a bollore abbondante acqua con metà del sale e cuoci gli spaghetti al dente; scolali e tienili da parte. Se surgelati, scongela prima i gamberi e asciugali bene.",
+    "minutes": 20,
+    "timer_min": 9,
+    "technique": "boil"
+   },
+   {
+    "text": "Mentre la pasta cuoce sciogli il burro in una padella antiaderente.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Aggiungi i gamberi e condiscili con il sale rimasto, l'aglio in polvere e la paprika; mescola e cuocili a fuoco medio circa 7-8 minuti, girandoli ogni tanto.",
+    "minutes": 8,
+    "timer_min": 7,
+    "technique": "saute"
+   },
+   {
+    "text": "Unisci gli spaghetti e il prezzemolo tritato, mescola bene e spegni.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "Condisci con succo di limone, spolvera di parmigiano e servi.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "prep_min": 5,
+  "cook_min": 20,
+  "total_min": 25,
+  "source_total_min": 45,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://foodfromportugal.com/recipes/spaghetti-shrimps-seafood-delights"
+ }
+}

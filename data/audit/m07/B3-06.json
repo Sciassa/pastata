@@ -1,0 +1,249 @@
+{
+ "candidate_id": "B3-06",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "page",
+ "source_url": "https://joshuaweissman.com/recipes/the-perfect-spicy-vodka-pasta-recipe",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "trascritte dalla pagina per 4, in grammi e ml come indicati dalla fonte (454 g di rigatoni, 114 g di guanciale, 256 g di concentrato, 48 g di gochujang, 360 ml di panna, 75 g di pecorino, 28 g di burro, 15 ml di vodka)",
+  "tempi": "fonte 15/15/30; con acqua e pasta in parallelo totale 28",
+  "passaggi": "metodo della fonte: guanciale nell'olio, gochujang e concentrato caramellati, vodka e acqua, panna, pecorino e burro a fuoco spento",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine, latte, soia"
+ },
+ "findings": [
+  "JSON-LD vuoto: dosi lette dal testo della pagina.",
+  "Dosi precedenti molto diverse (scalogno non previsto, concentrato 4 cucchiai, vodka 80 ml, parmigiano in mantecatura): sostituite con quelle della fonte.",
+  "Aggiunti zucchero, acqua, pecorino e burro; parmigiano solo al servizio."
+ ],
+ "decision": "publish",
+ "patch": {
+  "description_it": "Salsa alla vodka con guanciale croccante, peperoncini freschi e gochujang, la pasta coreana di peperoncino fermentato, caramellati con il concentrato; panna, pecorino e burro la rendono lucida e piccante.",
+  "mistakes": [
+   "Non bruciare concentrato e gochujang: contengono zuccheri e diventano amari",
+   "Troppa acqua di cottura in mantecatura rende la salsa acquosa: aggiungila poco alla volta"
+  ],
+  "substitutions": [
+   "Gochujang → 1 cucchiaino di nduja per restare in ambito italiano",
+   "Guanciale → pancetta",
+   "Pecorino → parmigiano"
+  ],
+  "equipment": [
+   "pentola",
+   "padella ampia"
+  ],
+  "ingredients": [
+   {
+    "name": "rigatoni",
+    "qty": 454,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "guanciale",
+    "qty": 114,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "note": "a cubetti di 3 mm",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "peperoncino rosso fresco",
+    "qty": 2,
+    "unit": "pz",
+    "group": "condimento",
+    "note": "tipo Fresno, tritato fine",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "aglio",
+    "qty": 5,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "a fettine sottili",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "zucchero",
+    "qty": 13,
+    "unit": "g",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "2 cucchiaini e mezzo",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "gochujang",
+    "qty": 48,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "note": "3 cucchiai; nei negozi asiatici",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "concentrato di pomodoro",
+    "qty": 256,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "pantry": true,
+    "optional": false
+   },
+   {
+    "name": "vodka",
+    "qty": 15,
+    "unit": "ml",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "acqua",
+    "qty": 60,
+    "unit": "ml",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "panna fresca",
+    "qty": 360,
+    "unit": "ml",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "pecorino grattugiato",
+    "qty": 75,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "burro",
+    "qty": 28,
+    "unit": "g",
+    "group": "condimento",
+    "note": "freddo, a cubetti",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "qty": 60,
+    "unit": "ml",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "parmigiano grattugiato",
+    "qty": null,
+    "unit": "qb",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pepe nero",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Porta a bollore abbondante acqua e salala bene.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "salt-water"
+   },
+   {
+    "text": "Intanto taglia il guanciale a cubetti di 3 mm, trita finemente i peperoncini e affetta sottilmente l'aglio.",
+    "minutes": 5,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "In una padella ampia metti l'olio e il guanciale a fuoco medio-basso e cuoci mescolando spesso finché è croccante e dorato, 4-5 minuti.",
+    "minutes": 5,
+    "timer_min": null,
+    "technique": "crisp"
+   },
+   {
+    "text": "Alza a fuoco medio, aggiungi peperoncini, aglio e un pizzico di sale e soffriggi un minuto, finché profumano.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Unisci lo zucchero, poi gochujang e concentrato, e cuoci 2-3 minuti mescolando spesso, finché il fondo si addensa, caramella e attacca alla padella.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "toast"
+   },
+   {
+    "text": "A questo punto cuoci i rigatoni al dente secondo i tempi della confezione.",
+    "minutes": 12,
+    "timer_min": 12,
+    "technique": "boil"
+   },
+   {
+    "text": "Intanto sfuma il sugo con la vodka e l'acqua raschiando il fondo; aggiungi la panna, porta a bollore a fuoco medio-alto, poi abbassa e sobbolli 1-2 minuti. Regola di sale.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "simmer"
+   },
+   {
+    "text": "Unisci la pasta scolata al sugo e mescola; spegni e incorpora con energia il pecorino e il burro, aggiungendo acqua di cottura poco alla volta se serve.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "emulsify"
+   },
+   {
+    "text": "Servi con parmigiano o altro pecorino grattugiato sopra e una macinata di pepe.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://joshuaweissman.com/recipes/the-perfect-spicy-vodka-pasta-recipe"
+ }
+}

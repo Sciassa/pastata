@@ -1,0 +1,18 @@
+{
+ "candidate_id": "M4-EXT-043",
+ "status": "needs_review",
+ "reviewed_at": "2026-12-16",
+ "source_read": "none",
+ "source_url": "https://www.sicilianicreativiincucina.it/pasta-tonno-cipolla/",
+ "source_servings": null,
+ "checks": {
+  "quantità": "non verificabili",
+  "tempi": "non verificabili"
+ },
+ "findings": [
+  "Fonte non letta (502) e nessuna fonte alternativa indicata."
+ ],
+ "decision": "reserve",
+ "reason": "fonte (sicilianicreativiincucina.it) non leggibile: errore del server (502); dosi e metodo non verificabili",
+ "patch": {}
+}

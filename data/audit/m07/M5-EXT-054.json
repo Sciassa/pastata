@@ -1,0 +1,162 @@
+{
+ "candidate_id": "M5-EXT-054",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://www.favfamilyrecipes.com/authentic-hawaiian-macaroni-salad/",
+ "source_servings": 18,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 18 (contorno): 1 lb = 453,6 g di maccheroni; 2 1/2 cup di maionese = 600 ml; 1/4 cup di latte = 60 ml; 1/4 cup di cipolla = 4 cucchiai",
+  "tempi": "fonte 20/15/35 senza il riposo: aggiunti 15 min di raffreddamento e almeno 4 ore di frigorifero",
+  "passaggi": "pasta fredda, aceto e verdure, maionese, riposo in frigo",
+  "sicurezza": "conservare in frigorifero, non lasciare a temperatura ambiente",
+  "allergeni": "glutine, uova, latte (senape possibile nella maionese)"
+ },
+ "findings": [
+  "Dosi per 2 sostituite con quelle della fonte per 18 porzioni da contorno.",
+  "La fonte prevede almeno 4 ore di frigorifero: tolta la versione 'servi subito tiepida'; totale 27 → 290 min (attivi 30).",
+  "Conversioni di volume: maionese 600 ml, latte 60 ml, cipolla 4 cucchiai.",
+  "URL della fonte normalizzato alla pagina canonica (prima una pagina di commenti)."
+ ],
+ "decision": "publish",
+ "patch": {
+  "description_it": "La macaroni salad delle plate lunch hawaiane: maccheroni ben cotti, carote, aceto e tanta maionese, lasciata riposare in frigorifero.",
+  "food_safety": [
+   "Tieni l'insalata in frigorifero e non lasciarla a temperatura ambiente a lungo; usa maionese commerciale."
+  ],
+  "ingredients": [
+   {
+    "name": "maccheroni corti (gomiti)",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 453.6,
+    "unit": "g"
+   },
+   {
+    "name": "carota",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 2,
+    "unit": "pz",
+    "note": "grattugiate"
+   },
+   {
+    "name": "cipolla grattugiata",
+    "group": "condimento",
+    "essential": true,
+    "optional": true,
+    "pantry": false,
+    "qty": 4,
+    "unit": "cucchiaio",
+    "note": "1/4 cup"
+   },
+   {
+    "name": "maionese",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 600,
+    "unit": "ml",
+    "note": "2 e 1/2 cup, maionese classica"
+   },
+   {
+    "name": "latte",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 60,
+    "unit": "ml",
+    "note": "più 1-2 cucchiai prima di servire se serve"
+   },
+   {
+    "name": "aceto di mele",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 2,
+    "unit": "cucchiaio"
+   },
+   {
+    "name": "zucchero",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": 2,
+    "unit": "cucchiaino"
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pepe nero",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 18,
+  "steps": [
+   {
+    "text": "Porta a bollore l'acqua salata e cuoci i maccheroni secondo la confezione.",
+    "minutes": 20,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "Scolali e sciacquali sotto acqua fredda finché sono del tutto freddi; sgocciolali bene e mettili in una ciotola grande.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "drain"
+   },
+   {
+    "text": "Irrora con l'aceto, aggiungi carote e cipolla grattugiate e mescola bene; metti in frigorifero 15 minuti.",
+    "minutes": 15,
+    "timer_min": 15,
+    "technique": "rest"
+   },
+   {
+    "text": "In una ciotolina sbatti la maionese con il latte e lo zucchero, incorporala alla pasta finché ogni maccherone è velato e regola di sale e pepe.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "mix"
+   },
+   {
+    "text": "Copri e lascia in frigorifero almeno 4 ore, meglio tutta la notte.",
+    "minutes": 240,
+    "timer_min": null,
+    "technique": "rest"
+   },
+   {
+    "text": "Mescola delicatamente prima di servire, aggiungendo un goccio di latte se si è asciugata.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "mix"
+   }
+  ],
+  "prep_min": 20,
+  "cook_min": 15,
+  "total_min": 290,
+  "active_min": 30,
+  "source_total_min": 35,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://www.favfamilyrecipes.com/authentic-hawaiian-macaroni-salad/"
+ }
+}

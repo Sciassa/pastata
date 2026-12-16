@@ -1,0 +1,150 @@
+{
+ "candidate_id": "M4-EXT-017",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "page",
+ "source_url": "https://www.sicucina.it/ricetta/pasta-allo-scarpariello/",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "dalla scheda della fonte per 4: 400 g spaghetti, 500 g pomodorini, 50 g olio, 1 spicchio, 40 g parmigiano, 30 g pecorino, 10-12 foglie di basilico",
+  "tempi": "la fonte dichiara 15 min totali, irrealistici con l'acqua da portare a bollore: 25",
+  "passaggi": "metodo della fonte: aglio tolto prima dei pomodorini, mantecatura dei formaggi fuori fiamma",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine, latte"
+ },
+ "findings": [
+  "JSON-LD senza ingredienti: dosi trascritte dalla pagina (4 persone).",
+  "La proposta precedente (380 g, 4 cucchiai d'olio, 2 spicchi, formaggi 50/40 g) non coincideva con la fonte: corretta.",
+  "Olio 50 g come nella fonte (circa 5 cucchiai); peperoncino facoltativo.",
+  "Totale della fonte 15 min irrealistico: 25."
+ ],
+ "decision": "publish",
+ "patch": {
+  "ingredients": [
+   {
+    "name": "spaghetti",
+    "qty": 400,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "pomodorini",
+    "qty": 500,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "note": "datterini, ciliegini o del piennolo",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "Parmigiano Reggiano",
+    "qty": 40,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "pecorino romano",
+    "qty": 30,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "basilico",
+    "qty": 10,
+    "qty_max": 12,
+    "unit": "foglia",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio extravergine d’oliva",
+    "qty": 50,
+    "unit": "g",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "circa 5 cucchiai",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "aglio",
+    "qty": 1,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "peperoncino",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "optional": true,
+    "essential": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Metti a bollire l'acqua e salala poco; grattugia finemente pecorino e parmigiano e mescolali, lava i pomodorini e tagliali a metà.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "In una padella ampia scalda a fiamma dolce l'olio con l'aglio schiacciato e, se vuoi, il peperoncino tritato, senza bruciare l'aglio.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Togli l'aglio, aggiungi i pomodorini, sala leggermente e cuocili a fiamma medio-alta 5-7 minuti, finché sono morbidi ma ancora vivi; spegni. Intanto cuoci gli spaghetti molto al dente, tenendo da parte abbondante acqua di cottura.",
+    "minutes": 6,
+    "timer_min": 6,
+    "technique": "saute"
+   },
+   {
+    "text": "Riaccendi la padella, aggiungi gli spaghetti e un mestolino d'acqua di cottura e salta per 1-2 minuti, poi spegni.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "A fuoco spento aggiungi i formaggi poco alla volta, mescolando energicamente e unendo acqua di cottura a filo fino a una crema liscia. Completa con il basilico spezzato a mano, regola di sale e servi subito.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "emulsify"
+   }
+  ],
+  "prep_min": 5,
+  "cook_min": 15,
+  "total_min": 25,
+  "source_total_min": 15,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://www.sicucina.it/ricetta/pasta-allo-scarpariello/"
+ }
+}

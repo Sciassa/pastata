@@ -1,0 +1,194 @@
+{
+ "candidate_id": "B5-07",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "page",
+ "source_url": "https://bbcgoodfoodme.com/recipes/nduja-spring-greens-pasta",
+ "source_servings": 2,
+ "checks": {
+  "quantità": "trascritte dalla pagina per 2 (200 g di pasta, 20 g di 'nduja, 200 g di verdura, 25 g di pangrattato, 10 g di prezzemolo, 15 g di parmigiano)",
+  "tempi": "fonte 15/25/40; scalogni 12, 'nduja 3, verza 5, pasta in parallelo: 35",
+  "passaggi": "metodo della fonte: scalogni dolci 10-12 minuti, parmigiano e prezzemolo nel pangrattato tostato",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine, latte, uova (tagliatelle)"
+ },
+ "findings": [
+  "Dosi della fonte per 2: pasta 200 g, 'nduja 20 g (non 30), aglio 3 spicchi, prezzemolo 10 g.",
+  "Parmigiano e prezzemolo si mescolano al pangrattato tostato come nella fonte.",
+  "Scalogni cotti 10-12 minuti dolcemente: tempo 30 → 35 min.",
+  "Spring greens non reperibili: verza tenera indicata in nota."
+ ],
+ "decision": "publish",
+ "patch": {
+  "complexity_rating": 2,
+  "complexity_why": "Fondo in padella, verdura appassita e pangrattato tostato: nessuna fase delicata.",
+  "description_it": "Un fondo di scalogno, 'nduja e concentrato di pomodoro, verza appassita con succo di limone e una pioggia di pangrattato tostato con prezzemolo e parmigiano. Piccante, verde e croccante con pochi ingredienti.",
+  "ingredients": [
+   {
+    "name": "tagliatelle secche",
+    "qty": 200,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "note": "o altra pasta lunga",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "qty": 3,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "2 per il fondo, 1 per il pangrattato",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "scalogni",
+    "qty": 2,
+    "unit": "pz",
+    "group": "condimento",
+    "note": "piccoli, tritati fini",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "aglio",
+    "qty": 3,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "tritato fine",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "'nduja",
+    "qty": 20,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "concentrato di pomodoro",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "verza tenera (o altro cavolo giovane a foglia)",
+    "qty": 200,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "note": "la fonte usa spring greens; a listarelle sottili",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "limone",
+    "qty": 0.5,
+    "unit": "pz",
+    "group": "condimento",
+    "note": "il succo",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "pangrattato",
+    "qty": 25,
+    "unit": "g",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "prezzemolo tritato",
+    "qty": 10,
+    "unit": "g",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "parmigiano reggiano grattugiato",
+    "qty": 15,
+    "unit": "g",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sale e pepe",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 2,
+  "steps": [
+   {
+    "text": "Trita fini scalogni, aglio e prezzemolo e taglia la verza a listarelle sottili. Cuoci le tagliatelle secondo la confezione, tieni da parte una tazza di acqua di cottura e scola bene.",
+    "minutes": 20,
+    "timer_min": 9,
+    "technique": "boil"
+   },
+   {
+    "text": "Intanto scalda in padella due terzi dell'olio a fuoco medio, aggiungi gli scalogni con un pizzico di sale e cuocili dolcemente 10-12 minuti, finché sono morbidi ma non colorati.",
+    "minutes": 12,
+    "timer_min": 11,
+    "technique": "saute"
+   },
+   {
+    "text": "Unisci aglio, 'nduja e concentrato e cuoci 2-3 minuti, finché il concentrato si caramella leggermente.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Aggiungi la verza, un goccio d'acqua e il succo di limone e cuoci 4-5 minuti, finché la verza è appassita.",
+    "minutes": 5,
+    "timer_min": 5,
+    "technique": "simmer"
+   },
+   {
+    "text": "In un'altra padella scalda l'olio rimasto, versa il pangrattato, mescola e tostalo a fuoco medio 3 minuti finché è dorato; fuori dal fuoco unisci prezzemolo, parmigiano, sale e pepe.",
+    "minutes": 3,
+    "timer_min": 3,
+    "technique": "toast"
+   },
+   {
+    "text": "Unisci la pasta alla verza con un goccio d'acqua di cottura e salta finché è condita, aggiungendo altra acqua se serve; regola di sale e, se vuoi, altro limone.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "Servi con il pangrattato croccante sopra.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "prep_min": 10,
+  "cook_min": 25,
+  "total_min": 35,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://bbcgoodfoodme.com/recipes/nduja-spring-greens-pasta"
+ }
+}

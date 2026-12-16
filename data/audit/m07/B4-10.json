@@ -1,0 +1,129 @@
+{
+ "candidate_id": "B4-10",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://redhousespice.com/spring-onion-oil-noodles",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 4 (12 oz = 340,2 g di noodles; ¼ cup olio = 60 ml)",
+  "tempi": "fonte 2/13/15 ottimista: acqua 10 in parallelo alla frittura, noodles 4, condimento; totale 20",
+  "passaggi": "frittura dei cipollotti, olio intiepidito un minuto prima della soia, come nella fonte",
+  "sicurezza": "salsa versata nell'olio a fuoco spento e intiepidito",
+  "allergeni": "glutine, soia"
+ },
+ "findings": [
+  "Dosi per 2 sostituite con quelle della fonte per 4.",
+  "Soia scura e zucchero confermati dalla fonte; soia scura non facoltativa.",
+  "Aggiunto il minuto di raffreddamento dell'olio prima della soia; tempo 16 → 20 (realistico)."
+ ],
+ "decision": "publish",
+ "patch": {
+  "adapted_append": "Audit M07: dosi, soia scura e zucchero verificati sulla fonte.",
+  "ingredients": [
+   {
+    "name": "noodles di grano sottili",
+    "qty": 340.2,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "note": "secchi",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "cipollotti",
+    "qty": 6,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio di semi",
+    "qty": 60,
+    "unit": "ml",
+    "group": "condimento",
+    "pantry": true,
+    "note": "neutro",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "salsa di soia chiara",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "salsa di soia scura",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": true,
+    "note": "per colore e nota caramellata",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "zucchero",
+    "qty": 2,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Metti sul fuoco abbondante acqua con il coperchio. Lava i cipollotti e asciugali molto bene, spuntali, tagliali in tronchetti lunghi e dividili a metà per il lungo; mescola in una ciotolina soia chiara, soia scura e zucchero.",
+    "minutes": 4,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "Versa l'olio in wok o padella con i cipollotti e friggili a fuoco medio-basso finché la parte bianca è bruna e dorata; toglili con le bacchette o una schiumarola lasciando l'olio.",
+    "minutes": 8,
+    "timer_min": 8,
+    "technique": "fry"
+   },
+   {
+    "text": "Spegni e lascia intiepidire l'olio circa un minuto, poi versa con attenzione il mix di soia e zucchero e mescola finché lo zucchero si scioglie col calore residuo.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "mix"
+   },
+   {
+    "text": "Quando l'acqua bolle cuoci i noodles secondo la confezione, finché sono cotti.",
+    "minutes": 4,
+    "timer_min": 4,
+    "technique": "boil"
+   },
+   {
+    "text": "Scola i noodles, versali nel wok con la salsa e mescola finché ogni filo è ben condito.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "Servi con i cipollotti fritti sopra.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "prep_min": 5,
+  "cook_min": 15,
+  "total_min": 20,
+  "source_total_min": 15,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://redhousespice.com/spring-onion-oil-noodles"
+ }
+}

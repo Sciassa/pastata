@@ -1,0 +1,23 @@
+{
+ "candidate_id": "M5-EXT-071",
+ "status": "needs_review",
+ "reviewed_at": "2026-12-16",
+ "source_read": "page",
+ "source_url": "https://foodforsoul.it/it/ricetta/pasta-con-sardine-e-pomodoro/",
+ "source_servings": null,
+ "checks": {
+  "quantità": "fonte: 120 g di spaghetti per 4, 1 scatoletta di sardine, una manciata di pomodorini, 2 spicchi d'aglio, 1 peperoncino, mezzo limone"
+ },
+ "findings": [
+  "Fonte letta: metodo coerente con l'app (aglio e peperoncino nell'olio delle sardine, pomodorini, sardine a pezzi, basilico, scorza e succo di limone).",
+  "120 g di pasta per 4 persone è con ogni probabilità un errore della fonte: non pubblicabile senza correzione documentata.",
+  "L'app usa olio aggiunto: la fonte usa l'olio della scatoletta."
+ ],
+ "decision": "reserve",
+ "reason": "Fonte (Food for Soul) incoerente: dichiara 4 persone con 120 g di spaghetti e misure vaghe (una manciata di pomodorini, 1 scatoletta): dosi non affidabili per lo slider.",
+ "patch": {
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://foodforsoul.it/it/ricetta/pasta-con-sardine-e-pomodoro/"
+ }
+}

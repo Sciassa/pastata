@@ -1,0 +1,19 @@
+{
+ "candidate_id": "M5-EXT-020",
+ "status": "needs_review",
+ "reviewed_at": "2026-12-16",
+ "source_read": "none",
+ "source_url": "https://www.lamolisana.it/ricette/quadrotto-cozze-nduja/",
+ "source_servings": null,
+ "checks": {
+  "quantità": "non verificabili",
+  "tempi": "non verificabili"
+ },
+ "findings": [
+  "Fonte non letta (403) e nessuna fonte alternativa indicata.",
+  "Cozze: se verificata servirà la nota di sicurezza sui molluschi."
+ ],
+ "decision": "reserve",
+ "reason": "fonte (lamolisana.it) non leggibile: accesso negato (403); dosi e metodo non verificabili",
+ "patch": {}
+}

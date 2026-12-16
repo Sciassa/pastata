@@ -1,0 +1,17 @@
+{
+ "candidate_id": "B1-04",
+ "status": "needs_review",
+ "reviewed_at": "2026-12-16",
+ "source_read": "none",
+ "source_url": "https://agrodolce.it/ricette/spaghettoni-mollicati-colatura-alici",
+ "source_servings": null,
+ "checks": {
+  "fonte": "non letta: HTTP 403 sulla principale e sull'alternativa"
+ },
+ "findings": [
+  "Fonte non leggibile: nessun confronto possibile, la ricetta resta fuori catalogo fino a verifica."
+ ],
+ "decision": "archive",
+ "reason": "fonte (agrodolce.it) e alternativa non leggibili (HTTP 403, rete non consentita): dosi e metodo non verificabili",
+ "patch": {}
+}

@@ -1,0 +1,196 @@
+{
+ "candidate_id": "B4-16",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://muybuenoblog.com/espagueti-verde",
+ "source_servings": 8,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 8 (16 oz = 453,6 g di spaghetti); 2 cups = 480 ml per panna acida e latte",
+  "tempi": "fonte 10/20/30 irrealistica: grill 10, vapore 5-10, acqua e pasta 20, salsa 10 dopo la pasta, unione 3; totale 50",
+  "passaggi": "metodo della fonte: dado, cipolla e aglio nell'acqua della pasta; salsa cotta 10 minuti nella stessa pentola",
+  "sicurezza": "grill: usa le pinze, non lasciare i peperoni incustoditi",
+  "allergeni": "glutine, latte; verificare il dado in etichetta (spesso sedano)"
+ },
+ "findings": [
+  "La scheda era ricostruita: dosi sostituite con quelle della fonte per 8.",
+  "Dado di pollo come nella fonte (non vegetale): la ricetta non è vegetariana; tag rimosso.",
+  "Cipolla 1 e aglio 3 (non 2 e 8), burro 2 cucchiai, formaggio q.b. come nella fonte.",
+  "Il soffritto di cipolla e aglio non c'è nella fonte: cipolla e aglio vanno nel frullato e nell'acqua della pasta.",
+  "Tempo 30 → 50 min: arrostitura, vapore e salsa cotta 10 minuti."
+ ],
+ "decision": "publish",
+ "patch": {
+  "tags": [],
+  "description_it": "Peperoni poblano arrostiti al grill e frullati con panna acida, latte, coriandolo e dado, poi cotti nel burro: una crema verde chiaro, affumicata e delicata, tipica delle feste messicane.",
+  "substitutions": [
+   "Poblano → peperoni verdi con qualche friggitello",
+   "Dado di pollo → dado vegetale per una versione vegetariana",
+   "Panna acida → yogurt greco intero",
+   "Cotija → parmigiano"
+  ],
+  "food_safety": [
+   "Sotto il grill usa pinze lunghe e non lasciare i peperoni incustoditi"
+  ],
+  "ingredients": [
+   {
+    "name": "spaghetti",
+    "qty": 453.6,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "note": "spezzati in tre",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "peperoni poblano",
+    "qty": 4,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": true,
+    "note": "grandi; rari in Italia: in alternativa peperoni verdi con qualche friggitello",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "coriandolo fresco",
+    "qty": 12,
+    "unit": "rametto",
+    "group": "condimento",
+    "note": "solo le foglie",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "dado di pollo",
+    "qty": 2,
+    "unit": "pz",
+    "group": "dispensa",
+    "note": "uno nella salsa, uno nell'acqua della pasta",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "cipolla bianca",
+    "qty": 1,
+    "unit": "pz",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "grande, tagliata a metà",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "aglio",
+    "qty": 3,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "panna acida (o crema salvadoreña)",
+    "qty": 480,
+    "unit": "ml",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "latte intero",
+    "qty": 480,
+    "unit": "ml",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "burro",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "note": "non salato",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sale e pepe nero",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "cotija o parmigiano grattugiato",
+    "qty": null,
+    "unit": "qb",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   }
+  ],
+  "servings": 8,
+  "steps": [
+   {
+    "text": "Accendi il grill del forno al massimo e cuoci i poblano su una teglia, girandoli con le pinze, finché sono bruciacchiati e pieni di bolle su tutti i lati.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "roast"
+   },
+   {
+    "text": "Chiudili in un sacchetto o in una ciotola coperta e lasciali al vapore 5-10 minuti; poi spellali ed elimina piccioli e semi.",
+    "minutes": 10,
+    "timer_min": 8,
+    "technique": "rest"
+   },
+   {
+    "text": "Frulla fino a una crema liscia i poblano con le foglie di coriandolo, un dado, metà della cipolla, due spicchi d'aglio, la panna acida e il latte.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "blend"
+   },
+   {
+    "text": "Porta a bollore abbondante acqua con l'altro dado, l'altra metà della cipolla e lo spicchio d'aglio rimasto; cuoci gli spaghetti al dente, scolali senza sciacquarli ed elimina cipolla e aglio.",
+    "minutes": 20,
+    "timer_min": 10,
+    "technique": "boil"
+   },
+   {
+    "text": "Nella stessa pentola sciogli il burro a fuoco medio, versa la crema di poblano e cuocila circa 10 minuti mescolando ogni tanto; assaggia e regola di sale e pepe.",
+    "minutes": 10,
+    "timer_min": 10,
+    "technique": "simmer"
+   },
+   {
+    "text": "Unisci gli spaghetti e mescola qualche minuto, finché sono caldi e la salsa aderisce.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "Servi caldo con cotija o parmigiano grattugiato.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "prep_min": 25,
+  "cook_min": 35,
+  "total_min": 50,
+  "active_min": 30,
+  "source_total_min": 30,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://muybuenoblog.com/espagueti-verde"
+ }
+}

@@ -1,0 +1,173 @@
+{
+ "candidate_id": "M5-EXT-049",
+ "status": "corrected_pending_review",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://rasamalaysia.com/recipe-indian-mee-goreng/",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "fonte per 4 (1 lb/500 g di noodles); germogli 1 cup → 100 g stimati",
+  "allergeni": "glutine, uova, molluschi, soia"
+ },
+ "findings": [
+  "Dosi per 2 sostituite con quelle della fonte per 4.",
+  "Mancavano pasta di peperoncini secchi frullati e soffritti, tofu fritto, soia scura, zucchero, lattuga.",
+  "Patata già lessata e affettata nella fonte, non a cubetti cotti a parte; passaggi app da riscrivere (wok unico, uova strapazzate tra i noodles).",
+  "Germogli 1 cup: equivalenza in grammi stimata."
+ ],
+ "decision": "reserve",
+ "reason": "La fonte misura a cup i germogli di soia (stima in grammi) e l'app ha tolto pasta di peperoncini secchi, tofu fritto e soia scura: andrebbe riscritta; la candidata nuova con stime resta in riserva.",
+ "patch": {
+  "ingredients": [
+   {
+    "name": "noodles gialli",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 500,
+    "unit": "g",
+    "note": "freschi, sciacquati e sgocciolati"
+   },
+   {
+    "name": "calamari",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 4,
+    "unit": "pz",
+    "note": "puliti, ad anelli"
+   },
+   {
+    "name": "patata",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 1,
+    "unit": "pz",
+    "note": "lessata, pelata e affettata"
+   },
+   {
+    "name": "uova",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 2,
+    "unit": "pz"
+   },
+   {
+    "name": "germogli di soia",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 100,
+    "unit": "g",
+    "note": "1 cup, equivalenza stimata"
+   },
+   {
+    "name": "aglio",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": 2,
+    "unit": "spicchio"
+   },
+   {
+    "name": "ketchup",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 3,
+    "unit": "cucchiaio"
+   },
+   {
+    "name": "salsa di soia",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 2,
+    "unit": "cucchiaio"
+   },
+   {
+    "name": "lime",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 1,
+    "unit": "pz"
+   },
+   {
+    "name": "peperoncini rossi secchi",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": 10,
+    "unit": "pz",
+    "component": "pasta di peperoncino"
+   },
+   {
+    "name": "olio di semi",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": 4,
+    "unit": "cucchiaio",
+    "note": "2 e 1/2 per saltare, 1 e 1/2 per la pasta di peperoncino"
+   },
+   {
+    "name": "tofu fritto",
+    "qty": 3,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "salsa di soia scura o kecap manis",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "zucchero",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "lattuga",
+    "qty": null,
+    "unit": "qb",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   }
+  ],
+  "servings": 4,
+  "prep_min": 15,
+  "cook_min": 10,
+  "total_min": 25,
+  "source_total_min": 20,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://rasamalaysia.com/recipe-indian-mee-goreng/"
+ }
+}

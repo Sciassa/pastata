@@ -1,0 +1,18 @@
+{
+ "candidate_id": "M5-EXT-009",
+ "status": "needs_review",
+ "reviewed_at": "2026-12-16",
+ "source_read": "none",
+ "source_url": "https://www.prodottitipicitoscani.it/ricette-con-pasta/ricetta-con-carciofi/spaghetti-con-carciofi-e-pancetta",
+ "source_servings": null,
+ "checks": {
+  "quantità": "non verificabili",
+  "tempi": "non verificabili"
+ },
+ "findings": [
+  "Fonte non letta (429) e nessuna fonte alternativa indicata."
+ ],
+ "decision": "reserve",
+ "reason": "fonte (prodottitipicitoscani.it) non letta: risposta 429 (troppe richieste); dosi e metodo non verificabili",
+ "patch": {}
+}

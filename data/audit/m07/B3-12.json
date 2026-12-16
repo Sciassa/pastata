@@ -1,0 +1,151 @@
+{
+ "candidate_id": "B3-12",
+ "status": "corrected_pending_review",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://giadzy.com/blogs/recipes/spicy-lemon-pasta-with-crispy-breadcrumbs",
+ "source_servings": 6,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 6: 1 confezione di casarecce (1 lb → 454 g), olio 1/4 cup → 60 ml + 2 cucchiai, 1 cucchiaio di crema di peperoncino, 1 limone grande; parmigiano 1 cup ≈ 90 g e pangrattato 3/4 cup ≈ 80 g (stime)",
+  "tempi": "fonte 15/15/30; acqua 10 + pasta 11 + finitura: totale 24",
+  "passaggi": "metodo della fonte: pangrattato tostato a parte, peperoncino nell'olio, pasta saltata con limone, parmigiano fuori dal fuoco",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine, latte"
+ },
+ "findings": [
+  "L'ingrediente pasta era «spaghetti» in una scheda di casarecce: corretto in casarecce come nella fonte.",
+  "Proposta scalata ×3 inutilizzabile (3 limoni, 12 cucchiai d'olio): dosi riscritte dalla fonte per 6.",
+  "Cup di parmigiano e pangrattato convertite in grammi (stime); confezione di pasta assunta da 1 lb.",
+  "Tolte le dosi nei passaggi (un cucchiaio d'olio)."
+ ],
+ "decision": "publish",
+ "patch": {
+  "description_it": "Casarecce condite con olio, limone e crema di peperoncino calabrese, mantecate con parmigiano e completate da pangrattato tostato che dà croccantezza. Economiche e veloci.",
+  "ingredients": [
+   {
+    "name": "casarecce",
+    "qty": 454,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "note": "una confezione da 1 lb",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "qty": 60,
+    "unit": "ml",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "1/4 di cup, più un filo per servire",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "olio extravergine d'oliva per il pangrattato",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "crema di peperoncino calabrese",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "Parmigiano Reggiano grattugiato",
+    "qty": 90,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "note": "1 cup grattugiato fine, circa 90 g",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "limone non trattato",
+    "qty": 1,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": true,
+    "note": "grande: scorza e 3-4 cucchiai di succo",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "pangrattato",
+    "qty": 80,
+    "unit": "g",
+    "group": "guarnizione",
+    "essential": true,
+    "pantry": true,
+    "note": "3/4 di cup, circa 80 g",
+    "optional": false
+   },
+   {
+    "name": "sale",
+    "qty": 1.5,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "kosher nella fonte: mezzo per il pangrattato, il resto per la pasta; più quello per l'acqua",
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 6,
+  "steps": [
+   {
+    "text": "Porta a bollore abbondante acqua e salala. Intanto grattugia la scorza del limone e spremine il succo.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "salt-water"
+   },
+   {
+    "text": "Cuoci le casarecce al dente, tieni da parte un po' d'acqua di cottura e scolale.",
+    "minutes": 11,
+    "timer_min": 11,
+    "technique": "boil"
+   },
+   {
+    "text": "Nel frattempo scalda l'olio per il pangrattato in una padella a fuoco medio e tosta il pangrattato 3-5 minuti mescolando, finché è dorato e croccante; insaporiscilo con un terzo del sale e tienilo da parte.",
+    "minutes": 4,
+    "timer_min": null,
+    "technique": "toast"
+   },
+   {
+    "text": "In una padella larga scalda l'olio rimasto a fuoco medio-basso, unisci la crema di peperoncino e cuoci circa un minuto, finché profuma.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Aggiungi la pasta scolata con scorza e succo di limone e il sale rimasto; salta aggiungendo spruzzi d'acqua di cottura fino a una salsa setosa.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "Togli dal fuoco, incorpora il parmigiano e regola di sale; servi con abbondante pangrattato e un filo d'olio.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "prep_min": 5,
+  "cook_min": 14,
+  "total_min": 24,
+  "source_total_min": 30,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://giadzy.com/blogs/recipes/spicy-lemon-pasta-with-crispy-breadcrumbs"
+ }
+}

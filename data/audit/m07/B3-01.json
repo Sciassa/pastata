@@ -1,0 +1,195 @@
+{
+ "candidate_id": "B3-01",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://blog.giallozafferano.it/cucinanonnavirgi/ricetta-pasta-al-pesto-di-pomodori-secchi/",
+ "source_servings": 3,
+ "checks": {
+  "quantità": "trascritte dalla fonte alternativa per 3 (240 g di pasta, 150 g di ricotta, 40 g di pomodori secchi, 20 g di mandorle e di olive, 7 g di capperi, 30 g d'olio)",
+  "tempi": "fonte 5/12; con l'acqua totale 23",
+  "passaggi": "metodo della fonte: pesto frullato a crudo, sciolto in padella con ricotta, pasta saltata",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine, latte, frutta a guscio"
+ },
+ "findings": [
+  "Pecorino (60 g) non presente nella fonte: tolto; aggiunti olive, capperi, mezzo spicchio d'aglio e origano della fonte.",
+  "Mandorle non tostate, come nella fonte.",
+  "Pesto sciolto in padella con la ricotta e pasta saltata, invece che frullato con la ricotta."
+ ],
+ "decision": "publish",
+ "patch": {
+  "description_it": "Un pesto frullato in pochi minuti con pomodori secchi sott'olio, mandorle, olive, capperi e basilico, sciolto in padella con la ricotta e l'acqua di cottura. Si prepara mentre cuoce la pasta.",
+  "mistakes": [
+   "Non salare troppo l'acqua: pomodori secchi, olive e capperi sono già molto sapidi",
+   "Frullare troppo fine: il pesto deve restare un po' granuloso"
+  ],
+  "substitutions": [
+   "Mandorle → pinoli o anacardi per un gusto più morbido",
+   "Ricotta vaccina → ricotta di pecora o stracchino"
+  ],
+  "allergens": [
+   "glutine",
+   "latte",
+   "frutta-a-guscio"
+  ],
+  "equipment": [
+   "pentola",
+   "frullatore",
+   "padella"
+  ],
+  "ingredients": [
+   {
+    "name": "fusilli",
+    "qty": 240,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "note": "o altra pasta corta",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "ricotta",
+    "qty": 150,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "pomodori secchi sott'olio",
+    "qty": 40,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "note": "sgocciolati",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "mandorle pelate",
+    "qty": 20,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olive denocciolate",
+    "qty": 20,
+    "unit": "g",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "capperi sott'aceto",
+    "qty": 7,
+    "unit": "g",
+    "group": "condimento",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "aglio",
+    "qty": 0.5,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "basilico fresco",
+    "qty": 2,
+    "unit": "foglia",
+    "group": "condimento",
+    "note": "più qualche fogliolina per decorare",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "qty": 30,
+    "unit": "g",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "origano",
+    "qty": 1,
+    "unit": "pizzico",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "per l'acqua, con moderazione",
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 3,
+  "steps": [
+   {
+    "text": "Metti sul fuoco abbondante acqua e salala con moderazione quando bolle: pomodori secchi, olive e capperi sono sapidi.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "salt-water"
+   },
+   {
+    "text": "Cuoci i fusilli al dente per il tempo indicato sulla confezione.",
+    "minutes": 11,
+    "timer_min": 11,
+    "technique": "boil"
+   },
+   {
+    "text": "Intanto nel frullatore trita grossolanamente mandorle, capperi, olive, aglio e basilico.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "blend"
+   },
+   {
+    "text": "Aggiungi i pomodori secchi sgocciolati, l'origano e l'olio e frulla un paio di minuti, fino a un pesto non troppo fine.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "blend"
+   },
+   {
+    "text": "Versa il pesto in una padella, aggiungi la ricotta e qualche cucchiaio d'acqua di cottura e mescola fino a una crema morbida e omogenea.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "mix"
+   },
+   {
+    "text": "Unisci la pasta scolata al dente e salta a fuoco vivace per un paio di minuti.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "Servi decorando con qualche fogliolina di basilico.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://blog.giallozafferano.it/cucinanonnavirgi/ricetta-pasta-al-pesto-di-pomodori-secchi/"
+ }
+}

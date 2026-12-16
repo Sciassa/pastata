@@ -1,0 +1,325 @@
+{
+ "candidate_id": "M6-EXT-004",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "page",
+ "source_url": "https://www.agnolotti.it/Articoli/news-ricetta-agnolotti-plin",
+ "source_servings": 8,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 8 (500 g di farina, 11 tuorli, 1 etto d'acqua, 3 etti di maiale, 2 etti di vitellone, 1 coscia di coniglio, 3 etti di scarola, 50 g di burro e 50 g d'olio, 3 uova; parmigiano 'un pugno')",
+  "tempi": "la fonte non li dichiara: arrosto 1 h, macinatura, sfoglia con 30 min di riposo, formatura per 8 persone, riposo di 2 h prima della cottura: circa 6 ore",
+  "passaggi": "metodo della fonte: carni arrostite in forno, scarola, tritacarne, plin, riposo 2 h, cottura 4-5 min",
+  "sicurezza": "uova crude nel ripieno: agnolotti cotti completamente e tenuti al fresco durante il riposo",
+  "allergeni": "glutine, uova, latte, sedano (possibile nel brodo)"
+ },
+ "findings": [
+  "Fonte letta come pagina (Agnolotti.it, 8 persone): la scheda dell'app (manzo e maiale brasati, spinaci, sugo d'arrosto) non corrispondeva; sostituita con la ricetta della fonte (maiale, vitellone, coniglio, scarola, arrosto in forno).",
+  "La fonte non descrive il sugo d'arrosto: condimento con burro e salvia, una delle serviture indicate dalla fonte; titolo aggiornato.",
+  "Aggiunto il riposo di circa 2 ore degli agnolotti prima della cottura; tempo totale 190 → 360 min.",
+  "Etti convertiti in grammi (1 etto = 100 g)."
+ ],
+ "decision": "publish",
+ "patch": {
+  "title_it": "Agnolotti del plin fatti a mano, burro e salvia",
+  "description_it": "Agnolotti del plin delle Langhe: sfoglia ai tuorli, ripieno di maiale, vitellone e coniglio arrostiti con scarola, chiusi col pizzicotto e conditi con burro e salvia.",
+  "complexity_why": "Arrosto per il ripieno, sfoglia ricca di tuorli tirata sottile e decine di plin pizzicati a mano.",
+  "equipment": [
+   "casseruola da forno",
+   "forno",
+   "tritacarne",
+   "macchina per la pasta",
+   "rotella dentata",
+   "pentola"
+  ],
+  "substitutions": [
+   "Come nella fonte, si possono servire al naturale o con il tradizionale sugo d'arrosto."
+  ],
+  "mistakes": [
+   "Non distanziare troppo poco i mucchietti di ripieno: servono circa 2 cm per il pizzicotto."
+  ],
+  "food_safety": [
+   "Il ripieno contiene uova crude: tienilo al fresco e cuoci completamente gli agnolotti; carni arrostite fino a cottura completa."
+  ],
+  "ingredients": [
+   {
+    "name": "farina",
+    "qty": 500,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "component": "sfoglia",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "tuorli",
+    "qty": 11,
+    "unit": "pz",
+    "group": "pasta",
+    "essential": true,
+    "component": "sfoglia",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "acqua fredda",
+    "qty": 100,
+    "unit": "ml",
+    "group": "pasta",
+    "component": "sfoglia",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "semolino",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "component": "sfoglia",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "polpa di maiale",
+    "qty": 300,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "component": "ripieno",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "polpa di vitellone",
+    "qty": 200,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "component": "ripieno",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "coscia di coniglio",
+    "qty": 1,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": true,
+    "component": "ripieno",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "scarola",
+    "qty": 300,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "component": "ripieno",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "burro",
+    "qty": 50,
+    "unit": "g",
+    "group": "dispensa",
+    "pantry": true,
+    "component": "ripieno",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "qty": 50,
+    "unit": "g",
+    "group": "dispensa",
+    "pantry": true,
+    "component": "ripieno",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "parmigiano grattugiato",
+    "qty": 1,
+    "unit": "manciata",
+    "group": "condimento",
+    "component": "ripieno",
+    "note": "un pugno",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "uova",
+    "qty": 3,
+    "unit": "pz",
+    "group": "condimento",
+    "component": "ripieno",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "cipolla",
+    "qty": 1,
+    "unit": "pz",
+    "group": "condimento",
+    "component": "ripieno",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "carota",
+    "qty": 1,
+    "unit": "pz",
+    "group": "condimento",
+    "component": "ripieno",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "rosmarino",
+    "qty": 1,
+    "unit": "pizzico",
+    "group": "condimento",
+    "component": "ripieno",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "brodo",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "optional": true,
+    "component": "ripieno",
+    "note": "per bagnare l'arrosto se attacca",
+    "essential": false
+   },
+   {
+    "name": "noce moscata",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pepe",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "burro per condire",
+    "qty": null,
+    "unit": "qb",
+    "group": "condimento",
+    "note": "una noce",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "salvia",
+    "qty": null,
+    "unit": "qb",
+    "group": "condimento",
+    "note": "qualche foglia",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   }
+  ],
+  "servings": 8,
+  "steps": [
+   {
+    "text": "Taglia maiale, vitellone e coniglio a listarelle di circa 2 x 1 cm; trita insieme cipolla e carota. Accendi il forno a 180 °C.",
+    "minutes": 15,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "In una casseruola adatta al forno metti olio, burro, il trito di cipolla e carota e il rosmarino; unisci subito la carne e rosolala a fuoco vivo per alcuni minuti, girandola spesso, finché prende colore.",
+    "minutes": 8,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Togli dal fuoco, sala e pepa e cuoci in forno circa un'ora come un arrosto, girando la carne e bagnandola con un cucchiaio di brodo se tende ad attaccarsi.",
+    "minutes": 60,
+    "timer_min": 60,
+    "technique": "roast"
+   },
+   {
+    "text": "Intanto setaccia la farina, unisci i tuorli e l'acqua fredda e impasta fino a una pasta liscia e morbida; coprila con un panno e lasciala riposare 30 minuti.",
+    "minutes": 15,
+    "timer_min": 30,
+    "technique": "knead"
+   },
+   {
+    "text": "Lava la scarola, scottala qualche minuto in acqua salata, strizzala e uniscila alla carne 5-10 minuti prima della fine della cottura.",
+    "minutes": 8,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "Passa al tritacarne carni, verdure e fondo di cottura raccogliendoli in una ciotola; unisci parmigiano, uova, noce moscata, sale e pepe e lavora con le mani fino a un composto omogeneo.",
+    "minutes": 15,
+    "timer_min": null,
+    "technique": "mix"
+   },
+   {
+    "text": "Stendi un pezzo di pasta alla volta con la macchina in una striscia sottile e disponi mucchietti di ripieno a circa 2 cm l'uno dall'altro.",
+    "minutes": 40,
+    "timer_min": null,
+    "technique": "roll"
+   },
+   {
+    "text": "Ripiega la pasta su sé stessa facendola aderire sul lato opposto col pollice disteso, chiudi ogni agnolotto con un pizzicotto (il plin) e separali con la rotella dentata; sistemali uno a uno su un panno spolverato di semolino.",
+    "minutes": 80,
+    "timer_min": null,
+    "technique": "shape"
+   },
+   {
+    "text": "Copri gli agnolotti e lasciali riposare circa 2 ore in luogo fresco.",
+    "minutes": 120,
+    "timer_min": 120,
+    "technique": "rest"
+   },
+   {
+    "text": "Cuocili in abbondante acqua salata 4-5 minuti, scolali con estrema cura e condiscili con il burro fuso e qualche foglia di salvia.",
+    "minutes": 10,
+    "timer_min": 5,
+    "technique": "boil"
+   }
+  ],
+  "prep_min": 185,
+  "cook_min": 80,
+  "total_min": 360,
+  "active_min": 190,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://www.agnolotti.it/Articoli/news-ricetta-agnolotti-plin"
+ }
+}

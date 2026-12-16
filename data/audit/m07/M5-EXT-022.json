@@ -1,0 +1,144 @@
+{
+ "candidate_id": "M5-EXT-022",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://www.ilgiornaledelcibo.it/ricetta/pasta-fiori-di-zucca-e-alici/",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "dalla fonte per 4: 400 g pasta, 20 fiori di zucca, 10 filetti di alici, 1 limone (scorza), 1 spicchio",
+  "tempi": "fonte 10+15 = 25: plausibili",
+  "passaggi": "metodo della fonte: fiori e alici uniti crudi con la pasta e saltati velocemente",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine, pesce"
+ },
+ "findings": [
+  "Dosi già della fonte (4 persone).",
+  "Aggiunti sale e pepe nero della fonte; limone solo scorza.",
+  "Nella fonte alici e fiori non si cuociono prima: si uniscono con la pasta e si saltano velocemente."
+ ],
+ "decision": "publish",
+ "patch": {
+  "ingredients": [
+   {
+    "name": "spaghetti",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 400,
+    "unit": "g",
+    "note": "nella fonte pasta senza formato indicato"
+   },
+   {
+    "name": "fiori di zucca",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 20,
+    "unit": "pz"
+   },
+   {
+    "name": "alici sott'olio",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 10,
+    "unit": "pz",
+    "note": "filetti, sgocciolati"
+   },
+   {
+    "name": "limone non trattato",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 1,
+    "unit": "pz",
+    "note": "solo la scorza grattugiata"
+   },
+   {
+    "name": "aglio",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": 1,
+    "unit": "spicchio"
+   },
+   {
+    "name": "prezzemolo",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": null,
+    "unit": "qb",
+    "note": "tritato"
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "sale fino",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pepe nero",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Metti sul fuoco l'acqua con il sale fino per la pasta. Intanto monda i fiori di zucca e tagliali in due per il lungo, sgocciola le alici e trita il prezzemolo.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "Cuoci gli spaghetti. Intanto scalda due giri d'olio in una padella capiente e rosola l'aglio schiacciato.",
+    "minutes": 10,
+    "timer_min": 10,
+    "technique": "saute"
+   },
+   {
+    "text": "Scola la pasta al dente tenendo un po' d'acqua di cottura e trasferiscila nella padella; unisci alici, fiori e la scorza di limone grattugiata finemente.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "Salta molto velocemente, con un goccio d'acqua di cottura se serve; condisci con pepe nero e prezzemolo e servi.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "prep_min": 10,
+  "cook_min": 15,
+  "total_min": 25,
+  "source_total_min": 25,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://www.ilgiornaledelcibo.it/ricetta/pasta-fiori-di-zucca-e-alici/"
+ }
+}

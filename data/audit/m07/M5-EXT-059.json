@@ -1,0 +1,166 @@
+{
+ "candidate_id": "M5-EXT-059",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://caterinacellai.it/ricette/pasta-con-zucca-funghi-e-lenticchie/",
+ "source_servings": 1,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 1 persona (80 g di pasta, 50 g di lenticchie, 3 fette di zucca cotta, una manciata di funghi)",
+  "tempi": "fonte 15 di cottura/20 totali senza il bollore: realistico 28 con zucca già cotta",
+  "passaggi": "lenticchie e pasta in due pentole, funghi al cocco, crema frullata",
+  "sicurezza": "funghi coltivati cotti",
+  "allergeni": "glutine"
+ },
+ "findings": [
+  "Resa della fonte: una persona; dosi per 2 dell'app (150 g di pasta, 70 g di lenticchie, 150 g di champignon, 70 ml di cocco) sostituite con quelle della fonte.",
+  "Funghi a scelta, una manciata; latte di cocco 2 cucchiai; olio e timo q.b.",
+  "Zucca già cotta come nella fonte, con l'alternativa cruda (circa 100 g, 15 min in padella) in nota.",
+  "Totale 36 → 28 min con zucca già cotta (bollore incluso)."
+ ],
+ "decision": "publish",
+ "patch": {
+  "ingredients": [
+   {
+    "name": "pasta integrale",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 80,
+    "unit": "g",
+    "note": "fusilli o altro formato corto"
+   },
+   {
+    "name": "lenticchie rosse secche",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 50,
+    "unit": "g"
+   },
+   {
+    "name": "zucca cotta",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 3,
+    "unit": "fetta",
+    "note": "senza buccia; oppure circa 100 g di zucca cruda a cubetti cotta 15 minuti in padella"
+   },
+   {
+    "name": "funghi",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 1,
+    "unit": "manciata",
+    "note": "quelli che preferisci"
+   },
+   {
+    "name": "cipolla bianca",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 0.5,
+    "unit": "pz",
+    "note": "piccola"
+   },
+   {
+    "name": "latte di cocco",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 2,
+    "unit": "cucchiaio"
+   },
+   {
+    "name": "timo",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pepe",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 1,
+  "steps": [
+   {
+    "text": "Metti sul fuoco un pentolino d'acqua per le lenticchie e una pentola d'acqua salata per la pasta; affetta la cipolla e i funghi.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "Cuoci le lenticchie rosse nel pentolino per il tempo indicato sulla confezione e lessa la pasta nella pentola.",
+    "minutes": 12,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "Intanto fai appassire la cipolla in padella con un filo d'olio, aggiungi i funghi, sala e cuoci 5 minuti.",
+    "minutes": 6,
+    "timer_min": 5,
+    "technique": "saute"
+   },
+   {
+    "text": "Aggiungi il latte di cocco e cuoci finché i funghi sono morbidi.",
+    "minutes": 4,
+    "timer_min": null,
+    "technique": "simmer"
+   },
+   {
+    "text": "Scola le lenticchie e frullale con la zucca cotta e un po' di sale, aggiungendo se serve qualche cucchiaio d'acqua di cottura della pasta.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "blend"
+   },
+   {
+    "text": "Unisci alla crema metà dei funghi e condisci la pasta scolata; guarnisci con gli altri funghi, timo e pepe.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "prep_min": 8,
+  "cook_min": 20,
+  "total_min": 28,
+  "source_total_min": 20,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://caterinacellai.it/ricette/pasta-con-zucca-funghi-e-lenticchie/"
+ }
+}

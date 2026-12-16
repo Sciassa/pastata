@@ -1,0 +1,167 @@
+{
+ "candidate_id": "M4-EXT-021",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://blog.giallozafferano.it/danicucina/pasta-con-pesce-spada-melanzane-e-menta/",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "dalla fonte per 4: 320 g pasta, 400 g pesce spada, 400 g melanzane, 300 g pomodorini, 1 spicchio",
+  "tempi": "la fonte dichiara 27 min ma prescrive un'ora di spurgo delle melanzane: totale realistico 100, attivi 40",
+  "passaggi": "spurgo, frittura breve, sugo con prezzemolo e pomodorini, pesce 5 min, menta alla fine come nella fonte",
+  "sicurezza": "pesce spada cotto",
+  "allergeni": "glutine, pesce"
+ },
+ "findings": [
+  "Dosi già della fonte (4 persone); aglio in spicchi.",
+  "Mancava l'ora di spurgo delle melanzane sotto sale: aggiunta, totale 35 → 100 min (attivi 40).",
+  "Melanzane fritte 3 minuti (o rosolate) come nella fonte; prezzemolo nel soffritto, menta alla fine."
+ ],
+ "decision": "publish",
+ "patch": {
+  "ingredients": [
+   {
+    "name": "paccheri",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 320,
+    "unit": "g",
+    "note": "nella fonte calamarata o paccheri"
+   },
+   {
+    "name": "pesce spada",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 400,
+    "unit": "g",
+    "note": "in fette, senza pelle"
+   },
+   {
+    "name": "melanzane",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 400,
+    "unit": "g"
+   },
+   {
+    "name": "pomodorini",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 300,
+    "unit": "g",
+    "note": "di Pachino"
+   },
+   {
+    "name": "menta fresca",
+    "group": "guarnizione",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "prezzemolo",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "aglio",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": 1,
+    "unit": "spicchio"
+   },
+   {
+    "name": "olio extravergine d’oliva",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb",
+    "note": "anche per friggere le melanzane"
+   },
+   {
+    "name": "sale",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb",
+    "note": "anche per far spurgare le melanzane"
+   },
+   {
+    "name": "pepe nero",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb"
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Lava le melanzane, spuntale e tagliale a cubetti di circa 1 cm; salale e mettile in un colino, schiacciate da un peso.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "Lascia spurgare le melanzane per un'ora. Intanto togli la pelle al pesce spada e taglialo a cubetti, trita il prezzemolo e taglia in quattro i pomodorini.",
+    "minutes": 60,
+    "timer_min": 60,
+    "technique": "rest"
+   },
+   {
+    "text": "Sciacqua e asciuga bene le melanzane e friggile nell'olio per circa 3 minuti, rigirandole spesso (oppure rosolale in poco olio); scolale su carta assorbente. Metti a bollire l'acqua salata per la pasta.",
+    "minutes": 8,
+    "timer_min": null,
+    "technique": "fry"
+   },
+   {
+    "text": "In una padella antiaderente scalda l'olio con lo spicchio d'aglio a fuoco dolce, aggiungi il prezzemolo e i pomodorini e cuoci un paio di minuti.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Unisci le melanzane e il pesce spada, regola di sale e pepe e cuoci circa 5 minuti, finché il pesce è cotto. Intanto cuoci i paccheri al dente.",
+    "minutes": 12,
+    "timer_min": 12,
+    "technique": "saute"
+   },
+   {
+    "text": "Scola la pasta nella padella e saltala per un minuto; unisci la menta spezzettata e servi.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "prep_min": 15,
+  "cook_min": 25,
+  "total_min": 100,
+  "active_min": 40,
+  "source_total_min": 27,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://blog.giallozafferano.it/danicucina/pasta-con-pesce-spada-melanzane-e-menta/"
+ }
+}

@@ -1,0 +1,212 @@
+{
+ "candidate_id": "B4-05",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://thekoreanvegan.com/30-minute-creamy-gochujang-vodka-pasta",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 4 (1 lb = 453,6 g di spaghetti); vodka ⅓ cup = 80 ml, yogurt 1 cup = 240 ml",
+  "tempi": "fonte 10/10 senza totale; acqua 10 + pasta 10 + mantecatura: 25",
+  "passaggi": "metodo della fonte: olio al peperoncino, scalogno e aglio dorati, concentrato e gochujang, vodka, yogurt, pasta con acqua e burro",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine, soia"
+ },
+ "findings": [
+  "Dosi per 2 della versione precedente sostituite con quelle della fonte per 4.",
+  "Olio 1 cucchiaio (non 2 a testa), concentrato 3 cucchiai, burro vegetale 2 cucchiai, scalogno 1 e aglio 2 come nella fonte.",
+  "Aggiunti pepe nero, cipollotto e formaggio vegano grattugiato (facoltativo) della fonte; vodka non facoltativa.",
+  "Conversioni: ⅓ cup vodka = 80 ml, 1 cup yogurt = 240 ml (volume).",
+  "Scalogno e aglio ora dorati ai bordi come nella fonte (prima 'senza colorarli')."
+ ],
+ "decision": "publish",
+ "patch": {
+  "ingredients": [
+   {
+    "name": "spaghetti",
+    "qty": 453.6,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sale grosso",
+    "qty": 2,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "per l'acqua, più un pizzico per lo scalogno",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "più un filo per finire",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "peperoncino in fiocchi",
+    "qty": 0.5,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "scalogno",
+    "qty": 1,
+    "unit": "pz",
+    "group": "condimento",
+    "note": "medio, a julienne",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "aglio",
+    "qty": 2,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "a lamelle sottili",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "concentrato di pomodoro",
+    "qty": 3,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": true,
+    "pantry": true,
+    "optional": false
+   },
+   {
+    "name": "gochujang",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": true,
+    "note": "pasta di peperoncino coreana, nei negozi asiatici",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "vodka",
+    "qty": 80,
+    "unit": "ml",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "yogurt di soia bianco non zuccherato",
+    "qty": 240,
+    "unit": "ml",
+    "group": "condimento",
+    "essential": true,
+    "note": "a temperatura ambiente",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "burro vegetale",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "pepe nero macinato",
+    "qty": 1,
+    "unit": "cucchiaino",
+    "group": "guarnizione",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "cipollotto (parte verde)",
+    "qty": 4,
+    "unit": "cucchiaio",
+    "group": "guarnizione",
+    "note": "tritato; o un'altra erba fresca",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "formaggio vegano grattugiato",
+    "qty": null,
+    "unit": "qb",
+    "group": "guarnizione",
+    "optional": true,
+    "note": "tipo parmigiano",
+    "essential": false,
+    "pantry": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Porta a bollore leggero abbondante acqua con il sale grosso e cuoci gli spaghetti secondo la confezione, conservando un po' di acqua di cottura. Tira fuori lo yogurt dal frigo perché perda il freddo.",
+    "minutes": 20,
+    "timer_min": 10,
+    "technique": "boil"
+   },
+   {
+    "text": "Mentre la pasta cuoce, scalda in una padella larga a fuoco medio-alto l'olio con il peperoncino in fiocchi e lascialo insaporire circa un minuto, finché l'olio luccica.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Aggiungi scalogno e aglio con un pizzico di sale e cuocili circa 3 minuti, finché iniziano a dorare ai bordi.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Unisci concentrato e gochujang e mescola finché le verdure ne sono ricoperte; sfuma con la vodka e mescola circa un minuto, finché resta una glassa densa.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "simmer"
+   },
+   {
+    "text": "Aggiungi lo yogurt e mescola fino a una salsa rosa e cremosa.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "emulsify"
+   },
+   {
+    "text": "Unisci gli spaghetti con un mestolino di acqua di cottura e il burro vegetale e mescola energicamente finché la pasta è ben avvolta; se la salsa è troppo densa aggiungi acqua di cottura poca alla volta.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "Servi con cipollotto, pepe nero, formaggio vegano a piacere e un filo d'olio.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "prep_min": 10,
+  "cook_min": 15,
+  "total_min": 25,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://thekoreanvegan.com/30-minute-creamy-gochujang-vodka-pasta"
+ }
+}

@@ -1,0 +1,188 @@
+{
+ "candidate_id": "B1-08",
+ "status": "corrected_pending_review",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://ricettedellanonna.net/pasta-patate-e-provola-alla-napoletana",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 4 (300 g di pasta, 250 g di provola, 1 l di brodo)",
+  "tempi": "fonte 10/40 non comprende soffritto e pasta dopo i 30 minuti di cottura delle verdure: totale realistico 57",
+  "passaggi": "metodo della fonte: soffritto, verdure nel brodo 30 minuti, pasta cotta nel tegame, provola a fuoco spento",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine, latte, sedano"
+ },
+ "findings": [
+  "Aggiunti carota, sedano (facoltativo), pomodoro e prezzemolo presenti nella fonte; tolto il parmigiano (non nella fonte).",
+  "Provola: la fonte non dice affumicata.",
+  "Dose del pomodoro ambigua nella fonte («4 polpa di pomodoro o 4 pomodorini»): resa come 4 pezzi, da verificare.",
+  "Brodo 1 l (l→ml); tolta la dose assoluta dai passaggi.",
+  "Totale 35 → 57 min: 30 minuti di cottura delle verdure prima della pasta."
+ ],
+ "decision": "publish",
+ "patch": {
+  "description_it": "Soffritto di cipolla, carota e sedano, patate e un po' di pomodoro cotti nel brodo; poi la pasta cuoce direttamente nel tegame finché l'amido crea una crema densa. La provola si aggiunge a fuoco spento e fila.",
+  "substitutions": [
+   "Provola → scamorza o provola affumicata",
+   "Brodo vegetale → acqua calda, come ammette la fonte"
+  ],
+  "ingredients": [
+   {
+    "name": "ditalini o pasta mista corta",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "name": "patate",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 2,
+    "unit": "pz"
+   },
+   {
+    "name": "provola",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 250,
+    "unit": "g"
+   },
+   {
+    "name": "brodo vegetale",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 1000,
+    "unit": "ml"
+   },
+   {
+    "name": "cipolla",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false,
+    "qty": 1,
+    "unit": "pz"
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "sale",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "pepe nero",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "carota",
+    "qty": 1,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sedano",
+    "qty": 1,
+    "unit": "pz",
+    "group": "condimento",
+    "optional": true,
+    "note": "una gamba",
+    "essential": false,
+    "pantry": false
+   },
+   {
+    "name": "pomodorini datterino o polpa di pomodoro",
+    "qty": 4,
+    "unit": "pz",
+    "group": "condimento",
+    "note": "la fonte indica «4» per entrambe le opzioni",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "prezzemolo",
+    "qty": null,
+    "unit": "qb",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Scalda il brodo vegetale e tienilo caldo a fuoco minimo.",
+    "minutes": 5,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "Trita finemente cipolla, carota e sedano; pela le patate e tagliale a dadini piccoli.",
+    "minutes": 8,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "In una pentola dai bordi alti soffriggi il trito con un giro d'olio e un pizzico di sale per qualche minuto.",
+    "minutes": 5,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Aggiungi le patate e i pomodorini datterino o la polpa di pomodoro, copri con il brodo caldo e cuoci per almeno 30 minuti, finché le verdure sono morbide. Intanto grattugia la provola e trita il prezzemolo.",
+    "minutes": 30,
+    "timer_min": 30,
+    "technique": "simmer"
+   },
+   {
+    "text": "Unisci la pasta e cuocila nel tegame per il tempo della confezione, mescolando spesso; se si asciuga troppo aggiungi brodo o acqua bollente poco alla volta.",
+    "minutes": 12,
+    "timer_min": 12,
+    "technique": "simmer"
+   },
+   {
+    "text": "A fuoco spento aggiungi il prezzemolo e la provola, mescola finché il formaggio si scioglie e lega, regola di sale e pepe e servi caldo.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "mix"
+   }
+  ],
+  "prep_min": 10,
+  "cook_min": 47,
+  "total_min": 57,
+  "active_min": 25,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://ricettedellanonna.net/pasta-patate-e-provola-alla-napoletana"
+ }
+}

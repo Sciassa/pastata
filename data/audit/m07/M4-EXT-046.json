@@ -1,0 +1,132 @@
+{
+ "candidate_id": "M4-EXT-046",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://blog.giallozafferano.it/gessincucina/ricetta-pasta-alla-norcina/",
+ "source_servings": 2,
+ "checks": {
+  "quantità": "dalla fonte per 2: 180 g pasta, 150 g salsiccia, mezza cipolla, 120 ml panna, 25 g pecorino",
+  "tempi": "fonte 10+12; con l'acqua 25",
+  "passaggi": "metodo della fonte: cipolla, salsiccia dorata, panna 2 min, pecorino fuori dal fuoco",
+  "sicurezza": "salsiccia ben rosolata",
+  "allergeni": "glutine, latte"
+ },
+ "findings": [
+  "Pasta 190 → 180 g come nella fonte (pennoni rigati; mezze maniche mantenute con nota).",
+  "Panna da cucina e pecorino generico come nella fonte.",
+  "Pecorino mantecato fuori dal fuoco come nella fonte."
+ ],
+ "decision": "publish",
+ "patch": {
+  "ingredients": [
+   {
+    "name": "mezze maniche",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 180,
+    "unit": "g",
+    "note": "pennoni rigati nella fonte"
+   },
+   {
+    "name": "salsiccia",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "name": "cipolla",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 0.5,
+    "unit": "pz"
+   },
+   {
+    "name": "panna da cucina",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 120,
+    "unit": "ml"
+   },
+   {
+    "name": "pecorino",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 25,
+    "unit": "g",
+    "note": "grattugiato"
+   },
+   {
+    "name": "olio extravergine d’oliva",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "sale",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "pepe",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb"
+   }
+  ],
+  "servings": 2,
+  "steps": [
+   {
+    "text": "Metti a bollire abbondante acqua salata; trita la cipolla e togli il budello alla salsiccia.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "Cuoci le mezze maniche. Intanto soffriggi a fuoco dolce la cipolla con un giro d'olio; quando è morbida unisci la salsiccia sgranata, schiacciala con una forchetta e rosolala a fiamma vivace finché è ben dorata.",
+    "minutes": 11,
+    "timer_min": 11,
+    "technique": "saute"
+   },
+   {
+    "text": "Aggiungi la panna, regola di sale e pepe e fai sobbollire a fuoco dolce per un paio di minuti.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "simmer"
+   },
+   {
+    "text": "Scola la pasta direttamente nel condimento, con un goccio d'acqua di cottura se serve; fuori dal fuoco manteca con il pecorino e servi.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "prep_min": 5,
+  "cook_min": 20,
+  "total_min": 25,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://blog.giallozafferano.it/gessincucina/ricetta-pasta-alla-norcina/"
+ }
+}

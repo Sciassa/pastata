@@ -1,0 +1,167 @@
+{
+ "candidate_id": "B1-07",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://misya.info/ricetta/spaghetti-alla-nerano.htm",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 4 (350 g di spaghetti, 800 g di zucchine, 250 g di provolone)",
+  "tempi": "fonte 10+30; frittura a riprese di 800 g di zucchine: totale 40",
+  "passaggi": "metodo della fonte; basilico solo al servizio come nella fonte",
+  "sicurezza": "frittura: olio caldo, nessun rischio alimentare particolare",
+  "allergeni": "glutine, latte"
+ },
+ "findings": [
+  "Dosi per 2 precedenti (provolone 110 g, burro 15 g, olio 150 ml) sostituite con quelle della fonte per 4: burro, olio e basilico q.b. come nella fonte.",
+  "Olio della fonte: olio di oliva, non extravergine.",
+  "Tolte le dosi nei passaggi (due tazze, un cucchiaio).",
+  "Totale 35 → 40 min: frittura in più riprese."
+ ],
+ "decision": "publish",
+ "patch": {
+  "ingredients": [
+   {
+    "name": "spaghetti",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 350,
+    "unit": "g"
+   },
+   {
+    "name": "zucchine",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 800,
+    "unit": "g"
+   },
+   {
+    "name": "provolone del Monaco",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "note": "o caciotta morbida",
+    "qty": 250,
+    "unit": "g"
+   },
+   {
+    "name": "burro",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "olio d'oliva per friggere",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb",
+    "note": "un po' serve anche per l'aglio",
+    "scale": "asNeeded"
+   },
+   {
+    "name": "aglio",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": 1,
+    "unit": "spicchio"
+   },
+   {
+    "name": "basilico",
+    "group": "guarnizione",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "sale",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "pepe nero",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb"
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Porta a bollore abbondante acqua in una pentola capiente e salala.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "Taglia le zucchine a rondelle sottili, di 2-3 mm, e asciugale bene con un canovaccio.",
+    "minutes": 5,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "Scalda abbondante olio in una padella dai bordi alti e friggi le zucchine poco per volta finché sono dorate; scolale con la schiumarola, salale e sistemale a strati in una ciotola alternandole con fiocchetti di burro.",
+    "minutes": 15,
+    "timer_min": null,
+    "technique": "fry"
+   },
+   {
+    "text": "Grattugia il provolone con una grattugia a fori larghi.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "grate"
+   },
+   {
+    "text": "Cuoci gli spaghetti ben al dente, 2 minuti meno del tempo indicato, e tieni da parte un paio di mestoli d'acqua di cottura.",
+    "minutes": 9,
+    "timer_min": 9,
+    "technique": "boil"
+   },
+   {
+    "text": "In una padella larga fai dorare l'aglio in un filo dell'olio di frittura e toglilo; aggiungi la pasta scolata e le zucchine con il burro e lascia insaporire per un paio di minuti.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "Spegni il fuoco e unisci il provolone poco alla volta con altra acqua di cottura, mescolando con energia finché si forma una crema liscia; se resta granulosa rimetti la padella per pochi secondi sul fuoco al minimo.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "emulsify"
+   },
+   {
+    "text": "Servi subito con basilico fresco e una macinata di pepe.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "prep_min": 10,
+  "cook_min": 30,
+  "total_min": 40,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://misya.info/ricetta/spaghetti-alla-nerano.htm"
+ }
+}

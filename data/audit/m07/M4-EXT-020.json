@@ -1,0 +1,151 @@
+{
+ "candidate_id": "M4-EXT-020",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://blog.cookaround.com/lericettedicristy/pasta-ai-finocchi-e-pancetta/",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "dalla fonte per 4: 320 g pasta, 500 g finocchi, 200 g pancetta affumicata, 500 ml brodo, mezza cipolla, 1 ciuffo di prezzemolo",
+  "tempi": "fonte 10+30; finocchi 15-20 min nel brodo: 40",
+  "passaggi": "metodo della fonte: pancetta e cipolla insieme, finocchi brasati nel brodo, olio a crudo e parmigiano al servizio",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine, latte"
+ },
+ "findings": [
+  "Dosi già della fonte (4 persone); cipolla mezza invece di q.b.",
+  "Pepe non nella fonte: tolto.",
+  "La pancetta nella fonte cuoce con la cipolla e resta nel sugo: tolta la parte tenuta da parte croccante.",
+  "Brodo vegetale considerato pronto (la fonte lo prepara in casa senza dosi).",
+  "Totale 30 → 40 min (brasatura dei finocchi 15-20 min)."
+ ],
+ "decision": "publish",
+ "patch": {
+  "ingredients": [
+   {
+    "name": "mezze maniche",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 320,
+    "unit": "g",
+    "note": "nella fonte pasta corta senza formato indicato"
+   },
+   {
+    "name": "finocchi",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 500,
+    "unit": "g"
+   },
+   {
+    "name": "pancetta affumicata",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "name": "brodo vegetale",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 500,
+    "unit": "ml",
+    "note": "fatto in casa o pronto"
+   },
+   {
+    "name": "cipolla",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 0.5,
+    "unit": "pz"
+   },
+   {
+    "name": "Parmigiano Reggiano",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": null,
+    "unit": "qb",
+    "note": "grattugiato"
+   },
+   {
+    "name": "prezzemolo",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 1,
+    "unit": "ciuffo",
+    "note": "tritato"
+   },
+   {
+    "name": "olio extravergine d’oliva",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "sale",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb"
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Scalda il brodo vegetale. Lava e monda i finocchi togliendo le foglie esterne più dure e tagliali a striscioline; trita la cipolla e il prezzemolo.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "In una padella larga rosola per qualche istante la cipolla e la pancetta nell'olio, poi aggiungi i finocchi e lasciali insaporire per qualche minuto.",
+    "minutes": 4,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Sala i finocchi e cuocili a fuoco dolce con il brodo per 15-20 minuti, finché sono morbidi; spegni lasciando un po' di brodo. Nel frattempo metti a bollire l'acqua salata e cuoci le mezze maniche.",
+    "minutes": 20,
+    "timer_min": 18,
+    "technique": "simmer"
+   },
+   {
+    "text": "Scola la pasta leggermente al dente con un po' d'acqua di cottura, versala nella padella con i finocchi, aggiungi il prezzemolo e falla saltare per qualche minuto.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "Servi ben calda con un filo d'olio a crudo e abbondante parmigiano grattugiato.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "prep_min": 10,
+  "cook_min": 30,
+  "total_min": 40,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://blog.cookaround.com/lericettedicristy/pasta-ai-finocchi-e-pancetta/"
+ }
+}

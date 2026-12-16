@@ -1,0 +1,173 @@
+{
+ "candidate_id": "B4-29",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://bitemybun.com/wafu-pasta-recipe",
+ "source_servings": 2,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 2 (300 g di spaghetti, 300 g di pomodorini, 15-20 gamberi piccoli)",
+  "tempi": "fonte 10/17 senza totale: acqua 10 + pasta 8 con il sugo in parallelo; 22",
+  "passaggi": "metodo della fonte: pomodorini appassiti, gamberi col sake 2 minuti, burro e soia 2 minuti",
+  "sicurezza": "gamberi cotti fino a opachi; se surgelati scongelali in frigo o sotto acqua fredda",
+  "allergeni": "glutine, crostacei, soia, latte"
+ },
+ "findings": [
+  "Unità della pasta errata (300 pz) → 300 g.",
+  "Gamberi: 15-20 piccoli come nella fonte (non 200 g stimati); olio 2 cucchiai, burro 1 cucchiaio.",
+  "Tolti cipollotto e nori non presenti; togarashi non facoltativo.",
+  "Ordine della fonte: prima i pomodorini, poi i gamberi nel sake (non rosolati a parte)."
+ ],
+ "decision": "publish",
+ "patch": {
+  "ingredients": [
+   {
+    "name": "spaghetti",
+    "qty": 300,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "aglio",
+    "qty": 1,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "schiacciato",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pomodorini",
+    "qty": 300,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "note": "tagliati a metà",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "gamberi piccoli sgusciati",
+    "qty": 15,
+    "qty_max": 20,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sake",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "note": "o vino bianco secco",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "salsa di soia",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "burro",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "shichimi togarashi",
+    "qty": null,
+    "unit": "qb",
+    "group": "guarnizione",
+    "note": "una spolverata",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sale grosso",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "per l'acqua della pasta",
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 2,
+  "steps": [
+   {
+    "text": "Porta a bollore abbondante acqua con il sale grosso; intanto dimezza i pomodorini e schiaccia l'aglio.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "salt-water"
+   },
+   {
+    "text": "Cuoci gli spaghetti al dente secondo la confezione.",
+    "minutes": 8,
+    "timer_min": 8,
+    "technique": "boil"
+   },
+   {
+    "text": "Intanto scalda l'olio in una padella larga con l'aglio e mescola per circa 20 secondi, finché profuma.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Aggiungi i pomodorini e cuocili mescolando 3-4 minuti, finché iniziano ad appassire.",
+    "minutes": 4,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Unisci i gamberi e il sake e cuoci 2 minuti: i gamberi non devono essere ancora cotti.",
+    "minutes": 2,
+    "timer_min": 2,
+    "technique": "simmer"
+   },
+   {
+    "text": "Aggiungi burro e salsa di soia, mescola e cuoci altri 2 minuti, finché i gamberi sono cotti.",
+    "minutes": 2,
+    "timer_min": 2,
+    "technique": "simmer"
+   },
+   {
+    "text": "Scola gli spaghetti nella padella e mescolali con gamberi e sugo; servi con una spolverata di shichimi togarashi.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "prep_min": 5,
+  "cook_min": 17,
+  "total_min": 22,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://bitemybun.com/wafu-pasta-recipe"
+ }
+}

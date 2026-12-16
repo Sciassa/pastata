@@ -1,0 +1,191 @@
+{
+ "candidate_id": "B2-02",
+ "status": "corrected_pending_review",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://recipetineats.com/spicy-chilli-prawn-pasta",
+ "source_servings": 2,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 2 (180 g di fettuccine, 150-180 g di gamberi, 2 acciughe, 250 ml di passata, 1 cucchiaino di peperoncino, 2 cucchiaini di parmigiano)",
+  "tempi": "fonte 5/10/15; con l'acqua totale 20",
+  "passaggi": "metodo della fonte",
+  "sicurezza": "gamberi cotti finché opachi",
+  "allergeni": "glutine, crostacei, pesce, latte, solfiti"
+ },
+ "findings": [
+  "Vino 1/4 cup → 60 ml (1 cup = 240 ml).",
+  "Peperoncino 1 cucchiaino (non mezzo) e parmigiano 2 cucchiaini (non 15 g) come nella fonte; gamberi 150-180 g.",
+  "Prezzemolo: 1/4 di cup tritato, reso come un ciuffo (stima).",
+  "Pepe presente nella fonte: aggiunto; tolte le dosi nei passaggi."
+ ],
+ "decision": "publish",
+ "patch": {
+  "ingredients": [
+   {
+    "name": "fettuccine secche",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": true,
+    "qty": 180,
+    "unit": "g"
+   },
+   {
+    "name": "gamberi sgusciati",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "note": "anche surgelati, ben scongelati e asciugati",
+    "qty": 150,
+    "unit": "g",
+    "qty_max": 180
+   },
+   {
+    "name": "filetti di acciuga sott'olio",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 2,
+    "unit": "pz"
+   },
+   {
+    "name": "passata di pomodoro",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": true,
+    "qty": 250,
+    "unit": "ml"
+   },
+   {
+    "name": "aglio",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": 1,
+    "unit": "spicchio"
+   },
+   {
+    "name": "vino bianco secco",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": false,
+    "qty": 60,
+    "unit": "ml",
+    "note": "1/4 di cup (1 cup = 240 ml)"
+   },
+   {
+    "name": "peperoncino in fiocchi",
+    "group": "dispensa",
+    "essential": true,
+    "optional": false,
+    "pantry": true,
+    "qty": 1,
+    "unit": "cucchiaino",
+    "note": "o più, a piacere"
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": 1.5,
+    "unit": "cucchiaio"
+   },
+   {
+    "name": "parmigiano grattugiato",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false,
+    "qty": 2,
+    "unit": "cucchiaino"
+   },
+   {
+    "name": "limone",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false,
+    "qty": 0.5,
+    "unit": "pz",
+    "note": "il succo"
+   },
+   {
+    "name": "prezzemolo tritato",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false,
+    "qty": 1,
+    "unit": "ciuffo",
+    "note": "1/4 di cup tritato, più altro per servire"
+   },
+   {
+    "name": "sale",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "pepe nero",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 2,
+  "steps": [
+   {
+    "text": "Porta a bollore l'acqua salata e cuoci le fettuccine un minuto meno del tempo indicato; prima di scolarle tieni da parte un po' d'acqua di cottura.",
+    "minutes": 10,
+    "timer_min": 9,
+    "technique": "boil"
+   },
+   {
+    "text": "Trita l'aglio e il prezzemolo; asciuga bene i gamberi con carta da cucina.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "Scalda l'olio in padella a fuoco vivo e scotta i gamberi per circa 30 secondi, poi aggiungi peperoncino e acciughe schiacciandole finché si sciolgono.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Versa vino e aglio e lascia evaporare quasi del tutto l'alcol.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "simmer"
+   },
+   {
+    "text": "Unisci passata, il succo del limone, il parmigiano, sale e pepe; porta a sobbollire, abbassa a fuoco medio e cuoci un minuto, non di più, per non indurire i gamberi.",
+    "minutes": 1,
+    "timer_min": 1,
+    "technique": "simmer"
+   },
+   {
+    "text": "Trasferisci la pasta nel sugo con un po' d'acqua di cottura e gran parte del prezzemolo e salta per un minuto finché il sugo vela le fettuccine; regola sale, pepe e piccante e servi con il prezzemolo rimasto.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://recipetineats.com/spicy-chilli-prawn-pasta"
+ }
+}

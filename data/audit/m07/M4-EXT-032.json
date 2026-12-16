@@ -1,0 +1,131 @@
+{
+ "candidate_id": "M4-EXT-032",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://blog.giallozafferano.it/ledolcezzedimammanene/pasta-con-pesto-di-salvia-e-mandorle/",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "dalla fonte per 4: 350 g pasta, 100 g olio, 60 g mandorle, 50 g parmigiano, 20 g salvia, 10 g prezzemolo, 1 spicchio",
+  "tempi": "fonte 5+10; con l'acqua 23",
+  "passaggi": "pesto della fonte (mandorle e aglio con parte dell'olio, poi il resto); pasta condita senza diluire il pesto",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine, latte, frutta a guscio"
+ },
+ "findings": [
+  "Dosi già della fonte (4 persone); aglio in spicchi, mandorle senza indicazione «pelate».",
+  "Tolta la diluizione del pesto con acqua tiepida, non presente nella fonte.",
+  "Ordine del frullato allineato alla fonte."
+ ],
+ "decision": "publish",
+ "patch": {
+  "ingredients": [
+   {
+    "name": "fusilli",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 350,
+    "unit": "g",
+    "note": "nella fonte pasta senza formato indicato"
+   },
+   {
+    "name": "mandorle",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 60,
+    "unit": "g"
+   },
+   {
+    "name": "Parmigiano Reggiano",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 50,
+    "unit": "g"
+   },
+   {
+    "name": "salvia fresca",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 20,
+    "unit": "g"
+   },
+   {
+    "name": "prezzemolo",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 10,
+    "unit": "g"
+   },
+   {
+    "name": "aglio",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": 1,
+    "unit": "spicchio"
+   },
+   {
+    "name": "olio extravergine d’oliva",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "name": "sale",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": 1,
+    "unit": "pizzico"
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Metti sul fuoco l'acqua salata per la pasta; lava molto bene salvia e prezzemolo, asciugali e grattugia il parmigiano.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "Quando l'acqua bolle cuoci i fusilli per il tempo indicato sulla confezione.",
+    "minutes": 10,
+    "timer_min": 10,
+    "technique": "boil"
+   },
+   {
+    "text": "Intanto frulla le mandorle con l'aglio e un po' dell'olio; aggiungi il parmigiano, le foglie di salvia, il prezzemolo, il sale e il resto dell'olio e frulla finché è tutto amalgamato, raccogliendo ogni tanto il composto dalle pareti.",
+    "minutes": 4,
+    "timer_min": null,
+    "technique": "blend"
+   },
+   {
+    "text": "Scola la pasta, condiscila con il pesto, mescola bene e servi subito.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "prep_min": 5,
+  "cook_min": 13,
+  "total_min": 23,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://blog.giallozafferano.it/ledolcezzedimammanene/pasta-con-pesto-di-salvia-e-mandorle/"
+ }
+}

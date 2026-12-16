@@ -427,13 +427,15 @@ function DataTab() {
   const exportAll = async () => {
     setBusy(true);
     try {
-      const [rows, settings, diary, collections, members, invites] = await Promise.all([
+      const [rows, settings, diary, collections, members, invites, proposals, decisions] = await Promise.all([
         backend!.listRecipeRows(),
         backend!.getSettings(),
         backend!.listDiary(),
         backend!.listCollections(),
         backend!.listMembers(),
         backend!.listInvites(),
+        backend!.listProposals(),
+        backend!.listCatalogDecisions(),
       ]);
       download(`pastata-backup-${stamp()}.json`, {
         format: 'pastata-backup',
@@ -448,6 +450,8 @@ function DataTab() {
         collections,
         members,
         invites,
+        proposals,
+        catalogDecisions: decisions,
       });
       toast.show('Backup scaricato.');
     } catch {
@@ -487,8 +491,8 @@ function DataTab() {
   return (
     <div className="admin-sections">
       <section className="form">
-        <h2 className="t-h3">Backup completo</h2>
-        <p className="t-small t-muted">Ricette modificate o aggiunte, impostazioni, diario con voti, raccolte e accessi, in un file JSON. Conservalo in un posto privato: contiene dati personali.</p>
+        <h2 className="t-h3">Backup dei dati</h2>
+        <p className="t-small t-muted">Ricette modificate o aggiunte, impostazioni, diario con voti, raccolte, accessi, proposte e decisioni sulle candidate, in un file JSON. Le foto non sono incluse. Conservalo in un posto privato: contiene dati personali.</p>
         <button type="button" className="btn btn--ink" disabled={busy} onClick={() => void exportAll()}>
           <Download size={18} aria-hidden="true" /> Scarica backup
         </button>

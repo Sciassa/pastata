@@ -1,0 +1,258 @@
+{
+ "candidate_id": "M4-EXT-045",
+ "status": "corrected_pending_review",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://www.americastestkitchen.com/recipes/17721-pork-and-cabbage-yakisoba",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "dalla fonte per 4: noodles 12 oz (340,2 g), maiale 8 oz (226,8 g), salsa con Worcestershire, ostriche, mirin, zucchero, dashi; germogli 1 cup stimati",
+  "tempi": "fonte 40 min",
+  "passaggi": "metodo della fonte: maiale velluto con soia e amido, noodles abbrustoliti, verdure saltate, salsa alla fine",
+  "sicurezza": "maiale cotto finché non è più rosa",
+  "allergeni": "glutine, soia, pesce (Worcestershire, dashi), molluschi (salsa di ostriche)"
+ },
+ "findings": [
+  "La versione precedente semplificava la salsa (senza mirin, dashi, salsa di ostriche) e usava dosi per 2 non della fonte: lista rifatta per 4.",
+  "Conversioni: 12 oz × 28,35 = 340,2 g; 8 oz = 226,8 g; germogli 1 cup ≈ 100 g è una stima.",
+  "Noodles freschi come nella fonte; spaghetti come sostituto indicato dalla fonte, senza dose.",
+  "Aggiunti germogli di soia, aonori e zenzero in salamoia (facoltativi) della fonte."
+ ],
+ "decision": "reserve",
+ "reason": "germogli di soia in cup convertiti in grammi con stima; spaghetti indicati dalla fonte come sostituto senza dose",
+ "patch": {
+  "title_it": "Yakisoba con maiale e cavolo",
+  "pasta_shape": "noodles",
+  "pasta_alternatives": [
+   "spaghetti"
+  ],
+  "allergens": [
+   "glutine",
+   "soia",
+   "pesce",
+   "molluschi"
+  ],
+  "ingredients": [
+   {
+    "name": "noodles freschi per yakisoba",
+    "qty": 340.2,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "note": "12 oz; la fonte indica gli spaghetti come sostituto, lessati prima",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "filetto di maiale",
+    "qty": 226.8,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "note": "8 oz, a fettine di 3 mm",
+    "component": "carne",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "salsa di soia",
+    "qty": 2,
+    "unit": "cucchiaino",
+    "group": "condimento",
+    "component": "carne",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "amido di mais",
+    "qty": 2,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "component": "carne",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "salsa Worcestershire",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "component": "salsa",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "salsa di ostriche",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "component": "salsa",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "mirin",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "component": "salsa",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "zucchero",
+    "qty": 2,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "component": "salsa",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "dashi istantaneo in polvere",
+    "qty": 2,
+    "unit": "cucchiaino",
+    "group": "condimento",
+    "component": "salsa",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio di semi",
+    "qty": 3,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "cipolla",
+    "qty": 0.5,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "cavolo cappuccio",
+    "qty": 0.25,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": true,
+    "note": "un quarto di cespo, a pezzi di 2-3 cm",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "carota",
+    "qty": 1,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sale",
+    "qty": 0.25,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "germogli di soia",
+    "qty": 100,
+    "unit": "g",
+    "group": "condimento",
+    "note": "1 cup (stima: ≈ 100 g)",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "cipollotti",
+    "qty": 2,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "aonori",
+    "qty": null,
+    "unit": "qb",
+    "group": "guarnizione",
+    "optional": true,
+    "essential": false,
+    "pantry": false
+   },
+   {
+    "name": "zenzero rosso in salamoia",
+    "qty": null,
+    "unit": "qb",
+    "group": "guarnizione",
+    "optional": true,
+    "essential": false,
+    "pantry": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Mescola il maiale con la salsa di soia finché l'ha assorbita, poi con l'amido. In un'altra ciotola sbatti Worcestershire, salsa di ostriche, mirin, zucchero e dashi finché lo zucchero si scioglie.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "marinate"
+   },
+   {
+    "text": "Affetta sottile la cipolla, taglia il cavolo a pezzi di 2-3 cm, la carota a fiammiferi e i cipollotti a tronchetti. Se usi gli spaghetti, lessali al dente e scolali.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "Nel wok scalda gran parte dell'olio a fuoco medio-alto, aggiungi i noodles e cuocili a fuoco medio senza separarli, circa 2 minuti per lato, finché sono leggermente abbrustoliti; separali con le pinze e mettili da parte.",
+    "minutes": 5,
+    "timer_min": null,
+    "technique": "fry"
+   },
+   {
+    "text": "Con un filo dell'olio restante cuoci il maiale in un solo strato, circa un minuto per lato, finché non è più rosa; mettilo con i noodles.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Con l'ultimo olio salta la cipolla per un minuto, poi cavolo e carota con il sale per circa 2 minuti; aggiungi germogli e cipollotti e cuoci un minuto.",
+    "minutes": 5,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Rimetti noodles e maiale, aggiungi la salsa e salta finché è assorbita; servi con aonori e zenzero in salamoia, se li usi.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "prep_min": 20,
+  "cook_min": 15,
+  "total_min": 40,
+  "source_total_min": 40,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://www.americastestkitchen.com/recipes/17721-pork-and-cabbage-yakisoba"
+ }
+}

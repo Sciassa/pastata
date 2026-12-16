@@ -1,0 +1,161 @@
+{
+ "candidate_id": "B1-15",
+ "status": "corrected_pending_review",
+ "reviewed_at": "2026-12-16",
+ "source_read": "page",
+ "source_url": "https://cucinabotanica.com/ricette/pasta-ai-fagioli",
+ "source_servings": 2,
+ "checks": {
+  "quantità": "trascritte dalla fonte (300 g di borlotti, 150 g di pasta, 2 cucchiai di concentrato, mezza cipolla); il resto q.b.",
+  "porzioni": "la pagina ha un selettore 2/3/4 persone senza default leggibile: 2 stimate (150 g di pasta)",
+  "tempi": "fonte 20 minuti di procedimento; 25 con l'acqua",
+  "passaggi": "metodo della fonte",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine"
+ },
+ "findings": [
+  "Porzioni non leggibili con certezza (selettore 2/3/4): 2 stimate.",
+  "Rosmarino, acqua e olio sono q.b. nella fonte: tolte le dosi aggiunte (1 rametto, 600 ml, 2 cucchiai) e i ml nei passaggi.",
+  "Pasta a scelta nella fonte: ditalini mantenuti."
+ ],
+ "decision": "publish",
+ "patch": {
+  "ingredients": [
+   {
+    "name": "ditalini",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 150,
+    "unit": "g",
+    "note": "o altra pasta corta a scelta"
+   },
+   {
+    "name": "borlotti già cotti",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "note": "circa un barattolo grande, scolati e sciacquati",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "name": "concentrato di pomodoro",
+    "group": "dispensa",
+    "essential": true,
+    "optional": false,
+    "pantry": true,
+    "qty": 2,
+    "unit": "cucchiaio"
+   },
+   {
+    "name": "cipolla dorata",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false,
+    "qty": 0.5,
+    "unit": "pz"
+   },
+   {
+    "name": "rosmarino",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "acqua calda",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb",
+    "scale": "asNeeded"
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "sale",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "pepe nero",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "peperoncino",
+    "group": "condimento",
+    "essential": false,
+    "optional": true,
+    "pantry": false,
+    "qty": null,
+    "unit": "qb"
+   }
+  ],
+  "servings": 2,
+  "steps": [
+   {
+    "text": "Scalda abbondante acqua in un bollitore o in un pentolino.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "Trita la cipolla e falla appassire in una casseruola con l'olio e il rosmarino per 4-5 minuti.",
+    "minutes": 5,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Aggiungi i borlotti scolati e lasciali insaporire per 2 minuti.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Copri i fagioli con l'acqua calda, tenendone un po' da parte, unisci il concentrato sciogliendolo bene e porta a bollore; togli il rosmarino e frulla parte del composto con il frullatore a immersione.",
+    "minutes": 4,
+    "timer_min": null,
+    "technique": "blend"
+   },
+   {
+    "text": "Aggiungi i ditalini e poco sale e cuocili nella crema di fagioli per il tempo della confezione, mescolando di tanto in tanto; se si asciuga troppo unisci l'acqua calda tenuta da parte.",
+    "minutes": 10,
+    "timer_min": 10,
+    "technique": "simmer"
+   },
+   {
+    "text": "Regola di sale e completa con pepe, peperoncino a piacere e un filo d'olio crudo.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://cucinabotanica.com/ricette/pasta-ai-fagioli"
+ }
+}

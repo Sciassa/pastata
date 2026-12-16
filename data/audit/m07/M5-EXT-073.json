@@ -1,0 +1,139 @@
+{
+ "candidate_id": "M5-EXT-073",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "page",
+ "source_url": "https://lacucinadimanu.it/fusilli-con-crema-di-spinaci-e-salmone-caramellato/",
+ "source_servings": 2,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 2 (160 g di fusilli integrali, 50 g di spinaci lessati, 350 g di salmone, 1 cucchiaio di parmigiano, mezza arancia piccola, 10 g d'olio)",
+  "tempi": "non dichiarati: acqua 10 + pasta integrale 11 + finitura; totale 25",
+  "passaggi": "crema di spinaci a crudo, salmone a cubetti caramellato all'arancia, frutta secca a finire",
+  "sicurezza": "salmone cotto finché opaco (63 °C)",
+  "allergeni": "glutine, pesce, latte, frutta a guscio"
+ },
+ "findings": [
+  "Fonte senza JSON-LD letta come pagina (2 persone): lista trascritta.",
+  "Dosi per 2 dell'app non corrispondevano (190 g di fusilli, 180 g di spinaci surgelati, 220 g di salmone): sostituite con quelle della fonte.",
+  "Spinaci già lessati con la loro acqua, frullati con parmigiano e olio; nocciole o noci q.b."
+ ],
+ "decision": "publish",
+ "patch": {
+  "title_it": "Fusilli integrali con crema di spinaci, salmone all'arancia e nocciole",
+  "ingredients": [
+   {
+    "name": "fusilli integrali",
+    "qty": 160,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "spinaci già lessati",
+    "qty": 50,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "note": "con un po' della loro acqua di cottura",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "salmone fresco",
+    "qty": 350,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "parmigiano grattugiato",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "arancia",
+    "qty": 0.5,
+    "unit": "pz",
+    "group": "condimento",
+    "note": "piccola, il succo",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "qty": 10,
+    "unit": "g",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "nocciole o noci",
+    "qty": null,
+    "unit": "qb",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 2,
+  "steps": [
+   {
+    "text": "Metti a bollire l'acqua salata. Frulla gli spinaci con un po' della loro acqua di cottura, il parmigiano, l'olio e un pizzico di sale, aggiungendo acqua o olio se la crema è troppo densa.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "blend"
+   },
+   {
+    "text": "Togli pelle e spine al salmone e taglialo a cubetti.",
+    "minutes": 5,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "Cuoci i fusilli in abbondante acqua salata.",
+    "minutes": 11,
+    "timer_min": 11,
+    "technique": "boil"
+   },
+   {
+    "text": "Intanto cuoci il salmone in una padella antiaderente; appena diventa chiaro aggiungi il succo dell'arancia e lascialo caramellare; regola di sale.",
+    "minutes": 6,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Scola i fusilli, condiscili con la crema di spinaci e servili con il salmone e le nocciole o noci tritate grossolanamente.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "prep_min": 10,
+  "cook_min": 15,
+  "total_min": 25,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://lacucinadimanu.it/fusilli-con-crema-di-spinaci-e-salmone-caramellato/"
+ }
+}

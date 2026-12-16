@@ -1,0 +1,24 @@
+{
+ "candidate_id": "M5-EXT-056",
+ "status": "needs_review",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://www.findus.it/ricette/ricette-merluzzo/tagliolini-alla-mediterranea-con-merluzzo",
+ "source_servings": 2,
+ "checks": {
+  "quantità": "fonte per 2: 100 g tagliolini, '1 pcs' filetti di merluzzo, 2 limoni, olio",
+  "tempi": "fonte 20/30/50 ma cottura 'come da indicazioni sul retro pacco'"
+ },
+ "findings": [
+  "Fonte letta: merluzzo in pirofila coperto di fette di limone e olio, cotto in forno secondo la confezione; tagliolini lessati e serviti accanto.",
+  "L'app cuoce il merluzzo in padella con succo di limone e aggiunge prezzemolo: metodo diverso dalla fonte.",
+  "Quantità della fonte ambigue o non realistiche (100 g di pasta per 2, '1 pz' di filetti)."
+ ],
+ "decision": "reserve",
+ "reason": "La scheda Findus rimanda alle istruzioni sulla confezione per scongelamento e cottura in forno (né tempi né temperatura) e indica quantità ambigue (1 pz di filetti, 100 g di tagliolini per 2): non verificabile; l'app inoltre cuoce in padella.",
+ "patch": {
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://www.findus.it/ricette/ricette-merluzzo/tagliolini-alla-mediterranea-con-merluzzo"
+ }
+}

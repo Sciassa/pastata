@@ -1,0 +1,209 @@
+{
+ "candidate_id": "B5-11",
+ "status": "corrected_pending_review",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://sunset.com/recipe/chickpea-spinach-orecchiette",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "trascritte dalla fonte (½ lb = 226,8 g di pasta, 20 oz = 567 g di pomodori, 14,5 oz = 411 g di ceci, 10 oz = 283,5 g di spinaci, ¼ cup d'olio = 60 ml); olive ½ cup = 8 cucchiai; panko 1 cup ≈ 60 g stimato",
+  "porzioni": "la fonte non dichiara le persone: 4 stimate (226,8 g di pasta con molto sugo)",
+  "tempi": "fonte 25; acqua 10, pasta 8 + 5 nel sugo, panko in parallelo: 30",
+  "passaggi": "metodo della fonte: pasta finita nel sugo con ceci, spinaci e una tazza d'acqua; panko tostato nella pentola della pasta",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine; pesce se si usano le acciughe"
+ },
+ "findings": [
+  "Resa non dichiarata: 4 persone stimate.",
+  "Dosi della fonte: pomodori 567 g (non 250), ceci 411 g, spinaci 283,5 g, olio 60 ml + 2 cucchiai.",
+  "Aggiunte le olive nere della fonte; tolta la paprika affumicata non presente; 2 foglie di alloro.",
+  "Panko: 1 cup ≈ 60 g, stima da rivedere. La pasta finisce la cottura nel sugo 5 minuti come nella fonte."
+ ],
+ "decision": "publish",
+ "patch": {
+  "mistakes": [
+   "Mettere il panko sulla pasta in anticipo: assorbe il sugo e perde la croccantezza",
+   "Scolare il liquido dei ceci: è quello che rende il sugo cremoso",
+   "Pasta cotta del tutto in acqua: deve finire 5 minuti nel sugo"
+  ],
+  "description_it": "Un sugo di dispensa con olive, pomodori arrostiti, ceci con il loro liquido e spinaci, in cui la pasta finisce di cuocere, coperto da panko tostato con la scorza di limone. Vegano, sostanzioso e con un contrasto croccante netto.",
+  "ingredients": [
+   {
+    "name": "orecchiette secche",
+    "qty": 226.8,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio extravergine d'oliva per il sugo",
+    "qty": 60,
+    "unit": "ml",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "olio extravergine d'oliva per il panko e per servire",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "cipolla",
+    "qty": 0.5,
+    "unit": "pz",
+    "group": "condimento",
+    "pantry": true,
+    "note": "grande, tritata fine",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "alloro",
+    "qty": 2,
+    "unit": "foglia",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "olive nere in salamoia denocciolate",
+    "qty": 8,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "note": "tritate fini; o metà olive e 2 filetti d'acciuga",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "aglio",
+    "qty": 3,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "a lamelle",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "peperoncino in fiocchi",
+    "qty": 0.5,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pomodori arrostiti a cubetti in scatola",
+    "qty": 567,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "ceci in scatola con il loro liquido",
+    "qty": 411,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "spinaci in foglia surgelati",
+    "qty": 283.5,
+    "unit": "g",
+    "group": "condimento",
+    "note": "scongelati",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "succo di limone",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "optional": true,
+    "essential": false,
+    "pantry": false
+   },
+   {
+    "name": "panko",
+    "qty": 60,
+    "unit": "g",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "scorza di limone",
+    "qty": 2,
+    "unit": "cucchiaino",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Porta a bollore abbondante acqua ben salata. In un'altra pentola scalda l'olio per il sugo a fuoco medio-alto e cuoci la cipolla con l'alloro circa 7 minuti, finché è morbida.",
+    "minutes": 10,
+    "timer_min": 7,
+    "technique": "saute"
+   },
+   {
+    "text": "Aggiungi olive, aglio e peperoncino e lasciali sfrigolare un minuto.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Cuoci le orecchiette finché iniziano appena ad ammorbidirsi, 7-8 minuti; intanto unisci i pomodori al soffritto e sobbolli 7-8 minuti.",
+    "minutes": 8,
+    "timer_min": 8,
+    "technique": "boil"
+   },
+   {
+    "text": "Versa nel sugo una tazza di acqua di cottura, scola la pasta e aggiungila con i ceci e il loro liquido e gli spinaci; cuoci circa 5 minuti, finché la pasta è al dente. Assaggia e, se vuoi, aggiungi il succo di limone.",
+    "minutes": 5,
+    "timer_min": 5,
+    "technique": "simmer"
+   },
+   {
+    "text": "Intanto asciuga la pentola della pasta, scalda metà dell'olio rimasto a fuoco medio e tosta il panko con la scorza di limone 4-5 minuti, mescolando, finché è dorato.",
+    "minutes": 5,
+    "timer_min": null,
+    "technique": "toast"
+   },
+   {
+    "text": "Servi in piatti fondi con un filo dell'olio rimasto e il panko sopra; il panko in più a parte.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "prep_min": 10,
+  "cook_min": 20,
+  "total_min": 30,
+  "source_total_min": 25,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://sunset.com/recipe/chickpea-spinach-orecchiette"
+ }
+}

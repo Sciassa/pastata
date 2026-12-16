@@ -1,0 +1,146 @@
+{
+ "candidate_id": "M5-EXT-051",
+ "status": "corrected_pending_review",
+ "reviewed_at": "2026-12-16",
+ "source_read": "page",
+ "source_url": "https://www.carlofortesardegna.it/it/articles/381/la-ricetta-degli-spaghetti-alla-bottarga.html",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "trascritte dalla fonte (olio in grammi come nella fonte)",
+  "porzioni": "non dichiarate: 4 stimate da 320 g di spaghetti",
+  "tempi": "non dichiarati: stima da procedimento (condimento 10 min, pasta risottata)",
+  "allergeni": "glutine, pesce"
+ },
+ "findings": [
+  "Porzioni non dichiarate: 4 stimate.",
+  "Dosi per 2 dell'app sostituite con quelle della fonte; limone: solo scorza a listarelle.",
+  "Pasta risottata nel tegame da metà cottura, come nella fonte."
+ ],
+ "decision": "reserve",
+ "reason": "La fonte non dichiara le porzioni (4 stimate da 320 g di spaghetti): le candidate nuove con stime restano in riserva.",
+ "patch": {
+  "ingredients": [
+   {
+    "name": "spaghetti",
+    "qty": 320,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "note": "n. 5",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "bottarga di muggine",
+    "qty": 25,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "qty": 40,
+    "unit": "g",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "scalogno",
+    "qty": 35,
+    "unit": "g",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "limone",
+    "qty": 1,
+    "unit": "pz",
+    "group": "condimento",
+    "note": "solo la scorza, a listarelle",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "pangrattato",
+    "qty": 40,
+    "unit": "g",
+    "group": "condimento",
+    "component": "panure",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio extravergine d'oliva per la panure",
+    "qty": 20,
+    "unit": "g",
+    "group": "dispensa",
+    "pantry": true,
+    "component": "panure",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Ricava con il pelapatate la scorza gialla del limone e tagliala a listarelle; trita fine lo scalogno. Metti a bollire l'acqua e salala poco: la bottarga è sapida.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "Tosta il pangrattato in padella con l'olio per la panure per qualche minuto, finché è dorato; tienilo da parte.",
+    "minutes": 4,
+    "timer_min": null,
+    "technique": "toast"
+   },
+   {
+    "text": "In un tegame scalda l'olio con lo scalogno e lascia insaporire 2-3 minuti, poi unisci le scorze di limone.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Aggiungi un mestolo d'acqua calda della pasta e cuoci il condimento circa 10 minuti; intanto butta gli spaghetti.",
+    "minutes": 10,
+    "timer_min": 10,
+    "technique": "simmer"
+   },
+   {
+    "text": "A metà cottura scola gli spaghetti nel tegame e finisci di cuocerli risottandoli, aggiungendo acqua di cottura se serve.",
+    "minutes": 5,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "Spella la bottarga e grattugiala direttamente nel tegame, unisci la panure, mescola e spegni.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "grate"
+   }
+  ],
+  "prep_min": 10,
+  "cook_min": 18,
+  "total_min": 30,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://www.carlofortesardegna.it/it/articles/381/la-ricetta-degli-spaghetti-alla-bottarga.html"
+ }
+}

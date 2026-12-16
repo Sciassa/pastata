@@ -1,0 +1,115 @@
+{
+ "candidate_id": "M4-EXT-004",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://cookpad.com/it/ricette/11452332",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "dalla fonte per 4: 320-350 g pasta integrale, 1 barbabietola grossa, 30 g caprino, 10 gherigli, olio q.b., un pizzico di sale",
+  "tempi": "la fonte non li dichiara; acqua 10 + pasta integrale 11-12 + 2",
+  "passaggi": "crema frullata a crudo, pasta saltata in padella con la crema come nella fonte",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine, latte, frutta a guscio"
+ },
+ "findings": [
+  "Dosi per 2 precedenti (190 g pasta, 150 g barbabietola, 60 g caprino) sostituite con quelle della fonte per 4: caprino 30 g, noci 10 gherigli.",
+  "Pepe non presente nella fonte: tolto.",
+  "Passaggio con «un cucchiaio d'acqua» riscritto in forma relativa (poca acqua di cottura).",
+  "Saltatura finale in padella come nella fonte, al posto del condimento a fuoco spento."
+ ],
+ "decision": "publish",
+ "patch": {
+  "ingredients": [
+   {
+    "name": "fusilli integrali",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 320,
+    "unit": "g",
+    "qty_max": 350
+   },
+   {
+    "name": "barbabietola già cotta",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 1,
+    "unit": "pz",
+    "note": "una grossa"
+   },
+   {
+    "name": "caprino fresco",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 30,
+    "unit": "g"
+   },
+   {
+    "name": "gherigli di noce",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 10,
+    "unit": "pz"
+   },
+   {
+    "name": "olio extravergine d’oliva",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "sale",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": 1,
+    "unit": "pizzico"
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Metti sul fuoco l'acqua per la pasta e taglia a pezzi la barbabietola già cotta; tieni da parte un paio di gherigli di noce per decorare.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "Frulla la barbabietola con il caprino, le noci restanti, l'olio e il sale, aggiungendo poca acqua di cottura se serve, fino a una crema.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "blend"
+   },
+   {
+    "text": "Quando l'acqua bolle cuoci i fusilli al dente.",
+    "minutes": 11,
+    "timer_min": 11,
+    "technique": "boil"
+   },
+   {
+    "text": "Scola la pasta, condiscila con la crema e falla saltare in padella per un paio di minuti; servi con le noci tenute da parte.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "prep_min": 5,
+  "cook_min": 14,
+  "total_min": 25,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://cookpad.com/it/ricette/11452332"
+ }
+}

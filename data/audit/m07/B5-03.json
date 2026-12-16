@@ -1,0 +1,158 @@
+{
+ "candidate_id": "B5-03",
+ "status": "corrected_pending_review",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://blog.giallozafferano.it/allacciateilgrembiule/pasta-gorgonzola-e-pere",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 4 (300 g di pasta, 300 ml di panna, 200 g di gorgonzola, 50 ml di latte, 50 g di parmigiano)",
+  "tempi": "fonte 15/20 senza totale; acqua 10 + pasta 8 + condimento, pere in parallelo: 25",
+  "passaggi": "metodo della fonte: pere a dadini saltate a secco col rosmarino, gorgonzola sciolto nella panna calda",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine, latte, frutta a guscio"
+ },
+ "findings": [
+  "Aggiunti panna 300 ml, latte e parmigiano elencati dalla fonte; tolto il burro non presente (le pere si saltano a secco).",
+  "Latte e parmigiano sono nella lista della fonte ma non nel procedimento: uso (latte per allungare, parmigiano nella crema) dedotto, da rivedere.",
+  "Gorgonzola sciolto nella panna, non nell'acqua di cottura; pere a dadini come nella fonte."
+ ],
+ "decision": "publish",
+ "patch": {
+  "description_it": "Gorgonzola sciolto nella panna calda, pere Williams a dadini saltate col rosmarino e noci spezzate sopra. Un accostamento classico da tagliere portato nel piatto di pasta.",
+  "mistakes": [
+   "Usare una pera troppo matura: si sfalda in padella",
+   "Far bollire il gorgonzola: si separa e diventa granuloso"
+  ],
+  "ingredients": [
+   {
+    "name": "pappardelle",
+    "qty": 300,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "note": "o pasta di semola",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "pere Williams",
+    "qty": 2,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "rosmarino",
+    "qty": 1,
+    "unit": "rametto",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sale grosso",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "gherigli di noci",
+    "qty": null,
+    "unit": "qb",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "panna fresca liquida",
+    "qty": 300,
+    "unit": "ml",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "gorgonzola",
+    "qty": 200,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "latte",
+    "qty": 50,
+    "unit": "ml",
+    "group": "condimento",
+    "note": "per allungare la crema se serve",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "parmigiano reggiano grattugiato",
+    "qty": 50,
+    "unit": "g",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Lava bene le pere, tagliale in quattro, togli il torsolo e riducile a dadini piccoli.",
+    "minutes": 5,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "Metti le pere in padella con il rametto di rosmarino e saltale a fuoco alto 5 minuti; sala, mescola delicatamente per non romperle e spegni.",
+    "minutes": 5,
+    "timer_min": 5,
+    "technique": "saute"
+   },
+   {
+    "text": "Porta a bollore una pentola d'acqua leggermente salata e cuoci le pappardelle per il tempo indicato sulla confezione.",
+    "minutes": 18,
+    "timer_min": 8,
+    "technique": "boil"
+   },
+   {
+    "text": "Intanto in una padella grande scalda la panna, poi aggiungi il gorgonzola a pezzi e mescola a fuoco molto basso finché si scioglie col calore della panna, senza farlo bollire; incorpora il parmigiano e, se la crema è troppo densa, il latte.",
+    "minutes": 4,
+    "timer_min": null,
+    "technique": "emulsify"
+   },
+   {
+    "text": "Scola la pasta direttamente nella padella e mescola finché è ben condita.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "Servi ben calda con le pere saltate e le noci spezzettate.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "prep_min": 10,
+  "cook_min": 15,
+  "total_min": 25,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://blog.giallozafferano.it/allacciateilgrembiule/pasta-gorgonzola-e-pere"
+ }
+}

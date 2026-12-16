@@ -1,0 +1,185 @@
+{
+ "candidate_id": "M4-EXT-010",
+ "status": "corrected_pending_review",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://natashaskitchen.com/creamy-cajun-chicken-pasta/",
+ "source_servings": 6,
+ "checks": {
+  "quantità": "dalla fonte per 6: 8 oz linguine (226,8 g), 450 g pollo, 1,5-2 cucchiai di cajun, 3 spicchi, 1,5 cup panna (360 ml); pomodori e parmigiano stimati da cup",
+  "tempi": "10/20/30 della fonte, realistici",
+  "passaggi": "metodo della fonte: pollo battuto e speziato intero, salsa di burro, aglio, pomodori, panna e parmigiano",
+  "sicurezza": "pollo cotto al cuore (74 °C)",
+  "allergeni": "glutine, latte"
+ },
+ "findings": [
+  "La versione precedente sostituiva il condimento cajun con una miscela inventata (paprika, origano, timo, peperoncino) e aveva dosi per 2 non della fonte: lista rifatta dalla fonte per 6.",
+  "Conversioni: 8 oz × 28,35 = 226,8 g; panna 1,5 cup = 360 ml; pomodori 2/3 cup ≈ 120 g e parmigiano 1/2 cup ≈ 50 g sono stime.",
+  "Pepe non nella fonte: tolto.",
+  "Il pollo si cuoce intero e si affetta dopo, come nella fonte."
+ ],
+ "decision": "reserve",
+ "reason": "dosi della fonte in cup per pomodori a dadini e parmigiano convertite in grammi con equivalenza stimata",
+ "patch": {
+  "title_it": "Linguine cremose al pollo cajun",
+  "food_safety": [
+   "Pollo cotto fino al cuore: almeno 74 °C al termometro, senza parti rosate."
+  ],
+  "complexity_why": "Pollo rosolato e cotto al cuore, poi salsa di panna nella stessa padella.",
+  "ingredients": [
+   {
+    "name": "linguine",
+    "qty": 226.8,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "note": "8 oz",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "petto di pollo",
+    "qty": 450,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "note": "2 petti senza pelle",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "condimento cajun",
+    "qty": 1.5,
+    "qty_max": 2,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": true,
+    "note": "miscela di spezie; metà sul pollo, il resto nella salsa, secondo la sapidità della marca",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "pomodori a dadini",
+    "qty": 120,
+    "unit": "g",
+    "group": "condimento",
+    "note": "2/3 di cup (stima: 1 cup ≈ 180 g)",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "panna fresca",
+    "qty": 360,
+    "unit": "ml",
+    "group": "condimento",
+    "essential": true,
+    "note": "1 cup e mezza (1 cup = 240 ml)",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "Parmigiano Reggiano",
+    "qty": 50,
+    "unit": "g",
+    "group": "condimento",
+    "note": "grattugiato, 1/2 cup (stima: 1 cup ≈ 100 g)",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "burro",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "aglio",
+    "qty": 3,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "prezzemolo",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "guarnizione",
+    "note": "tritato",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio d'oliva",
+    "qty": 2,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 6,
+  "steps": [
+   {
+    "text": "Metti a bollire l'acqua e salala; trita l'aglio e il prezzemolo.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "Batti i petti di pollo per uniformarne lo spessore e condiscili su tutti i lati con circa metà del condimento cajun.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "Scalda l'olio in una padella non reattiva a fiamma medio-alta e rosola il pollo su entrambi i lati; abbassa la fiamma e cuocilo fino al cuore. Tagliatelo a strisce sottili e tienilo coperto. Intanto cuoci le linguine al dente, conserva un po' d'acqua di cottura e scolale.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Nella stessa padella fai sciogliere il burro con l'aglio per meno di un minuto, poi aggiungi i pomodori e cuocili un paio di minuti.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Unisci la panna, il resto del condimento cajun a gusto e il parmigiano e porta a leggero bollore senza farlo bollire forte; regola di sale.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "simmer"
+   },
+   {
+    "text": "Aggiungi il pollo e le linguine e mescola finché tutto è caldo, allungando con l'acqua di cottura se serve. Servi con il prezzemolo.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "prep_min": 10,
+  "cook_min": 20,
+  "total_min": 30,
+  "source_total_min": 30,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://natashaskitchen.com/creamy-cajun-chicken-pasta/"
+ }
+}

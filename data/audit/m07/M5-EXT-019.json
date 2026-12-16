@@ -1,0 +1,124 @@
+{
+ "candidate_id": "M5-EXT-019",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://blog.giallozafferano.it/passionecooking/ricetta-pasta-con-nduja-e-burrata/",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "dalla fonte per 4: 400 g pasta, mezza cipolla rossa, 3 cucchiai d'olio, 180 g 'nduja, 350 g pomodorini, 250 g burrata",
+  "tempi": "fonte 15+20; sugo 18 min con la pasta in parallelo: 30",
+  "passaggi": "metodo della fonte: cipolla, 'nduja 5 min, pomodorini coperti 10 min, burrata nei piatti",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine, latte"
+ },
+ "findings": [
+  "Dosi già della fonte (4 persone).",
+  "Aggiunta la cipolla rossa della fonte («1/2 g» nella scheda, evidente refuso per mezza cipolla) e il sale.",
+  "Pomodorini cotti coperti una decina di minuti come nella fonte.",
+  "Totale 25 → 30 min."
+ ],
+ "decision": "publish",
+ "patch": {
+  "ingredients": [
+   {
+    "name": "penne",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 400,
+    "unit": "g",
+    "note": "nella fonte strascinati o pasta a scelta"
+   },
+   {
+    "name": "'nduja",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 180,
+    "unit": "g"
+   },
+   {
+    "name": "pomodorini",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 350,
+    "unit": "g"
+   },
+   {
+    "name": "burrata",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 250,
+    "unit": "g",
+    "note": "a piacere nei piatti"
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": 3,
+    "unit": "cucchiaio"
+   },
+   {
+    "name": "cipolla rossa",
+    "qty": 0.5,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Porta a bollore abbondante acqua, salala e cuoci le penne; trita finemente la cipolla.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "Soffriggi dolcemente la cipolla nell'olio per qualche minuto; quando è morbida unisci la 'nduja schiacciandola con un cucchiaio e lasciala soffriggere circa 5 minuti, mescolando.",
+    "minutes": 8,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Intanto lava, asciuga e dimezza i pomodorini; uniscili alla 'nduja, sala e cuoci con il coperchio una decina di minuti, finché la pasta è cotta.",
+    "minutes": 10,
+    "timer_min": 10,
+    "technique": "simmer"
+   },
+   {
+    "text": "Scola la pasta al dente tenendo da parte un po' d'acqua di cottura, versala nella padella e mescola, allungando con l'acqua se serve. Servi subito con la burrata nei piatti.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "prep_min": 10,
+  "cook_min": 20,
+  "total_min": 30,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://blog.giallozafferano.it/passionecooking/ricetta-pasta-con-nduja-e-burrata/"
+ }
+}

@@ -1,0 +1,197 @@
+{
+ "candidate_id": "B4-13",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://norecipes.com/japanese-spaghetti-napolitan",
+ "source_servings": 3,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 3 (220 g di spaghetti); ketchup ⅔ cup = 160 ml",
+  "tempi": "fonte 5/12/12 senza l'acqua: acqua 10 + pasta 9 + finitura in padella; 24",
+  "passaggi": "metodo della fonte: ketchup con un mestolo di acqua di cottura, burro emulsionato, pasta finita nel sugo",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine, latte, soia"
+ },
+ "findings": [
+  "Unità della pasta errata (220 pz) → 220 g.",
+  "Dosi stimate per 2 sostituite con quelle della fonte per 3 (pancetta 120 g, funghi/peperone/cipolla 70 g, ketchup 160 ml, burro 1 cucchiaio).",
+  "Aggiunta la salsa di soia della fonte; tabasco non presente: tolto. Olio d'oliva, non di semi.",
+  "Metodo: il ketchup non si riduce da solo ma si scioglie con acqua di cottura e burro, come nella fonte."
+ ],
+ "decision": "publish",
+ "patch": {
+  "mistakes": [
+   "Ketchup versato a secco sulla pasta: senza acqua di cottura e burro il sugo resta acidulo e non si lega",
+   "Verdure stracotte: il peperone deve restare croccante"
+  ],
+  "description_it": "Piatto yoshoku nato in Giappone: spaghetti finiti in padella con pancetta, cipolla, peperone verde e funghi in un sugo di ketchup legato con burro e soia. Dolce, sapido e nostalgico.",
+  "ingredients": [
+   {
+    "name": "spaghetti (spessi, 1,8-2 mm)",
+    "qty": 220,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "qty": 2,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pancetta affumicata o bacon",
+    "qty": 120,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "note": "a fette spesse, in listarelle di 1 cm",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "champignon",
+    "qty": 70,
+    "unit": "g",
+    "group": "condimento",
+    "note": "affettati",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "peperone verde dolce (o friggitelli)",
+    "qty": 70,
+    "unit": "g",
+    "group": "condimento",
+    "note": "ad anelli",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "cipolla",
+    "qty": 70,
+    "unit": "g",
+    "group": "condimento",
+    "pantry": true,
+    "note": "mezza cipolla piccola, affettata",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "ketchup",
+    "qty": 160,
+    "unit": "ml",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "burro",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "note": "non salato",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "salsa di soia",
+    "qty": 2,
+    "unit": "cucchiaino",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "pepe nero",
+    "qty": 0.5,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "sale grosso",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "per l'acqua, ben salata",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "parmigiano grattugiato",
+    "qty": null,
+    "unit": "qb",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   }
+  ],
+  "servings": 3,
+  "steps": [
+   {
+    "text": "Porta a bollore abbondante acqua ben salata; intanto affetta cipolla e champignon, taglia il peperone ad anelli e la pancetta a listarelle.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "Cuoci gli spaghetti 1-2 minuti meno di quanto indicato sulla confezione.",
+    "minutes": 9,
+    "timer_min": 9,
+    "technique": "boil"
+   },
+   {
+    "text": "Circa 6 minuti prima che la pasta sia pronta, scalda l'olio in padella a fuoco medio e salta cipolla e champignon finché iniziano a dorare; aggiungi la pancetta e cuoci finché comincia a rilasciare il grasso.",
+    "minutes": 4,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Unisci il peperone; quando alla pasta manca un minuto versa il ketchup con un mestolo di acqua di cottura.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "simmer"
+   },
+   {
+    "text": "Aggiungi salsa di soia, burro e pepe e mescola finché il burro si lega al sugo.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "emulsify"
+   },
+   {
+    "text": "Scola gli spaghetti nel sugo e finisci la cottura in padella, aggiungendo acqua di cottura se tendono ad attaccarsi.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "Servi con parmigiano grattugiato.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "prep_min": 5,
+  "cook_min": 15,
+  "total_min": 24,
+  "source_total_min": 12,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://norecipes.com/japanese-spaghetti-napolitan"
+ }
+}

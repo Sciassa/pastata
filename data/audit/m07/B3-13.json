@@ -1,0 +1,206 @@
+{
+ "candidate_id": "B3-13",
+ "status": "corrected_pending_review",
+ "reviewed_at": "2026-12-16",
+ "source_read": "page",
+ "source_url": "https://pbs.org/video/jacques-pepin-makes-pasta-primavera-nw9hfi",
+ "source_servings": 2,
+ "checks": {
+  "quantità": "dal video della fonte: mezza libbra di pasta (227 g), circa una tazza di zucchina, un pomodoro grande, 1 spicchio, 2-3 cucchiai di erba cipollina, 1/4 cup di parmigiano (4 cucchiai), circa 1/3 cup d'olio (80 ml); mais, cipolla e jalapeño senza dose",
+  "porzioni": "non dichiarate: 2 stimate (mezza libbra di pasta)",
+  "tempi": "acqua 10 + pasta 12, verdure in parallelo: totale 24",
+  "passaggi": "metodo della fonte: verdure crude condite in ciotola e scaldate 5 minuti al microonde, pasta scolata dentro",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine, latte"
+ },
+ "findings": [
+  "Fonte video: dosi ricavate dalla trascrizione, alcune approssimate; porzioni stimate.",
+  "Olive nere non presenti nella fonte: tolte.",
+  "Mais, cipolla dolce e jalapeño senza dose nella fonte: q.b. (prima 70 g, mezza cipolla, mezzo jalapeño).",
+  "Tolte le dosi nei passaggi (un cucchiaio d'olio, una tazza)."
+ ],
+ "decision": "publish",
+ "patch": {
+  "description_it": "La primavera all'origine, come un'insalata: zucchina, pomodoro, mais, cipolla dolce e jalapeño conditi con molto olio e parmigiano, scaldati qualche minuto nel microonde e mescolati alla pasta appena scolata.",
+  "mistakes": [
+   "Scaldare troppo a lungo le verdure: la zucchina deve restare un po' croccante",
+   "Pepe prima di assaggiare: il jalapeño può essere già piccante"
+  ],
+  "substitutions": [
+   "Mais surgelato → mais fresco sgranato in estate",
+   "Verdure → solo pomodoro e basilico in piena estate, come suggerisce la fonte"
+  ],
+  "equipment": [
+   "pentola",
+   "ciotola adatta al microonde",
+   "forno a microonde"
+  ],
+  "ingredients": [
+   {
+    "name": "farfalle",
+    "qty": 227,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "note": "mezza libbra; vanno bene campanelle, penne, fusilli",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "zucchina",
+    "qty": 1,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": true,
+    "note": "circa una tazza a dadini",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "pomodoro maturo",
+    "qty": 1,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": true,
+    "note": "grande, circa una tazza e mezza a pezzi",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "mais surgelato",
+    "qty": null,
+    "unit": "qb",
+    "group": "condimento",
+    "note": "quantità non indicata dalla fonte",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "cipolla dolce",
+    "qty": null,
+    "unit": "qb",
+    "group": "condimento",
+    "note": "tipo Vidalia; quantità non indicata",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "jalapeño o peperoncino verde fresco",
+    "qty": null,
+    "unit": "qb",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "aglio",
+    "qty": 1,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "erba cipollina",
+    "qty": 2,
+    "qty_max": 3,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "note": "tagliuzzata, più altra per servire",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "parmigiano grattugiato",
+    "qty": 4,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "note": "1/4 di cup, più altro per servire",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "qty": 80,
+    "unit": "ml",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "circa 1/3 di cup, più un filo per servire",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pepe nero",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 2,
+  "steps": [
+   {
+    "text": "Porta a bollore abbondante acqua e salala.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "salt-water"
+   },
+   {
+    "text": "Cuoci le farfalle per il tempo indicato, anche un minuto in più se le preferisci meno al dente.",
+    "minutes": 12,
+    "timer_min": 12,
+    "technique": "boil"
+   },
+   {
+    "text": "Intanto taglia a dadini zucchina e pomodoro, trita la cipolla dolce, l'aglio e il jalapeño e tagliuzza l'erba cipollina.",
+    "minutes": 6,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "In una ciotola capiente adatta al microonde unisci le verdure, il mais, gran parte dell'erba cipollina, il parmigiano, l'olio e il sale, come per un'insalata.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "mix"
+   },
+   {
+    "text": "Scalda la ciotola nel microonde per circa 5 minuti: il composto deve essere caldo e la zucchina ancora un po' croccante; assaggia e regola di pepe.",
+    "minutes": 5,
+    "timer_min": 5,
+    "technique": "mix"
+   },
+   {
+    "text": "Scola la pasta direttamente nella ciotola e mescola bene.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "Servi con altro parmigiano, un filo d'olio e l'erba cipollina rimasta.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://pbs.org/video/jacques-pepin-makes-pasta-primavera-nw9hfi"
+ }
+}

@@ -1,0 +1,202 @@
+{
+ "candidate_id": "B4-06",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://mykoreankitchen.com/kimchi-spaghetti-with-bacon",
+ "source_servings": 6,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 6 (500 g di spaghetti, 400 g di bacon)",
+  "tempi": "fonte 5/25/30; totale confermato",
+  "passaggi": "funghi, poi pancetta e cipolla, poi kimchi saltati separatamente nel wok come nella fonte",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine, latte, soia, sesamo; pesce/crostacei possibili nel kimchi tradizionale (verificare l'etichetta)"
+ },
+ "findings": [
+  "Dosi scalate a 2 con pancetta ridotta sostituite da quelle della fonte per 6 (pancetta 400 g, cipolla 80 g, champignon 120 g, burro 40 g, soia 2 cucchiai).",
+  "Gochujang 2 cucchiai (non cucchiaini).",
+  "Liquido del kimchi non previsto dalla fonte: tolto.",
+  "Metodo della fonte: ingredienti saltati in sequenza nel wok e messi da parte."
+ ],
+ "decision": "publish",
+ "patch": {
+  "ingredients": [
+   {
+    "name": "spaghetti",
+    "qty": 500,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "kimchi di cavolo",
+    "qty": 160,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "note": "ben maturo, tritato",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "cipolla",
+    "qty": 80,
+    "unit": "g",
+    "group": "condimento",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pancetta affumicata (bacon)",
+    "qty": 400,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "note": "tritata",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "champignon",
+    "qty": 120,
+    "unit": "g",
+    "group": "condimento",
+    "note": "a fettine sottili",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "burro",
+    "qty": 40,
+    "unit": "g",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "salsa di soia",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "gochujang",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sale fino",
+    "qty": 1,
+    "unit": "pizzico",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "per l'acqua della pasta",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "olio di semi",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "optional": true,
+    "note": "solo se il kimchi attacca",
+    "essential": false
+   },
+   {
+    "name": "mozzarella",
+    "qty": null,
+    "unit": "qb",
+    "group": "guarnizione",
+    "note": "sfilacciata o grattugiata",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "semi di sesamo tostati",
+    "qty": null,
+    "unit": "qb",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "cipollotto",
+    "qty": null,
+    "unit": "qb",
+    "group": "guarnizione",
+    "note": "a rondelle sottili",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   }
+  ],
+  "servings": 6,
+  "steps": [
+   {
+    "text": "Trita finemente kimchi, cipolla e pancetta e affetta sottili gli champignon.",
+    "minutes": 5,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "Porta a bollore abbondante acqua con il sale e cuoci gli spaghetti al dente.",
+    "minutes": 20,
+    "timer_min": 10,
+    "technique": "boil"
+   },
+   {
+    "text": "Intanto scalda il wok a fuoco alto, sciogli il burro e salta gli champignon finché sono cotti; tienili da parte in un piatto.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Nel wok vuoto rosola la pancetta, poi aggiungi la cipolla e cuoci finché entrambe sono croccanti; mettile da parte in un altro piatto.",
+    "minutes": 6,
+    "timer_min": null,
+    "technique": "crisp"
+   },
+   {
+    "text": "Salta il kimchi nel wok vuoto finché è cotto (con un filo d'olio di semi se attacca), rimetti i funghi per 30 secondi e abbassa a fuoco medio-basso.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Scola gli spaghetti e versali nel wok con la pancetta, la salsa di soia e il gochujang; mescola bene finché tutto è condito.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "Servi con mozzarella, semi di sesamo e cipollotto.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "prep_min": 10,
+  "cook_min": 20,
+  "total_min": 30,
+  "source_total_min": 30,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://mykoreankitchen.com/kimchi-spaghetti-with-bacon"
+ }
+}

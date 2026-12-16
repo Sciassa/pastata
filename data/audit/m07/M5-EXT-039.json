@@ -1,0 +1,191 @@
+{
+ "candidate_id": "M5-EXT-039",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://www.ricardocuisine.com/en/recipes/3530-chicken-piccata-pasta",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 4 (valori metrici della fonte: 225 g di linguine, 450 g di pollo, 45 ml di succo, 180 ml di brodo)",
+  "tempi": "fonte 10/12/22; con il bollore dell'acqua totale realistico 25",
+  "passaggi": "pasta lessata a parte, pollo in padella e tenuto al caldo, pasta ripassata nel fondo con brodo, limone, capperi e prezzemolo",
+  "sicurezza": "pollo cotto al cuore (74 °C)",
+  "allergeni": "glutine, latte, sedano (possibile nel brodo)"
+ },
+ "findings": [
+  "Dosi per 2 sostituite con quelle della fonte per 4.",
+  "Brodo di pollo (non vegetale), succo di limone misurato, capperi tritati 3 cucchiai e paprika 1/2 cucchiaino come nella fonte.",
+  "Pollo in fettine sottili cotte intere, non a strisce; la fonte non riduce il fondo ma scalda la pasta 2 minuti con gli altri ingredienti.",
+  "Aggiunti olio per la pasta, sale e pepe del procedimento; totale 22 → 25 min con l'acqua."
+ ],
+ "decision": "publish",
+ "patch": {
+  "ingredients": [
+   {
+    "name": "linguine",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 225,
+    "unit": "g"
+   },
+   {
+    "name": "fettine sottili di petto di pollo",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 450,
+    "unit": "g"
+   },
+   {
+    "name": "succo di limone",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 45,
+    "unit": "ml"
+   },
+   {
+    "name": "capperi",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 3,
+    "unit": "cucchiaio",
+    "note": "tritati"
+   },
+   {
+    "name": "burro",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": 2,
+    "unit": "cucchiaio"
+   },
+   {
+    "name": "aglio",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": 1,
+    "unit": "spicchio"
+   },
+   {
+    "name": "brodo di pollo",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 180,
+    "unit": "ml"
+   },
+   {
+    "name": "prezzemolo tritato",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 20,
+    "unit": "g"
+   },
+   {
+    "name": "paprika",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": 0.5,
+    "unit": "cucchiaino"
+   },
+   {
+    "name": "parmigiano grattugiato",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 35,
+    "unit": "g",
+    "note": "o a piacere"
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pepe",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Porta a bollore l'acqua salata; trita finemente l'aglio, il prezzemolo e i capperi.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "Cuoci le linguine al dente, scolale e condiscile con un filo d'olio; tienile da parte.",
+    "minutes": 10,
+    "timer_min": 10,
+    "technique": "boil"
+   },
+   {
+    "text": "Intanto in una padella larga rosola le fettine di pollo nel burro circa 2 minuti per lato, finché è cotto al cuore; sala e pepa.",
+    "minutes": 5,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Aggiungi l'aglio, un terzo del succo di limone e la paprika, gira il pollo per insaporirlo e tienilo al caldo su un piatto.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Nella stessa padella metti le linguine con il brodo, il resto del succo di limone, i capperi e il prezzemolo e scalda 2 minuti mescolando; regola di sale.",
+    "minutes": 2,
+    "timer_min": 2,
+    "technique": "toss"
+   },
+   {
+    "text": "Servi il pollo sopra le linguine, con il parmigiano e una macinata di pepe.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "prep_min": 10,
+  "cook_min": 15,
+  "total_min": 25,
+  "source_total_min": 22,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://www.ricardocuisine.com/en/recipes/3530-chicken-piccata-pasta"
+ }
+}

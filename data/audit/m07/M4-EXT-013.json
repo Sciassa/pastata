@@ -1,0 +1,124 @@
+{
+ "candidate_id": "M4-EXT-013",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://blog.giallozafferano.it/incucinacongiorgia/pasta-alla-carbonara/",
+ "source_servings": 2,
+ "checks": {
+  "quantità": "dalla fonte per 2: 200 g pasta, 100 g guanciale, 4 tuorli grandi, pecorino e pepe q.b.",
+  "tempi": "fonte 10+10; con l'acqua e i rigatoni (11 min) totale 25",
+  "passaggi": "metodo della fonte: guanciale senza olio, crema di tuorli e pecorino allungata con acqua di cottura, mantecatura a fuoco spento",
+  "sicurezza": "tuorli crudi: food_safety con uova freschissime o pastorizzate e mantecatura fuori dal fuoco",
+  "allergeni": "glutine, uova, latte"
+ },
+ "findings": [
+  "Dosi coincidenti con la fonte (2 persone).",
+  "Tuorli: la fonte non li vuole pastorizzati; nome riportato a «tuorli» con nota su freschezza o pastorizzazione.",
+  "La fonte non usa il grasso del guanciale per saltare la pasta a fuoco acceso: pasta in padella a fuoco spento, poi la crema."
+ ],
+ "decision": "publish",
+ "patch": {
+  "food_safety": [
+   "Tuorli crudi: usa uova freschissime o tuorli pastorizzati; manteca fuori dal fuoco con la pasta bollente finché la crema si addensa (per sicurezza deve raggiungere circa 70 °C) e servi subito. Non conservare gli avanzi a temperatura ambiente."
+  ],
+  "ingredients": [
+   {
+    "name": "rigatoni",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 200,
+    "unit": "g",
+    "note": "o spaghetti, come indica la fonte"
+   },
+   {
+    "name": "guanciale",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "name": "tuorli",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 4,
+    "unit": "pz",
+    "note": "grandi, altrimenti 5; freschissimi o pastorizzati"
+   },
+   {
+    "name": "pecorino romano",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "pepe nero",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "sale",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb",
+    "note": "per l'acqua di cottura"
+   }
+  ],
+  "servings": 2,
+  "steps": [
+   {
+    "text": "Metti a bollire l'acqua salata per la pasta; taglia il guanciale a pezzetti non troppo piccoli e grattugia il pecorino.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "Rosola il guanciale in padella senza olio finché ha rilasciato il grasso ed è croccante quanto preferisci.",
+    "minutes": 8,
+    "timer_min": 8,
+    "technique": "crisp"
+   },
+   {
+    "text": "Intanto sbatti con una frusta i tuorli con il pecorino e il pepe, aggiungendo pecorino fino a una cremina densa.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "whisk"
+   },
+   {
+    "text": "Cuoci i rigatoni al dente; prima di scolarli stempera nella crema un mestolo d'acqua di cottura, aggiungendo altro pecorino se serve per tenerla cremosa.",
+    "minutes": 11,
+    "timer_min": 11,
+    "technique": "boil"
+   },
+   {
+    "text": "Scola la pasta nella padella del guanciale a fuoco spento, mescola e aggiungi la crema; continua a mescolare finché è cremosa, né liquida né rappresa, allungando con poca acqua di cottura se serve. Servi con altro pepe e pecorino.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "emulsify"
+   }
+  ],
+  "prep_min": 10,
+  "cook_min": 15,
+  "total_min": 25,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://blog.giallozafferano.it/incucinacongiorgia/pasta-alla-carbonara/"
+ }
+}

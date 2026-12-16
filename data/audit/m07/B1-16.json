@@ -1,0 +1,161 @@
+{
+ "candidate_id": "B1-16",
+ "status": "corrected_pending_review",
+ "reviewed_at": "2026-12-16",
+ "source_read": "page",
+ "source_url": "https://blog.cookaround.com/gaianna/spaghetti-friarielli-e-salsiccia",
+ "source_servings": 2,
+ "checks": {
+  "quantità": "trascritte dalla fonte (250 g di spaghetti, 1 kg di broccoli di rape, 2 salsicce, 1 spicchio d'aglio); olio e peperoncino q.b.",
+  "porzioni": "non dichiarate: 2 stimate (250 g di spaghetti, presentato dall'autrice come piatto unico)",
+  "tempi": "pulizia di 1 kg, sbollentatura 10 min, ripassata 10 min, pasta dopo: totale realistico 52",
+  "passaggi": "metodo principale della fonte (sbollentare e ripassare), non la variante veloce",
+  "sicurezza": "salsiccia cotta a fondo",
+  "allergeni": "glutine"
+ },
+ "findings": [
+  "Porzioni non dichiarate: 2 stimate da 250 g di spaghetti (piatto unico).",
+  "Dosi per 2 precedenti (180 g di spaghetti, 600 g di friarielli) sostituite con quelle della fonte.",
+  "Metodo: l'app usava la variante veloce della fonte (stufati crudi); ripristinato il metodo principale con sbollentatura.",
+  "Tempo totale 28 → 52 min, coerente con il metodo della fonte."
+ ],
+ "decision": "publish",
+ "patch": {
+  "description_it": "Friarielli sbollentati e poi ripassati con aglio, olio e peperoncino avvolgono gli spaghetti; la salsiccia al finocchietto, sbriciolata e tostata a parte, va in parte nella pasta e in parte sopra per dare croccantezza.",
+  "mistakes": [
+   "Mescolare spesso la salsiccia impedisce la crosticina",
+   "Friarielli nell'olio ancora bollente fanno schizzare e bruciano l'aglio: lascia intiepidire l'olio"
+  ],
+  "ingredients": [
+   {
+    "name": "spaghetti",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 250,
+    "unit": "g"
+   },
+   {
+    "name": "friarielli",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "note": "broccoli di rape, peso lordo",
+    "qty": 1000,
+    "unit": "g"
+   },
+   {
+    "name": "salsiccia al finocchietto",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "note": "fresca",
+    "qty": 2,
+    "unit": "pz"
+   },
+   {
+    "name": "aglio",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": 1,
+    "unit": "spicchio"
+   },
+   {
+    "name": "peperoncino",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "sale",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb"
+   }
+  ],
+  "servings": 2,
+  "steps": [
+   {
+    "text": "Pulisci i friarielli tenendo i germogli interni e le foglie tenere; scarta gambi e foglie grandi e dure e lavali bene.",
+    "minutes": 15,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "Porta a bollore abbondante acqua e salala leggermente.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "salt-water"
+   },
+   {
+    "text": "Sbollenta i friarielli per circa 10 minuti, devono restare al dente; scolali con una schiumarola e tieni l'acqua per la pasta.",
+    "minutes": 10,
+    "timer_min": 10,
+    "technique": "boil"
+   },
+   {
+    "text": "In una padella fai dorare l'aglio e il peperoncino nell'olio, poi spegni e lascia intiepidire l'olio.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Aggiungi i friarielli, sala e cuoci per circa 10 minuti: deve restare un po' di sughetto.",
+    "minutes": 10,
+    "timer_min": 10,
+    "technique": "simmer"
+   },
+   {
+    "text": "Intanto sbriciola la salsiccia in una padellina con un filo d'olio e cuocila finché è ben cotta e tostata.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "crisp"
+   },
+   {
+    "text": "Riporta a bollore l'acqua e cuoci gli spaghetti al dente.",
+    "minutes": 11,
+    "timer_min": 10,
+    "technique": "boil"
+   },
+   {
+    "text": "Scola gli spaghetti nella padella dei friarielli e saltali, aggiungendo un mestolo d'acqua di cottura se sono poco conditi; unisci una parte della salsiccia e salta ancora per insaporire.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "Servi distribuendo sopra ogni piatto la salsiccia croccante rimasta.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "prep_min": 15,
+  "cook_min": 37,
+  "total_min": 52,
+  "active_min": 30,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://blog.cookaround.com/gaianna/spaghetti-friarielli-e-salsiccia"
+ }
+}

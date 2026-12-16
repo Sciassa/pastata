@@ -1,0 +1,207 @@
+{
+ "candidate_id": "B5-08",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://directoalpaladar.com/recetas-de-pasta/espagueti-rojo-mexicano-receta-pasta-cremosa-picante-muy-tradicional",
+ "source_servings": 2,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 2 (300 g di spaghetti, 2 l di brodo, 2 pomodori, 1 chipotle, 100 ml di panna)",
+  "tempi": "fonte 15/30/45 confermati: la salsa si frulla col liquido della pasta, quindi dopo la cottura",
+  "passaggi": "metodo della fonte: pasta cotta nel brodo aromatizzato, soffritto con pomodori frullato col chipotle, ridotto e legato con panna",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine, latte; sedano possibile nel brodo pronto"
+ },
+ "findings": [
+  "Spaghetti 180 → 300 g, come nella fonte per 2.",
+  "Cipolla e aglio vanno soffritti con i pomodori prima di frullare (non frullati crudi); salsa ridotta e poi legata con la panna.",
+  "Brodo di pollo come liquido di cottura (non dado nell'acqua); coriandolo tolto, non presente.",
+  "Olio per il soffritto non elencato dalla fonte ma necessario: q.b.; tempo 25 → 45 min."
+ ],
+ "decision": "publish",
+ "patch": {
+  "complexity_rating": 2,
+  "complexity_why": "Salsa soffritta, frullata e ridotta, pasta cotta nel brodo: nessuna fase delicata.",
+  "description_it": "Spaghetti cotti nel brodo profumato con cipolla, aglio e alloro, poi conditi con una salsa di pomodoro soffritto e chipotle frullata e legata con panna. Rosa, cremosa e affumicata, si finisce con formaggio fresco sbriciolato.",
+  "mistakes": [
+   "Aggiungere la panna con la salsa in pieno bollore: può separarsi",
+   "Salare troppo: il brodo è già sapido",
+   "Frullare senza liquido: la salsa resta grossolana, usa un po' di brodo della pasta"
+  ],
+  "ingredients": [
+   {
+    "name": "spaghetti",
+    "qty": 300,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "brodo di pollo (o acqua)",
+    "qty": 2,
+    "unit": "l",
+    "group": "dispensa",
+    "scale": "asNeeded",
+    "note": "per cuocere la pasta",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "cipolla per il brodo",
+    "qty": 0.5,
+    "unit": "pz",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "aglio per il brodo",
+    "qty": 1,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "alloro",
+    "qty": 1,
+    "unit": "foglia",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pomodori",
+    "qty": 2,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "cipolla bianca",
+    "qty": 0.5,
+    "unit": "pz",
+    "group": "condimento",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "aglio",
+    "qty": 2,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "chipotle in adobo",
+    "qty": 1,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "panna da cucina",
+    "qty": 100,
+    "unit": "ml",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "queso fresco (o feta)",
+    "qty": null,
+    "unit": "qb",
+    "group": "guarnizione",
+    "note": "sbriciolato",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio di semi",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "per il soffritto",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 2,
+  "steps": [
+   {
+    "text": "Porta a bollore il brodo (o l'acqua) con il sale, la cipolla e l'aglio per il brodo e l'alloro; cuoci gli spaghetti al dente, scolali e tieni da parte un po' del liquido.",
+    "minutes": 22,
+    "timer_min": 10,
+    "technique": "boil"
+   },
+   {
+    "text": "In padella con un filo d'olio soffriggi la cipolla bianca e l'aglio finché sono morbidi; aggiungi i pomodori a pezzi e cuoci finché rilasciano il loro succo.",
+    "minutes": 8,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Frulla il tutto con il chipotle e un po' del liquido di cottura della pasta, quanto basta per una salsa fine; se la vuoi più liscia, passala al colino.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "blend"
+   },
+   {
+    "text": "Rimetti la salsa sul fuoco, sala e lasciala ridurre qualche minuto.",
+    "minutes": 4,
+    "timer_min": null,
+    "technique": "simmer"
+   },
+   {
+    "text": "Aggiungi la panna e cuoci finché la salsa è densa e cremosa, allungando con altro liquido di cottura se serve.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "simmer"
+   },
+   {
+    "text": "Unisci gli spaghetti alla salsa calda, mescola bene e cuoci un paio di minuti a fuoco basso.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "Servi subito con il formaggio fresco sbriciolato sopra.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "prep_min": 10,
+  "cook_min": 35,
+  "total_min": 45,
+  "source_total_min": 45,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://directoalpaladar.com/recetas-de-pasta/espagueti-rojo-mexicano-receta-pasta-cremosa-picante-muy-tradicional"
+ }
+}

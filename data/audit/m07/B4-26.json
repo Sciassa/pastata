@@ -1,0 +1,226 @@
+{
+ "candidate_id": "B4-26",
+ "status": "corrected_pending_review",
+ "reviewed_at": "2026-12-16",
+ "source_read": "page",
+ "source_url": "https://hebbarskitchen.com/creamy-white-sauce-pasta-recipe",
+ "source_servings": 2,
+ "checks": {
+  "quantità": "trascritte dalla pagina per 2; latte 2 cups = 480 ml; penne 2 cups ≈ 170 g stimate (porzione Barilla 56 g = ⅔ cup)",
+  "tempi": "fonte 10/30/40; passaggi in sequenza come nella fonte: 35",
+  "passaggi": "metodo della fonte: pasta lessata prima, verdure croccanti a parte, roux bianco e latte in due volte",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine, latte"
+ },
+ "findings": [
+  "Pagina letta senza JSON-LD: dosi trascritte dalla scheda ricetta per 2 porzioni.",
+  "Latte 300 → 480 ml, farina 3 cucchiai, burro 2 cucchiai; verdure della fonte (cipolla, carota, peperone, mais) al posto di 'verdure miste' con broccolo.",
+  "Pasta: 2 tazze ≈ 170 g, stima da rivedere.",
+  "Le verdure si saltano nell'olio, non nel burro; tolto l'origano (la fonte usa erbe miste)."
+ ],
+ "decision": "publish",
+ "patch": {
+  "description_it": "Lo street food delle caffetterie indiane: penne con verdure croccanti all'aglio in una besciamella liscia con pepe, peperoncino in fiocchi ed erbe miste, chiusa con formaggio grattugiato.",
+  "ingredients": [
+   {
+    "name": "penne",
+    "qty": 170,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "note": "o eliche",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sale per l'acqua",
+    "qty": 1,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "olio di semi",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "aglio",
+    "qty": 3,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "tritato fine",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "cipolla",
+    "qty": 0.5,
+    "unit": "pz",
+    "group": "condimento",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "carota",
+    "qty": 0.5,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "peperone",
+    "qty": 0.5,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "mais dolce in chicchi",
+    "qty": 3,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "pepe nero pestato",
+    "qty": 1,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "metà per le verdure, metà per la salsa",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "sale",
+    "qty": 1,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "metà per le verdure, metà per la salsa",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "burro",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "farina 00",
+    "qty": 3,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "latte",
+    "qty": 480,
+    "unit": "ml",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "peperoncino in fiocchi",
+    "qty": 0.5,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "erbe miste secche",
+    "qty": 0.5,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "formaggio grattugiato",
+    "qty": null,
+    "unit": "qb",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   }
+  ],
+  "servings": 2,
+  "steps": [
+   {
+    "text": "Porta a bollore abbondante acqua con il sale; intanto trita l'aglio e taglia a pezzetti piccoli cipolla, carota e peperone.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "Cuoci le penne 7 minuti circa, finché sono al dente; scolale tenendo da parte un po' d'acqua di cottura.",
+    "minutes": 8,
+    "timer_min": 7,
+    "technique": "boil"
+   },
+   {
+    "text": "In padella scalda l'olio e soffriggi l'aglio; aggiungi cipolla, carota, peperone e mais e salta un minuto, finché si ammorbidiscono appena ma restano croccanti. Condisci con metà del pepe e metà del sale, mescola e tieni da parte.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "In un'altra padella sciogli il burro, aggiungi la farina e cuocila a fuoco basso finché profuma senza prendere colore.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toast"
+   },
+   {
+    "text": "Versa metà del latte e mescola finché si addensa senza grumi; aggiungi il resto del latte e continua a mescolare (con la frusta se servono) finché la salsa è liscia e cremosa.",
+    "minutes": 7,
+    "timer_min": null,
+    "technique": "whisk"
+   },
+   {
+    "text": "Condisci con il pepe e il sale rimasti, il peperoncino e le erbe; unisci le verdure, poi le penne e mescola delicatamente, aggiungendo un paio di cucchiai d'acqua di cottura se la salsa è troppo densa.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "Servi subito con formaggio grattugiato.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "prep_min": 10,
+  "cook_min": 25,
+  "total_min": 35,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://hebbarskitchen.com/creamy-white-sauce-pasta-recipe"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "candidate_id": "M4-EXT-009",
+ "status": "needs_review",
+ "reviewed_at": "2026-12-16",
+ "source_read": "none",
+ "source_url": "https://www.riverford.co.uk/recipes/mushroom-stroganoff-with-parppadelle",
+ "source_servings": null,
+ "checks": {
+  "quantità": "non verificabili",
+  "tempi": "non verificabili"
+ },
+ "findings": [
+  "Fonte non leggibile e nessuna fonte alternativa indicata; ricerca alternativa non possibile (rete limitata).",
+  "La versione dell'app usa yogurt greco al posto della panna acida citata nell'evidenza: da verificare."
+ ],
+ "decision": "reserve",
+ "reason": "fonte Riverford non letta (pagina non in cache e host non raggiungibile da questa sessione): dosi, tempi e metodo non verificabili",
+ "patch": {}
+}

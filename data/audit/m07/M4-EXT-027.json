@@ -1,0 +1,211 @@
+{
+ "candidate_id": "M4-EXT-027",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://www.spain.info/en/recipe/fideua/",
+ "source_servings": 6,
+ "checks": {
+  "quantità": "dalla fonte per 6: 600 g fideos, 500 g scampi, 250 g gamberi, 250 g rana pescatrice, 200 g seppia, 100 g pomodori, 2 spicchi, 1,5 dl olio, 5-6 pistilli di zafferano, 5 g paprika, 2 l fumetto",
+  "tempi": "la fonte non li dichiara: pulizia del pesce, rosolature, 22-24 min di cottura e 5 di riposo",
+  "passaggi": "metodo della fonte: crostacei rosolati e rimessi dopo 5-6 min, picada di aglio, prezzemolo e zafferano, riposo finale",
+  "sicurezza": "crostacei e molluschi cotti a fondo",
+  "allergeni": "glutine, crostacei, molluschi, pesce"
+ },
+ "findings": [
+  "La versione precedente (per 2, senza scampi né rana pescatrice, con dosi editoriali) non era la ricetta della fonte: lista rifatta per 6.",
+  "Olio 1,5 dl = 150 ml; fumetto 2 l = 2000 ml.",
+  "Prezzemolo e limone senza dose nella fonte: q.b."
+ ],
+ "decision": "reserve",
+ "reason": "riserva: verificata sulla fonte (6 persone, molti ingredienti di pesce), non necessaria ora",
+ "patch": {
+  "title_it": "Fideuà con scampi, gamberi, rana pescatrice e seppia",
+  "allergens": [
+   "glutine",
+   "crostacei",
+   "molluschi",
+   "pesce"
+  ],
+  "food_safety": [
+   "Crostacei e molluschi: cuocili a fondo; scarta quelli dall'odore anomalo."
+  ],
+  "ingredients": [
+   {
+    "name": "fideos",
+    "qty": 600,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "note": "o spaghettini spezzati",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "scampi",
+    "qty": 500,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "gamberi",
+    "qty": 250,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "rana pescatrice",
+    "qty": 250,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "seppia",
+    "qty": 200,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "pomodori",
+    "qty": 100,
+    "unit": "g",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "fumetto di pesce",
+    "qty": 2000,
+    "unit": "ml",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio d'oliva",
+    "qty": 150,
+    "unit": "ml",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "1,5 dl",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "aglio",
+    "qty": 2,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "zafferano in pistilli",
+    "qty": 5,
+    "qty_max": 6,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "paprika",
+    "qty": 5,
+    "unit": "g",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "prezzemolo",
+    "qty": null,
+    "unit": "qb",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "succo di limone",
+    "qty": null,
+    "unit": "qb",
+    "group": "condimento",
+    "note": "poco",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 6,
+  "steps": [
+   {
+    "text": "Lava e asciuga gamberi e scampi e salali. Pulisci e taglia a pezzi la rana pescatrice e la seppia; pela e trita il pomodoro. Pesta nel mortaio l'aglio con il prezzemolo, poco succo di limone e lo zafferano.",
+    "minutes": 20,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "Scalda l'olio in una paella o in un tegame largo e rosola brevemente gamberi e scampi; toglili e tienili da parte.",
+    "minutes": 4,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Nello stesso olio rosola, in quest'ordine, la rana pescatrice, la seppia, il pomodoro e la paprika.",
+    "minutes": 6,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Aggiungi il fumetto, sala se serve e porta a bollore; unisci i fideos.",
+    "minutes": 8,
+    "timer_min": null,
+    "technique": "simmer"
+   },
+   {
+    "text": "Dopo 5-6 minuti rimetti gamberi e scampi e aggiungi il pesto di aglio, prezzemolo e zafferano; cuoci ancora 16-18 minuti, finché il pesce è cotto e il brodo assorbito.",
+    "minutes": 22,
+    "timer_min": 22,
+    "technique": "simmer"
+   },
+   {
+    "text": "Togli dal fuoco e lascia riposare 5 minuti perché la pasta assorba il liquido.",
+    "minutes": 5,
+    "timer_min": 5,
+    "technique": "rest"
+   }
+  ],
+  "prep_min": 20,
+  "cook_min": 45,
+  "total_min": 65,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://www.spain.info/en/recipe/fideua/"
+ }
+}

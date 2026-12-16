@@ -1,0 +1,147 @@
+{
+ "candidate_id": "M5-EXT-003",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://blog.giallozafferano.it/pelledipollo/ricetta-pasta-asparagi-e-speck/",
+ "source_servings": 2,
+ "checks": {
+  "quantità": "dalla fonte per 2: 160 g pasta, 300 g asparagi, 40 g speck, un quarto di cipolla",
+  "tempi": "fonte 15+20: 35",
+  "passaggi": "metodo della fonte: asparagi stufati, più di metà frullati, speck solo insaporito (non croccante)",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine (latte se si usa il parmigiano)"
+ },
+ "findings": [
+  "Dosi già della fonte (2 persone).",
+  "Aggiunti sale e pepe della fonte e il parmigiano facoltativo «a piacere».",
+  "Nella fonte lo speck non è croccante ma insaporito con gli asparagi: passaggi e titolo corretti.",
+  "Totale 30 → 35 min, come la fonte."
+ ],
+ "decision": "publish",
+ "patch": {
+  "title_it": "Penne con asparagi e speck",
+  "ingredients": [
+   {
+    "name": "penne",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 160,
+    "unit": "g",
+    "note": "nella fonte pasta senza formato indicato"
+   },
+   {
+    "name": "asparagi",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "name": "speck",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 40,
+    "unit": "g",
+    "note": "a striscioline o a cubetti"
+   },
+   {
+    "name": "cipolla",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 0.25,
+    "unit": "pz"
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pepe",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "Parmigiano Reggiano",
+    "qty": null,
+    "unit": "qb",
+    "group": "guarnizione",
+    "optional": true,
+    "note": "grattugiato, a piacere",
+    "essential": false,
+    "pantry": false
+   }
+  ],
+  "servings": 2,
+  "steps": [
+   {
+    "text": "Metti a bollire l'acqua salata per la pasta. Pulisci gli asparagi eliminando la parte fibrosa del gambo, lavali e tagliali a rondelle lasciando intere le punte; trita la cipolla.",
+    "minutes": 15,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "Soffriggi la cipolla in padella con un filo d'olio, poi unisci gli asparagi e rosolali.",
+    "minutes": 4,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Bagna con poca acqua calda, sala e cuoci finché gli asparagi sono teneri. Intanto cuoci le penne.",
+    "minutes": 10,
+    "timer_min": 10,
+    "technique": "simmer"
+   },
+   {
+    "text": "Preleva più di metà delle rondelle e frullale fino a una crema.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "blend"
+   },
+   {
+    "text": "Unisci lo speck agli asparagi rimasti e lascia insaporire pochi istanti; aggiungi la crema e un pizzico di pepe e mescola.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "mix"
+   },
+   {
+    "text": "Scola la pasta nella padella e saltala per un minuto, aggiungendo un po' d'acqua di cottura se serve. Servi calda, con il parmigiano grattugiato se ti piace.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "prep_min": 15,
+  "cook_min": 20,
+  "total_min": 35,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://blog.giallozafferano.it/pelledipollo/ricetta-pasta-asparagi-e-speck/"
+ }
+}

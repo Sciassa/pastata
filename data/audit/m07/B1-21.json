@@ -1,0 +1,135 @@
+{
+ "candidate_id": "B1-21",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://mangiarebene.com/ricette/pasta/spaghetti-ai-piselli-e-pomodoro-6284276c-fb52-4ae9-8fb6-b32feefb43db",
+ "source_servings": 2,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 2 (200 g di spaghetti, 200 ml di passata, 100 g di piselli, 1 cucchiaio di erbe, 2 cucchiai d'olio)",
+  "tempi": "fonte senza tempi: acqua 10 + pasta 10 con sugo in parallelo, totale 21",
+  "passaggi": "metodo della fonte",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine, latte"
+ },
+ "findings": [
+  "Dosi già coerenti con la fonte.",
+  "La fonte non dice erbe secche né olio extravergine: nomi allineati."
+ ],
+ "decision": "publish",
+ "patch": {
+  "description_it": "Un sugo di passata, piselli anche surgelati ed erbe aromatiche cotto dieci minuti: la versione asciutta e più economica della pasta e piselli.",
+  "ingredients": [
+   {
+    "name": "spaghetti",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "name": "passata di pomodoro",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 200,
+    "unit": "ml"
+   },
+   {
+    "name": "piselli",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "note": "anche surgelati",
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "name": "erbe aromatiche miste (origano, timo, salvia)",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": 1,
+    "unit": "cucchiaio",
+    "note": "anche secche"
+   },
+   {
+    "name": "olio d'oliva",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": 2,
+    "unit": "cucchiaio"
+   },
+   {
+    "name": "Parmigiano Reggiano grattugiato",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "sale",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "pepe nero",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb"
+   }
+  ],
+  "servings": 2,
+  "steps": [
+   {
+    "text": "Porta a bollore abbondante acqua in una pentola capiente e salala.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "In una padella scalda l'olio, aggiungi passata, erbe e piselli, sala e cuoci 10 minuti a fuoco medio.",
+    "minutes": 10,
+    "timer_min": 10,
+    "technique": "simmer"
+   },
+   {
+    "text": "Nel frattempo cuoci gli spaghetti al dente.",
+    "minutes": 10,
+    "timer_min": 10,
+    "technique": "boil"
+   },
+   {
+    "text": "Scola gli spaghetti e saltali un minuto nel sugo, allungando con un po' d'acqua di cottura se serve.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "Servi con parmigiano grattugiato e pepe.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://mangiarebene.com/ricette/pasta/spaghetti-ai-piselli-e-pomodoro-6284276c-fb52-4ae9-8fb6-b32feefb43db"
+ }
+}

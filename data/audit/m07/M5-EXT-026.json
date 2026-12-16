@@ -1,0 +1,19 @@
+{
+ "candidate_id": "M5-EXT-026",
+ "status": "needs_review",
+ "reviewed_at": "2026-12-16",
+ "source_read": "none",
+ "source_url": "https://abruzzosera.it/notizie/pasta-alla-pecorara-ecco-la-ricetta/",
+ "source_servings": null,
+ "checks": {
+  "quantità": "non verificabili",
+  "tempi": "non verificabili"
+ },
+ "findings": [
+  "Pagina in cache = verifica anti-bot, nessun testo della ricetta.",
+  "Nessuna fonte alternativa nel digest; ricerca web non disponibile in questa sessione."
+ ],
+ "decision": "reserve",
+ "reason": "Fonte (Abruzzo Sera) non leggibile: la pagina restituisce una verifica anti-bot e non c'è fonte alternativa; dosi e metodo non confrontabili.",
+ "patch": {}
+}

@@ -1,0 +1,256 @@
+{
+ "candidate_id": "B2-11",
+ "status": "corrected_pending_review",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://halfbakedharvest.com/one-pot-lemon-basil-asparagus-and-sausage-pasta",
+ "source_servings": 6,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 6: 1 lb di pasta e di salsiccia → 454 g; olio 1/4 cup → 60 ml + 2 cucchiai; vino 1/4 cup → 60 ml (1 cup = 240 ml); basilico, olive e parmigiano da cup a grammi (stime dichiarate)",
+  "tempi": "fonte 10/20/30 con pasta e sugo nella stessa pentola in sequenza: totale realistico 40",
+  "passaggi": "metodo della fonte: pasta lessata, sugo nella stessa pentola, salsa cruda di basilico e olive alla fine",
+  "sicurezza": "salsiccia di pollo cotta a fondo",
+  "allergeni": "glutine, latte, solfiti"
+ },
+ "findings": [
+  "Proposta inutilizzabile (scala ×3 della versione per 2): ingredienti riscritti dalla fonte per 6.",
+  "Aggiunti aceto di mele e vino bianco, presenti nella fonte; salsiccia di pollo piccante come nella fonte.",
+  "Cup di solidi convertite in grammi: basilico 1 cup ≈ 20 g, olive 1/2 cup ≈ 70 g, parmigiano 3/4 cup ≈ 70 g (stime).",
+  "Descrizione corretta: la pasta non cuoce nel brodo ma viene lessata e ripresa nella pentola.",
+  "Totale 35 → 40 min."
+ ],
+ "decision": "publish",
+ "patch": {
+  "description_it": "Orecchiette lessate e poi riprese nella stessa pentola con salsiccia di pollo piccante rosolata, asparagi e vino bianco; una salsa cruda di basilico, olive verdi, limone e aceto la rende fresca.",
+  "mistakes": [
+   "Salsiccia ammassata nella pentola: cuoce a vapore invece di rosolare",
+   "Aggiungere la salsa di basilico sul fuoco: perde profumo e colore"
+  ],
+  "substitutions": [
+   "Asparagi → zucchine a dadini o cime di broccolo",
+   "Salsiccia di pollo → salsiccia di maiale"
+  ],
+  "food_safety": [
+   "Cuoci la salsiccia di pollo fino a cottura completa, senza parti rosa all'interno."
+  ],
+  "equipment": [
+   "pentola capiente",
+   "ciotola",
+   "frullatore (facoltativo)"
+  ],
+  "ingredients": [
+   {
+    "name": "orecchiette secche",
+    "qty": 454,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "pantry": true,
+    "note": "o altra pasta corta",
+    "optional": false
+   },
+   {
+    "name": "salsiccia di pollo piccante",
+    "qty": 454,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "note": "macinata o sbriciolata",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "asparagi",
+    "qty": 1,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": true,
+    "note": "un mazzo",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio extravergine d'oliva per la salsa",
+    "qty": 60,
+    "unit": "ml",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "1/4 di cup",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "aceto di mele",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "limone",
+    "qty": 1,
+    "unit": "pz",
+    "group": "condimento",
+    "note": "scorza e succo",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "basilico",
+    "qty": 20,
+    "unit": "g",
+    "group": "condimento",
+    "note": "1 cup tritato (circa 20 g), più altro per servire",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "erba cipollina tritata",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olive verdi",
+    "qty": 70,
+    "unit": "g",
+    "group": "condimento",
+    "note": "1/2 cup tritate (circa 70 g)",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "aglio",
+    "qty": 3,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "peperoncino in fiocchi",
+    "qty": 0.25,
+    "qty_max": 0.5,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "vino bianco secco",
+    "qty": 60,
+    "unit": "ml",
+    "group": "dispensa",
+    "note": "1/4 di cup",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "parmigiano grattugiato",
+    "qty": 70,
+    "unit": "g",
+    "group": "condimento",
+    "note": "3/4 di cup (circa 70 g), più altro per servire",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pepe nero",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 6,
+  "steps": [
+   {
+    "text": "Porta a bollore abbondante acqua in una pentola capiente e salala. Intanto elimina la parte legnosa degli asparagi e tagliali a pezzetti; trita l'aglio.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "salt-water"
+   },
+   {
+    "text": "Cuoci le orecchiette al dente e scolale.",
+    "minutes": 13,
+    "timer_min": 13,
+    "technique": "boil"
+   },
+   {
+    "text": "Nel frattempo in una ciotola mescola l'olio per la salsa, l'aceto, scorza e succo del limone, gran parte del basilico tritato, l'erba cipollina e le olive tritate; regola di sale e pepe. Puoi anche frullarla brevemente.",
+    "minutes": 4,
+    "timer_min": null,
+    "technique": "mix"
+   },
+   {
+    "text": "Nella stessa pentola della pasta scalda l'olio rimasto a fuoco medio-alto e rosola la salsiccia 5-8 minuti, finché è dorata e cotta a fondo.",
+    "minutes": 7,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Abbassa la fiamma, aggiungi asparagi, aglio, peperoncino e un pizzico di sale e pepe e cuoci circa 5 minuti, finché gli asparagi sono teneri.",
+    "minutes": 5,
+    "timer_min": 5,
+    "technique": "saute"
+   },
+   {
+    "text": "Sfuma con il vino e lascia sobbollire 2-3 minuti.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "simmer"
+   },
+   {
+    "text": "Rimetti le orecchiette con gran parte del parmigiano e mescola bene.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "Aggiungi la salsa di basilico e olive, mescola, togli dal fuoco e servi con il basilico e il parmigiano rimasti.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "prep_min": 10,
+  "cook_min": 30,
+  "total_min": 40,
+  "source_total_min": 30,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://halfbakedharvest.com/one-pot-lemon-basil-asparagus-and-sausage-pasta"
+ }
+}

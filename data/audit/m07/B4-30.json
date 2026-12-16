@@ -1,0 +1,273 @@
+{
+ "candidate_id": "B4-30",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://foodbymaria.com/feta-pasta",
+ "source_servings": 2,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 2 (200 g di orzo indicati dalla fonte); panko ¼ cup = 4 cucchiai, olio d'oliva ¼ cup = 60 ml; olio per friggere 3 cucchiai dal procedimento",
+  "tempi": "fonte 20/25/45; panatura e frittura con l'acqua che scalda, orzo e condimento: 35",
+  "passaggi": "metodo della fonte: doppia panatura uovo-panko, frittura, olio all'aglio con acqua di cottura e limone, erbe al limone a crudo",
+  "sicurezza": "frittura in poco olio: asciuga bene la feta",
+  "allergeni": "glutine, latte, uova"
+ },
+ "findings": [
+  "La scheda era completata a stima: dosi sostituite con quelle della fonte (feta 2 fette spesse 1,3 cm, panko 4 cucchiai, farina ½ cucchiaio nel panko, olio d'oliva 60 ml).",
+  "Panatura della fonte: farina mescolata al panko e doppio passaggio uovo-panko (non farina-uovo-panko).",
+  "L'orzo si condisce in padella con olio all'aglio e peperoncino, acqua di cottura e limone; i pomodorini restano crudi sopra.",
+  "Aggiunti aglio fresco e peperoncino della fonte; tempo 26 → 35 min."
+ ],
+ "decision": "publish",
+ "patch": {
+  "description_it": "Fette di feta impanate due volte nel panko e fritte fino a fare la crosta, su orzo condito con olio all'aglio, peperoncino e limone, con un'insalatina di aneto, origano e basilico e pomodorini crudi.",
+  "mistakes": [
+   "Feta umida: la panatura non aderisce, asciugala bene",
+   "Aglio bruciato nell'olio: diventa amaro, toglilo dal fuoco appena sfrigola"
+  ],
+  "ingredients": [
+   {
+    "name": "orzo (pasta a forma di riso)",
+    "qty": 200,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "feta a panetto",
+    "qty": 2,
+    "unit": "fetta",
+    "group": "condimento",
+    "essential": true,
+    "note": "fette spesse 1,3 cm",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "aglio in polvere",
+    "qty": 1,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "component": "feta",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "panko",
+    "qty": 4,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "component": "feta",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "farina 00",
+    "qty": 0.5,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "component": "feta",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "uovo",
+    "qty": 1,
+    "unit": "pz",
+    "group": "condimento",
+    "component": "feta",
+    "note": "o sostituto vegano",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sale per la panatura",
+    "qty": 0.5,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "component": "feta",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pepe per la panatura",
+    "qty": 0.25,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "component": "feta",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "olio di avocado per friggere",
+    "qty": 3,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "scale": "asNeeded",
+    "component": "feta",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "limone non trattato",
+    "qty": 1,
+    "unit": "pz",
+    "group": "condimento",
+    "note": "scorza e succo, diviso",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "aneto fresco tritato",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "origano fresco tritato",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "basilico fresco tritato",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sale per le erbe",
+    "qty": 0.5,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "qty": 60,
+    "unit": "ml",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "aglio",
+    "qty": 3,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "tritato",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "peperoncino in fiocchi",
+    "qty": 0.5,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "sale e pepe",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pomodorini",
+    "qty": 10,
+    "unit": "pz",
+    "group": "guarnizione",
+    "note": "tagliati a metà",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   }
+  ],
+  "servings": 2,
+  "steps": [
+   {
+    "text": "Prepara due ciotole: in una mescola panko, aglio in polvere, farina, sale e pepe per la panatura; nell'altra sbatti l'uovo.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "mix"
+   },
+   {
+    "text": "Passa ogni fetta di feta nell'uovo, lascia sgocciolare, poi nel panko premendo bene su entrambi i lati; ripeti uovo e panko una seconda volta.",
+    "minutes": 5,
+    "timer_min": null,
+    "technique": "mix"
+   },
+   {
+    "text": "Scalda l'olio di avocado in una padella media a fuoco medio-alto per 2-3 minuti e friggi la feta 2-3 minuti per lato, finché è dorata; scolala su carta assorbente.",
+    "minutes": 8,
+    "timer_min": null,
+    "technique": "fry"
+   },
+   {
+    "text": "Cuoci l'orzo secondo la confezione in abbondante acqua salata e conserva un mestolino d'acqua di cottura.",
+    "minutes": 18,
+    "timer_min": 9,
+    "technique": "boil"
+   },
+   {
+    "text": "Mentre l'orzo cuoce, mescola aneto, origano e basilico tritati con metà del succo di limone e il sale per le erbe.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "mix"
+   },
+   {
+    "text": "In una padella scalda l'olio d'oliva con aglio e peperoncino finché l'aglio inizia a sfrigolare, senza farlo bruciare; lascia insaporire 1-2 minuti.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Aggiungi l'acqua di cottura tenuta da parte, la scorza e il succo di limone rimasto e cuoci 2 minuti; unisci l'orzo e regola di sale e pepe.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "Servi l'orzo con sopra la feta fritta, le erbe al limone e i pomodorini.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "prep_min": 15,
+  "cook_min": 20,
+  "total_min": 35,
+  "source_total_min": 45,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://foodbymaria.com/feta-pasta"
+ }
+}

@@ -1,0 +1,255 @@
+{
+ "candidate_id": "B4-02",
+ "status": "corrected_pending_review",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://hot-thai-kitchen.com/spaghetti-pad-kee-mao",
+ "source_servings": 1,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 1 (80 g di spaghetti, 100 g di manzo, 2-3 spicchi, salse in cucchiaini); basilico 1 cup di foglie reso come una manciata (stima)",
+  "tempi": "fonte senza tempi: acqua 10 + pasta 9 + wok: totale 22",
+  "passaggi": "metodo della fonte: carne cotta e sgrassata a parte, pesto soffritto, pasta trasferita nel wok con salsa e zucchero",
+  "sicurezza": "carne macinata cotta a fondo",
+  "allergeni": "glutine, pesce, molluschi, soia"
+ },
+ "findings": [
+  "Aggiunti pannocchiette di mais, peperoncini thai e krachai (facoltativi) e aceto al peperoncino previsti dalla fonte.",
+  "Broccolo cinese della fonte al posto di 75 g di cime di rapa (che restano alternativa).",
+  "Carne cotta a parte e sgrassata, come nella fonte; olio q.b. («un po'»).",
+  "Basilico 1 cup → una manciata: stima."
+ ],
+ "decision": "publish",
+ "patch": {
+  "description_it": "Versione thai degli spaghetti saltati: macinato cotto a parte, pesto di aglio e peperoncino, broccolo cinese e pannocchiette in wok con salsa d'ostrica, salsa di pesce e soia, poi una montagna di basilico fuori dal fuoco.",
+  "mistakes": [
+   "Grasso della carne lasciato nel wok: appesantisce e impedisce alla salsa di attaccarsi",
+   "Basilico aggiunto sul fuoco: annerisce e perde profumo"
+  ],
+  "ingredients": [
+   {
+    "name": "spaghetti",
+    "qty": 80,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "carne macinata di manzo",
+    "qty": 100,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "note": "o altra proteina",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "aglio",
+    "qty": 2,
+    "qty_max": 3,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "peperoncino rosso fresco",
+    "qty": 1,
+    "unit": "pz",
+    "group": "condimento",
+    "note": "medio-dolce",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "peperoncini thai",
+    "qty": 2,
+    "qty_max": 3,
+    "unit": "pz",
+    "group": "condimento",
+    "optional": true,
+    "essential": false,
+    "pantry": false
+   },
+   {
+    "name": "krachai (fingerroot) tritato",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "optional": true,
+    "essential": false,
+    "pantry": false
+   },
+   {
+    "name": "pannocchiette di mais",
+    "qty": 3,
+    "unit": "pz",
+    "group": "condimento",
+    "note": "a pezzi",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "broccolo cinese (gai lan)",
+    "qty": 2,
+    "unit": "pz",
+    "group": "condimento",
+    "note": "gambi; o cime di rapa",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "basilico sacro, thai o genovese",
+    "qty": 1,
+    "unit": "manciata",
+    "group": "condimento",
+    "essential": true,
+    "note": "1 cup di foglie",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "salsa d'ostrica",
+    "qty": 2,
+    "unit": "cucchiaino",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "salsa di pesce (fish sauce)",
+    "qty": 2,
+    "unit": "cucchiaino",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "salsa di soia",
+    "qty": 1,
+    "unit": "cucchiaino",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "salsa di soia scura",
+    "qty": 0.75,
+    "unit": "cucchiaino",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "zucchero",
+    "qty": 1,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "olio di semi",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pepe bianco",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "aceto al peperoncino",
+    "qty": null,
+    "unit": "qb",
+    "group": "guarnizione",
+    "optional": true,
+    "essential": false,
+    "pantry": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "per l'acqua",
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 1,
+  "steps": [
+   {
+    "text": "Porta a bollore abbondante acqua e salala con moderazione: le salse sono molto sapide.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "salt-water"
+   },
+   {
+    "text": "Intanto pesta nel mortaio aglio, peperoncino, peperoncini thai e krachai, se li usi, fino a una pasta grossolana (oppure tritali insieme). Taglia le pannocchiette a pezzi, affetta sottili i gambi del broccolo e spezzetta le foglie.",
+    "minutes": 5,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "In una ciotolina mescola salsa d'ostrica, salsa di pesce, salsa di soia e soia scura.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "mix"
+   },
+   {
+    "text": "Quando tutto è pronto cuoci gli spaghetti al dente.",
+    "minutes": 9,
+    "timer_min": 9,
+    "technique": "boil"
+   },
+   {
+    "text": "Intanto in un wok cuoci la carne con poco olio, sgranandola, finché è cotta del tutto; toglila, scola il grasso in eccesso e pulisci il wok con carta da cucina.",
+    "minutes": 4,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Nel wok scalda ancora poco olio e soffriggi il pesto di aglio e peperoncino a fuoco medio finché è dorato; aggiungi verdure, carne e un po' della salsa e salta 30 secondi, poi spegni e aspetta la pasta.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Trasferisci gli spaghetti con una pinza direttamente nel wok, riaccendi a fuoco medio-alto, aggiungi il resto della salsa e lo zucchero e salta finché la salsa è assorbita; se lo vuoi più umido aggiungi un goccio d'acqua di cottura.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "Spegni, aggiungi il pepe bianco e il basilico e mescola solo finché appassisce. Servi subito, con aceto al peperoncino se ti piace.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://hot-thai-kitchen.com/spaghetti-pad-kee-mao"
+ }
+}

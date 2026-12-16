@@ -1,0 +1,23 @@
+{
+ "candidate_id": "M5-EXT-052",
+ "status": "corrected_pending_review",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://www.spendwithpennies.com/easy-tuna-casserole/",
+ "source_servings": 6,
+ "checks": {
+  "quantità": "fonte per 6: noodles all'uovo 3 cup ≈ 6 oz (170 g); piselli 2/3 cup, cheddar 1 + 1/2 cup, panko 1/2 cup: solo in volume"
+ },
+ "findings": [
+  "Fonte letta (Spend With Pennies, 6 persone): noodles all'uovo, tonno, piselli, sedano, cipolla, zuppa condensata di funghi, latte, cheddar, panko; forno 425 °F per 18-20 min.",
+  "L'app sostituisce la zuppa condensata con besciamella e champignon freschi: ricetta diversa dalla fonte.",
+  "Solidi misurati a cup: equivalenze in grammi da stimare."
+ ],
+ "decision": "reserve",
+ "reason": "La fonte misura a cup solidi (piselli, cheddar, panko) e usa zuppa condensata di funghi; la scheda dell'app (fusilli, champignon freschi, besciamella) è un adattamento: servirebbero stime e riscrittura.",
+ "patch": {
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://www.spendwithpennies.com/easy-tuna-casserole/"
+ }
+}

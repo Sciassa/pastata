@@ -1,0 +1,136 @@
+{
+ "candidate_id": "M4-EXT-035",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://blog.giallozafferano.it/amarelabuonacucina/pasta-con-crema-di-ceci-e-gamberetti/",
+ "source_servings": 2,
+ "checks": {
+  "quantità": "dalla fonte per 2: 200 g pasta, 200 g ceci, 100 g gamberetti, 1 spicchio, 30 g olio",
+  "tempi": "fonte 20 di cottura, 30 totali: plausibili",
+  "passaggi": "metodo della fonte (versione senza Bimby): gamberetti saltati e tenuti da parte, ceci insaporiti e frullati con acqua di cottura",
+  "sicurezza": "gamberetti cotti",
+  "allergeni": "glutine, crostacei"
+ },
+ "findings": [
+  "Dosi già della fonte (2 persone); aglio in spicchi.",
+  "Prezzemolo non nella fonte: tolto.",
+  "Ceci insaporiti nel fondo dei gamberetti e qualche cece intero per decorare, come nella fonte.",
+  "Totale 25 → 30 min, come la fonte."
+ ],
+ "decision": "publish",
+ "patch": {
+  "ingredients": [
+   {
+    "name": "casarecce",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 200,
+    "unit": "g",
+    "note": "nella fonte formato a scelta"
+   },
+   {
+    "name": "ceci precotti",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "name": "gamberetti sgusciati",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 100,
+    "unit": "g"
+   },
+   {
+    "name": "aglio",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": 1,
+    "unit": "spicchio"
+   },
+   {
+    "name": "olio extravergine d’oliva",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": 30,
+    "unit": "g"
+   },
+   {
+    "name": "sale",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "pepe",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb"
+   }
+  ],
+  "servings": 2,
+  "steps": [
+   {
+    "text": "Metti a bollire l'acqua salata per la pasta; sbuccia l'aglio e sgocciola i ceci.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "Cala le casarecce. Intanto fai insaporire l'aglio nell'olio in padella, aggiungi i gamberetti e saltali a fiamma vivace per circa 5 minuti; tienili da parte ed elimina l'aglio.",
+    "minutes": 6,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Nella stessa padella fai insaporire i ceci per qualche minuto con un pizzico di sale e una spolverata di pepe; tieni da parte qualche cece intero per decorare.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Frulla gli altri ceci fino a una crema, allungala con un mestolo d'acqua di cottura e rimettila in padella.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "blend"
+   },
+   {
+    "text": "Aggiungi i gamberetti e i ceci interi e lascia insaporire per qualche minuto.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "simmer"
+   },
+   {
+    "text": "Scola la pasta e saltala in padella con il condimento; servi calda.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "prep_min": 10,
+  "cook_min": 20,
+  "total_min": 30,
+  "source_total_min": 30,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://blog.giallozafferano.it/amarelabuonacucina/pasta-con-crema-di-ceci-e-gamberetti/"
+ }
+}

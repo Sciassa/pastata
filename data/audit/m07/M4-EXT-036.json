@@ -1,0 +1,156 @@
+{
+ "candidate_id": "M4-EXT-036",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "page",
+ "source_url": "https://www.gnamgnam.it/ricetta/pasta-con-crema-di-patate-e-cozze.htm",
+ "source_servings": 2,
+ "checks": {
+  "quantità": "dalla fonte per 2: 160 g pasta, 500 g cozze, 1 spicchio, 250 g patate, mezza cipolla",
+  "tempi": "fonte 15 min di cottura, ma la crema cuoce 15-20 min e le cozze vanno pulite: 50",
+  "passaggi": "metodo della fonte: crema di patate a parte, cozze aperte e filtrate, pasta finita nel liquido, servita sulla crema",
+  "sicurezza": "molluschi: scartare quelli aperti prima e chiusi dopo la cottura",
+  "allergeni": "glutine, molluschi"
+ },
+ "findings": [
+  "Pagina senza JSON-LD: ingredienti trascritti (2 persone).",
+  "Dosi precedenti (180 g pasta, 220 g patate) sostituite con quelle della fonte; pepe tolto (non nella fonte).",
+  "La crema si stende nel piatto e la pasta si serve sopra, come nella fonte.",
+  "Tempi 38 → 50 min."
+ ],
+ "decision": "reserve",
+ "reason": "riserva: verificata sulla fonte, non necessaria ora",
+ "patch": {
+  "food_safety": [
+   "Cozze: scarta quelle rotte o aperte prima della cottura e quelle rimaste chiuse dopo."
+  ],
+  "ingredients": [
+   {
+    "name": "ditalini",
+    "qty": 160,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "note": "nella fonte pasta senza formato indicato",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "cozze",
+    "qty": 500,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "patate",
+    "qty": 250,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "component": "crema",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "cipolla",
+    "qty": 0.5,
+    "unit": "pz",
+    "group": "condimento",
+    "component": "crema",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "aglio",
+    "qty": 1,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "prezzemolo",
+    "qty": null,
+    "unit": "qb",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio extravergine d’oliva",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 2,
+  "steps": [
+   {
+    "text": "Sbuccia le patate e tagliale a cubetti. In un pentolino rosola la cipolla con un filo d'olio, aggiungi le patate e lasciale insaporire un minuto.",
+    "minutes": 8,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Copri con acqua calda, sala poco e cuoci 15-20 minuti; poi frulla tutto fino a una crema.",
+    "minutes": 20,
+    "timer_min": 18,
+    "technique": "simmer"
+   },
+   {
+    "text": "Intanto pulisci le cozze: strappa il bisso, raschia i gusci e sciacquale bene, scartando quelle rotte o aperte che non si chiudono al tocco.",
+    "minutes": 15,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "In una padella rosola l'aglio con un filo d'olio, aggiungi le cozze, copri e cuoci 5-10 minuti finché si aprono; scarta quelle rimaste chiuse.",
+    "minutes": 8,
+    "timer_min": null,
+    "technique": "simmer"
+   },
+   {
+    "text": "Filtra il liquido delle cozze e sgusciale, tenendone qualcuna intera per decorare. Cuoci i ditalini in acqua salata con poco sale.",
+    "minutes": 10,
+    "timer_min": 10,
+    "technique": "boil"
+   },
+   {
+    "text": "Trasferisci la pasta ancora al dente nella padella con il liquido filtrato, le cozze e il prezzemolo e finisci la cottura.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "Stendi la crema di patate nei piatti, adagia sopra la pasta e servi con le cozze intere.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "prep_min": 20,
+  "cook_min": 30,
+  "total_min": 50,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://www.gnamgnam.it/ricetta/pasta-con-crema-di-patate-e-cozze.htm"
+ }
+}

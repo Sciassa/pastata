@@ -1,0 +1,113 @@
+{
+ "candidate_id": "B5-09",
+ "status": "corrected_pending_review",
+ "reviewed_at": "2026-12-16",
+ "source_read": "page",
+ "source_url": "https://gustoblog.it/2025/03/11/pasta-ubriaca",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "trascritte dalla pagina (320 g di spaghetti, 600 ml di vino, 100 g di parmigiano)",
+  "porzioni": "la fonte non dichiara le persone: 4 stimate (320 g di spaghetti)",
+  "tempi": "acqua 10 + 3 minuti in acqua + 5 nel vino: 20",
+  "passaggi": "metodo della fonte: 3 minuti in acqua, poi 5 nel vino ridotto, parmigiano sopra",
+  "sicurezza": "l'alcol non evapora del tutto in una cottura breve",
+  "allergeni": "glutine, latte, solfiti"
+ },
+ "findings": [
+  "Resa non dichiarata: 4 persone stimate (320 g di spaghetti).",
+  "Dosi della fonte: vino 600 ml e parmigiano 100 g per 320 g di pasta (prima 300 ml e 45 g per 180 g).",
+  "Tolti burro e pepe non presenti; il parmigiano si spolvera sopra, non si manteca.",
+  "Tempi della fonte: 3 minuti in acqua e 5 nel vino."
+ ],
+ "decision": "publish",
+ "patch": {
+  "complexity_rating": 2,
+  "complexity_why": "Pasta scottata e finita nel vino ridotto: va solo seguito il liquido.",
+  "mistakes": [
+   "Usare un vino scadente o molto tannico: in riduzione i difetti si concentrano",
+   "Lasciare evaporare tutto il vino: la pasta si attacca e il fondo diventa amaro"
+  ],
+  "description_it": "Spaghetti scottati pochi minuti in acqua e finiti di cuocere nel vino rosso con l'alloro, come un risotto. Diventano viola scuro, con una nota tannica che il parmigiano arrotonda.",
+  "ingredients": [
+   {
+    "name": "spaghetti",
+    "qty": 320,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "vino rosso corposo e secco",
+    "qty": 600,
+    "unit": "ml",
+    "group": "condimento",
+    "essential": true,
+    "note": "di buona qualità: è il condimento",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "parmigiano grattugiato",
+    "qty": 100,
+    "unit": "g",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "alloro",
+    "qty": 1,
+    "unit": "foglia",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "sale fino",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Porta a bollore abbondante acqua salata e cuoci gli spaghetti per 3 minuti.",
+    "minutes": 13,
+    "timer_min": 3,
+    "technique": "boil"
+   },
+   {
+    "text": "Intanto versa il vino in una padella larga con la foglia di alloro e fai evaporare l'alcol 2-3 minuti a fiamma alta.",
+    "minutes": 3,
+    "timer_min": 3,
+    "technique": "simmer"
+   },
+   {
+    "text": "Scola gli spaghetti tenendo da parte l'acqua di cottura, mettili nella padella con il vino e prosegui la cottura circa 5 minuti, come un risotto, aggiungendo poca acqua di cottura alla volta se si asciuga troppo.",
+    "minutes": 5,
+    "timer_min": 5,
+    "technique": "simmer"
+   },
+   {
+    "text": "Togli l'alloro, distribuisci nei piatti e completa con il parmigiano grattugiato.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "prep_min": 2,
+  "cook_min": 18,
+  "total_min": 20,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://gustoblog.it/2025/03/11/pasta-ubriaca"
+ }
+}

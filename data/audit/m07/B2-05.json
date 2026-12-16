@@ -1,0 +1,166 @@
+{
+ "candidate_id": "B2-05",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://foodnetwork.com/recipes/nigella-lawson/linguine-with-lemon-garlic-and-thyme-mushrooms-recipe-1950239",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 4-6: 1 lb di linguine → 454 g, 8 oz di funghi → 227 g, 1/3 cup d'olio → 80 ml (1 cup = 240 ml), 1 limone, 4 rametti di timo",
+  "tempi": "fonte 10/15/25; acqua 10 + pasta 10: totale 22",
+  "passaggi": "metodo della fonte: funghi crudi conditi in ciotola, pasta scolata poco e mescolata",
+  "sicurezza": "funghi coltivati freschissimi e ben puliti, consumati crudi come nella fonte",
+  "allergeni": "glutine, latte"
+ },
+ "findings": [
+  "Resa «4-6 porzioni»: usate 4.",
+  "Olio 1/3 cup → 80 ml (prima 6 cucchiai); sale 1,5 cucchiaini di sale fino (o 1 cucchiaio in fiocchi) come nella fonte.",
+  "Prezzemolo: un mazzetto, mezza tazza tritato; parmigiano 2-3 cucchiai non facoltativo.",
+  "La fonte non sala l'acqua: il sale è nel condimento."
+ ],
+ "decision": "publish",
+ "patch": {
+  "ingredients": [
+   {
+    "name": "linguine",
+    "qty": 454,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "pantry": true,
+    "optional": false
+   },
+   {
+    "name": "funghi champignon o castagna freschissimi",
+    "qty": 227,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "note": "affettati sottilissimi",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "qty": 80,
+    "unit": "ml",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "1/3 di cup",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "sale",
+    "qty": 1.5,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "sale fino; o 1 cucchiaio di sale in fiocchi",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "aglio",
+    "qty": 1,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "piccolo, tritato",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "limone",
+    "qty": 1,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": true,
+    "note": "scorza e succo",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "timo fresco",
+    "qty": 4,
+    "unit": "rametto",
+    "group": "condimento",
+    "note": "circa 1 cucchiaino di foglie",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "prezzemolo",
+    "qty": 1,
+    "unit": "ciuffo",
+    "group": "guarnizione",
+    "note": "un mazzetto, tritato",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "parmigiano grattugiato",
+    "qty": 2,
+    "qty_max": 3,
+    "unit": "cucchiaio",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "pepe nero",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Porta a bollore l'acqua per la pasta.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "salt-water"
+   },
+   {
+    "text": "Pulisci i funghi con un panno e affettali il più sottile possibile.",
+    "minutes": 4,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "In una ciotola capiente mescola olio, sale, aglio tritato, scorza e succo del limone e foglie di timo; aggiungi i funghi e lasciali insaporire.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "marinate"
+   },
+   {
+    "text": "Cuoci le linguine al dente.",
+    "minutes": 10,
+    "timer_min": 10,
+    "technique": "boil"
+   },
+   {
+    "text": "Scolale senza sgocciolarle troppo e versale subito nella ciotola dei funghi; mescola a lungo perché l'acqua rimasta leghi il condimento.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "Unisci il prezzemolo tritato, il parmigiano e il pepe e mescola ancora.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://foodnetwork.com/recipes/nigella-lawson/linguine-with-lemon-garlic-and-thyme-mushrooms-recipe-1950239"
+ }
+}

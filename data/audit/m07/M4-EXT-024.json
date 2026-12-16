@@ -1,0 +1,19 @@
+{
+ "candidate_id": "M4-EXT-024",
+ "status": "needs_review",
+ "reviewed_at": "2026-12-16",
+ "source_read": "none",
+ "source_url": "https://www.foodiebaker.com/chinese-tomato-egg-noodle-soup/",
+ "source_servings": null,
+ "checks": {
+  "quantità": "non verificabili",
+  "tempi": "non verificabili"
+ },
+ "findings": [
+  "Fonte non letta e nessuna fonte alternativa indicata.",
+  "Già in origine basata su estratti indicizzati, senza apertura integrale della pagina."
+ ],
+ "decision": "reserve",
+ "reason": "fonte (foodiebaker.com) non letta: pagina non scaricata e host non raggiungibile da questa sessione; dosi e metodo non verificabili",
+ "patch": {}
+}

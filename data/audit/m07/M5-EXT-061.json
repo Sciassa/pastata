@@ -1,0 +1,267 @@
+{
+ "candidate_id": "M5-EXT-061",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://www.italiaatavola.net//ricette/primo-piatto-creativo-con-lenticchie-verdi-sesamo-tostato/119279/",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 4 (240 g di pasta), divise tra crema e guarnizione come nella fonte",
+  "tempi": "fonte 35 totali; rosolatura + 15 min di crema + setaccio + pasta finita nella crema: realistico 45",
+  "passaggi": "metodo della fonte: crema frullata e setacciata, brunoise sbollentata e saltata, pasta finita nella crema",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine, sesamo, frutta a guscio, sedano (possibile nel brodo)"
+ },
+ "findings": [
+  "La scheda dell'app era una versione semplificata (400 g di lenticchie cotte schiacciate, nessuna crema): sostituita con la ricetta della fonte in due componenti (crema al curry e guarnizione).",
+  "Lenticchie precotte (Lenticchie Minute nella fonte), fondo vegetale 1 l, sesamo rosso, fiori eduli facoltativi.",
+  "Tempo totale 29 → 45 min.",
+  "Complessità 2 → 3: crema setacciata, brunoise sbollentata e pasta risottata nella crema."
+ ],
+ "decision": "publish",
+ "patch": {
+  "title_it": "Pasta con crema di lenticchie al curry, brunoise di carote e porro, sesamo e nocciole",
+  "description_it": "Pasta finita in una crema vellutata di lenticchie, porro e carote al curry, con brunoise di verdure saltate, sesamo rosso e nocciole tostate.",
+  "complexity_rating": 3,
+  "complexity_why": "Crema frullata e setacciata, brunoise sbollentata e pasta risottata nella crema.",
+  "equipment": [
+   "pentola",
+   "casseruola",
+   "padella",
+   "mixer a immersione",
+   "colino"
+  ],
+  "substitutions": [
+   "Lenticchie già cotte in scatola al posto delle precotte; mandorle al posto delle nocciole."
+  ],
+  "mistakes": [
+   "Non saltare il raffreddamento in acqua e ghiaccio: la brunoise perde colore e consistenza."
+  ],
+  "ingredients": [
+   {
+    "name": "olio extravergine d'oliva per la crema",
+    "qty": 20,
+    "unit": "ml",
+    "group": "dispensa",
+    "pantry": true,
+    "component": "crema",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "lenticchie verdi precotte per la crema",
+    "qty": 60,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "component": "crema",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "porro",
+    "qty": 120,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "component": "crema",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "carota",
+    "qty": 120,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "component": "crema",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "timo fresco",
+    "qty": 1,
+    "unit": "rametto",
+    "group": "condimento",
+    "component": "crema",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "curry in polvere",
+    "qty": 1,
+    "unit": "g",
+    "group": "condimento",
+    "component": "crema",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "brodo vegetale",
+    "qty": 1000,
+    "unit": "ml",
+    "group": "condimento",
+    "component": "crema",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "carote per la guarnizione",
+    "qty": 80,
+    "unit": "g",
+    "group": "guarnizione",
+    "component": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "parte verde del porro",
+    "qty": 60,
+    "unit": "g",
+    "group": "guarnizione",
+    "component": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "lenticchie verdi precotte per la guarnizione",
+    "qty": 80,
+    "unit": "g",
+    "group": "guarnizione",
+    "component": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio extravergine d'oliva per la guarnizione",
+    "qty": 30,
+    "unit": "ml",
+    "group": "dispensa",
+    "pantry": true,
+    "component": "guarnizione",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "ghiaccio",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "component": "guarnizione",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pasta corta trafilata al bronzo",
+    "qty": 240,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sesamo rosso tostato",
+    "qty": 10,
+    "unit": "g",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "nocciole tostate",
+    "qty": 15,
+    "unit": "g",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "fiori eduli",
+    "qty": null,
+    "unit": "qb",
+    "group": "guarnizione",
+    "optional": true,
+    "essential": false,
+    "pantry": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Taglia a pezzi porro e carota per la crema; taglia a brunoise (cubetti minuscoli) le carote per la guarnizione e la parte verde del porro. Metti a bollire l'acqua salata per la pasta.",
+    "minutes": 15,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "In una casseruola rosola nell'olio per la crema le lenticchie per la crema, il porro, la carota e il timo.",
+    "minutes": 5,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Aggiungi il curry, copri con il brodo vegetale e cuoci a fuoco basso per 15 minuti.",
+    "minutes": 15,
+    "timer_min": 15,
+    "technique": "simmer"
+   },
+   {
+    "text": "Intanto sbollenta la brunoise di carote e porro in acqua salata e raffreddala subito in acqua e ghiaccio; scolala.",
+    "minutes": 4,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "Frulla la crema con il mixer a immersione fino a renderla liscia e vellutata, setacciala e regola di sale.",
+    "minutes": 5,
+    "timer_min": null,
+    "technique": "blend"
+   },
+   {
+    "text": "Salta in padella la brunoise con le lenticchie per la guarnizione e l'olio per la guarnizione; regola di sale.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Cuoci la pasta in abbondante acqua salata e, poco prima che sia al dente, scolala nella crema e finisci la cottura mescolando.",
+    "minutes": 11,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "Impiatta e completa con le verdure e le lenticchie saltate, il sesamo rosso, le nocciole tostate e, se li hai, i fiori eduli.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "prep_min": 15,
+  "cook_min": 30,
+  "total_min": 45,
+  "active_min": 30,
+  "source_total_min": 35,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://www.italiaatavola.net//ricette/primo-piatto-creativo-con-lenticchie-verdi-sesamo-tostato/119279/"
+ }
+}

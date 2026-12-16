@@ -1,0 +1,135 @@
+{
+ "candidate_id": "M5-EXT-002",
+ "status": "corrected_pending_review",
+ "reviewed_at": "2026-12-16",
+ "source_read": "page",
+ "source_url": "https://www.lacucinaitaliana.it/tutorial/i-consigli/come-fare-pasta-arrabbiata-ricetta/",
+ "source_servings": 3,
+ "checks": {
+  "quantità": "dalla fonte: 4 pomodori San Marzano, 300 g penne rigate, 1 peperoncino, 1 spicchio; olio, pecorino, prezzemolo q.b.",
+  "porzioni": "non dichiarate: 3 stimate",
+  "tempi": "non dichiarati: acqua 10 + pasta 11 con il sugo in parallelo",
+  "passaggi": "metodo della fonte: pomodori freschi a cubetti, aglio tolto, pecorino e prezzemolo al servizio",
+  "allergeni": "glutine, latte"
+ },
+ "findings": [
+  "Pomodori freschi San Marzano come nella fonte, non pelati.",
+  "Pecorino non facoltativo nella fonte.",
+  "Porzioni non dichiarate: 3 stimate; resta in riserva."
+ ],
+ "decision": "reserve",
+ "reason": "la fonte non dichiara le porzioni: 3 stimate (300 g di penne)",
+ "patch": {
+  "ingredients": [
+   {
+    "name": "penne rigate",
+    "qty": 300,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "pomodori San Marzano",
+    "qty": 4,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "peperoncino",
+    "qty": 1,
+    "unit": "pz",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "senza semi",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "aglio",
+    "qty": 1,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "abbondante",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pecorino romano",
+    "qty": null,
+    "unit": "qb",
+    "group": "condimento",
+    "note": "grattugiato, abbondante",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "prezzemolo",
+    "qty": null,
+    "unit": "qb",
+    "group": "guarnizione",
+    "note": "tritato fresco",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 3,
+  "steps": [
+   {
+    "text": "Metti a bollire l'acqua salata; taglia i pomodori a cubetti e togli i semi al peperoncino.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "Cuoci le penne. Intanto soffriggi l'aglio schiacciato in abbondante olio con il peperoncino.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Dopo pochi minuti togli l'aglio, aggiungi i pomodori a cubetti e cuoci mescolando fino a una salsa omogenea e corposa.",
+    "minutes": 8,
+    "timer_min": null,
+    "technique": "simmer"
+   },
+   {
+    "text": "Scola le penne nella padella e falle insaporire nel sugo; servi con abbondante pecorino e un pizzico di prezzemolo tritato.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "prep_min": 5,
+  "cook_min": 15,
+  "total_min": 25,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://www.lacucinaitaliana.it/tutorial/i-consigli/come-fare-pasta-arrabbiata-ricetta/"
+ }
+}

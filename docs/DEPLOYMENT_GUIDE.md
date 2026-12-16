@@ -59,6 +59,7 @@ Il catalogo funziona; diario e login mostrano "backend non configurato".
    3. `supabase/migrations/20261215000001_diary_unknown_recipe.sql`
    4. `supabase/migrations/20261216000001_story_and_created_by.sql` (pagina "La nostra storia", autore delle voci non modificabile)
    5. `supabase/migrations/20261216000002_claim_invite_confirmed_email.sql` (gli inviti si accettano solo con email confermata dal server)
+   6. `supabase/migrations/20261217000001_catalog_owner_and_proposals.sql` (solo la proprietaria modifica il catalogo; proposte e decisioni sulle candidate)
 
    In alternativa, con la Supabase CLI: `supabase link` e poi `supabase db push`. Le migrazioni sono idempotenti: rieseguirle non duplica nulla.
 3. **Bucket.** La seconda migrazione crea il bucket privato `diary-photos`. Verifica in *Storage* che sia segnato come **Private**.
@@ -185,7 +186,7 @@ npm run print:postcard -- --url https://dominio/regalo
 
 Ogni push sul branch di produzione collegato a Cloudflare Pages avvia un nuovo deploy. Agli utenti l'app installata mostra "È disponibile una nuova versione di PASTATA?!", senza ricaricare la pagina di nascosto.
 
-Per aggiungere ricette al catalogo statico: file in `data/raw/`, poi `npm run catalog:build && npm run catalog:report`. Il formato è in `docs/RECIPE_RAW_FORMAT.md`. Più semplice: *Pannello → Ricette → Nuova ricetta*, senza codice.
+Le ricette nuove arrivano dalla coda: Seppia le approva nel pannello, il workflow *Catalogo mensile* le pubblica il 1° del mese (variabili del repository `SUPABASE_URL` e `SUPABASE_ANON_KEY`, vedi `OWNER_HANDOVER.md`). Per aggiungerne a mano al catalogo statico: file in `data/raw/`, poi `npm run catalog:build && npm run catalog:report`. Il formato è in `docs/RECIPE_RAW_FORMAT.md`. Più semplice: *Pannello → Ricette → Nuova ricetta*, senza codice.
 
 ## 9. Riepilogo: cosa serve da Pietro
 

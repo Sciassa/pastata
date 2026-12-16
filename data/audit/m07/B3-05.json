@@ -1,0 +1,198 @@
+{
+ "candidate_id": "B3-05",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://blog.giallozafferano.it/atavolacontea/ricetta-pasta-zozzona/",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "trascritte dalla fonte alternativa per 4 (350 g di rigatoni, 200 g di guanciale, 250 g di salsiccia, 500 ml di passata, 80 g di pecorino, 4 tuorli)",
+  "tempi": "fonte 10/20; soffritto, rosolatura e sugo 10-15 min: totale 34",
+  "passaggi": "metodo della fonte: cipolla, guanciale, salsiccia, passata; pecorino e tuorli fuori dal fuoco",
+  "sicurezza": "tuorli crudi: uova freschissime o pastorizzate, mantecatura fuori dal fuoco",
+  "allergeni": "glutine, uova, latte"
+ },
+ "findings": [
+  "La scheda seguiva un'altra versione (vino, peperoncino, pelati, salsiccia facoltativa): riallineata alla fonte letta, con passata e salsiccia obbligatoria; vino e peperoncino tolti (e solfiti dagli allergeni).",
+  "Soffritto di cipolla nell'olio prima del guanciale, come nella fonte.",
+  "Sicurezza dei tuorli resa esplicita.",
+  "Totale 30 → 34 min."
+ ],
+ "decision": "publish",
+ "patch": {
+  "description_it": "Incrocio romano tra carbonara e amatriciana: cipolla, guanciale e salsiccia rosolati, sugo di passata ristretto in un quarto d'ora, poi pecorino e tuorli mescolati a fuoco spento.",
+  "food_safety": [
+   "I tuorli restano poco cotti: usa uova freschissime o pastorizzate e conservate in frigorifero; mescolali fuori dal fuoco nella pasta ben calda fino a crema (≥ 70 °C per la massima sicurezza). Sconsigliato in gravidanza, a bambini piccoli e persone fragili.",
+   "Cuoci la salsiccia fino a quando non è più rosa all'interno."
+  ],
+  "allergens": [
+   "glutine",
+   "uova",
+   "latte"
+  ],
+  "equipment": [
+   "pentola",
+   "padella grande"
+  ],
+  "ingredients": [
+   {
+    "name": "rigatoni",
+    "qty": 350,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "guanciale",
+    "qty": 200,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "note": "a strisce o a cubetti",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "salsiccia di maiale",
+    "qty": 250,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "note": "senza budello, sgranata",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "cipolla dorata",
+    "qty": 1,
+    "unit": "pz",
+    "group": "condimento",
+    "note": "piccola",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "passata di pomodoro",
+    "qty": 500,
+    "unit": "ml",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "pecorino romano",
+    "qty": 80,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "note": "grattugiato",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "tuorli d'uovo",
+    "qty": 4,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": true,
+    "note": "freschissimi o pastorizzati",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pepe nero",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Metti a bollire abbondante acqua e salala.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "salt-water"
+   },
+   {
+    "text": "Intanto trita finemente la cipolla, separa i tuorli dagli albumi, grattugia il pecorino, togli il budello alla salsiccia e sgranala grossolanamente; taglia il guanciale a strisce o a cubetti.",
+    "minutes": 6,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "In una padella grande scalda un filo d'olio e soffriggi la cipolla finché è traslucida.",
+    "minutes": 4,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Aggiungi il guanciale e cuocilo finché rilascia il grasso e diventa croccante, poi unisci la salsiccia e cuocila finché è ben cotta e dorata.",
+    "minutes": 8,
+    "timer_min": null,
+    "technique": "crisp"
+   },
+   {
+    "text": "Versa la passata, mescola e cuoci a fuoco medio-basso 10-15 minuti, finché la salsa si addensa leggermente; regola di sale e pepe e spegni.",
+    "minutes": 12,
+    "timer_min": 12,
+    "technique": "simmer"
+   },
+   {
+    "text": "Cuoci i rigatoni 2 minuti meno del tempo indicato sulla confezione.",
+    "minutes": 10,
+    "timer_min": 10,
+    "technique": "boil"
+   },
+   {
+    "text": "Scolali direttamente nella padella con la salsa e lasciali insaporire un minuto a fuoco medio, mescolando.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "Togli dal fuoco, aggiungi gran parte del pecorino e mescola finché si fonde nella salsa; poi unisci i tuorli mescolando rapidamente finché si incorporano in una crema senza rapprendersi.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "emulsify"
+   },
+   {
+    "text": "Servi subito con il pecorino rimasto e una macinata di pepe.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "prep_min": 10,
+  "cook_min": 24,
+  "total_min": 34,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://blog.giallozafferano.it/atavolacontea/ricetta-pasta-zozzona/"
+ }
+}

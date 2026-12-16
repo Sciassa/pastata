@@ -1,0 +1,185 @@
+{
+ "candidate_id": "B2-03",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://budgetbytes.com/tangy-tomato-pasta",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 4: 8 oz di spaghetti → 227 g, 3 oz di concentrato → 85 g, 3 oz di feta → 85 g (oz→g 28,35); olio 3 cucchiai, 1 spicchio",
+  "tempi": "fonte 5/15/20: confermati",
+  "passaggi": "metodo della fonte: aglio ed erbe nell'olio, concentrato scurito, miele a fuoco spento",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine, latte"
+ },
+ "findings": [
+  "Dosi per 2 precedenti non corrispondevano (140 g di concentrato, 6 cucchiai d'olio, 2 spicchi): sostituite con quelle della fonte per 4.",
+  "Erbe secche separate come nella fonte (basilico e origano mezzo cucchiaino, rosmarino e timo un quarto).",
+  "Olio della fonte: olive oil, non extravergine.",
+  "Acqua non salata nella fonte: il sale va nella salsa."
+ ],
+ "decision": "publish",
+ "patch": {
+  "ingredients": [
+   {
+    "name": "spaghetti sottili",
+    "qty": 227,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "pantry": true,
+    "optional": false
+   },
+   {
+    "name": "concentrato di pomodoro",
+    "qty": 85,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "pantry": true,
+    "optional": false
+   },
+   {
+    "name": "feta",
+    "qty": 85,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "miele",
+    "qty": 0.5,
+    "unit": "cucchiaino",
+    "group": "condimento",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "olio d'oliva",
+    "qty": 3,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "aglio",
+    "qty": 1,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "basilico secco",
+    "qty": 0.5,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "origano secco",
+    "qty": 0.5,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "rosmarino secco",
+    "qty": 0.25,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "timo secco",
+    "qty": 0.25,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "peperoncino in fiocchi",
+    "qty": 1,
+    "unit": "pizzico",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "sale",
+    "qty": 0.5,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pepe nero",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Porta a bollore abbondante acqua in una pentola capiente.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "Intanto trita l'aglio e mettilo in padella con l'olio, il basilico, l'origano, il rosmarino e il timo secchi, il sale, il peperoncino e il pepe; scalda a fuoco medio e lascia sfrigolare per circa un minuto, mescolando.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Aggiungi il concentrato, abbassa la fiamma e cuoci mescolando finché diventa di un rosso più scuro, circa 2 minuti. Spegni e incorpora il miele.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toast"
+   },
+   {
+    "text": "Quando l'acqua bolle forte cuoci gli spaghetti finché sono teneri, 7-10 minuti, tenendo da parte un po' d'acqua di cottura.",
+    "minutes": 8,
+    "timer_min": 8,
+    "technique": "boil"
+   },
+   {
+    "text": "Scolali brevemente e versali nella padella con la salsa, mescolando; se si asciugano aggiungi un po' d'acqua di cottura. Unisci gran parte della feta sbriciolata.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "Servi con la feta rimasta sbriciolata sopra.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://budgetbytes.com/tangy-tomato-pasta"
+ }
+}

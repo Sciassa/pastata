@@ -1,0 +1,170 @@
+{
+ "candidate_id": "M4-EXT-047",
+ "status": "corrected_pending_review",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://www.epicurious.com/recipes/food/views/pasta-with-sausage-and-red-grapes-366833",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "dalla fonte per 4: 10 oz pasta (283,5 g), 6 oz salsiccia (170,1 g), 1 cup di brodo (240 ml), 2 cucchiai di parmigiano; uva 2 cup e prezzemolo 1/4 cup stimati",
+  "tempi": "non dichiarati: salsiccia 15 + cipolla 3 + uva 10, pasta in parallelo: 40",
+  "passaggi": "metodo della fonte: salsiccia dorata e tolta, uva cotta nel brodo, salto finale a fiamma alta",
+  "allergeni": "glutine, latte"
+ },
+ "findings": [
+  "Dosi precedenti (280 g salsiccia, 200 ml brodo di carne, 50 g parmigiano) sostituite con quelle della fonte.",
+  "Conversioni: oz × 28,35 g esatte; uva 2 cup ≈ 300 g stimati; prezzemolo 1/4 cup = 60 ml come volume.",
+  "Brodo di pollo poco salato, cipolla rossa, peperoncino in fiocchi come nella fonte."
+ ],
+ "decision": "reserve",
+ "reason": "uva e prezzemolo in cup convertiti con stima; riserva non necessaria ora",
+ "patch": {
+  "ingredients": [
+   {
+    "name": "rigatoni",
+    "qty": 283.5,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "note": "10 oz; nella fonte orecchiette integrali o altra pasta corta",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "salsiccia",
+    "qty": 170.1,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "note": "6 oz, dolce, a pezzi",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "uva rossa senza semi",
+    "qty": 300,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "note": "2 cup (stima: 1 cup ≈ 150 g)",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "cipolla rossa",
+    "qty": 1,
+    "unit": "pz",
+    "group": "condimento",
+    "note": "piccola",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "brodo di pollo",
+    "qty": 240,
+    "unit": "ml",
+    "group": "condimento",
+    "note": "poco salato; 1 cup",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "Parmigiano Reggiano",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "guarnizione",
+    "note": "grattugiato",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "prezzemolo tritato",
+    "qty": 60,
+    "unit": "ml",
+    "group": "guarnizione",
+    "note": "1/4 di cup; o il doppio di basilico",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "aglio",
+    "qty": 2,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "peperoncino in fiocchi",
+    "qty": 0.25,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "olio extravergine d’oliva",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Metti a bollire l'acqua. In una padella larga cuoci la salsiccia a fuoco medio, sbriciolandola, finché è ben dorata; mettila su carta assorbente.",
+    "minutes": 15,
+    "timer_min": 15,
+    "technique": "saute"
+   },
+   {
+    "text": "Aggiungi l'olio nella padella e cuoci cipolla affettata e aglio tritato con un pizzico di sale per 2-3 minuti, finché sono morbidi e dorati.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Unisci uva, brodo e peperoncino, alza la fiamma e cuoci circa 10 minuti, finché gli acini si ammorbidiscono o scoppiano e il liquido si addensa. Rimetti la salsiccia e spegni.",
+    "minutes": 10,
+    "timer_min": 10,
+    "technique": "simmer"
+   },
+   {
+    "text": "Quando l'acqua bolle salala e cuoci i rigatoni per il tempo indicato sulla confezione.",
+    "minutes": 11,
+    "timer_min": 11,
+    "technique": "boil"
+   },
+   {
+    "text": "Scola la pasta nella padella, accendi a fiamma alta e mescola 30-60 secondi finché la salsiccia è calda e la pasta condita. Servi con parmigiano e prezzemolo su ogni piatto.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "prep_min": 5,
+  "cook_min": 35,
+  "total_min": 40,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://www.epicurious.com/recipes/food/views/pasta-with-sausage-and-red-grapes-366833"
+ }
+}

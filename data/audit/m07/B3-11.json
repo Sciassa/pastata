@@ -1,0 +1,186 @@
+{
+ "candidate_id": "B3-11",
+ "status": "corrected_pending_review",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://feelgoodfoodie.net/recipe/one-pan-pasta",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 4: 8 oz di pasta → 227 g, 2 oz di spinaci → 57 g, 4 cup d'acqua → 960 ml (1 cup = 240 ml), basilico e parmigiano 1/4 cup = 4 cucchiai; pomodorini 1 pint ≈ 300 g (stima)",
+  "tempi": "fonte 15/10/25; bollore + 8-10 min: totale 22",
+  "passaggi": "metodo della fonte: tutto a crudo in padella con acqua fredda, spinaci alla fine",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine, latte"
+ },
+ "findings": [
+  "Proposta per 2 scalata male (500 g di pomodorini, 1,1 l d'acqua, 4 cucchiai d'olio): sostituita con le dosi della fonte per 4.",
+  "Pomodorini 1 pint convertiti a circa 300 g (stima).",
+  "Parmigiano previsto dalla fonte (1/4 cup), non facoltativo; aggiunte erbe italiane facoltative.",
+  "Pomodorini interi e acqua fredda come nella fonte."
+ ],
+ "decision": "publish",
+ "patch": {
+  "description_it": "Pasta cruda, pomodorini interi, cipolla, aglio e basilico cotti insieme in padella con l'acqua: l'amido lega tutto in una salsa leggera senza scolare nulla. Spinaci e parmigiano alla fine.",
+  "substitutions": [
+   "Linguine → spaghetti, come nella fonte",
+   "Parmigiano → omettilo per una versione vegana"
+  ],
+  "ingredients": [
+   {
+    "name": "linguine",
+    "qty": 227,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "note": "la fonte usa spaghetti",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "pomodorini",
+    "qty": 300,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "note": "interi; 1 pint, circa 300 g",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "cipolla",
+    "qty": 1,
+    "unit": "pz",
+    "group": "condimento",
+    "note": "piccola, affettata sottile",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "aglio",
+    "qty": 3,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "a fettine sottili",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "basilico tritato",
+    "qty": 4,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "erbe italiane secche",
+    "qty": 1,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "optional": true,
+    "essential": false
+   },
+   {
+    "name": "peperoncino in fiocchi",
+    "qty": 0.25,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "sale",
+    "qty": 1,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "acqua",
+    "qty": 960,
+    "unit": "ml",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "4 cup",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "spinaci baby",
+    "qty": 57,
+    "unit": "g",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "parmigiano grattugiato",
+    "qty": 4,
+    "unit": "cucchiaio",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Affetta sottilmente cipolla e aglio e trita il basilico.",
+    "minutes": 4,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "In una padella larga e dai bordi alti disponi le linguine crude con pomodorini, cipolla, aglio e basilico; condisci con l'olio, le erbe secche se le usi, il peperoncino e il sale.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "mix"
+   },
+   {
+    "text": "Versa l'acqua e porta a bollore.",
+    "minutes": 4,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "Cuoci a fuoco medio 8-10 minuti, girando di tanto in tanto con una pinza, finché il liquido è quasi evaporato e forma una salsa.",
+    "minutes": 10,
+    "timer_min": 10,
+    "technique": "simmer"
+   },
+   {
+    "text": "Unisci gli spinaci e mescola finché appassiscono.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "mix"
+   },
+   {
+    "text": "Togli dal fuoco, incorpora il parmigiano e servi subito.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://feelgoodfoodie.net/recipe/one-pan-pasta"
+ }
+}

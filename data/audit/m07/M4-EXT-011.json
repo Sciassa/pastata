@@ -1,0 +1,19 @@
+{
+ "candidate_id": "M4-EXT-011",
+ "status": "needs_review",
+ "reviewed_at": "2026-12-16",
+ "source_read": "none",
+ "source_url": "https://akispetretzikis.com/en/recipe/pasta-shakshuka/2?clang=en",
+ "source_servings": null,
+ "checks": {
+  "quantità": "non verificabili",
+  "tempi": "non verificabili"
+ },
+ "findings": [
+  "Fonte non letta (403) e ricerca di una fonte alternativa non possibile da questa sessione.",
+  "Uova cotte sul sugo: se verificata, servirà una nota di sicurezza sulla cottura completa."
+ ],
+ "decision": "reserve",
+ "reason": "fonte (akispetretzikis.com) non leggibile: accesso negato (403), nessuna fonte alternativa indicata; dosi e metodo non verificabili",
+ "patch": {}
+}

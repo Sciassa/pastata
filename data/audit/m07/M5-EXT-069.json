@@ -1,0 +1,104 @@
+{
+ "candidate_id": "M5-EXT-069",
+ "status": "corrected_pending_review",
+ "reviewed_at": "2026-12-16",
+ "source_read": "page",
+ "source_url": "https://www.citterio.com/it/ricette/primi/spaghetti-con-pancetta-affumicata-cipolla-e-pepe",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "trascritte dalla fonte",
+  "porzioni": "non dichiarate: 4 stimate",
+  "allergeni": "glutine, latte"
+ },
+ "findings": [
+  "Porzioni non dichiarate: 4 stimate da 320 g di spaghetti.",
+  "Dosi per 2 dell'app sostituite con quelle della fonte; pepe q.b. (non 1 cucchiaino).",
+  "Burro: 60 g in lista ma il procedimento ne usa 20 g più una noce: incongruenza della fonte da chiarire."
+ ],
+ "decision": "reserve",
+ "reason": "La scheda Citterio non dichiara le porzioni: 4 stimate da 320 g di spaghetti; le candidate nuove con stime restano in riserva.",
+ "patch": {
+  "ingredients": [
+   {
+    "name": "spaghetti",
+    "qty": 320,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "burro",
+    "qty": 60,
+    "unit": "g",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "20 g per la cipolla, una noce per la pancetta",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pancetta affumicata a cubetti",
+    "qty": 120,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "cipolla",
+    "qty": 140,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "panna",
+    "qty": 60,
+    "unit": "ml",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "zucchero",
+    "qty": 1,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pepe nero macinato fresco",
+    "qty": null,
+    "unit": "qb",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 4,
+  "prep_min": 8,
+  "cook_min": 22,
+  "total_min": 30,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://www.citterio.com/it/ricette/primi/spaghetti-con-pancetta-affumicata-cipolla-e-pepe"
+ }
+}

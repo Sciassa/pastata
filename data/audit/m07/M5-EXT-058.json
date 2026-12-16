@@ -1,0 +1,115 @@
+{
+ "candidate_id": "M5-EXT-058",
+ "status": "corrected_pending_review",
+ "reviewed_at": "2026-12-16",
+ "source_read": "page",
+ "source_url": "https://www.nonsprecare.it/ricetta-pasta-asparagi-zafferano",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "trascritte dalla fonte",
+  "porzioni": "non dichiarate: 4 stimate",
+  "tempi": "fonte 15/10; con la pasta realistico 30",
+  "allergeni": "glutine, frutta a guscio"
+ },
+ "findings": [
+  "Porzioni non dichiarate: 4 stimate da 320 g di pasta.",
+  "Dosi per 2 dell'app sostituite con quelle della fonte; zafferano una bustina, olio aggiunto a fine cottura con lo zafferano.",
+  "'Mezza tazza' d'acqua: 120 ml stimati."
+ ],
+ "decision": "reserve",
+ "reason": "La fonte (Non Sprecare) non dichiara le porzioni: 4 stimate da 320 g di pasta; le candidate nuove con stime restano in riserva.",
+ "patch": {
+  "ingredients": [
+   {
+    "name": "pasta corta integrale o di farro",
+    "qty": 320,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "asparagi",
+    "qty": 300,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "aglio",
+    "qty": 1,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "zafferano",
+    "qty": 1,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": true,
+    "note": "una bustina",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "granella di pistacchi",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "acqua calda",
+    "qty": 120,
+    "unit": "ml",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "mezza tazza (stima)",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pepe nero",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 4,
+  "prep_min": 15,
+  "cook_min": 15,
+  "total_min": 30,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://www.nonsprecare.it/ricetta-pasta-asparagi-zafferano"
+ }
+}

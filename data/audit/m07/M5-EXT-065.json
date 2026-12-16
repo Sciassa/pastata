@@ -1,0 +1,113 @@
+{
+ "candidate_id": "M5-EXT-065",
+ "status": "corrected_pending_review",
+ "reviewed_at": "2026-12-16",
+ "source_read": "page",
+ "source_url": "https://www.mauriziomoscatelli.it/2021/06/05/mezzemaniche-su-crema-di-ceci-e-baccala/",
+ "source_servings": 2,
+ "checks": {
+  "quantità": "trascritte dalla fonte",
+  "porzioni": "non dichiarate: 2 stimate",
+  "tempi": "ceci 2-3 + 10 min, baccalà 5 min, pasta risottata: circa 35",
+  "allergeni": "glutine, pesce"
+ },
+ "findings": [
+  "Porzioni non dichiarate: 2 stimate da 160 g di pasta.",
+  "Rosmarino 2 rametti, limone solo scorza q.b.; parte della crema di ceci tenuta per la base del piatto.",
+  "Pasta scolata a metà cottura e finita in padella: passaggi app da riallineare."
+ ],
+ "decision": "reserve",
+ "reason": "La fonte (Maurizio Moscatelli) non dichiara le porzioni: 2 stimate da 160 g di mezze maniche; le candidate nuove con stime restano in riserva.",
+ "patch": {
+  "ingredients": [
+   {
+    "name": "mezze maniche",
+    "qty": 160,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "ceci già lessati",
+    "qty": 200,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "baccalà già ammollato",
+    "qty": 200,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "rosmarino",
+    "qty": 2,
+    "unit": "rametto",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "aglio",
+    "qty": 1,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "scorza di limone grattugiata",
+    "qty": null,
+    "unit": "qb",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pepe",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 2,
+  "prep_min": 10,
+  "cook_min": 25,
+  "total_min": 35,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://www.mauriziomoscatelli.it/2021/06/05/mezzemaniche-su-crema-di-ceci-e-baccala/"
+ }
+}

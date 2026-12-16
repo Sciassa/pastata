@@ -1,0 +1,152 @@
+{
+ "candidate_id": "B4-11",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://hungryhuy.com/garlic-noodles-recipe",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 4 (8 oz = 226,8 g di pasta secca); burro 5⅓ cucchiai = ⅔ di panetto USA = 76 g",
+  "tempi": "fonte 10/20/30 confermati (21 spicchi da tritare)",
+  "passaggi": "metodo della fonte: salsa in ciotola, burro con cipollotti e aglio, salsa e pasta",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine, latte, molluschi, soia, sesamo"
+ },
+ "findings": [
+  "Dose della pasta corretta: la fonte usa 8 oz (226,8 g) di pasta secca, non 1 lb (quella è per noodles freschi).",
+  "Aglio 21 spicchi e burro salato 76 g come nella fonte (prima stimati 6 e 40 g per 2).",
+  "Parmigiano non presente nella fonte: tolto. Sale nella salsa come nella fonte.",
+  "Nessuna acqua di cottura nella fonte: tolti i passaggi con dosi d'acqua."
+ ],
+ "decision": "publish",
+ "patch": {
+  "adapted_append": "Audit M07: dosi trascritte dalla fonte per 4.",
+  "ingredients": [
+   {
+    "name": "fettuccine secche",
+    "qty": 226.8,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "note": "o spaghetti; con noodles freschi o pasta fresca la fonte ne usa il doppio",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "zucchero di canna chiaro",
+    "qty": 3.3,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "salsa d'ostrica",
+    "qty": 3.3,
+    "unit": "cucchiaio",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "salsa di soia chiara",
+    "qty": 3.3,
+    "unit": "cucchiaino",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio di sesamo tostato",
+    "qty": 1.25,
+    "unit": "cucchiaino",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sale",
+    "qty": 1.7,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "a piacere",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "burro salato",
+    "qty": 76,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "cipollotti",
+    "qty": 1,
+    "unit": "pz",
+    "group": "condimento",
+    "note": "un mazzetto, affettati sottili; anche il 50% in più",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "aglio",
+    "qty": 21,
+    "unit": "spicchio",
+    "group": "condimento",
+    "essential": true,
+    "note": "tritato o schiacciato",
+    "optional": false,
+    "pantry": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Porta a bollore abbondante acqua e cuoci le fettuccine secondo la confezione, fino alla cottura desiderata (dopo non cuoceranno più); scolale e tienile da parte.",
+    "minutes": 20,
+    "timer_min": 9,
+    "technique": "boil"
+   },
+   {
+    "text": "Mentre l'acqua scalda, mescola in una ciotola zucchero, salsa d'ostrica, soia, olio di sesamo e sale; affetta sottili i cipollotti e trita l'aglio.",
+    "minutes": 8,
+    "timer_min": null,
+    "technique": "mix"
+   },
+   {
+    "text": "In una padella larga sciogli il burro a fuoco medio-alto (anche leggermente nocciola), aggiungi tre quarti dei cipollotti e tutto l'aglio e salta finché l'aglio profuma ed è appena dorato.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Abbassa a fuoco medio, versa la salsa e mescola; unisci la pasta e girala finché è ben condita e calda. Assaggia e regola di sale.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "Servi con i cipollotti crudi rimasti sopra.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "prep_min": 10,
+  "cook_min": 20,
+  "total_min": 30,
+  "source_total_min": 30,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://hungryhuy.com/garlic-noodles-recipe"
+ }
+}

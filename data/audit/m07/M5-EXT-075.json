@@ -1,0 +1,18 @@
+{
+ "candidate_id": "M5-EXT-075",
+ "status": "needs_review",
+ "reviewed_at": "2026-12-16",
+ "source_read": "none",
+ "source_url": "https://www.agrodolce.it/ricette/pasta-con-tofu-affumicato",
+ "source_servings": null,
+ "checks": {
+  "quantità": "non verificabili"
+ },
+ "findings": [
+  "Digest: FONTE NON LETTA; nessuna alternativa indicata.",
+  "Ricerca web non disponibile in questa sessione."
+ ],
+ "decision": "reserve",
+ "reason": "Fonte (Agrodolce) non letta e nessuna fonte alternativa leggibile: dosi e metodo non confrontabili.",
+ "patch": {}
+}

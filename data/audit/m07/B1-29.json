@@ -1,0 +1,128 @@
+{
+ "candidate_id": "B1-29",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://blog.giallozafferano.it/cuordiricetta/pasta-con-peperone-crusco",
+ "source_servings": 2,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 2 (160 g di spaghetti, 2 peperoni cruschi, 1 fetta di pane, 1 spicchio d'aglio)",
+  "tempi": "fonte 15/10; totale 22 con l'acqua",
+  "passaggi": "metodo della fonte: peperoni fritti e raffreddati, mollica fritta nello stesso olio, peperoni tritati nella mollica",
+  "sicurezza": "olio caldo, nessun rischio alimentare",
+  "allergeni": "glutine"
+ },
+ "findings": [
+  "Prezzemolo non presente nella fonte: tolto.",
+  "Metodo riallineato: peperoni fritti prima e tritati nella mollica, non sbriciolati sopra; mollica fritta nell'olio dei peperoni."
+ ],
+ "decision": "publish",
+ "patch": {
+  "description_it": "Peperoni secchi lucani fritti per pochi secondi e lasciati diventare croccanti, poi tritati e uniti alla mollica fritta nello stesso olio: la pasta si condisce tutta in padella.",
+  "ingredients": [
+   {
+    "name": "spaghetti",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 160,
+    "unit": "g"
+   },
+   {
+    "name": "peperoni cruschi",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 2,
+    "unit": "pz"
+   },
+   {
+    "name": "aglio",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": 1,
+    "unit": "spicchio"
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "group": "dispensa",
+    "essential": true,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "sale",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "pane",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false,
+    "note": "la mollica, sbriciolata",
+    "qty": 1,
+    "unit": "fetta"
+   }
+  ],
+  "servings": 2,
+  "steps": [
+   {
+    "text": "Porta a bollore abbondante acqua in una pentola capiente e salala.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "salt-water"
+   },
+   {
+    "text": "Pulisci i peperoni cruschi con carta assorbente, incidili per il lungo ed elimina semi e picciolo; sbriciola la mollica del pane.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "Scalda l'olio in padella con l'aglio; appena è imbiondito toglilo e friggi i peperoni per pochi secondi, senza bruciarli. Scolali e lasciali raffreddare: diventeranno croccanti.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "fry"
+   },
+   {
+    "text": "Nello stesso olio friggi la mollica finché è croccante, poi spegni.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "fry"
+   },
+   {
+    "text": "Cuoci gli spaghetti al dente.",
+    "minutes": 10,
+    "timer_min": 10,
+    "technique": "boil"
+   },
+   {
+    "text": "Trita i peperoni nel mortaio (o schiacciali con il fondo di un bicchiere), uniscili alla mollica in padella e regola di sale.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "Scola gli spaghetti nella padella con mollica e peperoni e mescola bene.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://blog.giallozafferano.it/cuordiricetta/pasta-con-peperone-crusco"
+ }
+}

@@ -1,0 +1,178 @@
+{
+ "candidate_id": "B1-18",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://ricetta.it/spaghetto-quadrato-con-cozze-pecorino-e-limone",
+ "source_servings": 2,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 2 (200 g di spaghetti quadrati, 300 g di cozze, mezzo bicchiere di vino, scorza di 1 limone)",
+  "tempi": "fonte 20 senza pulizia delle cozze: totale realistico 30",
+  "passaggi": "metodo della fonte: cozze aperte con vino, aglio e rosmarino senza olio; pasta a metà cottura finita nel liquido filtrato",
+  "sicurezza": "cozze vive: scartare quelle aperte prima e chiuse dopo la cottura",
+  "allergeni": "glutine, latte, molluschi, solfiti"
+ },
+ "findings": [
+  "Olio: un filo nella fonte, q.b. invece di 1 cucchiaio.",
+  "Cozze aperte senza olio come nella fonte; pasta trasferita a metà cottura (l'app 2 minuti prima della fine).",
+  "Tolta la dose assoluta (una tazza) dai passaggi.",
+  "Totale 26 → 30 min con la pulizia delle cozze."
+ ],
+ "decision": "publish",
+ "patch": {
+  "ingredients": [
+   {
+    "name": "spaghetti quadrati (alla chitarra)",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "name": "cozze",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "note": "peso con il guscio",
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "name": "vino bianco secco",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false,
+    "qty": 0.5,
+    "unit": "bicchiere"
+   },
+   {
+    "name": "pecorino romano grattugiato",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "limone non trattato",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "note": "solo la scorza",
+    "qty": 1,
+    "unit": "pz"
+   },
+   {
+    "name": "aglio",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": 1,
+    "unit": "spicchio"
+   },
+   {
+    "name": "rosmarino",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb",
+    "note": "un filo"
+   },
+   {
+    "name": "sale",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb",
+    "note": "con moderazione, per l'acqua"
+   },
+   {
+    "name": "pepe nero",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb"
+   }
+  ],
+  "servings": 2,
+  "steps": [
+   {
+    "text": "Metti sul fuoco l'acqua per la pasta e salala con moderazione: cozze e pecorino sono già sapidi.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "salt-water"
+   },
+   {
+    "text": "Intanto pulisci le cozze raschiando il guscio ed eliminando il bisso; sciacquale e scarta quelle con il guscio rotto o aperte che non si richiudono se le batti.",
+    "minutes": 8,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "In una padella con coperchio metti le cozze con il vino, l'aglio schiacciato e un rametto di rosmarino; copri e cuoci a fuoco vivo circa 5 minuti, finché si aprono. Spegni, scarta quelle rimaste chiuse e lasciale intiepidire.",
+    "minutes": 5,
+    "timer_min": 5,
+    "technique": "simmer"
+   },
+   {
+    "text": "Sguscia le cozze e filtra il liquido di cottura con un colino fine.",
+    "minutes": 4,
+    "timer_min": null,
+    "technique": "drain"
+   },
+   {
+    "text": "Cuoci gli spaghetti quadrati per metà del tempo indicato sulla confezione.",
+    "minutes": 5,
+    "timer_min": 5,
+    "technique": "boil"
+   },
+   {
+    "text": "Trasferiscili nella padella con il liquido filtrato delle cozze, un filo d'olio e un goccio d'acqua di cottura e portali quasi a cottura, aggiungendo acqua di cottura se si asciugano.",
+    "minutes": 5,
+    "timer_min": null,
+    "technique": "simmer"
+   },
+   {
+    "text": "Unisci le cozze sgusciate e, a fuoco basso, manteca con il pecorino e un altro goccio d'acqua di cottura; aggiungi parte della scorza di limone grattugiata e mescola.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "emulsify"
+   },
+   {
+    "text": "Servi con un pizzico di pepe, la scorza di limone rimasta e qualche ago di rosmarino.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "prep_min": 12,
+  "cook_min": 18,
+  "total_min": 30,
+  "source_total_min": 20,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://ricetta.it/spaghetto-quadrato-con-cozze-pecorino-e-limone"
+ }
+}

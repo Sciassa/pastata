@@ -1,0 +1,153 @@
+{
+ "candidate_id": "M5-EXT-079",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://blog.giallozafferano.it/ricettesfiziosedirosaria/pasta-con-finocchi-e-arancia/",
+ "source_servings": 2,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 2 (200 g di pasta corta, 250 g di finocchi, 20 g di acciughe, 40 g di olive, 30 g d'olio, 15 g di scorza d'arancia)",
+  "tempi": "fonte 5/15; con il bollore realistico 23",
+  "passaggi": "acciughe e aglio, finocchi 5 min, pasta finita in padella, scorza e pepe a fuoco spento",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine, pesce"
+ },
+ "findings": [
+  "Dosi già vicine alla fonte; arancia intera sostituita da 15 g di scorza grattugiata come nella fonte.",
+  "Olio 30 g; aggiunti sale (10 g per l'acqua) e mezzo cucchiaino di pepe della fonte.",
+  "Pasta finita di cuocere in padella con acqua di cottura, come nella fonte."
+ ],
+ "decision": "publish",
+ "patch": {
+  "ingredients": [
+   {
+    "name": "penne",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 200,
+    "unit": "g",
+    "note": "o altra pasta corta"
+   },
+   {
+    "name": "finocchi",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 250,
+    "unit": "g"
+   },
+   {
+    "name": "acciughe sott'olio",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 20,
+    "unit": "g"
+   },
+   {
+    "name": "olive taggiasche",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 40,
+    "unit": "g"
+   },
+   {
+    "name": "scorza d'arancia grattugiata",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 15,
+    "unit": "g"
+   },
+   {
+    "name": "aglio",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": 1,
+    "unit": "spicchio"
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": 30,
+    "unit": "g"
+   },
+   {
+    "name": "sale grosso",
+    "qty": 10,
+    "unit": "g",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "per l'acqua della pasta",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pepe",
+    "qty": 0.5,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 2,
+  "steps": [
+   {
+    "text": "Metti sul fuoco l'acqua per la pasta e affetta molto sottilmente i finocchi.",
+    "minutes": 8,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "In una padella rosola nell'olio l'aglio con le acciughe, senza farle sciogliere del tutto; poi togli l'aglio.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Unisci i finocchi, mescola e cuoci circa 5 minuti, finché si sono appena ammorbiditi.",
+    "minutes": 5,
+    "timer_min": 5,
+    "technique": "saute"
+   },
+   {
+    "text": "Quando l'acqua bolle versa il sale e le penne; quasi a fine cottura metti un po' d'acqua di cottura nella padella e scola la pasta.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "Versa le penne nella padella e finisci la cottura; aggiungi le olive, mescola e togli dal fuoco.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "Completa con la scorza d'arancia e il pepe macinato al momento, mescola e servi.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "prep_min": 5,
+  "cook_min": 18,
+  "total_min": 23,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://blog.giallozafferano.it/ricettesfiziosedirosaria/pasta-con-finocchi-e-arancia/"
+ }
+}

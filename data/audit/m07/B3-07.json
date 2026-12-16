@@ -1,0 +1,153 @@
+{
+ "candidate_id": "B3-07",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://andy-cooks.com/blogs/recipes/spaghetti-with-prawns-chilli-and-cherry-tomatoes",
+ "source_servings": 1,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 1 (200 g di spaghetti, 12 gamberi, 10 pomodorini, 2 spicchi, mezzo peperoncino, 2 cucchiai d'olio); prezzemolo 1/4 di tazza = 4 cucchiai",
+  "porzioni": "la fonte dichiara 1 porzione (abbondante)",
+  "tempi": "fonte 5/10/15; con l'acqua totale 22",
+  "passaggi": "metodo della fonte: gamberi, peperoncino e pomodorini saltati insieme a fuoco massimo, pasta trasferita con la pinza",
+  "sicurezza": "gamberi surgelati scongelati in frigorifero",
+  "allergeni": "glutine, crostacei"
+ },
+ "findings": [
+  "Resa della fonte 1 porzione con 200 g di spaghetti: mantenuta, è dichiarata.",
+  "Prezzemolo 1/4 di tazza → 4 cucchiai (prima «0,25 pz»).",
+  "Gamberi, peperoncino e pomodorini insieme 2-3 minuti come nella fonte; aglio schiacciato, non dorato a fettine.",
+  "Tolta la dose assoluta (una tazza) dai passaggi."
+ ],
+ "decision": "publish",
+ "patch": {
+  "ingredients": [
+   {
+    "name": "spaghetti",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "name": "gamberi sgusciati (anche surgelati)",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "note": "scongelati e asciugati",
+    "qty": 12,
+    "unit": "pz"
+   },
+   {
+    "name": "pomodorini",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "note": "tagliati a metà",
+    "qty": 10,
+    "unit": "pz"
+   },
+   {
+    "name": "aglio",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": true,
+    "note": "schiacciato",
+    "qty": 2,
+    "unit": "spicchio"
+   },
+   {
+    "name": "peperoncino rosso fresco",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false,
+    "note": "lungo, affettato finemente",
+    "qty": 0.5,
+    "unit": "pz"
+   },
+   {
+    "name": "prezzemolo tritato",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false,
+    "qty": 4,
+    "unit": "cucchiaio",
+    "note": "1/4 di tazza, più altro per servire"
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": 2,
+    "unit": "cucchiaio",
+    "note": "più un filo per servire"
+   },
+   {
+    "name": "sale",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb"
+   }
+  ],
+  "servings": 1,
+  "steps": [
+   {
+    "text": "Porta a bollore abbondante acqua e salala.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "salt-water"
+   },
+   {
+    "text": "Intanto schiaccia l'aglio, affetta finemente il peperoncino, dimezza i pomodorini e trita il prezzemolo; asciuga bene i gamberi.",
+    "minutes": 4,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "Cuoci gli spaghetti al dente.",
+    "minutes": 10,
+    "timer_min": 10,
+    "technique": "boil"
+   },
+   {
+    "text": "Mentre la pasta cuoce metti l'olio e l'aglio in una padella grande e scalda a fuoco medio, lasciando insaporire l'olio.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Alza il fuoco al massimo, aggiungi gamberi, peperoncino e pomodorini e salta 2-3 minuti, finché i gamberi sono appena cotti; regola di sale.",
+    "minutes": 3,
+    "timer_min": 3,
+    "technique": "saute"
+   },
+   {
+    "text": "Con una pinza trasferisci gli spaghetti nella padella con un mestolino d'acqua di cottura e salta finché il sugo si attacca alla pasta.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "Unisci gran parte del prezzemolo, mescola e servi con il prezzemolo rimasto e un filo d'olio.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://andy-cooks.com/blogs/recipes/spaghetti-with-prawns-chilli-and-cherry-tomatoes"
+ }
+}

@@ -1,0 +1,262 @@
+{
+ "candidate_id": "M5-EXT-035",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://skinnyspatula.com/butter-chicken-pasta/",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 4 (300 g di pasta, 450 g di pollo, 400 ml di passata, 200 ml di panna: valori metrici della fonte)",
+  "tempi": "10/20/30 della fonte, realistici",
+  "passaggi": "ordine della fonte: pollo, aromi, spezie, pomodoro, burro di mandorle e panna",
+  "sicurezza": "pollo a 74 °C al cuore",
+  "allergeni": "glutine, latte, frutta a guscio"
+ },
+ "findings": [
+  "Dosi per 2 sostituite con quelle della fonte per 4 (grammi e ml dichiarati dalla fonte).",
+  "Paprika non presente nella fonte: tolta; mandorle macinate → burro di mandorle come nella fonte.",
+  "Aggiunte spezie e ingredienti mancanti della fonte: cumino, coriandolo, peperoncino in polvere e in fiocchi, concentrato, olio, coriandolo fresco.",
+  "Pollo rosolato prima degli aromi, come nella fonte (l'app lo cuoceva nella salsa)."
+ ],
+ "decision": "publish",
+ "patch": {
+  "complexity_rating": 2,
+  "complexity_why": "Rosolatura del pollo e sugo speziato in una sola padella.",
+  "substitutions": [
+   "Pasta corta qualsiasi; panna da cucina leggera al posto della half and half."
+  ],
+  "ingredients": [
+   {
+    "name": "penne",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 300,
+    "unit": "g",
+    "note": "o altra pasta corta"
+   },
+   {
+    "name": "petto di pollo",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 450,
+    "unit": "g",
+    "note": "a bocconcini"
+   },
+   {
+    "name": "passata di pomodoro",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 400,
+    "unit": "ml"
+   },
+   {
+    "name": "panna da cucina leggera",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 200,
+    "unit": "ml",
+    "note": "half and half / single cream"
+   },
+   {
+    "name": "cipolla",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 1,
+    "unit": "pz",
+    "note": "media"
+   },
+   {
+    "name": "aglio",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": 2,
+    "unit": "spicchio"
+   },
+   {
+    "name": "zenzero fresco tritato",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 1,
+    "unit": "cucchiaio"
+   },
+   {
+    "name": "garam masala",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 1,
+    "unit": "cucchiaino"
+   },
+   {
+    "name": "curcuma",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 0.5,
+    "unit": "cucchiaino"
+   },
+   {
+    "name": "burro",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": 20,
+    "unit": "g",
+    "note": "1 cucchiaio"
+   },
+   {
+    "name": "burro di mandorle",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 2,
+    "unit": "cucchiaio"
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "cumino in polvere",
+    "qty": 1,
+    "unit": "cucchiaino",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "coriandolo in polvere",
+    "qty": 1,
+    "unit": "cucchiaino",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "peperoncino in polvere",
+    "qty": 1,
+    "unit": "cucchiaino",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "peperoncino in fiocchi",
+    "qty": 0.25,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "concentrato di pomodoro",
+    "qty": 1,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "coriandolo fresco",
+    "qty": 1,
+    "unit": "manciata",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pepe nero",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Metti a bollire l'acqua salata; taglia il pollo a bocconcini su un tagliere dedicato e trita cipolla, aglio e zenzero.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "Cuoci le penne al dente; prima di scolarla tieni da parte un paio di mestoli d'acqua di cottura.",
+    "minutes": 11,
+    "timer_min": 11,
+    "technique": "boil"
+   },
+   {
+    "text": "Intanto scalda olio e burro in una padella larga a fuoco medio e rosola il pollo finché è dorato su tutti i lati.",
+    "minutes": 6,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Unisci cipolla, aglio e zenzero e cuoci 2-3 minuti finché si ammorbidiscono; aggiungi garam masala, cumino, coriandolo in polvere, peperoncino in polvere, curcuma e peperoncino in fiocchi e tosta 1 minuto mescolando.",
+    "minutes": 4,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Aggiungi concentrato e passata e mescola, allungando con poca acqua di cottura se il sugo è troppo denso. Incorpora il burro di mandorle e la panna, porta a bollore e fai sobbollire 4-5 minuti, finché il sugo si addensa e il pollo è cotto al cuore.",
+    "minutes": 5,
+    "timer_min": 5,
+    "technique": "simmer"
+   },
+   {
+    "text": "Salta le penne nel sugo, unisci il coriandolo fresco tritato, regola di sale e pepe e servi subito.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "prep_min": 10,
+  "cook_min": 20,
+  "total_min": 30,
+  "source_total_min": 30,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://skinnyspatula.com/butter-chicken-pasta/"
+ }
+}

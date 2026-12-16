@@ -1,0 +1,136 @@
+{
+ "candidate_id": "M5-EXT-016",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://www.petitchef.it/ricette/portata-principale/pasta-con-crema-di-fagiolini-fid-1371511",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "dalla fonte per 4: 320 g pasta, 200 g fagiolini, 150 g latte scremato, 15 g olio, 10 g parmigiano, 1 spicchio grande",
+  "tempi": "fonte 20+25 = 45: plausibili (fagiolini da lessare, poi crema e pasta)",
+  "passaggi": "metodo della fonte: fagiolini frullati interi, crema cotta 5 min con il latte",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine, latte"
+ },
+ "findings": [
+  "Dosi già della fonte (4 persone); latte scremato in grammi come nella fonte.",
+  "Fagiolini frullati tutti, aglio crudo nel frullato, latte in pentolino 5 minuti come nella fonte.",
+  "Aggiunto il sale della fonte.",
+  "Totale 27 → 45 min, come la fonte."
+ ],
+ "decision": "publish",
+ "patch": {
+  "ingredients": [
+   {
+    "name": "penne",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 320,
+    "unit": "g",
+    "note": "nella fonte pasta corta a scelta"
+   },
+   {
+    "name": "fagiolini",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "name": "latte scremato",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 150,
+    "unit": "g"
+   },
+   {
+    "name": "parmigiano",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 10,
+    "unit": "g",
+    "note": "grattugiato; altro a tavola a piacere"
+   },
+   {
+    "name": "aglio",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": 1,
+    "unit": "spicchio",
+    "note": "grande"
+   },
+   {
+    "name": "basilico",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": null,
+    "unit": "qb",
+    "note": "tritato"
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": 15,
+    "unit": "g"
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Lessa i fagiolini in abbondante acqua salata finché sono teneri.",
+    "minutes": 15,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "Frullali con il frullatore a immersione insieme all'olio, all'aglio, al parmigiano e al basilico fino a una crema densa.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "blend"
+   },
+   {
+    "text": "Versa la crema in un pentolino, unisci il latte e cuoci 5 minuti; regola di sale. Intanto cuoci le penne in abbondante acqua salata.",
+    "minutes": 11,
+    "timer_min": 11,
+    "technique": "simmer"
+   },
+   {
+    "text": "Scola la pasta al dente e condiscila con la crema ancora calda; servi subito, con altro parmigiano a parte se vuoi.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "prep_min": 20,
+  "cook_min": 25,
+  "total_min": 45,
+  "source_total_min": 45,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://www.petitchef.it/ricette/portata-principale/pasta-con-crema-di-fagiolini-fid-1371511"
+ }
+}

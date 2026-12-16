@@ -1,0 +1,144 @@
+{
+ "candidate_id": "M6-EXT-001",
+ "status": "corrected_pending_review",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://chefacademy.it/ricette/987-raviolone-al-tuorlo-fondente-con-ricotta-e-spinaci/",
+ "source_servings": 1,
+ "checks": {
+  "quantità": "trascritte dalla fonte; 2 cl di olio = 20 ml",
+  "porzioni": "non dichiarate: 1 raviolone = 1 porzione stimata",
+  "tempi": "fonte 20/20/20 non realistica (sfoglia, ripieno, formatura)",
+  "sicurezza": "tuorlo fondente: uova pastorizzate",
+  "allergeni": "glutine, uova, latte"
+ },
+ "findings": [
+  "Porzioni non dichiarate: la fonte forma un solo raviolone (1 tuorlo); 1 porzione stimata.",
+  "L'app usava 4 tuorli, 180 g di farina e 2 uova per 2: dosi non della fonte, sostituite.",
+  "Tuorlo e uovo dell'impasto con scala byPiece; sfoglia senza riposo nella fonte; cottura non più di 3 minuti con olio nell'acqua, poi burro e pepe, pomodoro a concassé."
+ ],
+ "decision": "reserve",
+ "reason": "La fonte (Chefacademy) non dichiara le porzioni: le dosi (100 g di farina, 1 uovo, 1 tuorlo) fanno un solo raviolone, 1 porzione stimata; le candidate nuove con stime restano in riserva.",
+ "patch": {
+  "ingredients": [
+   {
+    "name": "farina",
+    "qty": 100,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "component": "sfoglia",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "uovo",
+    "qty": 1,
+    "unit": "pz",
+    "group": "pasta",
+    "essential": true,
+    "component": "sfoglia",
+    "scale": "byPiece",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "tuorlo da uovo pastorizzato",
+    "qty": 1,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": true,
+    "component": "ripieno",
+    "scale": "byPiece",
+    "note": "intero, uno per raviolone",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "ricotta",
+    "qty": 50,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "component": "ripieno",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "spinaci",
+    "qty": 25,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "component": "ripieno",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "Grana Padano grattugiato",
+    "qty": 5,
+    "unit": "g",
+    "group": "condimento",
+    "component": "ripieno",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "burro",
+    "qty": 50,
+    "unit": "g",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "pomodoro rosso da insalata",
+    "qty": 50,
+    "unit": "g",
+    "group": "guarnizione",
+    "note": "a concassé",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio di semi",
+    "qty": 20,
+    "unit": "ml",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "nell'acqua di cottura",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pepe",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 1,
+  "prep_min": 45,
+  "cook_min": 10,
+  "total_min": 55,
+  "source_total_min": 20,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://chefacademy.it/ricette/987-raviolone-al-tuorlo-fondente-con-ricotta-e-spinaci/"
+ }
+}

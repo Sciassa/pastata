@@ -1,0 +1,140 @@
+{
+ "candidate_id": "B1-23",
+ "status": "corrected_pending_review",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://blog.giallozafferano.it/vaipinacucina/pasta-e-ceci-con-rosmarino",
+ "source_servings": 2,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 2 (250 g di ceci cotti, 100 g di pasta, 400 ml d'acqua, 50 ml d'olio, 3 g di sale)",
+  "tempi": "la fonte (5/35) lessa i ceci secchi ammollati; con ceci già cotti totale 29",
+  "passaggi": "ricostruiti dalla fonte, che ha passaggi vuoti: ceci col rosmarino, parte frullata, pasta nei ceci, olio caldo aromatizzato versato alla fine",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine"
+ },
+ "findings": [
+  "Fonte con passaggi incompleti: metodo ricostruito dal testo, da verificare.",
+  "Olio usato alla fine, caldo con aglio e rosmarino, non per il soffritto iniziale.",
+  "Pepe non presente nella fonte: tolto.",
+  "Tolte le dosi d'acqua nei passaggi (750/500 ml): 400 ml come nella fonte."
+ ],
+ "decision": "publish",
+ "patch": {
+  "description_it": "Ceci cotti con rosmarino, in parte frullati, e pasta corta cotta nella stessa pentola; alla fine un olio caldo profumato con aglio e rosmarino versato sopra.",
+  "mistakes": [
+   "Nell'olio finale bastano pochi secondi: rosmarino e aglio bruciati diventano amari",
+   "Lasciata riposare troppo, la pasta assorbe tutto il liquido"
+  ],
+  "equipment": [
+   "casseruola",
+   "padellino",
+   "frullatore a immersione"
+  ],
+  "ingredients": [
+   {
+    "name": "ditalini o pasta corta",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 100,
+    "unit": "g",
+    "note": "di semola"
+   },
+   {
+    "name": "ceci già cotti",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "note": "peso da cotti; la fonte li lessa da 100 g secchi",
+    "qty": 250,
+    "unit": "g"
+   },
+   {
+    "name": "rosmarino",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 1,
+    "unit": "rametto"
+   },
+   {
+    "name": "aglio",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": 1,
+    "unit": "spicchio"
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": 50,
+    "unit": "ml"
+   },
+   {
+    "name": "acqua",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": 400,
+    "unit": "ml"
+   },
+   {
+    "name": "sale",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": 3,
+    "unit": "g"
+   }
+  ],
+  "servings": 2,
+  "steps": [
+   {
+    "text": "Metti i ceci in una casseruola con l'acqua, il sale e qualche ago del rosmarino, porta a bollore e lascia insaporire una decina di minuti.",
+    "minutes": 12,
+    "timer_min": 10,
+    "technique": "simmer"
+   },
+   {
+    "text": "Togli una buona parte del liquido e tienilo al caldo; frulla circa un quinto dei ceci e rimettili nella pentola.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "blend"
+   },
+   {
+    "text": "Aggiungi la pasta e cuoci i ditalini nei ceci per il tempo della confezione, mescolando e unendo il liquido tenuto da parte poco alla volta quando si asciuga.",
+    "minutes": 11,
+    "timer_min": 11,
+    "technique": "simmer"
+   },
+   {
+    "text": "Poco prima di servire scalda l'olio in un padellino con l'aglio schiacciato e il rosmarino rimasto, per pochi secondi, finché l'aglio è dorato.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Versa l'olio caldo sulla pasta e ceci e servi.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "prep_min": 2,
+  "cook_min": 27,
+  "total_min": 29,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://blog.giallozafferano.it/vaipinacucina/pasta-e-ceci-con-rosmarino"
+ }
+}

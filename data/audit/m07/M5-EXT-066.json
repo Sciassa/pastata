@@ -1,0 +1,139 @@
+{
+ "candidate_id": "M5-EXT-066",
+ "status": "corrected_pending_review",
+ "reviewed_at": "2026-12-16",
+ "source_read": "page",
+ "source_url": "https://www.ricetteintv.com/e-sempre-mezzogiorno-fusilli-pomodorini-e-stracciatella-di-antonio-paolino/",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "trascritte dalla fonte",
+  "porzioni": "non dichiarate: 4 stimate",
+  "allergeni": "glutine, latte, frutta a guscio"
+ },
+ "findings": [
+  "Porzioni non dichiarate: 4 stimate da 320 g di fusilli.",
+  "Dosi per 2 dell'app sostituite con quelle della fonte (200 + 200 g di datterini, 50 g di mandorle intere, 200 g di stracciatella, 30 + 30 g di formaggi).",
+  "Nella fonte i pomodorini si sbollentano 2 minuti prima di andare in padella: passaggio mancante nell'app."
+ ],
+ "decision": "reserve",
+ "reason": "La trascrizione della ricetta TV non dichiara le porzioni: 4 stimate da 320 g di fusilli; le candidate nuove con stime restano in riserva.",
+ "patch": {
+  "ingredients": [
+   {
+    "name": "fusilli",
+    "qty": 320,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "cipollotto",
+    "qty": 1,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "datterini rossi",
+    "qty": 200,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "datterini gialli",
+    "qty": 200,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "mandorle pelate",
+    "qty": 50,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "stracciatella",
+    "qty": 200,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "pecorino grattugiato",
+    "qty": 30,
+    "unit": "g",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "parmigiano grattugiato",
+    "qty": 30,
+    "unit": "g",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "basilico",
+    "qty": null,
+    "unit": "qb",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio extravergine d'oliva",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pepe",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 4,
+  "prep_min": 10,
+  "cook_min": 18,
+  "total_min": 28,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://www.ricetteintv.com/e-sempre-mezzogiorno-fusilli-pomodorini-e-stracciatella-di-antonio-paolino/"
+ }
+}

@@ -1,0 +1,142 @@
+{
+ "candidate_id": "M5-EXT-036",
+ "status": "corrected_pending_review",
+ "reviewed_at": "2026-12-16",
+ "source_read": "page",
+ "source_url": "https://perudelights.com/meatlessmondays-pasta-with-huancaina-sauce/",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "fonte per 4: 1 lb = 453,6 g di pasta; cup di liquidi a 240 ml; queso fresco 1 cup → 150 g stimati",
+  "tempi": "fonte 30/20/50",
+  "allergeni": "glutine, latte"
+ },
+ "findings": [
+  "Fonte letta (Peru Delights, 4 persone): salsa con ají amarillo, latte evaporato, queso fresco, cracker e latte.",
+  "L'app usava peperone giallo e peperoncino al posto dell'ají amarillo, primo sale e dosi per 2 non della fonte.",
+  "Queso fresco a cup: grammi stimati.",
+  "Nel procedimento il latte evaporato va nel frullatore e il latte intero si aggiunge scaldando la salsa: passaggi app da riscrivere."
+ ],
+ "decision": "reserve",
+ "reason": "L'app sostituisce l'ají amarillo con peperone giallo (identità del piatto cambiata) e la fonte misura a cup il formaggio fresco: servono stime in grammi; resta in riserva.",
+ "patch": {
+  "ingredients": [
+   {
+    "name": "penne",
+    "qty": 453.6,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "ají amarillo fresco",
+    "qty": 6,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": true,
+    "note": "oppure 120 ml di pasta di ají amarillo",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio di semi",
+    "qty": 80,
+    "unit": "ml",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "cipolla rossa",
+    "qty": 0.5,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "aglio",
+    "qty": 2,
+    "unit": "spicchio",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "latte evaporato",
+    "qty": 120,
+    "unit": "ml",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "queso fresco (formaggio fresco)",
+    "qty": 150,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "note": "1 cup a cubetti, equivalenza stimata",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "cracker salati",
+    "qty": 4,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "latte",
+    "qty": 360,
+    "unit": "ml",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "parmigiano grattugiato",
+    "qty": null,
+    "unit": "qb",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "prezzemolo",
+    "qty": null,
+    "unit": "qb",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 4,
+  "prep_min": 30,
+  "cook_min": 20,
+  "total_min": 50,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://perudelights.com/meatlessmondays-pasta-with-huancaina-sauce/"
+ }
+}

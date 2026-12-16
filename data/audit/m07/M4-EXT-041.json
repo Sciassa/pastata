@@ -1,0 +1,18 @@
+{
+ "candidate_id": "M4-EXT-041",
+ "status": "needs_review",
+ "reviewed_at": "2026-12-16",
+ "source_read": "none",
+ "source_url": "https://www.barilla.com/it-it/ricette/tutte/trofie-con-pesto-alla-genovese-con-patate-e-fagiolini",
+ "source_servings": null,
+ "checks": {
+  "quantità": "non verificabili",
+  "tempi": "non verificabili"
+ },
+ "findings": [
+  "Fonte non letta (403) e nessuna fonte alternativa indicata."
+ ],
+ "decision": "reserve",
+ "reason": "fonte (barilla.com) non leggibile: accesso negato (403); dosi e metodo non verificabili",
+ "patch": {}
+}

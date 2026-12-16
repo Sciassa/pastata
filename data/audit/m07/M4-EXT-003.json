@@ -1,0 +1,127 @@
+{
+ "candidate_id": "M4-EXT-003",
+ "status": "verified",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://blog.giallozafferano.it/crisemaxincucina/pasta-con-crema-di-carote-e-robiola/",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "dalla fonte per 4: 320 g pasta, 300 g carote, 200 g robiola, 1 scalogno, 2 cucchiai d'olio",
+  "tempi": "la fonte dichiara 40+30 min, eccessivi: realistici 10 di preparazione + carote 15-18 con la pasta in parallelo; totale 35",
+  "passaggi": "metodo della fonte: carote stufate, frullate con la robiola, crema insaporita in padella",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine, latte"
+ },
+ "findings": [
+  "Dosi per 2 precedenti (190/200/80/30 g) sostituite con quelle della fonte per 4; scalogno 1 pezzo.",
+  "Tempi della fonte (70 min) irrealistici; app 26 min troppo corta per la stufatura delle carote: totale 35.",
+  "Aggiunte le rondelle tenute da parte per decorare e la crema riportata in padella come nella fonte."
+ ],
+ "decision": "publish",
+ "patch": {
+  "ingredients": [
+   {
+    "name": "mezze maniche",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 320,
+    "unit": "g"
+   },
+   {
+    "name": "carote",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 300,
+    "unit": "g"
+   },
+   {
+    "name": "robiola",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 200,
+    "unit": "g"
+   },
+   {
+    "name": "scalogno",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false,
+    "qty": 1,
+    "unit": "pz"
+   },
+   {
+    "name": "olio extravergine d’oliva",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": 2,
+    "unit": "cucchiaio"
+   },
+   {
+    "name": "sale",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb"
+   },
+   {
+    "name": "pepe",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": true,
+    "qty": null,
+    "unit": "qb"
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Metti a bollire l'acqua per la pasta; pela le carote e tagliale a rondelle sottili, affetta sottilmente lo scalogno.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "boil"
+   },
+   {
+    "text": "In una padella fai cuocere lo scalogno con l'olio per qualche minuto, poi aggiungi le carote e sala.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Cuoci le carote finché sono tenere, aggiungendo poca acqua tiepida se si asciugano; tieni da parte qualche rondella per decorare. Intanto sala l'acqua e cuoci le mezze maniche al dente.",
+    "minutes": 15,
+    "timer_min": 15,
+    "technique": "simmer"
+   },
+   {
+    "text": "Frulla le carote con la robiola fino a una crema liscia e regola di sale e pepe.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "blend"
+   },
+   {
+    "text": "Riporta la crema nella padella a fiamma bassa, scola la pasta tenendo da parte un po' d'acqua di cottura e saltala nella crema, allungando con l'acqua se resta asciutta. Decora con le rondelle di carota tenute da parte.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "toss"
+   }
+  ],
+  "prep_min": 10,
+  "cook_min": 25,
+  "total_min": 35,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://blog.giallozafferano.it/crisemaxincucina/pasta-con-crema-di-carote-e-robiola/"
+ }
+}

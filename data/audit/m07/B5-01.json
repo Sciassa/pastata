@@ -1,0 +1,169 @@
+{
+ "candidate_id": "B5-01",
+ "status": "corrected_pending_review",
+ "reviewed_at": "2026-12-16",
+ "source_read": "jsonld",
+ "source_url": "https://culturecheesemag.com/recipes/alplermagronen",
+ "source_servings": 8,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 8 (1 lb = 453,6 g di pasta, 2 lb = 907,2 g di patate, 2 cups di panna = 480 ml); formaggio 4 cups grattugiato ≈ 430 g stimato",
+  "porzioni": "8 dichiarate dalla fonte",
+  "tempi": "fonte senza tempi; cipolle 5 + 40 minuti, patate e pasta 13 in parallelo, salsa 3: 60",
+  "passaggi": "metodo della fonte: cipolle caramellate 45 minuti, patate 3 minuti prima della pasta, panna e formaggio nella pentola",
+  "sicurezza": "nessun rischio particolare",
+  "allergeni": "glutine, latte"
+ },
+ "findings": [
+  "Dosi scalate a 2 sostituite con quelle della fonte per 8 (burro 2 cucchiai, non 80 g; cipolle 2, non 4).",
+  "Formaggio: 4 cups grattugiato ≈ 430 g (equivalenza USDA per formaggio svizzero grattugiato, 1 cup ≈ 108 g): stima da rivedere.",
+  "Cipolle caramellate 40 minuti a fuoco basso come nella fonte (prima 20): tempo 35 → 60 min.",
+  "Patate 3 minuti prima della pasta come nella fonte."
+ ],
+ "decision": "publish",
+ "patch": {
+  "complexity_rating": 2,
+  "complexity_why": "Cipolle caramellate a lungo, pasta e patate nella stessa pentola, salsa di panna e formaggio senza difficoltà.",
+  "ingredients": [
+   {
+    "name": "mezzi rigatoni (o mezze maniche)",
+    "qty": 453.6,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "patate a pasta gialla",
+    "qty": 907.2,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "note": "pelate, a cubetti di 1,3 cm",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "formaggio d'alpeggio grattugiato (Appenzeller, Gruyère o Fontina)",
+    "qty": 430,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "panna fresca",
+    "qty": 480,
+    "unit": "ml",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "cipolle dorate",
+    "qty": 2,
+    "unit": "pz",
+    "group": "condimento",
+    "pantry": true,
+    "note": "affettate sottili",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "burro",
+    "qty": 2,
+    "unit": "cucchiaio",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "sale",
+    "qty": 0.5,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "pantry": true,
+    "note": "più quello per l'acqua",
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "noce moscata grattugiata",
+    "qty": 0.25,
+    "unit": "cucchiaino",
+    "group": "dispensa",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "erba cipollina tritata",
+    "qty": null,
+    "unit": "qb",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "composta di mele",
+    "qty": null,
+    "unit": "qb",
+    "group": "guarnizione",
+    "note": "servita a parte, come in Svizzera",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   }
+  ],
+  "servings": 8,
+  "steps": [
+   {
+    "text": "In una casseruola larga scalda il burro con le cipolle a fuoco medio e cuocile 5 minuti, finché iniziano ad ammorbidirsi.",
+    "minutes": 5,
+    "timer_min": null,
+    "technique": "saute"
+   },
+   {
+    "text": "Abbassa al minimo e lasciale caramellare circa 40 minuti, mescolando spesso perché non brucino; tienile da parte. Intanto pela le patate e tagliale a cubetti regolari.",
+    "minutes": 40,
+    "timer_min": 40,
+    "technique": "saute"
+   },
+   {
+    "text": "Porta a bollore abbondante acqua salata in una pentola grande e lessa le patate 3 minuti.",
+    "minutes": 13,
+    "timer_min": 3,
+    "technique": "boil"
+   },
+   {
+    "text": "Aggiungi i mezzi rigatoni e cuoci insieme circa 10 minuti, finché la pasta è al dente e le patate tenere. Scola e rimetti subito pasta e patate nella pentola, sul fornello.",
+    "minutes": 10,
+    "timer_min": 10,
+    "technique": "boil"
+   },
+   {
+    "text": "Versa la panna, poi aggiungi il formaggio, il sale e la noce moscata e mescola finché il formaggio è fuso e si forma una salsa densa.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "mix"
+   },
+   {
+    "text": "Servi con le cipolle caramellate e l'erba cipollina sopra e la composta di mele a parte.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "prep_min": 15,
+  "cook_min": 50,
+  "total_min": 60,
+  "active_min": 30,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://culturecheesemag.com/recipes/alplermagronen"
+ }
+}

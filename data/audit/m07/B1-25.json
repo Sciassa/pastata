@@ -1,0 +1,159 @@
+{
+ "candidate_id": "B1-25",
+ "status": "corrected_pending_review",
+ "reviewed_at": "2026-12-16",
+ "source_read": "page",
+ "source_url": "https://hovogliadidolce.it/pasta-alla-caprese",
+ "source_servings": 4,
+ "checks": {
+  "quantità": "trascritte dalla fonte per 4 (350 g di casarecce, circa 4 pomodori, 200 g di fiordilatte); il resto q.b.",
+  "tempi": "acqua 10 + pasta 11 + 3 minuti in padella: totale 25",
+  "passaggi": "metodo della fonte, con il passaggio in padella di 3 minuti che mancava",
+  "sicurezza": "se servita fredda, in frigorifero e consumata entro un giorno",
+  "allergeni": "glutine, latte"
+ },
+ "findings": [
+  "Dosi per 2 precedenti (pomodori 300 g, fiordilatte 125 g, parmigiano 20 g) sostituite con quelle della fonte per 4; parmigiano, basilico e olio q.b.",
+  "Il sedano compare tra gli ingredienti della fonte ma non nel procedimento (che usa prezzemolo): non inserito, da verificare.",
+  "Aggiunto il passaggio in padella di 3 minuti previsto dalla fonte.",
+  "Olio della fonte: olio di oliva."
+ ],
+ "decision": "publish",
+ "patch": {
+  "description_it": "Pomodori a cubetti conditi con olio, sale, pepe e prezzemolo e lasciati in frigo, poi saltati pochi minuti con la pasta, il fiordilatte e il parmigiano; basilico alla fine. Buona calda o fredda.",
+  "equipment": [
+   "pentola",
+   "ciotola capiente",
+   "padella"
+  ],
+  "ingredients": [
+   {
+    "name": "casarecce",
+    "qty": 350,
+    "unit": "g",
+    "group": "pasta",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "pomodori da insalata",
+    "qty": 4,
+    "unit": "pz",
+    "group": "condimento",
+    "essential": true,
+    "note": "circa",
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "fiordilatte",
+    "qty": 200,
+    "unit": "g",
+    "group": "condimento",
+    "essential": true,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "basilico",
+    "qty": null,
+    "unit": "qb",
+    "group": "guarnizione",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "prezzemolo",
+    "qty": null,
+    "unit": "qb",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "Parmigiano Reggiano grattugiato",
+    "qty": null,
+    "unit": "qb",
+    "group": "condimento",
+    "essential": false,
+    "optional": false,
+    "pantry": false
+   },
+   {
+    "name": "olio d'oliva",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "sale",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   },
+   {
+    "name": "pepe nero",
+    "qty": null,
+    "unit": "qb",
+    "group": "dispensa",
+    "pantry": true,
+    "essential": false,
+    "optional": false
+   }
+  ],
+  "servings": 4,
+  "steps": [
+   {
+    "text": "Porta a bollore abbondante acqua in una pentola capiente e salala.",
+    "minutes": 10,
+    "timer_min": null,
+    "technique": "salt-water"
+   },
+   {
+    "text": "Lava i pomodori, tagliali a cubetti e condiscili in una ciotola con olio, sale, pepe e un po' di prezzemolo tritato; mettili in frigorifero per almeno 10 minuti.",
+    "minutes": 10,
+    "timer_min": 10,
+    "technique": "marinate"
+   },
+   {
+    "text": "Taglia il fiordilatte a tocchetti.",
+    "minutes": 2,
+    "timer_min": null,
+    "technique": "chop"
+   },
+   {
+    "text": "Cuoci le casarecce al dente.",
+    "minutes": 11,
+    "timer_min": 11,
+    "technique": "boil"
+   },
+   {
+    "text": "Scola la pasta e saltala in padella per 3 minuti con i pomodori, il fiordilatte e il parmigiano.",
+    "minutes": 3,
+    "timer_min": null,
+    "technique": "toss"
+   },
+   {
+    "text": "Aggiungi il basilico e servi; puoi anche conservarla in frigorifero e mangiarla fredda.",
+    "minutes": 1,
+    "timer_min": null,
+    "technique": "plate"
+   }
+  ],
+  "prep_min": 8,
+  "cook_min": 15,
+  "total_min": 25,
+  "source_verification": "fetched",
+  "source_verified_at": "2026-12-16",
+  "source_url": "https://hovogliadidolce.it/pasta-alla-caprese"
+ }
+}
