@@ -171,7 +171,7 @@ export default defineConfig(({ mode, command }) => {
           ],
         },
         workbox: {
-          globPatterns: ['**/*.{js,css,html,svg,png,woff2,webmanifest}'],
+          globPatterns: ['**/*.{js,css,html,svg,png,woff2,webmanifest,json}'],
           globIgnores: ['**/print/**', '**/icons/source/**'],
           maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
           cacheId: isDemo ? 'pastata-demo' : 'pastata',

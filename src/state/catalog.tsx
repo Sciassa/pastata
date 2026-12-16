@@ -1,10 +1,20 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from 'react';
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  useSyncExternalStore,
+  type ReactNode,
+} from 'react';
 import type { Recipe } from '@/domain/schema';
 import { getBackend } from '@/lib/backend';
 import { applyCategoryLabels } from '@/domain/settings';
 import type { SettingKey } from '@/lib/backend/types';
 import type { RecipeRow } from '@/domain/reconcile';
 import { aliasEntries } from '@/domain/aliases';
+import catalogUrl from '@data/recipes.json?url';
 
 export type SyncState = 'static' | 'syncing' | 'synced' | 'unavailable';
 
@@ -25,7 +35,7 @@ const Ctx = createContext<CatalogValue | null>(null);
 const EMPTY: Recipe[] = [];
 
 /*
- * Catalogo statico (M04): un chunk a parte importato in modo dinamico. La home disegna wordmark e scena senza aspettare di eseguire ~0,5 MB di dati. Le altre pagine aspettano il
+ * Catalogo statico (M04, M07): un file JSON a parte, scaricato con fetch. La home disegna wordmark e scena senza aspettare di eseguire ~0,5 MB di dati. Le altre pagine aspettano il
  * catalogo nel caricamento della route (vedi router), quindi si montano già con le ricette. Il service worker
  * precarica il chunk: consultabile anche offline.
  */
@@ -37,19 +47,26 @@ const listeners = new Set<() => void>();
 
 export function loadStaticCatalog(): Promise<Recipe[]> {
   if (cached) return Promise.resolve(cached);
-  pending ??= import('@data/recipes.json').then(
-    (m) => {
-      const all = (m.default as unknown as { recipes: Recipe[] }).recipes;
-      cached = all.filter((r) => r.status !== 'archived');
-      cachedArchived = all.filter((r) => r.status === 'archived');
-      listeners.forEach((l) => l());
-      return cached;
-    },
-    (e: unknown) => {
-      pending = null; // si potrà riprovare
-      throw e;
-    },
-  );
+  // File .json vero (non un modulo JS): il parser JSON nativo costa una frazione della compilazione di un
+  // oggetto letterale da 1 MB, e il thread principale resta libero. Il service worker lo precarica.
+  pending ??= fetch(catalogUrl)
+    .then((res) => {
+      if (!res.ok) throw new Error(`catalogo: HTTP ${res.status}`);
+      return res.json() as Promise<{ recipes: Recipe[] }>;
+    })
+    .then(
+      (m) => {
+        const all = m.recipes;
+        cached = all.filter((r) => r.status !== 'archived');
+        cachedArchived = all.filter((r) => r.status === 'archived');
+        listeners.forEach((l) => l());
+        return cached;
+      },
+      (e: unknown) => {
+        pending = null; // si potrà riprovare
+        throw e;
+      },
+    );
   return pending;
 }
 // Sulla home il download parte dopo il caricamento della pagina, per non contendere banda a scena e font;
@@ -87,7 +104,10 @@ function writeCachedRows(rows: RecipeRow[]) {
   } catch {
     // Spazio esaurito: si tengono almeno i soli stati (senza dati) per non far riapparire ciò che è stato tolto.
     try {
-      localStorage.setItem(ROWS_KEY, JSON.stringify(rows.filter((r) => r.status !== 'active').map((r) => ({ ...r, data: null }))));
+      localStorage.setItem(
+        ROWS_KEY,
+        JSON.stringify(rows.filter((r) => r.status !== 'active').map((r) => ({ ...r, data: null }))),
+      );
     } catch {
       /* ignora */
     }
