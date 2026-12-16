@@ -42,7 +42,16 @@ export function scaleIngredient(ing: Ingredient, factor: number): Ingredient {
     const q = Math.max(1, Math.round(ing.qty * factor));
     return { ...ing, qty: q, ...(ing.qtyMax ? { qtyMax: Math.max(q, Math.round(ing.qtyMax * factor)) } : {}) };
   }
+  if (isCountedEgg(ing)) {
+    // "2 ¾ tuorli" o "¼ di uovo" non si misurano: si arrotonda al mezzo uovo, almeno mezzo.
+    const half = (x: number) => Math.max(0.5, Math.round(x * 2) / 2);
+    return { ...ing, qty: half(ing.qty * factor), ...(ing.qtyMax ? { qtyMax: half(ing.qtyMax * factor) } : {}) };
+  }
   return { ...ing, qty: ing.qty * factor, ...(ing.qtyMax ? { qtyMax: ing.qtyMax * factor } : {}) };
+}
+
+function isCountedEgg(ing: Ingredient): boolean {
+  return ing.unit === 'pz' && /\b(uov[ao]|tuorl[io]|album[ei])/i.test(ing.name);
 }
 
 export function scaleIngredients(list: Ingredient[], baseServings: number, servings: number): Ingredient[] {

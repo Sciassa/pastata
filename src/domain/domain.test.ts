@@ -60,6 +60,14 @@ describe('porzioni (M07: lineare dalla base, arrotondato solo a video)', () => {
     expect(s[1]!.qty).toBe(300); // impasto: proporzionale, idratazione invariata
     expect(scalingNotes(list, 4, 8).join(' ')).toMatch(/lotti/);
   });
+  it('uova contate a pezzi: al mezzo uovo, almeno mezzo (mai "¼ uova" o "2 ¾ tuorli")', () => {
+    const list = [ing('uova', 1, 'pz'), ing('tuorli', 11, 'pz'), ing('cipolla', 1, 'pz'), ing('uova', 100, 'g')];
+    const s = scaleIngredients(list, 8, 2);
+    expect(s[0]!.qty).toBe(0.5); // 0,25 → almeno mezzo
+    expect(s[1]!.qty).toBe(3); // 2,75 → 3
+    expect(s[2]!.qty).toBe(0.25); // la cipolla si può dividere
+    expect(s[3]!.qty).toBe(25); // a peso resta proporzionale
+  });
   it('farine e pesi piccoli con precisione al decimo', () => {
     expect(formatQuantity(7.25, 'g')).toBe('7,3 g');
     expect(formatQuantity(1200, 'g')).toBe('1,2 kg');

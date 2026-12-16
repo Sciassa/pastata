@@ -158,7 +158,7 @@ export function QueueTab() {
                     ))}
                   </ul>
                 ) : null}
-                {it.audit?.reason && <p className="t-small t-faint">Perché è in riserva: {it.audit.reason}</p>}
+                {it.audit?.reason && <p className="t-small t-faint">Perché non è ancora in catalogo: {it.audit.reason.replace(/^riserva:\s*/i, '')}</p>}
                 <div className="queue-card__actions">
                   {current && <span className="t-small">{current === 'approve' ? 'Approvata, in attesa di pubblicazione.' : 'Rifiutata.'}</span>}
                   {stale && <span className="t-small basis-warn">I dati sono cambiati dopo la tua decisione: va ripresa.</span>}

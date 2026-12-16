@@ -1,0 +1,21 @@
+{
+  "overflow": [],
+  "consoleErrors": [],
+  "slider": [
+    {
+      "people": "2 persone",
+      "pasta": "160 g mezze maniche rigate"
+    },
+    {
+      "people": "1 persona",
+      "pasta": "80 g mezze maniche rigate"
+    },
+    {
+      "people": "4 persone",
+      "pasta": "320 g mezze maniche rigate"
+    }
+  ],
+  "admin": {
+    "candidates": 15
+  }
+}
