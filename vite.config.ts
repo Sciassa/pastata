@@ -40,6 +40,12 @@ function staticShell(base: string): Plugin {
   const shell = `<div id="root"><div class="shell"><header class="topbar"><div class="topbar__inner"><a class="topbar__brand" href="${base}" aria-label="PASTATA?! — home"><span class="topbar__mascot" aria-hidden="true"></span>${svg}</a></div></header>${hero}</div></div>`;
   return {
     name: 'pastata-static-shell',
+    // Il catalogo in data/ è indentato per i diff; quello servito è compatto (meno byte da scaricare e leggere).
+    generateBundle(_, bundle) {
+      for (const f of Object.values(bundle))
+        if (f.type === 'asset' && /^assets\/recipes-[\w-]+\.json$/.test(f.fileName))
+          f.source = JSON.stringify(JSON.parse(String(typeof f.source === 'string' ? f.source : new TextDecoder().decode(f.source))));
+    },
     transformIndexHtml: {
       order: 'post',
       handler(html, ctx) {
@@ -58,6 +64,10 @@ function staticShell(base: string): Plugin {
             '<span class="shell-home__scene"></span>',
             `<img class="mascot hero__mascots" src="${base}${scene}" width="2370" height="548" alt="" decoding="sync" fetchpriority="high" />`,
           );
+        // M08: indirizzo del catalogo per theme-init.js, che lo precarica subito sulle pagine diverse dalla home
+        // (catalogo, scheda, guida): il download parte con l'HTML invece che dopo l'avvio di React.
+        const catalog = assets.find((f) => /^assets\/recipes-[\w-]+\.json$/.test(f));
+        if (catalog) out = out.replace('<head>', `<head>\n    <meta name="pastata-catalog" content="${base}${catalog}" />`);
         const head = assets.find((f) => /^assets\/02-seppia-[\w-]+\.svg$/.test(f));
         if (head) out = out.replace('<span class="topbar__mascot" aria-hidden="true"></span>', `<img class="mascot topbar__mascot" src="${base}${head}" width="44" height="41" alt="" />`);
         return out;

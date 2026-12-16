@@ -1,5 +1,5 @@
 {
- "version": 728318844,
+ "version": 26518714,
  "generatedAt": "2026-12-16",
  "recipes": [
   {
@@ -2089,7 +2089,7 @@
     "sourceTotal": 40
    },
    "ratings": {
-    "cost": 2,
+    "cost": 1,
     "speed": 2,
     "complexity": 2
    },
@@ -2312,7 +2312,7 @@
     "total": 20
    },
    "ratings": {
-    "cost": 2,
+    "cost": 1,
     "speed": 5,
     "complexity": 2
    },
@@ -2972,7 +2972,7 @@
     "sourceTotal": 25
    },
    "ratings": {
-    "cost": 2,
+    "cost": 1,
     "speed": 4,
     "complexity": 3
    },
@@ -6244,7 +6244,7 @@
     "total": 25
    },
    "ratings": {
-    "cost": 3,
+    "cost": 2,
     "speed": 4,
     "complexity": 2
    },
@@ -7209,7 +7209,7 @@
     "total": 20
    },
    "ratings": {
-    "cost": 3,
+    "cost": 2,
     "speed": 5,
     "complexity": 2
    },
@@ -8555,7 +8555,7 @@
     "sourceTotal": 60
    },
    "ratings": {
-    "cost": 2,
+    "cost": 1,
     "speed": 1,
     "complexity": 2
    },
@@ -8832,7 +8832,7 @@
     "total": 25
    },
    "ratings": {
-    "cost": 2,
+    "cost": 1,
     "speed": 4,
     "complexity": 2
    },
@@ -10972,7 +10972,7 @@
     "total": 22
    },
    "ratings": {
-    "cost": 5,
+    "cost": 4,
     "speed": 4,
     "complexity": 2
    },
@@ -11331,7 +11331,7 @@
     "active": 40
    },
    "ratings": {
-    "cost": 2,
+    "cost": 1,
     "speed": 1,
     "complexity": 4
    },
@@ -13993,7 +13993,7 @@
     "sourceTotal": 30
    },
    "ratings": {
-    "cost": 2,
+    "cost": 1,
     "speed": 3,
     "complexity": 2
    },
@@ -14621,7 +14621,7 @@
     "sourceTotal": 45
    },
    "ratings": {
-    "cost": 2,
+    "cost": 1,
     "speed": 3,
     "complexity": 3
    },
@@ -17484,7 +17484,7 @@
     "sourceTotal": 70
    },
    "ratings": {
-    "cost": 3,
+    "cost": 2,
     "speed": 3,
     "complexity": 2
    },
@@ -17956,7 +17956,7 @@
     "sourceTotal": 45
    },
    "ratings": {
-    "cost": 2,
+    "cost": 1,
     "speed": 4,
     "complexity": 2
    },
@@ -19483,7 +19483,7 @@
     "sourceTotal": 70
    },
    "ratings": {
-    "cost": 3,
+    "cost": 2,
     "speed": 1,
     "complexity": 2
    },
@@ -20371,7 +20371,7 @@
     "active": 30
    },
    "ratings": {
-    "cost": 2,
+    "cost": 1,
     "speed": 1,
     "complexity": 2
    },
@@ -20566,7 +20566,7 @@
     "total": 22
    },
    "ratings": {
-    "cost": 3,
+    "cost": 2,
     "speed": 4,
     "complexity": 2
    },
@@ -21569,7 +21569,7 @@
     "total": 22
    },
    "ratings": {
-    "cost": 3,
+    "cost": 2,
     "speed": 4,
     "complexity": 2
    },
@@ -22316,7 +22316,7 @@
     "total": 20
    },
    "ratings": {
-    "cost": 2,
+    "cost": 1,
     "speed": 5,
     "complexity": 2
    },
@@ -24392,7 +24392,7 @@
     "active": 20
    },
    "ratings": {
-    "cost": 2,
+    "cost": 1,
     "speed": 1,
     "complexity": 3
    },
@@ -24626,7 +24626,7 @@
     "total": 18
    },
    "ratings": {
-    "cost": 3,
+    "cost": 2,
     "speed": 5,
     "complexity": 2
    },
@@ -27657,7 +27657,7 @@
     "total": 25
    },
    "ratings": {
-    "cost": 4,
+    "cost": 3,
     "speed": 4,
     "complexity": 1
    },
@@ -31591,7 +31591,7 @@
     "sourceTotal": 30
    },
    "ratings": {
-    "cost": 2,
+    "cost": 1,
     "speed": 3,
     "complexity": 2
    },
@@ -31797,7 +31797,7 @@
     "total": 38
    },
    "ratings": {
-    "cost": 2,
+    "cost": 1,
     "speed": 2,
     "complexity": 2
    },
@@ -32684,7 +32684,7 @@
     "total": 25
    },
    "ratings": {
-    "cost": 2,
+    "cost": 1,
     "speed": 4,
     "complexity": 2
    },
@@ -33110,7 +33110,7 @@
     "total": 30
    },
    "ratings": {
-    "cost": 3,
+    "cost": 2,
     "speed": 3,
     "complexity": 2
    },
@@ -40517,7 +40517,7 @@
     "active": 130
    },
    "ratings": {
-    "cost": 3,
+    "cost": 2,
     "speed": 1,
     "complexity": 5
    },
@@ -41822,7 +41822,7 @@
     "active": 110
    },
    "ratings": {
-    "cost": 5,
+    "cost": 4,
     "speed": 1,
     "complexity": 4
    },
@@ -45283,7 +45283,7 @@
     "active": 30
    },
    "ratings": {
-    "cost": 2,
+    "cost": 1,
     "speed": 1,
     "complexity": 2
    },
@@ -47643,7 +47643,7 @@
     "sourceTotal": 45
    },
    "ratings": {
-    "cost": 2,
+    "cost": 1,
     "speed": 1,
     "complexity": 2
    },
@@ -52811,7 +52811,7 @@
     "active": 40
    },
    "ratings": {
-    "cost": 3,
+    "cost": 2,
     "speed": 1,
     "complexity": 3
    },
@@ -53655,7 +53655,7 @@
     "sourceTotal": 33
    },
    "ratings": {
-    "cost": 2,
+    "cost": 1,
     "speed": 2,
     "complexity": 2
    },
@@ -57507,7 +57507,7 @@
     "active": 110
    },
    "ratings": {
-    "cost": 2,
+    "cost": 1,
     "speed": 1,
     "complexity": 4
    },
