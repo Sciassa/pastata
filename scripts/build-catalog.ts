@@ -466,6 +466,22 @@ function loadAudits(): Map<string, Audit & { hash: string }> {
   return out;
 }
 
+/** Nota di adattamento visibile nella scheda, ricavata dall'audit (mai dai testi della fonte). */
+function auditEditorial(a: Audit): { adapted: string; estimated: boolean } {
+  const where = a.source_read === 'alt' ? 'su una fonte alternativa' : 'sulla fonte';
+  const per = a.source_servings ? ` (dosi originali per ${a.source_servings})` : '';
+  const base = `Dosi e procedimento letti ${where} il ${a.reviewed_at.split('-').reverse().join('.')}${per}; passaggi riscritti con parole nostre.`;
+  if (a.status === 'verified') return { adapted: base, estimated: false };
+  const estimates = a.findings.filter((f) => /stim|conver|non dichiar|assente|manca|non indica/i.test(f)).slice(0, 2);
+  const tail = estimates.length ? ` Stime dichiarate: ${estimates.join(' ')}` : ' Alcuni valori sono stime editoriali.';
+  return { adapted: (base + tail).slice(0, 1100), estimated: true };
+}
+
+function auditEvidence(a: Audit): string {
+  const how = { jsonld: 'pagina letta, con dati strutturati della ricetta', page: 'pagina letta (testo)', alt: 'fonte alternativa letta', none: 'non letta' }[a.source_read];
+  return `Audit M07 del ${a.reviewed_at}: ${how}${a.source_servings ? `, ${a.source_servings} porzioni dichiarate o stimate` : ''}.`;
+}
+
 /** Audit superato: le nuove entrano solo se verificate; le storiche anche se corrette e in attesa dell'ultima occhiata. */
 const PUBLISHABLE_NEW = new Set(['verified']);
 const PUBLISHABLE_BASELINE = new Set(['verified', 'corrected_pending_review']);
@@ -581,7 +597,14 @@ function build(): void {
       const rec = mapRaw(raw, issues, (curation.titleOnly ?? []).includes(raw.candidate_id) && !(audit && audit.source_read !== 'none'));
       if (audit) {
         rec.audit = { status: audit.status, reviewedAt: audit.reviewed_at, sourceServings: audit.source_servings, hash: audit.hash };
-        if (audit.source_read === 'jsonld' || audit.source_read === 'page' || audit.source_read === 'alt') rec.source.contentBasis = 'page';
+        if (audit.source_read !== 'none') {
+          rec.source.contentBasis = 'page';
+          // La nota di adattamento precedente parlava di dosi stimate dai risultati di ricerca: dopo la lettura della
+          // fonte non è più vera. La sostituisce la sintesi dell'audit, con le stime che restano dichiarate.
+          rec.editorial = { ...rec.editorial, ...auditEditorial(audit) };
+          if (!(audit.patch as ReviewPatch).source_evidence) rec.source.evidence = auditEvidence(audit);
+          delete rec.source.missingInfo;
+        }
       }
       const id = (ids[raw.candidate_id] ??= `${slugify(rec.title, 48)}-${shortHash(rec.source.url, 4)}`);
       if (audit && !staged) {

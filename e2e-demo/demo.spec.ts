@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
-const CATALOG_SIZE = (JSON.parse(readFileSync(new URL('../data/recipes.json', import.meta.url), 'utf8')) as { recipes: unknown[] }).recipes.length;
+// Solo le attive: le archiviate restano nel file per diario e preferiti ma non compaiono nel catalogo.
+const CATALOG_SIZE = (JSON.parse(readFileSync(new URL('../data/recipes.json', import.meta.url), 'utf8')) as { recipes: Array<{ status: string }> }).recipes.filter((r) => r.status === 'active').length;
 
 const SLUG = 'mezze-maniche-ricotta-limone-ed-erbe-ju5g';
 const ORIGIN = 'http://localhost:4322';

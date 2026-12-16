@@ -1,8 +1,8 @@
 /**
  * Report di qualità del catalogo → docs/DATA_QUALITY_REPORT.md.
- * Tutti i numeri sono calcolati da data/recipes.json, data/build-log.json e data/curation.json: niente a mano.
+ * Tutti i numeri sono calcolati da data/recipes.json, data/build-log.json, data/curation.json e data/audit/m07: niente a mano.
  */
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { CatalogSchema, CATEGORY_LABELS, type Recipe } from '../src/domain/schema';
 import { canonicalUrl } from '../src/domain/text';
@@ -16,7 +16,10 @@ const read = <T>(p: string): T => JSON.parse(readFileSync(join(root, p), 'utf8')
 const raw = read<unknown>('data/recipes.json');
 const parsed = CatalogSchema.safeParse(raw);
 const all = (raw as { recipes: unknown[] }).recipes;
-const recipes: Recipe[] = parsed.success ? parsed.data.recipes : [];
+const everything: Recipe[] = parsed.success ? parsed.data.recipes : [];
+// Le statistiche riguardano il catalogo visibile: le archiviate restano nel file solo per diario e preferiti.
+const recipes: Recipe[] = everything.filter((r) => r.status === 'active');
+const archivedRecs: Recipe[] = everything.filter((r) => r.status !== 'active');
 const log = read<{
   candidates: number;
   map: Record<string, string>;
@@ -29,7 +32,7 @@ const curation = read<{ reportNotes?: Record<string, string>; reportGeneral?: st
   'data/curation.json',
 );
 const idToCandidate = Object.fromEntries(Object.entries(log.map).map(([c, id]) => [id, c]));
-const byId = new Map(recipes.map((r) => [r.id, r]));
+const byId = new Map(everything.map((r) => [r.id, r]));
 const label = (id: string) => {
   const r = byId.get(id);
   return r ? `#${String(r.number).padStart(3, '0')} ${r.title}` : id;
@@ -103,6 +106,23 @@ const changedTime = kept.filter((r) => beforeById.get(r.id)!.times.total !== r.t
 const reviewedIds = new Set(Object.keys(review).map((c) => ids[c]).filter(Boolean));
 const distRow = (xs: Recipe[], f: (r: Recipe) => number, s: number) => xs.filter((r) => f(r) === s).length;
 const within2 = (xs: Recipe[], m: number) => xs.filter((r) => r.times.total <= m).length;
+
+// ---------- Milestone 07: audit per ricetta ----------
+type AuditFile = { candidate_id: string; status: string; decision: string; source_read: string; reason?: string; findings?: string[] };
+const auditDir = join(root, 'data', 'audit', 'm07');
+const audits: AuditFile[] = existsSync(auditDir)
+  ? readdirSync(auditDir).filter((f) => f.endsWith('.json')).sort().map((f) => read<AuditFile>(`data/audit/m07/${f}`))
+  : [];
+const auditBy = (f: (a: AuditFile) => string) => count(audits.map(f));
+const activeByAudit = count(recipes.map((r) => r.audit?.status ?? 'senza audit'));
+const queue = (() => {
+  try {
+    return read<{ items: Array<{ candidate_id: string; audit?: { status: string; decision: string } | null }> }>('data/queue/candidates.json').items;
+  } catch {
+    return [];
+  }
+})();
+const READ_LABEL: Record<string, string> = { jsonld: 'pagina con dati strutturati', page: 'pagina (testo)', alt: 'fonte alternativa', none: 'non letta' };
 const pctOf = (n: number, d: number) => (d ? `${Math.round((n / d) * 100)}%` : '—');
 const specialist = recipes.filter((r) => r.availability.special.some((s) => s.level === 'C'));
 const priceBasis = count(PRICES.map((p) => p.basis));
@@ -169,7 +189,7 @@ ${table(
 
 ### Cosa significa "verificata"
 
-L'ambiente di sviluppo non può aprire i siti di cucina (il proxy di rete li blocca); lo strumento di ricerca web invece funziona. Per questo:
+Dalla milestone 07 ogni ricetta del catalogo ha un record di audit (\`data/audit/m07/\`) scritto dopo aver letto la pagina della fonte: dati strutturati della ricetta quando c'erano, altrimenti il testo. Le fonti che rispondono 403, 404 o 429 non sono state aggirate: quelle ricette sono archiviate o in riserva. Per questo:
 
 - **fetched** (pagina letta direttamente): **${fetched}**.
 - **search_indexed** (URL e contenuto visti nei risultati del motore di ricerca: titolo, autore, estratti con ingredienti e tempi): **${indexed}**.
@@ -301,6 +321,44 @@ ${(curation.reportGeneral ?? []).map((n) => `- ${n}`).join('\n')}
 <details><summary>Ricette con contenuto ricostruito dal solo titolo (${titleOnly.length})</summary>
 
 ${titleOnly.map((r) => `- ${label(r.id)} — ${r.source.publication} (${r.source.domain})`).join('\n')}
+
+</details>
+
+## Milestone 07: audit delle fonti, ricetta per ricetta
+
+Ogni record in \`data/audit/m07/<candidato>.json\` dice come è stata letta la fonte, le porzioni dichiarate, cosa è stato corretto e la decisione. La pipeline applica le correzioni e lega l'esito a un'impronta: se il record cambia, cambia l'impronta. Le nuove candidate entrano solo se **verified**; le storiche restano anche se **corrected_pending_review** (stime dichiarate nella scheda), altrimenti vengono archiviate.
+
+${table(
+  ['Voce', 'Valore'],
+  [
+    ['Record di audit', audits.length],
+    ['Ricette attive', N],
+    ['…verified', activeByAudit.find(([k]) => k === 'verified')?.[1] ?? 0],
+    ['…corrected_pending_review (stime dichiarate)', activeByAudit.find(([k]) => k === 'corrected_pending_review')?.[1] ?? 0],
+    ['Archiviate (fonte non leggibile o diversa dalla scheda)', archivedRecs.length],
+    ['Candidate in coda per la proprietaria (riserve e non verificate)', queue.length],
+  ],
+)}
+
+${table(
+  ['Lettura della fonte', 'Record'],
+  auditBy((a) => a.source_read).map(([k, v]) => [READ_LABEL[k] ?? k, v]),
+)}
+
+${table(
+  ['Esito / decisione', 'Record'],
+  auditBy((a) => `${a.status} / ${a.decision}`).map(([k, v]) => [k, v]),
+)}
+
+<details><summary>Archiviate (${archivedRecs.length})</summary>
+
+${archivedRecs
+  .map((r) => {
+    const cid = Object.keys(ids).find((c) => ids[c] === r.id);
+    const a = audits.find((x) => x.candidate_id === cid);
+    return `- ${label(r.id)}: ${a?.reason ?? a?.findings?.[0] ?? 'fonte non verificabile'}`;
+  })
+  .join('\n')}
 
 </details>
 

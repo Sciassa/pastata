@@ -1,19 +1,14 @@
 {
- "candidates": 111,
- "accepted": 103,
+ "candidates": 176,
+ "accepted": 168,
  "map": {
   "B1-01": "mezze-maniche-ricotta-limone-ed-erbe-ju5g",
   "B1-02": "orecchiette-con-sarde-arancia-olive-e-mollica-j919",
   "B1-03": "mezze-maniche-e-patate-con-olio-alle-erbe-e-2gyj",
-  "B1-04": "spaghettoni-mollicati-con-colatura-di-alici-e-xwgv",
-  "B1-05": "trofie-al-pesto-di-pistacchi-robiola-e-xvnv",
-  "B1-06": "rigatoni-zucca-salsiccia-e-robiola-o91q",
   "B1-07": "spaghetti-alla-nerano-con-provolone-del-monaco-ls0q",
   "B1-08": "pasta-patate-e-provola-risottata-43o0",
   "B1-09": "orecchiette-con-cime-di-rapa-acciughe-e-g2i5",
-  "B1-10": "spaghetti-aglio-olio-peperoncino-e-gamberi-8a78",
   "B1-11": "spaghetti-burro-acciughe-e-scorza-di-limone-n0t2",
-  "B1-12": "spaghetti-aglio-e-olio-con-pomodori-secchi-e-1ro8",
   "B1-13": "ditalini-alla-mattacchiona-con-guanciale-52dr",
   "B1-14": "fusilli-integrali-con-hummus-agli-agrumi-fph8",
   "B1-15": "pasta-e-fagioli-lampo-con-borlotti-e-rosmarino-nixb",
@@ -25,7 +20,6 @@
   "B1-21": "spaghetti-con-piselli-pomodoro-ed-erbe-vl8n",
   "B1-22": "pasta-e-cavolfiore-risottata-con-pecorino-yy4z",
   "B1-23": "pasta-e-ceci-al-rosmarino-in-una-sola-pentola-8f1a",
-  "B1-24": "spaghetti-all-assassina-in-padella-di-ferro-wok5",
   "B1-25": "casarecce-alla-caprese-con-pomodori-marinati-e-skjt",
   "B1-26": "pasta-alla-norma-con-melanzane-fritte-e-ricotta-4juv",
   "B1-27": "spaghetti-con-topinambur-aglio-e-acciughe-1m8c",
@@ -34,13 +28,10 @@
   "B2-01": "spaghetti-al-burro-di-zucchine-zz1v",
   "B2-02": "fettuccine-piccanti-ai-gamberi-con-acciughe-e-qf8f",
   "B2-03": "spaghetti-al-concentrato-tostato-miele-e-feta-1bjg",
-  "B2-04": "ditalini-con-erbe-stufate-ceci-e-yogurt-dgx9",
   "B2-05": "linguine-con-funghi-crudi-al-limone-aglio-e-timo-ize6",
   "B2-06": "conchiglie-al-tonno-con-pomodorini-e-capperi-mi3s",
   "B2-07": "fusilli-al-cavolfiore-arrosto-capperi-e-b0p6",
-  "B2-08": "rigatoni-con-salsa-verde-di-cavolo-nero-piselli-k2oz",
   "B2-09": "fettuccine-croccanti-e-morbide-con-ceci-alloro-c2hg",
-  "B2-10": "rigatoni-all-harissa-e-mascarpone-con-basilico-vth3",
   "B2-11": "orecchiette-in-un-unica-pentola-con-salsiccia-fhlz",
   "B2-12": "spaghetti-con-acciughe-aglio-limone-e-grgm",
   "B3-01": "pasta-lampo-al-pesto-di-pomodori-secchi-qxax",
@@ -51,7 +42,6 @@
   "B3-11": "linguine-one-pan-con-pomodorini-cipolla-e-yleo",
   "B3-12": "spaghetti-piccanti-al-limone-con-pangrattato-e8ix",
   "B3-13": "pasta-primavera-con-zucchine-piselli-e-zmx5",
-  "B4-01": "spaghetti-burro-e-miso-con-tonno-e-cavolo-n3rw",
   "B4-02": "spaghetti-alla-thai-kee-mao-con-manzo-e-basilico-5b6s",
   "B4-03": "spaghetti-alla-filippina-con-ragu-dolce-e-c3sj",
   "B4-04": "penne-masala-all-indiana-con-verdure-qgco",
@@ -104,7 +94,72 @@
   "B5-24": "calamarata-napoletana-con-calamari-e-pomodorini-tgo6",
   "B5-25": "harak-osbao-pasta-e-lenticchie-siriana-con-09gi",
   "B5-26": "tagliatelle-alla-fondue-di-porri-panna-ed-erba-juxx",
-  "M4-001": "rigatoni-con-crema-di-peperoni-robiola-e-speck-vmp4"
+  "M4-001": "rigatoni-con-crema-di-peperoni-robiola-e-speck-vmp4",
+  "M4-EXT-001": "pasta-alla-cenere-con-gorgonzola-e-olive-nere-3nzi",
+  "M4-EXT-002": "rigatoni-con-radicchio-taleggio-e-noci-35gx",
+  "M4-EXT-003": "mezze-maniche-con-crema-di-carote-e-robiola-dhd8",
+  "M4-EXT-004": "fusilli-rosa-con-barbabietola-caprino-e-noci-aos3",
+  "M4-EXT-005": "penne-con-zucchine-speck-e-stracchino-3xxx",
+  "M4-EXT-006": "farfalle-al-salmone-affumicato-e-limone-nww6",
+  "M4-EXT-007": "casarecce-con-pesto-di-rucola-pomodorini-e-tonno-n491",
+  "M4-EXT-008": "spaghetti-al-tonno-limone-e-pistacchi-91iz",
+  "M4-EXT-013": "rigatoni-alla-carbonara-arap",
+  "M4-EXT-014": "bucatini-all-amatriciana-cs9s",
+  "M4-EXT-015": "bucatini-cacio-e-pepe-rv1k",
+  "M4-EXT-016": "penne-alla-puttanesca-con-acciughe-e-capperi-b5sr",
+  "M4-EXT-017": "spaghetti-allo-scarpariello-guvw",
+  "M4-EXT-018": "spaghetti-alle-vongole-e-limone-n87d",
+  "M4-EXT-019": "fusilli-con-crema-di-melanzane-e-ricotta-se0g",
+  "M4-EXT-020": "mezze-maniche-con-finocchi-e-pancetta-22t9",
+  "M4-EXT-021": "paccheri-con-pesce-spada-melanzane-e-menta-jhk1",
+  "M4-EXT-022": "pasta-con-crema-di-piselli-ricotta-e-bacon-d6fl",
+  "M4-EXT-023": "fusilli-freddi-con-bresaola-rucola-e-grana-83yn",
+  "M4-EXT-030": "maccheroni-al-formaggio-in-stile-americano-j1vb",
+  "M4-EXT-032": "pasta-al-pesto-di-salvia-e-mandorle-3ym0",
+  "M4-EXT-035": "casarecce-con-crema-di-ceci-e-gamberetti-1xbr",
+  "M4-EXT-038": "spaghettoni-in-salsa-veneziana-di-cipolle-e-2cza",
+  "M4-EXT-039": "penne-con-salsiccia-e-zafferano-di0r",
+  "M4-EXT-042": "penne-alla-boscaiola-con-funghi-salsiccia-e-r0t2",
+  "M4-EXT-044": "spaghetti-cremosi-con-avocado-basilico-e-limone-nlyx",
+  "M4-EXT-046": "mezze-maniche-alla-norcina-94hj",
+  "M5-EXT-003": "penne-con-asparagi-e-speck-fcbo",
+  "M5-EXT-006": "orecchiette-con-melanzane-salsiccia-e-pomodorini-9cyk",
+  "M5-EXT-008": "farfalle-panna-prosciutto-cotto-e-piselli-2ls3",
+  "M5-EXT-010": "linguine-con-broccoli-gorgonzola-e-mandorle-eg22",
+  "M5-EXT-013": "rigatoni-con-crema-di-zucca-e-feta-7ef2",
+  "M5-EXT-016": "penne-con-crema-di-fagiolini-e-parmigiano-o547",
+  "M5-EXT-019": "penne-con-nduja-pomodorini-e-burrata-yc6z",
+  "M5-EXT-022": "spaghetti-con-fiori-di-zucca-e-alici-ntq0",
+  "M5-EXT-025": "fusilli-con-pesto-di-mandorle-e-mascarpone-9ymm",
+  "M5-EXT-030": "penne-al-pesto-e-pollo-cremoso-y5sh",
+  "M5-EXT-035": "penne-al-butter-chicken-semplificato-h39u",
+  "M5-EXT-037": "sopa-de-fideo-al-pomodoro-e-cumino-la92",
+  "M5-EXT-039": "linguine-con-pollo-al-limone-e-capperi-stile-ux8t",
+  "M5-EXT-048": "noodles-al-curry-e-cocco-stile-khao-soi-xt71",
+  "M5-EXT-050": "orzo-con-gamberi-feta-e-pomodoro-stile-saganaki-8jiz",
+  "M5-EXT-054": "insalata-hawaiana-di-maccheroni-carote-e-ffv1",
+  "M5-EXT-057": "penne-al-baffo-con-prosciutto-cotto-e-salsa-rosa-gxy5",
+  "M5-EXT-059": "pasta-con-zucca-lenticchie-rosse-e-funghi-al-0j28",
+  "M5-EXT-060": "pasta-con-sedano-rapa-noci-e-timo-e6su",
+  "M5-EXT-061": "pasta-con-crema-di-lenticchie-al-curry-brunoise-54uw",
+  "M5-EXT-062": "pasta-integrale-con-merluzzo-olive-nere-e-kxo6",
+  "M5-EXT-063": "penne-con-pollo-crema-di-funghi-e-senape-clsy",
+  "M5-EXT-064": "tagliatelle-alle-zucchine-e-curry-3c1q",
+  "M5-EXT-068": "fusilli-al-pesto-di-foglie-di-sedano-mandorle-e-kyop",
+  "M5-EXT-070": "gnocchetti-di-grano-saraceno-con-crema-di-ak83",
+  "M5-EXT-072": "spaghetti-pugliesi-con-fagiolini-pomodoro-e-esp4",
+  "M5-EXT-073": "fusilli-integrali-con-crema-di-spinaci-salmone-2e8c",
+  "M5-EXT-074": "fettuccine-con-champignon-pomodorini-e-basilico-vrkj",
+  "M5-EXT-078": "spaghettoni-al-pesto-di-cannellini-pomodori-sxg9",
+  "M5-EXT-079": "penne-con-finocchi-arancia-olive-e-acciughe-ia3f",
+  "M5-EXT-080": "bucatini-con-brie-pomodorini-e-basilico-7kg8",
+  "M6-EXT-002": "culurgiones-ogliastrini-fatti-a-mano-78oz",
+  "M6-EXT-003": "tortellini-bolognesi-fatti-a-mano-in-brodo-8v24",
+  "M6-EXT-004": "agnolotti-del-plin-fatti-a-mano-burro-e-salvia-y0sf",
+  "M6-EXT-005": "biang-biang-noodles-tirati-a-mano-con-olio-2x9h",
+  "M6-EXT-008": "timballo-di-anelletti-siciliani-con-melanzane-e-p8hq",
+  "M6-EXT-009": "spaghetti-allo-scoglio-con-fumetto-di-crostacei-yhtn",
+  "M6-EXT-010": "cannelloni-ricotta-e-spinaci-con-sfoglie-tr2t"
  },
  "rejected": [
   {
@@ -148,6 +203,1418 @@
    "reason": "same-source con linguine-one-pan-con-pomodorini-cipolla-e-yleo (feelgoodfoodie)"
   }
  ],
+ "audit": {
+  "B1-01": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0001vu29z7",
+   "outcome": "pubblicata"
+  },
+  "B1-02": {
+   "status": "corrected_pending_review",
+   "decision": "publish",
+   "hash": "0000schr7d",
+   "outcome": "pubblicata"
+  },
+  "B1-03": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0001w606ii",
+   "outcome": "pubblicata"
+  },
+  "B1-04": {
+   "status": "needs_review",
+   "decision": "archive",
+   "hash": "00018ma4o8",
+   "outcome": "archiviata"
+  },
+  "B1-05": {
+   "status": "needs_review",
+   "decision": "archive",
+   "hash": "00019512ew",
+   "outcome": "archiviata"
+  },
+  "B1-06": {
+   "status": "needs_review",
+   "decision": "archive",
+   "hash": "0000ispfqt",
+   "outcome": "archiviata"
+  },
+  "B1-07": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "000050od1m",
+   "outcome": "pubblicata"
+  },
+  "B1-08": {
+   "status": "corrected_pending_review",
+   "decision": "publish",
+   "hash": "0001y3o2g3",
+   "outcome": "pubblicata"
+  },
+  "B1-09": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0001q3wg11",
+   "outcome": "pubblicata"
+  },
+  "B1-10": {
+   "status": "needs_review",
+   "decision": "archive",
+   "hash": "00001rl21f",
+   "outcome": "archiviata"
+  },
+  "B1-11": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "00009nklww",
+   "outcome": "pubblicata"
+  },
+  "B1-12": {
+   "status": "needs_review",
+   "decision": "archive",
+   "hash": "0000xeajq5",
+   "outcome": "archiviata"
+  },
+  "B1-13": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "00019vwc6h",
+   "outcome": "pubblicata"
+  },
+  "B1-14": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "00016qnbus",
+   "outcome": "pubblicata"
+  },
+  "B1-15": {
+   "status": "corrected_pending_review",
+   "decision": "publish",
+   "hash": "00013x2lfw",
+   "outcome": "pubblicata"
+  },
+  "B1-16": {
+   "status": "corrected_pending_review",
+   "decision": "publish",
+   "hash": "0000pcscn1",
+   "outcome": "pubblicata"
+  },
+  "B1-17": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0000tznmge",
+   "outcome": "pubblicata"
+  },
+  "B1-18": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0000d9klcl",
+   "outcome": "pubblicata"
+  },
+  "B1-19": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0001ahf37d",
+   "outcome": "pubblicata"
+  },
+  "B1-20": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0001t9ocl8",
+   "outcome": "pubblicata"
+  },
+  "B1-21": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "00002d75f5",
+   "outcome": "pubblicata"
+  },
+  "B1-22": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "00008d4gi4",
+   "outcome": "pubblicata"
+  },
+  "B1-23": {
+   "status": "corrected_pending_review",
+   "decision": "publish",
+   "hash": "00016atnhf",
+   "outcome": "pubblicata"
+  },
+  "B1-24": {
+   "status": "needs_review",
+   "decision": "archive",
+   "hash": "0001rpn3pt",
+   "outcome": "archiviata"
+  },
+  "B1-25": {
+   "status": "corrected_pending_review",
+   "decision": "publish",
+   "hash": "0000idi3sj",
+   "outcome": "pubblicata"
+  },
+  "B1-26": {
+   "status": "corrected_pending_review",
+   "decision": "publish",
+   "hash": "0000o63laz",
+   "outcome": "pubblicata"
+  },
+  "B1-27": {
+   "status": "corrected_pending_review",
+   "decision": "publish",
+   "hash": "000007w6qa",
+   "outcome": "pubblicata"
+  },
+  "B1-28": {
+   "status": "corrected_pending_review",
+   "decision": "publish",
+   "hash": "0001heexkk",
+   "outcome": "pubblicata"
+  },
+  "B1-29": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0001dskn7g",
+   "outcome": "pubblicata"
+  },
+  "B2-01": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0001quhwvv",
+   "outcome": "pubblicata"
+  },
+  "B2-02": {
+   "status": "corrected_pending_review",
+   "decision": "publish",
+   "hash": "00009w1gju",
+   "outcome": "pubblicata"
+  },
+  "B2-03": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "00014yqduj",
+   "outcome": "pubblicata"
+  },
+  "B2-04": {
+   "status": "needs_review",
+   "decision": "archive",
+   "hash": "0001t5k8iq",
+   "outcome": "archiviata"
+  },
+  "B2-05": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "00005ekaa6",
+   "outcome": "pubblicata"
+  },
+  "B2-06": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0000h4atxe",
+   "outcome": "pubblicata"
+  },
+  "B2-07": {
+   "status": "corrected_pending_review",
+   "decision": "publish",
+   "hash": "00004uffq6",
+   "outcome": "pubblicata"
+  },
+  "B2-08": {
+   "status": "needs_review",
+   "decision": "archive",
+   "hash": "0001yevd3e",
+   "outcome": "archiviata"
+  },
+  "B2-09": {
+   "status": "corrected_pending_review",
+   "decision": "publish",
+   "hash": "00019i3sly",
+   "outcome": "pubblicata"
+  },
+  "B2-10": {
+   "status": "needs_review",
+   "decision": "archive",
+   "hash": "00011l4sh4",
+   "outcome": "archiviata"
+  },
+  "B2-11": {
+   "status": "corrected_pending_review",
+   "decision": "publish",
+   "hash": "00001vqa92",
+   "outcome": "pubblicata"
+  },
+  "B2-12": {
+   "status": "corrected_pending_review",
+   "decision": "publish",
+   "hash": "0000wa5xl3",
+   "outcome": "pubblicata"
+  },
+  "B3-01": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0001bf9l7p",
+   "outcome": "pubblicata"
+  },
+  "B3-05": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0000y23u20",
+   "outcome": "pubblicata"
+  },
+  "B3-06": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0001nxg6m9",
+   "outcome": "pubblicata"
+  },
+  "B3-07": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0001lw84cs",
+   "outcome": "pubblicata"
+  },
+  "B3-08": {
+   "status": "corrected_pending_review",
+   "decision": "publish",
+   "hash": "0001u6402c",
+   "outcome": "pubblicata"
+  },
+  "B3-11": {
+   "status": "corrected_pending_review",
+   "decision": "publish",
+   "hash": "0001k8nlzq",
+   "outcome": "pubblicata"
+  },
+  "B3-12": {
+   "status": "corrected_pending_review",
+   "decision": "publish",
+   "hash": "00012xgvr5",
+   "outcome": "pubblicata"
+  },
+  "B3-13": {
+   "status": "corrected_pending_review",
+   "decision": "publish",
+   "hash": "0000r9k6fm",
+   "outcome": "pubblicata"
+  },
+  "B4-01": {
+   "status": "needs_review",
+   "decision": "archive",
+   "hash": "0001mqsscn",
+   "outcome": "archiviata"
+  },
+  "B4-02": {
+   "status": "corrected_pending_review",
+   "decision": "publish",
+   "hash": "00010wem25",
+   "outcome": "pubblicata"
+  },
+  "B4-03": {
+   "status": "corrected_pending_review",
+   "decision": "publish",
+   "hash": "0001r8enpj",
+   "outcome": "pubblicata"
+  },
+  "B4-04": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "00018bc1dt",
+   "outcome": "pubblicata"
+  },
+  "B4-05": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0000t62ctq",
+   "outcome": "pubblicata"
+  },
+  "B4-06": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0000ffzdpg",
+   "outcome": "pubblicata"
+  },
+  "B4-07": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0000xs3es4",
+   "outcome": "pubblicata"
+  },
+  "B4-08": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "00002ntwjn",
+   "outcome": "pubblicata"
+  },
+  "B4-09": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "00019q33gy",
+   "outcome": "pubblicata"
+  },
+  "B4-10": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "00016hin7q",
+   "outcome": "pubblicata"
+  },
+  "B4-11": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0001791l1b",
+   "outcome": "pubblicata"
+  },
+  "B4-13": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0001ivsc7i",
+   "outcome": "pubblicata"
+  },
+  "B4-14": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0001qluulm",
+   "outcome": "pubblicata"
+  },
+  "B4-15": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "000054jaap",
+   "outcome": "pubblicata"
+  },
+  "B4-16": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "00004sgvyb",
+   "outcome": "pubblicata"
+  },
+  "B4-17": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0000ocawk0",
+   "outcome": "pubblicata"
+  },
+  "B4-19": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0000zwedtj",
+   "outcome": "pubblicata"
+  },
+  "B4-20": {
+   "status": "corrected_pending_review",
+   "decision": "publish",
+   "hash": "0000jig7bk",
+   "outcome": "pubblicata"
+  },
+  "B4-21": {
+   "status": "corrected_pending_review",
+   "decision": "publish",
+   "hash": "0000xvzkhr",
+   "outcome": "pubblicata"
+  },
+  "B4-22": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0000k7jrr1",
+   "outcome": "pubblicata"
+  },
+  "B4-24": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0001nwnz62",
+   "outcome": "pubblicata"
+  },
+  "B4-25": {
+   "status": "corrected_pending_review",
+   "decision": "publish",
+   "hash": "0001vssrs3",
+   "outcome": "pubblicata"
+  },
+  "B4-26": {
+   "status": "corrected_pending_review",
+   "decision": "publish",
+   "hash": "0001e6l9i3",
+   "outcome": "pubblicata"
+  },
+  "B4-27": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0001q36shj",
+   "outcome": "pubblicata"
+  },
+  "B4-28": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0000c4wuls",
+   "outcome": "pubblicata"
+  },
+  "B4-29": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0001fbwh21",
+   "outcome": "pubblicata"
+  },
+  "B4-30": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0000l78bvm",
+   "outcome": "pubblicata"
+  },
+  "B5-01": {
+   "status": "corrected_pending_review",
+   "decision": "publish",
+   "hash": "0000rgjzsz",
+   "outcome": "pubblicata"
+  },
+  "B5-02": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "000166g52v",
+   "outcome": "pubblicata"
+  },
+  "B5-03": {
+   "status": "corrected_pending_review",
+   "decision": "publish",
+   "hash": "00014wffug",
+   "outcome": "pubblicata"
+  },
+  "B5-04": {
+   "status": "corrected_pending_review",
+   "decision": "publish",
+   "hash": "0001xvzyoi",
+   "outcome": "pubblicata"
+  },
+  "B5-05": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "000170zz78",
+   "outcome": "pubblicata"
+  },
+  "B5-06": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0000mdxcyr",
+   "outcome": "pubblicata"
+  },
+  "B5-07": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0000yubn77",
+   "outcome": "pubblicata"
+  },
+  "B5-08": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0001j9k6n0",
+   "outcome": "pubblicata"
+  },
+  "B5-09": {
+   "status": "corrected_pending_review",
+   "decision": "publish",
+   "hash": "0000mvwvew",
+   "outcome": "pubblicata"
+  },
+  "B5-10": {
+   "status": "corrected_pending_review",
+   "decision": "publish",
+   "hash": "0001xvuoef",
+   "outcome": "pubblicata"
+  },
+  "B5-11": {
+   "status": "corrected_pending_review",
+   "decision": "publish",
+   "hash": "0000sa8u4j",
+   "outcome": "pubblicata"
+  },
+  "B5-12": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "00015u88fr",
+   "outcome": "pubblicata"
+  },
+  "B5-13": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0000mlcfaw",
+   "outcome": "pubblicata"
+  },
+  "B5-14": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "00009xwtdm",
+   "outcome": "pubblicata"
+  },
+  "B5-15": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0000l3ixu4",
+   "outcome": "pubblicata"
+  },
+  "B5-16": {
+   "status": "corrected_pending_review",
+   "decision": "publish",
+   "hash": "0001l3yyks",
+   "outcome": "pubblicata"
+  },
+  "B5-17": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0000y8sbji",
+   "outcome": "pubblicata"
+  },
+  "B5-18": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "00014xysyk",
+   "outcome": "pubblicata"
+  },
+  "B5-19": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0000f0a8ry",
+   "outcome": "pubblicata"
+  },
+  "B5-20": {
+   "status": "corrected_pending_review",
+   "decision": "publish",
+   "hash": "0001ecspso",
+   "outcome": "pubblicata"
+  },
+  "B5-21": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0001dzkln4",
+   "outcome": "pubblicata"
+  },
+  "B5-22": {
+   "status": "corrected_pending_review",
+   "decision": "publish",
+   "hash": "0001gb1g5x",
+   "outcome": "pubblicata"
+  },
+  "B5-23": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "00003rf49e",
+   "outcome": "pubblicata"
+  },
+  "B5-24": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0000fgtkex",
+   "outcome": "pubblicata"
+  },
+  "B5-25": {
+   "status": "corrected_pending_review",
+   "decision": "publish",
+   "hash": "0001qqciyk",
+   "outcome": "pubblicata"
+  },
+  "B5-26": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0001pqjc2d",
+   "outcome": "pubblicata"
+  },
+  "M4-001": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0000b0uuv5",
+   "outcome": "pubblicata"
+  },
+  "M4-EXT-001": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0000vopueg",
+   "outcome": "pubblicata"
+  },
+  "M4-EXT-002": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0000e9up2s",
+   "outcome": "pubblicata"
+  },
+  "M4-EXT-003": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0000ac5ulu",
+   "outcome": "pubblicata"
+  },
+  "M4-EXT-004": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0001xjhm6n",
+   "outcome": "pubblicata"
+  },
+  "M4-EXT-005": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0001fh4he5",
+   "outcome": "pubblicata"
+  },
+  "M4-EXT-006": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0000b3qre7",
+   "outcome": "pubblicata"
+  },
+  "M4-EXT-007": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "00016pl8ty",
+   "outcome": "pubblicata"
+  },
+  "M4-EXT-008": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "000078gtxb",
+   "outcome": "pubblicata"
+  },
+  "M4-EXT-009": {
+   "status": "needs_review",
+   "decision": "reserve",
+   "hash": "0000zaz60w",
+   "outcome": "non pubblicata"
+  },
+  "M4-EXT-010": {
+   "status": "corrected_pending_review",
+   "decision": "reserve",
+   "hash": "00001t6p3n",
+   "outcome": "non pubblicata"
+  },
+  "M4-EXT-011": {
+   "status": "needs_review",
+   "decision": "reserve",
+   "hash": "00016z2r86",
+   "outcome": "non pubblicata"
+  },
+  "M4-EXT-012": {
+   "status": "needs_review",
+   "decision": "reserve",
+   "hash": "000110npgk",
+   "outcome": "non pubblicata"
+  },
+  "M4-EXT-013": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0000tvge3x",
+   "outcome": "pubblicata"
+  },
+  "M4-EXT-014": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0000dhvqst",
+   "outcome": "pubblicata"
+  },
+  "M4-EXT-015": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0001ebx2ks",
+   "outcome": "pubblicata"
+  },
+  "M4-EXT-016": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0000ujxtdv",
+   "outcome": "pubblicata"
+  },
+  "M4-EXT-017": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0000btwod0",
+   "outcome": "pubblicata"
+  },
+  "M4-EXT-018": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "00007bmzbr",
+   "outcome": "pubblicata"
+  },
+  "M4-EXT-019": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0001of3ycn",
+   "outcome": "pubblicata"
+  },
+  "M4-EXT-020": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0001s5cp7c",
+   "outcome": "pubblicata"
+  },
+  "M4-EXT-021": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0000ct5zdg",
+   "outcome": "pubblicata"
+  },
+  "M4-EXT-022": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "000064piw0",
+   "outcome": "pubblicata"
+  },
+  "M4-EXT-023": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0001hmoapw",
+   "outcome": "pubblicata"
+  },
+  "M4-EXT-024": {
+   "status": "needs_review",
+   "decision": "reserve",
+   "hash": "0001i6318o",
+   "outcome": "non pubblicata"
+  },
+  "M4-EXT-025": {
+   "status": "verified",
+   "decision": "reserve",
+   "hash": "0000gpv06q",
+   "outcome": "non pubblicata"
+  },
+  "M4-EXT-026": {
+   "status": "corrected_pending_review",
+   "decision": "reserve",
+   "hash": "0001mg5mi9",
+   "outcome": "non pubblicata"
+  },
+  "M4-EXT-027": {
+   "status": "verified",
+   "decision": "reserve",
+   "hash": "00007jkqfp",
+   "outcome": "non pubblicata"
+  },
+  "M4-EXT-028": {
+   "status": "verified",
+   "decision": "reserve",
+   "hash": "0000oxvt50",
+   "outcome": "non pubblicata"
+  },
+  "M4-EXT-029": {
+   "status": "verified",
+   "decision": "reserve",
+   "hash": "0000cl09g0",
+   "outcome": "non pubblicata"
+  },
+  "M4-EXT-030": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0001nxpxmz",
+   "outcome": "pubblicata"
+  },
+  "M4-EXT-031": {
+   "status": "needs_review",
+   "decision": "reserve",
+   "hash": "0001rkbmrj",
+   "outcome": "non pubblicata"
+  },
+  "M4-EXT-032": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0000thea76",
+   "outcome": "pubblicata"
+  },
+  "M4-EXT-034": {
+   "status": "verified",
+   "decision": "reserve",
+   "hash": "0001it62kn",
+   "outcome": "non pubblicata"
+  },
+  "M4-EXT-035": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0001mne7vc",
+   "outcome": "pubblicata"
+  },
+  "M4-EXT-036": {
+   "status": "verified",
+   "decision": "reserve",
+   "hash": "0001vun0tt",
+   "outcome": "non pubblicata"
+  },
+  "M4-EXT-037": {
+   "status": "corrected_pending_review",
+   "decision": "reserve",
+   "hash": "0000aw2zic",
+   "outcome": "non pubblicata"
+  },
+  "M4-EXT-038": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0000kcmpzd",
+   "outcome": "pubblicata"
+  },
+  "M4-EXT-039": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0000lynhc7",
+   "outcome": "pubblicata"
+  },
+  "M4-EXT-040": {
+   "status": "verified",
+   "decision": "reserve",
+   "hash": "00006kgcys",
+   "outcome": "non pubblicata"
+  },
+  "M4-EXT-041": {
+   "status": "needs_review",
+   "decision": "reserve",
+   "hash": "0000ygodx7",
+   "outcome": "non pubblicata"
+  },
+  "M4-EXT-042": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0000drshn0",
+   "outcome": "pubblicata"
+  },
+  "M4-EXT-043": {
+   "status": "needs_review",
+   "decision": "reserve",
+   "hash": "0000dlndmk",
+   "outcome": "non pubblicata"
+  },
+  "M4-EXT-044": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0000se4521",
+   "outcome": "pubblicata"
+  },
+  "M4-EXT-045": {
+   "status": "corrected_pending_review",
+   "decision": "reserve",
+   "hash": "00005ane1k",
+   "outcome": "non pubblicata"
+  },
+  "M4-EXT-046": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "00008i6nxn",
+   "outcome": "pubblicata"
+  },
+  "M4-EXT-047": {
+   "status": "corrected_pending_review",
+   "decision": "reserve",
+   "hash": "0001o57phe",
+   "outcome": "non pubblicata"
+  },
+  "M5-EXT-001": {
+   "status": "corrected_pending_review",
+   "decision": "reserve",
+   "hash": "0001ce6l6k",
+   "outcome": "non pubblicata"
+  },
+  "M5-EXT-002": {
+   "status": "corrected_pending_review",
+   "decision": "reserve",
+   "hash": "000183vl13",
+   "outcome": "non pubblicata"
+  },
+  "M5-EXT-003": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0001w1xyb4",
+   "outcome": "pubblicata"
+  },
+  "M5-EXT-004": {
+   "status": "corrected_pending_review",
+   "decision": "reserve",
+   "hash": "0000rp6atm",
+   "outcome": "non pubblicata"
+  },
+  "M5-EXT-005": {
+   "status": "verified",
+   "decision": "reserve",
+   "hash": "0000jf9awo",
+   "outcome": "non pubblicata"
+  },
+  "M5-EXT-006": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "00002ha0y3",
+   "outcome": "pubblicata"
+  },
+  "M5-EXT-008": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0000ajoerh",
+   "outcome": "pubblicata"
+  },
+  "M5-EXT-009": {
+   "status": "needs_review",
+   "decision": "reserve",
+   "hash": "000168nakd",
+   "outcome": "non pubblicata"
+  },
+  "M5-EXT-010": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0001scwq97",
+   "outcome": "pubblicata"
+  },
+  "M5-EXT-011": {
+   "status": "corrected_pending_review",
+   "decision": "reserve",
+   "hash": "0000kmrdz1",
+   "outcome": "non pubblicata"
+  },
+  "M5-EXT-012": {
+   "status": "corrected_pending_review",
+   "decision": "reserve",
+   "hash": "0000fr6qfr",
+   "outcome": "non pubblicata"
+  },
+  "M5-EXT-013": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "00016afzpm",
+   "outcome": "pubblicata"
+  },
+  "M5-EXT-014": {
+   "status": "verified",
+   "decision": "reserve",
+   "hash": "0001fm2su0",
+   "outcome": "non pubblicata"
+  },
+  "M5-EXT-016": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0001py8s0v",
+   "outcome": "pubblicata"
+  },
+  "M5-EXT-017": {
+   "status": "verified",
+   "decision": "reserve",
+   "hash": "0000u24w1b",
+   "outcome": "non pubblicata"
+  },
+  "M5-EXT-018": {
+   "status": "corrected_pending_review",
+   "decision": "reserve",
+   "hash": "00007mome8",
+   "outcome": "non pubblicata"
+  },
+  "M5-EXT-019": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0001ye5vfc",
+   "outcome": "pubblicata"
+  },
+  "M5-EXT-020": {
+   "status": "needs_review",
+   "decision": "reserve",
+   "hash": "0000gvvvzj",
+   "outcome": "non pubblicata"
+  },
+  "M5-EXT-021": {
+   "status": "verified",
+   "decision": "reserve",
+   "hash": "0001omc3g2",
+   "outcome": "non pubblicata"
+  },
+  "M5-EXT-022": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "00013bmg12",
+   "outcome": "pubblicata"
+  },
+  "M5-EXT-023": {
+   "status": "corrected_pending_review",
+   "decision": "reserve",
+   "hash": "0000xvgudi",
+   "outcome": "non pubblicata"
+  },
+  "M5-EXT-024": {
+   "status": "corrected_pending_review",
+   "decision": "reserve",
+   "hash": "0001smxdi2",
+   "outcome": "non pubblicata"
+  },
+  "M5-EXT-025": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0001tp4y05",
+   "outcome": "pubblicata"
+  },
+  "M5-EXT-026": {
+   "status": "needs_review",
+   "decision": "reserve",
+   "hash": "0000oopmi9",
+   "outcome": "non pubblicata"
+  },
+  "M5-EXT-027": {
+   "status": "corrected_pending_review",
+   "decision": "reserve",
+   "hash": "0000dootjf",
+   "outcome": "non pubblicata"
+  },
+  "M5-EXT-028": {
+   "status": "verified",
+   "decision": "reserve",
+   "hash": "0001o7s74w",
+   "outcome": "non pubblicata"
+  },
+  "M5-EXT-029": {
+   "status": "verified",
+   "decision": "reserve",
+   "hash": "0000m94fwe",
+   "outcome": "non pubblicata"
+  },
+  "M5-EXT-030": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "00014u0p4x",
+   "outcome": "pubblicata"
+  },
+  "M5-EXT-031": {
+   "status": "corrected_pending_review",
+   "decision": "reserve",
+   "hash": "0001jygtow",
+   "outcome": "non pubblicata"
+  },
+  "M5-EXT-032": {
+   "status": "verified",
+   "decision": "reserve",
+   "hash": "0000nvc1kb",
+   "outcome": "non pubblicata"
+  },
+  "M5-EXT-033": {
+   "status": "needs_review",
+   "decision": "reserve",
+   "hash": "0001g6o0yo",
+   "outcome": "non pubblicata"
+  },
+  "M5-EXT-034": {
+   "status": "needs_review",
+   "decision": "reserve",
+   "hash": "00019cy18a",
+   "outcome": "non pubblicata"
+  },
+  "M5-EXT-035": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0000zrnts1",
+   "outcome": "pubblicata"
+  },
+  "M5-EXT-036": {
+   "status": "corrected_pending_review",
+   "decision": "reserve",
+   "hash": "0000l52092",
+   "outcome": "non pubblicata"
+  },
+  "M5-EXT-037": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0000x3o1x3",
+   "outcome": "pubblicata"
+  },
+  "M5-EXT-038": {
+   "status": "needs_review",
+   "decision": "reserve",
+   "hash": "0001bwzqvw",
+   "outcome": "non pubblicata"
+  },
+  "M5-EXT-039": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0000sz26ll",
+   "outcome": "pubblicata"
+  },
+  "M5-EXT-040": {
+   "status": "needs_review",
+   "decision": "reserve",
+   "hash": "0001phmwlj",
+   "outcome": "non pubblicata"
+  },
+  "M5-EXT-041": {
+   "status": "needs_review",
+   "decision": "reserve",
+   "hash": "00012cew93",
+   "outcome": "non pubblicata"
+  },
+  "M5-EXT-042": {
+   "status": "needs_review",
+   "decision": "reserve",
+   "hash": "0001jsztjl",
+   "outcome": "non pubblicata"
+  },
+  "M5-EXT-043": {
+   "status": "needs_review",
+   "decision": "reserve",
+   "hash": "0001swonf5",
+   "outcome": "non pubblicata"
+  },
+  "M5-EXT-044": {
+   "status": "needs_review",
+   "decision": "reserve",
+   "hash": "000168ylon",
+   "outcome": "non pubblicata"
+  },
+  "M5-EXT-045": {
+   "status": "needs_review",
+   "decision": "reserve",
+   "hash": "0000rrjvc6",
+   "outcome": "non pubblicata"
+  },
+  "M5-EXT-046": {
+   "status": "verified",
+   "decision": "reserve",
+   "hash": "00003byook",
+   "outcome": "non pubblicata"
+  },
+  "M5-EXT-047": {
+   "status": "needs_review",
+   "decision": "reserve",
+   "hash": "00010y4k1o",
+   "outcome": "non pubblicata"
+  },
+  "M5-EXT-048": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0001umr666",
+   "outcome": "pubblicata"
+  },
+  "M5-EXT-049": {
+   "status": "corrected_pending_review",
+   "decision": "reserve",
+   "hash": "0001wt8ads",
+   "outcome": "non pubblicata"
+  },
+  "M5-EXT-050": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0000mbak3g",
+   "outcome": "pubblicata"
+  },
+  "M5-EXT-051": {
+   "status": "corrected_pending_review",
+   "decision": "reserve",
+   "hash": "00010m8lwv",
+   "outcome": "non pubblicata"
+  },
+  "M5-EXT-052": {
+   "status": "corrected_pending_review",
+   "decision": "reserve",
+   "hash": "0000emmmaw",
+   "outcome": "non pubblicata"
+  },
+  "M5-EXT-053": {
+   "status": "needs_review",
+   "decision": "reserve",
+   "hash": "0000shmxzx",
+   "outcome": "non pubblicata"
+  },
+  "M5-EXT-054": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0001fu9rxh",
+   "outcome": "pubblicata"
+  },
+  "M5-EXT-055": {
+   "status": "corrected_pending_review",
+   "decision": "reserve",
+   "hash": "0001me5qd5",
+   "outcome": "non pubblicata"
+  },
+  "M5-EXT-056": {
+   "status": "needs_review",
+   "decision": "reserve",
+   "hash": "00016dzs9c",
+   "outcome": "non pubblicata"
+  },
+  "M5-EXT-057": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0001w8c2yc",
+   "outcome": "pubblicata"
+  },
+  "M5-EXT-058": {
+   "status": "corrected_pending_review",
+   "decision": "reserve",
+   "hash": "0001qya03v",
+   "outcome": "non pubblicata"
+  },
+  "M5-EXT-059": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0000mtbu8a",
+   "outcome": "pubblicata"
+  },
+  "M5-EXT-060": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0000gxpm69",
+   "outcome": "pubblicata"
+  },
+  "M5-EXT-061": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0000sa76zn",
+   "outcome": "pubblicata"
+  },
+  "M5-EXT-062": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0000tigtyd",
+   "outcome": "pubblicata"
+  },
+  "M5-EXT-063": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "00014dyqnp",
+   "outcome": "pubblicata"
+  },
+  "M5-EXT-064": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0000ot6q1y",
+   "outcome": "pubblicata"
+  },
+  "M5-EXT-065": {
+   "status": "corrected_pending_review",
+   "decision": "reserve",
+   "hash": "0000gs0vgj",
+   "outcome": "non pubblicata"
+  },
+  "M5-EXT-066": {
+   "status": "corrected_pending_review",
+   "decision": "reserve",
+   "hash": "00012hdk81",
+   "outcome": "non pubblicata"
+  },
+  "M5-EXT-068": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0000jgtsyv",
+   "outcome": "pubblicata"
+  },
+  "M5-EXT-069": {
+   "status": "corrected_pending_review",
+   "decision": "reserve",
+   "hash": "00003ixei8",
+   "outcome": "non pubblicata"
+  },
+  "M5-EXT-070": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0000mgl0dl",
+   "outcome": "pubblicata"
+  },
+  "M5-EXT-071": {
+   "status": "needs_review",
+   "decision": "reserve",
+   "hash": "0001ym1ew1",
+   "outcome": "non pubblicata"
+  },
+  "M5-EXT-072": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0001viaqyv",
+   "outcome": "pubblicata"
+  },
+  "M5-EXT-073": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0000afjn0j",
+   "outcome": "pubblicata"
+  },
+  "M5-EXT-074": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "000050b8p1",
+   "outcome": "pubblicata"
+  },
+  "M5-EXT-075": {
+   "status": "needs_review",
+   "decision": "reserve",
+   "hash": "0001bw9xpa",
+   "outcome": "non pubblicata"
+  },
+  "M5-EXT-076": {
+   "status": "needs_review",
+   "decision": "reserve",
+   "hash": "0000dawgzn",
+   "outcome": "non pubblicata"
+  },
+  "M5-EXT-078": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0001ys1eyp",
+   "outcome": "pubblicata"
+  },
+  "M5-EXT-079": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0001uazzo3",
+   "outcome": "pubblicata"
+  },
+  "M5-EXT-080": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0001bq06l3",
+   "outcome": "pubblicata"
+  },
+  "M6-EXT-001": {
+   "status": "corrected_pending_review",
+   "decision": "reserve",
+   "hash": "0000obmbhy",
+   "outcome": "non pubblicata"
+  },
+  "M6-EXT-002": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0001uceyd4",
+   "outcome": "pubblicata"
+  },
+  "M6-EXT-003": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "0000opxhqk",
+   "outcome": "pubblicata"
+  },
+  "M6-EXT-004": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "000016ubcw",
+   "outcome": "pubblicata"
+  },
+  "M6-EXT-005": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "000156kwcn",
+   "outcome": "pubblicata"
+  },
+  "M6-EXT-006": {
+   "status": "needs_review",
+   "decision": "reserve",
+   "hash": "0001eeqbkn",
+   "outcome": "non pubblicata"
+  },
+  "M6-EXT-007": {
+   "status": "needs_review",
+   "decision": "reserve",
+   "hash": "0000z69lpr",
+   "outcome": "non pubblicata"
+  },
+  "M6-EXT-008": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "00006lyzcu",
+   "outcome": "pubblicata"
+  },
+  "M6-EXT-009": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "00011fsesh",
+   "outcome": "pubblicata"
+  },
+  "M6-EXT-010": {
+   "status": "verified",
+   "decision": "publish",
+   "hash": "00009wpvzc",
+   "outcome": "pubblicata"
+  }
+ },
  "issues": [
   {
    "candidate": "B1-01",
@@ -155,14 +1622,29 @@
    "message": "revisione M04: complexity_rating, complexity_why, total_min, prep_min, cook_min, active_min, ingredients_qty, steps, adapted_append, substitutions_append — Pasta da 160 a 180 g (piatto unico); ricotta invariata, con l'acqua di cottura basta. Tempo 20→22 (acqua 10 + pasta 11 + 1). Aggiunto il passaggio di taglio: maggiorana, menta e origano ora sono citati nei passaggi."
   },
   {
+   "candidate": "B1-01",
+   "level": "fixed",
+   "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, source_total_min, source_verification, source_verified_at, source_url"
+  },
+  {
    "candidate": "B1-02",
    "level": "fixed",
    "message": "revisione M04: complexity_rating, complexity_why, steps, pairing — Tempo 32 confermato (pulizia sarde, mollica e arancia mentre l'acqua scalda); bollore a 10 minuti. Birra: Saison sostituita da Blanche, più reperibile e legata all'arancia."
   },
   {
+   "candidate": "B1-02",
+   "level": "fixed",
+   "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, source_total_min, source_verification, source_verified_at, source_url"
+  },
+  {
    "candidate": "B1-03",
    "level": "fixed",
    "message": "revisione M04: complexity_rating, complexity_why, ingredients_qty, steps, adapted_append — Pasta 160→180 g: è un piatto asciutto, non una minestra, anche con le patate. Patate invariate. Tempo 24 confermato. Complessità 1→2: tagli e cottura combinata, operazioni normali."
+  },
+  {
+   "candidate": "B1-03",
+   "level": "fixed",
+   "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, active_min, source_verification, source_verified_at, source_url"
   },
   {
    "candidate": "B1-04",
@@ -185,14 +1667,29 @@
    "message": "revisione M04: complexity_rating, complexity_why, steps, mistakes, pairing — Mantecatura del provolone spostata a fuoco spento (prima era a fuoco basso), con recupero della crema nei passaggi e negli errori. Complessità 3→4: frittura in più riprese ed emulsione sensibile alla temperatura. Tempo 35 confermato. Birra: Kölsch (poco reperibile) sostituita da Helles."
   },
   {
+   "candidate": "B1-07",
+   "level": "fixed",
+   "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
+  },
+  {
    "candidate": "B1-08",
    "level": "fixed",
    "message": "revisione M04: complexity_rating, complexity_why, ingredients_qty, steps, mistakes, adapted_append, substitutions_append — Pasta lasciata a 160 g: è una pasta e patate quasi minestra, con 280 g di patate e 120 g di provola, già molto ricca. Brodo 600→750 ml: con patate coperte e cottura risottata 600 ml non bastavano. Tempo 35 confermato."
   },
   {
+   "candidate": "B1-08",
+   "level": "fixed",
+   "message": "audit M07: description_it, substitutions, ingredients, servings, steps, prep_min, cook_min, total_min, active_min, source_verification, source_verified_at, source_url"
+  },
+  {
    "candidate": "B1-09",
    "level": "fixed",
    "message": "revisione M04: complexity_rating, complexity_why, total_min, prep_min, cook_min, active_min, steps, adapted_append — Sequenza di cottura riorganizzata per le orecchiette secche (12-13 min): prima le cime 3 minuti, poi la pasta, così le verdure non stracuociono (prima: cime 8 min + pasta 10). Tempo 35→30: pulizia delle cime mentre l'acqua scalda, pangrattato e acciughe mentre cuoce la pasta. Complessità 3→2."
+  },
+  {
+   "candidate": "B1-09",
+   "level": "fixed",
+   "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, source_total_min, source_verification, source_verified_at, source_url"
   },
   {
    "candidate": "B1-10",
@@ -205,6 +1702,11 @@
    "message": "revisione M04: complexity_rating, complexity_why, total_min, prep_min, cook_min, active_min, ingredients_qty, steps, mistakes, adapted_append — Pasta 160→180 g con lo stesso condimento (70 g di burro bastano). Tempo 20→22 (acqua 10 + pasta 10 + mantecatura 2). Aggiunto il recupero della salsa negli errori."
   },
   {
+   "candidate": "B1-11",
+   "level": "fixed",
+   "message": "audit M07: description_it, ingredients, servings, steps, prep_min, cook_min, total_min, source_total_min, source_verification, source_verified_at, source_url"
+  },
+  {
    "candidate": "B1-12",
    "level": "fixed",
    "message": "revisione M04: complexity_rating, complexity_why, total_min, prep_min, cook_min, active_min, ingredients_qty, steps, adapted_append — Pasta 160→180 g; condimento invariato (i pomodori secchi sono un accento). Tempo 18→22 (acqua 10 + pasta 10 + 2)."
@@ -215,9 +1717,19 @@
    "message": "revisione M04: complexity_rating, complexity_why, steps, mistakes — Guanciale da padella fredda per renderlo davvero croccante; acqua per la crema di pecorino prelevata prima di scolare. Tempo 23 confermato. Complessità 3 confermata (crema preparata in ciotola)."
   },
   {
+   "candidate": "B1-13",
+   "level": "fixed",
+   "message": "audit M07: description_it, ingredients, servings, steps, prep_min, cook_min, total_min, source_total_min, source_verification, source_verified_at, source_url"
+  },
+  {
    "candidate": "B1-14",
    "level": "fixed",
    "message": "revisione M04: complexity_rating, complexity_why, description_it, total_min, prep_min, cook_min, active_min, ingredients_qty, steps, adapted_append — Pasta 170→180 g; hummus invariato. Tempo 18→21 (acqua 10 + pasta 10 + 1); descrizione corretta di conseguenza (non più 'meno di venti minuti'). Limone e lime ora citati nei passaggi."
+  },
+  {
+   "candidate": "B1-14",
+   "level": "fixed",
+   "message": "audit M07: ingredients, servings, steps, source_verification, source_verified_at, source_url"
   },
   {
    "candidate": "B1-15",
@@ -225,9 +1737,19 @@
    "message": "revisione M04: complexity_rating, complexity_why, ingredients_qty, steps, mistakes, adapted_append — Pasta lasciata a 150 g: minestra asciutta con 300 g di borlotti. Acqua 500→600 ml, con una parte tenuta da parte per regolare la densità. Ditalini ora citati nei passaggi. Tempo 25 confermato."
   },
   {
+   "candidate": "B1-15",
+   "level": "fixed",
+   "message": "audit M07: ingredients, servings, steps, source_verification, source_verified_at, source_url"
+  },
+  {
    "candidate": "B1-16",
    "level": "fixed",
    "message": "revisione M04: complexity_rating, complexity_why, total_min, prep_min, cook_min, active_min, steps — Tempo 35→28: friarielli e salsiccia cuociono in parallelo mentre l'acqua bolle e la pasta cuoce (pulizia 12 + friarielli 12 + 2 di finitura). Sale ai friarielli e acqua di cottura tenuta da parte esplicitati."
+  },
+  {
+   "candidate": "B1-16",
+   "level": "fixed",
+   "message": "audit M07: description_it, mistakes, ingredients, servings, steps, prep_min, cook_min, total_min, active_min, source_verification, source_verified_at, source_url"
   },
   {
    "candidate": "B1-17",
@@ -235,9 +1757,19 @@
    "message": "revisione M04: complexity_rating, complexity_why, total_min, prep_min, cook_min, active_min, ingredients_qty, steps, adapted_append — Pasta 160→180 g (la fonte è già per 2, ma come piatto unico serve di più; 4 carciofi bastano). Passaggi riordinati: l'acqua va sul fuoco prima di pulire i carciofi. Tempo 40→35 (pulizia 15 + carciofi 12 + finitura), velocità invariata."
   },
   {
+   "candidate": "B1-17",
+   "level": "fixed",
+   "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, active_min, source_total_min, source_verification, source_verified_at, source_url"
+  },
+  {
    "candidate": "B1-18",
    "level": "fixed",
    "message": "revisione M04: complexity_rating, complexity_why, steps, food_safety — Passaggi riordinati (acqua sul fuoco prima di pulire le cozze), scarto delle cozze aperte/chiuse esplicitato nei passaggi. Complessità 4→3: molte fasi ma nessuna tecnica delicata. Cozze lasciate a 300 g come nella fonte (per 2): la sostituzione suggerisce 500 g per un sugo più ricco. Tempo 26 confermato."
+  },
+  {
+   "candidate": "B1-18",
+   "level": "fixed",
+   "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, source_total_min, source_verification, source_verified_at, source_url"
   },
   {
    "candidate": "B1-19",
@@ -245,9 +1777,19 @@
    "message": "revisione M04: complexity_rating, complexity_why, description_it, ingredients_qty, steps, food_safety, adapted_append — Pasta 160→180 g; condimento invariato. Tempo 22 confermato. Descrizione corretta: non è un primo 'da quindici minuti'. Uova strapazzate tolte dal fuoco ancora morbide ma rapprese."
   },
   {
+   "candidate": "B1-19",
+   "level": "fixed",
+   "message": "audit M07: description_it, food_safety, ingredients, servings, steps, prep_min, cook_min, total_min, source_total_min, source_verification, source_verified_at, source_url"
+  },
+  {
    "candidate": "B1-20",
    "level": "fixed",
    "message": "revisione M04: complexity_rating, complexity_why, total_min, prep_min, cook_min, active_min, steps, substitutions_append — Tempo 20→21 (acqua 10 + pasta 10 + 1). Possibile duplicato di #35 (conchiglie con tonno, pomodorini e capperi croccanti) e di #43 (mezze maniche al tonno, capperi e pomodorini, segnalato anche dalla pipeline): stessa base tonno-pomodorini-capperi, qui con olive e prezzemolo."
+  },
+  {
+   "candidate": "B1-20",
+   "level": "fixed",
+   "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, source_total_min, source_verification, source_verified_at, source_url"
   },
   {
    "candidate": "B1-21",
@@ -255,9 +1797,19 @@
    "message": "revisione M04: complexity_rating, complexity_why, total_min, prep_min, cook_min, active_min, steps — Tempo 20→21 (acqua 10 + pasta 10 + 1). Nient'altro da cambiare."
   },
   {
+   "candidate": "B1-21",
+   "level": "fixed",
+   "message": "audit M07: description_it, ingredients, servings, steps, source_verification, source_verified_at, source_url"
+  },
+  {
    "candidate": "B1-22",
    "level": "fixed",
    "message": "revisione M04: complexity_rating, complexity_why, ingredients_qty, steps, mistakes, pairing, adapted_append — Acqua 500→750 ml: tra cavolfiore e cottura risottata di 180 g di pasta 500 ml non bastavano. Pasta ora citata nei passaggi. Tempo 35 confermato. Abbinamenti: Asprinio (poco reperibile) → Pecorino d'Abruzzo, Dubbel → Weiss."
+  },
+  {
+   "candidate": "B1-22",
+   "level": "fixed",
+   "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, source_total_min, source_verification, source_verified_at, source_url"
   },
   {
    "candidate": "B1-23",
@@ -265,9 +1817,19 @@
    "message": "revisione M04: complexity_rating, complexity_why, ingredients_qty, steps, mistakes, adapted_append — Pasta lasciata a 150 g: minestra asciutta con 300 g di ceci. Acqua 600→750 ml, con una parte tenuta da parte per regolare la densità. Tempo 30 confermato."
   },
   {
+   "candidate": "B1-23",
+   "level": "fixed",
+   "message": "audit M07: description_it, mistakes, equipment, ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
+  },
+  {
    "candidate": "B1-24",
    "level": "fixed",
    "message": "revisione M04: complexity_rating, complexity_why, steps, mistakes, pairing — Passaggio di cottura della pasta reso esplicito (avviso risolto). Complessità 3→4: cottura in padella di ferro con crosticina da governare per 15 minuti. Tempo 25 confermato. Birra: Scotch Ale (ricercata) → Doppio malto ambrata."
+  },
+  {
+   "candidate": "B1-24",
+   "level": "fixed",
+   "message": "audit M07: source_verification, source_verified_at, source_url"
   },
   {
    "candidate": "B1-25",
@@ -275,14 +1837,29 @@
    "message": "revisione M04: complexity_rating, complexity_why, total_min, prep_min, cook_min, active_min, steps, pairing, substitutions_append — Tempo 20→22 (acqua 10 + pasta 11 + 1); la marinatura dei pomodori avviene mentre l'acqua scalda. Birra: American Wheat (poco reperibile) → Weiss."
   },
   {
+   "candidate": "B1-25",
+   "level": "fixed",
+   "message": "audit M07: description_it, equipment, ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
+  },
+  {
    "candidate": "B1-26",
    "level": "fixed",
    "message": "revisione M04: complexity_rating, complexity_why, description_it, steps, pairing — Passaggi riordinati (acqua sul fuoco per prima), rigatoni ora citati nei passaggi. Tempo 35 confermato (sugo e frittura in parallelo). Descrizione ripulita da un riferimento interno ('di questo gruppo'). Birra: English Bitter → Pils."
   },
   {
+   "candidate": "B1-26",
+   "level": "fixed",
+   "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
+  },
+  {
    "candidate": "B1-27",
    "level": "fixed",
    "message": "revisione M04: complexity_rating, complexity_why, source_evidence, steps, mistakes, pairing, adapted_append, source_verified_at — Procedimento riordinato secondo l'estratto della fonte: aglio e acciughe sciolte nell'olio, poi topinambur a fettine sottili cotti dolcemente circa 10 minuti in quel fondo (prima si rosolavano da soli e le acciughe arrivavano dopo). Prezzemolo e pepe dichiarati come aggiunte editoriali. Tempo 25 confermato. Birra: Altbier (ricercata) → Amber Ale. Evidenza della fonte aggiornata."
+  },
+  {
+   "candidate": "B1-27",
+   "level": "fixed",
+   "message": "audit M07: ingredients, servings, steps, source_verification, source_verified_at, source_url"
   },
   {
    "candidate": "B1-28",
@@ -292,7 +1869,7 @@
   {
    "candidate": "B1-28",
    "level": "fixed",
-   "message": "allergene \"pesce\" aggiunto da ingrediente"
+   "message": "audit M07: description_it, mistakes, substitutions, food_safety, allergens, tags, ingredients, servings, steps, source_verification, source_verified_at, source_url"
   },
   {
    "candidate": "B1-29",
@@ -300,14 +1877,29 @@
    "message": "revisione M04: complexity_rating, complexity_why, source_evidence, total_min, prep_min, cook_min, active_min, ingredients_remove, ingredients_add, steps, pairing, adapted_append, source_verified_at, title_it — Tempo 20→22 (acqua 10 + pasta 10 + 2). Complessità 2→3: la frittura lampo dei cruschi è il punto critico del piatto. Dagli estratti della fonte: mollica/pangrattato fritto confermato (non più facoltativo) e saltato con la pasta, prezzemolo aggiunto come guarnizione facoltativa, aglio dichiarato editoriale. Birra: Rauchbier (ricercata) → Lager ambrata. Dubbio: il titolo cita l'aglio, che la fonte non conferma; non l'ho cambiato."
   },
   {
+   "candidate": "B1-29",
+   "level": "fixed",
+   "message": "audit M07: description_it, ingredients, servings, steps, source_verification, source_verified_at, source_url"
+  },
+  {
    "candidate": "B2-01",
    "level": "fixed",
    "message": "revisione M04: complexity_rating, complexity_why — Nessuna modifica: dosi, passaggi e tempo 25 già coerenti."
   },
   {
+   "candidate": "B2-01",
+   "level": "fixed",
+   "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
+  },
+  {
    "candidate": "B2-02",
    "level": "fixed",
    "message": "revisione M04: complexity_rating, complexity_why — Nessuna modifica: tempo 20 coerente (acqua 10 + fettuccine 9 + 1)."
+  },
+  {
+   "candidate": "B2-02",
+   "level": "fixed",
+   "message": "audit M07: ingredients, servings, steps, source_verification, source_verified_at, source_url"
   },
   {
    "candidate": "B2-02",
@@ -320,6 +1912,11 @@
    "message": "revisione M04: complexity_rating, complexity_why — Complessità 1→2: il concentrato va tostato senza bruciarlo e la salsa regolata con l'acqua di cottura. Tempo 20 coerente."
   },
   {
+   "candidate": "B2-03",
+   "level": "fixed",
+   "message": "audit M07: ingredients, servings, steps, source_verification, source_verified_at, source_url"
+  },
+  {
    "candidate": "B2-04",
    "level": "fixed",
    "message": "revisione M04: complexity_rating, complexity_why, steps — Pasta lasciata a 160 g: piatto brodoso con 240 g di ceci e molte erbe. Tempo 30 confermato."
@@ -330,9 +1927,19 @@
    "message": "revisione M04: complexity_rating, complexity_why, total_min, prep_min, cook_min, active_min, steps, pairing — Tempo 18→22 (acqua 10 + pasta 10 + 2 di mantecatura lunga). Birra: Kölsch (poco reperibile) → Blanche."
   },
   {
+   "candidate": "B2-05",
+   "level": "fixed",
+   "message": "audit M07: ingredients, servings, steps, source_verification, source_verified_at, source_url"
+  },
+  {
    "candidate": "B2-06",
    "level": "fixed",
    "message": "revisione M04: complexity_rating, complexity_why, total_min, prep_min, cook_min, active_min, ingredients_qty, steps, pairing, adapted_append — Pasta 160→180 g; condimento invariato. Cottura della pasta separata dal bollore e portata a 12 minuti (tempo tipico delle conchiglie rigate): totale 18→24. Complessità 1→2 (capperi fritti e pomodorini in padella). Vino: Grillo → Frascati per non ripetere il trio di #20. Possibile duplicato di #20 (spaghetti alla eoliana) e di #43 (mezze maniche al tonno, capperi e pomodorini): stessa base tonno-pomodorini-capperi."
+  },
+  {
+   "candidate": "B2-06",
+   "level": "fixed",
+   "message": "audit M07: description_it, ingredients, servings, steps, source_verification, source_verified_at, source_url"
   },
   {
    "candidate": "B2-07",
@@ -340,14 +1947,29 @@
    "message": "revisione M04: complexity_rating, complexity_why, total_min, prep_min, cook_min, active_min, ingredients_qty, steps, pairing, adapted_append — Pasta 170→180 g; condimento invariato. Tempo 35→38: si aggiunge il preriscaldamento del forno (circa 10 minuti) prima dei 25 di cottura del cavolfiore; acqua della pasta in un passaggio a parte. Analcolico: kombucha → ginger beer, più facile da trovare."
   },
   {
+   "candidate": "B2-07",
+   "level": "fixed",
+   "message": "audit M07: description_it, substitutions, ingredients, servings, steps, prep_min, cook_min, total_min, active_min, source_total_min, source_verification, source_verified_at, source_url"
+  },
+  {
    "candidate": "B2-08",
    "level": "fixed",
    "message": "revisione M04: complexity_rating, complexity_why, ingredients_qty, steps, mistakes, adapted_append — Pasta 170→180 g (piatto unico per 2; condimento sufficiente, invariato). Procedimento riordinato: il cavolo nero cuoce nella stessa acqua della pasta ma viene ripescato dopo 5 minuti e frullato mentre i rigatoni finiscono di cuocere, così la pasta non aspetta scolata; scorza di limone ora usata nei passaggi. Tempi invariati (25 min: acqua 10 + pasta 12 + condimento 2 + 1). Complessità 3→2. Aggiunto rimedio per salsa densa/liquida."
   },
   {
+   "candidate": "B2-08",
+   "level": "warning",
+   "message": "passaggio 4: quantità scritta nel testo (\"25 g\"): non segue le persone"
+  },
+  {
    "candidate": "B2-09",
    "level": "fixed",
    "message": "revisione M04: complexity_rating, complexity_why, total_min, prep_min, cook_min, steps, mistakes, food_safety — Tempi ricontati per 2 persone 35→30 min (prep 8, cook 22): l'acqua scalda mentre si frigge la pasta e i ceci sobbollono, la pasta fresca cuoce 2-3 minuti; i 35 minuti della fonte erano per 4. Passaggi riscritti con i tempi coerenti, sale dell'acqua e rimedio per fondo troppo asciutto o brodoso. Complessità 3 confermata."
+  },
+  {
+   "candidate": "B2-09",
+   "level": "fixed",
+   "message": "audit M07: description_it, mistakes, substitutions, equipment, ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
   },
   {
    "candidate": "B2-10",
@@ -360,14 +1982,44 @@
    "message": "revisione M04: complexity_rating, complexity_why, description_it, total_min, prep_min, cook_min, ingredients_qty, ingredients_remove, ingredients_add, equipment, steps, food_safety, mistakes, substitutions, source_evidence, source_verified_at, adapted_append — Nuovi estratti della fonte (Half Baked Harvest): niente cottura risottata nel brodo (brodo tolto): la pasta si lessa e scola prima, poi salsiccia, asparagi e aglio nella stessa pentola; aggiunte olive verdi e salsa frullata di basilico ed erba cipollina con olio (olio 1→4 cucchiai, basilico 1→2 manciate). Orecchiette mantenute (titolo; la fonte usa pasta corta generica), 170→200 g. Tempi 30→35 min (prep 8, cook 27): con una sola pentola le fasi sono in sequenza (acqua 10 + pasta 13 + salsiccia 6 + asparagi 4 + 2). Complessità 2 confermata."
   },
   {
+   "candidate": "B2-11",
+   "level": "fixed",
+   "message": "audit M07: description_it, mistakes, substitutions, food_safety, equipment, ingredients, servings, steps, prep_min, cook_min, total_min, source_total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "B2-11",
+   "level": "fixed",
+   "message": "allergene \"solfiti\" aggiunto da ingrediente"
+  },
+  {
    "candidate": "B2-12",
    "level": "fixed",
    "message": "revisione M04: complexity_rating, complexity_why, total_min, prep_min, cook_min, ingredients_qty, ingredients_remove, ingredients_add, steps, mistakes, pairing, source_author, source_evidence, source_verified_at, adapted_append — Nuovi estratti della fonte (The Daily Meal, autore Famished Family): dosi allineate per 2 (spaghetti 180→200 g invece dei ~225 g della fonte, olio 4→3 cucchiai: 2 per il sugo come nella fonte + 1 per il pangrattato, peperoncino da pizzico facoltativo a mezzo cucchiaino); pangrattato 40→30 g, più della fonte (2 cucchiai) perché è la parte croccante del titolo; prezzemolo, non visto, ora facoltativo. Tempo 18→21 min (risolto l'avviso). Birra Gose → Blanche. Complessità 2. Simile a #11 e #52, non duplicato."
   },
   {
+   "candidate": "B2-12",
+   "level": "fixed",
+   "message": "audit M07: description_it, substitutions, ingredients, servings, steps, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "B2-12",
+   "level": "fixed",
+   "message": "allergene \"latte\" aggiunto da ingrediente"
+  },
+  {
    "candidate": "B3-01",
    "level": "fixed",
    "message": "revisione M04: complexity_rating, complexity_why, total_min, prep_min, cook_min, steps, mistakes — Tempo totale 18→23 min (acqua 10 + fusilli 11 + 2; risolto l'avviso), prep 5, cook 13; minuti dell'acqua 8→10. Dosi della caption invariate. Complessità 2 confermata. Aggiunto rimedio per pesto troppo denso o liquido."
+  },
+  {
+   "candidate": "B3-01",
+   "level": "fixed",
+   "message": "audit M07: description_it, mistakes, substitutions, allergens, equipment, ingredients, servings, steps, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "B3-01",
+   "level": "fixed",
+   "message": "allergene \"solfiti\" aggiunto da ingrediente"
   },
   {
    "candidate": "B3-02",
@@ -390,9 +2042,19 @@
    "message": "revisione M04: complexity_rating, complexity_why, description_it, ingredients_qty, ingredients_remove, ingredients_add, equipment, steps, food_safety, mistakes, source_url, source_publication, source_evidence, source_verified_at, adapted_append, title_it — Fonte passata alla scheda di Gambero Rosso con la ricetta di Giorgione (il video non dava estratti utili). Ingredienti allineati: aggiunti cipolla, olio e peperoncino; 'passata o pelati' → pelati schiacciati (250 g); salsiccia resa facoltativa (100 g) e guanciale 50→80 g perché resta la carne principale; vino non più facoltativo (40 ml); rigatoni 180→200 g; tuorli mantecati direttamente in padella fuori dal fuoco come nella fonte (via la ciotola). Ingredienti ricostruiti in ordine (rimossi e riaggiunti). Sicurezza: uova pastorizzate come scelta prudente. Tempi 30 min invariati. Complessità 4 confermata. Il titolo cita ancora la salsiccia, ora facoltativa: titolo non toccato."
   },
   {
+   "candidate": "B3-05",
+   "level": "fixed",
+   "message": "audit M07: description_it, food_safety, allergens, equipment, ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
+  },
+  {
    "candidate": "B3-06",
    "level": "fixed",
    "message": "revisione M04: complexity_rating, complexity_why, steps, food_safety, mistakes, substitutions_append — Tempi invariati (28 min) e complessità 3 confermata. Aggiunta avvertenza sulla vodka vicino alla fiamma, acqua 10 min e rimedio per salsa densa o liquida. Simile a #58 (versione vegana con gochujang e yogurt) e a #75 (rigatoni cremosi al gochujang), ma non duplicato."
+  },
+  {
+   "candidate": "B3-06",
+   "level": "fixed",
+   "message": "audit M07: description_it, mistakes, substitutions, equipment, ingredients, servings, steps, source_verification, source_verified_at, source_url"
   },
   {
    "candidate": "B3-07",
@@ -400,9 +2062,19 @@
    "message": "revisione M04: complexity_rating, complexity_why, total_min, prep_min, cook_min, steps, food_safety — Tempo totale 20→22 min (acqua 10 + spaghetti 10 + 2; risolto l'avviso), cook 14→12 coerente; acqua 10 min. Aggiunta indicazione di cottura completa dei gamberi. Complessità 2 confermata. Simile a #10 (aglio, olio, peperoncino e gamberi), qui con pomodorini: non duplicato."
   },
   {
+   "candidate": "B3-07",
+   "level": "fixed",
+   "message": "audit M07: ingredients, servings, steps, source_verification, source_verified_at, source_url"
+  },
+  {
    "candidate": "B3-08",
    "level": "fixed",
    "message": "revisione M04: complexity_rating, complexity_why, ingredients_rename, steps, food_safety, mistakes, pairing — Avvisi risolti: passaggi ora citano le mezze maniche e il formaggio; ingrediente rinominato 'gruviera (Gruyère)' per coerenza con il titolo. Tempi invariati (45 min, la caramellizzazione domina). Complessità 4→3: più fasi in parallelo ma nessuna emulsione davvero fragile grazie alla panna. Abbinamenti: Bière de garde → ambrata belga, sidro analcolico → succo di mela torbido con acqua frizzante (più reperibili). Aggiunte avvertenza sulla frittura e rimedio per salsa."
+  },
+  {
+   "candidate": "B3-08",
+   "level": "fixed",
+   "message": "audit M07: description_it, complexity_rating, complexity_why, food_safety, equipment, ingredients, servings, steps, prep_min, cook_min, total_min, active_min, source_verification, source_verified_at, source_url"
   },
   {
    "candidate": "B3-10",
@@ -415,14 +2087,29 @@
    "message": "revisione M04: complexity_rating, complexity_why, description_it, total_min, prep_min, cook_min, ingredients_qty, ingredients_rename, ingredients_remove, ingredients_add, steps, substitutions, source_evidence, source_verified_at, adapted_append — Nuovi estratti della fonte (Feel Good Foodie): aggiunti spinaci baby (60 g, a fine cottura); liquido solo acqua ('acqua o brodo vegetale' → 'acqua calda', il brodo non è nella fonte), 500→550 ml per la pasta portata da 180 a 200 g; parmigiano resta facoltativo e dichiarato non visto. Linguine mantenute (la fonte ammette pasta lunga). Tempo 20→22 min (prep 5 + 2 per il bollore + 12 + 1, liquido scaldato in parallelo). Complessità 1 confermata."
   },
   {
+   "candidate": "B3-11",
+   "level": "fixed",
+   "message": "audit M07: description_it, substitutions, ingredients, servings, steps, source_verification, source_verified_at, source_url"
+  },
+  {
    "candidate": "B3-12",
    "level": "fixed",
    "message": "revisione M04: complexity_rating, complexity_why, total_min, prep_min, cook_min, ingredients_qty, ingredients_remove, steps, mistakes, substitutions, source_evidence, source_verified_at, adapted_append, title_it, pasta_shape, pasta_alternatives — Nuovi estratti della fonte (Giadzy): tolti aglio e prezzemolo (non nella lista della fonte); dosi scalate da 6 a 2 (spaghetti 180→200 g, crema di peperoncino 1→0,5 cucchiaio, parmigiano 25→40 g; pangrattato 40 g e 1 limone già in linea). Spaghetti mantenuti per il titolo (la fonte usa caserecce: indicate come alternativa). Tempo 20→22 min (risolto l'avviso). Complessità 2. Simile a #41 e #12, non duplicato."
   },
   {
+   "candidate": "B3-12",
+   "level": "fixed",
+   "message": "audit M07: description_it, ingredients, servings, steps, prep_min, cook_min, total_min, source_total_min, source_verification, source_verified_at, source_url"
+  },
+  {
    "candidate": "B3-13",
    "level": "fixed",
    "message": "revisione M04: complexity_rating, complexity_why, title_it, description_it, total_min, prep_min, cook_min, ingredients_qty, ingredients_rename, ingredients_remove, ingredients_add, equipment, steps, mistakes, substitutions, pairing, source_evidence, source_verified_at, adapted_append — Nuovi estratti della fonte (scheda PBS, ricetta di Ed Giobbi fatta da Jacques Pépin): tolti i piselli (non visti), pomodorini → pomodoro maturo a dadini, cipollotto → cipolla dolce, erbe → erba cipollina; aggiunti mais, jalapeño (facoltativo, o peperoncino verde) e olive; olio 3→4 cucchiai; verdure al microonde come nella fonte (padella come alternativa nelle sostituzioni). Farfalle 180→200 g (la fonte le ammette). TITOLO cambiato perché piselli e pomodorini non ci sono più: 'Pasta primavera con zucchine, mais e pomodoro' (da confermare). Tempo 22→24 min (risolto l'avviso). Complessità 2. Vino: Pecorino."
+  },
+  {
+   "candidate": "B3-13",
+   "level": "fixed",
+   "message": "audit M07: description_it, mistakes, substitutions, equipment, ingredients, servings, steps, source_verification, source_verified_at, source_url"
   },
   {
    "candidate": "B4-01",
@@ -440,9 +2127,24 @@
    "message": "revisione M04: complexity_rating, complexity_why, ingredients_qty, steps, food_safety, adapted_append — Pasta 160→180 g (piatto unico per 2; salse invariate, sufficienti). Tempi 22 min confermati (acqua 10 + spaghetti 8 + salto 2 + 1). Passaggio del wok esplicitato come parallelo alla cottura della pasta; aggiunta indicazione di cottura completa del macinato. Complessità 2 confermata."
   },
   {
+   "candidate": "B4-02",
+   "level": "fixed",
+   "message": "audit M07: description_it, mistakes, ingredients, servings, steps, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "B4-02",
+   "level": "fixed",
+   "message": "allergene \"solfiti\" aggiunto da ingrediente"
+  },
+  {
    "candidate": "B4-03",
    "level": "fixed",
    "message": "revisione M04: complexity_rating, complexity_why, food_safety, mistakes, pairing — Tempi 35 min confermati. Aggiunta cottura completa del macinato e rimedio per sugo denso. Analcolico: calamansi poco reperibile → acqua frizzante con lime. Complessità 2 confermata."
+  },
+  {
+   "candidate": "B4-03",
+   "level": "fixed",
+   "message": "audit M07: description_it, ingredients, servings, steps, prep_min, cook_min, total_min, active_min, source_total_min, source_verification, source_verified_at, source_url"
   },
   {
    "candidate": "B4-04",
@@ -450,9 +2152,19 @@
    "message": "revisione M04: complexity_rating, complexity_why, ingredients_qty, steps, pairing, adapted_append — Pasta 160→180 g (piatto unico per 2; sugo e verdure sufficienti, invariati). Foglie di fieno greco citate nel passaggio (risolto l'avviso). Tempi 28 min confermati. Birra: India Pale Lager poco reperibile → lager chiara poco amara; lassi chiarito come si fa in casa. Complessità 2 confermata."
   },
   {
+   "candidate": "B4-04",
+   "level": "fixed",
+   "message": "audit M07: complexity_rating, complexity_why, ingredients, servings, steps, prep_min, cook_min, total_min, source_total_min, source_verification, source_verified_at, source_url"
+  },
+  {
    "candidate": "B4-05",
    "level": "fixed",
    "message": "revisione M04: complexity_rating, complexity_why, food_safety, steps, mistakes, pairing — Tempi 25 min confermati. Aggiunta avvertenza sulla vodka vicino alla fiamma e rimedio per salsa densa o separata. Analcolico: tè d'orzo coreano poco reperibile → ginger beer. Complessità 3 confermata (yogurt vegetale sensibile al calore). Simile a #47 (vodka e gochujang con guanciale) e #75, non duplicato."
+  },
+  {
+   "candidate": "B4-05",
+   "level": "fixed",
+   "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
   },
   {
    "candidate": "B4-06",
@@ -460,9 +2172,24 @@
    "message": "revisione M04: complexity_rating, complexity_why, ingredients_qty, steps, food_safety, pairing, adapted_append — Pasta 170→180 g (condimento sufficiente, invariato). Champignon citati nel passaggio (risolto l'avviso). Tempi 25 min confermati. Birra: Gose poco reperibile → Weiss. Aggiunta nota sui funghi coltivati. Complessità 2 confermata."
   },
   {
+   "candidate": "B4-06",
+   "level": "fixed",
+   "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, source_total_min, source_verification, source_verified_at, source_url"
+  },
+  {
    "candidate": "B4-07",
    "level": "fixed",
    "message": "revisione M04: complexity_rating, complexity_why, total_min, prep_min, cook_min, ingredients_qty, steps, food_safety, mistakes, pairing, adapted_append, substitutions_append — Acqua di cottura 400→500 ml: per 180 g di spaghetti in una pentola servono circa 2,5-3 volte il peso della pasta (più 150 ml di bevanda a fine cottura). Tempi 25→28 min (prep 6, cook 22): funghi 6 + porro 3 + bollore 2 + pasta 11 + mantecatura 2 + 1, in sequenza nella stessa pentola; acqua scaldata nel bollitore. Complessità 3→2. Aggiunta nota sui funghi coltivati e rimedio per liquido. Analcolico: hojicha → tè verde freddo."
+  },
+  {
+   "candidate": "B4-07",
+   "level": "fixed",
+   "message": "audit M07: title_it, description_it, pasta_shape, pasta_alternatives, substitutions, complexity_rating, complexity_why, ingredients, servings, steps, prep_min, cook_min, total_min, source_total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "B4-07",
+   "level": "fixed",
+   "message": "allergene \"sesamo\" aggiunto da ingrediente"
   },
   {
    "candidate": "B4-07",
@@ -477,12 +2204,22 @@
   {
    "candidate": "B4-08",
    "level": "fixed",
+   "message": "audit M07: complexity_rating, complexity_why, description_it, ingredients, servings, steps, prep_min, cook_min, total_min, source_total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "B4-08",
+   "level": "fixed",
    "message": "allergene \"solfiti\" aggiunto da ingrediente"
   },
   {
    "candidate": "B4-09",
    "level": "fixed",
    "message": "revisione M04: complexity_rating, complexity_why, total_min, prep_min, cook_min, steps, pairing — Tempo totale 15→16 min (acqua 10 + noodles 4 + risciacquo e condimento 2), cook 9→6 coerente con la sola cottura; acqua 10 min. Complessità 2→1. Analcolico: oolong poco reperibile → acqua frizzante con lime e cetriolo."
+  },
+  {
+   "candidate": "B4-09",
+   "level": "fixed",
+   "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, source_total_min, source_verification, source_verified_at, source_url"
   },
   {
    "candidate": "B4-09",
@@ -495,9 +2232,19 @@
    "message": "revisione M04: complexity_rating, complexity_why, steps, pairing — Tempi 16 min confermati (acqua 10 + noodles 4 + 2; i cipollotti friggono mentre l'acqua scalda). Birra: Kölsch → Helles, più reperibile. Complessità 2 confermata."
   },
   {
+   "candidate": "B4-10",
+   "level": "fixed",
+   "message": "audit M07: adapted_append, ingredients, servings, steps, prep_min, cook_min, total_min, source_total_min, source_verification, source_verified_at, source_url"
+  },
+  {
    "candidate": "B4-11",
    "level": "fixed",
    "message": "revisione M04: complexity_rating, complexity_why, total_min, prep_min, cook_min, steps, pairing — Tempo totale 18→21 min (acqua 10 + fettuccine 9 + 2; risolto l'avviso), prep 5, cook 11. Vino: Chenin Blanc poco reperibile → Riesling secco. Complessità 2 confermata. Allergene uova aggiunto dalla pipeline per le fettuccine: prudente (molte secche sono all'uovo)."
+  },
+  {
+   "candidate": "B4-11",
+   "level": "fixed",
+   "message": "audit M07: adapted_append, ingredients, servings, steps, prep_min, cook_min, total_min, source_total_min, source_verification, source_verified_at, source_url"
   },
   {
    "candidate": "B4-11",
@@ -515,9 +2262,29 @@
    "message": "revisione M04: complexity_rating, complexity_why, total_min, prep_min, cook_min, steps, food_safety — Tempo totale 20→24 min (acqua 10 + spaghetti 11 + salto 2 + 1; risolto l'avviso), cook 13→14; champignon citati nel passaggio (risolto l'avviso). Aggiunta nota sui funghi coltivati. Complessità 2 confermata."
   },
   {
+   "candidate": "B4-13",
+   "level": "fixed",
+   "message": "audit M07: mistakes, description_it, ingredients, servings, steps, prep_min, cook_min, total_min, source_total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "B4-13",
+   "level": "fixed",
+   "message": "allergene \"soia\" aggiunto da ingrediente"
+  },
+  {
    "candidate": "B4-14",
    "level": "fixed",
    "message": "revisione M04: complexity_rating, complexity_why, description_it, ingredients_qty, ingredients_rename, ingredients_remove, ingredients_add, steps, mistakes, substitutions, pairing, source_evidence, source_verified_at, adapted_append — Nuovi estratti della fonte (Vegan Richa): crema con cipolla e senape in polvere come nella fonte (senape anche in crema), bevanda di soia 80→120 ml, aglio 2→1 spicchio solo con gli asparagi (nella crema non è visto), erba finale basilico ('prezzemolo o basilico' → 'basilico', risolto l'avviso), formaggio vegetale grattugiato facoltativo. Tofu lasciato a 150 g (la fonte ne usa ~200 g per 4: qui più crema per 200 g di pasta). Fusilli mantenuti per il titolo (la fonte usa fettuccine: indicate come alternativa), 170→200 g. Tempi 24 min confermati. Complessità 3→2."
+  },
+  {
+   "candidate": "B4-14",
+   "level": "fixed",
+   "message": "audit M07: complexity_rating, complexity_why, mistakes, description_it, ingredients, servings, steps, prep_min, cook_min, total_min, source_total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "B4-14",
+   "level": "fixed",
+   "message": "allergene \"frutta-a-guscio\" aggiunto da ingrediente"
   },
   {
    "candidate": "B4-14",
@@ -532,6 +2299,11 @@
   {
    "candidate": "B4-15",
    "level": "fixed",
+   "message": "audit M07: substitutions, description_it, ingredients, servings, steps, prep_min, cook_min, total_min, source_total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "B4-15",
+   "level": "fixed",
    "message": "allergene \"uova\" aggiunto da ingrediente"
   },
   {
@@ -540,9 +2312,19 @@
    "message": "revisione M04: complexity_rating, complexity_why, description_it, total_min, prep_min, cook_min, ingredients_qty, ingredients_remove, ingredients_add, steps, mistakes, substitutions, source_evidence, source_verified_at, adapted_append — Nuovi estratti della fonte (Muy Bueno): tolto il formaggio spalmabile (non nella fonte); aggiunto mezzo dado da brodo nella salsa (vegetale, per mantenere il piatto vegetariano; la fonte usa quello di pollo, indicato nelle sostituzioni); formaggio finale 'parmigiano o cotija' al posto di feta/ricotta salata (risolto l'avviso); spaghetti spezzati in tre, 180→200 g; dosi verso la proporzione della fonte senza copiarla (panna acida 100→150 g, latte 60→100 ml, cipolla 0,25→0,5 e aglio 1→2 divisi tra salsa e fondo, burro 10→15 g). Acqua messa sul fuoco subito: totale 32→30 min. Complessità 3 confermata."
   },
   {
+   "candidate": "B4-16",
+   "level": "fixed",
+   "message": "audit M07: tags, description_it, substitutions, food_safety, ingredients, servings, steps, prep_min, cook_min, total_min, active_min, source_total_min, source_verification, source_verified_at, source_url"
+  },
+  {
    "candidate": "B4-17",
    "level": "fixed",
    "message": "revisione M04: complexity_rating, complexity_why, total_min, prep_min, cook_min, steps, pairing — Tempo totale 17→20 min (acqua 10 + spaghetti sottili 8 + 2; risolto l'avviso), cook 10 coerente; acqua 10 min. Vino: Assyrtiko poco reperibile → Vermentino di Sardegna; birra 'Pilsner ceca' → Pils. Complessità 1 confermata."
+  },
+  {
+   "candidate": "B4-17",
+   "level": "fixed",
+   "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, source_total_min, source_verification, source_verified_at, source_url"
   },
   {
    "candidate": "B4-18",
@@ -555,9 +2337,19 @@
    "message": "revisione M04: complexity_rating, complexity_why, ingredients_qty, food_safety, adapted_append — Pasta 160→180 g (piatto unico per 2; sugo con 200 g di carne sufficiente, invariato). Tempi 28 min confermati. Aggiunta cottura completa del macinato. Complessità 3 confermata."
   },
   {
+   "candidate": "B4-19",
+   "level": "fixed",
+   "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, source_total_min, source_verification, source_verified_at, source_url"
+  },
+  {
    "candidate": "B4-20",
    "level": "fixed",
    "message": "revisione M04: complexity_rating, complexity_why, total_min, prep_min, cook_min, steps, pairing — Tempo totale 15→21 min (acqua 10 + spaghetti 9 + 2; risolto l'avviso), prep 4, cook 11; acqua 10 min. Vino: Malagousia poco reperibile → Fiano di Avellino. Complessità 2 confermata."
+  },
+  {
+   "candidate": "B4-20",
+   "level": "fixed",
+   "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, source_total_min, source_verification, source_verified_at, source_url"
   },
   {
    "candidate": "B4-21",
@@ -565,9 +2357,19 @@
    "message": "revisione M04: complexity_rating, complexity_why, prep_min, cook_min, total_min, active_min, ingredients_qty, ingredients_add, steps, mistakes, pairing, adapted_append — Orzo da 160 a 180 g (piatto unico) con brodo da 450 a 550 ml perché è cotto come un risotto; limone intero (metà a spicchi per servire, come nella fonte); aggiunto sale q.b. da usare solo alla fine; passaggio di cottura reso esplicito; tempi ricalcolati (24→25); vino più reperibile."
   },
   {
+   "candidate": "B4-21",
+   "level": "fixed",
+   "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
+  },
+  {
    "candidate": "B4-22",
    "level": "fixed",
    "message": "revisione M04: complexity_rating, complexity_why, prep_min, cook_min, total_min, ingredients_qty, steps, food_safety, substitutions — Spaghetti da 170 a 180 g; tempi 20→22 (acqua 10 + pasta 9 + mantecatura); parmigiano e peperoncino citati nei passaggi; sicurezza sulla cottura dei gamberi. Simile a #10 e #48 (gamberi e spaghetti) ma con burro e limone: non duplicato."
+  },
+  {
+   "candidate": "B4-22",
+   "level": "fixed",
+   "message": "audit M07: description_it, mistakes, ingredients, servings, steps, prep_min, cook_min, total_min, source_total_min, source_verification, source_verified_at, source_url"
   },
   {
    "candidate": "B4-23",
@@ -580,9 +2382,24 @@
    "message": "revisione M04: complexity_rating, complexity_why, steps, mistakes — Organizzazione rivista: l'acqua della pasta va sul fuoco quando le lenticchie iniziano a sobbollire (prima finiva oltre i 40 minuti dichiarati); noci, origano e timo citati nei passaggi; recupero del ragù asciutto con acqua di cottura. Tempi invariati (40)."
   },
   {
+   "candidate": "B4-24",
+   "level": "fixed",
+   "message": "audit M07: title_it, pasta_shape, pasta_alternatives, description_it, adapted_append, ingredients, servings, steps, prep_min, cook_min, total_min, active_min, source_total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "B4-24",
+   "level": "fixed",
+   "message": "allergene \"uova\" aggiunto da ingrediente"
+  },
+  {
    "candidate": "B4-25",
    "level": "fixed",
    "message": "revisione M04: complexity_rating, complexity_why, steps, mistakes — Complessità 3→2 (frullare una crema di anacardi non è una tecnica delicata); tolta la frullatura del sugo bollente (rischio schizzi), la crema si unisce al sugo a fiamma bassa; salatura dell'acqua esplicita. Tempi invariati (30, come la fonte)."
+  },
+  {
+   "candidate": "B4-25",
+   "level": "fixed",
+   "message": "audit M07: complexity_rating, complexity_why, ingredients, servings, steps, prep_min, cook_min, total_min, source_total_min, source_verification, source_verified_at, source_url"
   },
   {
    "candidate": "B4-26",
@@ -590,9 +2407,19 @@
    "message": "revisione M04: complexity_rating, complexity_why, prep_min, cook_min, total_min, ingredients_qty, steps, pairing — Penne da 160 a 180 g (latte e verdure sufficienti); salsa preparata mentre cuoce la pasta invece che dopo averla scolata; formaggio fuori dal fuoco; tempi 28→25 (acqua 10 + pasta 11 + 2, salsa in parallelo: il totale precedente sommava fasi parallele); birra più reperibile."
   },
   {
+   "candidate": "B4-26",
+   "level": "fixed",
+   "message": "audit M07: description_it, ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
+  },
+  {
    "candidate": "B4-27",
    "level": "fixed",
    "message": "revisione M04: source_evidence, complexity_rating, complexity_why, prep_min, cook_min, total_min, ingredients_rename, ingredients_qty, ingredients_remove, ingredients_add, steps, substitutions, mistakes, food_safety, adapted_append, source_verified_at — Allineata ai nuovi estratti della fonte: soffritto nel burro (non olio di semi), aggiunti funghi, sedano e carota, pomodori freschi con passata facoltativa, curry malese per carne in polvere stemperato in acqua, brodo granulare facoltativo, tolto lo zucchero (non visto). Più verdure da tagliare: tempi 30→38. Acqua della pasta messa sul fuoco all'inizio; cottura completa del macinato."
+  },
+  {
+   "candidate": "B4-27",
+   "level": "fixed",
+   "message": "audit M07: description_it, mistakes, food_safety, ingredients, servings, steps, prep_min, cook_min, total_min, active_min, source_verification, source_verified_at, source_url"
   },
   {
    "candidate": "B4-27",
@@ -610,9 +2437,24 @@
    "message": "revisione M04: source_evidence, complexity_rating, complexity_why, prep_min, cook_min, total_min, active_min, ingredients_rename, ingredients_qty, ingredients_remove, equipment, steps, substitutions, mistakes, adapted_append, source_verified_at, pasta_shape, pasta_alternatives — Allineata ai nuovi estratti: rimessa la gratinatura in forno con manchego (metodo della fonte, il tempo regge: 25→35); chorizo rosolato e tolto, cipolla e sugo cotti nel suo grasso; tolti aglio, paprika, zucchero e origano (non visti); manchego al posto del grana; penne come nella fonte, maccheroni come variante (formato del catalogo invariato)."
   },
   {
+   "candidate": "B4-28",
+   "level": "fixed",
+   "message": "audit M07: title_it, pasta_shape, pasta_alternatives, description_it, mistakes, equipment, ingredients, servings, steps, prep_min, cook_min, total_min, active_min, source_total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "B4-28",
+   "level": "fixed",
+   "message": "allergene \"solfiti\" aggiunto da ingrediente"
+  },
+  {
    "candidate": "B4-29",
    "level": "fixed",
    "message": "revisione M04: source_evidence, complexity_rating, complexity_why, prep_min, cook_min, total_min, ingredients_qty, ingredients_rename, steps, substitutions, food_safety, pairing, adapted_append, source_verified_at — Allineata ai nuovi estratti: shichimi togarashi come peperoncino (fiocchi di peperoncino in alternativa), pomodorini 150→300 g, soia 1,5→2 cucchiai, aglio 2→1 spicchio come nella fonte; olio e cipollotto/nori dichiarati come aggiunte. Spaghetti da 170 a 180 g; tempi 20→22 (acqua 10 + pasta 9 + mantecatura); sicurezza sulla cottura dei gamberi; vino e birra più reperibili."
+  },
+  {
+   "candidate": "B4-29",
+   "level": "fixed",
+   "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
   },
   {
    "candidate": "B4-29",
@@ -627,6 +2469,11 @@
   {
    "candidate": "B4-30",
    "level": "fixed",
+   "message": "audit M07: description_it, mistakes, ingredients, servings, steps, prep_min, cook_min, total_min, source_total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "B4-30",
+   "level": "fixed",
    "message": "allergene \"uova\" aggiunto da ingrediente"
   },
   {
@@ -635,14 +2482,29 @@
    "message": "revisione M04: complexity_rating, complexity_why, steps — Pasta lasciata a 160 g perché il piatto contiene 200 g di patate (fonte: patate e pasta in rapporto 2:1); formato citato nel passaggio di cottura; recupero della salsa. Tempi invariati (35, cipolle stufate 20 minuti in parallelo)."
   },
   {
+   "candidate": "B5-01",
+   "level": "fixed",
+   "message": "audit M07: complexity_rating, complexity_why, ingredients, servings, steps, prep_min, cook_min, total_min, active_min, source_verification, source_verified_at, source_url"
+  },
+  {
    "candidate": "B5-02",
    "level": "fixed",
    "message": "revisione M04: complexity_rating, complexity_why, steps, pairing — Quark/ricotta ed erbe citati con il loro nome nei passaggi; vino ungherese (Furmint) sostituito con uno stile reperibile in Italia. Tempi invariati (20 = acqua 10 + pasta 7 + finitura)."
   },
   {
+   "candidate": "B5-02",
+   "level": "fixed",
+   "message": "audit M07: pasta_shape, pasta_alternatives, mistakes, ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
+  },
+  {
    "candidate": "B5-03",
    "level": "fixed",
    "message": "revisione M04: complexity_rating, complexity_why, ingredients_qty, steps — Pappardelle da 160 a 180 g (gorgonzola sufficiente); salsa fuori dal bollore; recupero della crema. Tempi invariati (20 = acqua 10 + pasta 8 + finitura). L'allergene uova deriva dalle pappardelle secche, di norma all'uovo: corretto."
+  },
+  {
+   "candidate": "B5-03",
+   "level": "fixed",
+   "message": "audit M07: description_it, mistakes, ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
   },
   {
    "candidate": "B5-03",
@@ -655,9 +2517,19 @@
    "message": "revisione M04: complexity_rating, complexity_why, prep_min, cook_min, total_min, steps — Complessità 3→2 (salsa al frullatore, nessuna tecnica delicata); tempi 20→23 (acqua 10 + spaghetti 10 + condimento; il soffritto da far intiepidire e frullare occupa i primi 12 minuti)."
   },
   {
+   "candidate": "B5-04",
+   "level": "fixed",
+   "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
+  },
+  {
    "candidate": "B5-05",
    "level": "fixed",
    "message": "revisione M04: complexity_rating, complexity_why — Complessità 3→2: pesto crudo al mixer o al mortaio, nessuna cottura del condimento. Tempi invariati (25 = acqua 10 + busiate secche 14 + 1)."
+  },
+  {
+   "candidate": "B5-05",
+   "level": "fixed",
+   "message": "audit M07: complexity_rating, complexity_why, description_it, equipment, mistakes, ingredients, servings, steps, prep_min, cook_min, total_min, active_min, source_total_min, source_verification, source_verified_at, source_url"
   },
   {
    "candidate": "B5-06",
@@ -665,9 +2537,19 @@
    "message": "revisione M04: complexity_rating, complexity_why, prep_min, cook_min, total_min, steps — Tempi 18→22 (acqua 10 + spaghetti 10 + condimento; salsa preparata mentre l'acqua scalda); recupero della salsa troppo densa."
   },
   {
+   "candidate": "B5-06",
+   "level": "fixed",
+   "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
+  },
+  {
    "candidate": "B5-07",
    "level": "fixed",
    "message": "revisione M04: complexity_rating, complexity_why, pairing — Complessità 3→2: tutto in una padella in sequenza, nessuna tecnica delicata; analcolico più reperibile. Tempi invariati (30). L'allergene uova deriva dalle tagliatelle secche, di norma all'uovo: corretto."
+  },
+  {
+   "candidate": "B5-07",
+   "level": "fixed",
+   "message": "audit M07: complexity_rating, complexity_why, description_it, ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
   },
   {
    "candidate": "B5-07",
@@ -680,9 +2562,19 @@
    "message": "revisione M04: complexity_rating, complexity_why, steps, pairing — Formaggio citato con il suo nome nel passaggio finale; complessità 3→2; birra e analcolico più reperibili (karkadè = agua de jamaica). Tempi invariati (25)."
   },
   {
+   "candidate": "B5-08",
+   "level": "fixed",
+   "message": "audit M07: complexity_rating, complexity_why, description_it, mistakes, ingredients, servings, steps, prep_min, cook_min, total_min, source_total_min, source_verification, source_verified_at, source_url"
+  },
+  {
    "candidate": "B5-09",
    "level": "fixed",
    "message": "revisione M04: complexity_rating, complexity_why, prep_min, cook_min, total_min, steps — Tempi 22→23 (acqua 10 + 4 in acqua + 7 nel vino + mantecatura); riduzione del vino avviata quando l'acqua sta per bollire; recupero del fondo troppo liquido o asciutto."
+  },
+  {
+   "candidate": "B5-09",
+   "level": "fixed",
+   "message": "audit M07: complexity_rating, complexity_why, mistakes, description_it, ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
   },
   {
    "candidate": "B5-10",
@@ -690,9 +2582,19 @@
    "message": "revisione M04: complexity_rating, complexity_why, steps — Formato citato nel passaggio di cottura; recupero dell'emulsione. Tempi invariati (30: zucca, pinoli e burro nocciola si fanno in sequenza nella stessa padella mentre l'acqua scalda e la pasta cuoce)."
   },
   {
+   "candidate": "B5-10",
+   "level": "fixed",
+   "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, source_total_min, source_verification, source_verified_at, source_url"
+  },
+  {
    "candidate": "B5-11",
    "level": "fixed",
    "message": "revisione M04: complexity_rating, complexity_why, steps — Complessità 3→2 (copertura croccante fatta prima e sugo semplice, nessuna coordinazione delicata); la pasta va calata quando il sugo è a metà, così pasta e sugo finiscono insieme. Tempi invariati (30)."
+  },
+  {
+   "candidate": "B5-11",
+   "level": "fixed",
+   "message": "audit M07: mistakes, description_it, ingredients, servings, steps, prep_min, cook_min, total_min, source_total_min, source_verification, source_verified_at, source_url"
   },
   {
    "candidate": "B5-12",
@@ -700,9 +2602,19 @@
    "message": "revisione M04: complexity_rating, complexity_why, food_safety — Aggiunta nota di sicurezza sul finocchietto selvatico raccolto (ombrellifere tossiche simili). Dosi, passaggi e tempi (35) già coerenti."
   },
   {
+   "candidate": "B5-12",
+   "level": "fixed",
+   "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
+  },
+  {
    "candidate": "B5-13",
    "level": "fixed",
    "message": "revisione M04: complexity_rating, complexity_why, prep_min, cook_min, total_min, steps, pairing — Tempi 22→23 (acqua 10 + maccheroni 11 + saltatura e impiattamento); analcolico reperibile al posto del kvas; recupero se troppo asciutto."
+  },
+  {
+   "candidate": "B5-13",
+   "level": "fixed",
+   "message": "audit M07: mistakes, ingredients, servings, steps, prep_min, cook_min, total_min, source_total_min, source_verification, source_verified_at, source_url"
   },
   {
    "candidate": "B5-14",
@@ -710,9 +2622,19 @@
    "message": "revisione M04: complexity_rating, complexity_why, prep_min, cook_min, total_min, steps — Tempi 18→22 (acqua 10 + fusilli 11 + 1); tolto il sale ai pomodorini all'inizio, in contraddizione con l'errore segnalato: si assaggia alla fine."
   },
   {
+   "candidate": "B5-14",
+   "level": "fixed",
+   "message": "audit M07: mistakes, ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
+  },
+  {
    "candidate": "B5-15",
    "level": "fixed",
    "message": "revisione M04: complexity_rating, complexity_why, prep_min, cook_min, total_min, steps, food_safety, pairing — Tempi 18→22 (acqua 10 + ditali 10 + mantecatura); sicurezza: uova pastorizzate come scelta prudente (la freschezza non basta); birra più reperibile."
+  },
+  {
+   "candidate": "B5-15",
+   "level": "fixed",
+   "message": "audit M07: complexity_rating, complexity_why, food_safety, ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
   },
   {
    "candidate": "B5-16",
@@ -720,9 +2642,19 @@
    "message": "revisione M04: complexity_rating, complexity_why, mistakes — Ricetta coerente (tempi 25 = acqua 10 + penne 11 + salsa in parallelo); aggiunto solo il recupero della salsa troppo densa."
   },
   {
+   "candidate": "B5-16",
+   "level": "fixed",
+   "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, source_total_min, source_verification, source_verified_at, source_url"
+  },
+  {
    "candidate": "B5-17",
    "level": "fixed",
    "message": "revisione M04: complexity_rating, complexity_why, prep_min, cook_min, total_min, active_min, steps, adapted_append — Pasta lasciata a 160 g: con 3 uova, pancetta e scamorza è un piatto molto ricco e la padella da 20-22 cm non ne contiene di più. Tempi 35→40: prima mancavano i 10 minuti dell'acqua (10 + 9 + 3 + cottura 15 + riposo 2). Pancetta e scamorza preparate mentre l'acqua scalda."
+  },
+  {
+   "candidate": "B5-17",
+   "level": "fixed",
+   "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, active_min, source_verification, source_verified_at, source_url"
   },
   {
    "candidate": "B5-18",
@@ -730,9 +2662,19 @@
    "message": "revisione M04: complexity_rating, complexity_why, prep_min, cook_min, total_min, steps — Tempi 16→19 (acqua 10 + tagliatelle 7 + finitura); piselli cotti mentre l'acqua scalda."
   },
   {
+   "candidate": "B5-18",
+   "level": "fixed",
+   "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
+  },
+  {
    "candidate": "B5-19",
    "level": "fixed",
    "message": "revisione M04: complexity_rating, complexity_why, mistakes — Complessità 3→2; recupero della salsa. Tempi invariati (25). Dubbio non risolvibile qui: la regola allergeni della pipeline segna 'uova' per qualunque nome con 'fettuccine', anche 'di semola' (ricetta vegana): va corretta in scripts/build-catalog.ts."
+  },
+  {
+   "candidate": "B5-19",
+   "level": "fixed",
+   "message": "audit M07: complexity_rating, complexity_why, ingredients, servings, steps, prep_min, cook_min, total_min, source_total_min, source_verification, source_verified_at, source_url"
   },
   {
    "candidate": "B5-20",
@@ -740,9 +2682,19 @@
    "message": "revisione M04: complexity_rating, complexity_why, prep_min, cook_min, total_min, active_min, pairing — Fusilli lasciati a 160 g: con 120 g di cannellini e molte verdure è un piatto unico (legumi). Tempi 25→35: va incluso il riposo di 10 minuti indicato nel passaggio (acqua 10 + pasta 11 + raffreddamento 2 + condimento 2 + riposo 10). Vino reperibile al posto del Torrontés."
   },
   {
+   "candidate": "B5-20",
+   "level": "fixed",
+   "message": "audit M07: title_it, description_it, mistakes, food_safety, ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
+  },
+  {
    "candidate": "B5-21",
    "level": "fixed",
    "message": "revisione M04: complexity_rating, complexity_why, prep_min, cook_min, total_min, steps — Tempi 15→19 (acqua 10 + tagliatelle secche 7 + mantecatura); recupero della salsa."
+  },
+  {
+   "candidate": "B5-21",
+   "level": "fixed",
+   "message": "audit M07: title_it, description_it, mistakes, ingredients, servings, steps, prep_min, cook_min, total_min, source_total_min, source_verification, source_verified_at, source_url"
   },
   {
    "candidate": "B5-22",
@@ -750,9 +2702,19 @@
    "message": "revisione M04: complexity_rating, complexity_why, steps — Tempi già coerenti (35: ragù 33 minuti con pasta in parallelo); aggiunta l'acqua di cottura per legare e la cottura completa del macinato nel passaggio."
   },
   {
+   "candidate": "B5-22",
+   "level": "fixed",
+   "message": "audit M07: title_it, description_it, mistakes, ingredients, servings, steps, prep_min, cook_min, total_min, active_min, source_verification, source_verified_at, source_url"
+  },
+  {
    "candidate": "B5-23",
    "level": "fixed",
    "message": "revisione M04: complexity_rating, complexity_why, prep_min, cook_min, total_min, steps — Tempi 14→17 (acqua 10 + fettuccine fresche 3 + mantecatura 3 + servizio); recupero della crema che si rapprende. Pasta fresca 220 g ≈ 160 g di secca: dose corretta per 2."
+  },
+  {
+   "candidate": "B5-23",
+   "level": "fixed",
+   "message": "audit M07: complexity_rating, complexity_why, ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
   },
   {
    "candidate": "B5-24",
@@ -760,14 +2722,34 @@
    "message": "revisione M04: complexity_rating, complexity_why, ingredients_qty, steps, mistakes, food_safety, adapted_append — Pasta da 160 a 180 g (calamari e pomodorini bastano). I calamari erano cotti 2 minuti e poi altri 12 nel sugo (cottura intermedia che li rende gommosi, in contraddizione con l'errore segnalato): ora si scottano, si tolgono e tornano in padella solo per l'ultimo minuto. Tempi invariati (30)."
   },
   {
+   "candidate": "B5-24",
+   "level": "fixed",
+   "message": "audit M07: mistakes, description_it, ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
+  },
+  {
    "candidate": "B5-25",
    "level": "fixed",
    "message": "revisione M04: complexity_rating, complexity_why, steps — Pasta lasciata a 150 g: è uno stufato di pasta e lenticchie (240 g sgocciolate) con pane fritto, piatto unico con legumi. Pasta cotta mentre le cipolle friggono, per stare nei 35 minuti. Dubbio non risolvibile qui: la pipeline segna 'uova' per 'fettuccine di semola' (ricetta vegana), va corretta la regola in scripts/build-catalog.ts."
   },
   {
+   "candidate": "B5-25",
+   "level": "fixed",
+   "message": "audit M07: description_it, mistakes, complexity_rating, complexity_why, ingredients, servings, steps, prep_min, cook_min, total_min, active_min, source_verification, source_verified_at, source_url"
+  },
+  {
    "candidate": "B5-26",
    "level": "fixed",
    "message": "revisione M04: complexity_rating, complexity_why, pairing — Birra reperibile al posto della bière de garde. Tempi (26), dosi e passaggi già coerenti."
+  },
+  {
+   "candidate": "B5-26",
+   "level": "fixed",
+   "message": "audit M07: description_it, mistakes, ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M4-001",
+   "level": "fixed",
+   "message": "audit M07: description_it, equipment, substitutions, mistakes, complexity_rating, complexity_why, adapted_append, ingredients, servings, steps, prep_min, cook_min, total_min, source_total_min, source_verification, source_verified_at, source_url"
   },
   {
    "candidate": "M4-001",
@@ -778,6 +2760,351 @@
    "candidate": "M4-001",
    "level": "fixed",
    "message": "allergene \"latte\" aggiunto da ingrediente"
+  },
+  {
+   "candidate": "M4-EXT-001",
+   "level": "fixed",
+   "message": "audit M07: ingredients, servings, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M4-EXT-002",
+   "level": "fixed",
+   "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M4-EXT-003",
+   "level": "fixed",
+   "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M4-EXT-004",
+   "level": "fixed",
+   "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M4-EXT-005",
+   "level": "fixed",
+   "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M4-EXT-006",
+   "level": "fixed",
+   "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M4-EXT-007",
+   "level": "fixed",
+   "message": "audit M07: title_it, description_it, complexity_why, mistakes, visual, adapted_append, ingredients, servings, steps, prep_min, cook_min, total_min, source_total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M4-EXT-007",
+   "level": "fixed",
+   "message": "allergene \"pesce\" aggiunto da ingrediente"
+  },
+  {
+   "candidate": "M4-EXT-008",
+   "level": "fixed",
+   "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, source_total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M4-EXT-013",
+   "level": "fixed",
+   "message": "audit M07: food_safety, ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M4-EXT-014",
+   "level": "fixed",
+   "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M4-EXT-015",
+   "level": "fixed",
+   "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M4-EXT-016",
+   "level": "fixed",
+   "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M4-EXT-017",
+   "level": "fixed",
+   "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, source_total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M4-EXT-018",
+   "level": "fixed",
+   "message": "audit M07: food_safety, ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M4-EXT-019",
+   "level": "fixed",
+   "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M4-EXT-020",
+   "level": "fixed",
+   "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M4-EXT-021",
+   "level": "fixed",
+   "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, active_min, source_total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M4-EXT-022",
+   "level": "fixed",
+   "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M4-EXT-023",
+   "level": "fixed",
+   "message": "audit M07: title_it, ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M4-EXT-030",
+   "level": "fixed",
+   "message": "audit M07: allergens, ingredients, servings, steps, prep_min, cook_min, total_min, source_total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M4-EXT-032",
+   "level": "fixed",
+   "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M4-EXT-035",
+   "level": "fixed",
+   "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, source_total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M4-EXT-038",
+   "level": "fixed",
+   "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M4-EXT-039",
+   "level": "fixed",
+   "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M4-EXT-042",
+   "level": "fixed",
+   "message": "audit M07: complexity_rating, complexity_why, ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M4-EXT-044",
+   "level": "fixed",
+   "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, source_total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M4-EXT-046",
+   "level": "fixed",
+   "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M5-EXT-003",
+   "level": "fixed",
+   "message": "audit M07: title_it, ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M5-EXT-003",
+   "level": "fixed",
+   "message": "allergene \"latte\" aggiunto da ingrediente"
+  },
+  {
+   "candidate": "M5-EXT-006",
+   "level": "fixed",
+   "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M5-EXT-008",
+   "level": "fixed",
+   "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M5-EXT-010",
+   "level": "fixed",
+   "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M5-EXT-013",
+   "level": "fixed",
+   "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M5-EXT-016",
+   "level": "fixed",
+   "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, source_total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M5-EXT-019",
+   "level": "fixed",
+   "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M5-EXT-022",
+   "level": "fixed",
+   "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, source_total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M5-EXT-025",
+   "level": "fixed",
+   "message": "audit M07: title_it, description_it, pasta_shape, pasta_alternatives, complexity_why, equipment, source_evidence, ingredients, servings, steps, prep_min, cook_min, total_min, active_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M5-EXT-030",
+   "level": "fixed",
+   "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, source_total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M5-EXT-035",
+   "level": "fixed",
+   "message": "audit M07: complexity_rating, complexity_why, substitutions, ingredients, servings, steps, prep_min, cook_min, total_min, source_total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M5-EXT-037",
+   "level": "fixed",
+   "message": "audit M07: equipment, ingredients, servings, steps, prep_min, cook_min, total_min, source_total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M5-EXT-039",
+   "level": "fixed",
+   "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, source_total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M5-EXT-048",
+   "level": "fixed",
+   "message": "audit M07: food_safety, substitutions, ingredients, servings, steps, prep_min, cook_min, total_min, source_total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M5-EXT-048",
+   "level": "fixed",
+   "message": "allergene \"pesce\" aggiunto da ingrediente"
+  },
+  {
+   "candidate": "M5-EXT-048",
+   "level": "fixed",
+   "message": "allergene \"arachidi\" aggiunto da ingrediente"
+  },
+  {
+   "candidate": "M5-EXT-050",
+   "level": "fixed",
+   "message": "audit M07: description_it, source_publication, source_author, source_evidence, substitutions, equipment, ingredients, servings, steps, prep_min, cook_min, total_min, source_total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M5-EXT-054",
+   "level": "fixed",
+   "message": "audit M07: description_it, food_safety, ingredients, servings, steps, prep_min, cook_min, total_min, active_min, source_total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M5-EXT-057",
+   "level": "fixed",
+   "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M5-EXT-059",
+   "level": "fixed",
+   "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, source_total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M5-EXT-060",
+   "level": "fixed",
+   "message": "audit M07: equipment, ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M5-EXT-061",
+   "level": "fixed",
+   "message": "audit M07: title_it, description_it, complexity_rating, complexity_why, equipment, substitutions, mistakes, ingredients, servings, steps, prep_min, cook_min, total_min, active_min, source_total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M5-EXT-062",
+   "level": "fixed",
+   "message": "audit M07: title_it, pasta_alternatives, ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M5-EXT-063",
+   "level": "fixed",
+   "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M5-EXT-064",
+   "level": "fixed",
+   "message": "audit M07: food_safety, ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M5-EXT-068",
+   "level": "fixed",
+   "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, source_total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M5-EXT-070",
+   "level": "fixed",
+   "message": "audit M07: title_it, description_it, equipment, substitutions, ingredients, servings, steps, prep_min, cook_min, total_min, active_min, source_total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M5-EXT-072",
+   "level": "fixed",
+   "message": "audit M07: description_it, substitutions, mistakes, equipment, ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M5-EXT-073",
+   "level": "fixed",
+   "message": "audit M07: title_it, ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M5-EXT-074",
+   "level": "fixed",
+   "message": "audit M07: food_safety, ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M5-EXT-078",
+   "level": "fixed",
+   "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M5-EXT-079",
+   "level": "fixed",
+   "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M5-EXT-080",
+   "level": "fixed",
+   "message": "audit M07: mistakes, source_evidence, ingredients, servings, steps, prep_min, cook_min, total_min, active_min, source_total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M6-EXT-002",
+   "level": "fixed",
+   "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, active_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M6-EXT-003",
+   "level": "fixed",
+   "message": "audit M07: ingredients, servings, steps, prep_min, cook_min, total_min, active_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M6-EXT-004",
+   "level": "fixed",
+   "message": "audit M07: title_it, description_it, complexity_why, equipment, substitutions, mistakes, food_safety, ingredients, servings, steps, prep_min, cook_min, total_min, active_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M6-EXT-005",
+   "level": "fixed",
+   "message": "audit M07: equipment, substitutions, ingredients, servings, steps, prep_min, cook_min, total_min, active_min, source_total_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M6-EXT-008",
+   "level": "fixed",
+   "message": "audit M07: complexity_why, equipment, food_safety, ingredients, servings, steps, prep_min, cook_min, total_min, active_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M6-EXT-009",
+   "level": "fixed",
+   "message": "audit M07: allergens, food_safety, equipment, ingredients, servings, steps, prep_min, cook_min, total_min, active_min, source_verification, source_verified_at, source_url"
+  },
+  {
+   "candidate": "M6-EXT-010",
+   "level": "fixed",
+   "message": "audit M07: title_it, description_it, complexity_rating, complexity_why, equipment, substitutions, ingredients, servings, steps, prep_min, cook_min, total_min, active_min, source_total_min, source_verification, source_verified_at, source_url"
   }
  ],
  "findings": [
