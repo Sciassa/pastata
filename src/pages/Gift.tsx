@@ -24,6 +24,7 @@ export default function Gift() {
   const navigate = useNavigate();
   const [taps, setTaps] = useState(0);
   const [gift, setGift] = useState<GiftStatus | null>(null);
+  const [giftFailed, setGiftFailed] = useState(false);
   const [justOpened, setJustOpened] = useState(false);
   useEffect(() => {
     if (!backend?.gift || status === 'loading') return;
@@ -31,7 +32,7 @@ export default function Gift() {
     backend.gift
       .status()
       .then((g) => alive && setGift(g))
-      .catch(() => undefined);
+      .catch(() => alive && setGiftFailed(true));
     return () => {
       alive = false;
     };
@@ -44,6 +45,8 @@ export default function Gift() {
     reload();
   }, [refreshRole, reload]);
   const toUnwrap = Boolean(gift?.available && !gift.mine) && !justOpened;
+  // Finché il server non ha detto se il regalo è da scartare, lo spazio dei pulsanti resta riservato: niente salti.
+  const giftPending = Boolean(backend?.gift) && gift === null && !giftFailed;
   const owner = readProfile(settings.profile).ownerName;
   const ded = readDedication(settings.dedication);
   const n = ready ? recipes.length : null;
@@ -73,10 +76,12 @@ export default function Gift() {
           {ded.signature && <p className="gift__sign t-muted">— {ded.signature}</p>}
         </div>
 
-        {toUnwrap ? (
+        {giftPending ? (
+          <div className="gift__actions gift__actions--live" aria-busy="true" />
+        ) : toUnwrap ? (
           <Unwrap onRedeemed={onRedeemed} onPeek={open} />
         ) : (
-          <div className="gift__actions">
+          <div className={`gift__actions${backend?.gift ? ' gift__actions--live' : ''}`}>
             {(justOpened || gift?.mine) && (
               <p className="gift__yours" role="status">
                 {justOpened ? 'Scartato. Questo ricettario adesso è tuo.' : 'Questo ricettario è tuo.'}
@@ -89,7 +94,8 @@ export default function Gift() {
           </div>
         )}
 
-        <FirstPastata status={status} />
+        {/* Finché il regalo è da scartare c'è un solo invito ad accedere: quello del percorso «scarta». */}
+        {!toUnwrap && !giftPending && <FirstPastata status={status} />}
 
         <div className="gift__duo">
           <button type="button" className="gift__mascot" aria-label="La seppia" onClick={() => setTaps((t) => t + 1)}>
@@ -170,7 +176,7 @@ function Unwrap({ onRedeemed, onPeek }: { onRedeemed: () => Promise<void>; onPee
 
   if (!open)
     return (
-      <div className="gift__actions">
+      <div className="gift__actions gift__actions--live">
         <button type="button" className="btn btn--primary btn--xl gift__open" onClick={() => setOpen(true)}>
           Scarta il regalo
         </button>

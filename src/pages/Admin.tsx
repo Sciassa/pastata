@@ -60,6 +60,7 @@ function Panel() {
     );
   return (
     <>
+      <ActiveTabInView tab={tab} />
       <p className="t-small t-muted">Ruolo: {role ? ROLE_LABELS[role] : '—'}. I permessi sono controllati dal server, non solo da questa pagina.</p>
       <div className="tabs" role="tablist" aria-label="Sezioni del pannello">
         {tabs.map(([k, l]) => (
@@ -654,6 +655,17 @@ function PhotoStorage() {
       </button>
     </section>
   );
+}
+
+/** Su schermi stretti le sezioni scorrono in orizzontale: quella aperta deve restare visibile. */
+function ActiveTabInView({ tab }: { tab: string }) {
+  useEffect(() => {
+    const show = () => document.getElementById(`tab-${tab}`)?.scrollIntoView({ inline: 'center', block: 'nearest' });
+    show();
+    window.addEventListener('resize', show);
+    return () => window.removeEventListener('resize', show);
+  }, [tab]);
+  return null;
 }
 
 /** Codice regalo monouso: si crea qui, si vede una volta sola, e chi lo usa diventa proprietario. */

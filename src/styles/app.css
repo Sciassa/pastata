@@ -3271,6 +3271,11 @@ textarea.input {
   gap: var(--s-3);
   justify-items: start;
 }
+/* Versione vera: lo stato del regalo arriva dal server; l'altezza riservata evita che la pagina salti. */
+.gift__actions--live {
+  min-height: 7.25rem;
+  align-content: start;
+}
 .gift__yours {
   font-weight: 800;
   font-style: italic;
@@ -3299,7 +3304,10 @@ textarea.input {
   text-transform: uppercase;
 }
 .gift__code {
-  font-size: clamp(1rem, 4.6vw, 1.25rem);
+  /* 23 caratteri su una riga anche a 320 px; mai sotto 16 px (iOS ingrandirebbe la pagina al tocco) */
+  font-size: clamp(1rem, 4.1vw, 1.25rem);
+  letter-spacing: clamp(0px, 0.35vw, 0.06em);
+  padding-inline: var(--s-2);
   text-align: center;
   min-height: 56px;
 }
@@ -3315,7 +3323,8 @@ textarea.input {
   box-shadow: none;
 }
 .gift-code {
-  font-size: clamp(1.05rem, 4.4vw, 1.5rem);
+  font-size: clamp(0.95rem, 3.9vw, 1.5rem);
+  letter-spacing: clamp(0px, 0.35vw, 0.06em);
   overflow-wrap: anywhere;
   user-select: all;
 }
