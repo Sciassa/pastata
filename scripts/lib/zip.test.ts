@@ -27,7 +27,8 @@ describe('archivio ZIP del backup foto', () => {
     expect(JSON.parse(out)).toEqual(['foto/001-a.webp', 'manifest.json']);
     expect(new Uint8Array(readFileSync(join(dir, 'foto', '001-a.webp')))).toEqual(a);
     expect(readFileSync(join(dir, 'manifest.json'), 'utf8')).toBe('{"foto":1,"nota":"èàù"}');
-  });
+    // Su Windows il primo avvio di python3 può superare da solo i 5 secondi predefiniti (visto in CI: 8,9 s).
+  }, 30_000);
 
   it('impronta SHA-256', async () => {
     expect(await sha256Hex(new TextEncoder().encode('abc'))).toBe('ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad');

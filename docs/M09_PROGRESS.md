@@ -24,6 +24,22 @@ Per riprendere dopo un'interruzione: «Riprendi da docs/M09_PROGRESS.md».
 | M09.10 | Documentazione e procedura di rilascio | fatto |
 | M09.11 | Revisione di sicurezza indipendente, audit finale, pull request | fatto |
 
+## Revisione M09.1 (prima del merge, 17.12.2026)
+
+Passaggio mirato chiesto da Pietro dopo la sua revisione. Niente architettura nuova, niente grafica.
+
+| Punto | Cosa c'era | Cosa c'è ora | Stato |
+|---|---|---|---|
+| 1. Tetto di 215 durante il deploy | Il tetto valeva solo per le scritture dal pannello: 213 di base + 2 del pannello, pubblicando 215 di base, dava 217 | `deploy` prenota l'elenco nuovo in D1 (`catalog_lists`, migrazione 0002) con una sola istruzione condizionale; il Worker rispetta il proprio elenco e quelli in vigore; il ripristino di un backup rifiuta oltre 215 | fatto |
+| 2. Deploy e rollback | Dopo la pubblicazione, se i controlli fallivano restava online la versione difettosa | `scripts/ops/deploy-flow.ts`: ritorno automatico alla versione precedente quando è sicuro; migrazioni dichiarate `additive`/`breaking`; procedura manuale in `DISASTER_RECOVERY.md` §3 | fatto; **non provato su Cloudflare vero** |
+| 3. Inattività Google OAuth | Una riga nella guida | `GOOGLE_OAUTH_RECOVERY.md` con la regola ufficiale, ripristino, credenziali nuove, verifica dell'identità, valutazione passkey; comando `account:relink` | fatto; identità con credenziali nuove **dedotta, non provata** |
+| 4. Quota fotografie | Le foto eliminate ma non ancora ripulite non contavano | Conto di attive + in caricamento + da ripulire (migrazione 0003); `storage:audit` (orfane, mancanti, prova + vero sullo stesso GB); `storage:clean-preview` | fatto |
+| 5. Windows | Comandi provati solo su Linux | Job `windows` nella CI (PowerShell 5.1 + Node 26, PowerShell 7 + Node 22) da una cartella con spazi; `.gitattributes`; note nella guida | fatto |
+| 6. Verifica finale | — | Vedi «Test eseguiti» | fatto |
+
+Commit: `234e0cd`, `df5078e` (Windows) · `2dec483` (tetto) · `06fdb6a` (deploy, foto) · `2b8deaa` (identità Google) ·
+`7e18bfc` · `eb7cadc` (recupero Google) · `45b8991` (documentazione) e successivi.
+
 ## Decisioni
 
 Elenco completo in `DECISIONS.md` (voci del 17.12.2026). Le principali:
@@ -72,26 +88,29 @@ Elenco completo in `DECISIONS.md` (voci del 17.12.2026). Le principali:
 | Suite | Esito |
 |---|---|
 | Tipi e stile | 0 errori |
-| Test del sito e degli script | 90/90 |
-| Test dell'API (D1 e KV emulati) | 120/120 |
+| Test del sito e degli script | 117/117 |
+| Test dell'API (D1 e KV emulati) | 133/133 |
 | Prove nel browser, versione vera (backend in memoria) | 68/68 |
 | Prove nel browser, demo | 18/18 |
 | Prove nel browser, stack vero in locale | 12/12 |
 | Build vera e demo con controllo | ok (90 e 96 file) |
 | Prova di deploy senza pubblicare, due ambienti | ok |
-| Controlli su GitHub | riusciti sull'ultimo commit controllato |
+| Controlli su GitHub (Linux + due job Windows) | vedi la pull request per l'ultimo commit |
 
 Dettaglio: `M09_TEST_REPORT.md`.
 
 ## Test ancora mancanti
 
-Tutto ciò che richiede account veri: deploy, D1 e KV remoti, Google, dominio, telefono reale, Windows, token di
-deploy, `wrangler rollback`, Time Travel. Elenco: `M09_RELEASE_STATUS.md` §3.
+Tutto ciò che richiede account veri: deploy, D1 e KV remoti, Google, dominio, telefono reale, token di deploy,
+`wrangler rollback`, Time Travel. Su Windows i comandi senza account sono provati in CI; resta la prima
+esecuzione sul PC di Pietro. Elenco: `M09_RELEASE_STATUS.md` §3.
 
 ## Problemi aperti
 
 - Lighthouse mobile sotto 90 nelle misure locali (Home 78–80, Ricette 70). Da rimisurare sul sito vero.
 - Insieme minimo di permessi del token Cloudflare per il deploy automatico: non verificato.
+- Il ritorno automatico alla versione precedente non è mai stato eseguito su Cloudflare vero: la logica è provata
+  con Cloudflare simulato. Alla prima pubblicazione sopra una versione pre-M09.1 non scatta (per scelta).
 - Nessun problema bloccante noto nel codice.
 
 ## Prossimo passo esatto

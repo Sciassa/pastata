@@ -1,7 +1,7 @@
 # PASTATA?! — rapporto dei test (M09)
 
-Ultimo giro completo: 17.12.2026, sul commit `0025b18` (codice identico ad `a0b9c12`; i commit successivi toccano
-solo documenti). Eseguito in un ambiente Linux di sviluppo, non su Windows.
+Ultimo giro completo: 17.12.2026 (sera), dopo la revisione M09.1, sul commit `45b8991`. Eseguito in un ambiente
+Linux di sviluppo; i comandi senza account sono provati anche su Windows in GitHub Actions (§7).
 
 ## 1. Risultati
 
@@ -9,25 +9,25 @@ solo documenti). Eseguito in un ambiente Linux di sviluppo, non su Windows.
 |---|---|---|---|---|
 | Tipi (sito + Worker) | `npm run typecheck` | — | 0 errori | locale |
 | Stile | `npm run lint` | — | 0 errori | locale |
-| Test del sito e degli script | `npm run test:unit` | 90 | 0 | locale |
-| Test dell'API | `npm run test:worker` | 120 | 0 | locale, D1 e KV **emulati** (miniflare), Google **finto** |
+| Test del sito e degli script | `npm run test:unit` | 117 | 0 | locale |
+| Test dell'API | `npm run test:worker` | 133 | 0 | locale, D1 e KV **emulati** (miniflare), Google **finto** |
 | Prove nel browser, versione vera | `npm run test:e2e` | 68 | 0 | locale, backend **in memoria** |
 | Prove nel browser, demo | `npm run test:e2e:demo` | 18 | 0 | locale |
 | Prove nel browser, stack vero | `npm run test:e2e:worker` | 12 | 0 | locale: Worker + D1 + KV emulati (`wrangler dev`), Google **finto** |
 | Build vera + controllo | `npm run build` | 90 file | 0 | locale |
 | Build demo + controllo | `npm run build:demo` | 96 file | 0 | locale |
 | Prova di deploy, prova e produzione | `npm run deploy:check` | 2 | 0 | **simulato** (`--dry-run`: compila e valida, non pubblica) |
-| Controlli su GitHub | workflow «Controlli» | ultimo commit: riuscito | — | reale (GitHub Actions), stesse suite |
+| Controlli su GitHub | workflow «Controlli» | vedi la pull request | — | reale (GitHub Actions): stesse suite su Linux, più i due job Windows |
 
 Nessun test è stato eliminato o saltato. Un'asserzione è stata **cambiata di proposito**: il test sul limite
 globale dei tentativi del regalo affermava che anche il codice giusto veniva bloccato; dopo la revisione di
 sicurezza afferma che il codice giusto passa e quello sbagliato no (`M09_SECURITY_AUDIT.md` §2, punto 2).
 
-Confronto con la partenza (`main` prima di M09): 79 test del sito → 90; 0 test dell'API → 120;
+Confronto con la partenza (`main` prima di M09): 79 test del sito → 90 (M09) → 117 (M09.1); 0 test dell'API → 120 → 133;
 68 prove nel browser → 68; 18 demo → 18; 0 prove sullo stack → 12. I test RLS su Postgres (`test:db`) non
 esistono più: le stesse regole sono coperte dai test dell'API (`M09_MIGRATION_AUDIT.md` §4).
 
-## 2. Cosa coprono i test dell'API (120)
+## 2. Cosa coprono i test dell'API (133)
 
 | File | Argomenti |
 |---|---|
@@ -35,7 +35,12 @@ esistono più: le stesse regole sono coperte dai test dell'API (`M09_MIGRATION_A
 | `gift.test.ts` | Forma del codice, creazione, riscatto, uso unico, due riscatti insieme, limiti ai tentativi (anche simultanei), scadenza, revoca, creatore escluso, codici di prova rifiutati in produzione, inviti da proprietario in sospeso |
 | `diary.test.ts` | Numerazione, permessi sulle voci, voti (anche con scritture contemporanee), schema D1 e vincoli, transazioni, errori puliti, origini ammesse, solo HTTPS in produzione, corpo con tetto |
 | `photos.test.ts` | Controllo dei byte (anche JPEG veri), metadati, caricamento, permessi, tentativi ripetuti, KV che fallisce o ritarda, voce eliminata durante il caricamento, eliminazione, soglie di spazio, caricamenti simultanei |
-| `catalog.test.ts` | Permessi sul catalogo, tetto di 215 (archiviare libera posti, riattivare a catalogo pieno, salvataggi contemporanei), impostazioni, raccolte, decisioni, proposte |
+| `catalog.test.ts` | Permessi sul catalogo, tetto di 215 (archiviare libera posti, riattivare a catalogo pieno, salvataggi contemporanei), impostazioni, raccolte, decisioni, proposte. **M09.1:** tetto mentre si pubblica un catalogo nuovo (213 + 2 con una versione da 215: rifiutata; prenotazione e scrittura dal pannello in gara; due versioni attive insieme; identificativi sovrapposti; ricette di base archiviate o eliminate) |
+
+Aggiunte di M09.1 negli altri file: `auth.test.ts` «credenziali Google sostituite: identità delle persone» (3);
+`photos.test.ts` spazio delle foto eliminate non ancora ripulite (2). Test degli script: `deploy-flow.test.ts` (15:
+ordine dei passi, rifiuto per il tetto, ritorno automatico e ogni caso in cui non scatta), `migrations.test.ts` (5:
+ogni migrazione dichiarata «additive» aggiunge soltanto), `storage-audit.test.ts` (3), `npm-args.test.ts` (4).
 
 ## 3. Cosa coprono le prove sullo stack vero in locale (12)
 
@@ -94,7 +99,32 @@ costruisce le pagine.
 | Cookie `__Host-` e intestazioni dietro Cloudflare | Serve il deploy | `npm run health:check` |
 | Deploy automatico da GitHub con token dedicato; permessi minimi del token | Serve un token | `DEPLOYMENT_GUIDE.md` §6 |
 | Catalogo mensile su GitHub contro il sito vero | Serve il sito | dopo il rilascio |
-| `wrangler rollback` e `d1 time-travel` | Agiscono solo su Cloudflare | `DISASTER_RECOVERY.md` |
+| `wrangler rollback`, `wrangler deployments status` e `d1 time-travel` | Agiscono solo su Cloudflare. La logica che li usa è provata con Cloudflare simulato | `DISASTER_RECOVERY.md` §3 |
+| Prenotazione del catalogo su D1 remoto | Provata su D1 emulato | primo `deploy:preview` |
+| Stesso identificativo Google con credenziali nuove | Serve Google vero | `GOOGLE_OAUTH_RECOVERY.md` §5 (facoltativo) |
+| `storage:audit` e `storage:clean-preview` su KV remoto | Provati su KV locale | dopo la prova generale A8 |
 | Installazione e uso su un Nothing Phone reale | Nessun dispositivo | Fase D |
-| Comandi su Windows PowerShell | Ambiente di sviluppo Linux. Gli script sono Node/TypeScript senza comandi di shell specifici | Fase A |
+| Comandi su Windows che richiedono un account (login, setup, segreti, deploy vero) | Servono account reali. Quelli senza account sono provati in CI (§7). Non riproducibile in CI: il blocco degli script di PowerShell su un PC appena installato (rimedio nella guida, A2) | Fase A |
 | Stampa della cartolina e lettura del QR dalla carta | Serve una stampante | C5 |
+
+## 7. Windows (GitHub Actions, `windows-latest`)
+
+Job `windows` di `.github/workflows/ci.yml`, due combinazioni: Windows PowerShell 5.1 con Node LTS (oggi 26) e
+PowerShell 7 con Node 22. Il progetto viene scaricato in una cartella con spazi (`Documenti di Pietro\pastata`),
+con i fine riga di Windows. Lo script `scripts/ci/windows-guide.ps1` esegue, come farebbe Pietro:
+
+| Passo | Cosa verifica |
+|---|---|
+| `npm install` | Installazione su Windows |
+| `npm run setup:check` | Si ferma solo su «Accesso a Cloudflare» (atteso senza account) |
+| `npm run catalog:check` | Catalogo valido |
+| `npm run gift:status -- --preview`, `owner:bootstrap -- --production --email …` | Le opzioni dopo `--` arrivano ai comandi: ognuno dichiara l'ambiente giusto e si ferma perché non collegato |
+| `setup:local`, `db:migrate:local`, `owner:bootstrap`, `gift:status` in locale | Database locale |
+| `import:pastata-001 -- 'private\foto di prova\pastata-001.jpg' --dry-run` | Percorso con `\` e spazi |
+| `backup:export`, `backup:verify`, `backup:restore --dry-run`; rifiuto di `docs\backup` | Percorsi Windows; mai backup nel repository |
+| `storage:audit`, `storage:clean-preview -- --local --dry-run`, rifiuto di `--production` | Comandi nuovi |
+| `deploy:check` | Build e prova di deploy senza pubblicare |
+| `npx playwright install chromium`, `print:postcard` | I PDF della cartolina esistono |
+| `npm test` | Tutte le suite |
+
+Nessun segreto di produzione è usato: il job non ha accesso a Cloudflare.

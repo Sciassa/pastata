@@ -15,7 +15,9 @@ Le riserve:
 1. Nessuna verifica su infrastruttura reale (elenco al §3). La prova generale con due account Google (fase A8
    della guida) è il vero collaudo e va fatta **prima** di creare il codice regalo vero.
 2. Lighthouse mobile sotto 90 nelle misure locali (Home 78–80, Ricette 70).
-3. I comandi sono stati provati su Linux, non su Windows.
+3. Su Windows sono provati in automatico i comandi che non richiedono account (job `windows` della CI); quelli con
+   account (login, setup, segreti, deploy vero) si provano per la prima volta sul PC di Pietro.
+4. Il ritorno automatico alla versione precedente (M09.1) è provato con Cloudflare simulato, non su Cloudflare vero.
 
 ## 1. Criteri di accettazione
 
@@ -29,7 +31,7 @@ Le riserve:
 | D1 configurabile con procedura documentata | sì, **non provata su account vero** | `cloudflare:setup`, `db:migrate:remote` |
 | KV configurabile con procedura documentata | sì, **non provata su account vero** | `cloudflare:setup` |
 | Le fotografie sono private e compresse | sì | Servite solo dal Worker; circa 300 KB, massimo 500 KB |
-| Il limite di 215 è realmente imposto | sì | Nel Worker, anche con salvataggi contemporanei |
+| Il limite di 215 è realmente imposto | sì | Nel Worker, anche con salvataggi contemporanei; da M09.1 anche mentre si pubblica un catalogo nuovo |
 | Il login Google è implementato | sì, **non provato con Google vero** | Provato con un provider finto che usa lo stesso protocollo |
 | Il codice regalo è monouso e sicuro | sì | 100 bit, solo HMAC nel database, riscatto atomico |
 | Non devo conoscere l'email di Seppia | sì | Seppia entra con il suo Google e scrive il codice |
@@ -46,7 +48,7 @@ Le riserve:
 | La documentazione è aggiornata | sì | Elenco al §4 |
 | Guida Windows passo passo | sì | `OPERAZIONI_PIETRO.md` |
 | Audit economico | sì | `M09_COSTS_AND_LIMITS.md` |
-| Strategia di rollback | sì | `DISASTER_RECOVERY.md` |
+| Strategia di rollback | sì | Automatica nel deploy quando è sicuro, manuale in `DISASTER_RECOVERY.md` §3 |
 | Pull request aperta, non unita | sì | Sciassa/pastata, pull request 4 |
 | Test che richiedono infrastruttura reale indicati | sì | §3 e `M09_TEST_REPORT.md` §6 |
 
@@ -69,8 +71,11 @@ Le riserve:
 - Installazione sul Nothing Phone e catalogo offline.
 - Deploy automatico da GitHub e permessi del token (facoltativo).
 - Catalogo mensile contro il sito vero.
-- `wrangler rollback` e Time Travel di D1.
-- Comandi su Windows PowerShell.
+- `wrangler rollback` (anche quello automatico del deploy), `wrangler deployments status`, Time Travel di D1.
+- Prenotazione del catalogo su D1 remoto (primo `deploy:preview`).
+- Che Google dia lo stesso identificativo alla stessa persona con credenziali nuove (facoltativo, `GOOGLE_OAUTH_RECOVERY.md` §5).
+- `storage:audit` e `storage:clean-preview` su KV remoto (dopo la prova generale).
+- Comandi con account su Windows PowerShell; criterio di esecuzione degli script su un PC nuovo (A2).
 - Stampa della cartolina e lettura del QR dalla carta.
 
 ## 4. Documentazione
@@ -80,6 +85,7 @@ Le riserve:
 | `OPERAZIONI_PIETRO.md` | nuovo |
 | `M09_ARCHITECTURE.md`, `M09_MIGRATION_AUDIT.md`, `M09_SECURITY_AUDIT.md`, `M09_TEST_REPORT.md`, `M09_COSTS_AND_LIMITS.md`, `M09_RELEASE_STATUS.md`, `M09_PROGRESS.md` | nuovi |
 | `DISASTER_RECOVERY.md`, `GIFT_REDEMPTION.md`, `README.md` | nuovi |
+| `GOOGLE_OAUTH_RECOVERY.md` | nuovo (M09.1) |
 | `RILASCIO_PASSO_PASSO.md`, `DEPLOYMENT_GUIDE.md`, `OWNER_HANDOVER.md`, `LIVE_RELEASE_CHECKLIST.md`, `SECURITY.md`, `COSTS.md` | riscritti per Cloudflare |
 | `CLAUDE.md`, `DECISIONS.md`, `PROGRESS.md`, `PROJECT_BRIEF.md`, `DEMO_GUIDE.md` | aggiornati |
 | `FEATURE_MATRIX.md`, `IMPLEMENTATION_PLAN.md`, `M07_STATO.md` | segnati come storici |
