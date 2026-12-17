@@ -1,0 +1,198 @@
+/**
+ * Parti pure del backup completo (dati + foto private), testate in backup.test.ts.
+ * Il lavoro con Cloudflare sta in scripts/ops/backup.ts.
+ */
+import { createHash } from 'node:crypto';
+import { isAbsolute, relative, resolve, sep } from 'node:path';
+
+/**
+ * Tabelle esportate, nell'ordine in cui si possono reinserire (prima le tabelle a cui le altre puntano).
+ * Restano fuori di proposito: `sessions` (accessi ancora validi), `gift_attempts` (tentativi, inutili altrove)
+ * e `photo_tombstones` (lavori di pulizia in sospeso).
+ */
+export const TABLES = [
+  'users',
+  'members',
+  'invites',
+  'recipes',
+  'site_settings',
+  'collections',
+  'diary_entries',
+  'diary_ratings',
+  'diary_photos',
+  'recipe_proposals',
+  'catalog_decisions',
+  'gift_codes',
+  'audit_log',
+] as const;
+export type Table = (typeof TABLES)[number];
+
+/** Se una di queste ha righe, il database non è vuoto e il ripristino si rifiuta di partire. */
+export const MUST_BE_EMPTY: Table[] = ['users', 'members', 'recipes', 'diary_entries', 'diary_photos', 'collections', 'site_settings'];
+
+export const KEY_RE = /^photo\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+
+export type Value = string | number | null;
+export type Row = Record<string, Value>;
+
+export interface PhotoItem {
+  id: string;
+  key: string;
+  file: string;
+  mime: 'image/webp' | 'image/jpeg';
+  bytes: number;
+  sha256: string;
+}
+
+export interface Manifest {
+  kind: 'pastata-backup';
+  version: 2;
+  exportedAt: string;
+  environment: string;
+  migrations: string[];
+  tables: Record<string, { file: string; rows: number; sha256: string }>;
+  photos: PhotoItem[];
+  /** Foto presenti nel database ma non recuperate dall'archivio al momento dell'export. */
+  missingPhotos: string[];
+}
+
+export const sha256 = (buf: Uint8Array | string) => createHash('sha256').update(buf).digest('hex');
+
+/** Il nome del file locale deriva dalla chiave solo se è nel formato atteso: niente "../" o percorsi assoluti. */
+export function photoFileFor(key: string, mime: string): string {
+  if (!KEY_RE.test(key)) throw new Error(`chiave inattesa: ${key}`);
+  if (mime !== 'image/webp' && mime !== 'image/jpeg') throw new Error(`formato inatteso: ${mime}`);
+  return `photos/${key.slice('photo/'.length)}.${mime === 'image/webp' ? 'webp' : 'jpg'}`;
+}
+
+/** Risolve un percorso del manifest dentro la cartella del backup e rifiuta qualsiasi uscita. */
+export function insideBackup(root: string, file: string): string {
+  const target = resolve(root, file);
+  const rel = relative(resolve(root), target);
+  if (!rel || rel.startsWith('..') || isAbsolute(rel)) throw new Error(`percorso fuori dalla cartella: ${file}`);
+  return target;
+}
+
+/** Il backup contiene dati e foto personali: deve finire in private/ (ignorata da git) o fuori dal repository. */
+export function assertSafeOutDir(repoRoot: string, outDir: string): void {
+  const abs = resolve(outDir);
+  const rel = relative(resolve(repoRoot), abs);
+  const insideRepo = !rel.startsWith('..') && !isAbsolute(rel);
+  if (insideRepo && !(rel === 'private' || rel.startsWith(`private${sep}`)))
+    throw new Error(`La cartella ${outDir} è dentro il repository pubblico: usa private/… oppure una cartella fuori dal repository.`);
+}
+
+export function parseManifest(raw: unknown): Manifest {
+  const m = raw as Manifest;
+  if (!m || m.kind !== 'pastata-backup' || m.version !== 2 || !m.tables || !Array.isArray(m.photos))
+    throw new Error('File manifest.json non riconosciuto.');
+  for (const [name, t] of Object.entries(m.tables)) {
+    if (!(TABLES as readonly string[]).includes(name)) throw new Error(`Tabella non prevista nel manifest: ${name}`);
+    if (t.file !== `data/${name}.json` || !/^[0-9a-f]{64}$/.test(t.sha256) || !Number.isInteger(t.rows)) throw new Error(`Voce del manifest non valida: ${name}`);
+  }
+  for (const p of m.photos) {
+    if (!KEY_RE.test(p.key) || !/^[0-9a-f]{64}$/.test(p.sha256) || p.file !== photoFileFor(p.key, p.mime))
+      throw new Error(`Foto del manifest non valida: ${p.key}`);
+  }
+  return m;
+}
+
+const COLUMN_RE = /^[a-z_][a-z0-9_]{0,40}$/;
+
+export function sqlValue(v: Value): string {
+  if (v === null) return 'NULL';
+  if (typeof v === 'number') {
+    if (!Number.isFinite(v)) throw new Error('numero non valido');
+    return String(v);
+  }
+  if (typeof v !== 'string') throw new Error('valore non previsto');
+  if (v.includes('\0')) throw new Error('carattere non ammesso');
+  return `'${v.replace(/'/g, "''")}'`;
+}
+
+/** Una INSERT per riga: semplice da leggere e sotto i limiti di lunghezza di D1. */
+export function insertSql(table: Table, rows: Row[]): string[] {
+  return rows.map((row) => {
+    const cols = Object.keys(row);
+    for (const c of cols) if (!COLUMN_RE.test(c)) throw new Error(`colonna non valida: ${c}`);
+    return `INSERT INTO ${table} (${cols.join(', ')}) VALUES (${cols.map((c) => sqlValue(row[c]!)).join(', ')});`;
+  });
+}
+
+/**
+ * Script di ripristino per un database appena creato (migrazioni applicate, nessun dato).
+ * Le foto il cui file manca nel backup vengono saltate: nel database non restano righe senza immagine.
+ */
+export function restoreSql(data: Partial<Record<Table, Row[]>>, m: Manifest): string {
+  const have = new Set(m.photos.map((p) => p.key));
+  const out: string[] = ['PRAGMA defer_foreign_keys = true;'];
+  for (const table of TABLES) {
+    let rows = data[table] ?? [];
+    if (table === 'diary_photos') rows = rows.filter((r) => r.status === 'ready' && have.has(String(r.storage_key)));
+    out.push(...insertSql(table, rows));
+  }
+  return out.join('\n') + '\n';
+}
+
+export interface VerifyReport {
+  ok: boolean;
+  problems: string[];
+  tables: number;
+  rows: number;
+  photos: number;
+  bytes: number;
+}
+
+/** Controllo d'integrità senza rete: ogni file c'è e ha l'impronta scritta nel manifest. */
+export function verifyBackup(m: Manifest, read: (file: string) => Uint8Array | null): VerifyReport {
+  const problems: string[] = [];
+  let rows = 0;
+  let bytes = 0;
+  for (const [name, t] of Object.entries(m.tables)) {
+    const buf = read(t.file);
+    if (!buf) problems.push(`manca ${t.file}`);
+    else if (sha256(buf) !== t.sha256) problems.push(`${t.file}: impronta diversa (file modificato o rovinato)`);
+    else {
+      const parsed = JSON.parse(Buffer.from(buf).toString('utf8')) as unknown[];
+      if (!Array.isArray(parsed) || parsed.length !== t.rows) problems.push(`${name}: numero di righe diverso dal manifest`);
+      rows += t.rows;
+    }
+  }
+  for (const p of m.photos) {
+    const buf = read(p.file);
+    if (!buf) problems.push(`manca ${p.file}`);
+    else if (buf.length !== p.bytes || sha256(buf) !== p.sha256) problems.push(`${p.file}: impronta diversa (file modificato o rovinato)`);
+    else bytes += buf.length;
+  }
+  if (m.missingPhotos.length) problems.push(`${m.missingPhotos.length} foto non erano state recuperate al momento del backup`);
+  return { ok: problems.length === 0, problems, tables: Object.keys(m.tables).length, rows, photos: m.photos.length, bytes };
+}
+
+export interface PhotoPlan {
+  upload: PhotoItem[]; // riga presente, byte assenti nell'archivio
+  relink: PhotoItem[]; // voce del diario presente ma riga della foto assente
+  skip: PhotoItem[]; // già presente e collegata
+  orphan: PhotoItem[]; // la voce del diario non esiste più: non si ricrea nulla
+}
+
+/**
+ * Ripristino delle sole foto su un database che ha già i suoi dati: è solo additivo.
+ * Carica ciò che manca, non sovrascrive e non cancella nulla; le voci del diario cancellate non vengono ricreate.
+ */
+export function planPhotoRestore(
+  m: Manifest,
+  entryOf: Map<string, string>,
+  existingObjects: Set<string>,
+  existingRows: Set<string>,
+  existingEntries: Set<string>,
+): PhotoPlan {
+  const plan: PhotoPlan = { upload: [], relink: [], skip: [], orphan: [] };
+  for (const p of m.photos) {
+    const entry = entryOf.get(p.key);
+    if (!entry || !existingEntries.has(entry)) plan.orphan.push(p);
+    else if (!existingRows.has(p.key)) plan.relink.push(p);
+    else if (!existingObjects.has(p.key)) plan.upload.push(p);
+    else plan.skip.push(p);
+  }
+  return plan;
+}
