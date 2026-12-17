@@ -52,7 +52,11 @@ Numeri letti il 17.12.2026 sulle pagine ufficiali. Non sono stime.
 - Time Travel: sempre attivo, senza costi, 7 giorni sul piano Free.
 
 **Cloudflare Workers KV Free**
-- 1 GB di spazio. Al giorno: 100.000 letture, 1.000 scritture, 1.000 cancellazioni, 1.000 elenchi.
+- 1 GB di spazio **per account** (la tabella ufficiale riporta sia «Storage/account 1 GB» sia «Storage/namespace
+  1 GB»): l'ambiente di prova e quello vero dividono lo stesso gigabyte. Dopo il collaudo le foto di prova vanno
+  tolte con `npm run storage:clean-preview`.
+- Al giorno: 100.000 letture, 1.000 scritture, 1.000 cancellazioni, 1.000 elenchi. Contano anche le operazioni
+  fatte dal PC con i comandi (`backup:*`, `storage:*`).
 - Oltre il limite: "le operazioni di quel tipo falliscono con un errore".
 - Le modifiche si vedono subito dove sono state fatte e fino a 60 secondi (o più) altrove. Vale anche per una foto appena caricata o appena cancellata.
 

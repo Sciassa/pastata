@@ -112,7 +112,7 @@ main(async () => {
       'Cosa puoi fare (i dati non sono stati toccati):',
       `  1. riprovare fra qualche minuto:  npm run health:check -- ${origin || '<indirizzo del sito>'}`,
       previous ? `  2. tornare alla versione di prima:  npx wrangler rollback ${previous} --env ${t.name}` : '  2. correggere e ripubblicare: non esiste una versione precedente a cui tornare',
-      '  3. la procedura completa è in docs/DISASTER_RECOVERY.md (§3, «Una pubblicazione ha rotto il sito»).',
+      '  3. la procedura completa è in docs/DISASTER_RECOVERY.md (§3, «Una pubblicazione ha rotto qualcosa»).',
     ].join('\n');
 
   switch (res.status) {

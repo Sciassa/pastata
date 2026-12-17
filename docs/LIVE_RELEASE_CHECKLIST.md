@@ -61,7 +61,10 @@ I passi operativi sono in `OPERAZIONI_PIETRO.md`; qui c'è solo cosa deve risult
 - Sessioni di 90 giorni; foto a circa 300 KB; una foto nuova può impiegare fino a un minuto a comparire ovunque.
 - Quote giornaliere del piano gratuito: oltre, l'API si ferma fino a mezzanotte UTC; il catalogo resta visibile.
 - Google cancella le credenziali non usate per 6 mesi; GitHub spegne i lavori pianificati dopo 60 giorni senza
-  attività nel repository. Rimedi in `DISASTER_RECOVERY.md` e `OWNER_HANDOVER.md`.
+  attività nel repository. Rimedi in `GOOGLE_OAUTH_RECOVERY.md`, `DISASTER_RECOVERY.md` e `OWNER_HANDOVER.md`.
+- Prova e vero dividono lo stesso gigabyte di foto: dopo il collaudo, `npm run storage:clean-preview`.
+- Si pubblica solo con `npm run deploy:*` (o il workflow, che usa lo stesso script): `wrangler deploy` a mano salta
+  il controllo del tetto di 215 e il ritorno automatico alla versione precedente.
 - Le azioni dei workflow sono fissate alla versione principale (`@v4`), non a un commit.
 - GitHub Pages (demo) non permette intestazioni HTTP. La demo non contiene dati veri.
 - Catalogo: stato e numeri in `DATA_QUALITY_REPORT.md`.

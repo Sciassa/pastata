@@ -109,7 +109,11 @@ Dettagli e messaggi in `GIFT_REDEMPTION.md`. In breve:
 - Il Worker ricontrolla tipo e peso (massimo 512.000 byte), poi: riga `pending` in D1 → byte in KV → riga `ready`.
   Se il secondo passo fallisce, la prenotazione scade e viene ripulita.
 - Si leggono solo da `GET /api/photos/<id>`, con sessione e ruolo. Non esistono indirizzi pubblici o firmati.
-- Spazio: avviso al 70%, avviso forte all'85%, blocco dei caricamenti a 900 MB (il piano gratuito ne dà 1.000).
+- Spazio: avviso al 70%, avviso forte all'85%, blocco dei caricamenti a 900 MB (il piano gratuito ne dà 1.000,
+  **per l'intero account**: prova e produzione dividono lo stesso gigabyte).
+- Il conto distingue tre voci, e le somma tutte per avvisi e blocco: foto attive, caricamenti in corso (spazio
+  prenotato), foto eliminate i cui file sono ancora in KV (`photo_tombstones.bytes`, M09.1). Quello che il
+  database non può vedere — file orfani in KV e lo spazio dell'altro ambiente — lo misura `npm run storage:audit`.
 - KV è «a consistenza finale»: una foto appena caricata può metterci fino a un minuto a comparire ovunque.
   L'app riprova da sola. Per questo motivo permessi e codice regalo **non** passano da KV ma da D1.
 
@@ -120,13 +124,23 @@ Dettagli e messaggi in `GIFT_REDEMPTION.md`. In breve:
 - Il tetto è imposto dal Worker: `worker/static-catalog.json` elenca le ricette di base attive, lo genera
   `catalog:build`, lo verifica `catalog:check` e viaggia con il sito nello stesso deploy. La scrittura è una sola
   istruzione condizionale: con due salvataggi contemporanei per l'ultimo posto, ne passa uno.
+- Durante una pubblicazione (M09.1): la tabella `catalog_lists` tiene gli elenchi «in vigore» (quello online e
+  quello della versione in arrivo). `deploy` prenota l'elenco nuovo con una sola istruzione condizionale, prima di
+  pubblicare; il Worker rispetta il proprio elenco **e** tutti quelli in vigore. Così il tetto regge anche fra il
+  controllo e la pubblicazione, e fra due versioni attive nello stesso momento. Nessuna ricetta viene archiviata in
+  automatico: se il catalogo nuovo non ci sta, la pubblicazione si ferma.
 - Automatismi: `catalog-weekly.yml` cerca candidate; `catalog-monthly.yml` pubblica solo quelle approvate, leggendo
   le approvazioni da `GET /api/catalog/decisions` (pubblico, senza note). Nessuna chiave nei workflow del catalogo.
 
 ## 9. Pubblicazione e ritorno indietro
 
-- `npm run deploy:preview` / `deploy:production`: build, controlli della build, migrazioni D1, deploy, controllo
-  di salute. In produzione chiede conferma.
+- `npm run deploy:preview` / `deploy:production`: build, controlli della build, migrazioni D1 (solo aggiunte),
+  prenotazione del catalogo, deploy, controllo di salute. In produzione chiede conferma.
+- Se dopo la pubblicazione un controllo che prima passava non passa più, lo script torna da solo alla versione
+  precedente del Worker (`wrangler rollback`), quando è sicuro: esiste, è stata pubblicata con questa procedura e
+  nessuna migrazione applicata è incompatibile con essa. Il database non si riporta mai indietro.
+- Ogni migrazione dichiara `-- compat: additive` o `-- compat: breaking`; un test verifica che le «additive»
+  aggiungano soltanto.
 - Automatica (facoltativa): `deploy-production.yml`, solo da `main` e solo se la variabile del repository
   `CLOUDFLARE_DEPLOY` vale `true`, con un token Cloudflare dedicato.
 - Tornare indietro: `DISASTER_RECOVERY.md` (versione precedente del Worker, Time Travel di D1, backup completo).

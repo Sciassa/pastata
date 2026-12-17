@@ -70,6 +70,16 @@ anche con il codice giusto). È stato riscritto per affermare quello nuovo; non 
   `noindex` su `/regalo`, `/diario`, `/admin`, `/profilo`.
 - API: `Cache-Control: no-store`, `nosniff`, `no-referrer`, `X-Frame-Options: DENY`, CSP `default-src 'none'`.
 
+## 5 bis. Revisione M09.1 (17.12.2026)
+
+| Tema | Stato precedente | Ora | Test |
+|---|---|---|---|
+| Tetto di 215 durante una pubblicazione | Il tetto valeva solo per le scritture dal pannello: una versione con più ricette di base poteva portare il totale oltre 215 | `deploy` prenota l'elenco nel database prima di pubblicare, con una sola istruzione condizionale; il Worker rispetta il proprio elenco e quelli in vigore | `catalog.test.ts` «tetto di 215 mentre si pubblica un catalogo nuovo»; `deploy-flow.test.ts` |
+| Pubblicazione difettosa | Restava online finché qualcuno non interveniva | Ritorno automatico alla versione precedente quando è sicuro; mai sul database | `deploy-flow.test.ts`, `migrations.test.ts` |
+| Nuovo comando `account:relink` | — | Può spostare l'identificativo Google di un accesso sul profilo di prima. Richiede l'accesso all'account Cloudflare (chi lo ha controlla già tutto), una parola di conferma, agisce solo nel caso senza ambiguità (stessa email, due profili, il più recente vuoto) e lascia una riga nel registro. Non esiste una rotta dell'API equivalente: dal sito nessuno può ricollegare profili | `auth.test.ts` «credenziali Google sostituite: identità delle persone» |
+| Nuovo comando `storage:clean-preview` | — | Cancella foto in blocco, ma solo nell'ambiente di prova: rifiuta `--production` e si ferma se prova e vero condividono Worker, database o archivio | prova in locale e nel job Windows della CI |
+| Spazio foto | Le foto eliminate ma non ancora ripulite non contavano: lo spazio reale poteva superare quello dichiarato | Contano fino alla pulizia; `storage:audit` confronta database e archivio | `photos.test.ts`, `storage-audit.test.ts` |
+
 ## 6. Rischi residui (accettati o da verificare dal vivo)
 
 | Rischio | Perché resta | Cosa fare |
@@ -83,6 +93,8 @@ anche con il codice giusto). È stato riscritto per affermare quello nuovo; non 
 | Le azioni di GitHub sono fissate alla versione principale (`@v4`), non a un commit | Come nelle milestone precedenti | Si può irrigidire in seguito |
 | Token Cloudflare per il deploy automatico: insieme minimo di permessi **non verificato** | Serve un account vero per provarlo | Facoltativo: senza token si pubblica dal PC. Vedi `DEPLOYMENT_GUIDE.md` |
 | GitHub Pages (demo) non permette intestazioni HTTP | Limite del servizio | La demo non contiene dati veri |
+| `wrangler deploy` o il «Rollback» dal sito di Cloudflare saltano la prenotazione del catalogo | Sono strumenti di Cloudflare, fuori dal nostro script | Pubblicare solo con `npm run deploy:*`. Anche in quel caso il sito mostra al massimo 215 ricette (le ultime aggiunte restano archiviate, non eliminate) e blocca nuove attivazioni; `health:check` lo segnala |
+| Credenziali Google cancellate dopo 6 mesi senza accessi | Regola di Google; non si aggira con accessi finti | `GOOGLE_OAUTH_RECOVERY.md`: ripristino entro 30 giorni o credenziali nuove; i dati non si perdono |
 
 ## 7. Non verificato su servizi reali
 
@@ -91,5 +103,8 @@ anche con il codice giusto). È stato riscritto per affermare quello nuovo; non 
 - Cookie `__Host-` e intestazioni dietro Cloudflare e sul dominio definitivo.
 - Regola «solo HTTPS» e reindirizzamento da `pastata.it` a `www.pastata.it`.
 - Deploy automatico con un token dedicato.
+- `wrangler rollback` e `wrangler deployments status` su un account vero; la prenotazione del catalogo su D1 remoto.
+- Che Google assegni lo stesso identificativo (`sub`) alla stessa persona con credenziali nuove (deduzione dalla
+  documentazione ufficiale; prova facoltativa in `GOOGLE_OAUTH_RECOVERY.md` §5).
 
 La prova generale con due account in `OPERAZIONI_PIETRO.md` (fase A8) serve a coprire questi punti.

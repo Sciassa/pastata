@@ -112,6 +112,22 @@ git pull
 npm run deploy:production
 ```
 
+Cosa fa, in ordine (`scripts/ops/deploy-flow.ts`):
+
+1. compila il sito e ne controlla il contenuto (foto, segreti, header);
+2. annota la versione online e, se l'indirizzo è già noto, come stanno i controlli **prima** di pubblicare;
+3. applica le migrazioni mancanti del database (solo aggiunte);
+4. **prenota il catalogo**: scrive nel database l'elenco delle ricette di base della versione nuova, solo se con
+   quell'elenco le ricette attive restano entro 215. Se non ci stanno, si ferma: niente pubblicazione, nessuna
+   ricetta archiviata. Da questo momento anche il sito online rispetta l'elenco in arrivo;
+5. pubblica il Worker, con un'etichetta che dice codice, catalogo e ultima migrazione;
+6. controlla dall'esterno, compreso che online ci sia proprio la versione nuova;
+7. se un controllo che prima passava non passa più, **torna da solo alla versione precedente** quando è sicuro
+   (i casi sono in `DISASTER_RECOVERY.md` §3). Il database non viene mai riportato indietro.
+
+`npm run deploy:production -- --no-rollback` pubblica senza tornare indietro da solo (per indagare).
+Non usare `npx wrangler deploy` direttamente: salta la prenotazione del catalogo e i controlli.
+
 Automatico da GitHub (facoltativo): il workflow `deploy-production.yml` pubblica a ogni modifica su `main`.
 Resta spento finché non si fanno queste tre cose in *Settings → Secrets and variables → Actions*:
 
@@ -122,7 +138,8 @@ Resta spento finché non si fanno queste tre cose in *Settings → Secrets and v
 | Variable | `CLOUDFLARE_DEPLOY` | `true` |
 
 **Non verificato**: l'insieme minimo di permessi del token va confermato al primo deploy automatico. Se manca un
-permesso il workflow si ferma con l'errore di Cloudflare e online resta la versione precedente.
+permesso il workflow si ferma con l'errore di Cloudflare: prima della pubblicazione online resta la versione
+precedente; dopo, lo script prova a tornarci da solo (serve lo stesso permesso che serve per pubblicare).
 L'integrazione «Workers Builds» di Cloudflare non va attivata: ci sarebbero due sistemi di pubblicazione.
 
 Per gli automatismi del catalogo serve una sola variabile (non segreta): `PASTATA_API_URL` =

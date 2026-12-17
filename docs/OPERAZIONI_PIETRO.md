@@ -50,7 +50,28 @@ node --version
 git --version
 ```
 
-Risultato atteso: `v22.19.0` o superiore, e una versione di git.
+Risultato atteso: `v22.19.0` o superiore, e una versione di git. La versione «LTS» proposta oggi dal sito è la 26:
+va bene (i comandi di questa guida sono provati in automatico su Windows sia con Node 26 sia con Node 22).
+
+4. Controlla che PowerShell lasci partire `npm`:
+
+```powershell
+npm --version
+```
+
+Se invece di un numero compare un errore rosso che parla di **«esecuzione di script disabilitata»** (su Windows
+appena installato è l'impostazione di partenza), lancia questo comando una volta sola e rispondi `S`:
+
+```powershell
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+```
+
+Vale solo per il tuo utente e non richiede i permessi di amministratore. Poi riprova `npm --version`.
+
+> **Nota sui comandi con `--`.** Molti comandi di questa guida hanno la forma `npm run qualcosa -- --opzione`: quel
+> `--` isolato va scritto, spazi compresi. Con alcune vecchie versioni di npm PowerShell lo «mangia»: i comandi di
+> PASTATA?! se ne accorgono, recuperano le opzioni da soli e scrivono una riga di avviso. Ogni comando dice sempre
+> su quale ambiente sta lavorando (PROVA o PRODUZIONE) prima di fare qualcosa: leggi quella riga.
 
 ### A3. Scarica il progetto
 
@@ -107,6 +128,11 @@ Il sito risponde. Mancano ancora i segreti (Accesso con Google configurato; Codi
 ```
 
 Aprilo nel browser: vedi PASTATA?! con le ricette. L'accesso ancora non funziona: è normale.
+
+> **Se una pubblicazione va male.** Il comando controlla il sito dopo averlo pubblicato. Se qualcosa che prima
+> funzionava smette di funzionare, **torna da solo alla versione precedente** e lo scrive («Sono TORNATO alla
+> versione precedente»). Se si ferma con «NON ho pubblicato», online è rimasto tutto com'era. In nessun caso
+> tocca i dati. I dettagli sono in `docs/DISASTER_RECOVERY.md` §3.
 
 ### A6. Credenziali Google (15 minuti)
 
@@ -175,6 +201,30 @@ Ti servono due account Google: il tuo e uno qualsiasi altro (un secondo account 
 7. Prova anche dal **telefono**: apri l'indirizzo di prova, accedi, e dal menu del browser scegli **Installa app**.
 
 Se tutto questo funziona, la parte difficile è fatta. Se qualcosa non va, fermati qui e scrivimi cosa vedi.
+
+**Dopo la prova: togli le foto di prova.** L'ambiente di prova e quello vero dividono lo stesso gigabyte gratuito
+per le foto. Finito il collaudo:
+
+```powershell
+npm run storage:clean-preview -- --dry-run
+```
+
+```powershell
+npm run storage:clean-preview
+```
+
+Il primo mostra cosa verrebbe tolto, il secondo lo toglie (chiede di scrivere `svuota`). Lavora **solo**
+sull'ambiente di prova: rifiuta `--production`, e si ferma se prova e vero avessero per errore lo stesso archivio.
+Toglie le foto di prova; pastate, voti e utenti di prova restano. Controllo:
+
+```powershell
+npm run storage:audit -- --preview
+```
+
+**Facoltativo (5 minuti): la prova «credenziali Google sostituite».** Serve a sapere in anticipo cosa succede se un
+giorno Google cancellasse le credenziali per inattività. È descritta in `docs/GOOGLE_OAUTH_RECOVERY.md` §5: si crea
+un secondo client nello stesso progetto, lo si carica sulla PROVA e si controlla che il tuo account ritrovi il suo
+ruolo e il suo diario.
 
 ### A9. Ambiente VERO
 
@@ -360,6 +410,14 @@ Controllo dal PC, senza vedere il codice: `npm run gift:status -- --production`.
 
 ### C5. La cartolina con il QR
 
+La prima volta scarica il browser che disegna i PDF (circa 150 MB, una volta sola):
+
+```powershell
+npx playwright install chromium
+```
+
+Poi:
+
 ```powershell
 npm run print:postcard -- --url https://www.pastata.it/regalo
 ```
@@ -429,7 +487,7 @@ ma il Pannello è suo. Può cambiare il tuo ruolo o toglierti da **Pannello → 
 |---|---|---|
 | **Una volta l'anno** | Rinnovare `pastata.it` su OVH (circa 11 €). Se scade, il sito su `www.pastata.it` smette di rispondere | Chi ha l'account OVH |
 | Quando capita | Un backup: `npm run backup:export` dal PC, oppure **Pannello → Dati e backup → Scarica backup** e **Scarica le foto** dal sito | Seppia o tu |
-| Solo se arriva un'email | Google avvisa 30 giorni prima di cancellare credenziali non usate da **6 mesi**. Basta che qualcuno entri sul sito con Google. Se venissero cancellate: se ne crea una nuova (A9) e si rilancia `npm run cloudflare:secrets -- --production --force`. I dati non si perdono | Chi ha l'account Google |
+| Solo se arriva un'email | Google cancella le credenziali di accesso se per **6 mesi** nessuno entra sul sito con Google (restare collegati non conta: serve un nuovo accesso). Avvisa per email 30 giorni prima, all'indirizzo di contatto del progetto Google. **Basta che una persona esca e rientri con Google.** Se venissero cancellate, per 30 giorni si ripristinano con un clic; dopo se ne creano di nuove. I dati non si perdono. Procedura: `docs/GOOGLE_OAUTH_RECOVERY.md` | Chi ha l'account Google |
 | Solo se arriva un'email | Cloudflare o OVH segnalano problemi all'account | Chi ha l'account |
 
 **Limiti gratuiti, in parole semplici** (dettagli e fonti in `docs/M09_COSTS_AND_LIMITS.md`):
@@ -437,13 +495,16 @@ ma il Pannello è suo. Può cambiare il tuo ruolo o toglierti da **Pannello → 
 - Le pagine del ricettario sono file statici: su Cloudflare sono gratuiti e senza limite.
 - L'API (accesso, diario, foto) ha 100.000 richieste al giorno. Un uso normale ne fa poche centinaia. Se si superano,
   l'API si ferma fino a mezzanotte UTC; **non parte nessun addebito** (non c'è una carta collegata).
-- Le foto hanno 1 GB di spazio: a 300 KB l'una sono circa 3.000 foto. Con due pastate a settimana e tre foto l'una
+- Le foto hanno 1 GB di spazio in tutto l'account (prova e vero insieme: per questo dopo il collaudo si svuota la
+  prova, A8): a 300 KB l'una sono circa 3.000 foto. Con due pastate a settimana e tre foto l'una
   bastano per oltre nove anni. Il sito avvisa al 70% e all'85% e blocca i nuovi caricamenti a 900 MB; non cancella
   mai le foto vecchie da solo.
 - Nessuno di questi servizi promette di restare gratuito per sempre: se Cloudflare cambiasse le condizioni, il
   backup (dati + foto) permette di spostarsi altrove.
 
-**Aggiornamenti del sito.** Per pubblicare una modifica dal PC: `git pull`, poi `npm run deploy:production`.
+**Aggiornamenti del sito.** Per pubblicare una modifica dal PC: `git pull`, `npm install`, poi
+`npm run deploy:production`. Usa sempre questo comando e non `wrangler deploy` a mano: è lui che controlla il tetto
+di 215 ricette e che torna indietro da solo se la versione nuova non funziona.
 In alternativa puoi attivare il deploy automatico da GitHub a ogni modifica su `main`: è descritto in
 `docs/DEPLOYMENT_GUIDE.md` (serve creare un token Cloudflare dedicato). Non è necessario per il regalo.
 
@@ -463,7 +524,7 @@ OVH (dominio). Come passarli a Seppia, se e quando vorrete, è in `docs/OWNER_HA
 | `npm run cloudflare:secrets -- --preview\|--production` | Carica i segreti (Google, sessioni, regalo) |
 | `npm run cloudflare:domain -- --production --domain www.pastata.it` | Collega il dominio definitivo |
 | `npm run db:migrate:remote -- --preview\|--production` | Aggiorna lo schema del database (lo fa già il deploy) |
-| `npm run deploy:preview` · `npm run deploy:production` | Compila e pubblica |
+| `npm run deploy:preview` · `npm run deploy:production` | Compila, controlla il tetto di 215, pubblica, verifica; se la versione nuova non funziona torna alla precedente (`-- --no-rollback` per non farlo) |
 | `npm run deploy:check` | Prova di deploy senza pubblicare |
 | `npm run health:check -- <indirizzo>` | Controlla sito e API dall'esterno |
 | `npm run owner:bootstrap -- --production --email …` | Prepara il primo proprietario (una volta) |
@@ -472,6 +533,10 @@ OVH (dominio). Come passarli a Seppia, se e quando vorrete, è in `docs/OWNER_HA
 | `npm run backup:export -- <cartella> --production` | Scarica dati e foto |
 | `npm run backup:verify -- <cartella>` | Controlla che un backup sia integro |
 | `npm run backup:restore -- <cartella> --preview [--dry-run]` | Ripristina su un database vuoto |
+| `npm run storage:audit -- --preview\|--production` | Confronta le foto dichiarate con quelle davvero archiviate (non cambia nulla) |
+| `npm run storage:clean-preview [-- --dry-run]` | Dopo il collaudo: toglie le foto di prova. Solo ambiente di PROVA |
+| `npm run account:relink -- --production --email … [--dry-run]` | Solo dopo un cambio di credenziali Google, se una persona ha perso il ruolo (`docs/GOOGLE_OAUTH_RECOVERY.md`) |
+| `npx playwright install chromium` | Una volta, prima della cartolina |
 | `npm run print:postcard -- --url https://…/regalo` | Genera la cartolina con il QR |
 | `npm run setup:local` · `npm run dev:stack` | Prova tutto sul PC, senza Cloudflare (facoltativo) |
 

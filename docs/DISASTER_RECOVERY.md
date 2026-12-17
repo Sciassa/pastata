@@ -43,18 +43,92 @@ rimuovere gli altri. Per ritirare un invito creato per sbaglio: `npm run owner:b
 
 ## 3. Una pubblicazione ha rotto qualcosa
 
-Il sito e l'API sono una «versione» del Worker. Si torna alla precedente:
+### Cosa fa già da solo `npm run deploy:production`
+
+Dopo aver pubblicato, il comando controlla il sito dall'esterno (fino a quattro tentativi in mezzo minuto). Se un
+controllo che **prima** passava ora non passa, **torna da solo alla versione precedente** del Worker (sito + API),
+ricontrolla e te lo dice: «Sono TORNATO alla versione precedente». Il comando finisce comunque con un errore, perché
+la versione nuova non è online. I dati non vengono mai toccati.
+
+Torna indietro da solo **solo quando è sicuro**. Non lo fa, e spiega perché, in questi casi:
+
+| Caso | Perché | Cosa fare |
+|---|---|---|
+| È la prima pubblicazione | Non esiste una versione precedente | Correggere e ripubblicare |
+| Il guasto c'era già prima di pubblicare | Tornare indietro non lo sistemerebbe | Vedi §1 |
+| La pubblicazione ha applicato una migrazione **non compatibile** con la versione precedente | Il codice vecchio non funzionerebbe con il database nuovo | Correggere e ripubblicare; per i dati, §4 |
+| La versione precedente non era stata pubblicata con `npm run deploy:*` | Non si sa se il suo catalogo rispetta il tetto di 215 | Procedura manuale qui sotto |
+| Hai usato `--no-rollback` | L'hai chiesto tu, per indagare | Procedura manuale qui sotto |
+
+Oggi tutte le migrazioni sono «solo aggiunte» (lo verifica un test): la versione precedente funziona anche con il
+database aggiornato, quindi il ritorno automatico è disponibile. Una migrazione futura che toglie o rinomina
+qualcosa va dichiarata `-- compat: breaking` nella prima riga del file: da quel momento il ritorno automatico si
+disattiva per quella pubblicazione.
+
+### Tornare indietro a mano (metodo consigliato)
+
+Si ripubblica il codice di prima, con tutti i controlli della pubblicazione normale (tetto di 215 compreso) e
+**senza cambiare i segreti**:
+
+```powershell
+git log --oneline -5
+```
+
+```powershell
+git checkout <commit buono>
+```
+
+```powershell
+npm install
+```
+
+```powershell
+npm run deploy:production
+```
+
+```powershell
+git checkout main
+```
+
+### Emergenza: il PC non compila, serve tornare indietro subito
 
 ```powershell
 npx wrangler versions list --env production
+```
+
+```powershell
 npx wrangler rollback <ID-DELLA-VERSIONE-PRECEDENTE> --env production
 ```
 
-Oppure si ripubblica il codice di prima: `git checkout <commit buono>`, poi `npm run deploy:production`.
+Ogni versione pubblicata con `npm run deploy:*` ha un'etichetta del tipo `pastata 1a2b3c4 catalogo=… schema=0003`
+(codice, catalogo, ultima migrazione): serve a riconoscerla nell'elenco. Lo stesso si può fare dal sito di
+Cloudflare: *Workers & Pages → pastata → Deployments → Rollback*. Tre avvertenze per questa strada, che salta i
+controlli:
+
+1. **I segreti tornano quelli di quella versione.** Se dopo quella data hai cambiato le credenziali Google,
+   ricaricale: `npm run cloudflare:secrets -- --production --force`.
+2. **Il tetto di 215 non viene ricontrollato.** Se la versione vecchia ha più ricette di base di quella attuale e nel
+   frattempo ne sono state aggiunte dal pannello, il sito mostrerebbe comunque al massimo 215 ricette (le ultime
+   aggiunte restano archiviate, non eliminate) e bloccherebbe nuove attivazioni. Si rimette in ordine con una
+   pubblicazione normale.
+3. Cloudflare permette di tornare solo alle ultime 100 versioni, e può eliminare quelle più vecchie di 30 giorni.
+
 Il database non torna indietro con il Worker: se la versione difettosa ha anche rovinato dei dati, vedi §4.
 
 Se è attivo il deploy automatico da GitHub, annulla anche il commit su `main` (`git revert`), altrimenti la
 versione difettosa viene ripubblicata al prossimo aggiornamento.
+
+### La pubblicazione si rifiuta: «il catalogo nuovo non rispetta il tetto delle ricette attive»
+
+Non è un guasto: è la protezione del tetto di 215. Il catalogo che stai pubblicando ha più ricette di base, e
+sommate a quelle aggiunte dal pannello supererebbero 215. Il comando **non ha pubblicato e non ha archiviato
+nulla**; online c'è la versione di prima. Il messaggio dice quante ricette vanno liberate e quali sono quelle
+aggiunte dal pannello. Decide la proprietaria: dal sito, *Pannello → Ricette*, archivia o elimina quelle in più; poi
+si rilancia la pubblicazione. In alternativa si ritira l'ultima pubblicazione mensile (*Actions → Catalogo:
+pubblicazione mensile → Run workflow*, campo «rollback»).
+
+Lo stesso rifiuto arriva se il catalogo nuovo contiene una ricetta con lo stesso identificativo di una creata dal
+pannello: pubblicandolo, quella del pannello sparirebbe dal sito.
 
 ## 4. Dati cancellati o rovinati (ultimi 7 giorni)
 
@@ -96,15 +170,33 @@ usato non vale più (il segreto `GIFT_PEPPER` è nuovo): se ne crea un altro dal
 
 ## 6. Problemi con l'accesso Google
 
+La procedura completa, con le regole ufficiali di Google e la verifica dell'identità delle persone, è in
+**`docs/GOOGLE_OAUTH_RECOVERY.md`**. In breve:
+
 | Problema | Rimedio |
 |---|---|
-| Google ha cancellato il client perché nessuno è entrato per 6 mesi | Entro 30 giorni: Google Cloud Console → Google Auth Platform → Clients → ripristina. Dopo: crea un client nuovo (`OPERAZIONI_PIETRO.md` A6) e ricarica le credenziali con `npm run cloudflare:secrets -- --production --force` |
+| «Accedi con Google» mostra `Error 401: deleted_client`: Google ha cancellato le credenziali perché nessuno è entrato per 6 mesi | Entro 30 giorni: <https://console.cloud.google.com/apis/credentials/deleted> → **Restore**. Dopo: credenziali nuove nello stesso progetto e `npm run cloudflare:secrets -- --production --force`. I dati non si perdono |
+| Dopo aver cambiato credenziali una persona non ha più il suo ruolo | `npm run account:relink -- --production --email persona@gmail.com` (prima con `--dry-run`) |
 | «redirect_uri_mismatch» | In Google Cloud l'indirizzo di ritorno deve essere esattamente `https://www.pastata.it/api/auth/callback` |
 | Il *client secret* è finito dove non doveva | Google Cloud → client → genera un nuovo secret, poi `npm run cloudflare:secrets -- --production --force` |
 
 Senza `--force` lo script non tocca le credenziali Google già presenti; in ogni caso non le mostra mai. `SESSION_SECRET` firma solo il
 passaggio di accesso (dura 10 minuti): cambiarlo non fa uscire nessuno. `GIFT_PEPPER` non va mai cambiato finché
 c'è un codice regalo da usare.
+
+### Foto orfane o mancanti
+
+```powershell
+npm run storage:audit -- --production
+```
+
+Confronta le foto che il database dichiara con i file davvero presenti nell'archivio, senza modificare nulla.
+
+| Cosa segnala | Significato | Rimedio |
+|---|---|---|
+| Eliminate, ancora nell'archivio | Foto cancellate i cui file non sono ancora stati tolti | *Pannello → Foto del diario → Pulisci* |
+| Foto attive senza file | Il database le elenca, l'archivio non le ha | `npm run backup:restore -- <cartella> --production --photos-only` |
+| Orfane | File che il database non conosce. Occupano spazio che il pannello non vede | In produzione non vengono cancellate da nessun comando: possono essere foto vere rimaste senza riga dopo un ripristino del database (§4). Fai un backup, poi `--photos-only` le ricollega se appartengono a quel backup |
 
 ## 7. Il dominio
 

@@ -96,8 +96,9 @@ Dettagli e casi d'errore: `DISASTER_RECOVERY.md` §5. È la stessa procedura del
 - **Una volta l'anno**: rinnovare il dominio `pastata.it`. Se scade, `www.pastata.it` smette di rispondere
   (i dati restano al sicuro; `DISASTER_RECOVERY.md` §7).
 - **Ogni tanto**: un backup dal pannello, conservato in un posto privato.
-- **Se arriva un'email da Google Cloud** su credenziali inutilizzate: basta che qualcuno entri nel sito con Google.
-  Google cancella le credenziali che nessuno usa per 6 mesi.
+- **Se arriva un'email da Google Cloud** su credenziali inutilizzate: basta che qualcuno esca e rientri nel sito con
+  Google. Google cancella le credenziali se per 6 mesi nessuno fa un nuovo accesso (restare collegati non conta).
+  Se succede, i dati non si perdono: procedura in `GOOGLE_OAUTH_RECOVERY.md`.
 - **Se il diario dà errore ma le ricette si vedono**: è stata superata una quota giornaliera del piano gratuito.
   Torna a posto da solo dopo la mezzanotte UTC. Non parte nessun addebito.
 - **Costi**: tutto gratuito tranne il dominio (`M09_COSTS_AND_LIMITS.md`). Nessun servizio passa da solo a un piano

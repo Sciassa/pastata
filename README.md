@@ -70,6 +70,7 @@ npm run dev:stack
 | `npm run test:e2e` · `npm run test:e2e:demo` · `npm run test:e2e:worker` | Prove nel browser: backend in memoria, demo, stack vero in locale |
 | `npm run build` · `npm run build:demo` | Build con controllo automatico di segreti, foto e codice fuori posto |
 | `npm run deploy:check` | Prova di pubblicazione senza pubblicare |
+| `npm run storage:audit` | Confronta foto dichiarate e foto archiviate (non cambia nulla) |
 
 ## Documentazione
 
@@ -80,6 +81,7 @@ npm run dev:stack
 | Riferimento tecnico del deploy | `docs/DEPLOYMENT_GUIDE.md` |
 | Il regalo e il passaggio di proprietà | `docs/GIFT_REDEMPTION.md`, `docs/OWNER_HANDOVER.md` |
 | Guasti, backup, ripristino | `docs/DISASTER_RECOVERY.md` |
+| Accesso Google che smette di funzionare (credenziali cancellate per inattività) | `docs/GOOGLE_OAUTH_RECOVERY.md` |
 | Sicurezza e privacy | `docs/SECURITY.md`, `docs/M09_SECURITY_AUDIT.md` |
 | Stato dei lavori e dei test | `docs/M09_RELEASE_STATUS.md`, `docs/M09_TEST_REPORT.md`, `docs/M09_PROGRESS.md` |
 | Catalogo, fonti e metodo dei voti | `docs/DATA_QUALITY_REPORT.md`, `docs/RECIPE_RATING_METHODOLOGY.md` |

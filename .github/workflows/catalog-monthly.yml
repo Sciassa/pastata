@@ -6,6 +6,11 @@
 # - Pubblica una candidata solo se audit "verified" e impronta approvata = impronta attuale. Zero approvazioni: no-op.
 # - Prima del commit: rigenera il catalogo e passa controlli, typecheck, test e build. Se qualcosa fallisce non
 #   pubblica nulla e resta l'ultimo catalogo valido.
+# - Tetto di 215: prima del commit confronta il catalogo nuovo con le ricette attive lette dal sito. Il controllo
+#   che decide è però quello del deploy (scripts/ops/deploy.ts), che prenota il catalogo nel database: se nel
+#   frattempo dal pannello sono state attivate altre ricette, il deploy si rifiuta di pubblicare e non archivia
+#   nulla. In quel caso `main` contiene il catalogo nuovo ma online resta quello di prima: la proprietaria libera
+#   i posti dal pannello e si rilancia "Deploy produzione", oppure si ritira la pubblicazione con il rollback qui sotto.
 # - Rollback: Run workflow con "rollback" = id della pubblicazione (data/releases.json). Le ricette tornano fuori dal
 #   catalogo attivo ma restano risolvibili da diario e preferiti.
 # - Il sito NON dipende da questo workflow: se GitHub lo sospende (succede ai workflow a orario dopo 60 giorni senza
