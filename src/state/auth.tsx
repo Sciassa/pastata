@@ -52,7 +52,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         return;
       }
       try {
-        await resolve(b, await b.getUser());
+        const u = await b.getUser();
+        // Versione vera: il server dice se l'accesso è configurato (segreti di Google presenti).
+        if (!u && b.configured && !(await b.configured())) {
+          setStatus('unconfigured');
+          return;
+        }
+        await resolve(b, u);
       } catch {
         setStatus('offline');
       }
@@ -99,7 +105,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       can: (what) => {
         if (!role) return false;
         if (what === 'diary' || what === 'propose') return true;
-        // Il collaboratore corregge il diario di tutti; il catalogo ufficiale è solo dell'owner (M07, anche nelle RLS).
+        // Il collaboratore corregge il diario di tutti; il catalogo ufficiale è solo dell'owner (lo impone il server).
         if (what === 'editDiary') return role === 'collaborator' || role === 'owner';
         return role === 'owner';
       },

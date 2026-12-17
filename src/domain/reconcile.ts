@@ -2,7 +2,7 @@ import { RecipeSchema, type Recipe } from './schema';
 import { speedFromMinutes } from './ratings';
 import { classifyAvailability } from './availability';
 
-/** Riga della tabella `recipes` su Supabase (override, tombstone o ricetta nuova). */
+/** Riga della tabella `recipes` del database (override, tombstone o ricetta nuova). */
 export interface RecipeRow {
   id: string;
   status: 'active' | 'archived' | 'deleted';
@@ -93,7 +93,7 @@ export function reconcile(staticRecipes: Recipe[], rows: RecipeRow[], opts: Reco
 }
 
 /**
- * Conteggio delle ricette attive, identico a quello del trigger `recipes_guard` nel database (M08):
+ * Conteggio delle ricette attive, identico a quello del server (worker/lib/catalog.ts, verificato dai test):
  * statiche attive non archiviate né eliminate da una riga del database, più le nuove (`custom`) attive.
  * Archiviare o eliminare una ricetta, statica o nuova, libera un posto.
  */

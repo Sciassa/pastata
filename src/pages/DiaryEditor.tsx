@@ -7,12 +7,13 @@ import { useToast } from '@/state/toast';
 import { useDiary } from '@/state/diary';
 import { MembersOnly } from '@/components/Gate';
 import { PrivatePhoto } from '@/components/PrivatePhoto';
+import { StorageNotice } from '@/components/StorageNotice';
 import { TagInput } from '@/components/Filters';
 import { Loading, EmptyState } from '@/components/States';
 import { pad3 } from '@/components/Brand';
 import { usePageTitle } from '@/lib/usePageTitle';
 import { prepareImage, formatBytes, ImageError, ACCEPTED, type PreparedImage } from '@/lib/image';
-import { BackendError, type DiaryEntry, type DiaryEntryInput, type DiaryRating } from '@/lib/backend';
+import { BackendError, type DiaryEntry, type DiaryEntryInput, type DiaryRating, type StorageInfo } from '@/lib/backend';
 
 type Precision = DiaryEntry['datePrecision'];
 
@@ -61,9 +62,21 @@ function toCookedOn(value: string, p: Precision): string | null {
 
 function Form({ existing }: { existing?: DiaryEntry }) {
   const { recipes, byId } = useCatalog();
-  const { backend } = useAuth();
+  const { backend, can } = useAuth();
   const { entries, upsertLocal } = useDiary();
   const toast = useToast();
+  // Spazio delle foto: una sola richiesta all'apertura; dopo ogni caricamento il server ridice il livello.
+  const [storageLevel, setStorageLevel] = useState<StorageInfo['level']>();
+  useEffect(() => {
+    let alive = true;
+    backend
+      ?.storage?.()
+      .then((s) => alive && setStorageLevel(s.level))
+      .catch(() => undefined);
+    return () => {
+      alive = false;
+    };
+  }, [backend]);
   const navigate = useNavigate();
   const [params] = useSearchParams();
 
@@ -122,14 +135,19 @@ function Form({ existing }: { existing?: DiaryEntry }) {
         setQueue((l) => l.map((x) => (x.key === q.key ? { ...x, progress: p } : x))),
       );
       setQueue((l) => l.map((x) => (x.key === q.key ? { ...x, state: 'done', progress: 1 } : x)));
+      const hint = backend.storageLevelHint?.();
+      if (hint) setStorageLevel(hint);
       const cur = entriesRef.current.find((e) => e.id === entryId);
       if (cur) upsertLocal({ ...cur, photos: [...cur.photos, photo] });
       return true;
     } catch (e) {
       const msg =
         e instanceof BackendError && e.code === 'quota'
-          ? 'Spazio gratuito esaurito: elimina qualche foto o controlla la quota nel pannello Supabase.'
-          : 'Caricamento non riuscito. Riprova.';
+          ? e.message || 'Spazio per le foto esaurito: elimina qualche foto o fai un backup dal pannello.'
+          : e instanceof BackendError && e.code === 'invalid' && e.message
+            ? e.message
+            : 'Caricamento non riuscito. Riprova.';
+      if (e instanceof BackendError && e.detail.storage === 'blocked') setStorageLevel('blocked');
       setQueue((l) => l.map((x) => (x.key === q.key ? { ...x, state: 'error', error: msg } : x)));
       return false;
     }
@@ -341,6 +359,7 @@ function Form({ existing }: { existing?: DiaryEntry }) {
 
       <fieldset className="field">
         <legend>Foto</legend>
+        <StorageNotice level={storageLevel} owner={can('settings')} />
         {__DEMO__ && (
           <p className="callout t-small">
             Versione demo: le foto restano solo in questo browser e si perdono se ne cancelli i dati. Meglio usare foto di prova, non foto personali.

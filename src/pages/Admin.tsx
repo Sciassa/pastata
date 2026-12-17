@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { Archive, Download, Pencil, Plus, RotateCcw, Trash2, Upload } from 'lucide-react';
 import { useAuth, ROLE_LABELS } from '@/state/auth';
@@ -7,16 +7,17 @@ import { useToast } from '@/state/toast';
 import { CATEGORIES, CATEGORY_LABELS, RecipeSchema, type Category, type Recipe } from '@/domain/schema';
 import { readDedication, readProfile, readStory, defaultCategoryLabel, DEFAULT_DEDICATION, DEFAULT_STORY, applyCategoryLabels } from '@/domain/settings';
 import { fold } from '@/domain/text';
-import type { Invite, Member, Role } from '@/lib/backend';
+import { BackendError, type GiftAdminState, type Invite, type Member, type Role, type StorageInfo } from '@/lib/backend';
+import { buildZip, sha256Hex, type ZipEntry } from '@/lib/zip';
+import { StorageNotice } from '@/components/StorageNotice';
 import { MembersOnly } from '@/components/Gate';
 import { Confirm } from '@/components/Sheet';
 import { EmptyState, ErrorState, Loading } from '@/components/States';
 import { pad3 } from '@/components/Brand';
 import { usePageTitle } from '@/lib/usePageTitle';
-import { syncCatalogLimits } from '@/lib/catalogLimits';
 import { ProposalsTab, QueueTab } from './admin/Queue';
 
-type Tab = 'ricette' | 'coda' | 'proposte' | 'contenuti' | 'accessi' | 'dati';
+type Tab = 'ricette' | 'coda' | 'proposte' | 'contenuti' | 'accessi' | 'regalo' | 'dati';
 
 export default function Admin() {
   usePageTitle('Pannello', { noindex: true });
@@ -34,15 +35,8 @@ export default function Admin() {
 
 function Panel() {
   const { can, role, backend } = useAuth();
-  const { staticRecipes, ready } = useCatalog();
   const [params, setParams] = useSearchParams();
   const owner = can('settings');
-  // M08: il database conosce il tetto (215) ma non il catalogo statico: l'app della proprietaria gli comunica quali
-  // statiche sono attive, così il trigger e la pubblicazione mensile contano come l'app (vedi countActive).
-  useEffect(() => {
-    if (!owner || !backend || !ready || !staticRecipes.length) return;
-    void syncCatalogLimits(backend, staticRecipes).catch(() => undefined);
-  }, [owner, backend, ready, staticRecipes]);
   const tabs: Array<[Tab, string]> = [
     ['ricette', 'Ricette'],
     ['coda', 'Candidate'],
@@ -51,6 +45,8 @@ function Panel() {
     ['accessi', 'Accessi'],
     ['dati', 'Dati e backup'],
   ];
+  // Il regalo con codice esiste solo nella versione vera (non nella demo).
+  if (backend?.gift) tabs.splice(5, 0, ['regalo', 'Regalo']);
   const tab = (tabs.find(([k]) => k === params.get('tab'))?.[0] ?? 'ricette') as Tab;
   // M07: il pannello (catalogo, coda, accessi) è solo della proprietaria; gli altri propongono dal profilo.
   if (!owner)
@@ -64,7 +60,7 @@ function Panel() {
     );
   return (
     <>
-      <p className="t-small t-muted">Ruolo: {role ? ROLE_LABELS[role] : '—'}. I permessi sono controllati anche dal database, non solo da questa pagina.</p>
+      <p className="t-small t-muted">Ruolo: {role ? ROLE_LABELS[role] : '—'}. I permessi sono controllati dal server, non solo da questa pagina.</p>
       <div className="tabs" role="tablist" aria-label="Sezioni del pannello">
         {tabs.map(([k, l]) => (
           <button key={k} type="button" role="tab" id={`tab-${k}`} aria-selected={tab === k} aria-controls={`panel-${k}`} className={`tab ${tab === k ? 'is-on' : ''}`} onClick={() => setParams({ tab: k }, { replace: true })}>
@@ -78,6 +74,7 @@ function Panel() {
         {tab === 'proposte' && <ProposalsTab />}
         {tab === 'contenuti' && owner && <ContentTab />}
         {tab === 'accessi' && owner && <AccessTab />}
+        {tab === 'regalo' && owner && <GiftTab />}
         {tab === 'dati' && owner && <DataTab />}
       </div>
     </>
@@ -100,7 +97,6 @@ function RecipesTab() {
 
   const setStatus = async (r: Recipe, status: 'active' | 'archived' | 'deleted') => {
     try {
-      if (status === 'active') await syncCatalogLimits(backend!, staticRecipes);
       await backend!.upsertRecipe({ id: r.id, status, origin: isStatic(r.id) ? 'catalog' : 'custom', data: isStatic(r.id) && status === 'deleted' ? null : r });
       await reload();
       toast.show(status === 'archived' ? 'Archiviata: non compare più in catalogo ed estrazione.' : status === 'deleted' ? 'Ricetta eliminata.' : 'Ripristinata.');
@@ -452,7 +448,7 @@ function DataTab() {
         // La versione vera rifiuta i backup della demo: i dati di prova non passano mai in produzione.
         origin: __DEMO__ ? 'demo' : 'live',
         exportedAt: new Date().toISOString(),
-        note: 'Le foto non sono incluse: si scaricano dalla pagina di ogni pastata o dal pannello Supabase (Storage › diary-photos).',
+        note: 'Le foto non sono in questo file: si scaricano dal pannello con «Scarica le foto» (archivio ZIP con elenco e impronte).',
         recipeRows: rows,
         settings,
         diary,
@@ -501,11 +497,12 @@ function DataTab() {
     <div className="admin-sections">
       <section className="form">
         <h2 className="t-h3">Backup dei dati</h2>
-        <p className="t-small t-muted">Ricette modificate o aggiunte, impostazioni, diario con voti, raccolte, accessi, proposte e decisioni sulle candidate, in un file JSON. Le foto non sono incluse. Conservalo in un posto privato: contiene dati personali.</p>
+        <p className="t-small t-muted">Ricette modificate o aggiunte, impostazioni, diario con voti, raccolte, accessi, proposte e decisioni sulle candidate, in un file JSON. Le foto si scaricano a parte, qui sotto. Conservalo in un posto privato: contiene dati personali.</p>
         <button type="button" className="btn btn--ink" disabled={busy} onClick={() => void exportAll()}>
           <Download size={18} aria-hidden="true" /> Scarica backup
         </button>
       </section>
+      {backend?.storage && <PhotoStorage />}
       <section className="form">
         <h2 className="t-h3">Catalogo attuale</h2>
         <p className="t-small t-muted">
@@ -523,6 +520,261 @@ function DataTab() {
         </button>
         <input ref={fileRef} type="file" accept="application/json,.json" hidden onChange={(e) => void importBackup(e.target.files?.[0])} />
       </section>
+    </div>
+  );
+}
+
+const mb = (n: number | undefined) => `${((n ?? 0) / 1_000_000).toFixed(n && n < 10_000_000 ? 1 : 0)} MB`;
+const ZIP_PART_BYTES = 150_000_000;
+
+/** Spazio delle foto private e loro copia di sicurezza. Solo versione vera, solo proprietario. */
+function PhotoStorage() {
+  const { backend } = useAuth();
+  const toast = useToast();
+  const [info, setInfo] = useState<StorageInfo | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [progress, setProgress] = useState<string | null>(null);
+  const load = useCallback(() => {
+    setFailed(false);
+    backend
+      ?.storage?.()
+      .then(setInfo)
+      .catch(() => setFailed(true));
+  }, [backend]);
+  useEffect(load, [load]);
+
+  const downloadPhotos = async () => {
+    if (!backend) return;
+    setProgress('Preparo l’elenco…');
+    try {
+      const diary = await backend.listDiary();
+      const photos = diary.flatMap((e) => e.photos.map((p) => ({ entry: e, photo: p })));
+      if (!photos.length) {
+        toast.show('Non ci sono foto da scaricare.');
+        return;
+      }
+      const stamp = new Date().toISOString().slice(0, 10);
+      const manifest: Array<Record<string, unknown>> = [];
+      let part: ZipEntry[] = [];
+      let partBytes = 0;
+      let partNo = 1;
+      const parts = Math.max(1, Math.ceil(photos.reduce((n, x) => n + (x.photo.bytes ?? 0), 0) / ZIP_PART_BYTES));
+      const flush = (last: boolean) => {
+        if (last) part.push({ name: 'manifest.json', bytes: new TextEncoder().encode(JSON.stringify({ format: 'pastata-foto', version: 1, exportedAt: new Date().toISOString(), photos: manifest }, null, 2)) });
+        if (!part.length) return;
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(buildZip(part));
+        a.download = `pastata-foto-${stamp}${parts > 1 ? `-${partNo}-di-${parts}` : ''}.zip`;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 10_000);
+        part = [];
+        partBytes = 0;
+        partNo++;
+      };
+      let i = 0;
+      for (const { entry, photo } of photos) {
+        setProgress(`Scarico ${++i} di ${photos.length}…`);
+        const res = await fetch(await backend.photoUrl(photo.path), { credentials: 'same-origin', cache: 'no-store' });
+        if (!res.ok) throw new Error('foto');
+        const bytes = new Uint8Array(await res.arrayBuffer());
+        const ext = (res.headers.get('content-type') ?? '').includes('jpeg') ? 'jpg' : 'webp';
+        const name = `foto/pastata-${String(entry.number).padStart(3, '0')}/${photo.id}.${ext}`;
+        if (partBytes + bytes.length > ZIP_PART_BYTES) flush(false);
+        part.push({ name, bytes });
+        partBytes += bytes.length;
+        manifest.push({ file: name, photoId: photo.id, entryId: entry.id, entryNumber: entry.number, bytes: bytes.length, sha256: await sha256Hex(bytes), width: photo.width, height: photo.height, createdAt: photo.createdAt });
+      }
+      flush(true);
+      toast.show(`Scaricate ${photos.length} foto. Conserva l’archivio in un posto privato.`);
+    } catch {
+      toast.show('Scaricamento interrotto: controlla la connessione e riprova.', { tone: 'error' });
+    } finally {
+      setProgress(null);
+    }
+  };
+
+  const cleanup = () =>
+    backend
+      ?.cleanupStorage?.()
+      .then((s) => {
+        setInfo(s);
+        toast.show('Pulizia fatta.');
+      })
+      .catch(() => toast.show('Pulizia non riuscita.', { tone: 'error' }));
+
+  const pct = info?.usedBytes !== undefined && info.quotaBytes ? Math.min(100, Math.round((info.usedBytes / info.quotaBytes) * 100)) : 0;
+  return (
+    <section className="form" aria-labelledby="h-storage">
+      <h2 id="h-storage" className="t-h3">
+        Foto del diario
+      </h2>
+      {failed && (
+        <p className="t-small t-muted">
+          Lo spazio non è leggibile in questo momento.{' '}
+          <button type="button" className="link-btn" onClick={load}>
+            Riprova
+          </button>
+        </p>
+      )}
+      {info && (
+        <>
+          <dl className="status-list t-small">
+            <div>
+              <dt>Spazio usato</dt>
+              <dd>
+                {mb(info.usedBytes)} su {mb(info.quotaBytes)} ({pct}%)
+              </dd>
+            </div>
+            <div>
+              <dt>Ancora disponibile</dt>
+              <dd>circa {mb(info.freeBytes)} prima del blocco dei caricamenti</dd>
+            </div>
+            <div>
+              <dt>Foto</dt>
+              <dd>
+                {info.count ?? 0}
+                {info.count ? `, in media ${Math.round((info.averageBytes ?? 0) / 1000)} KB l’una` : ''}
+              </dd>
+            </div>
+          </dl>
+          <StorageNotice level={info.level} owner />
+          {(info.toDelete ?? 0) + (info.pending ?? 0) > 0 && (
+            <p className="t-small t-muted">
+              Ci sono {(info.toDelete ?? 0) + (info.pending ?? 0)} residui di foto eliminate o caricamenti interrotti.{' '}
+              <button type="button" className="link-btn" onClick={() => void cleanup()}>
+                Pulisci
+              </button>
+            </p>
+          )}
+        </>
+      )}
+      <p className="t-small t-muted">La copia delle foto è un archivio ZIP con l’elenco e l’impronta di ogni file. Le foto vecchie non vengono mai cancellate da sole.</p>
+      <button type="button" className="btn btn--ghost" disabled={progress !== null} onClick={() => void downloadPhotos()}>
+        <Download size={18} aria-hidden="true" /> {progress ?? 'Scarica le foto'}
+      </button>
+    </section>
+  );
+}
+
+/** Codice regalo monouso: si crea qui, si vede una volta sola, e chi lo usa diventa proprietario. */
+function GiftTab() {
+  const { backend } = useAuth();
+  const toast = useToast();
+  const [state, setState] = useState<GiftAdminState | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [code, setCode] = useState<string | null>(null);
+  const [days, setDays] = useState('0');
+  const [busy, setBusy] = useState(false);
+  const [confirm, setConfirm] = useState<'create' | 'revoke' | null>(null);
+  const load = useCallback(() => {
+    setFailed(false);
+    backend?.gift
+      ?.adminState()
+      .then(setState)
+      .catch(() => setFailed(true));
+  }, [backend]);
+  useEffect(load, [load]);
+  const day = (iso: string | null) => (iso ? new Date(iso).toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' }) : '');
+
+  const create = async () => {
+    setBusy(true);
+    try {
+      const res = await backend!.gift!.create(Number(days) || null);
+      setCode(res.code);
+      load();
+    } catch (e) {
+      toast.show(e instanceof BackendError && e.message ? e.message : 'Codice non creato: controlla la connessione.', { tone: 'error' });
+    } finally {
+      setBusy(false);
+    }
+  };
+  const revoke = async () => {
+    setBusy(true);
+    try {
+      await backend!.gift!.revoke();
+      setCode(null);
+      load();
+      toast.show('Codice annullato: non vale più.');
+    } catch {
+      toast.show('Non riuscito: controlla la connessione.', { tone: 'error' });
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  if (failed) return <ErrorState title="Stato del regalo non disponibile" action={<button type="button" className="btn btn--ink" onClick={load}>Riprova</button>}><p>Controlla la connessione.</p></ErrorState>;
+  if (!state) return <Loading label="Carico lo stato del regalo" />;
+  return (
+    <div className="admin-sections">
+      <section className="form" aria-labelledby="h-gift">
+        <h2 id="h-gift" className="t-h3">
+          Codice regalo
+        </h2>
+        {!state.configured ? (
+          <p className="t-small t-muted">Il regalo non è ancora configurato sul server (manca il segreto dei codici). È un passaggio della guida di pubblicazione.</p>
+        ) : state.state === 'redeemed' ? (
+          <p>
+            Regalo scartato il {day(state.redeemedAt)}
+            {state.redeemedBy ? ` da ${state.redeemedBy}` : ''}. Il codice non vale più e non se ne possono creare altri.
+          </p>
+        ) : (
+          <>
+            <p className="t-small t-muted">
+              Chi apre la pagina del regalo, entra con Google e scrive questo codice diventa proprietario del ricettario; chi lo era resta come collaboratore. Il codice vale una volta sola e qui si vede una
+              volta sola: nel database non c’è, quindi non si può rileggere. Se lo perdi, creane un altro (il precedente smette di valere).
+            </p>
+            <p className="t-small">
+              {state.state === 'active' && `C’è un codice valido, creato il ${day(state.createdAt)}${state.expiresAt ? `, scade il ${day(state.expiresAt)}` : ', senza scadenza'}.`}
+              {state.state === 'expired' && `L’ultimo codice è scaduto il ${day(state.expiresAt)}.`}
+              {state.state === 'revoked' && 'L’ultimo codice è stato annullato.'}
+              {state.state === 'none' && 'Nessun codice creato.'}
+            </p>
+            {code && (
+              <div className="callout" role="status">
+                <p className="t-small">Scrivilo adesso sulla cartolina. Chiusa questa pagina non si può più vedere.</p>
+                <p className="gift-code" data-testid="gift-code">
+                  {code}
+                </p>
+                <button type="button" className="btn btn--ghost" onClick={() => void navigator.clipboard?.writeText(code).then(() => toast.show('Codice copiato.'))}>
+                  Copia
+                </button>
+              </div>
+            )}
+            <div className="field">
+              <label htmlFor="gift-days">Scadenza</label>
+              <select id="gift-days" className="input" value={days} onChange={(e) => setDays(e.target.value)}>
+                <option value="0">Nessuna scadenza</option>
+                <option value="30">30 giorni</option>
+                <option value="90">90 giorni</option>
+                <option value="365">Un anno</option>
+              </select>
+            </div>
+            <div className="row-actions">
+              <button type="button" className="btn btn--ink" disabled={busy} onClick={() => (state.state === 'active' ? setConfirm('create') : void create())}>
+                {state.state === 'active' ? 'Crea un codice nuovo' : 'Crea il codice regalo'}
+              </button>
+              {state.state === 'active' && (
+                <button type="button" className="link-btn link-btn--danger" disabled={busy} onClick={() => setConfirm('revoke')}>
+                  Annulla il codice
+                </button>
+              )}
+            </div>
+          </>
+        )}
+      </section>
+      <Confirm
+        open={confirm !== null}
+        title={confirm === 'create' ? 'Creare un codice nuovo?' : 'Annullare il codice?'}
+        body={<p>{confirm === 'create' ? 'Il codice attuale smette di valere subito. Se è già su una cartolina, quella cartolina non funzionerà più.' : 'Il codice attuale smette di valere subito. Potrai crearne un altro.'}</p>}
+        confirmLabel={confirm === 'create' ? 'Crea nuovo codice' : 'Annulla codice'}
+        danger
+        onClose={() => setConfirm(null)}
+        onConfirm={() => {
+          const what = confirm;
+          setConfirm(null);
+          void (what === 'create' ? create() : revoke());
+        }}
+      />
     </div>
   );
 }

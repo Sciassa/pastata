@@ -3,7 +3,7 @@
  *
  * Tutto resta in questo browser: IndexedDB per dati e foto (le foto come Blob, mai Base64 in localStorage),
  * localStorage solo per la persona scelta. Nessuna richiesta di rete, nessun account reale, nessun token.
- * Le persone sono finte e i loro ruoli valgono solo qui: non esistono su Supabase e non vi si possono importare.
+ * Le persone sono finte e i loro ruoli valgono solo qui: non esistono nella versione vera e non vi si possono importare.
  * Le regole di accesso imitano le policy RLS, perché la demo mostri lo stesso comportamento della versione vera.
  */
 import { z } from 'zod';
@@ -169,7 +169,7 @@ const ExportSchema = z.object({
   }),
   photos: z.array(z.object({ path: z.string().regex(PHOTO_PATH), dataUrl: z.string() })).max(5000),
 });
-const SETTING_KEYS: readonly SettingKey[] = ['dedication', 'categories', 'featured', 'profile', 'story', 'catalog_limits'];
+const SETTING_KEYS: readonly SettingKey[] = ['dedication', 'categories', 'featured', 'profile', 'story'];
 
 export interface DemoControls {
   readonly personas: readonly DemoPersona[];

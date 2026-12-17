@@ -5,7 +5,7 @@ import { VitePWA } from 'vite-plugin-pwa';
 import { fileURLToPath, URL } from 'node:url';
 import { readFileSync } from 'node:fs';
 
-/** Header del blocco "/*" di public/_headers: `vite preview` li applica, così i test girano con la stessa CSP. */
+/** Header del blocco "/*" di public/_headers (letti da Cloudflare per i file statici): `vite preview` li applica, così i test girano con la stessa CSP. */
 function previewHeaders(): Record<string, string> {
   const out: Record<string, string> = {};
   let inRoot = false;
@@ -78,7 +78,7 @@ function staticShell(base: string): Plugin {
 
 /**
  * Solo demo. GitHub Pages non applica public/_headers: la CSP va in un meta tag, senza alcun host esterno
- * (connect-src 'self' impedisce anche per errore qualsiasi chiamata a Supabase). noindex: la demo non va nei motori.
+ * (connect-src 'self' impedisce anche per errore qualsiasi chiamata a servizi esterni). noindex: la demo non va nei motori.
  * frame-ancestors non vale nei meta tag: su GitHub Pages l'incorniciamento non si può bloccare (documentato).
  */
 function demoHtml(): Plugin {
@@ -119,13 +119,10 @@ export default defineConfig(({ mode, command }) => {
   if (command === 'build' && mode === 'production' && e2eBackend) {
     throw new Error('VITE_E2E_MEMORY_BACKEND non può essere attivo in un build di produzione.');
   }
-  // Tre modi: live (predefinito, Supabase), demo (tutto nel browser, GitHub Pages), e2e (backend in memoria per i test).
+  // Tre modi: live (predefinito: API del Worker su /api), demo (tutto nel browser, GitHub Pages), e2e (backend in memoria per i test).
   const appMode = env.VITE_APP_MODE || 'live';
   if (appMode !== 'live' && appMode !== 'demo') throw new Error(`VITE_APP_MODE deve essere "live" o "demo", non "${appMode}".`);
   const isDemo = appMode === 'demo';
-  if (isDemo && (env.VITE_SUPABASE_URL || env.VITE_SUPABASE_PUBLISHABLE_KEY)) {
-    throw new Error('Il build demo non deve contenere variabili Supabase: toglile da .env.demo e dall\'ambiente.');
-  }
   if (isDemo && e2eBackend) throw new Error('Demo e backend di test in memoria non si combinano.');
 
   // La demo vive su GitHub Pages in un sottopercorso (https://<utente>.github.io/pastata/).
@@ -141,6 +138,8 @@ export default defineConfig(({ mode, command }) => {
     },
     // La demo in anteprima si comporta come GitHub Pages: nessun header, solo la CSP nel meta tag.
     preview: { headers: isDemo ? {} : previewHeaders() },
+    // Sviluppo live: le chiamate /api vanno al Worker locale (`npm run dev:api`, porta 8787). La demo non ha API.
+    server: isDemo ? {} : { proxy: { '/api': { target: 'http://localhost:8787', changeOrigin: false, xfwd: false } } },
     build: {
       target: 'es2022',
       sourcemap: false,
@@ -199,7 +198,7 @@ export default defineConfig(({ mode, command }) => {
           navigateFallback: `${base}index.html`,
           navigateFallbackDenylist: isDemo ? [] : [/^\/auth\//, /^\/api\//],
           cleanupOutdatedCaches: true,
-          // Nessun runtime caching per Supabase: dati personali, token e foto private non entrano nella cache del SW.
+          // Nessun runtime caching per /api: dati personali e foto private non entrano mai nella cache del service worker.
           runtimeCaching: [],
         },
         devOptions: { enabled: false },

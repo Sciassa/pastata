@@ -10,8 +10,9 @@ test('PWA: manifest valido e service worker generato', async ({ request }) => {
   for (const i of m.icons) expect((await request.get(i.src)).ok()).toBeTruthy();
   const sw = await (await request.get('/sw.js')).text();
   expect(sw).toContain('precache');
-  // nessuna rotta di Supabase/foto nella cache del service worker
+  // nessun servizio esterno e nessuna cache "a richiesta" (dati personali e foto private non entrano nel service worker)
   expect(sw).not.toMatch(/supabase/);
+  expect(sw).not.toMatch(/NetworkFirst|StaleWhileRevalidate|CacheFirst/);
 });
 
 test('header di sicurezza applicati', async ({ request }) => {

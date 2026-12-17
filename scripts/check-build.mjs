@@ -4,9 +4,10 @@
  *
  * Fallisce (exit 1) se nel build trova:
  * - fotografie JPEG o file "privati" (le foto vere non devono mai finire in un build pubblico);
- * - segreti: chiavi service_role, chiavi segrete Supabase, token GitHub/AWS, chiavi private, email personali;
- * - demo: qualunque traccia di Supabase o del backend di test, CSP/noindex mancanti, PWA senza scope /pastata/;
- * - live: codice della demo o del backend di test.
+ * - segreti: credenziali Google o Cloudflare, nomi dei segreti del server, token GitHub/AWS, chiavi private, JWT, email personali;
+ * - qualunque traccia di servizi esterni di backend (Supabase): il sito parla solo con la propria API;
+ * - demo: chiamate all'API vera o backend di test, CSP/noindex mancanti, PWA senza scope /pastata/;
+ * - live: codice della demo o del backend di test, header di sicurezza mancanti, file di Cloudflare Pages rimasti.
  * Solo Node, nessuna dipendenza.
  */
 import { readdirSync, readFileSync, statSync } from 'node:fs';
@@ -43,7 +44,9 @@ for (const f of files) {
 const SECRET_PATTERNS = [
   [/service_role/i, 'riferimento a service_role'],
   [/sb_secret_[A-Za-z0-9_-]{10,}/, 'chiave segreta Supabase'],
-  [/SUPABASE_SERVICE_ROLE_KEY/, 'nome della variabile service role'],
+  [/GOCSPX-[A-Za-z0-9_-]{10,}/, 'client secret di Google'],
+  [/GOOGLE_CLIENT_SECRET|SESSION_SECRET|GIFT_PEPPER|CLOUDFLARE_API_TOKEN/, 'nome di un segreto del server'],
+  [/[0-9]{8,}-[a-z0-9]{20,}\.apps\.googleusercontent\.com/, 'client ID di Google (deve stare solo nel server)'],
   [/gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}/, 'token GitHub'],
   [/AKIA[0-9A-Z]{16}/, 'chiave AWS'],
   [/-----BEGIN [A-Z ]*PRIVATE KEY-----/, 'chiave privata'],
@@ -54,15 +57,8 @@ const JWT = /eyJ[A-Za-z0-9_-]{10,}\.(eyJ[A-Za-z0-9_-]{10,})\.[A-Za-z0-9_-]{10,}/
 const texts = files.filter((f) => TEXT.test(f)).map((f) => [relative(dir, f), readFileSync(f, 'utf8')]);
 for (const [rel, src] of texts) {
   for (const [re, what] of SECRET_PATTERNS) if (re.test(src)) fail(`${what} in ${rel}`);
-  for (const m of src.matchAll(JWT)) {
-    try {
-      const payload = JSON.parse(Buffer.from(m[1], 'base64url').toString('utf8'));
-      if (payload.role !== 'anon') fail(`JWT con ruolo "${payload.role}" in ${rel}`);
-      else if (mode === 'demo') fail(`chiave Supabase (anon) nel build demo: ${rel}`);
-    } catch {
-      /* non è un JWT */
-    }
-  }
+  if (JWT.test(src)) fail(`token JWT in ${rel}`);
+  JWT.lastIndex = 0;
 }
 
 const all = texts.map(([, s]) => s).join('\n');
@@ -72,9 +68,13 @@ if (/eur_for_2|first_shopping_eur|perKg/.test(all)) fail('dati di prezzo del lis
 const has = (re) => re.test(all);
 const E2E_MARKERS = [/__pastataE2E/, /pastata:e2e-db/];
 
+// 4. Nessun backend esterno: né la demo né la versione vera parlano con Supabase.
+if (has(/[a-z0-9-]+\.supabase\.co(?![a-z])/i)) fail('il build contiene un indirizzo supabase.co');
+if (has(/GoTrueClient|PostgrestClient|supabase-js/)) fail('il build contiene la libreria Supabase');
+
+const API_MARKERS = [/\/api\/auth\/login/, /x-pastata/i];
 if (mode === 'demo') {
-  if (has(/[a-z0-9-]+\.supabase\.co(?![a-z])/i)) fail('il build demo contiene un indirizzo di progetto supabase.co');
-  if (has(/GoTrueClient|PostgrestClient|supabase-js/)) fail('il build demo contiene la libreria Supabase');
+  for (const re of API_MARKERS) if (has(re)) fail(`il build demo contiene il client dell'API vera (${re})`);
   for (const re of E2E_MARKERS) if (has(re)) fail(`il build demo contiene il backend di test (${re})`);
   if (!has(/pastata-demo/)) fail('il build demo non contiene il backend demo');
   const html = readFileSync(join(dir, 'index.html'), 'utf8');
@@ -86,8 +86,19 @@ if (mode === 'demo') {
 } else {
   if (has(/pastata-demo|demo\.invalid|Modalità demo/)) fail('il build live contiene codice della demo');
   for (const re of E2E_MARKERS) if (has(re)) fail(`il build live contiene il backend di test (${re})`);
+  for (const re of API_MARKERS) if (!has(re)) fail(`il build live non contiene il client dell'API (${re})`);
   const man = JSON.parse(readFileSync(join(dir, 'manifest.webmanifest'), 'utf8'));
   if (man.scope !== '/') fail('manifest live: scope deve essere /');
+  // Header dei file statici: CSP senza host esterni, pagine private non indicizzabili.
+  const headersFile = files.find((f) => relative(dir, f) === '_headers');
+  const headers = headersFile ? readFileSync(headersFile, 'utf8') : '';
+  const csp = /Content-Security-Policy: (.+)/.exec(headers)?.[1] ?? '';
+  if (!csp) fail('_headers senza Content-Security-Policy');
+  if (/https?:\/\//.test(csp)) fail('la CSP ammette host esterni');
+  for (const d of ["default-src 'self'", "script-src 'self'", "connect-src 'self'", "frame-ancestors 'none'", "object-src 'none'"]) if (!csp.includes(d)) fail(`CSP senza ${d}`);
+  for (const path of ['/regalo', '/diario', '/admin']) if (!new RegExp(`^${path}\\*?\\n  X-Robots-Tag: noindex`, 'm').test(headers)) fail(`_headers senza noindex per ${path}`);
+  if (files.some((f) => relative(dir, f) === '_redirects')) fail('_redirects nel build: le rotte dell’app le gestisce la configurazione del Worker');
+  if (files.some((f) => /(^|\/)\.dev\.vars|wrangler\.jsonc?$/.test(relative(dir, f)))) fail('file di configurazione del server nel build');
 }
 
 if (problems.length) {
@@ -95,4 +106,4 @@ if (problems.length) {
   for (const p of problems) console.error('  ✗ ' + p);
   process.exit(1);
 }
-console.log(`check-build (${mode}): ok — ${files.length} file controllati, nessuna foto, nessun segreto${mode === 'demo' ? ', nessuna traccia di Supabase' : ', nessun codice demo'}.`);
+console.log(`check-build (${mode}): ok — ${files.length} file controllati, nessuna foto, nessun segreto, nessun backend esterno${mode === 'demo' ? ', nessuna API' : ', nessun codice demo'}.`);

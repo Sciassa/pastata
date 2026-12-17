@@ -39,6 +39,7 @@ const routes: RouteObject[] = [
       { path: 'la-nostra-storia', lazy: lazy(() => import('./pages/Story')) },
       { path: 'regalo', lazy: lazy(() => import('./pages/Gift')) },
       { path: 'profilo', lazy: lazy(() => import('./pages/Profile')) },
+      { path: 'privacy', lazy: lazy(() => import('./pages/Privacy')) },
       { path: 'auth/callback', lazy: lazy(() => import('./pages/AuthCallback')) },
       // Solo nel build demo: nel build live la route non esiste e la pagina non entra nel bundle.
       ...(__DEMO__ ? [{ path: 'demo', lazy: lazy(() => import('./pages/Demo')) }] : []),

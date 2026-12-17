@@ -1,11 +1,10 @@
 /** Configurazione pubblica del frontend. Nessun segreto qui: solo valori pubblicabili. */
 export const env = {
-  supabaseUrl: (import.meta.env.VITE_SUPABASE_URL as string | undefined)?.trim() || '',
-  supabaseKey: (import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string | undefined)?.trim() || '',
   e2eMemory: import.meta.env.VITE_E2E_MEMORY_BACKEND === 'true',
 };
 
-export const backendConfigured = __DEMO__ || Boolean(env.supabaseUrl && env.supabaseKey) || env.e2eMemory;
+/** La versione vera parla sempre con l'API dello stesso sito; se il server non è configurato lo dice lui. */
+export const backendConfigured = true;
 
 /** Solo percorsi interni: niente open redirect verso domini esterni. */
 export function safeNext(raw: string | null | undefined, fallback = '/'): string {
