@@ -1,56 +1,58 @@
-# Rilascio di PASTATA?! — passo passo per Pietro
+# Rilascio di PASTATA?! — la lista corta
 
-Lista corta e ordinata. Il dettaglio di ogni passo è in `DEPLOYMENT_GUIDE.md` (indicato tra parentesi).
-Costo: 0 €. Il dominio è l'unica spesa possibile ed è **facoltativo**: senza dominio il sito funziona su
-`https://<progetto>.pages.dev`.
+Solo l'ordine dei passi. Ogni passo, con schermate, campi e comandi, è in **`OPERAZIONI_PIETRO.md`** (stesse sigle).
+Stato: 17.12.2026, dopo M09 (Cloudflare al posto di Supabase).
 
-## Prima: decidi di chi sono gli account
+Costo: solo il dominio `pastata.it` (circa 3,65 € il primo anno, circa 11 € i successivi). Nessun abbonamento,
+nessuna carta su Cloudflare. Senza dominio il sito funziona lo stesso su un indirizzo `workers.dev`.
 
-Account di Seppia fin da subito, così non serve nessun trasferimento (`OWNER_HANDOVER.md`, strada A), oppure account
-tuoi da trasferire dopo il 22 (strada B). Il resto della lista vale per entrambe le strade.
+## Prima di tutto
 
-## Il 17.12 (circa 90 minuti)
+1. Leggi il rapporto della pull request M09 e, se ti convince, **uniscila** a `main`. La demo si aggiorna da sola.
+   Unire non pubblica nulla su Cloudflare: il deploy automatico è spento finché non lo accendi tu.
 
-1. **Unisci la PR #3** su GitHub, dopo averla guardata. La demo si aggiorna da sola.
-2. **Supabase** (§1, 15 min): progetto Free in Europa; nel SQL Editor esegui le **7 migrazioni** in ordine; controlla
-   che il bucket `diary-photos` sia *Private*; copia Project URL e chiave *publishable*. La chiave `service_role` non
-   va mai in Cloudflare, in GitHub o in chat.
-3. **Google OAuth** (§2, 15 min): progetto Google Cloud, schermata di consenso con soli `openid email profile`,
-   client *Web application* con redirect `https://<ref>.supabase.co/auth/v1/callback`; ID e secret in Supabase →
-   Providers → Google. Disattiva il provider Email. Aggiungi come *test users* la tua email e quella di Seppia.
-4. **Cloudflare Pages** (§3, 10 min): collega il repository, build `npm run build`, output `dist`, variabili
-   `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`, `NODE_VERSION=22`. Nient'altro, mai `VITE_APP_MODE`.
-5. **URL in Supabase** (§2.5): Site URL e Redirect URLs con l'indirizzo `pages.dev` appena creato. Aggiungi lo stesso
-   indirizzo alle *JavaScript origins* del client Google.
-6. **Owner** (§4): nel SQL Editor l'invito `owner` per l'email Google di Seppia. Se prepari tu i contenuti, crea un
-   invito `owner` anche per te e fai un primo accesso.
-7. **Foto della Pastata #001** (§4), dal tuo computer, dove c'è l'originale:
-   - copia la foto in `private/pastata-001.jpg` (cartella ignorata da git);
-   - `npm run import:pastata-001 -- private/pastata-001.jpg --dry-run` e guarda l'anteprima;
-   - poi il comando reale con `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` e `OWNER_EMAIL` solo nella shell.
-     L'owner indicato deve aver già fatto un accesso.
-8. **Verifiche** (§5, 15 min) con due account Google, uno invitato e uno no: login, diario privato, foto che non si
-   apre dall'account non invitato, logout. Apri il pannello da owner una volta: comunica al database le ricette statiche (tetto di 215); prima di farlo il database rifiuta ricette nuove.
-9. **Primo backup**: *Pannello → Dati e backup → Scarica backup* e
-   `npm run backup:photos -- export private/backup-foto-2026-12-17`, poi `verify`. Copia tutto fuori dal repository.
-10. **Catalogo mensile** (`OWNER_HANDOVER.md`): nel repository GitHub, *Settings → Secrets and variables → Actions →
-    Variables*: `SUPABASE_URL` e `SUPABASE_ANON_KEY` (la chiave publishable). Nessuna chiave segreta.
+## 17 dicembre — circa 2 ore e mezza
 
-## QR e cartolina
+| # | Passo | Guida |
+|---|---|---|
+| 1 | Account Cloudflare e Google Cloud; Node.js e Git sul PC; scaricare il progetto | A1–A3 |
+| 2 | `npm run cloudflare:login` | A4 |
+| 3 | Ambiente di **prova**: `cloudflare:setup`, `deploy:preview` | A5 |
+| 4 | Credenziali Google, poi `cloudflare:secrets -- --preview` | A6 |
+| 5 | `owner:bootstrap -- --preview`, primo accesso | A7 |
+| 6 | **Prova generale con due account Google**: diario, foto, codice `TEST-…`, passaggio di proprietà | A8 |
+| 7 | Ambiente **vero**: `cloudflare:setup`, `deploy:production`, `cloudflare:secrets`, `owner:bootstrap` | A9 |
+| 8 | Salvare `wrangler.jsonc` su GitHub | A10 |
+| 9 | Comprare `pastata.it` su OVHcloud, portarlo su Cloudflare, cambiare i nameserver | B1–B3 |
+| 10 | Quando il dominio è attivo: `cloudflare:domain`, indirizzo di ritorno su Google, reindirizzamento da `pastata.it` | B4–B7 |
+| 11 | Dedica e contenuti dal pannello | C1 |
+| 12 | Foto della Pastata #001: `import:pastata-001` (prima `--dry-run`) | C2 |
+| 13 | Backup su chiavetta: `backup:export`, `backup:verify` | C3 |
+| 14 | **Codice regalo vero** dal pannello; scriverlo subito; non provarlo | C4 |
+| 15 | Cartolina: `print:postcard`, stampa, QR provato dal telefono | C5 |
+| 16 | Lista finale | C6 |
 
-- **Senza dominio**: `npm run print:postcard -- --url https://<progetto>.pages.dev/regalo`.
-- **Con dominio**: solo se decidi di comprarlo (nessun acquisto è stato fatto). Prima collegalo (§6), aggiorna gli URL
-  in Supabase e Google, poi `npm run print:postcard -- --url https://<dominio>/regalo`.
-- Apri il PDF in `print/`, inquadra il QR con il telefono e controlla che apra `/regalo` prima di stampare.
+Se il dominio non si attiva prima della stampa: piano B (B8), la cartolina punta all'indirizzo `workers.dev`.
 
-## Il 22.12, alla consegna
+## 18–21 dicembre
 
-1. Seppia fa il suo primo accesso con Google: diventa owner.
-2. Se hai usato account tuoi, segui `OWNER_HANDOVER.md` §2 (strada B) e poi la pulizia §3: rimuovi il tuo ruolo
-   owner dal pannello, ruota le chiavi, cancella le copie locali della foto se Seppia lo preferisce.
+Niente. Non ci sono server da tenere accesi né ping da mandare.
 
-## Cose che restano da verificare dal vivo
+## 22 dicembre — 10 minuti
 
-- Login Google reale e callback (mai provati con un account vero in sviluppo).
-- RLS e storage sul server Supabase vero (testati su Postgres locale).
-- I due workflow del catalogo con un database vero.
+| # | Passo | Guida |
+|---|---|---|
+| 1 | `health:check` (o aprire il sito dal telefono) e `gift:status` | D |
+| 2 | Consegna. Seppia inquadra il QR, entra con Google, scrive il codice | D, `GIFT_REDEMPTION.md` |
+| 3 | Se qualcosa non va: tabella dei problemi | D, `DISASTER_RECOVERY.md` |
+
+## Dopo
+
+- Una volta l'anno: rinnovo del dominio.
+- Ogni tanto: un backup.
+- Se e quando vorrete: passaggio degli account tecnici a Seppia (`OWNER_HANDOVER.md`).
+
+## Cosa non è stato verificato da chi ha scritto il codice
+
+Tutto ciò che richiede account veri: Cloudflare, Google, OVHcloud, un telefono Android reale. La prova generale
+del passo 6 esiste per questo. L'elenco completo è in `M09_RELEASE_STATUS.md`.

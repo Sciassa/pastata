@@ -1,6 +1,10 @@
 # PASTATA?! passa a Seppia
 
-Guida per il proprietario. Non serve saper programmare: si fa quasi tutto dal **pannello dell'app** e, una tantum, da alcune pagine web dei servizi gratuiti.
+Guida per il proprietario. Non serve saper programmare: si fa quasi tutto dal **pannello dell'app**.
+Stato: 17.12.2026, dopo M09 (il sito gira su Cloudflare; Supabase non c'è più).
+
+**Come Seppia diventa proprietario:** con la cartolina. Inquadra il QR, entra con Google, scrive il codice
+(`GIFT_REDEMPTION.md`). Pietro non deve conoscere la sua email e nessuno condivide password.
 
 Nessuno deve mai condividere le proprie password. Ogni passaggio si fa **invitando l'account dell'altro**, e alla fine Pietro viene rimosso, se Seppia lo vuole.
 
@@ -23,10 +27,14 @@ Si apre da **Profilo → Pannello** dopo aver fatto l'accesso con Google.
 | Leggere le ricette proposte da Pietro o dagli amici | Pannello → **Proposte**. *Aggiungi a mano* apre l'editor con il link già compilato; *Scarta* la chiude |
 | Invitare Pietro o un amico | Pannello → **Accessi → Invita**: email Google e ruolo. *Membro* vede, scrive nel diario e propone ricette; *Collaboratore* può anche correggere le pastate del diario. Solo la proprietaria modifica il catalogo |
 | Togliere l'accesso a qualcuno | Pannello → Accessi → **Rimuovi**. L'effetto è immediato |
-| Fare una copia di sicurezza | Pannello → **Dati e backup → Scarica backup**. Contiene ricette, impostazioni, diario, raccolte, accessi, proposte e decisioni; **non le foto**, che si scaricano a parte. Conviene farla ogni tanto e conservarla nel proprio cloud |
+| Fare una copia di sicurezza | Pannello → **Dati e backup → Scarica backup** (ricette, impostazioni, diario, raccolte, accessi, proposte e decisioni) e **Scarica le foto** (archivio ZIP con elenco e impronte). Conviene farlo ogni tanto e tenere i file in un posto privato |
 | Rimettere ricette e impostazioni da un backup | Pannello → Dati e backup → **Ripristina** |
+| Vedere quanto spazio occupano le foto | Pannello → **Dati e backup → Foto del diario**. Il sito avvisa al 70% e all'85% e ferma i nuovi caricamenti a 900 MB; non cancella mai nulla da solo |
+| Uscire da tutti i telefoni, cancellare il proprio account | **Profilo** |
 
-I ruoli sono controllati dal database, non solo dall'interfaccia: un invitato non può darsi più permessi da solo, e non si può rimuovere l'ultimo proprietario.
+I ruoli sono controllati dal server a ogni richiesta, non dall'interfaccia: un invitato non può darsi più permessi da solo, e non si può rimuovere l'ultimo proprietario.
+
+Ogni 90 giorni il sito chiede di rifare «Accedi con Google»: è normale.
 
 ### Il catalogo che cresce da solo (ma solo con il suo sì)
 
@@ -37,59 +45,68 @@ Due automatismi gratuiti di GitHub Actions lavorano sul repository:
 | Ogni lunedì mattina (*Catalogo settimanale*) | Legge i feed pubblici di 10 siti di ricette (`data/queue/sources.json`), tiene solo i titoli di pasta e li mette in coda | Non pubblica niente e non legge pagine dietro login |
 | Il 1° di ogni mese (*Catalogo mensile*) | Pubblica **solo** le candidate approvate da Seppia nella versione approvata, ricostruisce e controlla il catalogo, poi aggiorna il sito | Se non c'è nulla di approvato non cambia nulla. Una ricetta modificata dopo l'approvazione non passa |
 
-Per il mensile servono due **variabili** del repository (non segreti, sono le stesse chiavi pubbliche dell'app): *Settings → Secrets and variables → Actions → Variables* → `SUPABASE_URL` e `SUPABASE_ANON_KEY`. Senza di esse il mensile non trova approvazioni e non pubblica.
+Per il mensile serve una **variabile** del repository (non è un segreto): *Settings → Secrets and variables →
+Actions → Variables* → `PASTATA_API_URL` = `https://www.pastata.it`. Senza, il mensile non trova approvazioni e
+non pubblica. Perché il sito si aggiorni da solo dopo il mensile serve anche il deploy automatico
+(`DEPLOYMENT_GUIDE.md` §6); altrimenti Pietro pubblica dal PC con `npm run deploy:production`.
 
-**Tornare indietro**: *Actions → Catalogo mensile → Run workflow*, nel campo *rollback* si scrive l'id del rilascio (in `data/releases.json`, per esempio `2027-01-01-3`). Le ricette di quel rilascio escono dal catalogo; le altre restano.
+**Tornare indietro**: *Actions → Catalogo mensile → Run workflow*, nel campo *rollback* si scrive l'id del rilascio
+(in `data/releases.json`, per esempio `2027-01-01-3`). Le ricette di quel rilascio escono dal catalogo; le altre restano.
 
-Si possono fermare entrambi da *Actions → (workflow) → Disable workflow*.
+GitHub spegne i lavori pianificati dopo 60 giorni senza attività nel repository: si riaccendono da
+*Actions → (workflow) → Enable workflow*. Il sito funziona comunque; si ferma solo l'arrivo di ricette nuove.
 
-## 2. Cosa possiede Seppia e come si trasferisce
+## 2. Chi possiede cosa, e come si passa
 
-Ci sono due strade. **A** è la più semplice se Pietro non ha ancora creato nulla.
+Il regalo trasferisce il **ricettario**: dal momento in cui scarta il codice, Seppia è proprietario nell'app e
+Pietro diventa collaboratore. Gli **account tecnici** restano di Pietro finché non decidete diversamente.
+Non c'è fretta e non è obbligatorio: il sito funziona allo stesso modo.
 
-### Strada A — tutto creato con gli account di Seppia
+| Cosa | Di chi è dopo il regalo | Come si passa a Seppia | Verificato? |
+| --- | --- | --- | --- |
+| **Ruolo nell'app** | Seppia (proprietario) | Fatto con il codice regalo. Per togliere o cambiare Pietro: Pannello → Accessi | Provato in locale |
+| **Codice (GitHub)** | Pietro | Repository → *Settings → General → Transfer ownership* → nome utente GitHub di Seppia, che accetta via email. In alternativa Seppia ne fa un *fork* | Procedura standard di GitHub, non provata |
+| **Sito, dati e foto (Cloudflare)** | Pietro | Strada semplice: Pietro invita Seppia nel proprio account Cloudflare (*Manage Account → Members*) come amministratore; l'account resta lo stesso. Strada pulita: Seppia crea il **suo** account e si trasloca con il backup (sotto) | Non provato. Non ho trovato una procedura ufficiale per spostare un Worker con D1 e KV da un account all'altro |
+| **Dominio (OVHcloud)** | Chi lo ha comprato | Cambio di intestatario dall'area cliente OVHcloud. La zona DNS su Cloudflare si sposta con la [guida Cloudflare](https://developers.cloudflare.com/fundamentals/manage-domains/move-domain/) | Non provato: rileggere le pagine dei fornitori prima di farlo |
+| **Accesso Google (Google Cloud)** | Pietro | *IAM & Admin → IAM → Grant access* all'email di Seppia con ruolo **Owner**; Seppia accetta; poi può rimuovere Pietro. Oppure Seppia crea un client nuovo e lo carica con `npm run cloudflare:secrets -- --production --force` | Procedura standard di Google Cloud, non provata |
 
-Seppia (con Pietro accanto) crea i servizi con i propri account seguendo `DEPLOYMENT_GUIDE.md`. Pietro viene solo invitato come membro dell'app. Non c'è nulla da trasferire.
+### Trasloco su un account Cloudflare di Seppia
 
-### Strada B — Pietro ha preparato tutto e poi lo passa
+1. Sul vecchio account: `npm run backup:export -- private/backup-trasloco --production`, poi `backup:verify`.
+2. Seppia crea un account Cloudflare gratuito. Dal PC: `npm run cloudflare:login` con il suo account.
+3. Si azzerano gli identificativi di produzione in `wrangler.jsonc` (si rimettono a `DA_CONFIGURARE`), poi
+   `npm run cloudflare:setup -- --production`, `npm run deploy:production`, `npm run cloudflare:secrets -- --production`.
+4. `npm run backup:restore -- private/backup-trasloco --production` (prima con `--dry-run`).
+5. Dominio: la zona `pastata.it` va spostata sul nuovo account, poi `npm run cloudflare:domain`.
+6. Tutti rifanno l'accesso con Google. I ruoli restano quelli del backup.
 
-| Cosa | Come si passa | Note |
-| --- | --- | --- |
-| **Codice (GitHub)** | Pietro: repository → *Settings → General → Transfer ownership* → nome utente GitHub di Seppia. Seppia accetta l'email | Il repository è pubblico e non contiene foto né segreti. In alternativa Seppia ne fa un *fork* |
-| **App, database, foto (Supabase)** | Seppia crea una sua organizzazione Supabase (Free). Pietro: *Project Settings → General → Transfer project* verso quell'organizzazione. Per farlo Pietro deve essere proprietario di entrambe, quindi Seppia lo invita temporaneamente nella propria, e poi lo rimuove | Requisiti ufficiali: [project transfer](https://supabase.com/docs/guides/platform/project-transfer/requirements). Un'organizzazione Free oltre quota non può ricevere progetti. Se il trasferimento non è possibile: progetto nuovo per Seppia + backup + foto, vedi sotto |
-| **Sito (Cloudflare Pages)** | Non risulta un trasferimento diretto di un progetto Pages tra account. Seppia crea il proprio progetto Pages collegato al repository (10 minuti, `DEPLOYMENT_GUIDE.md` §3) e Pietro elimina il suo | In alternativa Pietro invita Seppia come amministratore del proprio account Cloudflare. Funziona, ma l'account resta di Pietro |
-| **Dominio** | Dipende dal registrar. In Cloudflare Registrar lo spostamento tra account richiede la conferma di entrambi ([guida](https://developers.cloudflare.com/registrar/account-options/inter-account-transfer/)); con altri registrar c'è il cambio di intestatario o il trasferimento | Il più semplice: registrarlo da subito con i dati di Seppia come intestatario. Il DNS si sposta con la [guida Cloudflare](https://developers.cloudflare.com/fundamentals/manage-domains/move-domain/) |
-| **Login Google (Google Cloud)** | Pietro: *IAM & Admin → IAM → Grant access* all'email di Seppia con ruolo **Owner**; Seppia accetta; poi Seppia rimuove Pietro | Oppure Seppia crea un nuovo client OAuth e incolla ID e secret in Supabase (*Authentication → Providers → Google*) |
-| **Ruolo nell'app** | Seppia è owner dall'invito iniziale. Per togliere Pietro: Pannello → Accessi | |
-
-### Se il progetto Supabase va rifatto da zero (migrazione)
-
-1. Seppia crea un progetto Free ed esegue tutte le migrazioni di `supabase/migrations/`, in ordine (`DEPLOYMENT_GUIDE.md` §1).
-2. Nel nuovo progetto: invito owner per Seppia (§4 della guida).
-3. Nel vecchio progetto: *Pannello → Scarica backup*, un `pg_dump` del database e le foto con `npm run backup:photos -- export private/…` (`DEPLOYMENT_GUIDE.md` §7).
-4. Nel nuovo: *Pannello → Ripristina* (ricette e impostazioni; il file contiene anche diario, proposte e decisioni, che però il pannello non reimporta). Il diario si ricrea da un `pg_dump` del vecchio database (oppure dall'app); poi le foto con `npm run backup:photos -- restore private/…`.
-5. In Cloudflare si aggiornano `VITE_SUPABASE_URL` e `VITE_SUPABASE_PUBLISHABLE_KEY`, poi *Retry deployment*.
-6. In Google Cloud il redirect URI diventa quello del nuovo progetto.
+Dettagli e casi d'errore: `DISASTER_RECOVERY.md` §5. È la stessa procedura del ripristino da zero, provata in locale.
 
 ## 3. Pulizia finale (se Seppia lo desidera)
 
-- [ ] Pietro rimosso o retrocesso a membro nell'app (Pannello → Accessi).
-- [ ] Pietro rimosso dall'organizzazione Supabase, dall'account Cloudflare e dal progetto Google Cloud.
-- [ ] **Rotazione delle chiavi**:
-  - Supabase → *Project Settings → API*: rigenera le chiavi (o crea nuove *secret keys* e revoca le vecchie), poi aggiorna `VITE_SUPABASE_PUBLISHABLE_KEY` su Cloudflare e rifai il deploy.
-  - Google Cloud: rigenera il *client secret* e incollalo in Supabase.
-  - Cambia la password del database (*Database → Settings*).
-- [ ] Pietro cancella dal proprio computer la copia della foto in `private/` (se Seppia lo preferisce) e qualunque backup locale.
+- [ ] Pietro rimosso o lasciato collaboratore nell'app (Pannello → Accessi).
+- [ ] Pietro rimosso dall'account Cloudflare e dal progetto Google Cloud, se sono stati passati.
+- [ ] **Rotazione dei segreti** dopo un passaggio di account: nuovo *client secret* su Google Cloud e
+      `npm run cloudflare:secrets -- --production --force`. `SESSION_SECRET` e `GIFT_PEPPER` non serve cambiarli.
+- [ ] Pietro cancella dal proprio computer la foto in `private/` e i backup locali, se Seppia lo preferisce.
 
 ## 4. Manutenzione minima
 
-- **Se il diario dice "non raggiungibile"**: il database gratuito va in pausa dopo una settimana senza uso. Vai su supabase.com → progetto → *Restore project* e aspetta qualche minuto. Le ricette funzionano comunque.
-- **Backup**: una volta ogni tanto, dal pannello (dati) e con `npm run backup:photos -- export` (foto), conservati fuori dal repository.
-- **Aggiornamenti**: non servono per continuare a usare il sito. Il catalogo è dentro il sito e funziona anche offline. Le ricette nuove arrivano solo se Seppia le approva (Pannello → Candidate).
-- **Costi**: tutto gratuito tranne il rinnovo annuale del dominio. Nessun servizio passa da solo a un piano a pagamento (`COSTS.md`).
+- **Niente di settimanale o mensile.** Il sito non va «tenuto sveglio» e non va in pausa se nessuno lo apre.
+- **Una volta l'anno**: rinnovare il dominio `pastata.it`. Se scade, `www.pastata.it` smette di rispondere
+  (i dati restano al sicuro; `DISASTER_RECOVERY.md` §7).
+- **Ogni tanto**: un backup dal pannello, conservato in un posto privato.
+- **Se arriva un'email da Google Cloud** su credenziali inutilizzate: basta che qualcuno entri nel sito con Google.
+  Google cancella le credenziali che nessuno usa per 6 mesi.
+- **Se il diario dà errore ma le ricette si vedono**: è stata superata una quota giornaliera del piano gratuito.
+  Torna a posto da solo dopo la mezzanotte UTC. Non parte nessun addebito.
+- **Costi**: tutto gratuito tranne il dominio (`M09_COSTS_AND_LIMITS.md`). Nessun servizio passa da solo a un piano
+  a pagamento finché sull'account Cloudflare non c'è una carta di credito.
 
 ## 5. Cosa non è (ancora) verificato
 
-- Il login Google è stato scritto secondo la documentazione di Supabase ma **non provato con un account reale**: va controllato al primo deploy (`DEPLOYMENT_GUIDE.md` §5).
-- I due automatismi del catalogo sono stati provati in locale (scoperta reale sui feed, pubblicazione a vuoto e con approvazioni di prova), non ancora su GitHub con un database vero.
-- I trasferimenti dei servizi seguono le procedure pubblicate dai fornitori a dicembre 2026; prima di farli conviene rileggere le loro pagine, perché cambiano.
+- L'accesso con Google e il riscatto del regalo sono stati provati in locale con account finti, **non con account
+  veri**: la prova generale è in `OPERAZIONI_PIETRO.md` (A8).
+- I due automatismi del catalogo sono stati provati in locale contro l'API locale, non su GitHub con il sito vero.
+- I passaggi degli account tecnici non sono stati provati. Le condizioni dei fornitori cambiano: prima di farli
+  conviene rileggere le loro pagine.
