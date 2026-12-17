@@ -125,6 +125,11 @@ con i fine riga di Windows. Lo script `scripts/ci/windows-guide.ps1` esegue, com
 | `storage:audit`, `storage:clean-preview -- --local --dry-run`, rifiuto di `--production` | Comandi nuovi |
 | `deploy:check` | Build e prova di deploy senza pubblicare |
 | `npx playwright install chromium`, `print:postcard` | I PDF della cartolina esistono |
-| `npm test` | Tutte le suite |
+| `npm run test:unit` | I 117 test del sito e dei comandi (percorsi, backup, deploy, opzioni di npm) |
 
 Nessun segreto di produzione è usato: il job non ha accesso a Cloudflare.
+
+I 133 test dell'API girano solo su Linux. Su Windows erano stati provati: superati per intero con PowerShell 5.1 e
+Node 26; con PowerShell 7 e Node 22 una volta superati e una volta con 2 test su 133 fermi all'avvio dell'emulatore
+(nessuna asserzione fallita). Il Worker gira su Cloudflare e non su Windows, quindi il job Windows si limita ai
+comandi che Pietro usa davvero.

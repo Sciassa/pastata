@@ -95,5 +95,7 @@ jobs:
           check-latest: true
       - name: Comandi della guida (senza account, senza pubblicare)
         run: .\scripts\ci\windows-guide.ps1
-      - name: Test dei comandi e dell'API su Windows
-        run: npm test
+      # I test dell'API (133, con D1 e KV emulati) restano nel job Linux `check`: il Worker gira su Cloudflare, non su
+      # Windows, e sul runner Windows l'emulatore (un processo per test) a volte non parte entro il minuto concesso.
+      - name: Test del sito e dei comandi su Windows
+        run: npm run test:unit
