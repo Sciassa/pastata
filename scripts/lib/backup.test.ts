@@ -1,3 +1,4 @@
+import { resolve } from 'node:path';
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import {
@@ -53,7 +54,8 @@ describe('backup completo', () => {
     expect(() => photoFileFor('../../etc/passwd', 'image/webp')).toThrow();
     expect(() => photoFileFor(`photo/${uuid('a')}/../x`, 'image/webp')).toThrow();
     expect(() => photoFileFor(`photo/${uuid('a')}`, 'text/html')).toThrow();
-    expect(insideBackup('/b', 'data/users.json')).toBe('/b/data/users.json');
+    // stesso risultato su Windows (D:\b\data\users.json) e altrove (/b/data/users.json)
+    expect(insideBackup('/b', 'data/users.json')).toBe(resolve('/b', 'data', 'users.json'));
     expect(() => insideBackup('/b', '../fuori.json')).toThrow();
     expect(() => insideBackup('/b', '/etc/passwd')).toThrow();
   });
