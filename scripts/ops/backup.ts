@@ -33,6 +33,7 @@ import {
   type Row,
   type Table,
 } from '../lib/backup';
+import { MAX_ACTIVE_RECIPES, countActive } from '../../src/domain/reconcile';
 import { Fail, REPO, confirm, d1, d1All, d1File, kvGet, main, parseArgs, requireConfigured, requireSchema, storeFlags, wrangler, wranglerError, type Target } from './lib';
 
 const PAGE = 400;
@@ -170,7 +171,7 @@ function uploadPhotos(t: Target, dir: string, photos: PhotoItem[]): void {
       const file = join(tmp, 'foto.json');
       writeFileSync(
         file,
-        JSON.stringify(group.map((p) => ({ key: p.key, value: readFileSync(insideBackup(dir, p.file)).toString('base64'), base64: true, metadata: { mime: p.mime, sha256: p.sha256 } }))),
+        JSON.stringify(group.map((p) => ({ key: p.key, value: readFileSync(insideBackup(dir, p.file)).toString('base64'), base64: true, metadata: { mime: p.mime, sha256: p.sha256, bytes: String(p.bytes) } }))),
       );
       const r = wrangler(['kv', 'bulk', 'put', file, '--binding', 'PHOTOS', ...storeFlags(t)]);
       if (r.status !== 0) throw new Fail(`Caricamento delle foto non riuscito:\n  ${wranglerError(r)}`);
@@ -234,6 +235,16 @@ async function restore(t: Target, dir: string, args: ReturnType<typeof parseArgs
   const applied = d1(t, 'SELECT name FROM d1_migrations ORDER BY id').map((r) => String(r.name));
   const missing = manifest.migrations.filter((m) => !applied.includes(m));
   if (missing.length) throw new Fail(`Il database di destinazione è più vecchio del backup (mancano: ${missing.join(', ')}): applica prima le migrazioni.`);
+  // Tetto delle ricette attive: il ripristino scrive direttamente nel database, quindi il conto si fa qui, con il
+  // catalogo di questa versione del sito (quella che è, o sta per andare, online). Nulla viene archiviato in automatico.
+  const staticActive = (JSON.parse(readFileSync(join(REPO, 'worker', 'static-catalog.json'), 'utf8')) as { activeIds: string[] }).activeIds;
+  const active = countActive(staticActive, (data.recipes ?? []) as unknown as Parameters<typeof countActive>[1]);
+  if (active > MAX_ACTIVE_RECIPES)
+    throw new Fail(
+      `Con il catalogo di questa versione del sito, le ricette del backup farebbero ${active} attive: il massimo è ${MAX_ACTIVE_RECIPES}.\n` +
+        '  Il backup è di quando il catalogo aveva meno ricette. Ripristinalo con la versione del sito di allora (git checkout del commit di quel periodo,\n' +
+        '  poi backup:restore e deploy), archivia dal pannello le ricette in più e solo dopo pubblica la versione attuale. Non ho scritto nulla.',
+    );
   if (dry) {
     console.log('Prova terminata: il backup è leggibile e il database di destinazione è vuoto e pronto.');
     return;

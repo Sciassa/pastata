@@ -94,6 +94,13 @@ $null = Invoke-Step 'backup:restore -- <cartella> --dry-run (database nuovo e vu
 $refuse = Invoke-Step 'backup:export rifiuta una cartella dentro il repository pubblico' { npm run backup:export -- 'docs\backup' } 1
 Assert-Match 'backup fuori da private' $refuse 'repository pubblico'
 
+# --- Spazio delle foto: controllo e prova della pulizia dell'ambiente di prova (qui sui dati locali) ---
+$aud = Invoke-Step 'storage:audit (locale)' { npm run storage:audit }
+Assert-Match 'storage:audit' $aud 'Foto attive'
+$null = Invoke-Step 'storage:clean-preview -- --local --dry-run' { npm run storage:clean-preview -- --local --dry-run }
+$noprod = Invoke-Step 'storage:clean-preview rifiuta l''ambiente vero' { npm run storage:clean-preview -- --production } 1
+Assert-Match 'clean-preview solo prova' $noprod 'solo per l.ambiente di PROVA'
+
 # --- Build e prova di deploy (non pubblica nulla) ---
 $null = Invoke-Step 'npm run deploy:check (build + due prove di deploy)' { npm run deploy:check }
 Assert-File 'dist\index.html'

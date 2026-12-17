@@ -261,9 +261,48 @@ describe('spazio', () => {
     await upload(owner, fakeWebp(800, 600, 3000, 1));
     await upload(owner, fakeWebp(800, 600, 5000, 2));
     const s = (await owner.json<Record<string, number | string>>('/api/storage')).body;
-    expect(s).toMatchObject({ usedBytes: 8000, count: 2, averageBytes: 4000, limitBytes: 900_000_000, quotaBytes: 1_000_000_000, level: 'ok', pending: 0, toDelete: 0 });
+    expect(s).toMatchObject({ usedBytes: 8000, activeBytes: 8000, count: 2, averageBytes: 4000, limitBytes: 900_000_000, quotaBytes: 1_000_000_000, level: 'ok', pending: 0, pendingBytes: 0, toDelete: 0, toDeleteBytes: 0 });
     const amica = await joinAs(h, owner, 'prova-amica', 'member');
     expect((await amica.json('/api/storage')).body).toEqual({ level: 'ok' });
+  });
+
+  it('M09.1 — foto attive, caricamenti in corso e foto eliminate ancora in KV sono voci distinte, e tutte contano', async () => {
+    await setup({ PHOTO_LIMIT_BYTES: '20000' });
+    const kept = await upload(owner, fakeWebp(800, 600, 3000, 1));
+    const gone = await upload(owner, fakeWebp(800, 600, 5000, 2));
+    expect(kept.status).toBe(201);
+    // un caricamento rimasto a metà: spazio prenotato
+    await h.env.DB.prepare(
+      `INSERT INTO diary_photos (id, entry_id, storage_key, mime, width, height, bytes, sha256, status, created_at)
+       VALUES (?1, ?2, ?3, 'image/webp', 10, 10, 4000, ?4, 'pending', ?5)`,
+    )
+      .bind(crypto.randomUUID(), entry, `photo/${crypto.randomUUID()}`, 'a'.repeat(64), new Date().toISOString())
+      .run();
+    // una foto eliminata mentre KV non risponde: la riga sparisce, i byte restano nell'archivio
+    const real = h.env.PHOTOS;
+    h.env.PHOTOS = { put: real.put.bind(real), get: real.get.bind(real), delete: async () => Promise.reject(new Error('KV giù')) } as unknown as KVNamespace;
+    expect((await owner.json(`/api/photos/${gone.body.photo!.id}`, { method: 'DELETE' })).status).toBe(200);
+    const s = (await owner.json<Record<string, number | string>>('/api/storage')).body;
+    expect(s).toMatchObject({ count: 1, activeBytes: 3000, averageBytes: 3000, pending: 1, pendingBytes: 4000, toDelete: 1, toDeleteBytes: 5000, usedBytes: 12000, freeBytes: 8000 });
+    // la soglia conta anche ciò che è ancora in KV: 12.000 + 9.000 supera 20.000
+    const blocked = await upload(owner, fakeWebp(800, 600, 9000, 3));
+    expect(blocked.status).toBe(413);
+    expect(blocked.body.error!.storage).toBe('blocked');
+    // la pulizia toglie davvero i byte da KV e libera lo spazio; la foto attiva non viene toccata
+    h.env.PHOTOS = real;
+    const clean = await owner.json<{ removed: number; storage: Record<string, number> }>('/api/admin/storage/cleanup', { method: 'POST' });
+    expect(clean.body.removed).toBe(1);
+    expect(clean.body.storage).toMatchObject({ toDelete: 0, toDeleteBytes: 0, usedBytes: 7000 });
+    expect((await upload(owner, fakeWebp(800, 600, 9000, 3))).status).toBe(201);
+    expect((await owner.fetch(`/api/photos/${kept.body.photo!.id}`)).status).toBe(200);
+  });
+
+  it('M09.1 — i byte salvati in KV portano con sé la dimensione (serve al controllo dello spazio)', async () => {
+    await upload(owner, fakeWebp(800, 600, 3000, 1));
+    const key = (await h.env.DB.prepare('SELECT storage_key FROM diary_photos').first<{ storage_key: string }>())!.storage_key;
+    const listed = await h.env.PHOTOS.list<{ bytes: string; mime: string; sha256: string }>({ prefix: 'photo/' });
+    expect(listed.keys).toHaveLength(1);
+    expect(listed.keys[0]).toMatchObject({ name: key, metadata: { bytes: '3000', mime: 'image/webp' } });
   });
 
   it('oltre la soglia i nuovi caricamenti si fermano; le foto vecchie restano', async () => {

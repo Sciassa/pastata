@@ -2,7 +2,7 @@ import { isEditor, requireMember } from '../lib/authz';
 import { sha256Hex } from '../lib/crypto';
 import { API_HEADERS, HttpError, UUID_RE, json, nowIso, readBytes, readJson } from '../lib/http';
 import { MAX_PHOTO_BYTES, inspectImage } from '../lib/image';
-import { MAX_PHOTOS_PER_ENTRY, dropStalePending, levelFor, limitBytes, purgeTombstones } from '../lib/photos';
+import { MAX_PHOTOS_PER_ENTRY, USED_BYTES_SQL, dropStalePending, levelFor, limitBytes, purgeTombstones } from '../lib/photos';
 import type { Ctx, Route } from '../lib/router';
 import { DiaryEntryBody, RatingsBody, parse } from '../lib/validate';
 import type { Env } from '../env';
@@ -227,7 +227,7 @@ const upload = async (c: Ctx) => {
       `INSERT INTO diary_photos (id, entry_id, storage_key, mime, width, height, bytes, sha256, status, created_by, created_at)
        SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, 'pending', ?9, ?10
         WHERE EXISTS (SELECT 1 FROM diary_entries WHERE id = ?2)
-          AND (SELECT coalesce(sum(bytes), 0) FROM diary_photos) + ?7 <= ?11
+          AND ${USED_BYTES_SQL} + ?7 <= ?11
           AND (SELECT count(*) FROM diary_photos WHERE entry_id = ?2) < ?12`,
     )
       .bind(id, entry, key, info.mime, info.width, info.height, bytes.length, sha, u.id, now, limit, MAX_PHOTOS_PER_ENTRY)
@@ -235,7 +235,7 @@ const upload = async (c: Ctx) => {
     if (!res.meta.changes) {
       const s = await c.env.DB.prepare(
         `SELECT (SELECT count(*) FROM diary_entries WHERE id = ?1) AS e, (SELECT count(*) FROM diary_photos WHERE entry_id = ?1) AS n,
-                (SELECT coalesce(sum(bytes), 0) FROM diary_photos) AS used`,
+                ${USED_BYTES_SQL} AS used`,
       )
         .bind(entry)
         .first<{ e: number; n: number; used: number }>();
@@ -248,7 +248,8 @@ const upload = async (c: Ctx) => {
   }
   if (row.status !== 'ready') {
     try {
-      await c.env.PHOTOS.put(row.storage_key, bytes, { metadata: { mime: row.mime, sha256: sha } });
+      // `bytes` nei metadati: l'elenco delle chiavi di KV non riporta le dimensioni, così il controllo dello spazio le legge da qui.
+      await c.env.PHOTOS.put(row.storage_key, bytes, { metadata: { mime: row.mime, sha256: sha, bytes: String(bytes.length) } });
     } catch {
       await c.env.DB.prepare(`DELETE FROM diary_photos WHERE id = ?1 AND status = 'pending'`).bind(id).run();
       c.waitUntil(purgeTombstones(c.env));
@@ -257,12 +258,12 @@ const upload = async (c: Ctx) => {
     const done = await c.env.DB.prepare(`UPDATE diary_photos SET status = 'ready' WHERE id = ?1`).bind(id).run();
     if (!done.meta.changes) {
       // La voce (o la prenotazione) è stata eliminata mentre i byte salivano: non devono restare in KV senza riga.
-      await c.env.DB.prepare('INSERT OR IGNORE INTO photo_tombstones (storage_key, deleted_at) VALUES (?1, ?2)').bind(row.storage_key, nowIso()).run();
+      await c.env.DB.prepare('INSERT OR IGNORE INTO photo_tombstones (storage_key, deleted_at, bytes) VALUES (?1, ?2, ?3)').bind(row.storage_key, nowIso(), row.bytes).run();
       c.waitUntil(purgeTombstones(c.env));
       throw new HttpError('not_found', 'Voce non trovata.');
     }
   }
-  const used = await c.env.DB.prepare('SELECT coalesce(sum(bytes), 0) AS used FROM diary_photos').first<{ used: number }>();
+  const used = await c.env.DB.prepare(`SELECT ${USED_BYTES_SQL} AS used`).first<{ used: number }>();
   return json({ photo: photoOut(row), storage: levelFor(used?.used ?? 0, limit) }, { status: prev ? 200 : 201 });
 };
 

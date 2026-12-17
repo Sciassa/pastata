@@ -641,7 +641,9 @@ function PhotoStorage() {
           <StorageNotice level={info.level} owner />
           {(info.toDelete ?? 0) + (info.pending ?? 0) > 0 && (
             <p className="t-small t-muted">
-              Ci sono {(info.toDelete ?? 0) + (info.pending ?? 0)} residui di foto eliminate o caricamenti interrotti.{' '}
+              Ci sono {(info.toDelete ?? 0) + (info.pending ?? 0)} residui di foto eliminate o caricamenti interrotti
+              {(info.toDeleteBytes ?? 0) + (info.pendingBytes ?? 0) > 0 ? ` (${mb((info.toDeleteBytes ?? 0) + (info.pendingBytes ?? 0))})` : ''}: contano nello spazio usato finché non vengono
+              puliti.{' '}
               <button type="button" className="link-btn" onClick={() => void cleanup()}>
                 Pulisci
               </button>

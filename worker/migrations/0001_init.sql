@@ -1,3 +1,4 @@
+-- compat: additive
 -- PASTATA?! — schema D1 (SQLite), milestone 09.
 -- Equivalente funzionale dello schema Supabase/Postgres (legacy/supabase/migrations), non una conversione sintattica:
 -- * D1 non ha Row Level Security: ogni autorizzazione è nel Worker (worker/lib/authz.ts), mai nel browser.

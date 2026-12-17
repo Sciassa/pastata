@@ -4,7 +4,11 @@
  */
 import { type Env, isProduction } from '../env';
 
-/** Quota gratuita di KV (1 GB). Le soglie sono percentuali di questa. */
+/**
+ * Quota gratuita di KV: 1 GB per l'INTERO account Cloudflare, non per archivio. L'ambiente di prova e quello vero
+ * dividono lo stesso gigabyte: dopo il collaudo le foto di prova vanno tolte (`npm run storage:clean-preview`).
+ * Le soglie sono percentuali di questa quota.
+ */
 export const KV_FREE_BYTES = 1_000_000_000;
 export const DEFAULT_LIMIT_BYTES = 900_000_000;
 export const MAX_PHOTOS_PER_ENTRY = 12;
@@ -18,17 +22,35 @@ export function limitBytes(env: Env): number {
 
 export type StorageLevel = 'ok' | 'notice' | 'warning' | 'blocked';
 
+/**
+ * Lo spazio, voce per voce. D1 conosce tre cose che occupano (o stanno per occupare) byte in KV:
+ * - foto attive (`ready`): quelle che si vedono nel diario;
+ * - caricamenti in corso (`pending`): spazio prenotato, i byte possono essere già in KV;
+ * - foto eliminate in attesa di pulizia: la riga non c'è più, i byte sono ancora in KV finché la pulizia non passa.
+ * `usedBytes` è la somma delle tre: è il numero che fa scattare avvisi e blocco, così lo spazio dichiarato non è mai
+ * inferiore a quello occupato da questo ambiente. Ciò che D1 NON può vedere (chiavi orfane in KV, e l'altro
+ * ambiente che divide lo stesso gigabyte dell'account) lo misura `npm run storage:audit`.
+ */
 export interface StorageStats {
   usedBytes: number;
   limitBytes: number;
   quotaBytes: number;
   freeBytes: number;
+  /** Foto attive. */
   count: number;
+  activeBytes: number;
   averageBytes: number;
+  /** Caricamenti in corso (prenotazioni). */
   pending: number;
+  pendingBytes: number;
+  /** Foto eliminate i cui byte sono ancora in KV. */
   toDelete: number;
+  toDeleteBytes: number;
   level: StorageLevel;
 }
+
+/** Byte che questo ambiente occupa o ha prenotato in KV, secondo D1: foto attive + caricamenti in corso + eliminate da pulire. */
+export const USED_BYTES_SQL = `((SELECT coalesce(sum(bytes), 0) FROM diary_photos) + (SELECT coalesce(sum(bytes), 0) FROM photo_tombstones))`;
 
 export function levelFor(used: number, limit: number): StorageLevel {
   if (used >= limit) return 'blocked';
@@ -40,12 +62,17 @@ export function levelFor(used: number, limit: number): StorageLevel {
 }
 
 export async function storageStats(env: Env): Promise<StorageStats> {
-  const [a, b] = await env.DB.batch<{ used?: number; n?: number; pending?: number }>([
-    env.DB.prepare(`SELECT coalesce(sum(bytes), 0) AS used, count(*) AS n, coalesce(sum(status = 'pending'), 0) AS pending FROM diary_photos`),
-    env.DB.prepare('SELECT count(*) AS n FROM photo_tombstones'),
+  const [a, b] = await env.DB.batch<{ n?: number; bytes?: number; status?: string }>([
+    env.DB.prepare(`SELECT status, count(*) AS n, coalesce(sum(bytes), 0) AS bytes FROM diary_photos GROUP BY status`),
+    env.DB.prepare('SELECT count(*) AS n, coalesce(sum(bytes), 0) AS bytes FROM photo_tombstones'),
   ]);
-  const used = a?.results[0]?.used ?? 0;
-  const count = a?.results[0]?.n ?? 0;
+  const by = (status: string) => a?.results.find((r) => r.status === status) ?? { n: 0, bytes: 0 };
+  const ready = by('ready');
+  const pending = by('pending');
+  const gone = b?.results[0] ?? { n: 0, bytes: 0 };
+  const count = ready.n ?? 0;
+  const activeBytes = ready.bytes ?? 0;
+  const used = activeBytes + (pending.bytes ?? 0) + (gone.bytes ?? 0);
   const limit = limitBytes(env);
   return {
     usedBytes: used,
@@ -53,9 +80,12 @@ export async function storageStats(env: Env): Promise<StorageStats> {
     quotaBytes: KV_FREE_BYTES,
     freeBytes: Math.max(0, limit - used),
     count,
-    averageBytes: count ? Math.round(used / count) : 0,
-    pending: a?.results[0]?.pending ?? 0,
-    toDelete: b?.results[0]?.n ?? 0,
+    activeBytes,
+    averageBytes: count ? Math.round(activeBytes / count) : 0,
+    pending: pending.n ?? 0,
+    pendingBytes: pending.bytes ?? 0,
+    toDelete: gone.n ?? 0,
+    toDeleteBytes: gone.bytes ?? 0,
     level: levelFor(used, limit),
   };
 }

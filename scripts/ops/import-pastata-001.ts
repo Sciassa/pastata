@@ -107,7 +107,7 @@ main(async () => {
   try {
     const tmp = join(dir, 'foto.webp');
     writeFileSync(tmp, photo.data);
-    kvPutFile(t, key, tmp, { mime: 'image/webp', sha256: sha });
+    kvPutFile(t, key, tmp, { mime: 'image/webp', sha256: sha, bytes: String(photo.data.length) });
   } catch (e) {
     d1(t, `DELETE FROM diary_photos WHERE id = ${q(id)} AND status = 'pending'`);
     throw e;

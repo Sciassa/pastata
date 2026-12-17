@@ -5,7 +5,8 @@ export interface Check {
   note?: string;
 }
 
-export async function healthCheck(base: string): Promise<Check[]> {
+/** `expectCatalog`: versione del catalogo appena pubblicata; se indicata, si controlla che online ci sia proprio quella. */
+export async function healthCheck(base: string, expectCatalog?: string): Promise<Check[]> {
   const out: Check[] = [];
   const get = async (path: string) => {
     try {
@@ -25,7 +26,7 @@ export async function healthCheck(base: string): Promise<Check[]> {
   out.push({ what: 'Funzionamento offline (service worker)', ok: sw?.status === 200 });
 
   const health = await get('/api/health');
-  let body: { ok?: boolean; environment?: string; database?: string; photos?: string; login?: string; gift?: string; catalog?: { active?: number | null; max?: number; staticActive?: number } } = {};
+  let body: { ok?: boolean; environment?: string; database?: string; photos?: string; login?: string; gift?: string; catalog?: { version?: string; active?: number | null; max?: number; staticActive?: number } } = {};
   try {
     body = health ? ((await health.json()) as typeof body) : {};
   } catch {
@@ -37,6 +38,7 @@ export async function healthCheck(base: string): Promise<Check[]> {
   out.push({ what: 'Accesso con Google configurato', ok: body.login === 'configurato', note: body.login });
   out.push({ what: 'Codice regalo configurato', ok: body.gift === 'configurato', note: body.gift });
   out.push({ what: 'Catalogo entro il limite', ok: typeof body.catalog?.active === 'number' && body.catalog.active <= (body.catalog.max ?? 0), note: body.catalog ? `${body.catalog.active} attive su ${body.catalog.max}` : undefined });
+  if (expectCatalog) out.push({ what: 'È online la versione appena pubblicata', ok: body.catalog?.version === expectCatalog, note: body.catalog?.version ? `catalogo ${body.catalog.version}` : undefined });
   const diary = await get('/api/diary');
   out.push({ what: 'I dati privati chiedono l’accesso', ok: diary?.status === 401 && diary.headers.get('cache-control') === 'no-store', note: diary ? `HTTP ${diary.status}` : undefined });
   const photo = await get('/api/photos/00000000-0000-4000-8000-000000000000');

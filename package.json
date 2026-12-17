@@ -51,6 +51,8 @@
     "backup:export": "tsx scripts/ops/backup.ts export",
     "backup:verify": "tsx scripts/ops/backup.ts verify",
     "backup:restore": "tsx scripts/ops/backup.ts restore",
+    "storage:audit": "tsx scripts/ops/storage.ts audit",
+    "storage:clean-preview": "tsx scripts/ops/storage.ts clean-preview",
     "test:e2e:worker": "playwright test -c playwright.worker.config.ts --trace off",
     "dev:stack": "npm run build && tsx scripts/dev/e2e-stack.ts"
   },

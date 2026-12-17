@@ -108,10 +108,16 @@ export interface StorageInfo {
   limitBytes?: number;
   quotaBytes?: number;
   freeBytes?: number;
+  /** Foto attive, e quanto pesano. */
   count?: number;
+  activeBytes?: number;
   averageBytes?: number;
+  /** Caricamenti in corso. */
   pending?: number;
+  pendingBytes?: number;
+  /** Foto eliminate i cui byte non sono ancora stati tolti dall'archivio. */
   toDelete?: number;
+  toDeleteBytes?: number;
 }
 
 export interface GiftStatus {
