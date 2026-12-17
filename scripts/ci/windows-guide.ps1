@@ -55,7 +55,7 @@ $null = Invoke-Step 'A3 npm install' { npm install --no-audit --no-fund }
 $cross = [char]0x2716
 $check = Invoke-Step 'A3 npm run setup:check (atteso: solo Cloudflare da sistemare)' { npm run setup:check } 1
 Assert-Match 'setup:check: Node riconosciuto' $check 'Node\.js \d+\.\d+'
-$bad = @($check -split "`n" | Where-Object { $_ -match $cross })
+$bad = @($check -split "`n" | Where-Object { $_ -match "^\s+$cross " })
 if ($bad.Count -ne 1 -or $bad[0] -notmatch 'Accesso a Cloudflare') {
   $script:Failures += "setup:check: attesa una sola riga con errore (Accesso a Cloudflare), trovate: $($bad -join ' | ')"
 }
