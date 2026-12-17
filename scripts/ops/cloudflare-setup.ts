@@ -6,6 +6,8 @@
  * `npm run cloudflare:domain -- --production --domain www.esempio.it`
  *   Collega il Worker al dominio definitivo: indirizzo unico ammesso per l'API, niente più indirizzo workers.dev.
  *   Vale dal deploy successivo. `--domain none` torna all'indirizzo workers.dev.
+ *   Con `--keep-workers-dev https://pastata.<nome>.workers.dev` restano validi entrambi gli indirizzi
+ *   (serve solo se un QR già stampato punta all'indirizzo workers.dev).
  *
  * Entrambi si possono rilanciare: non creano doppioni e non cancellano nulla.
  */
@@ -79,17 +81,26 @@ function setup(t: Target & { name: 'preview' | 'production' }): void {
 
 const DOMAIN_RE = /^(?=.{4,253}$)([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,24}$/;
 
-function domain(t: Target & { name: 'preview' | 'production' }, value: string): void {
+function domain(t: Target & { name: 'preview' | 'production' }, value: string, keep: string | undefined): void {
   let src = readFileSync(CONFIG_PATH, 'utf8');
   const off = value === 'none';
   if (!off && !DOMAIN_RE.test(value)) throw new Fail(`«${value}» non è un nome di dominio valido (esempio: www.esempio.it, senza https://).`);
-  src = setInEnvBlock(src, t.name, /"APP_ORIGINS": "[^"]*"/, `"APP_ORIGINS": "${off ? '' : `https://${value}`}"`);
-  // Con il dominio vero l'indirizzo workers.dev si spegne: il sito risponde da un solo indirizzo.
-  src = setInEnvBlock(src, t.name, /"workers_dev": (true|false),(\s*"routes": \[[^\]]*\],)?/, off ? '"workers_dev": true,' : `"workers_dev": false,\n      "routes": [{ "pattern": "${value}", "custom_domain": true }],`);
+  if (keep !== undefined && !/^https:\/\/[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev$/.test(keep))
+    throw new Fail('Con --keep-workers-dev indica l’indirizzo workers.dev completo, per esempio https://pastata.tuonome.workers.dev');
+  const origins = off ? '' : [`https://${value}`, ...(keep ? [keep] : [])].join(',');
+  src = setInEnvBlock(src, t.name, /"APP_ORIGINS": "[^"]*"/, `"APP_ORIGINS": "${origins}"`);
+  // Con il dominio vero l'indirizzo workers.dev si spegne (un solo indirizzo), a meno che non serva tenerlo:
+  // per esempio se il QR già stampato punta lì.
+  src = setInEnvBlock(
+    src,
+    t.name,
+    /"workers_dev": (true|false),(\s*"routes": \[[^\]]*\],)?/,
+    off ? '"workers_dev": true,' : `"workers_dev": ${keep ? 'true' : 'false'},\n      "routes": [{ "pattern": "${value}", "custom_domain": true }],`,
+  );
   writeFileSync(CONFIG_PATH, src);
   const check = envConfig(t, readConfig());
-  if ((check.vars?.APP_ORIGINS ?? '') !== (off ? '' : `https://${value}`)) throw new Fail('wrangler.jsonc non si è aggiornato come previsto.');
-  console.log(off ? `✔ ${t.label}: tolto il dominio, torna l'indirizzo workers.dev.` : `✔ ${t.label}: il sito risponderà solo su https://${value}`);
+  if ((check.vars?.APP_ORIGINS ?? '') !== origins) throw new Fail('wrangler.jsonc non si è aggiornato come previsto.');
+  console.log(off ? `✔ ${t.label}: tolto il dominio, torna l'indirizzo workers.dev.` : `✔ ${t.label}: il sito risponderà su https://${value}${keep ? ` e continuerà a rispondere su ${keep}` : ' (e solo lì)'}`);
   console.log(`  Vale dal prossimo deploy: npm run deploy:${t.name}`);
 }
 
@@ -100,6 +111,6 @@ main(async () => {
   const d = args.values.get('domain');
   if (args.positionals[0] === 'domain') {
     if (!d) throw new Fail('Indica il dominio: --domain www.esempio.it');
-    domain(t as Target & { name: 'preview' | 'production' }, d.toLowerCase());
+    domain(t as Target & { name: 'preview' | 'production' }, d.toLowerCase(), args.values.get('keep-workers-dev')?.toLowerCase().replace(/\/$/, ''));
   } else setup(t as Target & { name: 'preview' | 'production' });
 });

@@ -40,7 +40,13 @@ main(async () => {
 
   const dep = wrangler(['deploy', '--env', t.name]);
   const output = dep.stdout.toString('utf8');
-  if (dep.status !== 0) throw new Fail(`Pubblicazione non riuscita:\n  ${wranglerError(dep)}`);
+  if (dep.status !== 0) {
+    const text = output + dep.stderr;
+    if (/workers\.dev subdomain|register a workers\.dev/i.test(text))
+      throw new Fail('Il tuo account Cloudflare non ha ancora un indirizzo workers.dev.\n  Apri https://dash.cloudflare.com → Workers & Pages: la prima volta ti fa scegliere il nome (es. «tuonome»). Poi rilancia questo comando.');
+    if (/Authentication error|not authenticated|10000/i.test(text)) throw new Fail('Cloudflare non riconosce l’accesso.\n  Esegui: npm run cloudflare:login  (su GitHub: controlla il token e l’ID dell’account).');
+    throw new Fail(`Pubblicazione non riuscita:\n  ${wranglerError(dep)}`);
+  }
   const origin = (envConfig(t).vars?.APP_ORIGINS ?? '').split(',')[0]!.trim();
   const url = origin || /https:\/\/[a-z0-9.-]+\.workers\.dev/.exec(output)?.[0] || '';
   console.log(`✔ Pubblicato${url ? `: ${url}` : '.'}`);
