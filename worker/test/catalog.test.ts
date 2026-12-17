@@ -2,7 +2,8 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { bootstrapOwner, createHarness, joinAs, type Browser, type Harness } from './harness';
-import { MAX_ACTIVE_RECIPES, STATIC, countActive, writeRecipe } from '../lib/catalog';
+import { MAX_ACTIVE_RECIPES, STATIC, countActive, countOwnActive, writeRecipe } from '../lib/catalog';
+import { confirmSql, releaseSql, reserveSql, reserveStoredSql, reservedSql, type StaticList } from '../lib/catalog-guard';
 import { countActive as countActiveApp, type RecipeRow } from '../../src/domain/reconcile';
 import { staticCatalogFor } from '../../scripts/catalog/lib';
 
@@ -154,6 +155,163 @@ describe('limite di 215', () => {
     // Una ricetta "custom" il cui id entra poi nel catalogo statico non viene contata due volte.
     await h.env.DB.prepare(`INSERT INTO recipes (id, status, origin, data, updated_at) VALUES (?1, 'active', 'custom', NULL, ?2)`).bind(sample.id, new Date().toISOString()).run();
     expect(await sameAsApp()).toBe(staticActive.length);
+  });
+
+  it('una riga "custom" archiviata con l’id di una statica non la spegne: il sito la ignora e la statica conta', async () => {
+    await h.env.DB.prepare(`INSERT INTO recipes (id, status, origin, data, updated_at) VALUES (?1, 'archived', 'custom', NULL, ?2)`).bind(sample.id, new Date().toISOString()).run();
+    expect(await sameAsApp()).toBe(staticActive.length);
+  });
+});
+
+/**
+ * M09.1 — Il tetto durante una pubblicazione. Il Worker di questi test ha il proprio elenco (213 statiche attive);
+ * la «versione nuova» è un elenco diverso prenotato nel database, come fa scripts/ops/deploy-flow.ts prima di pubblicare.
+ */
+describe('tetto di 215 mentre si pubblica un catalogo nuovo', () => {
+  const free = MAX_ACTIVE_RECIPES - staticActive.length;
+  const grown = (extra: number, version = 'nuovo-catalogo'): StaticList => ({
+    version,
+    activeIds: [...STATIC.activeIds, ...Array.from({ length: extra }, (_, i) => `statica-nuova-${i + 1}`)],
+    archivedIds: STATIC.archivedIds,
+  });
+  /** Come la pubblicazione: una sola istruzione, poi si rilegge se la prenotazione è in vigore. */
+  const reserve = async (list: StaticList, token = `t-${Math.random()}`) => {
+    await h.env.DB.prepare(reserveSql(list, token)).run();
+    return (await h.env.DB.prepare(reservedSql(list.version, token)).all()).results.length === 1;
+  };
+  const under = async (list: StaticList) => countActiveApp(list.activeIds, await rows());
+  const fillCustom = async () => {
+    for (let i = 1; i <= free; i++) expect((await put(owner, `nuova-${i}`, { status: 'active', origin: 'custom', data: custom(i) })).status).toBe(200);
+  };
+
+  it('213 statiche + 2 nuove attive = 215: una versione con 215 statiche NON si può prenotare; nulla viene archiviato da solo', async () => {
+    expect(free).toBeGreaterThan(0);
+    await fillCustom();
+    expect(await sameAsApp()).toBe(215);
+    const next = grown(free);
+    expect(next.activeIds).toHaveLength(215);
+    expect(await under(next)).toBe(215 + free); // senza protezione il sito ne avrebbe 217
+    expect(await reserve(next)).toBe(false);
+    expect((await h.env.DB.prepare('SELECT count(*) AS n FROM catalog_lists').first<{ n: number }>())!.n).toBe(0);
+    // le ricette del pannello sono rimaste com'erano
+    expect((await rows()).filter((r) => r.origin === 'custom' && r.status === 'active')).toHaveLength(free);
+    // decisione esplicita del proprietario: ne archivia quante servono, e allora la pubblicazione passa
+    for (let i = 1; i < free; i++) await put(owner, `nuova-${i}`, { status: 'archived', origin: 'custom', data: custom(i) });
+    expect(await reserve(next)).toBe(false); // ne manca ancora una
+    await put(owner, `nuova-${free}`, { status: 'archived', origin: 'custom', data: custom(free) });
+    expect(await reserve(next)).toBe(true);
+    expect(await under(next)).toBe(215);
+  });
+
+  it('con una versione prenotata il pannello rispetta anche il suo elenco (intervallo fra controllo e pubblicazione)', async () => {
+    const next = grown(free);
+    expect(await reserve(next)).toBe(true);
+    // per questo Worker ci sarebbero posti liberi, per la versione in arrivo no
+    expect(await countOwnActive(h.env)).toBe(staticActive.length);
+    expect(await status()).toMatchObject({ active: 215, free: 0 });
+    const res = await put(owner, 'nuova-1', { status: 'active', origin: 'custom', data: custom(1) });
+    expect(res.status).toBe(413);
+    expect(res.body.error?.code).toBe('quota');
+    // archiviata si salva; riattivarla no; modificare una statica attiva sì
+    expect((await put(owner, 'nuova-1', { status: 'archived', origin: 'custom', data: custom(1) })).status).toBe(200);
+    expect((await put(owner, 'nuova-1', { status: 'active', origin: 'custom', data: custom(1) })).status).toBe(413);
+    expect((await put(owner, sample.id, { status: 'active', origin: 'catalog', data: { ...sample, title: 'Rivista' } })).status).toBe(200);
+    // archiviare una statica presente in entrambi gli elenchi libera un posto in entrambi
+    expect((await put(owner, sample.id, { status: 'archived', origin: 'catalog', data: null })).status).toBe(200);
+    expect((await put(owner, 'nuova-1', { status: 'active', origin: 'custom', data: custom(1) })).status).toBe(200);
+    expect(await under(next)).toBe(215);
+    expect((await put(owner, 'nuova-2', { status: 'active', origin: 'custom', data: custom(2) })).status).toBe(413);
+  });
+
+  it('prenotazione e salvataggi nello stesso istante: nessun ordine porta un elenco in vigore oltre 215', async () => {
+    for (let round = 0; round < 6; round++) {
+      h = await createHarness();
+      all.push(h);
+      owner = await bootstrapOwner(h);
+      // versione nuova con una statica in più: resta UN posto se la prenotazione passa
+      const next = grown(1, `gara-${round}`);
+      const writers = [1, 2, 3].map((n) => () => put(owner, `nuova-${n}`, { status: 'active', origin: 'custom', data: custom(n) }));
+      const jobs: Array<() => Promise<unknown>> = round % 2 ? [() => reserve(next, 'gara'), ...writers] : [...writers.slice(0, 2), () => reserve(next, 'gara'), writers[2]!];
+      await Promise.all(jobs.map((j) => j()));
+      const reserved = (await h.env.DB.prepare(reservedSql(next.version, 'gara')).all()).results.length === 1;
+      // lo stato pubblico riporta il conteggio che vincola: il più alto fra l'elenco di questo Worker e quelli in vigore
+      expect((await status()).active).toBe(Math.max(await under(grown(0)), reserved ? await under(next) : 0));
+      expect(await under(grown(0))).toBeLessThanOrEqual(215);
+      if (reserved) expect(await under(next)).toBeLessThanOrEqual(215);
+      // e in ogni caso: se la versione nuova non è prenotata, pubblicarla resta vietato finché non ci sta
+      else expect(await under(next)).toBeGreaterThan(215);
+    }
+  });
+
+  it('stesso id: una ricetta del pannello non viene nascosta da una statica in arrivo, e non può prenderne l’id', async () => {
+    expect((await put(owner, 'statica-nuova-1', { status: 'active', origin: 'custom', data: { ...custom(1), id: 'statica-nuova-1', slug: 'statica-nuova-1' } })).status).toBe(200);
+    const next = grown(1);
+    expect(await reserve(next)).toBe(false); // attiva: il sito mostrerebbe la statica al posto di quella del pannello
+    await put(owner, 'statica-nuova-1', { status: 'archived', origin: 'custom', data: { ...custom(1), id: 'statica-nuova-1', slug: 'statica-nuova-1' } });
+    expect(await reserve(next)).toBe(false); // archiviata: sparirebbe dal pannello
+    await put(owner, 'statica-nuova-1', { status: 'deleted', origin: 'custom', data: null });
+    expect(await reserve(next)).toBe(true); // eliminata per scelta del proprietario: via libera
+    expect(await under(next)).toBe(staticActive.length + 1); // l'id conta una volta sola
+    // a prenotazione fatta, il pannello non può creare una ricetta con un id del catalogo in arrivo
+    const res = await put(owner, 'statica-nuova-1', { status: 'active', origin: 'custom', data: { ...custom(1), id: 'statica-nuova-1', slug: 'statica-nuova-1' } });
+    expect(res.status).toBe(400);
+    expect(res.body.error?.message).toMatch(/catalogo in arrivo/);
+  });
+
+  it('statiche archiviate o eliminate dal pannello liberano posti anche per la versione nuova; quelle tolte dal catalogo non contano', async () => {
+    await fillCustom();
+    const next = grown(free);
+    expect(await reserve(next)).toBe(false);
+    // il proprietario archivia una statica ed elimina un'altra: due posti liberi anche nel catalogo nuovo (se free = 2)
+    const [s1, s2] = staticActive.slice(0, 2).map((r) => r.id);
+    await put(owner, s1!, { status: 'archived', origin: 'catalog', data: null });
+    await put(owner, s2!, { status: 'deleted', origin: 'catalog', data: null });
+    expect(await under(next)).toBe(215 + free - 2);
+    if (free <= 2) expect(await reserve(next)).toBe(true);
+    // una statica con modifiche dal pannello che il catalogo nuovo archivia: la riga resta, ma non conta più
+    const kept = staticActive[5]!.id;
+    await put(owner, kept, { status: 'active', origin: 'catalog', data: { ...staticActive[5]!, title: 'Modificata dal pannello' } });
+    const shrunk: StaticList = { version: 'ritiro', activeIds: STATIC.activeIds.filter((id) => id !== kept), archivedIds: [...STATIC.archivedIds, kept] };
+    expect(await under(shrunk)).toBe((await under({ ...shrunk, activeIds: STATIC.activeIds })) - 1);
+  });
+
+  it('pubblicazione riuscita, annullata, e ritorno a una versione precedente', async () => {
+    const now = new Date().toISOString();
+    const base: StaticList = { version: STATIC.version, activeIds: STATIC.activeIds, archivedIds: STATIC.archivedIds };
+    const run = async (sql: string | string[]) => {
+      for (const q of [sql].flat()) await h.env.DB.prepare(q).run();
+    };
+    const enforced = async () => (await h.env.DB.prepare('SELECT version FROM catalog_lists WHERE enforced = 1 ORDER BY version').all<{ version: string }>()).results.map((r) => r.version);
+    expect(await reserve(base)).toBe(true);
+    await run(confirmSql(base.version, now));
+    // pubblicazione annullata (deploy fallito o tornato indietro): l'elenco prenotato esce dal vincolo
+    const next = grown(free);
+    expect(await reserve(next)).toBe(true);
+    expect(await enforced()).toEqual([base.version, next.version].sort());
+    expect((await put(owner, 'nuova-1', { status: 'active', origin: 'custom', data: custom(1) })).status).toBe(413);
+    await run(releaseSql(next.version));
+    expect(await enforced()).toEqual([base.version]);
+    expect((await put(owner, 'nuova-1', { status: 'active', origin: 'custom', data: custom(1) })).status).toBe(200);
+    // ora la versione nuova non ci sta più: nemmeno riprendendola dall'archivio
+    await run(reserveStoredSql(next.version, 'ritorno'));
+    expect(await enforced()).toEqual([base.version]);
+    // il proprietario libera il posto: la prenotazione passa, la conferma lascia in vigore un solo elenco
+    await put(owner, 'nuova-1', { status: 'archived', origin: 'custom', data: custom(1) });
+    await run(reserveStoredSql(next.version, 'ritorno'));
+    expect(await enforced()).toEqual([base.version, next.version].sort());
+    await run(confirmSql(next.version, now));
+    expect(await enforced()).toEqual([next.version]);
+    // tornare alla versione precedente: è sempre possibile se le attive ci stanno (qui sì: ha meno statiche)
+    await run(reserveStoredSql(base.version, 'indietro'));
+    expect(await enforced()).toEqual([base.version, next.version].sort());
+    // la conferma di una versione non prenotata non spegne nulla
+    await run(confirmSql('mai-vista', now));
+    expect(await enforced()).toEqual([base.version, next.version].sort());
+  });
+
+  it('identificativi e versioni strani non entrano nell’istruzione', () => {
+    expect(() => reserveSql({ version: "x'; DROP TABLE recipes; --", activeIds: [], archivedIds: [] }, 't')).toThrow();
+    expect(() => reserveSql({ version: 'ok', activeIds: ["a'b"], archivedIds: [] }, 't')).toThrow();
   });
 });
 

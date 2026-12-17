@@ -102,7 +102,8 @@ export function countActive(
   rows: ReadonlyArray<Pick<RecipeRow, 'id' | 'origin' | 'status'>>,
 ): number {
   const ids = new Set(staticActiveIds);
-  const off = new Set(rows.filter((r) => r.status !== 'active').map((r) => r.id));
+  // Una statica si spegne solo con una riga «catalog»: una riga «custom» con lo stesso id viene ignorata dal sito.
+  const off = new Set(rows.filter((r) => r.origin === 'catalog' && r.status !== 'active').map((r) => r.id));
   let n = 0;
   for (const id of ids) if (!off.has(id)) n++;
   for (const r of rows) if (r.origin === 'custom' && r.status === 'active' && !ids.has(r.id)) n++;
