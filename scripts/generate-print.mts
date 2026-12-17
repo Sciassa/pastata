@@ -24,9 +24,10 @@ import QRCode from 'qrcode';
 import sharp from 'sharp';
 import { chromium } from 'playwright';
 import { wordmarkSvg, mascotSvg, RED, WARM, INK } from './brand.mts';
+import { scriptArgs } from './lib/npm-args.ts';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const argv = process.argv.slice(2);
+const argv = scriptArgs();
 const value = (name: string) => {
   const i = argv.indexOf(name);
   return i >= 0 ? argv[i + 1] : undefined;
@@ -176,7 +177,11 @@ const pages: Array<{ name: string; w: number; h: number; html: () => Promise<str
   },
 ];
 
-const browser = await chromium.launch();
+const browser = await chromium.launch().catch((e: unknown) => {
+  if (/Executable doesn't exist|playwright install/i.test(String(e)))
+    stop('Manca il browser che disegna i PDF. Esegui una volta:  npx playwright install chromium  e poi ripeti il comando.');
+  throw e;
+});
 const page = await browser.newPage();
 for (const p of pages) {
   const html = `<!doctype html><html lang="it"><head><meta charset="utf-8"><style>${CSS}@page{size:${p.w}mm ${p.h}mm;margin:0}</style></head><body>${await p.html()}</body></html>`;

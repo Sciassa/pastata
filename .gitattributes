@@ -1,0 +1,15 @@
+# Fine riga uguale su Windows, macOS e Linux. Senza questo file Git per Windows (core.autocrlf=true, il valore
+# predefinito dell'installazione) converte i testi in CRLF: `npm run build` confronta i file generati del catalogo
+# con quelli del repository e li vedrebbe «diversi».
+* text=auto eol=lf
+*.cmd -text
+*.bat -text
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.avif binary
+*.ico binary
+*.pdf binary
+*.woff2 binary
+*.zip binary

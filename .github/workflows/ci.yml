@@ -61,3 +61,39 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - name: Stack vero in locale (sito + API + D1 + KV, accesso simulato) — il percorso del regalo
         run: npm run test:e2e:worker
+
+  # Il computer di Pietro è Windows con PowerShell: qui si eseguono davvero i comandi della guida
+  # (docs/OPERAZIONI_PIETRO.md) che non richiedono account, da una cartella con spazi nel nome e con le
+  # impostazioni predefinite di Git per Windows (fine riga CRLF). Due combinazioni: Windows PowerShell 5.1 con
+  # il Node «LTS» che si scarica oggi da nodejs.org, e PowerShell 7 con Node 22.
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - shell: powershell
+            node: 'lts/*'
+          - shell: pwsh
+            node: 22
+    defaults:
+      run:
+        shell: ${{ matrix.shell }}
+        working-directory: 'Documenti di Pietro/pastata'
+    steps:
+      - name: Git come appena installato su Windows (fine riga CRLF)
+        working-directory: ${{ github.workspace }}
+        run: git config --global core.autocrlf true
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          path: 'Documenti di Pietro/pastata'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          check-latest: true
+      - name: Comandi della guida (senza account, senza pubblicare)
+        run: .\scripts\ci\windows-guide.ps1
+      - name: Test dei comandi e dell'API su Windows
+        run: npm test

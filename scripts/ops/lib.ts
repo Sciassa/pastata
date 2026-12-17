@@ -15,6 +15,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { createInterface } from 'node:readline';
 import { fileURLToPath } from 'node:url';
+import { scriptArgs } from '../lib/npm-args';
 
 export const REPO = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const WRANGLER = join(REPO, 'node_modules', 'wrangler', 'bin', 'wrangler.js');
@@ -37,9 +38,9 @@ export interface Args {
   positionals: string[];
 }
 
-const BOOLEAN_FLAGS = new Set(['photos-only', 'local', 'preview', 'production', 'dry-run', 'yes', 'force', 'cancel', 'json', 'help']);
+const BOOLEAN_FLAGS = new Set(['photos-only', 'local', 'preview', 'production', 'dry-run', 'yes', 'force', 'cancel', 'json', 'help', 'no-rollback']);
 
-export function parseArgs(argv: string[] = process.argv.slice(2)): Args {
+export function parseArgs(argv: string[] = scriptArgs()): Args {
   const flags = new Set<string>();
   const values = new Map<string, string>();
   const positionals: string[] = [];
