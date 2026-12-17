@@ -41,6 +41,7 @@
     "db:migrate:local": "tsx scripts/ops/db-migrate.ts local",
     "db:migrate:remote": "tsx scripts/ops/db-migrate.ts remote",
     "owner:bootstrap": "tsx scripts/ops/owner-bootstrap.ts",
+    "account:relink": "tsx scripts/ops/account-relink.ts",
     "deploy:preview": "npm run build && tsx scripts/ops/deploy.ts --preview",
     "deploy:production": "npm run build && tsx scripts/ops/deploy.ts --production",
     "deploy:check": "npm run build && tsx scripts/ops/deploy.ts --preview --dry-run && tsx scripts/ops/deploy.ts --production --dry-run",

@@ -2,6 +2,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { ORIGIN, bootstrapOwner, createHarness, joinAs, type Harness } from './harness';
 import { DEFAULT_ACCOUNTS } from '../../scripts/dev/fake-oidc';
 import { safeNext, verifyIdToken } from '../lib/oidc';
+import { candidatesSql, planRelink, relinkSql, type Candidate } from '../../scripts/lib/relink';
 
 let h: Harness;
 beforeAll(async () => {
@@ -291,3 +292,80 @@ describe('inviti e ruoli', () => {
     expect(n!.n).toBe(0);
   });
 });
+
+/**
+ * M09.1 — Credenziali Google sostituite. L'identità è il «sub»: finché Google restituisce lo stesso, nulla cambia.
+ * Se restituisse un sub diverso, il sito creerebbe un profilo vuoto: `npm run account:relink` rimette le cose a posto.
+ */
+describe('credenziali Google sostituite: identità delle persone', () => {
+  const data = async (hh: Harness) =>
+    hh.env.DB.prepare(`SELECT (SELECT count(*) FROM diary_entries) AS entries, (SELECT count(*) FROM collections) AS favs, (SELECT count(*) FROM members WHERE role = 'owner') AS owners, (SELECT count(*) FROM users) AS users`).first<Record<string, number>>();
+  const setup = async () => {
+    const hh = await createHarness();
+    const owner = await bootstrapOwner(hh, 'prova-seppia');
+    expect((await owner.json('/api/diary', { method: 'POST', json: { participants: [], datePrecision: 'unknown', number: 1, customTitle: 'Pastata di prova' } })).status).toBeLessThan(300);
+    await owner.json('/api/collections', { method: 'PUT', json: { recipeId: 'una-ricetta', kind: 'favorite', on: true } });
+    return { hh, owner };
+  };
+  const run = async (hh: Harness, sql: string[]) => {
+    for (const q of sql) await hh.env.DB.prepare(q).run();
+  };
+  const candidates = async (hh: Harness) => (await hh.env.DB.prepare(candidatesSql('seppia@example.test')).all<Candidate>()).results;
+
+  it('stesso sub con credenziali nuove (client diverso, stesso account Google): la persona è riconosciuta, nulla cambia', async () => {
+    const { hh } = await setup();
+    const before = await data(hh);
+    // nuove credenziali = nuovo client id e nuovo segreto nel Worker; il provider restituisce lo stesso sub
+    hh.env.GOOGLE_CLIENT_ID = 'client-nuovo';
+    hh.env.GOOGLE_CLIENT_SECRET = 'segreto-nuovo';
+    const again = hh.browser();
+    await again.login('prova-seppia');
+    expect(await me(again)).toMatchObject({ role: 'owner', user: { email: 'seppia@example.test' } });
+    expect(await data(hh)).toEqual(before);
+    await hh.dispose();
+  });
+
+  it('sub diverso: nasce un profilo vuoto senza ruolo; i dati restano al profilo di prima e il ricollegamento li restituisce', async () => {
+    const { hh } = await setup();
+    const before = await data(hh);
+    const lost = hh.browser();
+    await lost.login({ sub: 'sub-completamente-nuovo', email: 'seppia@example.test', name: 'Seppia (prova)' });
+    // stessa email, ma l'email non è l'identità: nessun ruolo ereditato in automatico
+    expect(await me(lost)).toMatchObject({ role: null });
+    expect((await lost.json('/api/diary')).status).toBe(403);
+    expect((await data(hh))!.users).toBe(before!.users + 1);
+
+    const plan = planRelink(await candidates(hh));
+    if (!plan.ok) throw new Error(plan.reason);
+    expect(plan.old.role).toBe('owner');
+    expect(plan.fresh).toMatchObject({ google_sub: 'sub-completamente-nuovo', role: null, data: 0 });
+    await run(hh, relinkSql(plan.old, plan.fresh, new Date().toISOString()));
+
+    expect(await data(hh)).toEqual(before); // stesso numero di utenti, pastate, preferiti, proprietari
+    expect((await lost.json('/api/diary')).status).toBe(401); // gli accessi aperti sono stati chiusi
+    const back = hh.browser();
+    await back.login({ sub: 'sub-completamente-nuovo', email: 'seppia@example.test', name: 'Seppia (prova)' });
+    expect(await me(back)).toMatchObject({ role: 'owner' });
+    const entries = (await back.json<Array<{ customTitle: string }>>('/api/diary')).body;
+    expect(entries.map((e) => e.customTitle)).toContain('Pastata di prova');
+    expect((await back.json<Array<{ recipeId: string }>>('/api/collections')).body).toEqual([{ recipeId: 'una-ricetta', kind: 'favorite' }]);
+    // il vecchio sub non apre più quel profilo; rilanciare il comando non trova più nulla da fare
+    expect(planRelink(await candidates(hh))).toMatchObject({ ok: false });
+    expect((await hh.env.DB.prepare(`SELECT count(*) AS n FROM audit_log WHERE action = 'account.relink.cli'`).first<{ n: number }>())!.n).toBe(1);
+    await hh.dispose();
+  });
+
+  it('si ricollega solo nel caso inequivocabile', () => {
+    const base = { google_sub: 's', email: 'x@example.test', last_login_at: '2026-01-02T00:00:00.000Z' };
+    const full = { ...base, id: 'a', created_at: '2026-01-01T00:00:00.000Z', role: 'owner', data: 5 };
+    const empty = { ...base, id: 'b', created_at: '2026-07-01T00:00:00.000Z', role: null, data: 0 };
+    expect(planRelink([])).toMatchObject({ ok: false });
+    expect(planRelink([full])).toMatchObject({ ok: false });
+    expect(planRelink([full, { ...empty, role: 'member' }])).toMatchObject({ ok: false }); // due profili «veri»
+    expect(planRelink([{ ...empty, created_at: '2025-01-01T00:00:00.000Z' }, { ...empty, id: 'c' }])).toMatchObject({ ok: false });
+    expect(planRelink([{ ...empty, created_at: '2025-01-01T00:00:00.000Z' }, full])).toMatchObject({ ok: false }); // il vuoto è il più vecchio
+    expect(planRelink([full, empty, { ...empty, id: 'c' }])).toMatchObject({ ok: false });
+    expect(planRelink([full, empty])).toMatchObject({ ok: true, old: { id: 'a' }, fresh: { id: 'b' } });
+  });
+});
+
