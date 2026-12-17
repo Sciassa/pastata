@@ -1,0 +1,53 @@
+# Pubblica la VERSIONE VERA su Cloudflare (un solo Worker: sito + API). È l'unico sistema di deploy automatico:
+# l'integrazione "Workers Builds" di Cloudflare NON va attivata, per non averne due.
+#
+# - Resta SPENTO finché nel repository non esiste la variabile CLOUDFLARE_DEPLOY = true
+#   (Settings → Secrets and variables → Actions → Variables). Fino ad allora si pubblica dal computer:
+#   `npm run deploy:production`.
+# - Parte a ogni push su main (quindi dopo ogni merge) e a mano; mai da altri rami o da pull request.
+# - Usa due segreti del repository: CLOUDFLARE_API_TOKEN (token dedicato, permessi minimi, vedi
+#   docs/DEPLOYMENT_GUIDE.md) e CLOUDFLARE_ACCOUNT_ID. Non usa la Global API Key.
+# - Prima di pubblicare rifà tipi, test e build con i controlli di sicurezza; applica le migrazioni mancanti;
+#   dopo, controlla dall'esterno che sito e API rispondano. Se un passo fallisce, online resta la versione precedente.
+# - I segreti del Worker (Google, sessioni, regalo) non passano da qui: restano su Cloudflare.
+name: Versione vera su Cloudflare
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudflare-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main' && vars.CLOUDFLARE_DEPLOY == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          check-latest: true
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Controlli prima di pubblicare
+        run: |
+          npm run typecheck
+          npx vitest run
+          npm run test:worker
+      - name: Build vera + controllo di foto, segreti e header
+        run: npm run build
+      - name: Migrazioni, pubblicazione e verifica
+        run: npx tsx scripts/ops/deploy.ts --production --yes
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
