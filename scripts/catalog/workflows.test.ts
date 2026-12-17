@@ -38,7 +38,7 @@ describe('workflow dopo il passaggio a Cloudflare (M09)', () => {
     const y = wf('deploy-production.yml');
     expect(y).toMatch(/if: github\.ref == 'refs\/heads\/main' && vars\.CLOUDFLARE_DEPLOY == 'true'/);
     expect(y).not.toMatch(/pull_request/);
-    expect(y).toMatch(/permissions:\n  contents: read/);
+    expect(y).toMatch(/permissions:\n {2}contents: read/);
     expect(y.indexOf('npm run test:worker')).toBeLessThan(y.indexOf('deploy.ts --production'));
     expect(y.indexOf('npm run build')).toBeLessThan(y.indexOf('deploy.ts --production'));
   });
