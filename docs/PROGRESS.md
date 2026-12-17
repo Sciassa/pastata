@@ -1,8 +1,35 @@
 # Stato del lavoro
 
-Aggiornato: 16.12.2026. `main` contiene le milestone 01–03 e le correzioni dopo la revisione (pull request 1 e 2) e
-pubblica la demo su GitHub Pages. Milestone 04, 07 e 08 sono sul branch `claude/stoic-edison-67l0pd`, in una pull request
-verso `main` da rivedere prima del merge.
+Aggiornato: 17.12.2026. `main` contiene le milestone 01–08 (pull request 1, 2 e 3) e pubblica la demo su GitHub Pages.
+La milestone 09 è sul branch `feature/m09-cloudflare-production`, nella pull request 4 verso `main`, da rivedere prima
+del merge. La versione vera non è ancora online.
+
+## Milestone 09 — Cloudflare al posto di Supabase, regalo con codice, rilascio (17.12.2026)
+
+Stato dettagliato: `M09_PROGRESS.md`. Verdetto e criteri: `M09_RELEASE_STATUS.md`.
+
+**Fatto**
+
+- Backend nuovo: un Worker di Cloudflare (`worker/`) con D1 per i dati e KV per le foto private. Supabase non serve
+  più; il vecchio schema è in `legacy/supabase/`.
+- Accesso con Google gestito dal server (PKCE, sessioni in D1, cookie HttpOnly). Nessun token nel browser.
+- Codice regalo monouso: Seppia inquadra il QR, entra con il suo Google, scrive il codice e diventa proprietario;
+  Pietro diventa collaboratore. Pietro non deve conoscere la sua email.
+- Tetto di 215 ricette imposto dal Worker; foto compresse e servite solo a chi è invitato; soglie di spazio.
+- Comandi per Windows: setup, segreti, deploy, primo proprietario, Pastata #001, backup e ripristino, cartolina.
+- Backup completo (dati + foto) con impronte; ripristino provato in locale, andata e ritorno identica.
+- Workflow aggiornati; deploy automatico su Cloudflare presente ma spento finché Pietro non lo accende.
+- Revisione di sicurezza indipendente: 2 problemi medi e 8 bassi, tutti corretti con test (`M09_SECURITY_AUDIT.md`).
+- Documentazione: guida passo passo (`OPERAZIONI_PIETRO.md`), architettura, costi, recupero, regalo, checklist.
+
+**Test (17.12.2026)**: sito 90/90, API 120/120, browser 68/68, demo 18/18, stack vero in locale 12/12, build vera
+e demo, prova di deploy senza pubblicare. Dettaglio: `M09_TEST_REPORT.md`.
+
+**Non fatto / non verificato**
+
+- Niente è stato pubblicato o provato su Cloudflare, Google o OVHcloud veri. Lo fa Pietro con la guida.
+- Lighthouse mobile sotto 90 in locale (Home 78–80, Ricette 70).
+- Comandi provati su Linux, non su Windows.
 
 ## Milestone 08 — Catalogo definitivo, catalogo vivo blindato, rilascio (16.12.2026)
 
@@ -197,7 +224,7 @@ La prima misura della scheda ricetta è fallita per un errore di tracciamento di
 - **Catalogo: 108 ricette da 108 fonti indipendenti su 100 domini.** Obiettivo dei 100 raggiunto, con questo limite: la verifica è dai risultati di ricerca (URL, autore, estratti), nessuna pagina è stata letta direttamente. 19 ricette sono ricostruite dal solo titolo, dichiarato nella scheda. Molte dosi sono stime editoriali dichiarate. I candidati raccolti sono 110, contro i 130–160 previsti.
 - Distribuzione dei tempi: il 65 % è entro 25 minuti, contro l'obiettivo del 70 % (**non raggiunto**). Il 96 % è entro 35 minuti (raggiunto). I tempi non sono stati ritoccati per far tornare il conto.
 - Nessuna pagina di fonte letta direttamente: il proxy dell'ambiente blocca i siti di cucina. Le verifiche sono dai risultati di ricerca (`search_indexed`).
-- Login Google, storage e RLS su un progetto Supabase reale: da verificare dopo il deploy.
+- (Storico, fino a M08) Login Google, storage e RLS su Supabase reale: superato da M09, vedi in alto.
 - Foto di Pastata #001: da importare con lo script sulla macchina di Pietro.
 - P2 non fatti: statistiche avanzate, Pastata Wrapped.
 
@@ -207,5 +234,5 @@ La prima misura della scheda ricetta è fallita per un errore di tracciamento di
 npm ci && npm run dev:demo
 ```
 
-Per pubblicare la demo: `docs/DEMO_GUIDE.md`, sezione "Per Pietro". Per la versione vera: `docs/LIVE_RELEASE_CHECKLIST.md`,
-poi `docs/DEPLOYMENT_GUIDE.md` dal §1.
+Per pubblicare la demo: `docs/DEMO_GUIDE.md`, sezione "Per Pietro". Per la versione vera: `docs/OPERAZIONI_PIETRO.md`
+dalla fase A1, con `docs/LIVE_RELEASE_CHECKLIST.md` come controllo.
