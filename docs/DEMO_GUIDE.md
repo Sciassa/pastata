@@ -3,7 +3,7 @@
 ## Cos'è
 
 Una copia di PASTATA?! che funziona **tutta nel browser**, senza account e senza server.
-Serve a provare tutto (ricettario, diario, foto, pannello) prima che esista la versione vera con Supabase e Google.
+Serve a provare tutto (ricettario, diario, foto, pannello) senza toccare la versione vera (Cloudflare e Google), da cui è del tutto separata.
 
 Indirizzo, quando GitHub Pages è attivo: **https://sciassa.github.io/pastata/**
 (gli indirizzi interni hanno un `#`, per esempio `https://sciassa.github.io/pastata/#/ricette`).

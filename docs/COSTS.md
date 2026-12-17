@@ -1,39 +1,42 @@
 # Costi e limiti — PASTATA?!
 
-Obiettivo: infrastruttura **gratuita**. L'unico costo previsto è il dominio, acquistato da Pietro dopo la revisione.
+Da M09 (17.12.2026) l'infrastruttura è Cloudflare + Google + GitHub, nei piani gratuiti.
+**Il documento completo, con fonti ufficiali, tabella per servizio e simulazioni a 5 e 10 anni, è
+`M09_COSTS_AND_LIMITS.md`.** Qui c'è solo il riassunto.
 
-| Componente | Piano | Costo | Note |
-| --- | --- | --- | --- |
-| Hosting (Cloudflare Pages) | Free | 0 € | sito statico; nessun Worker o Function a pagamento |
-| Database, Auth, Storage (Supabase) | Free | 0 € | nessuna carta di credito richiesta |
-| Google OAuth (Google Cloud) | gratuito | 0 € | solo schermata di consenso e client OAuth; nessuna API a consumo |
-| Font (Archivo, IBM Plex Mono) | SIL OFL 1.1 | 0 € | self-hosted |
-| Illustrazioni, logo, mascotte | originali | 0 € | generati dal codice |
-| Repository (GitHub) | Free | 0 € | |
-| **Dominio** | — | **da sostenere** | il prezzo dipende dall'estensione e dal registrar; budget complessivo del regalo: max 25 € |
-| Stampa cartolina, fascetta, certificato | — | eventuale | PDF pronti in `print/`, stampabili anche a casa |
+Budget complessivo del regalo: **massimo 20 €**, dominio e materiale fisico compresi. Nessun abbonamento mensile.
+
+| Voce | Costo | Note |
+| --- | --- | --- |
+| Sito, API, database, foto (Cloudflare Workers, D1, KV) | 0 € | Piani gratuiti, senza carta di credito. Oltre le quote giornaliere il servizio dà errore fino al giorno dopo: non parte un addebito |
+| DNS e HTTPS (Cloudflare) | 0 € | |
+| Accesso con Google | 0 € | Nessuna API a consumo |
+| Repository e automatismi (GitHub, repository pubblico) | 0 € | |
+| Font, illustrazioni, logo, mascotte | 0 € | Font con licenza SIL OFL, il resto originale |
+| **Dominio `pastata.it` (OVHcloud)** | **circa 3,65 € il primo anno** | 2,99 € + IVA; rinnovo 8,99 € + IVA (circa 11 €) ogni anno. Listino del 17.12.2026 |
+| Stampa di cartolina, fascetta, certificato | eventuale | PDF pronti in `print/`, stampabili anche a casa |
+| Pacco di pasta | a parte | Nel budget dei 20 € |
 
 Nessuna API di intelligenza artificiale, nessun servizio a consumo, nessuna funzione che richieda un abbonamento.
 
-## Limiti dei piani gratuiti
+## Cosa può far spendere per errore
 
-Verificati il 15.12.2026 sulle pagine ufficiali ([Supabase pricing](https://supabase.com/pricing), [Cloudflare Pages limits](https://developers.cloudflare.com/pages/platform/limits)). Possono cambiare: ricontrollarli prima del deploy.
+- Mettere una carta di credito sull'account Cloudflare e attivare **Workers Paid** (minimo 5 $ al mese) o **R2**
+  (a consumo). PASTATA?! non usa né l'uno né l'altro.
+- Il **rinnovo automatico** del dominio, se attivo: è l'unico addebito ricorrente previsto.
+- Aggiungere al carrello OVHcloud servizi oltre al dominio (hosting, email, protezioni): non servono.
 
-**Supabase Free**
-- Database 500 MB per progetto: il catalogo statico non sta nel database, quindi è largamente sufficiente.
-- Storage file 1 GB: con foto da 200–500 KB sono circa 2.000–5.000 foto.
-- Egress 5 GB al mese.
-- 50.000 utenti attivi al mese (qui ne servono 2–5).
-- Massimo 2 progetti attivi.
-- **Pausa dopo 1 settimana di inattività.** Il progetto si riattiva dalla dashboard (*Restore project*). Mentre è in pausa il catalogo continua a funzionare: è statico, nel sito e nella cache offline. Diario e login mostrano un avviso con le istruzioni (pagina Profilo → Stato). Non c'è traffico artificiale per evitare la pausa: sarebbe un aggiramento dei termini.
+## Cosa richiede attenzione nel tempo
 
-**Cloudflare Pages Free**
-- 500 build al mese, una alla volta, timeout 20 minuti.
-- 20.000 file per sito (PASTATA?! ne pubblica meno di 100), 25 MiB per file.
-- Banda per i siti statici non a consumo.
+- Rinnovo annuale del dominio.
+- Google cancella le credenziali di accesso non usate per 6 mesi (avvisa via email).
+- GitHub spegne i lavori pianificati dopo 60 giorni senza attività nel repository.
+- Spazio foto: 1 GB gratuito; l'app avvisa al 70% e all'85% e ferma i caricamenti a 900 MB.
 
-## Avvisi di quota nell'app
+Nessun fornitore promette che il piano gratuito resti tale per sempre. Il backup completo (dati e foto) permette
+di spostarsi altrove.
 
-- Upload: errore comprensibile se lo storage rifiuta il file per spazio o dimensione ("Spazio gratuito esaurito: elimina qualche foto o controlla la quota nel pannello Supabase."), senza tentativi automatici infiniti.
-- Le foto vengono compresse prima dell'upload (obiettivo ≤ 500 KB) proprio per restare lontani dal limite di 1 GB.
-- In Supabase conviene attivare le email di avviso sull'utilizzo (Organization → Billing → Usage). Il piano Free non passa mai da solo a un piano a pagamento.
+## Storico
+
+Fino a M08 il progetto prevedeva Supabase Free (database, accesso, foto) e Cloudflare Pages. È stato sostituito
+perché Supabase Free mette in pausa i progetti inattivi: `M09_MIGRATION_AUDIT.md`.

@@ -1,5 +1,9 @@
 # Feature matrix
 
+> **Documento storico.** Descrive lo stato prima di M09 (17.12.2026), quando il backend previsto era Supabase.
+> Oggi il backend è su Cloudflare: vedi `M09_ARCHITECTURE.md` e `M09_MIGRATION_AUDIT.md`. I comandi e i file
+> citati qui con «Supabase» o `test:db` non esistono più.
+
 **Legenda**
 - **✓ E2E**: implementata e verificata con Playwright nel browser (mobile Pixel 7 + desktop 1440×900).
 - **✓ unit**: coperta da test Vitest.
