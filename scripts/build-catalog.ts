@@ -6,7 +6,7 @@
  * `--check`: verifica soltanto che data/recipes.json rispetti lo schema e le regole (usato da `npm run build`).
  */
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
-import { activeRecipeProblem, candidateVersionHash, servingsEstimated, stagedOutcome, stepQuantities } from './catalog/lib';
+import { activeRecipeProblem, candidateVersionHash, servingsEstimated, stagedOutcome, staticCatalogFor, stepQuantities } from './catalog/lib';
 import { join } from 'node:path';
 import { z } from 'zod';
 import {
@@ -34,6 +34,7 @@ import { canonicalUrl, shortHash, slugify, fold } from '../src/domain/text';
 const ROOT = join(import.meta.dirname, '..');
 const DRY = process.argv.includes('--dry');
 const DATA = join(ROOT, 'data');
+const WORKER_STATIC = join(ROOT, 'worker', 'static-catalog.json');
 
 // ---------- schema dei record grezzi (tollerante, poi normalizzato) ----------
 const RawIngredient = z.object({
@@ -437,6 +438,10 @@ function check(): void {
   }
   const active = catalog.recipes.filter((r) => r.status === 'active').length;
   if (active > MAX_ACTIVE_RECIPES) throw new Error(`troppe ricette attive: ${active} (massimo ${MAX_ACTIVE_RECIPES})`);
+  // M09: l'elenco che il server usa per il limite deve corrispondere a questo catalogo, altrimenti il deploy si ferma.
+  const expected = JSON.stringify(staticCatalogFor(catalog.recipes), null, 1) + '\n';
+  if (!existsSync(WORKER_STATIC) || readFileSync(WORKER_STATIC, 'utf8') !== expected)
+    throw new Error('worker/static-catalog.json non corrisponde a data/recipes.json: rigenera con npm run catalog:build');
   console.log(`catalogo valido: ${catalog.recipes.length} ricette (${active} attive)`);
 }
 
@@ -725,6 +730,7 @@ function build(): void {
     return;
   }
   writeFileSync(join(DATA, 'recipes.json'), JSON.stringify(catalog, null, 1) + '\n');
+  writeFileSync(WORKER_STATIC, JSON.stringify(staticCatalogFor(catalog.recipes), null, 1) + '\n');
   writeFileSync(join(DATA, 'numbering.json'), JSON.stringify(numbering, null, 1) + '\n');
   writeFileSync(join(DATA, 'ids.json'), JSON.stringify(ids, null, 1) + '\n');
   // Ricette accorpate o archiviate: il vecchio id/slug resta valido e porta alla ricetta che la sostituisce.

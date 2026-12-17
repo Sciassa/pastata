@@ -1,0 +1,15 @@
+# PASTATA?! — segreti del Worker per lo SVILUPPO LOCALE (copiare in .dev.vars, che git ignora).
+# In prova e produzione i segreti NON stanno in un file: si caricano con `npm run cloudflare:secrets`.
+# Mai mettere qui valori veri di produzione.
+
+# Client OAuth di Google (Google Cloud Console → Google Auth Platform → Clients). Vedi docs/OPERAZIONI_PIETRO.md.
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+
+# Firma del cookie temporaneo del login: stringa casuale di almeno 32 caratteri.
+SESSION_SECRET=
+# Chiave dei codici regalo: stringa casuale di almeno 32 caratteri, diversa in ogni ambiente.
+GIFT_PEPPER=
+
+# Solo sviluppo locale: provider di accesso finto (npm run dev:oidc). In produzione il Worker lo rifiuta.
+# OIDC_TEST_ISSUER=http://localhost:8790

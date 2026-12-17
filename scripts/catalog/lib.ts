@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 /**
  * Catalogo vivo (M07): funzioni pure condivise da scoperta settimanale, pubblicazione mensile e test.
  * Nessuna rete qui: solo parsing, deduplica e regole di pubblicazione.
@@ -211,3 +212,15 @@ export function servingsEstimated(a: { findings: readonly string[] }): boolean {
   return a.findings.some((f) => /\bC2\b/.test(f) && /non dichiara le porzioni/i.test(f));
 }
 
+
+/**
+ * M09: base del limite di 215 per il server. Elenco delle ricette statiche attive e archiviate di questa versione
+ * del catalogo, scritto in worker/static-catalog.json e incluso nel Worker: sito e server partono dallo stesso deploy
+ * con lo stesso elenco. `version` è l'impronta dei due elenchi.
+ */
+export function staticCatalogFor(recipes: ReadonlyArray<{ id: string; status: string }>): { version: string; activeIds: string[]; archivedIds: string[] } {
+  const activeIds = recipes.filter((r) => r.status === 'active').map((r) => r.id).sort();
+  const archivedIds = recipes.filter((r) => r.status !== 'active').map((r) => r.id).sort();
+  const version = createHash('sha256').update(JSON.stringify([activeIds, archivedIds])).digest('hex').slice(0, 16);
+  return { version, activeIds, archivedIds };
+}

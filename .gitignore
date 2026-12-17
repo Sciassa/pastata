@@ -42,3 +42,11 @@ plates-preview.png
 
 # cache locale delle pagine fonte (testi integrali: mai nel repository)
 .cache/
+
+# Cloudflare (M09): stato locale di wrangler, segreti locali, backup privati
+.wrangler/
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+backup/
+backups/

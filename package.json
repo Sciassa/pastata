@@ -5,7 +5,7 @@
   "type": "module",
   "description": "PASTATA?! — il ricettario di pastate di Seppia",
   "engines": {
-    "node": ">=20.19"
+    "node": ">=22.19"
   },
   "scripts": {
     "dev": "vite",
@@ -14,10 +14,10 @@
     "build:demo": "tsc -b && vite build --mode demo --outDir dist-demo && node scripts/check-build.mjs dist-demo demo",
     "preview": "vite preview",
     "preview:demo": "vite preview --mode demo --outDir dist-demo",
-    "typecheck": "tsc -b",
+    "typecheck": "tsc -b && tsc -p tsconfig.worker.json",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "test": "vitest run",
+    "test": "vitest run && vitest run -c vitest.worker.config.ts",
     "test:watch": "vitest",
     "test:e2e": "playwright test --trace off",
     "test:e2e:demo": "playwright test -c playwright.demo.config.ts --trace off",
@@ -30,7 +30,9 @@
     "import:pastata-001": "tsx scripts/import-private-photo.ts",
     "backup:photos": "tsx scripts/backup-photos.ts",
     "brand:mascots": "tsx scripts/generate-mascots.mts",
-    "brand:preview-visuals": "tsx scripts/preview-visuals.mts"
+    "brand:preview-visuals": "tsx scripts/preview-visuals.mts",
+    "test:unit": "vitest run",
+    "test:worker": "vitest run -c vitest.worker.config.ts"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^5.3.1",
@@ -43,6 +45,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261216.1",
     "@eslint/js": "^9.39.5",
     "@playwright/test": "1.63.0",
     "@testing-library/dom": "^10.4.2",
@@ -66,6 +69,7 @@
     "vite": "^8.4.3",
     "vite-plugin-pwa": "^2.0.0",
     "vitest": "^5.1.2",
-    "workbox-window": "^7.4.1"
+    "workbox-window": "^7.4.1",
+    "wrangler": "^4.175.0"
   }
 }
