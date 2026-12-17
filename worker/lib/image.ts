@@ -52,34 +52,46 @@ function webp(b: Uint8Array): ImageInfo {
   return { mime: 'image/webp', width, height };
 }
 
+/**
+ * Scorre tutti i segmenti fino alla fine dell'immagine, non solo fino alle dimensioni: un blocco di metadati messo
+ * dopo l'intestazione (o tra una passata e l'altra di un JPEG progressivo) verrebbe altrimenti accettato.
+ */
 function jpeg(b: Uint8Array): ImageInfo {
   let at = 2;
-  while (at + 4 <= b.length) {
+  let width = 0;
+  let height = 0;
+  while (at + 2 <= b.length) {
     if (b[at] !== 0xff) throw bad('File JPEG non valido.');
     const marker = b[at + 1]!;
     if (marker === 0xff) {
       at += 1;
       continue;
     }
+    if (marker === 0xd9) break;
     if (marker === 0xd8 || (marker >= 0xd0 && marker <= 0xd7) || marker === 0x01) {
       at += 2;
       continue;
     }
-    if (marker === 0xd9 || marker === 0xda) break;
+    if (at + 4 > b.length) throw bad('File JPEG incompleto.');
     const len = (b[at + 2]! << 8) | b[at + 3]!;
     if (len < 2 || at + 2 + len > b.length) throw bad('File JPEG incompleto.');
     // APP1 = EXIF o XMP, APP13 = IPTC: metadati che non devono arrivare qui.
     if (marker === 0xe1 || marker === 0xed) throw bad(METADATA);
     const isSof = marker >= 0xc0 && marker <= 0xcf && marker !== 0xc4 && marker !== 0xc8 && marker !== 0xcc;
-    if (isSof && len >= 7) {
-      const height = (b[at + 5]! << 8) | b[at + 6]!;
-      const width = (b[at + 7]! << 8) | b[at + 8]!;
+    if (isSof && len >= 7 && !width) {
+      height = (b[at + 5]! << 8) | b[at + 6]!;
+      width = (b[at + 7]! << 8) | b[at + 8]!;
       if (!width || !height) throw bad('File JPEG non valido.');
-      return { mime: 'image/jpeg', width, height };
     }
     at += 2 + len;
+    if (marker === 0xda) {
+      // Dati compressi della passata: si salta fino al prossimo segmento vero (FF00 e i marcatori di ripresa sono dati).
+      while (at + 1 < b.length && !(b[at] === 0xff && b[at + 1] !== 0x00 && !(b[at + 1]! >= 0xd0 && b[at + 1]! <= 0xd7) && b[at + 1] !== 0xff)) at += 1;
+      if (at + 1 >= b.length) break;
+    }
   }
-  throw bad('File JPEG non valido.');
+  if (!width || !height) throw bad('File JPEG non valido.');
+  return { mime: 'image/jpeg', width, height };
 }
 
 export function inspectImage(bytes: Uint8Array): ImageInfo {

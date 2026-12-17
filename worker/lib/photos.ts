@@ -63,17 +63,21 @@ export async function storageStats(env: Env): Promise<StorageStats> {
 /** Cancella da KV le chiavi delle foto eliminate. Se KV fallisce la chiave resta in elenco e si riprova dopo. */
 export async function purgeTombstones(env: Env, max = 20): Promise<number> {
   const res = await env.DB.prepare('SELECT storage_key FROM photo_tombstones ORDER BY deleted_at LIMIT ?1').bind(max).all<{ storage_key: string }>();
-  let done = 0;
+  const done: string[] = [];
   for (const t of res.results) {
     try {
       await env.PHOTOS.delete(t.storage_key);
-      await env.DB.prepare('DELETE FROM photo_tombstones WHERE storage_key = ?1').bind(t.storage_key).run();
-      done++;
+      done.push(t.storage_key);
     } catch {
       break;
     }
   }
-  return done;
+  // Una sola istruzione per giro: resta lontano dal tetto di interrogazioni per richiesta del piano gratuito.
+  if (done.length)
+    await env.DB.prepare(`DELETE FROM photo_tombstones WHERE storage_key IN (${done.map((_, i) => `?${i + 1}`).join(', ')})`)
+      .bind(...done)
+      .run();
+  return done.length;
 }
 
 /** Prenotazioni mai completate (caricamento interrotto): dopo un'ora la riga si toglie e lo spazio torna libero. */

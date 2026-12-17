@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { bootstrapOwner, createHarness, fakeWebp, joinAs, splitSql, type Browser, type Harness } from './harness';
+import { readBytes } from '../lib/http';
 
 let h: Harness;
 let owner: Browser;
@@ -82,6 +83,48 @@ describe('diario', () => {
     expect((await rate(owner, [])).status).toBe(200);
     expect((await list(owner))[0]!.ratings).toEqual([]);
     expect((await rate(owner, [{ participant: 'X', score: 11 }])).status).toBe(400);
+  });
+
+  it('voti: se un altro membro mette lo stesso voto un attimo prima, non viene sovrascritto né cancellato', async () => {
+    const e = (await create(owner, { number: 1, participants: ['Pietro', 'Seppia'] })).body;
+    const rate = (b: Browser, ratings: Array<{ participant: string; score: number }>) => b.json(`/api/diary/${e.id}/ratings`, { method: 'PUT', json: { ratings } });
+    const ownerId = (await owner.json<{ user: { id: string } }>('/api/me')).body.user.id;
+    const real = h.env.DB;
+    // Tra la lettura dei voti e la scrittura di amica, il proprietario inserisce il voto di Seppia.
+    const interleave = (hook: () => Promise<unknown>) => {
+      let fired = false;
+      h.env.DB = new Proxy(real, {
+        get(target, prop) {
+          if (prop === 'batch')
+            return async (stmts: D1PreparedStatement[]) => {
+              if (!fired) {
+                fired = true;
+                await hook();
+              }
+              return target.batch(stmts);
+            };
+          const v = Reflect.get(target, prop) as unknown;
+          return typeof v === 'function' ? (v as (...a: unknown[]) => unknown).bind(target) : v;
+        },
+      });
+    };
+    try {
+      interleave(() => real.prepare(`INSERT INTO diary_ratings (entry_id, participant, score, created_by, updated_at) VALUES (?1, 'Seppia', 9, ?2, ?3)`).bind(e.id, ownerId, new Date().toISOString()).run());
+      await rate(amica, [{ participant: 'Seppia', score: 1 }]);
+    } finally {
+      h.env.DB = real;
+    }
+    expect((await list(owner))[0]!.ratings).toEqual([{ participant: 'Seppia', score: 9 }]);
+    // Stessa cosa per la cancellazione: amica toglie il suo voto mentre il proprietario lo sostituisce con il proprio.
+    await real.prepare('DELETE FROM diary_ratings').run();
+    expect((await rate(amica, [{ participant: 'Pietro', score: 6 }])).status).toBe(200);
+    try {
+      interleave(() => real.prepare(`UPDATE diary_ratings SET created_by = ?1, score = 10 WHERE participant = 'Pietro'`).bind(ownerId).run());
+      await rate(amica, []);
+    } finally {
+      h.env.DB = real;
+    }
+    expect((await list(owner))[0]!.ratings).toEqual([{ participant: 'Pietro', score: 10 }]);
   });
 
   it('il diario si legge in tre query in tutto, qualunque sia il numero di voci', async () => {
@@ -182,6 +225,26 @@ describe('API in generale', () => {
     all.push(x);
     expect((await x.browser().fetch('/api/health')).status).toBe(403);
     expect((await x.browser().fetch('https://www.pastata.it/api/health')).status).toBe(200);
+  });
+  it('in produzione l’API risponde solo in HTTPS, anche senza dominio configurato', async () => {
+    const x = await createHarness({ ENVIRONMENT: 'production', OIDC_TEST_ISSUER: undefined });
+    all.push(x);
+    expect((await x.browser().fetch('http://prova.pastata.test/api/health')).status).toBe(403);
+    expect((await x.browser().fetch('https://prova.pastata.test/api/health')).status).not.toBe(403);
+  });
+  it('un corpo senza lunghezza dichiarata viene fermato al tetto mentre arriva', async () => {
+    const chunk = new Uint8Array(40_000);
+    const stream = (n: number) =>
+      new ReadableStream<Uint8Array>({
+        pull(controller) {
+          if (n-- > 0) controller.enqueue(chunk);
+          else controller.close();
+        },
+      });
+    const req = (n: number) => new Request('https://prova.pastata.test/api/x', { method: 'POST', body: stream(n), duplex: 'half' } as RequestInit);
+    expect(req(1).headers.get('content-length')).toBeNull();
+    expect((await readBytes(req(2), 100_000, 'troppo')).byteLength).toBe(80_000);
+    await expect(readBytes(req(50), 100_000, 'troppo')).rejects.toMatchObject({ code: 'quota' });
   });
   it('tutto ciò che non è /api va agli asset statici', async () => {
     const res = await h.browser().fetch('/ricette');

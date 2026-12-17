@@ -3,7 +3,7 @@
  * Le pagine e i file statici non passano da qui (run_worker_first vale solo per /api/*): niente richieste contate,
  * niente database per aprire il ricettario.
  */
-import type { Env } from './env';
+import { isProduction, type Env } from './env';
 import { HttpError, errorResponse } from './lib/http';
 import { compile, match } from './lib/router';
 import { adminRoutes } from './routes/admin';
@@ -25,6 +25,8 @@ const allowedOrigins = (env: Env) => (env.APP_ORIGINS ?? '').split(',').map((s) 
  * Nessuna intestazione CORS viene mai emessa: altri siti non possono leggere le risposte.
  */
 function guard(req: Request, env: Env, url: URL) {
+  // In produzione l'API risponde solo in HTTPS, anche prima che il dominio sia collegato (APP_ORIGINS vuoto).
+  if (isProduction(env) && url.protocol !== 'https:') throw new HttpError('forbidden', 'Indirizzo non ammesso.');
   const allowed = allowedOrigins(env);
   if (allowed.length && !allowed.includes(url.origin)) throw new HttpError('forbidden', 'Indirizzo non ammesso.');
   if (req.method === 'GET' || req.method === 'HEAD') return;

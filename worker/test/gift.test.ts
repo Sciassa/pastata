@@ -176,15 +176,49 @@ describe('riscatto', () => {
     expect((await redeem(s, code)).body.ok).toBe(true);
   });
 
-  it('limite globale: molti account che provano a caso vengono fermati', async () => {
+  it('limite globale: ferma chi prova a caso, ma non impedisce a chi ha il codice giusto di scartare il regalo', async () => {
     const code = await newCode();
     const s = await seppia();
-    const uid = (await s.json<{ user: { id: string } }>('/api/me')).body.user.id;
     const pid = (await pietro.json<{ user: { id: string } }>('/api/me')).body.user.id;
     const now = new Date().toISOString();
+    // altri account hanno riempito il contatore di tutti
     for (let i = 0; i < 40; i++) await h.env.DB.prepare('INSERT INTO gift_attempts (user_id, at, ok) VALUES (?1, ?2, 0)').bind(pid, now).run();
-    expect(uid).not.toBe(pid);
-    expect((await redeem(s, code)).status).toBe(429);
+    const failures = async () => (await h.env.DB.prepare('SELECT count(*) AS n FROM gift_attempts WHERE ok = 0').first<{ n: number }>())!.n;
+    // un codice sbagliato viene fermato e non allunga il registro
+    const wrong = await redeem(s, 'TEST-AAAAA-BBBBB-CCCCC-DDDDD');
+    expect(wrong.status).toBe(429);
+    expect(wrong.body.error?.retryAfterSec).toBeGreaterThanOrEqual(60);
+    expect(await failures()).toBe(40);
+    // il codice giusto passa comunque
+    const ok = await redeem(s, code);
+    expect(ok.status).toBe(200);
+    expect(await role(s)).toBe('owner');
+  });
+
+  it('tanti codici sbagliati nello stesso istante: il limite personale non si supera', async () => {
+    await newCode();
+    const s = await seppia();
+    const res = await Promise.all(Array.from({ length: 12 }, () => redeem(s, 'TEST-AAAAA-BBBBB-CCCCC-DDDDD')));
+    const n = (await h.env.DB.prepare('SELECT count(*) AS n FROM gift_attempts WHERE ok = 0').first<{ n: number }>())!.n;
+    expect(n).toBeLessThanOrEqual(5);
+    expect(res.filter((r) => r.status === 400).length).toBe(n);
+    expect(res.filter((r) => r.status === 429).length).toBe(12 - n);
+    expect((await redeem(s, 'TEST-AAAAA-BBBBB-CCCCC-DDDDD')).status).toBe(429);
+  });
+
+  it('un invito da proprietario non ancora accettato non crea un secondo proprietario dopo il regalo', async () => {
+    const code = await newCode();
+    await pietro.json('/api/invites', { method: 'PUT', json: { email: 'amica@example.test', role: 'owner' } });
+    const s = await seppia();
+    expect((await redeem(s, code)).status).toBe(200);
+    const invite = await h.env.DB.prepare(`SELECT role FROM invites WHERE email = 'amica@example.test'`).first<{ role: string }>();
+    expect(invite?.role).toBe('collaborator');
+    const amica = h.browser();
+    await amica.login('prova-amica');
+    expect(await role(amica)).toBe('collaborator');
+    const owners = await h.env.DB.prepare(`SELECT count(*) AS n FROM members WHERE role = 'owner'`).first<{ n: number }>();
+    expect(owners?.n).toBe(1);
+    expect(await role(s)).toBe('owner');
   });
 
   it('codice scaduto', async () => {

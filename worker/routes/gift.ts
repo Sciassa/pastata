@@ -32,10 +32,6 @@ const status = async (c: Ctx) => {
   return json({ configured: configured(c.env), available: Boolean(row?.available), redeemed: Boolean(row?.redeemed), mine: Boolean(row?.mine) });
 };
 
-async function recordAttempt(env: Env, userId: string, ok: boolean) {
-  await env.DB.prepare('INSERT INTO gift_attempts (user_id, at, ok) VALUES (?1, ?2, ?3)').bind(userId, nowIso(), ok ? 1 : 0).run();
-}
-
 /**
  * Riscatto del regalo. Chi lo riscatta diventa proprietario; chi lo era diventa collaboratore.
  * Tutto in un'unica transazione: il codice viene consumato con un UPDATE condizionale, e i ruoli cambiano solo se
@@ -54,24 +50,36 @@ const redeem = async (c: Ctx) => {
   )
     .bind(u.id, new Date(now - GIFT_LIMITS.perUserWindowMs).toISOString(), new Date(now - GIFT_LIMITS.globalWindowMs).toISOString())
     .first<{ mine: number; first: string | null; everyone: number }>();
-  if ((lim?.mine ?? 0) >= GIFT_LIMITS.perUser || (lim?.everyone ?? 0) >= GIFT_LIMITS.global) {
-    const until = lim?.first && (lim.mine ?? 0) >= GIFT_LIMITS.perUser ? Date.parse(lim.first) + GIFT_LIMITS.perUserWindowMs : now + GIFT_LIMITS.perUserWindowMs;
-    const retryAfterSec = Math.max(60, Math.ceil((until - now) / 1000));
-    throw new HttpError('rate_limited', 'Troppi tentativi. Aspetta un quarto d’ora e riprova con calma.', { retryAfterSec });
-  }
-  const remaining = () => Math.max(0, GIFT_LIMITS.perUser - (lim?.mine ?? 0) - 1);
+  const tooMany = (mine: boolean) => {
+    const until = mine && lim?.first ? Date.parse(lim.first) + GIFT_LIMITS.perUserWindowMs : now + GIFT_LIMITS.perUserWindowMs;
+    return new HttpError('rate_limited', 'Troppi tentativi. Aspetta un quarto d’ora e riprova con calma.', { retryAfterSec: Math.max(60, Math.ceil((until - now) / 1000)) });
+  };
+  // Il limite personale ferma chi ha sbagliato troppo, anche se poi scrive il codice giusto: riguarda solo lui.
+  if ((lim?.mine ?? 0) >= GIFT_LIMITS.perUser) throw tooMany(true);
+
+  /**
+   * Codice sbagliato: il tentativo viene registrato solo se i due limiti lo permettono, con una sola istruzione
+   * (richieste simultanee non li superano). Il limite globale ferma soltanto i codici sbagliati: chi ha quello giusto
+   * passa sempre, così nessuno può impedire a chi riceve il regalo di scartarlo riempiendo il contatore.
+   */
+  const wrong = async (): Promise<never> => {
+    const res = await c.env.DB.prepare(
+      `INSERT INTO gift_attempts (user_id, at, ok)
+       SELECT ?1, ?2, 0
+        WHERE (SELECT count(*) FROM gift_attempts WHERE user_id = ?1 AND ok = 0 AND at > ?3) < ?5
+          AND (SELECT count(*) FROM gift_attempts WHERE ok = 0 AND at > ?4) < ?6`,
+    )
+      .bind(u.id, new Date(now).toISOString(), new Date(now - GIFT_LIMITS.perUserWindowMs).toISOString(), new Date(now - GIFT_LIMITS.globalWindowMs).toISOString(), GIFT_LIMITS.perUser, GIFT_LIMITS.global)
+      .run();
+    if (!res.meta.changes) throw tooMany(false);
+    throw new HttpError('invalid', 'Il codice non è giusto. Controlla la cartolina e riprova.', { reason: 'wrong', attemptsLeft: Math.max(0, GIFT_LIMITS.perUser - (lim?.mine ?? 0) - 1) });
+  };
 
   const code = normalizeGiftCode(c.env, raw);
-  if (!code) {
-    await recordAttempt(c.env, u.id, false);
-    throw new HttpError('invalid', 'Il codice non è giusto. Controlla la cartolina e riprova.', { reason: 'wrong', attemptsLeft: remaining() });
-  }
+  if (!code) return wrong();
   const hmac = await giftHmac(c.env, code);
   const row = await c.env.DB.prepare('SELECT id, created_at, created_by, expires_at, revoked_at, redeemed_at, redeemed_by FROM gift_codes WHERE code_hmac = ?1').bind(hmac).first<GiftRow>();
-  if (!row) {
-    await recordAttempt(c.env, u.id, false);
-    throw new HttpError('invalid', 'Il codice non è giusto. Controlla la cartolina e riprova.', { reason: 'wrong', attemptsLeft: remaining() });
-  }
+  if (!row) return wrong();
   if (row.redeemed_by === u.id) return json({ ok: true, role: 'owner', already: true });
   if (row.redeemed_at) throw new HttpError('conflict', 'Questo regalo è già stato scartato.', { reason: 'used' });
   if (row.revoked_at) throw new HttpError('conflict', 'Questo codice non è più valido. Chiedi a chi ti ha fatto il regalo.', { reason: 'revoked' });
@@ -93,6 +101,8 @@ const redeem = async (c: Ctx) => {
        ON CONFLICT (user_id) DO UPDATE SET role = 'owner'`,
     ).bind(row.id, u.id, at, u.email),
     c.env.DB.prepare(`UPDATE members SET role = 'collaborator' WHERE role = 'owner' AND user_id <> ?2 AND ${mine}`).bind(row.id, u.id, at),
+    // Anche gli inviti da proprietario non ancora accettati: altrimenti chi li riceve diventerebbe un secondo proprietario.
+    c.env.DB.prepare(`UPDATE invites SET role = 'collaborator' WHERE role = 'owner' AND accepted_at IS NULL AND ${mine}`).bind(row.id, u.id, at),
     c.env.DB.prepare(`INSERT INTO audit_log (at, actor, action, detail) SELECT ?3, ?2, 'gift.redeemed', 'proprietà trasferita' WHERE ${mine}`).bind(row.id, u.id, at),
     c.env.DB.prepare(`INSERT INTO gift_attempts (user_id, at, ok) SELECT ?2, ?3, 1 WHERE ${mine}`).bind(row.id, u.id, at),
   ]);

@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { ORIGIN, bootstrapOwner, createHarness, joinAs, type Harness } from './harness';
 import { DEFAULT_ACCOUNTS } from '../../scripts/dev/fake-oidc';
-import { verifyIdToken } from '../lib/oidc';
+import { safeNext, verifyIdToken } from '../lib/oidc';
 
 let h: Harness;
 beforeAll(async () => {
@@ -108,10 +108,17 @@ describe('accesso con Google (provider di prova)', () => {
   });
 
   it('ritorno solo verso pagine interne (niente open redirect)', async () => {
-    for (const next of ['https://evil.test/', '//evil.test', '/\\evil.test', '/api/me', '/auth/callback']) {
+    // Tabulazioni e a capo: il browser li toglie, quindi "/<tab>/evil.test" verrebbe letto come "//evil.test".
+    const hostile = ['https://evil.test/', '//evil.test', '/\\evil.test', '/\t/evil.test', '/\n/evil.test', '/\r/evil.test', '/a/..\\evil.test', '/\u0000/evil.test', '/api/me', '/auth/callback'];
+    for (const next of hostile) {
       const b = h.browser();
       const res = await b.login('prova-estraneo', next);
-      expect(res.headers.get('location'), next).toBe('/');
+      expect(res.headers.get('location'), JSON.stringify(next)).toBe('/');
+      expect(safeNext(next), JSON.stringify(next)).toBe('/');
+    }
+    for (const next of ['/', '/diario', '/ricette?q=pesto#top', '/regalo']) {
+      expect(safeNext(next)).toBe(next);
+      expect(new URL(safeNext(next), ORIGIN).origin).toBe(ORIGIN);
     }
   });
 

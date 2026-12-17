@@ -49,10 +49,22 @@ const LOGIN_TTL_MS = 10 * 60 * 1000;
 
 /** Solo percorsi interni: niente open redirect (stessa regola del frontend, ripetuta qui perché decide il server). */
 export function safeNext(raw: string | null | undefined): string {
-  if (!raw) return '/';
-  if (!raw.startsWith('/') || raw.startsWith('//') || raw.startsWith('/\\') || /[\r\n\0]/.test(raw)) return '/';
+  if (!raw || !raw.startsWith('/') || raw.startsWith('//')) return '/';
+  // I browser tolgono tabulazioni e a capo dagli indirizzi e leggono «\» come «/»: "/<tab>/sito.example" diventerebbe
+  // "//sito.example", cioè un altro sito. Quindi: nessun carattere di controllo e nessuna barra rovesciata, ovunque.
+  for (let i = 0; i < raw.length; i++) {
+    const code = raw.charCodeAt(i);
+    if (code < 0x20 || code === 0x7f || code === 0x5c) return '/';
+  }
   if (raw.startsWith('/api/') || raw.startsWith('/auth/')) return '/';
-  return raw.slice(0, 300);
+  const path = raw.slice(0, 300);
+  // Controprova con le stesse regole del browser: l'indirizzo deve restare sullo stesso sito.
+  try {
+    if (new URL(path, 'https://pastata.invalid').origin !== 'https://pastata.invalid') return '/';
+  } catch {
+    return '/';
+  }
+  return path;
 }
 
 export async function sealLoginState(env: Env, s: LoginState): Promise<string> {

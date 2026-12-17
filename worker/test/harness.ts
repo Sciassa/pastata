@@ -179,12 +179,19 @@ export function fakeWebp(width = 1600, height = 1200, size = 2000, seed = 1): Ui
   return b;
 }
 
-/** JPEG minimo: SOI, eventuale segmento EXIF, SOF0 con le dimensioni, EOI. */
-export function fakeJpeg(width = 1600, height = 1200, withExif = false): Uint8Array {
+/** JPEG minimo ma con la struttura vera: SOI, SOF0 con le dimensioni, passata, EOI; segmento EXIF a scelta. */
+export function fakeJpeg(width = 1600, height = 1200, withExif: boolean | 'after-header' | 'after-scan' = false): Uint8Array {
+  const exif = [0xff, 0xe1, 0x00, 0x0a, 0x45, 0x78, 0x69, 0x66, 0x00, 0x00, 0x4d, 0x4d];
   const parts: number[] = [0xff, 0xd8, 0xff, 0xe0, 0x00, 0x10, 0x4a, 0x46, 0x49, 0x46, 0x00, 1, 1, 0, 0, 1, 0, 1, 0, 0];
-  if (withExif) parts.push(0xff, 0xe1, 0x00, 0x0a, 0x45, 0x78, 0x69, 0x66, 0x00, 0x00, 0x4d, 0x4d);
+  if (withExif === true) parts.push(...exif);
   parts.push(0xff, 0xc0, 0x00, 0x11, 0x08, height >> 8, height & 255, width >> 8, width & 255, 3, 1, 0x22, 0, 2, 0x11, 1, 3, 0x11, 1);
-  for (let i = 0; i < 40; i++) parts.push(0);
+  if (withExif === 'after-header') parts.push(...exif);
+  // Inizio della passata, poi dati compressi (con un FF00 e un marcatore di ripresa, che sono dati e non segmenti).
+  parts.push(0xff, 0xda, 0x00, 0x0c, 0x03, 0x01, 0x00, 0x02, 0x11, 0x03, 0x11, 0x00, 0x3f, 0x00);
+  for (let i = 0; i < 20; i++) parts.push(0);
+  parts.push(0xff, 0x00, 0xff, 0xd0);
+  for (let i = 0; i < 20; i++) parts.push(0);
+  if (withExif === 'after-scan') parts.push(...exif);
   parts.push(0xff, 0xd9);
   return new Uint8Array(parts);
 }

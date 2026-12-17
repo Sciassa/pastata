@@ -1,5 +1,6 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { bootstrapOwner, createHarness, fakeJpeg, fakeWebp, joinAs, type Browser, type Harness } from './harness';
+import sharp from 'sharp';
 import { inspectImage } from '../lib/image';
 import { levelFor } from '../lib/photos';
 
@@ -37,6 +38,19 @@ describe('controllo dei byte', () => {
     expect(() => inspectImage(png)).toThrow(/Formato non ammesso/);
     expect(() => inspectImage(new TextEncoder().encode('<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>'))).toThrow(/Formato/);
     expect(() => inspectImage(new Uint8Array(10))).toThrow();
+  });
+  it('JPEG veri, anche progressivi: accettati senza metadati, rifiutati con EXIF', async () => {
+    const base = sharp({ create: { width: 320, height: 240, channels: 3, background: { r: 200, g: 90, b: 40 } } });
+    for (const progressive of [false, true]) {
+      const clean = new Uint8Array(await base.clone().jpeg({ progressive }).toBuffer());
+      expect(inspectImage(clean)).toEqual({ mime: 'image/jpeg', width: 320, height: 240 });
+      const withExif = new Uint8Array(await base.clone().withExif({ IFD0: { Copyright: 'prova' } }).jpeg({ progressive }).toBuffer());
+      expect(() => inspectImage(withExif)).toThrow(/dati della fotocamera/);
+    }
+  });
+  it('EXIF nascosto dopo le dimensioni o dopo i dati dell’immagine: rifiutato lo stesso', () => {
+    expect(() => inspectImage(fakeJpeg(800, 600, 'after-header'))).toThrow(/dati della fotocamera/);
+    expect(() => inspectImage(fakeJpeg(800, 600, 'after-scan'))).toThrow(/dati della fotocamera/);
   });
   it('rifiuta le foto con metadati della fotocamera (EXIF)', () => {
     expect(() => inspectImage(fakeJpeg(800, 600, true))).toThrow(/dati della fotocamera/);
@@ -148,6 +162,27 @@ describe('se KV non conferma o non ha ancora propagato', () => {
     expect((await upload(owner, bytes, id)).status).toBe(201);
   });
 
+  it('pastata eliminata mentre la foto sale: nessun byte resta in KV senza riga, e la risposta non dice «salvata»', async () => {
+    const real = h.env.PHOTOS;
+    // Mentre i byte salgono qualcuno elimina la pastata: la prenotazione sparisce a cascata e la pulizia passa subito.
+    h.env.PHOTOS = {
+      ...real,
+      get: real.get.bind(real),
+      delete: real.delete.bind(real),
+      list: real.list.bind(real),
+      put: async (...args: Parameters<KVNamespace['put']>) => {
+        await h.env.DB.prepare('DELETE FROM diary_entries WHERE id = ?1').bind(entry).run();
+        await h.env.DB.prepare('DELETE FROM photo_tombstones').run();
+        return real.put(...args);
+      },
+    } as unknown as KVNamespace;
+    const res = await upload(owner, fakeWebp(1600, 1200, 4000));
+    h.env.PHOTOS = real;
+    expect(res.status).toBe(404);
+    expect((await h.env.DB.prepare('SELECT count(*) AS n FROM diary_photos').first<{ n: number }>())!.n).toBe(0);
+    expect((await real.list()).keys).toEqual([]);
+    expect((await h.env.DB.prepare('SELECT count(*) AS n FROM photo_tombstones').first<{ n: number }>())!.n).toBe(0);
+  });
   it('foto registrata ma non ancora leggibile da KV: 503 con Retry-After, mai un’immagine rotta', async () => {
     const up = await upload(owner, fakeWebp());
     const real = h.env.PHOTOS;

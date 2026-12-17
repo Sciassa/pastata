@@ -68,14 +68,40 @@ export function redirect(location: string, headers: Headers = new Headers()): Re
 
 const MAX_JSON_BYTES = 100_000;
 
+/**
+ * Legge il corpo fermandosi al tetto. Content-Length è solo un primo filtro: una richiesta "a pezzi" non lo dichiara,
+ * quindi i byte si contano mentre arrivano e oltre il limite la lettura si interrompe.
+ */
+export async function readBytes(req: Request, max: number, tooBig: string): Promise<Uint8Array> {
+  if (Number(req.headers.get('content-length') ?? '0') > max) throw new HttpError('quota', tooBig);
+  if (!req.body) return new Uint8Array(0);
+  const reader = req.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    total += value.byteLength;
+    if (total > max) {
+      await reader.cancel().catch(() => undefined);
+      throw new HttpError('quota', tooBig);
+    }
+    chunks.push(value);
+  }
+  const out = new Uint8Array(total);
+  let at = 0;
+  for (const chunk of chunks) {
+    out.set(chunk, at);
+    at += chunk.byteLength;
+  }
+  return out;
+}
+
 /** Corpo JSON con limite di dimensione: niente payload enormi, niente JSON malformato che arriva alle query. */
 export async function readJson(req: Request): Promise<unknown> {
   const type = req.headers.get('content-type') ?? '';
   if (!type.toLowerCase().startsWith('application/json')) throw new HttpError('invalid', 'Serve un corpo JSON.');
-  const len = Number(req.headers.get('content-length') ?? '0');
-  if (len > MAX_JSON_BYTES) throw new HttpError('quota', 'Richiesta troppo grande.');
-  const text = await req.text();
-  if (text.length > MAX_JSON_BYTES) throw new HttpError('quota', 'Richiesta troppo grande.');
+  const text = new TextDecoder().decode(await readBytes(req, MAX_JSON_BYTES, 'Richiesta troppo grande.'));
   try {
     return JSON.parse(text) as unknown;
   } catch {

@@ -1,6 +1,6 @@
 import { isEditor, requireMember } from '../lib/authz';
 import { sha256Hex } from '../lib/crypto';
-import { API_HEADERS, HttpError, UUID_RE, json, nowIso, readJson } from '../lib/http';
+import { API_HEADERS, HttpError, UUID_RE, json, nowIso, readBytes, readJson } from '../lib/http';
 import { MAX_PHOTO_BYTES, inspectImage } from '../lib/image';
 import { MAX_PHOTOS_PER_ENTRY, dropStalePending, levelFor, limitBytes, purgeTombstones } from '../lib/photos';
 import type { Ctx, Route } from '../lib/router';
@@ -172,10 +172,13 @@ const setRatings = async (c: Ctx) => {
   const editor = isEditor(u);
   const stmts: D1PreparedStatement[] = [];
   const now = nowIso();
+  // Il permesso è ricontrollato dentro ogni istruzione: se nel frattempo un altro membro ha messo lo stesso voto,
+  // chi non è collaboratore non lo sovrascrive e non lo cancella.
   for (const [participant, old] of existing) {
     if (wanted.get(participant) === old.score) continue;
     if (!editor && old.created_by !== u.id) throw new HttpError('forbidden', 'Puoi cambiare solo i voti che hai inserito tu.');
-    if (!wanted.has(participant)) stmts.push(c.env.DB.prepare('DELETE FROM diary_ratings WHERE entry_id = ?1 AND participant = ?2').bind(id, participant));
+    if (!wanted.has(participant))
+      stmts.push(c.env.DB.prepare('DELETE FROM diary_ratings WHERE entry_id = ?1 AND participant = ?2 AND (?3 = 1 OR created_by = ?4)').bind(id, participant, editor ? 1 : 0, u.id));
   }
   for (const [participant, score] of wanted) {
     const old = existing.get(participant);
@@ -183,8 +186,9 @@ const setRatings = async (c: Ctx) => {
     stmts.push(
       c.env.DB.prepare(
         `INSERT INTO diary_ratings (entry_id, participant, score, created_by, updated_at) VALUES (?1, ?2, ?3, ?4, ?5)
-         ON CONFLICT (entry_id, participant) DO UPDATE SET score = excluded.score, updated_at = excluded.updated_at`,
-      ).bind(id, participant, score, u.id, now),
+         ON CONFLICT (entry_id, participant) DO UPDATE SET score = excluded.score, updated_at = excluded.updated_at
+           WHERE ?6 = 1 OR diary_ratings.created_by = ?4`,
+      ).bind(id, participant, score, u.id, now, editor ? 1 : 0),
     );
   }
   if (stmts.length) await c.env.DB.batch(stmts);
@@ -205,8 +209,7 @@ const upload = async (c: Ctx) => {
   const entry = entryId(c);
   const id = c.url.searchParams.get('id') ?? crypto.randomUUID();
   if (!UUID_RE.test(id)) throw new HttpError('invalid', 'Identificativo della foto non valido.');
-  if (Number(c.req.headers.get('content-length') ?? '0') > MAX_PHOTO_BYTES) throw new HttpError('quota', 'Foto troppo grande: il limite è 500 KB dopo la compressione.');
-  const bytes = new Uint8Array(await c.req.arrayBuffer());
+  const bytes = await readBytes(c.req, MAX_PHOTO_BYTES, 'Foto troppo grande: il limite è 500 KB dopo la compressione.');
   const info = inspectImage(bytes);
   const sha = await sha256Hex(bytes);
   const limit = limitBytes(c.env);
@@ -237,8 +240,8 @@ const upload = async (c: Ctx) => {
         .bind(entry)
         .first<{ e: number; n: number; used: number }>();
       if (!s?.e) throw new HttpError('not_found', 'Voce non trovata.');
-      if (s.n >= MAX_PHOTOS_PER_ENTRY) throw new HttpError('quota', `Una pastata può avere al massimo ${MAX_PHOTOS_PER_ENTRY} foto.`);
       c.waitUntil(dropStalePending(c.env));
+      if (s.n >= MAX_PHOTOS_PER_ENTRY) throw new HttpError('quota', `Una pastata può avere al massimo ${MAX_PHOTOS_PER_ENTRY} foto.`);
       throw new HttpError('quota', 'Lo spazio per le foto è quasi finito: nuovi caricamenti sono sospesi. Fai un backup e libera spazio dal pannello.', { storage: 'blocked' });
     }
     row = { id, entry_id: entry, storage_key: key, mime: info.mime, width: info.width, height: info.height, bytes: bytes.length, sha256: sha, caption: null, status: 'pending', created_by: u.id, created_at: now };
@@ -251,7 +254,13 @@ const upload = async (c: Ctx) => {
       c.waitUntil(purgeTombstones(c.env));
       throw new HttpError('unavailable', 'Il caricamento non è riuscito. Riprova tra poco.');
     }
-    await c.env.DB.prepare(`UPDATE diary_photos SET status = 'ready' WHERE id = ?1`).bind(id).run();
+    const done = await c.env.DB.prepare(`UPDATE diary_photos SET status = 'ready' WHERE id = ?1`).bind(id).run();
+    if (!done.meta.changes) {
+      // La voce (o la prenotazione) è stata eliminata mentre i byte salivano: non devono restare in KV senza riga.
+      await c.env.DB.prepare('INSERT OR IGNORE INTO photo_tombstones (storage_key, deleted_at) VALUES (?1, ?2)').bind(row.storage_key, nowIso()).run();
+      c.waitUntil(purgeTombstones(c.env));
+      throw new HttpError('not_found', 'Voce non trovata.');
+    }
   }
   const used = await c.env.DB.prepare('SELECT coalesce(sum(bytes), 0) AS used FROM diary_photos').first<{ used: number }>();
   return json({ photo: photoOut(row), storage: levelFor(used?.used ?? 0, limit) }, { status: prev ? 200 : 201 });
