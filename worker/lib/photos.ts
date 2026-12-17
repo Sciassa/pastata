@@ -79,6 +79,7 @@ export async function purgeTombstones(env: Env, max = 20): Promise<number> {
 /** Prenotazioni mai completate (caricamento interrotto): dopo un'ora la riga si toglie e lo spazio torna libero. */
 export async function dropStalePending(env: Env): Promise<number> {
   const before = new Date(Date.now() - 3_600_000).toISOString();
-  const res = await env.DB.prepare(`DELETE FROM diary_photos WHERE status = 'pending' AND created_at < ?1`).bind(before).run();
-  return res.meta.changes ?? 0;
+  // RETURNING e non meta.changes: quel contatore include anche le righe scritte dal trigger delle chiavi da cancellare.
+  const res = await env.DB.prepare(`DELETE FROM diary_photos WHERE status = 'pending' AND created_at < ?1 RETURNING id`).bind(before).all();
+  return res.results.length;
 }

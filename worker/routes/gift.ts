@@ -96,7 +96,12 @@ const redeem = async (c: Ctx) => {
     c.env.DB.prepare(`INSERT INTO audit_log (at, actor, action, detail) SELECT ?3, ?2, 'gift.redeemed', 'proprietà trasferita' WHERE ${mine}`).bind(row.id, u.id, at),
     c.env.DB.prepare(`INSERT INTO gift_attempts (user_id, at, ok) SELECT ?2, ?3, 1 WHERE ${mine}`).bind(row.id, u.id, at),
   ]);
-  if (!res[0]?.meta.changes) throw new HttpError('conflict', 'Questo regalo è già stato scartato.', { reason: 'used' });
+  if (!res[0]?.meta.changes) {
+    // Un'altra richiesta è arrivata prima: se era della stessa persona (doppio tocco) il regalo è comunque suo.
+    const after = await c.env.DB.prepare('SELECT redeemed_by FROM gift_codes WHERE id = ?1').bind(row.id).first<{ redeemed_by: string | null }>();
+    if (after?.redeemed_by === u.id) return json({ ok: true, role: 'owner', already: true });
+    throw new HttpError('conflict', 'Questo regalo è già stato scartato.', { reason: 'used' });
+  }
   return json({ ok: true, role: 'owner', already: false });
 };
 
