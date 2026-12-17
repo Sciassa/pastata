@@ -3,24 +3,66 @@
  * Generati da HTML con gli stessi caratteri e lo stesso wordmark del sito, in PDF (vettoriale) e PNG di anteprima.
  *
  * Uso:
- *   npm run print:postcard                          # senza dominio: spazio QR vuoto e dichiarato, nessun QR finto
- *   npm run print:postcard -- --url https://dominio.it/regalo   # QR reale verso l'indirizzo definitivo
+ *   npm run print:postcard                                        # bozza: spazio QR vuoto e dichiarato, nessun QR finto
+ *   npm run print:postcard -- --url https://www.dominio.it/regalo # QR vero verso la pagina del regalo
+ *   npm run print:postcard -- --url https://… --with-code         # chiede il codice e lo stampa nelle caselle
+ *   npm run print:postcard -- --url https://… --message "Testo breve"
+ *
+ * Regole del regalo:
+ * - il QR è statico e contiene SOLO l'indirizzo pubblico della pagina regalo: mai il codice, mai parametri;
+ * - dopo la generazione il QR viene riletto dall'immagine stampabile e confrontato con l'indirizzo: se non torna, errore;
+ * - il codice segreto, di norma, si scrive a mano nelle quattro caselle. Con --with-code viene chiesto qui
+ *   (non passa dalla riga di comando, così non resta nella cronologia) e i file finiscono in private/stampa/,
+ *   cartella ignorata da git: nel repository pubblico non entra mai.
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
+import { createInterface } from 'node:readline';
 import { fileURLToPath } from 'node:url';
+import jsQR from 'jsqr';
 import QRCode from 'qrcode';
+import sharp from 'sharp';
 import { chromium } from 'playwright';
 import { wordmarkSvg, mascotSvg, RED, WARM, INK } from './brand.mts';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const outDir = join(root, 'print');
-mkdirSync(outDir, { recursive: true });
+const argv = process.argv.slice(2);
+const value = (name: string) => {
+  const i = argv.indexOf(name);
+  return i >= 0 ? argv[i + 1] : undefined;
+};
+const stop = (msg: string): never => {
+  console.error(`\n✖ ${msg}`);
+  process.exit(1);
+};
 
-const urlArg = process.argv.indexOf('--url');
-const target = urlArg > 0 ? process.argv[urlArg + 1] : undefined;
-if (target && !/^https:\/\/[a-z0-9.-]+\.[a-z]{2,}(\/[\w\-./?=&]*)?$/i.test(target))
-  throw new Error('URL non valido: usa https://dominio/percorso');
+const target = value('--url');
+if (argv.includes('--url') && !target) stop('Dopo --url serve l’indirizzo, per esempio https://www.dominio.it/regalo');
+// Solo la pagina pubblica del regalo: niente parametri né frammenti, così nel QR non può finire un codice.
+if (target && !/^https:\/\/[a-z0-9-]+(\.[a-z0-9-]+)+\/regalo$/.test(target))
+  stop('Il QR può puntare solo alla pagina del regalo: https://dominio/regalo (minuscolo, senza parametri).');
+
+const withCode = argv.includes('--with-code');
+if (withCode && !target) stop('--with-code ha senso solo insieme a --url (la cartolina definitiva).');
+const CODE_RE = /^[2-9A-HJ-NP-Z]{5}(-[2-9A-HJ-NP-Z]{5}){3}$/;
+let code: string[] | null = null;
+if (withCode) {
+  const rl = createInterface({ input: process.stdin, output: process.stdout });
+  const typed = await new Promise<string>((r) => rl.question('Codice regalo da stampare (quello mostrato dal pannello): ', r));
+  rl.close();
+  const clean = typed.trim().toUpperCase().replace(/\s+/g, '');
+  if (/^TEST-/.test(clean)) stop('Questo è un codice di PROVA (inizia con TEST-): non vale sul sito vero e non va stampato.');
+  if (!CODE_RE.test(clean)) stop('Il codice non ha la forma attesa (quattro gruppi di cinque caratteri). Non ho generato nulla.');
+  code = clean.split('-');
+}
+
+const esc = (t: string) => t.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+const message = value('--message')?.trim();
+if (message !== undefined && (message.length < 3 || message.length > 110)) stop('Il messaggio deve stare tra 3 e 110 caratteri.');
+
+// Con il codice stampato i file sono privati; senza, restano nella cartella print/ del repository.
+const outDir = join(root, ...(code ? ['private', 'stampa'] : ['print']));
+mkdirSync(outDir, { recursive: true });
 
 const font = (f: string) => readFileSync(join(root, 'src/assets/fonts', f)).toString('base64');
 const CSS = `
@@ -51,14 +93,19 @@ const scimmia = mascotSvg('scimmia');
 async function qrBlock(size: string): Promise<string> {
   if (!target)
     return `<div style="width:${size};height:${size};border:0.35mm dashed ${RED};border-radius:3mm;display:grid;place-items:center;text-align:center;background:#fff"><span class="kicker" style="font-size:1.9mm;color:#6B665F;display:block;padding:2mm;letter-spacing:.1em">Spazio QR<br>si genera con<br>il dominio definitivo</span></div>`;
-  const svg = await QRCode.toString(target, {
-    type: 'svg',
-    errorCorrectionLevel: 'M',
-    margin: 0,
-    color: { dark: INK, light: '#0000' },
-  });
-  return `<div style="width:${size};height:${size};background:#fff;border-radius:3mm;padding:2.5mm">${svg.replace('<svg', '<svg width="100%" height="100%"')}</div>`;
+  // Livello Q (recupera fino al 25% di danni: pieghe, macchie) e bordo bianco di oltre 4 moduli, nero pieno su bianco.
+  const svg = await QRCode.toString(target, { type: 'svg', errorCorrectionLevel: 'Q', margin: 0, color: { dark: '#000000', light: '#FFFFFF' } });
+  return `<div data-qr style="width:${size};height:${size};background:#fff;border-radius:2mm;padding:4mm">${svg.replace('<svg', '<svg width="100%" height="100%" shape-rendering="crispEdges"')}</div>`;
 }
+
+/** Quattro caselle per il codice: vuote (si scrive a mano) oppure riempite con --with-code. */
+const codeBlock = () => `<div style="display:grid;gap:1.6mm">
+    <div class="kicker" style="font-size:2mm;color:#46423E">Codice regalo</div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1.6mm">
+      ${[0, 1, 2, 3].map((i) => `<div style="height:8.5mm;background:#fff;border:0.35mm solid ${INK};border-radius:1.5mm;display:grid;place-items:center;font-weight:750;font-size:4.3mm;letter-spacing:.14em;padding-left:.14em;font-variant-numeric:tabular-nums">${code ? code[i] : ''}</div>`).join('')}
+    </div>
+    <div style="font-size:2.1mm;color:#46423E;font-weight:600">Inquadra il QR, entra con Google e scrivi il codice: il ricettario diventa tuo.</div>
+  </div>`;
 
 const host = target ? new URL(target).host : null;
 
@@ -79,19 +126,20 @@ const pages: Array<{ name: string; w: number; h: number; html: () => Promise<str
     name: 'cartolina-retro',
     w: 148,
     h: 105,
-    html: async () => `<div class="page" style="width:148mm;height:105mm;padding:9mm 10mm;display:grid;grid-template-columns:1fr 36mm;gap:8mm">
-      <div style="display:grid;grid-template-rows:auto 1fr auto">
+    html: async () => `<div class="page" style="width:148mm;height:105mm;padding:8mm 9mm;display:grid;grid-template-columns:1fr 38mm;gap:7mm">
+      <div style="display:grid;grid-template-rows:auto 1fr auto auto;gap:3mm">
         <div style="width:42mm">${wmRed}</div>
-        <div class="it" style="align-self:center;font-size:6mm;line-height:1.2">
-          Seppia,<br>una pastata alla volta.<br><span style="color:${RED}">Il resto lo aggiungiamo noi.</span>
+        <div class="it" style="align-self:center;font-size:${message ? '5' : '6'}mm;line-height:1.2">
+          ${message ? esc(message) : `Seppia,<br>una pastata alla volta.<br><span style="color:${RED}">Il resto lo aggiungiamo noi.</span>`}
         </div>
-        <div style="font-size:2.3mm;color:#46423E;border-top:0.5mm solid ${RED};padding-top:2.5mm;display:flex;justify-content:space-between;font-weight:650">
-          <span>Edizione 001 — 22.12.2026</span><span>${host ?? 'indirizzo in arrivo'}</span>
+        ${codeBlock()}
+        <div style="font-size:2.3mm;color:#46423E;border-top:0.5mm solid ${RED};padding-top:2.2mm;display:flex;justify-content:space-between;font-weight:650">
+          <span>Edizione 001 — 22.12.2026</span><span>${host ? `${host}/regalo` : 'indirizzo in arrivo'}</span>
         </div>
       </div>
-      <div style="display:grid;align-content:end;justify-items:center;gap:3mm">
-        <div style="width:24mm">${seppia}</div>
-        ${await qrBlock('34mm')}
+      <div style="display:grid;align-content:end;justify-items:center;gap:2.5mm">
+        <div style="width:22mm">${seppia}</div>
+        ${await qrBlock('38mm')}
         <div class="kicker" style="font-size:1.9mm;color:#46423E">Inquadra per aprire</div>
       </div></div>`,
   },
@@ -150,7 +198,24 @@ for (const p of pages) {
     scale: 'device',
   });
 }
+
+// Controllo prima della stampa: il QR si rilegge dall'immagine a 300 dpi del retro e deve dare l'indirizzo esatto.
+if (target) {
+  const back = pages.find((p) => p.name === 'cartolina-retro')!;
+  await page.setViewportSize({ width: Math.round(back.w * 3.78), height: Math.round(back.h * 3.78) });
+  await page.setContent(readFileSync(join(outDir, 'cartolina-retro.html'), 'utf8'), { waitUntil: 'load' });
+  await page.evaluate(() => document.fonts.ready);
+  const shot = await page.locator('[data-qr]').screenshot({ scale: 'device' });
+  for (const side of [900, 300]) {
+    const { data, info } = await sharp(shot).resize({ width: side }).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+    const read = jsQR(new Uint8ClampedArray(data.buffer, data.byteOffset, data.length), info.width, info.height)?.data;
+    if (read !== target) {
+      await browser.close();
+      stop(`Il QR generato non si rilegge correttamente a ${side} px (letto: ${read ?? 'niente'}). NON stampare: rilancia il comando.`);
+    }
+  }
+  console.log(`✔ QR riletto dall'immagine (grande e piccolo): porta a ${target}`);
+}
 await browser.close();
-console.log(
-  `Materiali in print/ ${target ? `con QR verso ${target}` : 'con spazio QR vuoto (nessun dominio indicato)'}.`,
-);
+console.log(`Materiali in ${code ? 'private/stampa/ (privati: contengono il codice, non finiscono su GitHub)' : 'print/'} ${target ? `con QR verso ${target}` : 'con spazio QR vuoto (nessun indirizzo indicato)'}.`);
+if (target && !code) console.log('Le quattro caselle del codice sono vuote: scrivilo a mano, oppure rilancia con --with-code.');
