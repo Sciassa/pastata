@@ -1,5 +1,5 @@
-import { resolve } from 'node:path';
 // @vitest-environment node
+import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
   assertSafeOutDir,
