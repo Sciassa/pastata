@@ -56,7 +56,8 @@ test('demo: banner, catalogo senza Supabase, deep link e routing sotto /pastata/
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Mezze maniche');
   await page.getByRole('link', { name: 'Ricette' }).first().click();
   await expect(page).toHaveURL(/\/pastata\/#\/ricette$/);
-  await expect(page.locator('.results-count')).toContainText(`${CATALOG_SIZE} ricette`);
+  // Il ricettario originale più la ricetta di esempio della sezione «Le ricette di Seppia».
+  await expect(page.locator('.results-count')).toContainText(`${CATALOG_SIZE + 1} ricette`);
   await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', /noindex/);
   await expect(page.locator('meta[http-equiv=Content-Security-Policy]')).toHaveAttribute('content', /connect-src 'self'/);
   expect(outside).toEqual([]);
@@ -218,10 +219,77 @@ test('demo: offline dopo la prima visita', async ({ page, context, browserName }
 
 test('demo: nessun overflow orizzontale nelle pagine principali', async ({ page }) => {
   await start(page);
-  for (const p of ['/', '/ricette', `/ricette/${SLUG}`, '/estrai', '/diario', '/demo', '/la-nostra-storia', '/profilo']) {
+  for (const p of ['/', '/ricette', `/ricette/${SLUG}`, '/estrai', '/diario', '/demo', '/la-nostra-storia', '/profilo', '/le-ricette-di-seppia', '/ricette/spaghetti-aglio-olio-e-peperoncino-esempio']) {
     await go(page, p);
     await page.waitForLoadState('networkidle');
     const ov = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     expect(ov, p).toBeLessThanOrEqual(0);
   }
+});
+
+test('demo: le ricette di Seppia. Esempio per tutti; Seppia scrive, riordina senza AI e pubblica; resta dopo il refresh', async ({ page }) => {
+  const outside = await start(page, '/le-ricette-di-seppia');
+  // senza persona: si legge, non si scrive
+  await expect(page.getByRole('heading', { level: 1, name: 'Le ricette di Seppia' })).toBeVisible();
+  await expect(page.locator('.card')).toHaveCount(1);
+  await expect(page.locator('.card .seppia-badge')).toBeVisible();
+  await expect(page.getByRole('link', { name: /Scrivi una ricetta/ })).toHaveCount(0);
+
+  // Pietro (collaboratore) non può scrivere nella sezione
+  await enterAs(page, 'Pietro');
+  await go(page, '/le-ricette-di-seppia/nuova');
+  await expect(page.getByRole('heading', { name: 'Questa parte è solo di Seppia' })).toBeVisible();
+
+  // Seppia sì
+  await enterAs(page, 'Seppia');
+  await go(page, '/le-ricette-di-seppia');
+  await page.getByRole('link', { name: /Scrivi una ricetta/ }).click();
+  await page.getByLabel('Come si chiama').fill('Pennette della demo');
+  await page.getByLabel('In due righe').fill('Una prova fatta nella demo, salvata solo in questo browser.');
+  await page.getByLabel('Formato di pasta').selectOption('penne');
+  await page.getByRole('button', { name: 'Avanti' }).click();
+  for (const [i, name, qty, unit, group] of [
+    [0, 'pennette', '180', 'g', 'pasta'],
+    [1, 'passata di pomodoro', '250', 'g', 'condimento'],
+    [2, 'basilico', null, 'qb', 'guarnizione'],
+  ] as const) {
+    await page.getByRole('button', { name: 'Ingrediente', exact: true }).click();
+    const row = page.locator('.edit-row').nth(i);
+    await row.getByLabel('Ingrediente', { exact: true }).fill(name);
+    await row.getByLabel('Unità').selectOption(unit);
+    if (qty) await row.getByLabel('Quantità').fill(qty);
+    await row.getByLabel('Gruppo').selectOption(group);
+  }
+  await page.getByRole('button', { name: 'Avanti' }).click();
+  await page.getByRole('textbox', { name: 'Racconta come la prepari' }).fill('scaldo la passata in padella per 10 minuti. intanto cuocio le pennette, le scolo e le metto nel sugo. alla fine il basilico');
+  await page.getByRole('button', { name: /Riscrivi in stile PASTATA/ }).click();
+  const proposal = page.getByLabel('Proposta di riscrittura');
+  // nella demo non c'è nessun modello: lo dice, e non lo fa passare per una riscrittura
+  await expect(proposal.getByRole('heading', { name: 'Riordino automatico' })).toBeVisible();
+  await expect(proposal).toContainText('Nella versione demo l’aiutante non c’è');
+  await expect(proposal.getByRole('heading', { name: 'La proposta' })).toHaveCount(0);
+  await proposal.getByRole('button', { name: 'Usa questa versione' }).click();
+  await expect(page.getByLabel('Passaggio 1', { exact: true })).toHaveValue(/passata/);
+  await page.getByRole('button', { name: 'Avanti' }).click();
+  await page.getByLabel('Preparazione (min)').fill('2');
+  await page.getByLabel('Cottura (min)').fill('12');
+  await page.getByRole('group', { name: 'Quanto costa' }).getByRole('radio', { name: /^1/ }).click();
+  await page.getByRole('group', { name: 'Quanto è difficile' }).getByRole('radio', { name: /^1/ }).click();
+  await page.getByRole('button', { name: 'Avanti' }).click();
+  await page.getByRole('button', { name: 'Usa la proposta' }).click();
+  await page.getByRole('button', { name: 'Avanti' }).click();
+  await expect(page.locator('.save-badge')).toHaveText(/Salvata/, { timeout: 10_000 });
+  await page.getByRole('button', { name: 'Pubblica la ricetta' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Pennette della demo/);
+  await expect(page.locator('.seppia-origin')).toContainText('Ricetta originale di Seppia');
+
+  // resta dopo il refresh, e la vede anche chi non ha scelto una persona
+  await page.reload();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Pennette della demo/);
+  await go(page, '/demo');
+  await page.getByRole('button', { name: 'Esci dalla persona di prova' }).click();
+  await go(page, '/le-ricette-di-seppia');
+  await expect(page.locator('.card')).toHaveCount(2);
+  await expect(page.getByRole('link', { name: /Scrivi una ricetta/ })).toHaveCount(0);
+  expect(outside).toEqual([]); // nessuna richiesta fuori dal sito: la demo non parla con nessun servizio
 });

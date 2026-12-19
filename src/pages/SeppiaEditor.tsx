@@ -8,6 +8,8 @@ import { ALLERGENS, CATEGORIES, CATEGORY_LABELS, CUISINES, PASTA_SHAPES } from '
 import { ALLERGEN_LABEL, CUISINE_LABEL, PASTA_LABEL, TECHNIQUE_LABEL } from '@/domain/labels';
 import { RATING_LABELS } from '@/domain/ratings';
 import { HERO_LABEL, SAUCE_LABEL, suggestVisual } from '@/domain/illustration';
+import { formatQuantity } from '@/domain/scaling';
+import { FALLBACK_NOTICE } from '@/domain/rewrite/fallback';
 import { MAX_ORIGINAL_TEXT, buildPersonal, emptyDraft, type DraftIngredient, type DraftStepInput, type PersonalDraft } from '@/domain/personal';
 import { BackendError, type Backend, type RewritePaused, type RewriteReply, type SeppiaWork } from '@/lib/backend/types';
 import { SignInButton } from '@/components/Gate';
@@ -766,9 +768,7 @@ function Preview({ recipe: r }: { recipe: NonNullable<ReturnType<typeof buildPer
       <ul className="bullets t-small">
         {r.ingredients.map((i, k) => (
           <li key={k}>
-            {i.qty !== null ? `${String(i.qty).replace('.', ',')} ${i.unit} ` : ''}
-            {i.name}
-            {i.unit === 'qb' ? ' q.b.' : ''}
+            {formatQuantity(i.qty, i.unit, i.qtyMax)} {i.name}
             {i.optional ? ' (facoltativo)' : ''}
           </li>
         ))}
@@ -867,6 +867,8 @@ function RewritePanel({
   const blocking = res?.discrepancies.filter((d) => d.severity === 'block') ?? [];
   const byStep = (n: number) => res?.discrepancies.filter((d) => d.step === n) ?? [];
   const general = res?.discrepancies.filter((d) => d.step === undefined) ?? [];
+  // Avvisi del modello che non sono già mostrati accanto a un passaggio; nella demo la nota sul riordino è già nel riquadro.
+  const notes = res?.warnings.filter((w) => !res.discrepancies.some((d) => d.message === w) && !(proposal?.paused === 'demo' && w === FALLBACK_NOTICE)) ?? [];
 
   return (
     <section className="rewrite" aria-labelledby="h-rewrite">
@@ -999,13 +1001,11 @@ function RewritePanel({
               <p className="t-small t-faint">Non l’ho aggiunto io: se serve, scrivilo tu nel racconto o nei passaggi.</p>
             </div>
           )}
-          {res.warnings.filter((w) => !res.discrepancies.some((d) => d.message === w)).length > 0 && (
+          {notes.length > 0 && (
             <ul className="bullets t-small t-muted">
-              {res.warnings
-                .filter((w) => !res.discrepancies.some((d) => d.message === w))
-                .map((w) => (
-                  <li key={w}>{w}</li>
-                ))}
+              {notes.map((w) => (
+                <li key={w}>{w}</li>
+              ))}
             </ul>
           )}
           <div className="row-actions rewrite__actions">
@@ -1015,9 +1015,11 @@ function RewritePanel({
             <button type="button" className="btn btn--ghost" onClick={() => void ask(true)}>
               Riprova
             </button>
-            <button type="button" className="btn btn--ghost" disabled={res.steps.length === 0} onClick={() => (written ? setConfirm(true) : apply())} hidden={res.ok}>
-              Modifica a mano
-            </button>
+            {!res.ok && (
+              <button type="button" className="btn btn--ghost" disabled={res.steps.length === 0} onClick={use}>
+                Modifica a mano
+              </button>
+            )}
             <button type="button" className="btn btn--ghost" onClick={() => setProposal(null)}>
               Torna all’originale
             </button>

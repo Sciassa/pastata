@@ -136,6 +136,29 @@ test('Pietro: crea il codice regalo, che si vede una volta sola', async () => {
   await page.close();
 });
 
+const WRITE = { 'x-pastata': '1', origin: 'http://localhost:8788' };
+const EXAMPLE = 'spaghetti-aglio-olio-e-peperoncino-esempio';
+
+test('prima del regalo: nella sezione di Seppia c’è solo l’esempio e nessuno può scriverci, nemmeno il proprietario', async ({ browser }) => {
+  const page = await pietro.newPage();
+  const me = await page.request.get('/api/me').then((r) => r.json());
+  expect(me).toMatchObject({ role: 'owner', seppia: false });
+  expect((await page.request.get('/api/seppia/recipes')).status()).toBe(403);
+  expect((await page.request.post('/api/seppia/recipes', { data: { draft: {}, originalText: '' }, headers: WRITE })).status()).toBe(403);
+  // nemmeno passando dalle API generiche del catalogo
+  expect((await page.request.put(`/api/catalog/recipes/${EXAMPLE}`, { data: { status: 'deleted', origin: 'custom', data: null }, headers: WRITE })).status()).toBe(403);
+  await page.goto('/le-ricette-di-seppia');
+  await expect(page.locator('.card')).toHaveCount(1);
+  await expect(page.getByRole('link', { name: /Scrivi una ricetta/ })).toHaveCount(0);
+  await page.close();
+  // chi non ha fatto l'accesso la legge
+  const guest = await ctx(browser);
+  const g = await guest.newPage();
+  await g.goto(`/ricette/${EXAMPLE}`);
+  await expect(g.locator('.seppia-origin')).toContainText('Una ricetta di esempio');
+  await guest.close();
+});
+
 test('Seppia: apre il regalo, entra, sbaglia il codice, poi scarta e diventa proprietario', async () => {
   const page = await seppia.newPage();
   await page.goto('/regalo');
@@ -179,6 +202,79 @@ test('Pietro: ora è collaboratore, vede il diario ma non il pannello', async ()
   await expect(page.getByText('Il pannello è della proprietaria')).toBeVisible();
   await expect(page.getByRole('tab', { name: 'Regalo' })).toHaveCount(0);
   await page.close();
+});
+
+test('Seppia: scrive una ricetta nella sua sezione e la pubblica; tutti la leggono, solo Seppia la modifica', async ({ browser }) => {
+  const page = await seppia.newPage();
+  expect((await page.request.get('/api/me').then((r) => r.json())).seppia).toBe(true);
+  await page.goto('/le-ricette-di-seppia');
+  await page.getByRole('link', { name: /Scrivi una ricetta/ }).click();
+  await page.getByLabel('Come si chiama').fill('Fusilli del collaudo');
+  await page.getByLabel('In due righe').fill('Una prova sullo stack vero: pomodoro e basilico.');
+  await page.getByLabel('Formato di pasta').selectOption('fusilli');
+  await page.getByRole('button', { name: 'Avanti' }).click();
+  for (const [i, name, qty, unit, group] of [
+    [0, 'fusilli', '180', 'g', 'pasta'],
+    [1, 'passata di pomodoro', '250', 'g', 'condimento'],
+    [2, 'basilico', null, 'qb', 'guarnizione'],
+  ] as const) {
+    await page.getByRole('button', { name: 'Ingrediente', exact: true }).click();
+    const row = page.locator('.edit-row').nth(i);
+    await row.getByLabel('Ingrediente', { exact: true }).fill(name);
+    await row.getByLabel('Unità').selectOption(unit);
+    if (qty) await row.getByLabel('Quantità').fill(qty);
+    await row.getByLabel('Gruppo').selectOption(group);
+  }
+  await page.getByRole('button', { name: 'Avanti' }).click();
+  await page.getByRole('textbox', { name: 'Racconta come la prepari' }).fill('scaldo la passata in padella per 10 minuti. intanto cuocio i fusilli, li scolo e li metto nel sugo. alla fine il basilico');
+  await page.getByRole('button', { name: /Riscrivi in stile PASTATA/ }).click();
+  // In locale Workers AI non è collegato: il sito lo dice e propone il riordino, senza fingere una riscrittura.
+  const proposal = page.getByLabel('Proposta di riscrittura');
+  await expect(proposal.getByRole('heading', { name: 'Riordino automatico' })).toBeVisible();
+  await expect(proposal).toContainText('Oggi il nostro aiutante è in pausa');
+  await proposal.getByRole('button', { name: 'Usa questa versione' }).click();
+  await page.getByRole('button', { name: 'Avanti' }).click();
+  await page.getByLabel('Preparazione (min)').fill('2');
+  await page.getByLabel('Cottura (min)').fill('12');
+  await page.getByRole('group', { name: 'Quanto costa' }).getByRole('radio', { name: /^1/ }).click();
+  await page.getByRole('group', { name: 'Quanto è difficile' }).getByRole('radio', { name: /^1/ }).click();
+  await page.getByRole('button', { name: 'Avanti' }).click();
+  await page.getByRole('button', { name: 'Usa la proposta' }).click();
+  await page.getByRole('button', { name: 'Avanti' }).click();
+  await expect(page.locator('.save-badge')).toHaveText(/Salvata/, { timeout: 10_000 });
+  await page.getByRole('button', { name: 'Pubblica la ricetta' }).click();
+  await expect(page).toHaveURL(/\/ricette\/fusilli-del-collaudo-/);
+  await expect(page.locator('.seppia-origin')).toContainText('Ricetta originale di Seppia');
+  const slug = new URL(page.url()).pathname.split('/').pop()!;
+  const list = await page.request.get('/api/seppia/recipes').then((r) => r.json());
+  const mine = (list as Array<{ id: string; title: string; rev: number }>).find((x) => x.title === 'Fusilli del collaudo')!;
+  await page.close();
+
+  // senza accesso: si vede subito, senza nessuna pubblicazione del sito; il racconto e le bozze no
+  const guest = await ctx(browser);
+  const g = await guest.newPage();
+  await g.goto('/le-ricette-di-seppia');
+  await expect(g.locator('.card')).toHaveCount(2);
+  await g.goto(`/ricette/${slug}`);
+  await expect(g.getByRole('heading', { level: 1 })).toHaveText('Fusilli del collaudo');
+  const rows = await g.request.get('/api/catalog/rows').then((r) => r.text());
+  expect(rows).toContain('Fusilli del collaudo');
+  expect(rows).not.toContain('scaldo la passata');
+  expect(rows).not.toMatch(/prova-seppia|@/);
+  expect((await g.request.get(`/api/seppia/recipes/${mine.id}`)).status()).toBe(401);
+  await guest.close();
+
+  // Pietro, collaboratore: la legge ma non può modificarla, archiviarla, eliminarla né usare la riscrittura
+  const p = await pietro.newPage();
+  expect((await p.request.get('/api/me').then((r) => r.json())).seppia).toBe(false);
+  expect((await p.request.get(`/api/seppia/recipes/${mine.id}`)).status()).toBe(403);
+  expect((await p.request.post(`/api/seppia/recipes/${mine.id}/status`, { data: { baseRev: mine.rev, status: 'deleted' }, headers: WRITE })).status()).toBe(403);
+  expect((await p.request.post('/api/seppia/recipes/rewrite', { data: { id: mine.id, text: 'cuocio la pasta e la condisco con il sugo' }, headers: WRITE })).status()).toBe(403);
+  expect((await p.request.put(`/api/catalog/recipes/${mine.id}`, { data: { status: 'deleted', origin: 'custom', data: null }, headers: WRITE })).status()).toBe(403);
+  await p.goto(`/ricette/${slug}`);
+  await expect(p.getByRole('heading', { level: 1 })).toHaveText('Fusilli del collaudo');
+  await expect(p.getByRole('link', { name: /Modifica/ })).toHaveCount(0);
+  await p.close();
 });
 
 test('il codice non vale una seconda volta, per nessuno', async ({ browser }) => {
