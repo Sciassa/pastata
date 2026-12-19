@@ -66,6 +66,12 @@ export function createMemoryBackend(): Backend {
       save();
       listeners.forEach((l) => l(db.user));
     },
+    logout() {
+      db = load();
+      db.user = null;
+      save();
+      listeners.forEach((l) => l(null));
+    },
     reset() {
       localStorage.removeItem(KEY);
       db = load();

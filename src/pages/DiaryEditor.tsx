@@ -10,7 +10,7 @@ import { PrivatePhoto } from '@/components/PrivatePhoto';
 import { StorageNotice } from '@/components/StorageNotice';
 import { TagInput } from '@/components/Filters';
 import { Loading, EmptyState } from '@/components/States';
-import { pad3 } from '@/components/Brand';
+import { numberText, pad3 } from '@/components/Brand';
 import { usePageTitle } from '@/lib/usePageTitle';
 import { prepareImage, formatBytes, ImageError, ACCEPTED, type PreparedImage } from '@/lib/image';
 import { BackendError, type DiaryEntry, type DiaryEntryInput, type DiaryRating, type StorageInfo } from '@/lib/backend';
@@ -232,7 +232,7 @@ function Form({ existing }: { existing?: DiaryEntry }) {
         {mode === 'recipe' &&
           (selected ? (
             <p className="picked">
-              <span className="t-data">{pad3(selected.number)}</span> {selected.title}
+              <span className="t-data">{numberText(selected.number)}</span> {selected.title}
               <button type="button" className="link-btn" onClick={() => setRecipeId('')}>
                 Cambia
               </button>
@@ -248,7 +248,7 @@ function Form({ existing }: { existing?: DiaryEntry }) {
                   {recipeMatches.map((r) => (
                     <li key={r.id}>
                       <button type="button" className="suggest__item" onClick={() => { setRecipeId(r.id); setRecipeQuery(''); }}>
-                        <span className="t-data">{pad3(r.number)}</span> {r.title}
+                        <span className="t-data">{numberText(r.number)}</span> {r.title}
                       </button>
                     </li>
                   ))}

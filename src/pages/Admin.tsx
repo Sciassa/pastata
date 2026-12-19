@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { Archive, Download, Pencil, Plus, RotateCcw, Trash2, Upload } from 'lucide-react';
 import { useAuth, ROLE_LABELS } from '@/state/auth';
@@ -13,7 +13,7 @@ import { StorageNotice } from '@/components/StorageNotice';
 import { MembersOnly } from '@/components/Gate';
 import { Confirm } from '@/components/Sheet';
 import { EmptyState, ErrorState, Loading } from '@/components/States';
-import { pad3 } from '@/components/Brand';
+import { numberText } from '@/components/Brand';
 import { usePageTitle } from '@/lib/usePageTitle';
 import { ProposalsTab, QueueTab } from './admin/Queue';
 
@@ -82,6 +82,20 @@ function Panel() {
   );
 }
 
+/** Le ricette di Seppia si gestiscono solo dal suo quaderno: su quelle righe nessun comando generico del pannello. */
+function RowTools({ personal, seppiaLink, title, children }: { personal: boolean; seppiaLink: string | null; title: string; children: ReactNode }) {
+  if (!personal) return <span className="admin-row__tools">{children}</span>;
+  return (
+    <span className="admin-row__tools">
+      {seppiaLink && (
+        <Link to={seppiaLink} className="icon-btn icon-btn--sm" aria-label={`Modifica ${title}`}>
+          <Pencil size={16} aria-hidden="true" />
+        </Link>
+      )}
+    </span>
+  );
+}
+
 function RecipesTab() {
   const { recipes, archived, staticRecipes, reload, sync } = useCatalog();
   const { backend, can } = useAuth();
@@ -129,12 +143,12 @@ function RecipesTab() {
       <ul className="admin-list">
         {list.map((r) => (
           <li key={r.id} className="admin-row">
-            <span className="t-data t-faint">{pad3(r.number)}</span>
+            <span className="t-data t-faint">{numberText(r.number)}</span>
             <Link to={`/ricette/${r.slug}`} className="admin-row__title">
               {r.title}
             </Link>
-            <span className="t-small t-faint admin-row__meta">{isStatic(r.id) ? 'catalogo' : 'aggiunta'}</span>
-            <span className="admin-row__tools">
+            <span className="t-small t-faint admin-row__meta">{r.personal ? 'di Seppia' : isStatic(r.id) ? 'catalogo' : 'aggiunta'}</span>
+            <RowTools personal={Boolean(r.personal)} seppiaLink={can('seppia') ? `/le-ricette-di-seppia/${r.id}/modifica` : null} title={r.title}>
               <Link to={`/admin/ricette/${r.id}`} className="icon-btn icon-btn--sm" aria-label={`Modifica ${r.title}`}>
                 <Pencil size={16} aria-hidden="true" />
               </Link>
@@ -152,7 +166,7 @@ function RecipesTab() {
                   <Trash2 size={16} aria-hidden="true" />
                 </button>
               )}
-            </span>
+            </RowTools>
           </li>
         ))}
       </ul>
@@ -221,7 +235,7 @@ function ContentTab() {
           <option value="">Automatica, cambia ogni giorno</option>
           {recipes.map((r) => (
             <option key={r.id} value={r.id}>
-              {pad3(r.number)} · {r.title}
+              {numberText(r.number)} · {r.title}
             </option>
           ))}
         </select>

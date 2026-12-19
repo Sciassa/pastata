@@ -56,8 +56,9 @@ export function shareRecipe(r: Recipe, toast: ReturnType<typeof useToast>) {
 
 export default function RecipeDetail() {
   const { slug = '' } = useParams();
-  const { bySlug, recipes, ready } = useCatalog();
-  const recipe = bySlug.get(slug);
+  const { bySlug, byId, recipes, ready } = useCatalog();
+  // Si arriva anche con l'identificativo (collegamenti interni): poi si passa all'indirizzo vero della ricetta.
+  const recipe = bySlug.get(slug) ?? byId.get(slug);
   usePageTitle(recipe?.title ?? (ready ? 'Ricetta non trovata' : undefined));
 
   if (!ready) return <Loading label="Apro la ricetta" />;

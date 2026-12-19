@@ -3874,6 +3874,7 @@ a.timeline__what:hover {
 
 /* ---------- Le ricette di Seppia (M10) ---------- */
 .seppia-badge {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 5px;
@@ -3900,14 +3901,28 @@ a.timeline__what:hover {
   border-color: transparent;
   background: none;
 }
-/* Nelle card strette (due per riga a 320 px) la scritta va a capo sotto, mai sopra i minuti. */
+/* Nelle card strette (due per riga sul telefono) il segno si accorcia in «di Seppia»: mai sopra i minuti, mai tagliato.
+   Chi usa uno screen reader sente sempre «Ricetta di Seppia». */
+.card__body {
+  container-type: inline-size;
+}
 .card__meta {
   gap: var(--s-2);
 }
 .card__meta .seppia-badge {
   min-width: 0;
 }
-@media (max-width: 379px) {
+@container (max-width: 205px) {
+  .card__meta .seppia-badge__pre {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+@container (max-width: 135px) {
   .card__meta .seppia-badge {
     font-size: 9.5px;
     letter-spacing: 0.02em;

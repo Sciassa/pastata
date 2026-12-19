@@ -238,6 +238,28 @@ describe('bozze, pubblicazione, modifica', () => {
     seppia = await gift();
   });
 
+  it('l’indirizzo pubblico nasce dal titolo alla prima pubblicazione e poi non cambia più', async () => {
+    // L'editor apre una pagina bianca: la bozza nasce senza titolo, quindi l'identificativo non lo contiene.
+    const blank = (await create(seppia, PersonalDraftSchema.parse({}), '')).body;
+    expect(blank.id).toMatch(/^ricetta-[a-z0-9]{4}$/);
+    const saved = (await save(seppia, blank.id, blank.rev, draft({ title: 'Rigatoni di mezzanotte' }))).body;
+    expect((await publish(seppia, blank.id, saved.rev)).status).toBe(200);
+    const suffix = blank.id.split('-').pop();
+    const row = (await publicRows()).find((r) => r.id === blank.id)!;
+    expect((row.data as { slug: string }).slug).toBe(`rigatoni-di-mezzanotte-${suffix}`);
+    // Correggere il titolo non cambia l'indirizzo: i link già condivisi continuano a funzionare.
+    const again = (await get(seppia, blank.id)).body;
+    const edited = (await save(seppia, blank.id, again.rev, draft({ title: 'Rigatoni delle due di notte' }))).body;
+    expect((await publish(seppia, blank.id, edited.rev)).status).toBe(200);
+    const after = (await publicRows()).find((r) => r.id === blank.id)!;
+    expect(after.data).toMatchObject({ slug: `rigatoni-di-mezzanotte-${suffix}`, title: 'Rigatoni delle due di notte' });
+    // La ricetta di esempio tiene il suo.
+    const ex = (await get(seppia, EXAMPLE_ID)).body;
+    const exSaved = (await save(seppia, EXAMPLE_ID, ex.rev, { ...ex.draft, title: 'Aglio e olio a modo mio' })).body;
+    await publish(seppia, EXAMPLE_ID, exSaved.rev);
+    expect(((await publicRows()).find((r) => r.id === EXAMPLE_ID)!.data as { slug: string }).slug).toBe(EXAMPLE_ID);
+  });
+
   it('una bozza si salva a metà e si riprende; resta privata', async () => {
     const res = await create(seppia, { title: 'Pasta con le cose del frigo' }, 'apro il frigo e vedo cosa c’è');
     expect(res.status).toBe(201);

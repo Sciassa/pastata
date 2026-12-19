@@ -195,7 +195,7 @@ const publish = async (c: Ctx) => {
   if (row.rev !== baseRev) await conflict(c.env, id);
   if (!row.draft) throw new HttpError('invalid', 'Non ci sono modifiche da pubblicare.');
   // La ricetta di esempio, una volta modificata e pubblicata da Seppia, è sua: smette di essere «di esempio».
-  const built = buildPersonal(parseDraft(JSON.parse(row.draft)), { id, number: row.number, example: false });
+  const built = buildPersonal(parseDraft(JSON.parse(row.draft)), { id, number: row.number, example: false, slug: published(row)?.slug });
   if (!built.recipe) throw new HttpError('invalid', 'Manca ancora qualcosa prima di pubblicare.', { issues: built.issues });
   const { id: _id, ...data } = built.recipe;
   void _id;

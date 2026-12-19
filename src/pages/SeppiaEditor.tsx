@@ -294,7 +294,7 @@ function Editor({ initial, backend }: { initial: SeppiaWork; backend: Backend })
       writeLocal(id, null);
       await reload();
       toast.show(w.state === 'archived' ? 'Modifiche salvate: la ricetta resta archiviata.' : 'Pubblicata: ora la vedono tutti.');
-      navigate(w.state === 'archived' ? '/le-ricette-di-seppia' : `/ricette/${id}`);
+      navigate(w.state === 'archived' ? '/le-ricette-di-seppia' : `/ricette/${w.published?.slug ?? id}`);
     }, 'Pubblicazione non riuscita: controlla la connessione e riprova.');
 
   const discard = () =>

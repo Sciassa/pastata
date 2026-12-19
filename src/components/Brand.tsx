@@ -138,7 +138,9 @@ export function SeppiaBadge({ compact = false, className }: { compact?: boolean;
   return (
     <span className={`seppia-badge ${compact ? 'seppia-badge--compact' : ''} ${className ?? ''}`}>
       <Mascot name="seppia-testa" size={compact ? 22 : 20} className="seppia-badge__head" />
-      <span className={compact ? 'sr-only' : undefined}>Ricetta di Seppia</span>
+      <span className={compact ? 'sr-only' : undefined}>
+        <span className="seppia-badge__pre">Ricetta </span>di Seppia
+      </span>
     </span>
   );
 }

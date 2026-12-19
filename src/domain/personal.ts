@@ -130,13 +130,20 @@ export function personalValues(d: PersonalDraft): PersonalValues {
 /** Identificativo di una ricetta personale nuova: titolo leggibile più un suffisso casuale deciso dal server. */
 export const personalId = (title: string, suffix: string): string => `${slugify(title || 'ricetta', 56) || 'ricetta'}-${suffix}`;
 
+/**
+ * Indirizzo pubblico della ricetta: nasce dal titolo alla prima pubblicazione (la bozza parte senza titolo, quindi
+ * l'identificativo non lo contiene) e poi non cambia più, anche se il titolo viene corretto.
+ */
+export const personalSlug = (title: string, id: string): string => personalId(title, id.slice(id.lastIndexOf('-') + 1));
+
 const clean = (s: string) => s.trim().replace(/\s+/g, ' ');
 
 /**
- * Costruisce la ricetta completa. `id`, `number` ed `example` li decide il server; tutto il resto viene dalla bozza.
+ * Costruisce la ricetta completa. `id`, `number`, `example` e `slug` (quello già pubblicato, se c'è) li decide il
+ * server; tutto il resto viene dalla bozza.
  * Tecnica non indicata → «Passaggio» (nessuna etichetta inventata). Abbinamenti e nota: solo se scritti.
  */
-export function buildPersonal(draft: PersonalDraft, meta: { id: string; number: number; example: boolean }): BuiltPersonal {
+export function buildPersonal(draft: PersonalDraft, meta: { id: string; number: number; example: boolean; slug?: string }): BuiltPersonal {
   const issues: DraftIssue[] = [];
   const warnings: string[] = [];
   const v = personalValues(draft);
@@ -203,7 +210,7 @@ export function buildPersonal(draft: PersonalDraft, meta: { id: string; number: 
 
   const candidate = {
     id: meta.id,
-    slug: meta.id,
+    slug: meta.slug ?? personalSlug(title, meta.id),
     number: meta.number,
     title,
     description,

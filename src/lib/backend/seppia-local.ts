@@ -190,12 +190,12 @@ export function createLocalSeppia(io: SeppiaLocalIo): SeppiaApi {
       await io.write((s) => {
         const w = at(s, id, baseRev);
         if (!w.draft) throw new BackendError('Non ci sono modifiche da pubblicare.', 'invalid');
-        const built = buildPersonal(w.draft, { id, number: w.number, example: false });
+        const prev = pubRow(s, id);
+        const built = buildPersonal(w.draft, { id, number: w.number, example: false, slug: (prev?.data as { slug?: string } | null | undefined)?.slug });
         if (!built.recipe) throw new BackendError('Manca ancora qualcosa prima di pubblicare.', 'invalid', { issues: built.issues });
         warnings = built.warnings;
         const { id: _id, ...data } = built.recipe;
         void _id;
-        const prev = pubRow(s, id);
         // Una ricetta archiviata resta archiviata anche dopo una modifica: la si rimette nel ricettario con «Ripristina».
         const row: RecipeRow = { id, status: prev?.status === 'archived' ? 'archived' : 'active', origin: 'custom', author: 'seppia', data, updated_at: now() };
         s.recipes = s.recipes.filter((r) => r.id !== id).concat(row);
