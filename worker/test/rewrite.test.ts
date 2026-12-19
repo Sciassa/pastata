@@ -242,6 +242,39 @@ describe('riscrittura con modello simulato: quando il modello sbaglia', () => {
     expect(classifyAiError(new Error('Request timed out'))).toBe('timeout');
   });
 
+  it('il modello rifiuta lo schema della risposta: un solo altro tentativo, senza schema, e la risposta passa dagli stessi controlli', async () => {
+    ai.reply(() => {
+      throw new Error("JSON Mode couldn't be met");
+    }, chat(GOOD));
+    const res = await rewrite();
+    expect(res.status).toBe(200);
+    expect(res.body.paused).toBeNull();
+    expect(res.body.result.engine).toBe('ai');
+    expect(res.body.result.ok).toBe(true);
+    expect(ai.calls).toHaveLength(2);
+    expect(ai.calls[0]!.input).toHaveProperty('response_format');
+    expect(ai.calls[1]!.input).not.toHaveProperty('response_format');
+    expect(ai.calls[1]!.input.messages).toEqual(ai.calls[0]!.input.messages);
+    // se anche senza schema inventa, viene fermata come sempre
+    await later();
+    ai.reply(() => {
+      throw new Error('invalid json schema');
+    }, chat({ ...GOOD, steps: [...GOOD.steps.slice(0, 2), { text: 'Alla fine aggiungi il prezzemolo e una grattugiata di pecorino.', minutes: null, timerMin: null, technique: null }] }));
+    const bad = await rewrite(seppia, { retry: true });
+    expect(bad.body.result.engine).toBe('ai');
+    expect(bad.body.result.ok).toBe(false);
+    // e se fallisce due volte resta il ripiego: mai più di due chiamate
+    await later();
+    ai.reply(() => {
+      throw new Error('boom');
+    });
+    const before = ai.calls.length;
+    const down = await rewrite(seppia, { retry: true });
+    expect(down.body.paused).toBe('error');
+    expect(down.body.result.engine).toBe('fallback');
+    expect(ai.calls.length - before).toBe(2);
+  });
+
   it('tempo scaduto: la chiamata viene abbandonata', async () => {
     const never: AiBinding = { run: () => new Promise(() => undefined) };
     const env = { ...h.env, AI: never };

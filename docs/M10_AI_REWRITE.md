@@ -141,7 +141,7 @@ conservata come risposta dell'AI. Creare, modificare e pubblicare ricette funzio
 
 | Situazione | Cosa vede Seppia |
 |---|---|
-| Aiutante spento, non disponibile, occupato, errore | «Oggi il nostro aiutante è in pausa. Puoi continuare a scrivere la ricetta a mano o riprovare più tardi.» |
+| Aiutante spento, non disponibile, occupato, errore (anche dopo il secondo tentativo) | «Oggi il nostro aiutante è in pausa. Puoi continuare a scrivere la ricetta a mano o riprovare più tardi.» |
 | Limite giornaliero (nostro o di Cloudflare) | «Per oggi l'aiutante ha finito le riscritture. … riprovare domani.» |
 | Tempo scaduto (25 secondi) | «L'aiutante ci ha messo troppo. …» |
 | Risposta illeggibile due volte | «L'aiutante ha risposto in modo confuso e non mi fido. …» |
@@ -156,7 +156,7 @@ conservata come risposta dell'AI. Creare, modificare e pubblicare ricette funzio
 | Risposta massima del modello | 1.100 token |
 | Doppio tocco | almeno 3 secondi fra due richieste (risposta 429) |
 | Richieste contemporanee | una alla volta (la seconda riceve «occupato») |
-| Secondi tentativi automatici | uno solo, e solo se la risposta era illeggibile |
+| Secondi tentativi automatici | uno solo: se la risposta era illeggibile, oppure se il modello ha rifiutato il formato richiesto (in quel caso si riprova senza schema; i controlli restano gli stessi) |
 | Tempo massimo | 25 secondi |
 | Riscritture al giorno | 60 |
 | Consumo stimato al giorno | ci si ferma a 8.000 Neurons, sotto i 10.000 gratuiti |
@@ -171,7 +171,7 @@ gratuito non esiste un consumo «oltre soglia» che possa essere addebitato.
 | Livello | Cosa prova | Dove | Stato |
 |---|---|---|---|
 | **Deterministico** | Controlli, limiti, sistemazione automatica, costruzione dei messaggi | `src/domain/rewrite/rewrite.test.ts` (68 prove, su più di 30 racconti informali: errori di battitura, niente punteggiatura, dialetto, abbreviazioni, negazioni, frazioni, forno) | eseguito |
-| **Modello simulato** | Il percorso sul server con un modello finto che risponde bene, male, in ritardo o con gli errori documentati da Cloudflare | `worker/test/rewrite.test.ts` (25 prove), `e2e/seppia.spec.ts` | eseguito |
+| **Modello simulato** | Il percorso sul server con un modello finto che risponde bene, male, in ritardo o con gli errori documentati da Cloudflare | `worker/test/rewrite.test.ts` (26 prove), `e2e/seppia.spec.ts` | eseguito |
 | **Modello vero** | Che Gemma scriva davvero un buon italiano nello stile di PASTATA?!, e che il formato JSON richiesto sia accettato | anteprima su Cloudflare, §9 | **non eseguito** |
 
 Esempi concreti (prima/dopo) dei primi due livelli: `docs/M10_TEST_REPORT.md` §4.
@@ -218,9 +218,11 @@ e consumerebbe la quota. Per questo in locale non è dichiarato.
 ## 10. Cosa non è stato verificato
 
 - Nessuna chiamata vera a Workers AI: qualità dell'italiano, rispetto dello stile, tempi di risposta reali.
-- Che il modello predefinito accetti lo schema JSON così com'è scritto (campi «numero oppure vuoto»). Se lo
-  rifiuta, l'effetto è che l'aiutante risulta sempre «in pausa» e si usa la sistemazione automatica: nessun danno,
-  ma la funzione principale non lavora finché non si corregge.
+- Che il modello predefinito accetti lo schema JSON così com'è scritto (campi «numero oppure vuoto»). La pagina
+  ufficiale del modello prevede il campo `response_format`, ma l'elenco dei modelli con «JSON Mode» non lo nomina.
+  Per questo, se la richiesta con lo schema dà errore, il server riprova **una volta senza schema**: i messaggi
+  chiedono già solo JSON e la risposta passa dagli stessi controlli (provato con il modello simulato). Se fallisse
+  anche così, l'aiutante risulterebbe «in pausa» e resterebbe la sistemazione automatica: nessun danno ai dati.
 - Il consumo vero in Neurons: le cifre di `docs/M10_COSTS.md` sono stime dai coefficienti ufficiali.
 - Che attivare Workers AI su un account gratuito non chieda passaggi in più (condizioni, carta).
 

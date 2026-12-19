@@ -10,7 +10,7 @@ I passi operativi sono in `OPERAZIONI_PIETRO.md`; qui c'è solo cosa deve risult
 |---|---|---|
 | A1 | Nessuno diventa proprietario facendo solo l'accesso; il primo proprietario nasce solo da `owner:bootstrap` | `auth.test.ts`; E2E stack |
 | A2 | Accesso Google lato server (PKCE, `state`, `nonce`); nessun token in `localStorage`; *client secret* solo nel Worker | `auth.test.ts`; `check-build` |
-| A3 | Ruoli controllati dal server a ogni richiesta; ogni rotta provata con ogni ruolo | `npm run test:worker` (190 test) |
+| A3 | Ruoli controllati dal server a ogni richiesta; ogni rotta provata con ogni ruolo | `npm run test:worker` (192 test) |
 | A4 | Codice regalo monouso, atomico, non recuperabile dal database, non riscattabile da chi lo crea | `gift.test.ts`; E2E stack |
 | A5 | Foto private: servite solo a chi ha il permesso, compresse, senza metadati, con soglie di spazio | `photos.test.ts` |
 | A6 | Nessun numero massimo di ricette; identificativi unici anche con salvataggi contemporanei; la pubblicazione si ferma se un identificativo è riusato | `catalog.test.ts`, `deploy-flow.test.ts`, `scale.test.ts` |

@@ -10,7 +10,7 @@ Workers AI veri**: cosa manca è al §7.
 |---|---|---|---|
 | Tipi e stile | `npm run typecheck` · `npm run lint` | locale | puliti |
 | Sito e regole (unità) | `npx vitest run` | locale, senza rete | 191 / 191 |
-| API del server | `npm run test:worker` | D1 e KV emulati (miniflare) | 191 / 191 |
+| API del server | `npm run test:worker` | D1 e KV emulati (miniflare) | 192 / 192 |
 | Browser, versione vera con dati in memoria | `npm run test:e2e` | Chromium, telefono e desktop | 78 / 78 |
 | Browser, demo | `npm run test:e2e:demo` | Chromium | 20 / 20 |
 | Browser, stack vero in locale | `npm run test:e2e:worker` | Worker + D1 + KV locali, accesso finto | 14 / 14 |
@@ -49,7 +49,7 @@ stack vero in locale: prima del regalo nemmeno il proprietario può scrivere; do
 | Livello | Prove | Cosa dimostra |
 |---|---|---|
 | Deterministico | 68 (`src/domain/rewrite/rewrite.test.ts`) + 3 (`src/domain/personal.test.ts`, dosi fisse nei passaggi scritti a mano) | I controlli fermano tempi, temperature, quantità, ingredienti, negazioni cambiati o inventati, omissioni e testo in più, su oltre 30 racconti informali (errori di battitura, niente punteggiatura, dialetto, abbreviazioni, lavorazioni in parallelo, frazioni, forno). La sistemazione automatica non cambia le parole |
-| Modello **simulato** | 25 (`worker/test/rewrite.test.ts`) + browser | Il percorso sul server: cosa viene inviato al modello (e cosa no), proposta non applicata da sola, risposta sbagliata bloccata, risposta illeggibile, quota finita, modello ritirato, occupato, tempo scaduto, doppio invio, limite giornaliero, AI spenta, nessun testo nei registri, tentativo di dare ordini dal racconto |
+| Modello **simulato** | 26 (`worker/test/rewrite.test.ts`) + browser | Il percorso sul server: cosa viene inviato al modello (e cosa no), proposta non applicata da sola, risposta sbagliata bloccata, risposta illeggibile, formato della risposta rifiutato (secondo tentativo senza schema), quota finita, modello ritirato, occupato, tempo scaduto, doppio invio, limite giornaliero, AI spenta, nessun testo nei registri, tentativo di dare ordini dal racconto |
 | Modello **vero** | 0 | Non eseguibile da qui. Procedura: `docs/M10_AI_REWRITE.md` §9 |
 
 ### D. Interfaccia (browser)

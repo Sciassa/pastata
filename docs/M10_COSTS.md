@@ -47,7 +47,7 @@ giorno resterebbero intorno al 12% della quota.
 
 - La riscrittura parte solo da un pulsante, solo per Seppia, una richiesta alla volta, con 3 secondi di pausa.
 - Massimo 60 richieste al giorno; ci si ferma comunque quando il consumo stimato del giorno arriva a 8.000 Neurons.
-- Un solo secondo tentativo automatico, e solo se la risposta era illeggibile.
+- Un solo secondo tentativo automatico: se la risposta era illeggibile o se il modello ha rifiutato il formato richiesto.
 - La stessa richiesta ripetuta senza cambiare nulla non richiama il modello.
 - Il procedimento approvato si salva e non si rigenera mai. Nessuna chiamata durante navigazione, salvataggi
   automatici, modalità cucina, lettura pubblica o pubblicazione del sito.

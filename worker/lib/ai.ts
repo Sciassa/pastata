@@ -7,6 +7,7 @@
  * - Si resta nel piano gratuito (10.000 Neurons al giorno): oltre il nostro tetto, più basso, non si chiama nemmeno.
  *   Se Cloudflare risponde che la quota è finita, la chiamata fallisce: non c'è nulla che possa essere fatturato.
  * - Del testo di Seppia non si scrive nulla nei log: si contano solo richieste, token e consumo stimato.
+ * - Se il modello rifiuta lo schema JSON della risposta, l'unico secondo tentativo parte senza schema (callModel).
  *
  * Dati dei modelli verificati sui documenti ufficiali il 19.12.2026 (docs/M10_AI_REWRITE.md).
  */
@@ -143,7 +144,7 @@ const withTimeout = <T>(p: Promise<T>, ms: number): Promise<T> =>
 export async function callModel(env: Env, cfg: AiConfig, input: RewriteInput, timeoutMs: number = AI_DEFAULTS.timeoutMs): Promise<AiCall> {
   const out: AiCall = { output: null, failure: null, promptTokens: 0, completionTokens: 0, attempts: 0 };
   if (!env.AI) return { ...out, failure: 'model' };
-  const request = requestFor(cfg, input);
+  let request = requestFor(cfg, input);
   for (let attempt = 0; attempt <= AI_DEFAULTS.autoRetries; attempt++) {
     out.attempts++;
     try {
@@ -155,7 +156,13 @@ export async function callModel(env: Env, cfg: AiConfig, input: RewriteInput, ti
       if (out.output) return out;
     } catch (e) {
       out.failure = classifyAiError(e);
-      return out; // quota finita, modello non disponibile, tempo scaduto: riprovare subito non serve
+      // Quota finita, modello non disponibile, occupato, tempo scaduto: riprovare subito non serve.
+      if (out.failure !== 'error' || !('response_format' in request)) return out;
+      // Qualunque altro errore può essere il formato della risposta che il modello non accetta o non riesce a
+      // rispettare («JSON Mode couldn't be met»): l'unico altro tentativo si fa senza schema. I messaggi chiedono già
+      // solo JSON, e la risposta passa comunque dagli stessi controlli.
+      const { response_format: _dropped, ...plain } = request;
+      request = plain;
     }
   }
   return out;
