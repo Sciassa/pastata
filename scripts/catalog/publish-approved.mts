@@ -2,21 +2,20 @@
  * Catalogo vivo — pubblicazione mensile (GitHub Actions). Porta nel repository SOLO le candidate che l'owner ha
  * approvato dall'app con l'impronta dei dati attuali e audit "verified". Nessuna approvazione automatica.
  *
- * Legge le decisioni con la chiave pubblica (anon) di Supabase: le RLS consentono all'anonimo solo
- * candidate_id/impronta/esito/data, e solo l'owner può scriverle. Senza configurazione: nessuna operazione.
+ * Legge le decisioni dall'API pubblica del sito (GET /api/catalog/decisions): senza accesso si vedono solo
+ * candidata, impronta, esito e data, e solo il proprietario può scriverle. Nessuna chiave, nessun segreto.
+ * Senza l'indirizzo del sito (variabile PASTATA_API_URL): nessuna operazione.
  *
- *   SUPABASE_URL=… SUPABASE_ANON_KEY=… npx tsx scripts/catalog/publish-approved.mts [--dry]
+ *   PASTATA_API_URL=https://… npx tsx scripts/catalog/publish-approved.mts [--dry]
  *   npx tsx scripts/catalog/publish-approved.mts --rollback <release>   # ritira le approvazioni di una pubblicazione
  *
  * Il workflow poi rigenera il catalogo, esegue i controlli e, solo se tutto passa, fa il commit.
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { countActive, MAX_ACTIVE_RECIPES, type RecipeRow } from '../../src/domain/reconcile';
 import { selectApprovals, type Approval, type QueueCandidate, type RemoteDecision } from './lib';
 
 const ROOT = process.cwd();
-const MAX_ACTIVE = MAX_ACTIVE_RECIPES;
 const DATA = join(ROOT, 'data');
 const readJson = <T,>(p: string, f: T): T => (existsSync(p) ? (JSON.parse(readFileSync(p, 'utf8')) as T) : f);
 const out = (k: string, v: string) => process.env.GITHUB_OUTPUT && writeFileSync(process.env.GITHUB_OUTPUT, `${k}=${v}\n`, { flag: 'a' });
@@ -52,36 +51,23 @@ async function main() {
     return;
   }
 
-  const url = process.env.SUPABASE_URL;
-  const key = process.env.SUPABASE_ANON_KEY;
-  if (!url || !key) {
-    console.log('Supabase non configurato (SUPABASE_URL / SUPABASE_ANON_KEY): nessuna pubblicazione.');
+  const base = (process.env.PASTATA_API_URL ?? '').trim().replace(/\/$/, '');
+  if (!base) {
+    console.log('Indirizzo del sito non configurato (PASTATA_API_URL): nessuna pubblicazione.');
     out('changed', 'false');
     return;
   }
-  const res = await fetch(`${url.replace(/\/$/, '')}/rest/v1/catalog_decisions?select=candidate_id,hash,decision,decided_at`, {
-    headers: { apikey: key, authorization: `Bearer ${key}` },
-    signal: AbortSignal.timeout(20000),
-  });
-  if (!res.ok) throw new Error(`decisioni non leggibili: HTTP ${res.status} (nessuna modifica)`);
-  const decisions = (await res.json()) as RemoteDecision[];
+  if (!/^https:\/\/[a-z0-9.-]+$|^http:\/\/localhost:\d+$/.test(base)) throw new Error('PASTATA_API_URL deve essere un indirizzo https senza percorso (nessuna modifica)');
+  const api = async <T,>(path: string, what: string): Promise<T> => {
+    const res = await fetch(base + path, { headers: { accept: 'application/json', 'user-agent': 'pastata-catalog-publish' }, redirect: 'error', signal: AbortSignal.timeout(20000) });
+    if (!res.ok) throw new Error(`${what} non leggibili: HTTP ${res.status} (nessuna modifica)`);
+    return (await res.json()) as T;
+  };
+  const decisions = (await api<Array<{ candidateId: string; hash: string; decision: 'approve' | 'reject'; decidedAt: string }>>('/api/catalog/decisions', 'decisioni')).map(
+    (d): RemoteDecision => ({ candidate_id: d.candidateId, hash: d.hash, decision: d.decision, decided_at: d.decidedAt }),
+  );
   const queue = readJson<{ items: QueueCandidate[] }>(join(DATA, 'queue', 'candidates.json'), { items: [] });
-  // Tetto di 215 attive, contato come l'app e il trigger del database (countActive): statiche attive non archiviate
-  // né eliminate dal pannello, più le ricette nuove attive. La tabella recipes è leggibile con la chiave pubblica.
-  const staticIds = readJson<{ recipes: Array<{ id: string; status: string }> }>(join(DATA, 'recipes.json'), { recipes: [] })
-    .recipes.filter((r) => r.status === 'active')
-    .map((r) => r.id);
-  const cres = await fetch(`${url.replace(/\/$/, '')}/rest/v1/recipes?select=id,origin,status`, {
-    headers: { apikey: key, authorization: `Bearer ${key}` },
-    signal: AbortSignal.timeout(20000),
-  });
-  if (!cres.ok) throw new Error(`ricette del pannello non leggibili: HTTP ${cres.status} (nessuna modifica)`);
-  const rows = (await cres.json()) as RecipeRow[];
-  const active = countActive(staticIds, rows);
-  const freeSlots = Math.max(0, MAX_ACTIVE - active);
-  console.log(`posti liberi: ${freeSlots} (attive ${active}, tetto ${MAX_ACTIVE})`);
-  const { approvals: next, added, stale, skipped, waiting } = selectApprovals(decisions, queue.items, approvals, freeSlots);
-  for (const id of waiting) console.log(`${id}: approvata, ma il catalogo è pieno: entrerà quando si libera un posto`);
+  const { approvals: next, added, stale, skipped } = selectApprovals(decisions, queue.items, approvals);
   for (const id of stale) console.log(`approvazione scaduta per ${id}: i dati sono cambiati dopo l'approvazione, serve una nuova approvazione`);
   for (const id of skipped) console.log(`${id}: non approvabile (candidata assente o audit non verificato)`);
   if (!added.length) {

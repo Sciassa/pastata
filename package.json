@@ -5,7 +5,7 @@
   "type": "module",
   "description": "PASTATA?! — il ricettario di pastate di Seppia",
   "engines": {
-    "node": ">=20.19"
+    "node": ">=22.19"
   },
   "scripts": {
     "dev": "vite",
@@ -14,28 +14,52 @@
     "build:demo": "tsc -b && vite build --mode demo --outDir dist-demo && node scripts/check-build.mjs dist-demo demo",
     "preview": "vite preview",
     "preview:demo": "vite preview --mode demo --outDir dist-demo",
-    "typecheck": "tsc -b",
+    "typecheck": "tsc -b && tsc -p tsconfig.worker.json",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "test": "vitest run",
+    "test": "vitest run && vitest run -c vitest.worker.config.ts",
     "test:watch": "vitest",
     "test:e2e": "playwright test --trace off",
     "test:e2e:demo": "playwright test -c playwright.demo.config.ts --trace off",
-    "test:db": "bash supabase/tests/run.sh",
     "catalog:build": "tsx scripts/build-catalog.ts",
     "catalog:check": "tsx scripts/build-catalog.ts --check",
     "catalog:report": "tsx scripts/data-quality-report.ts",
     "brand:assets": "tsx scripts/generate-brand-assets.mts",
     "print:postcard": "tsx scripts/generate-print.mts",
-    "import:pastata-001": "tsx scripts/import-private-photo.ts",
-    "backup:photos": "tsx scripts/backup-photos.ts",
     "brand:mascots": "tsx scripts/generate-mascots.mts",
-    "brand:preview-visuals": "tsx scripts/preview-visuals.mts"
+    "brand:preview-visuals": "tsx scripts/preview-visuals.mts",
+    "test:unit": "vitest run",
+    "test:worker": "vitest run -c vitest.worker.config.ts",
+    "dev:api": "wrangler dev --port 8787",
+    "dev:oidc": "tsx scripts/dev/fake-oidc.ts",
+    "setup:check": "tsx scripts/ops/setup-check.ts",
+    "setup:local": "tsx scripts/ops/setup-local.ts",
+    "cloudflare:login": "wrangler login",
+    "cloudflare:setup": "tsx scripts/ops/cloudflare-setup.ts",
+    "cloudflare:domain": "tsx scripts/ops/cloudflare-setup.ts domain",
+    "cloudflare:secrets": "tsx scripts/ops/cloudflare-secrets.ts",
+    "db:migrate:local": "tsx scripts/ops/db-migrate.ts local",
+    "db:migrate:remote": "tsx scripts/ops/db-migrate.ts remote",
+    "owner:bootstrap": "tsx scripts/ops/owner-bootstrap.ts",
+    "account:relink": "tsx scripts/ops/account-relink.ts",
+    "deploy:preview": "npm run build && tsx scripts/ops/deploy.ts --preview",
+    "deploy:production": "npm run build && tsx scripts/ops/deploy.ts --production",
+    "deploy:check": "npm run build && tsx scripts/ops/deploy.ts --preview --dry-run && tsx scripts/ops/deploy.ts --production --dry-run",
+    "health:check": "tsx scripts/ops/health-check.ts",
+    "gift:status": "tsx scripts/ops/gift.ts status",
+    "gift:revoke": "tsx scripts/ops/gift.ts revoke",
+    "import:pastata-001": "tsx scripts/ops/import-pastata-001.ts",
+    "backup:export": "tsx scripts/ops/backup.ts export",
+    "backup:verify": "tsx scripts/ops/backup.ts verify",
+    "backup:restore": "tsx scripts/ops/backup.ts restore",
+    "storage:audit": "tsx scripts/ops/storage.ts audit",
+    "storage:clean-preview": "tsx scripts/ops/storage.ts clean-preview",
+    "test:e2e:worker": "playwright test -c playwright.worker.config.ts --trace off",
+    "dev:stack": "npm run build && tsx scripts/dev/e2e-stack.ts"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^5.3.1",
     "@fontsource/ibm-plex-mono": "^5.3.2",
-    "@supabase/supabase-js": "^2.120.0",
     "lucide-react": "^1.91.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
@@ -43,6 +67,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261216.1",
     "@eslint/js": "^9.39.5",
     "@playwright/test": "1.63.0",
     "@testing-library/dom": "^10.4.2",
@@ -57,6 +82,7 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "globals": "^17.15.0",
     "jsdom": "^31.3.0",
+    "jsqr": "^1.4.0",
     "prettier": "^3.10.3",
     "qrcode": "^1.5.4",
     "sharp": "^0.35.6",
@@ -66,6 +92,7 @@
     "vite": "^8.4.3",
     "vite-plugin-pwa": "^2.0.0",
     "vitest": "^5.1.2",
-    "workbox-window": "^7.4.1"
+    "workbox-window": "^7.4.1",
+    "wrangler": "^4.175.0"
   }
 }

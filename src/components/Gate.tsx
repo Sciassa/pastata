@@ -4,7 +4,7 @@ import { useAuth } from '@/state/auth';
 import { useToast } from '@/state/toast';
 import { EmptyState, ErrorState, Loading } from './States';
 
-/** Login reale con Google (Supabase Auth). Nessun login simulato in produzione. */
+/** Login reale con Google (gestito dal server dell'app). Nessun login simulato in produzione. */
 export function SignInButton({ next, className = 'btn btn--ink' }: { next?: string; className?: string }) {
   const { signIn, backend } = useAuth();
   const toast = useToast();
@@ -36,7 +36,7 @@ export function SignInButton({ next, className = 'btn btn--ink' }: { next?: stri
 }
 
 /**
- * Mostra i contenuti privati solo ai membri invitati. La protezione vera è nel database (RLS):
+ * Mostra i contenuti privati solo ai membri invitati. La protezione vera è sul server:
  * questo componente evita solo di mostrare schermate inutili.
  */
 export function MembersOnly({ children, what = 'il diario' }: { children: ReactNode; what?: string }) {
@@ -46,22 +46,22 @@ export function MembersOnly({ children, what = 'il diario' }: { children: ReactN
   if (status === 'unconfigured')
     return (
       <EmptyState title="Area privata non ancora attiva" pose="seppia" action={<Link to="/profilo#stato" className="btn btn--ghost">Dettagli</Link>}>
-        <p>Il ricettario funziona già. Per {what} serve collegare il database: è un passaggio di configurazione descritto nella guida di pubblicazione.</p>
+        <p>Il ricettario funziona già. Per {what} serve completare la configurazione dell'accesso: è un passaggio descritto nella guida di pubblicazione.</p>
       </EmptyState>
     );
   if (status === 'offline')
     return (
       <ErrorState
-        title="Il database non risponde"
+        title="Il server non risponde"
         action={
           <button type="button" className="btn btn--ink" onClick={() => void refreshRole()}>
             Riprova
           </button>
         }
       >
-        <p>Sei offline, oppure il progetto gratuito è in pausa dopo un periodo di inattività. Le ricette restano consultabili.</p>
+        <p>Sei offline, oppure il servizio ha raggiunto per oggi il suo limite gratuito. Le ricette restano consultabili.</p>
         <p>
-          <Link to="/profilo#stato">Come si riattiva</Link>
+          <Link to="/profilo#stato">Stato del servizio</Link>
         </p>
       </ErrorState>
     );

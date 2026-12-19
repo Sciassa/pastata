@@ -1,22 +1,4 @@
-import { env } from '../env';
-import { BackendError, type Backend } from './types';
-
-const notConfigured = (): never => {
-  throw new BackendError('Backend non configurato: mancano le variabili Supabase.', 'not_configured');
-};
-
-/** Backend nullo: il catalogo funziona, le funzioni personali spiegano cosa manca. */
-const noneBackend: Backend = new Proxy({ kind: 'none' } as Backend, {
-  get(target, prop) {
-    if (prop === 'kind') return 'none';
-    if (prop === 'getUser' || prop === 'myRole') return async () => null;
-    if (prop === 'onAuthChange') return () => () => {};
-    if (prop === 'listRecipeRows') return async () => [];
-    if (prop === 'getSettings') return async () => ({});
-    if (prop === 'then') return undefined;
-    return (target as unknown as Record<string, unknown>)[prop as string] ?? (async () => notConfigured());
-  },
-});
+import type { Backend } from './types';
 
 let instance: Promise<Backend> | null = null;
 export function getBackend(): Promise<Backend> {
@@ -31,11 +13,9 @@ export function getBackend(): Promise<Backend> {
       const { createMemoryBackend } = await import('./memory');
       return createMemoryBackend();
     }
-    if (env.supabaseUrl && env.supabaseKey) {
-      const { createSupabaseBackend } = await import('./supabase');
-      return createSupabaseBackend();
-    }
-    return noneBackend;
+    // Versione vera: l'API dello stesso sito. Se il server non c'è, il backend stesso si dichiara "non configurato".
+    const { createApiBackend } = await import('./cloudflare');
+    return createApiBackend();
   })();
   return instance;
 }

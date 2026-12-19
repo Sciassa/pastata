@@ -1,0 +1,7 @@
+// Configurazione minima per i test automatici: solo D1 e KV locali, in memoria. Non descrive alcuna risorsa vera.
+{
+  "name": "pastata-test",
+  "compatibility_date": "2026-12-01",
+  "d1_databases": [{ "binding": "DB", "database_name": "pastata-test", "database_id": "00000000-0000-0000-0000-000000000000" }],
+  "kv_namespaces": [{ "binding": "PHOTOS", "id": "00000000000000000000000000000000" }]
+}

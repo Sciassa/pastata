@@ -4,7 +4,9 @@
 # - NON pubblica ricette: aggiorna solo data/queue/discovered.json (titoli e link da valutare nel pannello dell'owner).
 # - Nessun segreto. Permessi minimi: scrittura dei contenuti per il commit della coda, actions per avviare il deploy.
 # - Un push fatto con GITHUB_TOKEN non avvia altri workflow: per questo il deploy della demo si avvia esplicitamente,
-#   così le novità compaiono nel pannello online. Cloudflare Pages (versione vera) ricostruisce da solo a ogni push.
+#   e così quello della versione vera (che resta spento finché non è attivato): le novità compaiono nel pannello.
+# - Il sito NON dipende da questo workflow. GitHub sospende i workflow a orario dopo 60 giorni senza attività nel
+#   repository: se succede, il ricettario funziona lo stesso; per riavere le novità basta riattivarlo da Actions.
 name: 'Catalogo: scoperta settimanale'
 
 on:
@@ -30,6 +32,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+          check-latest: true
           cache: npm
       - run: npm ci --no-audit --no-fund
       - id: discover
@@ -47,3 +50,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run deploy-demo.yml --ref main
+      - name: Deploy della versione vera con la coda aggiornata (non fa nulla se non è attivato)
+        if: steps.discover.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy-production.yml --ref main

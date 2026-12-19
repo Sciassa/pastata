@@ -8,7 +8,7 @@ import { activeFilterCount, applyFilters, EMPTY_FILTERS, type Filters } from '@/
 import { drawRecipe, reelSequence } from '@/domain/draw';
 import { ingredientVocabulary } from '@/domain/pantry';
 import type { Recipe } from '@/domain/schema';
-import { BigNumber, Mascot, pad3 } from '@/components/Brand';
+import { BigNumber, Mascot, SeppiaBadge, numberText } from '@/components/Brand';
 import { Swoosh } from '@/components/Swoosh';
 import { RecipeVisual } from '@/components/RecipeVisual';
 import { RatingRow } from '@/components/Rating';
@@ -102,12 +102,12 @@ export default function Draw() {
             <Mascot name="estrai" size={170} className="stage__seppia" />
             <div className="stage__num">
               <span className="stage__label">{phase === 'done' ? 'Esce il numero' : phase === 'rolling' ? 'Si gira…' : 'Il sacchetto è pronto'}</span>
-              <BigNumber text={display ? pad3(display) : '???'} className="stage__digits" size="xl" />
+              <BigNumber text={display ? numberText(display) : '???'} className="stage__digits" size="xl" />
             </div>
             <Mascot name="seppia" size={140} className="stage__scimmia" />
           </div>
           <p id="draw-status" className="sr-only" aria-live="polite">
-            {phase === 'rolling' ? 'Estrazione in corso' : result ? `Estratta la numero ${result.number}: ${result.title}` : ''}
+            {phase === 'rolling' ? 'Estrazione in corso' : result ? (result.personal ? `Estratta una ricetta di Seppia: ${result.title}` : `Estratta la numero ${result.number}: ${result.title}`) : ''}
           </p>
 
           <div className="draw__mode" role="radiogroup" aria-label="Da dove estrarre">
@@ -146,6 +146,7 @@ export default function Draw() {
                 <RecipeVisual recipe={result} size={40} eager />
               </div>
               <div className="draw-card__body">
+                {result.personal && <SeppiaBadge />}
                 <h2 className="t-h1" ref={resultRef} tabIndex={-1}>
                   {result.title}
                 </h2>
@@ -184,7 +185,7 @@ export default function Draw() {
                 </button>
               )}
             </div>
-            <FilterFields f={f} set={set} vocabulary={vocabulary} showCollections />
+            <FilterFields f={f} set={set} vocabulary={vocabulary} showCollections showProvenance />
           </section>
         )}
       </div>

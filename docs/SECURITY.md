@@ -1,103 +1,117 @@
 # Sicurezza e privacy — PASTATA?!
 
-Principio: **ogni controllo di accesso sta nel database**. L'interfaccia nasconde i pulsanti per comodità, ma un client modificato non ottiene nulla in più, perché decidono Row Level Security e le policy dello storage.
+Stato: 17.12.2026, dopo M09. Il backend è un Worker di Cloudflare con D1 (dati) e KV (foto); l'accesso è con Google.
+Questa pagina descrive le regole. L'audit con problemi trovati, correzioni e rischi residui è
+`M09_SECURITY_AUDIT.md`; l'architettura è `M09_ARCHITECTURE.md`.
+
+Principio: **ogni controllo di accesso sta nel server**. L'interfaccia nasconde i pulsanti per comodità, ma un
+programma modificato non ottiene nulla in più: ruolo e identità si leggono dalla sessione, nel Worker, a ogni
+richiesta. Il database non è raggiungibile da Internet se non attraverso il Worker.
 
 ## Ruoli
 
 | Ruolo | Come si ottiene | Cosa può fare |
 | --- | --- | --- |
 | Ospite (anonimo) | nessun accesso | catalogo, estrazione, spesa, cucina, preferiti **locali** sul dispositivo |
-| Autenticato non invitato | accesso Google senza invito | come l'ospite; vede "Questo diario è privato" |
-| Membro (`member`) | invito dell'owner, accettato con la stessa email Google | diario (leggere, scrivere le proprie voci, foto, voti), raccolte sincronizzate |
-| Collaboratore (`collaborator`) | invito con ruolo collaboratore | come il membro, più creare e modificare ricette e modificare voci di diario altrui |
-| Owner (`owner`) | **solo** con un invito creato nel SQL editor di Supabase (bootstrap) o da un altro owner | tutto: eliminare ricette (tombstone), accessi, contenuti del sito, backup e ripristino |
+| Con account, non invitato | accesso Google senza invito | come l'ospite; può accettare un invito o riscattare il regalo; vede «Questo diario è privato» |
+| Membro (`member`) | invito del proprietario, accettato con la stessa email Google verificata | diario (leggere tutto, scrivere e modificare il proprio), foto, voti, raccolte, proposte di ricette |
+| Collaboratore (`collaborator`) | invito con quel ruolo; chi era proprietario prima del regalo | come il membro, più modificare ed eliminare voci, voti e foto altrui |
+| Proprietario (`owner`) | codice regalo; invito di un altro proprietario; la prima volta solo con `npm run owner:bootstrap` | tutto: catalogo, contenuti, accessi, proposte, candidate, spazio foto, backup, codice regalo |
 
-- Il primo login **non** rende owner nessuno. `claim_invite()` crea il membro solo se esiste un invito per l'email **confermata dal server** (`auth.users.email_confirmed_at`, scritta solo da Supabase Auth; Google la conferma al primo accesso) e concede esattamente il ruolo dell'invito. Fino al 16.12 bastava `user_metadata.email_verified` nel token, che l'utente può modificare da solo: con la registrazione via email attiva, un impostore poteva accettare l'invito di un altro, anche quello da owner. Corretto dalla migrazione `20261216000002`, con test di regressione (il test fallisce senza la correzione).
-- Un membro può cambiare solo il proprio nome visualizzato: il trigger `members_guard_update` rifiuta cambi di ruolo, email o id da chi non è owner.
-- L'ultimo owner non può essere rimosso né retrocesso (`protect_last_owner`).
-- Le funzioni di ruolo (`is_member`, `is_editor`, `is_owner`) sono `security definer` con `search_path` fissato.
+- Il primo accesso **non** rende proprietario nessuno. Non esiste un indirizzo dell'API che crei il primo
+  proprietario: serve il comando, cioè l'accesso all'account Cloudflare.
+- Un invito vale una volta, per l'email che Google dichiara verificata, e concede esattamente il ruolo scritto.
+- L'ultimo proprietario non può essere rimosso né retrocesso (trigger nel database).
+- La matrice completa dei permessi è in `M09_ARCHITECTURE.md` §5; ogni riga ha un test in `worker/test/`.
 
-## Tabelle e policy (`supabase/migrations/`)
+## Accesso e sessioni
 
-| Tabella | Lettura | Scrittura |
-| --- | --- | --- |
-| `members` | membri | update del proprio nome; delete solo owner |
-| `invites` | solo owner | solo owner |
-| `recipes` (override, tombstone, ricette nuove) | tutti (il catalogo è pubblico) | insert/update editor; delete owner |
-| `site_settings` (dedica, storia, profilo, nomi categorie) | tutti per le chiavi pubbliche; `dedication` e `story` solo membri | solo owner |
-| `collections` | solo le proprie | solo le proprie |
-| `diary_entries`, `diary_ratings`, `diary_photos` | membri | autore o editor; delete autore o editor. `created_by` non si può cambiare (trigger `keep_created_by`, migrazione `20261216000001`): un editor non può "prendersi" una voce altrui |
+- OpenID Connect con Google, lato server: codice di autorizzazione, PKCE (S256), `state`, `nonce`.
+  Il *client secret* sta solo nel Worker.
+- La persona è riconosciuta dal suo identificativo Google, non dall'email.
+- Sessione: valore casuale in un cookie `__Host-pastata_session` (HttpOnly, Secure, SameSite=Lax); nel database
+  c'è solo la sua impronta. Durata fissa 90 giorni. Nessun token in `localStorage`.
+- Ogni richiesta che modifica qualcosa deve arrivare dalla stessa origine e portare l'intestazione `X-Pastata`.
+  Nessuna intestazione CORS. Con il dominio configurato l'API risponde solo su quell'indirizzo, e in produzione solo in HTTPS.
+- Dopo l'accesso si torna solo a pagine interne (`safeNext`, nel Worker e nel sito).
 
-Storage: bucket `diary-photos` **privato** (`public = false`), 5 MB per file, solo `image/webp` e `image/jpeg`. Il percorso deve essere `entries/<uuid voce esistente>/<uuid>.webp|jpg`. Lettura solo per i membri, tramite **URL firmati di 10 minuti**. Elimina chi ha caricato la foto o un editor.
+## Foto
 
-## Test eseguiti (`npm run test:db`, Postgres 16 locale con shim di `auth`/`storage`)
+- Private: si leggono solo da `/api/photos/<id>`, con sessione e ruolo. Non esistono indirizzi pubblici o firmati.
+- Il telefono le ridimensiona e ricodifica (metadati e posizione GPS rimossi); il Worker ricontrolla i byte veri:
+  solo WebP o JPEG, senza EXIF/XMP/IPTC, massimo 500 KB e 4096 px, al massimo 12 per pastata.
+- Risposte `private, no-cache`, `nosniff`. Il service worker non le mette in cache.
 
-Risultato: **tutti superati**. Coprono:
+## Codice regalo
 
-1. Un estraneo autenticato non diventa membro, non legge il diario, non si auto-assegna un ruolo (insert in `members` e update del ruolo rifiutati).
-2. Il primo login non rende owner; l'invito owner sì.
-3. Un membro legge il diario e scrive le proprie voci, non modifica quelle altrui, non gestisce accessi e non può promuoversi.
-4. Le raccolte di un utente non sono visibili a un altro.
-5. Anonimo: catalogo e impostazioni pubbliche sì; diario, foto, membri, inviti no.
-6. Un collaboratore modifica ricette ma non elimina e non gestisce accessi.
-7. Un membro rimosso perde subito l'accesso.
-8. Storage: niente upload fuori dal percorso previsto o verso voci inesistenti; niente lettura per non membri.
-9. (16.12) Impostazione `story`: la scrive solo l'owner, la leggono solo i membri; chiavi sconosciute rifiutate; anonimi non vedono né storia né dedica.
-10. (16.12) Nessuno riassegna `created_by` di voci, voti o foto, nemmeno su righe proprie o da collaboratore.
-11. (16.12) Un account con email non confermata ma `user_metadata.email_verified = true` non accetta l'invito; l'invito resta libero.
-12. (16.12) Cancellare un account non cancella né blocca il diario: le sue voci e i suoi voti restano senza autore.
+Circa 100 bit, mostrato una volta; nel database solo il suo HMAC con un segreto del Worker; riscatto atomico e
+unico; limiti ai tentativi. Dettagli: `GIFT_REDEMPTION.md`.
 
-Limite: gli shim locali imitano `auth.uid()`, `auth.jwt()` e `storage.objects`, non sono il server Supabase. Dopo il deploy va ripetuta la verifica manuale (vedi `DEPLOYMENT_GUIDE.md` §9).
+## Le ricette di Seppia e la riscrittura (M10)
 
-## Frontend
+- Scrive solo l'account che ha riscattato il regalo (`requireSeppia`, su ogni rotta `/api/seppia/*`): non conta il
+  ruolo, il nome, l'email o l'ordine di accesso. Le rotte generiche del catalogo non possono toccare quelle ricette.
+- Bozze, racconti originali e proposte dell'AI non escono da nessuna rotta pubblica. Le risposte pubbliche non
+  contengono email, identificativi Google o dati di sessione.
+- Al modello vanno solo titolo, formato, persone, ingredienti, tempi dichiarati e racconto. Il racconto è trattato
+  come dato, non come istruzione; il modello non ha strumenti né accesso al database.
+- La risposta del modello non si applica mai da sola: passa da controlli fissi e dall'approvazione di Seppia.
+- Nei registri restano solo contatori: mai il testo. Workers AI, secondo i documenti di Cloudflare letti il
+  19.12.2026, non conserva richieste e risposte e non le usa per addestrare modelli.
+- Chi possiede l'account Cloudflare può intervenire sul database con gli strumenti di Cloudflare: è un privilegio
+  dell'infrastruttura, non una funzione del sito. Dettagli: `M10_ARCHITECTURE.md` §2, `M10_AI_REWRITE.md`.
 
-- **Nessun segreto nel bundle.** Il browser riceve solo `VITE_SUPABASE_URL` e la chiave **pubblicabile** (prevista dalla documentazione di Supabase per il client, protetta dalle RLS). La `service_role` esiste solo nella dashboard e, se serve, nella shell locale di chi lancia `npm run import:pastata-001`: mai in `.env.local`, mai nel repository.
-- **OAuth**: flusso PKCE di supabase-js; il parametro `next` del callback è accettato solo come percorso interno (`safeNext`: niente URL assoluti, niente `//`).
-- **XSS**: React fa l'escaping; nessun `dangerouslySetInnerHTML` con dati utente. Gli SVG delle illustrazioni sono generati dal codice, non da input.
-- **Upload**: validazione di tipo e dimensione, ricodifica su canvas (EXIF e GPS rimossi), limite finale 5 MB, poi validazione del bucket lato server.
-- **Dati personali solo in memoria**: diario e foto non vanno in `localStorage` né nella cache del service worker. Al logout si rimuovono la sessione Supabase (`sb-*`), le chiavi locali private e la `sessionStorage`, e lo stato del diario in memoria viene azzerato.
-- **Service worker**: precache solo degli asset statici e del catalogo; `runtimeCaching` vuoto (niente risposte Supabase, token o foto); `/auth/*` escluso dal fallback di navigazione.
-- **Backend in memoria per i test E2E**: si attiva solo con `--mode e2e`. Il build di produzione si interrompe se `VITE_E2E_MEMORY_BACKEND=true`.
-- **Nessun analytics, nessun tracking, nessun font o script di terzi.**
+## Sito
+
+- **Nessun segreto nel bundle**: il sito non ha chiavi né variabili d'ambiente di backend.
+- **XSS**: React fa l'escaping; nessun `dangerouslySetInnerHTML` con dati utente. Gli SVG sono generati dal codice.
+- **Dati personali solo in memoria**: diario e foto non vanno in `localStorage` né nella cache del service worker.
+- **Service worker**: precache dei soli file statici e del catalogo; `runtimeCaching` vuoto; `/api/*` e `/auth/*`
+  esclusi dal ritorno a `index.html`.
+- **Backend in memoria per i test**: si attiva solo con `--mode e2e`. La build vera si interrompe se è acceso.
+- **Nessun analytics, nessun tracciamento, nessun font o script di terzi.** Informativa: pagina `/privacy`.
 
 ## Versione demo (GitHub Pages)
 
-La demo è un **build separato** (`npm run build:demo`), non un interruttore della versione vera.
+La demo è una **build separata** (`npm run build:demo`), non un interruttore della versione vera.
 
-- `__DEMO__` è sostituito con `true`/`false` al momento del build. Nel build live il backend demo, la pagina `/demo` e il banner non esistono (verificato da `scripts/check-build.mjs` e da un test E2E): non c'è parametro, URL o valore in `localStorage` che li attivi.
-- Il build demo **si ferma** se trova `VITE_SUPABASE_URL` o `VITE_SUPABASE_PUBLISHABLE_KEY`, e `check-build` lo rifiuta se contiene un indirizzo `*.supabase.co`, la libreria Supabase o una chiave. La CSP della demo ha `connect-src 'self'`: il browser blocca qualsiasi chiamata esterna. Un test E2E registra tutte le richieste di una sessione completa: nessuna esce dall'origine.
-- Persone di prova (Seppia, Pietro, Ospite) con ruoli **solo locali**: non esistono su Supabase, non si esportano e non si importano. Cambiare `localStorage` fa solo diventare un'altra persona di prova, in una demo senza dati reali.
-- Niente login Google, nemmeno simulato; email solo nel dominio riservato `@demo.invalid` (gli inviti della demo rifiutano indirizzi veri).
-- Dati e foto restano in IndexedDB di quel browser. Le foto sono Blob, mai Base64 in `localStorage`. Prima di caricare una foto la demo avvisa di usare foto di prova.
-- Nessun dato demo entra mai nella versione vera: l'esportazione della pagina `/demo` ha un formato proprio (`pastata-demo-export`) che il pannello non accetta, e i backup scaricati dal pannello della demo portano `origin: "demo"` e la versione vera li rifiuta.
-- GitHub Pages non applica `public/_headers`: CSP e `noindex` sono nel meta tag; `frame-ancestors` e HSTS non si possono impostare lì (limite noto, accettabile per una demo senza dati reali).
+- `__DEMO__` è sostituito al momento della build. Nella build vera il backend demo, la pagina `/demo` e il banner
+  non esistono; nella demo non esiste il codice che parla con l'API. `check-build` verifica entrambe le cose.
+- Persone di prova con ruoli **solo locali**; niente accesso Google, nemmeno simulato; email solo `@demo.invalid`.
+- Dati e foto restano nell'IndexedDB di quel browser. Nessun dato demo entra nella versione vera: i backup portano
+  l'origine e la versione vera rifiuta quelli della demo.
+- GitHub Pages non applica `public/_headers`: CSP e `noindex` sono nel meta tag; `frame-ancestors` e HSTS non si
+  possono impostare lì (limite noto, accettabile per una demo senza dati veri).
 
-## Controlli automatici sui build
+## Controlli automatici sulle build
 
-`scripts/check-build.mjs` gira dopo ogni `npm run build` e `npm run build:demo`, e nel workflow di GitHub. Blocca:
-foto JPEG/HEIC e file privati, sourcemap, chiavi `service_role` o segrete, token GitHub/AWS, chiavi private, JWT con
-ruolo diverso da `anon`, indirizzi email personali; nella demo anche Supabase; nel live anche il codice demo e di test.
-Il workflow `deploy-demo.yml` rifiuta inoltre di pubblicare se in git sono tracciati file `private/` o foto JPEG.
+`scripts/check-build.mjs` gira dopo ogni `npm run build` e `npm run build:demo`, e nei workflow. Blocca: foto
+JPEG/HEIC e file privati, sourcemap, segreti (Google, sessioni, regalo, token Cloudflare, GitHub, AWS, chiavi
+private, qualsiasi JWT), indirizzi email personali, ogni traccia di Supabase; nella demo anche il codice dell'API;
+nella build vera anche il codice demo e di test, e controlla CSP e `noindex` di `_headers`.
+I workflow rifiutano di pubblicare se in git sono tracciati `private/`, `.dev.vars` o foto JPEG.
 
-## Header (`public/_headers`, Cloudflare Pages)
+## Intestazioni (`public/_headers` per le pagine; il Worker per l'API)
 
-- `Content-Security-Policy`: `default-src 'self'`; script e stili solo `'self'`; immagini `'self' data: blob: https://*.supabase.co`; connessioni `'self' https://*.supabase.co`; `frame-ancestors 'none'`; `object-src 'none'`; `base-uri 'self'`; `form-action 'self'`; `upgrade-insecure-requests`.
-- `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `X-Frame-Options: DENY`, `Cross-Origin-Opener-Policy: same-origin`, `Strict-Transport-Security`.
-- `Permissions-Policy`: fotocamera solo per il sito stesso; microfono, geolocalizzazione e pagamenti disattivati.
-- `X-Robots-Tag: noindex` su `/regalo`, `/diario*`, `/admin*`; `robots.txt` esclude anche `/profilo` e `/auth/`.
-
-Gli stessi header si applicano a `vite preview`, quindi i test E2E girano con la CSP attiva (verificato in `e2e/platform.spec.ts`).
+- Pagine: `Content-Security-Policy` con `default-src 'self'`, immagini `'self' data: blob:`, connessioni `'self'`,
+  `object-src 'none'`, `frame-ancestors 'none'`; `X-Content-Type-Options: nosniff`; `Referrer-Policy`;
+  `X-Frame-Options: DENY`; `Cross-Origin-Opener-Policy: same-origin`; HSTS; `Permissions-Policy` (fotocamera solo
+  per il sito, niente microfono, posizione, pagamenti). `X-Robots-Tag: noindex` su `/regalo`, `/diario`, `/admin`, `/profilo`.
+- API: `Cache-Control: no-store`, `nosniff`, `Referrer-Policy: no-referrer`, `X-Frame-Options: DENY`, CSP `default-src 'none'`.
 
 ## Repository pubblico
 
-- `private/` è in `.gitignore`: la foto di Pastata #001 non è mai entrata nel repository (verificabile con `git log --all -- private`).
-- `.env*` in `.gitignore` tranne `.env.example`.
-- Le dipendenze di `npm audit` segnalate come moderate riguardano strumenti di build (catena `workbox-build` → `minimatch`), non il codice che arriva al browser.
+- `private/`, `.dev.vars`, `.wrangler/` e `.env*` (tranne gli esempi) sono in `.gitignore`. La foto della
+  Pastata #001 non è mai entrata nel repository (verificabile con `git log --all -- private`).
+- `wrangler.jsonc` contiene identificativi di database e archivio, che non sono segreti.
+- Backup e cartoline con il codice si scrivono solo in `private/` o fuori dal repository.
 
-## Cose da fare dopo il deploy (umane)
+## Da fare con account veri
 
-- In Supabase: Auth → URL Configuration con i soli URL reali (vedi `DEPLOYMENT_GUIDE.md`).
-- Creare l'invito owner per l'email di Seppia dal SQL editor.
-- Ripetere a mano le verifiche del §9 della guida di deploy con due account Google reali.
-- Il **login Google reale non è stato testato**: in sviluppo non c'erano credenziali. I test E2E usano un backend in memoria che imita le sessioni.
-- Elenco completo dei punti aperti prima della versione vera: `docs/LIVE_RELEASE_CHECKLIST.md`.
+Accesso Google reale, permessi e foto su Cloudflare vero, dominio: `LIVE_RELEASE_CHECKLIST.md` sezione B.
+Niente di tutto questo è stato provato da chi ha scritto il codice.
+
+## Storico
+
+Fino a M08 i controlli erano policy Row Level Security di Postgres su Supabase (`legacy/supabase/`).
+La corrispondenza tra quelle regole e i controlli attuali è in `M09_MIGRATION_AUDIT.md` §4.

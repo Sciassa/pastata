@@ -272,7 +272,7 @@ describe('riconciliazione catalogo statico ↔ backend', () => {
     expect(arch.recipes).toEqual([]);
     expect(arch.archived[0]!.id).toBe(a.id);
   });
-  it('una scrittura diretta non pubblica candidate, non riattiva archiviate, non supera il tetto (M08)', () => {
+  it('una scrittura diretta non pubblica candidate, non riattiva archiviate (M08)', () => {
     const arch = makeRecipe({ id: 'archiviata', number: 600 });
     const res = reconcile(
       [a],
@@ -287,18 +287,21 @@ describe('riconciliazione catalogo statico ↔ backend', () => {
     expect(res.recipes[0]!.title).toBe(a.title);
     expect(res.archived.map((r) => r.id)).toEqual(['archiviata']);
     expect(res.invalid).toEqual(['candidata-coda', a.id]);
-    const n1 = makeRecipe({ id: 'n1', number: 701 });
-    const n2 = makeRecipe({ id: 'n2', number: 702 });
-    const cap = reconcile(
-      [a, b],
-      [
-        { id: 'n2', status: 'active', origin: 'custom', data: n2, updated_at: '2026-12-02' },
-        { id: 'n1', status: 'active', origin: 'custom', data: n1, updated_at: '2026-12-01' },
-      ],
-      { max: 3 },
-    );
-    expect(cap.recipes.map((r) => r.id)).toEqual([a.id, b.id, 'n1']);
-    expect(cap.archived.map((r) => r.id)).toEqual(['n2']);
+  });
+  it('nessun numero massimo: 213 ricette di base e 40 nuove restano tutte attive (253), nell’ordine dei numeri', () => {
+    const base = Array.from({ length: 213 }, (_, i) => makeRecipe({ id: `s${i}`, slug: `s${i}`, number: i + 1 }));
+    const rows = Array.from({ length: 40 }, (_, i) => ({
+      id: `n${i}`,
+      status: 'active' as const,
+      origin: 'custom' as const,
+      data: makeRecipe({ id: `n${i}`, slug: `n${i}`, number: 300 + i }),
+      updated_at: `2026-12-${String(1 + (i % 28)).padStart(2, '0')}`,
+    }));
+    const res = reconcile(base, rows);
+    expect(res.recipes).toHaveLength(253);
+    expect(res.archived).toHaveLength(0);
+    expect(res.invalid).toEqual([]);
+    expect(res.recipes.at(-1)!.id).toBe('n39');
   });
   it('ricalcola la velocità delle righe salvate con la scala precedente', () => {
     const old = makeRecipe({ id: 'vecchia', number: 501 });
@@ -370,19 +373,19 @@ describe('reperibilità', () => {
   });
 });
 
-describe('tetto di 215: conteggio unico di app, database e pubblicazione (M08)', () => {
+describe('conteggio delle ricette attive: uno solo per app e database', () => {
   const S = ['s1', 's2', 's3'];
   const row = (id: string, origin: 'catalog' | 'custom', status: 'active' | 'archived' | 'deleted') => ({ id, origin, status });
   it('conta statiche attive e nuove attive', () => {
     expect(countActive(S, [])).toBe(3);
     expect(countActive(S, [row('n1', 'custom', 'active'), row('n2', 'custom', 'archived')])).toBe(4);
   });
-  it('archiviare o eliminare una statica libera un posto; modificarla no', () => {
+  it('una statica archiviata o eliminata non conta; modificarla non cambia il conto', () => {
     expect(countActive(S, [row('s1', 'catalog', 'archived')])).toBe(2);
     expect(countActive(S, [row('s2', 'catalog', 'deleted')])).toBe(2);
     expect(countActive(S, [row('s3', 'catalog', 'active')])).toBe(3);
   });
-  it('archiviare una nuova libera un posto; una nuova con id statico non conta due volte', () => {
+  it('una nuova archiviata non conta; una nuova con id statico non conta due volte', () => {
     expect(countActive(S, [row('n1', 'custom', 'archived')])).toBe(3);
     expect(countActive(S, [row('s1', 'custom', 'active')])).toBe(3);
   });

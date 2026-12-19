@@ -24,6 +24,9 @@ const routes: RouteObject[] = [
       { path: 'ricette', lazy: lazy(() => import('./pages/Catalog')) },
       { path: 'ricette/:slug', lazy: lazy(() => import('./pages/RecipeDetail')) },
       { path: 'ricette/:slug/cucina', lazy: lazy(() => import('./pages/CookMode')) },
+      { path: 'le-ricette-di-seppia', lazy: lazy(() => import('./pages/SeppiaRecipes')) },
+      { path: 'le-ricette-di-seppia/nuova', lazy: lazy(() => import('./pages/SeppiaEditor')) },
+      { path: 'le-ricette-di-seppia/:id/modifica', lazy: lazy(() => import('./pages/SeppiaEditor')) },
       { path: 'estrai', lazy: lazy(() => import('./pages/Draw')) },
       { path: 'spesa', lazy: lazy(() => import('./pages/Shopping')) },
       { path: 'in-casa', lazy: lazy(() => import('./pages/Pantry')) },
@@ -39,6 +42,7 @@ const routes: RouteObject[] = [
       { path: 'la-nostra-storia', lazy: lazy(() => import('./pages/Story')) },
       { path: 'regalo', lazy: lazy(() => import('./pages/Gift')) },
       { path: 'profilo', lazy: lazy(() => import('./pages/Profile')) },
+      { path: 'privacy', lazy: lazy(() => import('./pages/Privacy')) },
       { path: 'auth/callback', lazy: lazy(() => import('./pages/AuthCallback')) },
       // Solo nel build demo: nel build live la route non esiste e la pagina non entra nel bundle.
       ...(__DEMO__ ? [{ path: 'demo', lazy: lazy(() => import('./pages/Demo')) }] : []),

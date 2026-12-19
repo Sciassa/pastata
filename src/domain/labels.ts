@@ -33,7 +33,7 @@ export const TECHNIQUE_LABEL: Record<Technique, string> = {
   toast: 'Tostare', simmer: 'Sobbollire', blend: 'Frullare', whisk: 'Sbattere', roast: 'Arrostire', drain: 'Scolare',
   'reserve-water': "Tenere l'acqua di cottura", toss: 'Saltare in padella', emulsify: 'Mantecare', plate: 'Impiattare', rest: 'Riposare',
   marinate: 'Marinare', bake: 'Infornare', mix: 'Mescolare', zest: 'Grattugiare la scorza', crisp: 'Rendere croccante',
-  knead: 'Impastare', roll: 'Tirare la sfoglia', shape: 'Formare la pasta',
+  knead: 'Impastare', roll: 'Tirare la sfoglia', shape: 'Formare la pasta', other: 'Passaggio',
 };
 
 export const ALLERGEN_LABEL: Record<string, string> = {

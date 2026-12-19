@@ -1,0 +1,57 @@
+/**
+ * PASTATA?! — configurazione Cloudflare (un solo Worker: sito statico + API).
+ *
+ * - Le pagine e i file del sito (cartella dist/) sono Static Assets: vengono serviti senza eseguire il Worker.
+ * - Solo /api/* esegue il codice in worker/index.ts (D1 per i dati, KV per le foto private).
+ * - Due ambienti separati, ognuno con il suo database e il suo archivio foto:
+ *     produzione  → Worker "pastata"        (comandi con --env production)
+ *     prova       → Worker "pastata-prova"  (comandi con --env preview)
+ *   In locale (wrangler dev) si usa la configurazione di base qui sotto, con dati finti sul computer.
+ * - Gli identificativi di D1 e KV (database_id, id) li scrive `npm run cloudflare:setup`. Non sono segreti.
+ * - I segreti (GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, SESSION_SECRET, GIFT_PEPPER) NON stanno qui:
+ *   `npm run cloudflare:secrets` li carica nel Worker; in locale stanno in .dev.vars (ignorato da git).
+ */
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "pastata-locale",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "observability": { "enabled": true },
+  "vars": { "ENVIRONMENT": "local", "APP_ORIGINS": "" },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "pastata-locale", "database_id": "00000000-0000-0000-0000-000000000000", "migrations_dir": "worker/migrations" }
+  ],
+  "kv_namespaces": [{ "binding": "PHOTOS", "id": "00000000000000000000000000000000" }],
+  "env": {
+    "preview": {
+      "name": "pastata-prova",
+      "workers_dev": true,
+      "vars": { "ENVIRONMENT": "preview", "APP_ORIGINS": "" },
+      "d1_databases": [
+        { "binding": "DB", "database_name": "pastata-prova", "database_id": "DA_CONFIGURARE", "migrations_dir": "worker/migrations" }
+      ],
+      "kv_namespaces": [{ "binding": "PHOTOS", "id": "DA_CONFIGURARE" }],
+      // Workers AI: serve solo a «Riscrivi in stile PASTATA?!» (docs/M10_AI_REWRITE.md). Incluso nel piano gratuito;
+      // per spegnerlo senza toccare il resto: variabile AI_REWRITE = "off".
+      "ai": { "binding": "AI" }
+    },
+    "production": {
+      "name": "pastata",
+      "workers_dev": true,
+      "vars": { "ENVIRONMENT": "production", "APP_ORIGINS": "" },
+      "d1_databases": [
+        { "binding": "DB", "database_name": "pastata", "database_id": "DA_CONFIGURARE", "migrations_dir": "worker/migrations" }
+      ],
+      "kv_namespaces": [{ "binding": "PHOTOS", "id": "DA_CONFIGURARE" }],
+      "ai": { "binding": "AI" }
+    }
+  }
+}

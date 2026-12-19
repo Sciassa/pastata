@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
-import { ArrowLeft, ArrowRight, Plus, Trash2, ChevronUp, ChevronDown } from 'lucide-react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { useCatalog } from '@/state/catalog';
 import { useAuth } from '@/state/auth';
 import { useToast } from '@/state/toast';
@@ -9,29 +9,26 @@ import {
   CATEGORIES,
   CATEGORY_LABELS,
   CUISINES,
-  HERO_GLYPHS,
   PASTA_SHAPES,
   RecipeSchema,
-  SAUCES,
-  TECHNIQUES,
-  UNITS,
   type Diet,
   type Ingredient,
-  type Recipe,
+  isEditorial,
+  type EditorialRecipe as Recipe,
   type Step,
 } from '@/domain/schema';
-import { ALLERGEN_LABEL, CUISINE_LABEL, PASTA_LABEL, TECHNIQUE_LABEL } from '@/domain/labels';
+import { ALLERGEN_LABEL, CUISINE_LABEL, PASTA_LABEL } from '@/domain/labels';
 import { RATING_LABELS, speedFromMinutes } from '@/domain/ratings';
 import { classifyAvailability } from '@/domain/availability';
 import { dietFlags } from '@/domain/ingredients';
-import { MAX_ACTIVE_RECIPES, nextNumber } from '@/domain/reconcile';
+import { nextNumber } from '@/domain/reconcile';
 import { canonicalUrl, shortHash, slugify } from '@/domain/text';
 import { MembersOnly } from '@/components/Gate';
 import { ChipToggle } from '@/components/Filters';
+import { IllustrationFields, IngredientRows, RatingChoice, StepRows } from '@/components/RecipeFields';
 import { RecipeVisual } from '@/components/RecipeVisual';
 import { EmptyState } from '@/components/States';
 import { usePageTitle } from '@/lib/usePageTitle';
-import { syncCatalogLimits } from '@/lib/catalogLimits';
 
 const STEPS = ['Fonte', 'Base', 'Ingredienti', 'Procedimento', 'Valutazioni', 'Controllo'] as const;
 const lines = (s: string) => s.split('\n').map((x) => x.trim()).filter(Boolean);
@@ -123,7 +120,14 @@ function Gatekeeper({ id }: { id?: string }) {
         </p>
       </EmptyState>
     );
-  const existing = id ? byId.get(id) : undefined;
+  const found = id ? byId.get(id) : undefined;
+  if (found && !isEditorial(found))
+    return (
+      <EmptyState title="Questa è una ricetta di Seppia" pose="seppia" action={<Link to="/le-ricette-di-seppia" className="btn btn--ink">Le ricette di Seppia</Link>}>
+        <p>Le ricette personali si scrivono e si modificano dalla loro sezione, e può farlo solo Seppia.</p>
+      </EmptyState>
+    );
+  const existing = found;
   if (id && !existing) return <EmptyState title="Ricetta non trovata" action={<Link to="/admin" className="btn btn--ink">Pannello</Link>} />;
   // ?fonte=… dalla coda del catalogo o da una proposta: precompila solo il link (il resto si scrive a mano).
   const fonte = params.get('fonte');
@@ -149,23 +153,11 @@ function Wizard({ initial, isNew }: { initial: Recipe; isNew: boolean }) {
   const [spicy, setSpicy] = useState(initial.diets.includes('piccante'));
   const [saving, setSaving] = useState(false);
   const { backend } = useAuth();
-  const { reload, staticRecipes, recipes: activeRecipes } = useCatalog();
-  // M08: tetto di 215 attive (lo impone anche il database); una modifica a una ricetta esistente passa sempre.
-  const full = isNew && activeRecipes.length >= MAX_ACTIVE_RECIPES;
+  const { reload, staticRecipes } = useCatalog();
   const toast = useToast();
   const navigate = useNavigate();
   const set = (patch: Partial<Recipe>) => setR((x) => ({ ...x, ...patch }));
   const setSource = (patch: Partial<Recipe['source']>) => setR((x) => ({ ...x, source: { ...x.source, ...patch } }));
-  const setIng = (i: number, patch: Partial<Ingredient>) => setR((x) => ({ ...x, ingredients: x.ingredients.map((g, k) => (k === i ? { ...g, ...patch } : g)) }));
-  const setStepAt = (i: number, patch: Partial<Step>) => setR((x) => ({ ...x, steps: x.steps.map((g, k) => (k === i ? { ...g, ...patch } : g)) }));
-  const move = <T,>(list: T[], i: number, d: number) => {
-    const j = i + d;
-    if (j < 0 || j >= list.length) return list;
-    const c = [...list];
-    [c[i], c[j]] = [c[j]!, c[i]!];
-    return c;
-  };
-
   /** Ricetta finale: campi derivati calcolati qui (velocità dal tempo, diete dagli ingredienti). */
   const final = useMemo((): Recipe => {
     const names = r.ingredients.map((i) => i.name).filter(Boolean);
@@ -201,10 +193,9 @@ function Wizard({ initial, isNew }: { initial: Recipe; isNew: boolean }) {
   const issues = check.success ? [] : check.error.issues.map((i) => `${i.path.join(' › ')}: ${i.message}`);
 
   const save = async () => {
-    if (!check.success || !backend || full) return;
+    if (!check.success || !backend) return;
     setSaving(true);
     try {
-      await syncCatalogLimits(backend, staticRecipes);
       await backend.upsertRecipe({ id: final.id, status: 'active', origin: staticRecipes.some((x) => x.id === final.id) ? 'catalog' : 'custom', data: check.data });
       await reload();
       toast.show(isNew ? 'Ricetta aggiunta al catalogo.' : 'Ricetta aggiornata.');
@@ -326,50 +317,25 @@ function Wizard({ initial, isNew }: { initial: Recipe; isNew: boolean }) {
         {step === 2 && (
           <>
             <p className="t-small t-muted">Dosi per {r.servings} persone. Lascia vuota la quantità per “q.b.”.</p>
-            <ul className="edit-list">
-              {r.ingredients.map((g, i) => (
-                <li key={i} className="edit-row">
-                  <input aria-label="Ingrediente" className="input edit-row__name" value={g.name} onChange={(e) => setIng(i, { name: e.target.value })} placeholder="es. pecorino romano" maxLength={80} />
-                  <input aria-label="Quantità" className="input input--short" type="number" min={0} step="any" value={g.qty ?? ''} onChange={(e) => setIng(i, { qty: e.target.value ? Number(e.target.value) : null, unit: e.target.value ? (g.unit === 'qb' ? 'g' : g.unit) : 'qb' })} />
-                  <select aria-label="Unità" className="input input--short" value={g.unit} onChange={(e) => setIng(i, { unit: e.target.value as Ingredient['unit'] })}>
-                    {UNITS.map((u) => (
-                      <option key={u} value={u}>
-                        {u === 'qb' ? 'q.b.' : u}
-                      </option>
-                    ))}
-                  </select>
-                  <select aria-label="Gruppo" className="input input--short" value={g.group} onChange={(e) => setIng(i, { group: e.target.value as Ingredient['group'] })}>
-                    <option value="pasta">pasta</option>
-                    <option value="condimento">condimento</option>
-                    <option value="guarnizione">per finire</option>
-                    <option value="dispensa">dispensa</option>
-                  </select>
+            <IngredientRows<Ingredient>
+              rows={r.ingredients}
+              onChange={(ingredients) => set({ ingredients })}
+              blank={() => ({ name: '', qty: null, unit: 'qb', group: 'condimento', essential: false, optional: false, pantry: false })}
+              max={30}
+              extra={(g, patch) => (
+                <>
                   <label className="mini-check">
-                    <input type="checkbox" checked={g.essential} onChange={(e) => setIng(i, { essential: e.target.checked })} /> essenziale
+                    <input type="checkbox" checked={g.essential} onChange={(e) => patch({ essential: e.target.checked })} /> essenziale
                   </label>
                   <label className="mini-check">
-                    <input type="checkbox" checked={g.optional} onChange={(e) => setIng(i, { optional: e.target.checked })} /> facoltativo
+                    <input type="checkbox" checked={g.optional} onChange={(e) => patch({ optional: e.target.checked })} /> facoltativo
                   </label>
                   <label className="mini-check">
-                    <input type="checkbox" checked={g.pantry} onChange={(e) => setIng(i, { pantry: e.target.checked })} /> di solito in casa
+                    <input type="checkbox" checked={g.pantry} onChange={(e) => patch({ pantry: e.target.checked })} /> di solito in casa
                   </label>
-                  <span className="edit-row__tools">
-                    <button type="button" className="icon-btn icon-btn--sm" aria-label="Sposta su" onClick={() => set({ ingredients: move(r.ingredients, i, -1) })}>
-                      <ChevronUp size={16} aria-hidden="true" />
-                    </button>
-                    <button type="button" className="icon-btn icon-btn--sm" aria-label="Sposta giù" onClick={() => set({ ingredients: move(r.ingredients, i, 1) })}>
-                      <ChevronDown size={16} aria-hidden="true" />
-                    </button>
-                    <button type="button" className="icon-btn icon-btn--sm" aria-label="Elimina ingrediente" onClick={() => set({ ingredients: r.ingredients.filter((_, k) => k !== i) })}>
-                      <Trash2 size={16} aria-hidden="true" />
-                    </button>
-                  </span>
-                </li>
-              ))}
-            </ul>
-            <button type="button" className="btn btn--ghost" onClick={() => set({ ingredients: [...r.ingredients, { name: '', qty: null, unit: 'qb', group: 'condimento', essential: false, optional: false, pantry: false }] })} disabled={r.ingredients.length >= 30}>
-              <Plus size={16} aria-hidden="true" /> Ingrediente
-            </button>
+                </>
+              )}
+            />
             <div className="field">
               <label htmlFor="e-eq">Attrezzatura (una per riga)</label>
               <textarea id="e-eq" className="input" rows={2} value={equip} onChange={(e) => setEquip(e.target.value)} />
@@ -379,39 +345,7 @@ function Wizard({ initial, isNew }: { initial: Recipe; isNew: boolean }) {
 
         {step === 3 && (
           <>
-            <ol className="edit-list">
-              {r.steps.map((s, i) => (
-                <li key={i} className="edit-step">
-                  <div className="edit-step__head">
-                    <span className="t-data">{String(i + 1).padStart(2, '0')}</span>
-                    <select aria-label="Tecnica" className="input" value={s.technique} onChange={(e) => setStepAt(i, { technique: e.target.value as Step['technique'] })}>
-                      {TECHNIQUES.map((t) => (
-                        <option key={t} value={t}>
-                          {TECHNIQUE_LABEL[t]}
-                        </option>
-                      ))}
-                    </select>
-                    <input aria-label="Minuti" className="input input--short" type="number" min={0} max={120} placeholder="min" value={s.minutes ?? ''} onChange={(e) => setStepAt(i, { minutes: e.target.value ? Number(e.target.value) : null })} />
-                    <input aria-label="Timer in minuti" className="input input--short" type="number" min={0.5} max={120} step={0.5} placeholder="timer" value={s.timerMin ?? ''} onChange={(e) => setStepAt(i, { timerMin: e.target.value ? Number(e.target.value) : null })} />
-                    <span className="edit-row__tools">
-                      <button type="button" className="icon-btn icon-btn--sm" aria-label="Sposta su" onClick={() => set({ steps: move(r.steps, i, -1) })}>
-                        <ChevronUp size={16} aria-hidden="true" />
-                      </button>
-                      <button type="button" className="icon-btn icon-btn--sm" aria-label="Sposta giù" onClick={() => set({ steps: move(r.steps, i, 1) })}>
-                        <ChevronDown size={16} aria-hidden="true" />
-                      </button>
-                      <button type="button" className="icon-btn icon-btn--sm" aria-label="Elimina passaggio" onClick={() => set({ steps: r.steps.filter((_, k) => k !== i) })}>
-                        <Trash2 size={16} aria-hidden="true" />
-                      </button>
-                    </span>
-                  </div>
-                  <textarea aria-label={`Passaggio ${i + 1}`} className="input" rows={3} maxLength={700} value={s.text} onChange={(e) => setStepAt(i, { text: e.target.value })} />
-                </li>
-              ))}
-            </ol>
-            <button type="button" className="btn btn--ghost" onClick={() => set({ steps: [...r.steps, { text: '', minutes: null, timerMin: null, technique: 'toss' }] })} disabled={r.steps.length >= 14}>
-              <Plus size={16} aria-hidden="true" /> Passaggio
-            </button>
+            <StepRows<Step> rows={r.steps} onChange={(steps) => set({ steps })} blank={() => ({ text: '', minutes: null, timerMin: null, technique: 'toss' })} max={14} />
             <div className="field">
               <label htmlFor="e-subs">Sostituzioni (una per riga)</label>
               <textarea id="e-subs" className="input" rows={3} value={subs} onChange={(e) => setSubs(e.target.value)} />
@@ -430,16 +364,7 @@ function Wizard({ initial, isNew }: { initial: Recipe; isNew: boolean }) {
         {step === 4 && (
           <>
             {(['cost', 'complexity'] as const).map((k) => (
-              <fieldset key={k} className="field">
-                <legend>{k === 'cost' ? 'Costo' : 'Complessità'}</legend>
-                <div className="seg-row seg-row--wrap" role="radiogroup">
-                  {[1, 2, 3, 4, 5].map((n) => (
-                    <button key={n} type="button" role="radio" aria-checked={r.ratings[k] === n} className={`seg ${r.ratings[k] === n ? 'is-on' : ''}`} onClick={() => set({ ratings: { ...r.ratings, [k]: n } })}>
-                      <span className="t-data">{n}</span> {RATING_LABELS[k][n]}
-                    </button>
-                  ))}
-                </div>
-              </fieldset>
+              <RatingChoice key={k} kind={k} value={r.ratings[k]} onChange={(n) => set({ ratings: { ...r.ratings, [k]: n } })} />
             ))}
             <p className="t-small t-muted">
               Velocità calcolata dal tempo totale: <strong>{RATING_LABELS.speed[speedFromMinutes(r.times.total)]}</strong> ({r.times.total} min).
@@ -461,25 +386,7 @@ function Wizard({ initial, isNew }: { initial: Recipe; isNew: boolean }) {
                 <input aria-label={`${l}: perché`} className="input" placeholder="Perché funziona (acidità, grassezza, piccante…)" value={r.pairing[k].why} maxLength={320} onChange={(e) => set({ pairing: { ...r.pairing, [k]: { ...r.pairing[k], why: e.target.value } } })} />
               </fieldset>
             ))}
-            <div className="field-grid">
-              <div className="field">
-                <label htmlFor="e-sauce">Colore del condimento (illustrazione)</label>
-                <select id="e-sauce" className="input" value={r.visual.sauce} onChange={(e) => set({ visual: { ...r.visual, sauce: e.target.value as Recipe['visual']['sauce'] } })}>
-                  {SAUCES.map((s) => (
-                    <option key={s} value={s}>
-                      {s}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            </div>
-            <ChipToggle
-              legend="Ingredienti disegnati (fino a 4)"
-              options={HERO_GLYPHS}
-              labels={Object.fromEntries(HERO_GLYPHS.map((h) => [h, h.replace(/-/g, ' ')])) as Record<(typeof HERO_GLYPHS)[number], string>}
-              selected={r.visual.hero}
-              onChange={(hero) => hero.length && set({ visual: { ...r.visual, hero: hero.slice(-4) } })}
-            />
+            <IllustrationFields sauce={r.visual.sauce} hero={r.visual.hero} onChange={(v) => set({ visual: { ...r.visual, ...v } })} />
             <div className="field">
               <label htmlFor="e-adapt">Adattamenti rispetto alla fonte</label>
               <textarea id="e-adapt" className="input" rows={2} maxLength={900} value={r.editorial.adapted} onChange={(e) => set({ editorial: { ...r.editorial, adapted: e.target.value } })} />
@@ -496,11 +403,6 @@ function Wizard({ initial, isNew }: { initial: Recipe; isNew: boolean }) {
             <p className="t-small t-muted">
               N. {final.number} · {final.ingredients.length} ingredienti · {final.steps.length} passaggi · {final.times.total} min
             </p>
-            {full && (
-              <div className="callout callout--warn" role="alert">
-                <p>Il catalogo è pieno: {MAX_ACTIVE_RECIPES} ricette attive. Per aggiungerne una, archiviane prima un'altra dal pannello.</p>
-              </div>
-            )}
             {issues.length ? (
               <div className="callout callout--warn" role="alert">
                 <p>Prima di salvare manca qualcosa:</p>
@@ -526,7 +428,7 @@ function Wizard({ initial, isNew }: { initial: Recipe; isNew: boolean }) {
             Avanti <ArrowRight size={18} aria-hidden="true" />
           </button>
         ) : (
-          <button type="button" className="btn btn--primary" onClick={() => void save()} disabled={!check.success || saving || full}>
+          <button type="button" className="btn btn--primary" onClick={() => void save()} disabled={!check.success || saving}>
             {saving ? 'Salvo…' : 'Salva ricetta'}
           </button>
         )}

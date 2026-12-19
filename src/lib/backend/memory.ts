@@ -4,6 +4,8 @@
  * Riproduce le regole di accesso principali delle policy RLS per poter testare l'interfaccia.
  */
 import type { RecipeRow } from '@/domain/reconcile';
+import type { ModelOutput } from '@/domain/rewrite/types';
+import { createLocalSeppia, seedSeppia, type LocalWork } from './seppia-local';
 import { BackendError, PRIVATE_SETTINGS, type Backend, type CatalogDecision, type DiaryEntry, type Invite, type Proposal, type Member, type Role, type SessionUser, type SettingKey } from './types';
 
 interface Db {
@@ -17,17 +19,25 @@ interface Db {
   blobs: Record<string, string>;
   proposals?: Proposal[];
   decisions?: CatalogDecision[];
+  /** M10: il quaderno di Seppia e chi è Seppia (nei test lo dichiara il login simulato). */
+  seppia?: LocalWork[];
+  seppiaId?: string | null;
+  /** Risposta di modello preparata da un test, per provare l'anteprima della riscrittura. */
+  testModel?: ModelOutput | null;
 }
 
 const KEY = 'pastata:e2e-db';
 function load(): Db {
+  let db: Db = { user: null, members: [], invites: [], recipes: [], settings: {}, collections: [], diary: [], blobs: {} };
   try {
     const raw = localStorage.getItem(KEY);
-    if (raw) return JSON.parse(raw) as Db;
+    if (raw) db = JSON.parse(raw) as Db;
   } catch {
     /* ignora */
   }
-  return { user: null, members: [], invites: [], recipes: [], settings: {}, collections: [], diary: [], blobs: {} };
+  // Come la migrazione del database vero: la ricetta di esempio c'è dal primo avvio, una volta sola.
+  if (seedSeppia(db)) localStorage.setItem(KEY, JSON.stringify(db));
+  return db;
 }
 
 export function createMemoryBackend(): Backend {
@@ -45,20 +55,53 @@ export function createMemoryBackend(): Backend {
 
   // Controlli per i test: login simulato con ruolo dichiarato.
   (window as unknown as { __pastataE2E: unknown }).__pastataE2E = {
-    login(email: string, r: Role | null, name = 'Test') {
+    /** `seppia: true` = questo account ha riscattato il regalo (vale finché un altro login non lo dichiara a sua volta). */
+    login(email: string, r: Role | null, name = 'Test', opts: { seppia?: boolean } = {}) {
       db = load();
       db.user = { id: 'u-' + email, email, name };
+      if (opts.seppia) db.seppiaId = db.user.id;
       if (r && !db.members.some((m) => m.userId === db.user!.id)) {
         db.members.push({ userId: db.user.id, email, displayName: name, role: r, createdAt: now() });
       }
       save();
       listeners.forEach((l) => l(db.user));
     },
+    logout() {
+      db = load();
+      db.user = null;
+      save();
+      listeners.forEach((l) => l(null));
+    },
     reset() {
       localStorage.removeItem(KEY);
       db = load();
     },
+    /** Prepara la risposta del «modello» per la prossima riscrittura (null = nessun modello: ripiego). */
+    setTestModel(out: ModelOutput | null) {
+      db = load();
+      db.testModel = out;
+      save();
+    },
   };
+
+  const isSeppia = () => Boolean(db.user) && db.seppiaId === db.user!.id;
+  const seppia = createLocalSeppia({
+    allowed: () => {
+      db = load();
+      return isSeppia();
+    },
+    async read() {
+      db = load();
+      return db;
+    },
+    async write(mut) {
+      const next = structuredClone(load());
+      mut(next);
+      db = next;
+      save();
+    },
+    testModel: () => load().testModel ?? null,
+  });
 
   return {
     kind: 'memory',
@@ -92,11 +135,21 @@ export function createMemoryBackend(): Backend {
     async myRole() {
       return role();
     },
+    async isSeppia() {
+      db = load();
+      return isSeppia();
+    },
+    seppia,
     async listRecipeRows() {
+      db = load();
       return db.recipes;
     },
     async upsertRecipe(row) {
       need(isOwner()); // M07: catalogo solo dell'owner (come le RLS)
+      // Come il server: le ricette di Seppia non passano dall'editor del ricettario.
+      if (db.recipes.some((r) => r.id === row.id && r.author === 'seppia') || (row.data as { personal?: unknown } | null)?.personal) {
+        throw new BackendError('Questa è una ricetta di Seppia: si modifica solo dalla sua sezione.', 'forbidden');
+      }
       db.recipes = db.recipes.filter((r) => r.id !== row.id).concat({ ...row, updated_at: now() });
       save();
     },

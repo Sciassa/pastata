@@ -33,6 +33,8 @@ export const TECHNIQUES = [
   'reserve-water', 'toss', 'emulsify', 'plate', 'rest', 'marinate', 'bake', 'mix', 'zest', 'crisp',
   // M07: pasta fatta a mano
   'knead', 'roll', 'shape',
+  // M10: passaggio senza una tecnica precisa (ricette personali: meglio nessuna etichetta che una inventata)
+  'other',
 ] as const;
 
 export const SAUCES = ['rosso', 'arancio', 'crema', 'bianco', 'verde', 'giallo', 'nero', 'marrone', 'rosa', 'olio'] as const;
@@ -76,3 +78,9 @@ export type PastaShape = (typeof PASTA_SHAPES)[number];
 export type Sauce = (typeof SAUCES)[number];
 export type Diet = (typeof DIETS)[number];
 export type Unit = (typeof UNITS)[number];
+
+/**
+ * Le ricette personali di Seppia hanno una numerazione a parte (da 10001): non incrocia mai quella del ricettario,
+ * che continua a crescere per conto suo.
+ */
+export const PERSONAL_NUMBER_BASE = 10000;

@@ -1,5 +1,6 @@
-# Controlli automatici su ogni pull request: tipi, lint, test unitari, build live e demo con i controlli di sicurezza.
-# Nessun segreto e nessun deploy.
+# Controlli automatici su ogni pull request: tipi, lint, test (sito, Worker, comandi), build vera e demo con i
+# controlli di sicurezza, prova di deploy senza pubblicare, test end-to-end sullo stack vero in locale.
+# Nessun segreto, nessun accesso a Cloudflare, nessun deploy: una pull request si verifica senza credenziali.
 name: Controlli
 
 on:
@@ -12,7 +13,41 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          # wrangler richiede Node 22.19 o successivo: "22" prende l'ultima 22.x
+          node-version: 22
+          check-latest: true
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run typecheck
+      - run: npx eslint . --quiet
+      - name: Test unitari (sito, catalogo, comandi)
+        run: npx vitest run
+      - name: Test dell'API (Worker con D1 e KV locali)
+        run: npm run test:worker
+      - name: Build vera + controllo di foto, segreti e header
+        run: npm run build
+      - name: Build demo + controllo
+        run: npm run build:demo
+      - name: Prova di deploy (non pubblica nulla, non usa credenziali)
+        run: |
+          npx tsx scripts/ops/deploy.ts --preview --dry-run
+          npx tsx scripts/ops/deploy.ts --production --dry-run
+      - name: Nessun file privato o segreto tracciato in git
+        run: |
+          if git ls-files | grep -iE '(^|/)private/|\.(jpe?g|heic)$|whatsapp|(^|/)\.dev\.vars$|(^|/)\.env\.local$'; then
+            echo "File privati, foto o segreti tracciati in git." && exit 1
+          fi
+
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with:
@@ -20,11 +55,47 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+          check-latest: true
           cache: npm
       - run: npm ci --no-audit --no-fund
-      - run: npx eslint src scripts e2e e2e-demo --quiet
-      - run: npx vitest run
-      - name: Build live (senza Supabase configurato) + controllo
-        run: npm run build
-      - name: Build demo + controllo
-        run: npm run build:demo
+      - run: npx playwright install --with-deps chromium
+      - name: Stack vero in locale (sito + API + D1 + KV, accesso simulato) — il percorso del regalo
+        run: npm run test:e2e:worker
+
+  # Il computer di Pietro è Windows con PowerShell: qui si eseguono davvero i comandi della guida
+  # (docs/OPERAZIONI_PIETRO.md) che non richiedono account, da una cartella con spazi nel nome e con le
+  # impostazioni predefinite di Git per Windows (fine riga CRLF). Due combinazioni: Windows PowerShell 5.1 con
+  # il Node «LTS» che si scarica oggi da nodejs.org, e PowerShell 7 con Node 22.
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - shell: powershell
+            node: 'lts/*'
+          - shell: pwsh
+            node: 22
+    defaults:
+      run:
+        shell: ${{ matrix.shell }}
+        working-directory: 'Documenti di Pietro/pastata'
+    steps:
+      - name: Git come appena installato su Windows (fine riga CRLF)
+        working-directory: ${{ github.workspace }}
+        run: git config --global core.autocrlf true
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          path: 'Documenti di Pietro/pastata'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          check-latest: true
+      - name: Comandi della guida (senza account, senza pubblicare)
+        run: .\scripts\ci\windows-guide.ps1
+      # I test dell'API (133, con D1 e KV emulati) restano nel job Linux `check`: il Worker gira su Cloudflare, non su
+      # Windows, e sul runner Windows l'emulatore (un processo per test) a volte non parte entro il minuto concesso.
+      - name: Test del sito e dei comandi su Windows
+        run: npm run test:unit

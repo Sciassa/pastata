@@ -8,11 +8,13 @@ interface AuthValue {
   status: AuthStatus;
   user: SessionUser | null;
   role: Role | null;
+  /** È la persona che ha ricevuto il regalo: l'unica che scrive «Le ricette di Seppia». Lo dice il server, non il ruolo. */
+  seppia: boolean;
   backend: Backend | null;
   signIn: (next?: string) => Promise<void>;
   signOut: () => Promise<void>;
   refreshRole: () => Promise<void>;
-  can: (what: 'diary' | 'editDiary' | 'propose' | 'editRecipes' | 'deleteRecipes' | 'manageAccess' | 'settings') => boolean;
+  can: (what: 'diary' | 'editDiary' | 'propose' | 'editRecipes' | 'deleteRecipes' | 'manageAccess' | 'settings' | 'seppia') => boolean;
 }
 
 const Ctx = createContext<AuthValue | null>(null);
@@ -21,12 +23,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [backend, setBackend] = useState<Backend | null>(null);
   const [user, setUser] = useState<SessionUser | null>(null);
   const [role, setRole] = useState<Role | null>(null);
+  const [seppia, setSeppia] = useState(false);
   const [status, setStatus] = useState<AuthStatus>('loading');
 
   const resolve = useCallback(async (b: Backend, u: SessionUser | null) => {
     setUser(u);
     if (!u) {
       setRole(null);
+      setSeppia(false);
       setStatus(b.kind === 'none' ? 'unconfigured' : 'guest');
       return;
     }
@@ -34,9 +38,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       // Accetta un eventuale invito associato all'email verificata; non concede mai ruoli non previsti.
       const r = (await b.claimInvite()) ?? (await b.myRole());
       setRole(r);
+      setSeppia(await b.isSeppia().catch(() => false));
       setStatus(r ? 'member' : 'outsider');
     } catch {
       setRole(null);
+      setSeppia(false);
       setStatus('offline');
     }
   }, []);
@@ -52,7 +58,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         return;
       }
       try {
-        await resolve(b, await b.getUser());
+        const u = await b.getUser();
+        // Versione vera: il server dice se l'accesso è configurato (segreti di Google presenti).
+        if (!u && b.configured && !(await b.configured())) {
+          setStatus('unconfigured');
+          return;
+        }
+        await resolve(b, u);
       } catch {
         setStatus('offline');
       }
@@ -80,6 +92,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     await clearPersonalCaches();
     setUser(null);
     setRole(null);
+    setSeppia(false);
     setStatus('guest');
   }, [backend]);
 
@@ -92,19 +105,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       status,
       user,
       role,
+      seppia,
       backend,
       signIn,
       signOut,
       refreshRole,
       can: (what) => {
+        // Le ricette di Seppia: vale solo l'identità di chi ha riscattato il regalo, qualunque ruolo abbia.
+        if (what === 'seppia') return seppia;
         if (!role) return false;
         if (what === 'diary' || what === 'propose') return true;
-        // Il collaboratore corregge il diario di tutti; il catalogo ufficiale è solo dell'owner (M07, anche nelle RLS).
+        // Il collaboratore corregge il diario di tutti; il catalogo ufficiale è solo dell'owner (lo impone il server).
         if (what === 'editDiary') return role === 'collaborator' || role === 'owner';
         return role === 'owner';
       },
     }),
-    [status, user, role, backend, signIn, signOut, refreshRole],
+    [status, user, role, seppia, backend, signIn, signOut, refreshRole],
   );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
