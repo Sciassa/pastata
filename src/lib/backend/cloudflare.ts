@@ -4,6 +4,7 @@
  * - Ogni permesso è deciso dal server; qui si traducono solo le risposte.
  */
 import type { RecipeRow } from '@/domain/reconcile';
+import { noteRowsEtag, readRowsCache } from '@/lib/rows-cache';
 import {
   BackendError,
   type Backend,
@@ -16,8 +17,13 @@ import {
   type GiftStatus,
   type Invite,
   type Member,
+  type AiStatus,
   type Proposal,
+  type RewriteReply,
   type Role,
+  type SeppiaApi,
+  type SeppiaListItem,
+  type SeppiaWork,
   type SessionUser,
   type SettingKey,
   type StorageInfo,
@@ -27,6 +33,8 @@ interface Me {
   configured: boolean;
   user: SessionUser | null;
   role: Role | null;
+  /** È chi ha riscattato il regalo (lo dice il server). */
+  seppia?: boolean;
 }
 
 interface ApiError {
@@ -93,11 +101,53 @@ export function createApiBackend(): Backend {
     return body;
   }
 
-  const loadMe = () => (me ??= request<Me>('/api/me').catch((e: unknown) => {
+  const loadMe = (): Promise<Me> => (me ??= request<Me>('/api/me').catch((e: unknown): Me => {
     me = null;
     if (e instanceof BackendError && e.code === 'not_configured') return { configured: false, user: null, role: null };
     throw e;
   }));
+
+  /**
+   * Righe pubbliche del catalogo. Se in questo browser c'è già l'ultimo elenco, si chiede solo «è cambiato qualcosa?»:
+   * quando nulla è cambiato il server risponde vuoto e non rilegge le ricette.
+   */
+  async function listRecipeRows(): Promise<RecipeRow[]> {
+    const cached = readRowsCache();
+    const headers: Record<string, string> = { Accept: 'application/json' };
+    if (cached?.etag) headers['If-None-Match'] = cached.etag;
+    let res: Response;
+    try {
+      res = await fetch('/api/catalog/rows', { headers, credentials: 'same-origin', cache: 'no-store' });
+    } catch {
+      throw new BackendError(OFFLINE, 'unavailable');
+    }
+    if (res.status === 304 && cached) {
+      noteRowsEtag(cached.etag);
+      return cached.rows;
+    }
+    const isJson = (res.headers.get('content-type') ?? '').includes('application/json');
+    if (!isJson) throw res.ok ? new BackendError('L’area privata non è attiva su questa installazione.', 'not_configured') : toError(res.status, null);
+    const body = (await res.json().catch(() => null)) as RecipeRow[] & ApiError;
+    if (!res.ok || !Array.isArray(body)) throw toError(res.status, body);
+    noteRowsEtag(res.headers.get('etag'));
+    return body;
+  }
+
+  const sp = (id: string, tail = '') => `/api/seppia/recipes/${encodeURIComponent(id)}${tail}`;
+  const seppia: SeppiaApi = {
+    list: () => request<SeppiaListItem[]>('/api/seppia/recipes'),
+    get: (id) => request<SeppiaWork>(sp(id)),
+    create: (draft, originalText) => request<SeppiaWork>('/api/seppia/recipes', { method: 'POST', json: { draft, originalText } }),
+    save: (id, baseRev, draft, originalText) => request<SeppiaWork>(sp(id), { method: 'PUT', json: { baseRev, draft, originalText } }),
+    publish: (id, baseRev) => request<SeppiaWork>(sp(id, '/publish'), { method: 'POST', json: { baseRev } }),
+    discard: (id, baseRev) => request<SeppiaWork>(sp(id, '/discard'), { method: 'POST', json: { baseRev } }),
+    setStatus: (id, baseRev, status) => request<SeppiaWork>(sp(id, '/status'), { method: 'POST', json: { baseRev, status } }),
+    async remove(id, baseRev) {
+      await request(sp(id, '/status'), { method: 'POST', json: { baseRev, status: 'deleted' } });
+    },
+    rewrite: (id, text, retry) => request<RewriteReply>('/api/seppia/recipes/rewrite', { method: 'POST', json: { id, text, retry } }),
+    ai: () => request<AiStatus>('/api/seppia/ai'),
+  };
 
   const b: Backend = {
     kind: 'api',
@@ -140,7 +190,12 @@ export function createApiBackend(): Backend {
       return (await loadMe()).role;
     },
 
-    listRecipeRows: () => request<RecipeRow[]>('/api/catalog/rows'),
+    async isSeppia() {
+      return (await loadMe()).seppia === true;
+    },
+    seppia,
+
+    listRecipeRows,
     async upsertRecipe(row) {
       await request(`/api/catalog/recipes/${encodeURIComponent(row.id)}`, { method: 'PUT', json: { status: row.status, origin: row.origin, data: row.data ?? null } });
     },

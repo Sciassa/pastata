@@ -12,7 +12,7 @@ import type { Ingredient, Recipe } from '@/domain/schema';
 import { scaleIngredients, formatQuantity, scalingNotes, servingsFromParam, clampServings, SERVINGS_DEFAULT, SERVINGS_MAX, SERVINGS_MIN } from '@/domain/scaling';
 import { ALLERGEN_LABEL, AUDIT_LABEL, BASIS_LABEL, CUISINE_LABEL, DIET_LABEL, PASTA_LABEL, PLATFORM_LABEL, TECHNIQUE_LABEL } from '@/domain/labels';
 import { RecipeVisual } from '@/components/RecipeVisual';
-import { RecipeNumber } from '@/components/Brand';
+import { Mascot, RecipeMark } from '@/components/Brand';
 import { AVAILABILITY_HINTS, AVAILABILITY_LABELS } from '@/domain/availability';
 import { RatingRow } from '@/components/Rating';
 import { RecipeCard } from '@/components/RecipeCard';
@@ -43,7 +43,7 @@ function related(all: Recipe[], r: Recipe): Recipe[] {
 
 export function shareRecipe(r: Recipe, toast: ReturnType<typeof useToast>) {
   const url = appUrl(`/ricette/${r.slug}`);
-  const data = { title: `${r.title} — PASTATA?!`, text: `Pastata n. ${r.number}: ${r.title}`, url };
+  const data = { title: `${r.title} — PASTATA?!`, text: r.personal ? `Una ricetta di Seppia: ${r.title}` : `Pastata n. ${r.number}: ${r.title}`, url };
   if (navigator.share) {
     navigator.share(data).catch(() => {});
     return;
@@ -87,6 +87,7 @@ function Detail({ recipe: r, all }: { recipe: Recipe; all: Recipe[] }) {
   const toast = useToast();
   const { has, toggle } = useCollections();
   const { can } = useAuth();
+  const src = r.source;
   // Persone (M07): 1–8, default 2. Le dosi salvate sono quelle della fonte; la vista ricalcola sempre dalla base.
   const servings = servingsFromParam(params.get('porzioni'));
   const setServings = (n: number) => {
@@ -121,7 +122,7 @@ function Detail({ recipe: r, all }: { recipe: Recipe; all: Recipe[] }) {
         </div>
         <div className="recipe-hero__body">
           <p className="recipe-hero__kicker">
-            <RecipeNumber n={r.number} height={14} />
+            <RecipeMark recipe={r} />
             <span className="kicker">{CATEGORY_LABELS[r.category]}</span>
           </p>
           <h1 className="t-h1 recipe-hero__title">{r.title}</h1>
@@ -168,7 +169,9 @@ function Detail({ recipe: r, all }: { recipe: Recipe; all: Recipe[] }) {
               <dd className="t-data">{r.times.total} min</dd>
             </div>
           </dl>
-          <p className="t-small t-faint times__note">Il totale tiene conto delle cose che si fanno in parallelo mentre l'acqua bolle.</p>
+          <p className="t-small t-faint times__note">
+            {r.personal && !r.personal.manual.includes('total') ? 'Il totale è preparazione più cottura.' : "Il totale tiene conto delle cose che si fanno in parallelo mentre l'acqua bolle."}
+          </p>
         </div>
       </header>
 
@@ -203,7 +206,13 @@ function Detail({ recipe: r, all }: { recipe: Recipe; all: Recipe[] }) {
           <Share2 size={18} strokeWidth={1.75} aria-hidden="true" />
           <span>Condividi</span>
         </button>
-        {can('editRecipes') && (
+        {r.personal && can('seppia') && (
+          <Link to={`/le-ricette-di-seppia/${r.id}/modifica`} className="tool">
+            <Pencil size={18} strokeWidth={1.75} aria-hidden="true" />
+            <span>Modifica</span>
+          </Link>
+        )}
+        {!r.personal && can('editRecipes') && (
           <Link to={`/admin/ricette/${r.id}`} className="tool">
             <Pencil size={18} strokeWidth={1.75} aria-hidden="true" />
             <span>Modifica</span>
@@ -242,7 +251,7 @@ function Detail({ recipe: r, all }: { recipe: Recipe; all: Recipe[] }) {
             />
           </label>
           <p className="t-small t-faint">
-            {r.audit?.servingsEstimated
+            {r.personal ? '' : r.audit?.servingsEstimated
               ? `Quantità della fonte; le porzioni (${r.servings}) sono una nostra stima, perché la fonte non le dichiara. `
               : ''}
             {servings === r.servings ? 'Sono le dosi originali della ricetta.' : `Ricalcolate dalle dosi originali (per ${r.servings}${r.audit?.servingsEstimated ? ', stimate' : ''}).`}{' '}
@@ -325,6 +334,7 @@ function Detail({ recipe: r, all }: { recipe: Recipe; all: Recipe[] }) {
         </section>
       </div>
 
+      {(r.pairing.wine || r.pairing.beer || r.pairing.soft) && (
       <section className="band wrap" aria-labelledby="h-pair">
         <h2 id="h-pair" className="t-h2">
           Da bere
@@ -336,21 +346,22 @@ function Detail({ recipe: r, all }: { recipe: Recipe; all: Recipe[] }) {
               ['Birra', r.pairing.beer],
               ['Senza alcol', r.pairing.soft],
             ] as const
-          ).map(([k, p]) => (
+          ).map(([k, p]) => p && (
             <div key={k} className="pairing">
               <p className="pairing__kind t-data t-faint">{k}</p>
               <p className="pairing__style">{p.style}</p>
-              <p className="pairing__why t-small t-muted">{p.why}</p>
+              {p.why && <p className="pairing__why t-small t-muted">{p.why}</p>}
             </div>
           ))}
         </div>
         <p className="t-small t-faint">Suggerimenti di stile, non di marca. Un bicchiere accompagna, non sostituisce l'acqua.</p>
       </section>
+      )}
 
       <section className="band wrap notes-grid" aria-label="Consigli">
         {r.substitutions.length > 0 && (
           <div>
-            <h2 className="t-h3">Sostituzioni</h2>
+            <h2 className="t-h3">{r.personal ? 'Varianti' : 'Sostituzioni'}</h2>
             <ul className="bullets">
               {r.substitutions.map((t, i) => (
                 <li key={i}>{t}</li>
@@ -371,7 +382,9 @@ function Detail({ recipe: r, all }: { recipe: Recipe; all: Recipe[] }) {
         <div>
           <h2 className="t-h3">Allergeni indicativi</h2>
           <p>{r.allergens.length ? r.allergens.map((a) => ALLERGEN_LABEL[a] ?? a).join(', ') : 'Nessuno dei principali, salvo tracce.'}</p>
-          <p className="t-small t-faint">Indicazione editoriale: controlla sempre le etichette dei prodotti che usi.</p>
+          <p className="t-small t-faint">
+            {r.personal ? (r.personal.manual.includes('allergens') ? 'Indicati da Seppia' : 'Ricavati dagli ingredienti') : 'Indicazione editoriale'}: controlla sempre le etichette dei prodotti che usi.
+          </p>
           {r.foodSafety.length > 0 && (
             <ul className="bullets t-small">
               {r.foodSafety.map((t, i) => (
@@ -382,29 +395,63 @@ function Detail({ recipe: r, all }: { recipe: Recipe; all: Recipe[] }) {
         </div>
       </section>
 
-      <section className="band wrap source" aria-labelledby="h-src">
-        <h2 id="h-src" className="t-h3">
-          Fonte
-        </h2>
-        <p>
-          Ispirata a <strong>{r.originalTitle ?? r.title}</strong> di {r.source.author}
-          {r.source.publication !== r.source.author ? ` (${r.source.publication})` : ''}, {PLATFORM_LABEL[r.source.platform]}.
-        </p>
-        <p>
-          <a href={r.source.url} target="_blank" rel="noopener noreferrer nofollow" className="link-ext">
-            Vai alla ricetta originale <ExternalLink size={14} aria-hidden="true" />
-            <span className="t-small t-faint"> {r.source.domain}</span>
-          </a>
-        </p>
-        <p className={`t-small ${r.source.contentBasis === 'title' ? 'basis-warn' : 't-muted'}`}>
-          {BASIS_LABEL[r.source.contentBasis]}.{r.audit ? ` ${AUDIT_LABEL[r.audit.status]}.` : ''}
-        </p>
-        {r.editorial.adapted && <p className="t-small t-muted">Adattamento: {r.editorial.adapted}</p>}
-        <p className="t-small t-faint">
-          Testo riscritto da PASTATA?!; dosi originali per {r.servings} {r.servings === 1 ? 'porzione' : 'porzioni'}{r.audit?.servingsEstimated ? ' (porzioni stimate da noi, la fonte non le dichiara)' : ''}{r.editorial.estimated ? ', tempi e quantità in parte stimati' : ''}. Fonte controllata il{' '}
-          <span className="t-data">{r.source.verifiedAt.split('-').reverse().join('.')}</span>.
-        </p>
-      </section>
+      {r.personal && (
+        <section className="band wrap source seppia-origin" aria-labelledby="h-seppia">
+          <div className="seppia-origin__head">
+            <Mascot name="seppia" size={64} />
+            <div>
+              <h2 id="h-seppia" className="t-h3">
+                {r.personal.example ? 'Una ricetta di esempio' : 'Ricetta originale di Seppia'}
+              </h2>
+              <p className="t-small t-muted">
+                {r.personal.example
+                  ? 'Sta nella sezione di Seppia per iniziare il suo ricettario: può modificarla, farla sua o toglierla.'
+                  : 'Scritta da Seppia, con le sue dosi e i suoi tempi. Non viene da una fonte esterna e non è passata dai controlli del ricettario.'}
+              </p>
+            </div>
+          </div>
+          {r.personal.story && <p className="prose seppia-origin__story">{r.personal.story}</p>}
+          {r.personal.notes && <p className="prose t-muted">{r.personal.notes}</p>}
+          {r.personal.link && (
+            <p>
+              <a href={r.personal.link} target="_blank" rel="noopener noreferrer nofollow" className="link-ext">
+                Da dove è partita l’idea <ExternalLink size={14} aria-hidden="true" />
+              </a>
+            </p>
+          )}
+          <p className="t-small">
+            <Link to="/le-ricette-di-seppia" className="link-more">
+              Tutte le ricette di Seppia
+            </Link>
+          </p>
+        </section>
+      )}
+
+      {src && (
+        <section className="band wrap source" aria-labelledby="h-src">
+          <h2 id="h-src" className="t-h3">
+            Fonte
+          </h2>
+          <p>
+            Ispirata a <strong>{r.originalTitle ?? r.title}</strong> di {src.author}
+            {src.publication !== src.author ? ` (${src.publication})` : ''}, {PLATFORM_LABEL[src.platform]}.
+          </p>
+          <p>
+            <a href={src.url} target="_blank" rel="noopener noreferrer nofollow" className="link-ext">
+              Vai alla ricetta originale <ExternalLink size={14} aria-hidden="true" />
+              <span className="t-small t-faint"> {src.domain}</span>
+            </a>
+          </p>
+          <p className={`t-small ${src.contentBasis === 'title' ? 'basis-warn' : 't-muted'}`}>
+            {BASIS_LABEL[src.contentBasis]}.{r.audit ? ` ${AUDIT_LABEL[r.audit.status]}.` : ''}
+          </p>
+          {r.editorial.adapted && <p className="t-small t-muted">Adattamento: {r.editorial.adapted}</p>}
+          <p className="t-small t-faint">
+            Testo riscritto da PASTATA?!; dosi originali per {r.servings} {r.servings === 1 ? 'porzione' : 'porzioni'}{r.audit?.servingsEstimated ? ' (porzioni stimate da noi, la fonte non le dichiara)' : ''}{r.editorial.estimated ? ', tempi e quantità in parte stimati' : ''}. Fonte controllata il{' '}
+            <span className="t-data">{src.verifiedAt.split('-').reverse().join('.')}</span>.
+          </p>
+        </section>
+      )}
 
       {rel.length > 0 && (
         <section className="band wrap" aria-labelledby="h-rel">

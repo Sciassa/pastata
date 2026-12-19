@@ -12,8 +12,9 @@ import { catalogRoutes } from './routes/catalog';
 import { diaryRoutes } from './routes/diary';
 import { giftRoutes } from './routes/gift';
 import { peopleRoutes } from './routes/people';
+import { seppiaRoutes } from './routes/seppia';
 
-const routes = compile([...authRoutes, ...catalogRoutes, ...diaryRoutes, ...peopleRoutes, ...giftRoutes, ...adminRoutes]);
+const routes = compile([...authRoutes, ...catalogRoutes, ...diaryRoutes, ...peopleRoutes, ...giftRoutes, ...seppiaRoutes, ...adminRoutes]);
 
 const allowedOrigins = (env: Env) => (env.APP_ORIGINS ?? '').split(',').map((s) => s.trim().replace(/\/$/, '')).filter(Boolean);
 

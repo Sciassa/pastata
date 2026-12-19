@@ -38,7 +38,10 @@
       "d1_databases": [
         { "binding": "DB", "database_name": "pastata-prova", "database_id": "DA_CONFIGURARE", "migrations_dir": "worker/migrations" }
       ],
-      "kv_namespaces": [{ "binding": "PHOTOS", "id": "DA_CONFIGURARE" }]
+      "kv_namespaces": [{ "binding": "PHOTOS", "id": "DA_CONFIGURARE" }],
+      // Workers AI: serve solo a «Riscrivi in stile PASTATA?!» (docs/M10_AI_REWRITE.md). Incluso nel piano gratuito;
+      // per spegnerlo senza toccare il resto: variabile AI_REWRITE = "off".
+      "ai": { "binding": "AI" }
     },
     "production": {
       "name": "pastata",
@@ -47,7 +50,8 @@
       "d1_databases": [
         { "binding": "DB", "database_name": "pastata", "database_id": "DA_CONFIGURARE", "migrations_dir": "worker/migrations" }
       ],
-      "kv_namespaces": [{ "binding": "PHOTOS", "id": "DA_CONFIGURARE" }]
+      "kv_namespaces": [{ "binding": "PHOTOS", "id": "DA_CONFIGURARE" }],
+      "ai": { "binding": "AI" }
     }
   }
 }

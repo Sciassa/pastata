@@ -1,16 +1,27 @@
 import { RecipeSchema } from '../../src/domain/schema';
 import { audit, isOwner, requireOwner } from '../lib/authz';
 import { STATIC, countActive, writeRecipe } from '../lib/catalog';
-import { HttpError, RECIPE_ID_RE, json, nowIso, readJson } from '../lib/http';
+import { API_HEADERS, HttpError, RECIPE_ID_RE, json, nowIso, readJson } from '../lib/http';
 import type { Ctx, Route } from '../lib/router';
 import { currentUser } from '../lib/session';
 import { CollectionBody, DecisionBody, PRIVATE_SETTINGS, RecipeBody, SettingKey, parse } from '../lib/validate';
 import { requireMember } from '../lib/authz';
 
-/** Pubblico: sono le stesse ricette che il sito mostra a chiunque. */
+/**
+ * Pubblico: sono le stesse ricette che il sito mostra a chiunque, comprese quelle pubblicate da Seppia (`author`).
+ * Bozze, racconti originali e riscritture stanno in un'altra tabella e da qui non passano mai.
+ * Il sito ricorda l'ultima versione ricevuta: se non è cambiato nulla la risposta è vuota (304) e costa una riga letta.
+ */
 const rows = async (c: Ctx) => {
-  const res = await c.env.DB.prepare('SELECT id, status, origin, data, updated_at FROM recipes').all<{ id: string; status: string; origin: string; data: string | null; updated_at: string }>();
-  return json(res.results.map((r) => ({ ...r, data: r.data ? (JSON.parse(r.data) as unknown) : null })));
+  const [rev, res] = await c.env.DB.batch<Record<string, unknown>>([
+    c.env.DB.prepare('SELECT rev FROM catalog_rev WHERE id = 1'),
+    c.env.DB.prepare('SELECT id, status, origin, author, data, updated_at FROM recipes'),
+  ]);
+  const etag = `"${STATIC.version}-${Number((rev!.results[0] as { rev: number } | undefined)?.rev ?? 0)}"`;
+  const headers = { ETag: etag };
+  if (c.req.headers.get('if-none-match') === etag) return new Response(null, { status: 304, headers: { ...API_HEADERS, ...headers } });
+  const list = res!.results as unknown as Array<{ id: string; status: string; origin: string; author: string; data: string | null; updated_at: string }>;
+  return json(list.map((r) => ({ ...r, data: r.data ? (JSON.parse(r.data) as unknown) : null })), { headers });
 };
 
 /** Pubblico: quante ricette sono attive e con quale versione del catalogo di base. Non esiste un numero massimo. */
@@ -29,6 +40,8 @@ const putRecipe = async (c: Ctx) => {
       const first = parsed.error.issues[0];
       throw new HttpError('invalid', `Ricetta non valida${first?.path.length ? ` (${first.path.join('.')})` : ''}.`);
     }
+    // Il badge di Seppia non si ottiene scrivendolo nei dati: le ricette personali nascono solo dalle sue rotte.
+    if (parsed.data.personal) throw new HttpError('forbidden', 'Le ricette di Seppia si scrivono solo dalla sua sezione.');
     data = parsed.data;
   } else if (body.origin === 'custom' && body.status !== 'deleted') {
     throw new HttpError('invalid', 'Una ricetta nuova deve avere i suoi dati.');

@@ -4,7 +4,7 @@ import { Heart } from 'lucide-react';
 import type { Recipe } from '@/domain/schema';
 import { PASTA_LABEL } from '@/domain/labels';
 import { RecipeVisual } from './RecipeVisual';
-import { RecipeNumber } from './Brand';
+import { RecipeMark } from './Brand';
 import { Stars } from './Rating';
 import { ratingSentence } from '@/domain/ratings';
 import { useCollections } from '@/state/collections';
@@ -45,7 +45,7 @@ export const RecipeCard = memo(function RecipeCard({ recipe, variant = 'label', 
       </div>
       <div className="card__body">
         <div className="card__meta">
-          <RecipeNumber n={recipe.number} height={11} />
+          <RecipeMark recipe={recipe} />
           <Minutes m={recipe.times.total} />
         </div>
         <h3 className="card__title">

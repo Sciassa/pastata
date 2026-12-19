@@ -171,14 +171,35 @@ export function FilterFields({
   set,
   vocabulary,
   showCollections,
+  showProvenance = false,
 }: {
   f: Filters;
   set: (patch: Partial<Filters>) => void;
   vocabulary: string[];
   showCollections: boolean;
+  /** Mostra la scelta della provenienza (non serve nella pagina che è già solo di Seppia). */
+  showProvenance?: boolean;
 }) {
   return (
     <div className="filter-fields">
+      {showProvenance && (
+        <fieldset className="chips-field">
+          <legend className="scale__legend">Provenienza</legend>
+          <div className="chip-row">
+            {(
+              [
+                [null, 'Tutte'],
+                ['originale', 'Ricettario originale'],
+                ['seppia', 'Le ricette di Seppia'],
+              ] as const
+            ).map(([k, l]) => (
+              <button key={l} type="button" className={`chip ${(f.from ?? null) === k ? 'is-on' : ''}`} aria-pressed={(f.from ?? null) === k} onClick={() => set({ from: k })}>
+                {l}
+              </button>
+            ))}
+          </div>
+        </fieldset>
+      )}
       <TagInput
         id="f-ing"
         label="Con questi ingredienti"

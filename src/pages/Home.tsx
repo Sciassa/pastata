@@ -6,7 +6,7 @@ import { readProfile } from '@/domain/settings';
 import { CATEGORY_LABELS, type Category } from '@/domain/constants';
 import type { Recipe } from '@/domain/schema';
 import { RecipeVisual } from '@/components/RecipeVisual';
-import { Mascot, RecipeNumber, Wordmark } from '@/components/Brand';
+import { Mascot, RecipeMark, Wordmark } from '@/components/Brand';
 import { RatingRow } from '@/components/Rating';
 import { Minutes } from '@/components/RecipeCard';
 import { CategoryIcon } from '@/components/CategoryIcon';
@@ -25,7 +25,7 @@ function useFeatured(recipes: Recipe[], featuredId: unknown): Recipe | undefined
     if (chosen) return chosen;
     const d = new Date();
     const rng = seeded(d.getFullYear() * 1000 + Math.floor((d.getTime() - new Date(d.getFullYear(), 0, 0).getTime()) / 864e5));
-    const pool = recipes.filter((r) => r.source.contentBasis !== 'title');
+    const pool = recipes.filter((r) => r.source?.contentBasis !== 'title');
     return (pool.length ? pool : recipes)[Math.floor(rng() * (pool.length || recipes.length))];
   }, [recipes, featuredId]);
 }
@@ -44,6 +44,7 @@ export default function HomePage() {
   const featured = useFeatured(recipes, (settings.featured as { id?: string } | undefined)?.id);
 
   const quick = useMemo(() => recipes.filter((r) => r.times.total <= 20).sort((a, b) => a.times.total - b.times.total).slice(0, 8), [recipes]);
+  const nSeppia = useMemo(() => recipes.filter((r) => r.personal).length, [recipes]);
   const byCategory = useMemo(() => {
     const m = new Map<Category, number>();
     for (const r of recipes) m.set(r.category, (m.get(r.category) ?? 0) + 1);
@@ -95,6 +96,20 @@ export default function HomePage() {
         </Link>
       </section>
 
+      <section className="wrap home-block" aria-label="Le ricette di Seppia">
+        <Link to="/le-ricette-di-seppia" className="seppia-banner">
+          <Mascot name="seppia" size={92} className="seppia-banner__mascot" />
+          <span className="seppia-banner__text">
+            <span className="kicker kicker--red">Il suo quaderno —</span>
+            <span className="seppia-banner__title">Le ricette di Seppia</span>
+            <span className="t-small t-muted">
+              {nSeppia === 0 ? 'Le sue invenzioni, i suoi esperimenti, le sue pastate.' : nSeppia === 1 ? '1 ricetta, e il quaderno è appena iniziato.' : `${nSeppia} ricette, tutte sue.`}
+            </span>
+          </span>
+          <ArrowRight size={26} strokeWidth={2} aria-hidden="true" className="story-banner__arrow" />
+        </Link>
+      </section>
+
       <section className="wrap home-block" aria-labelledby="cat-title">
         <header className="block-head">
           <h2 id="cat-title" className="kicker">Esplora per categoria</h2>
@@ -124,7 +139,7 @@ export default function HomePage() {
               <RecipeVisual recipe={featured} decorative />
             </Link>
             <div className="today__body">
-              <RecipeNumber n={featured.number} />
+              <RecipeMark recipe={featured} />
               <h3 className="t-h2 today__title">
                 <Link to={`/ricette/${featured.slug}`}>{featured.title}</Link>
               </h3>
@@ -190,9 +205,10 @@ export default function HomePage() {
         <Mascot name="scimmia" size={48} />
         <div>
           <p className="t-small t-faint">
-            Edizione 001 · 22.12.2026. Ogni ricetta riporta la sua fonte; testi riscritti, illustrazioni originali.
+            Edizione 001 · 22.12.2026. Le ricette del ricettario riportano la loro fonte; testi riscritti, illustrazioni originali.
           </p>
           <nav className="site-footer__links t-small" aria-label="Altre pagine">
+            <Link to="/le-ricette-di-seppia">Le ricette di Seppia</Link>
             <Link to="/la-nostra-storia">La nostra storia</Link>
             <Link to="/hall-of-fame">Hall of Fame</Link>
             <Link to="/in-casa">Cosa abbiamo in casa</Link>

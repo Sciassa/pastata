@@ -1,4 +1,7 @@
+import type { PersonalDraft } from '@/domain/personal';
 import type { RecipeRow } from '@/domain/reconcile';
+import type { RewriteResult } from '@/domain/rewrite/types';
+import type { Recipe } from '@/domain/schema';
 
 export type Role = 'member' | 'collaborator' | 'owner';
 export type CollectionKind = 'favorite' | 'to_try' | 'cooked';
@@ -137,6 +140,94 @@ export interface GiftAdminState {
   redeemedBy: string | null;
 }
 
+/* ---------- Le ricette di Seppia (M10) ---------- */
+
+export type SeppiaState = 'draft' | 'published' | 'archived';
+
+/** Una riga dell'elenco privato di Seppia. */
+export interface SeppiaListItem {
+  id: string;
+  number: number;
+  example: boolean;
+  state: SeppiaState;
+  /** C'è una modifica non ancora pubblicata. */
+  pending: boolean;
+  rev: number;
+  title: string;
+  updatedAt: string;
+}
+
+/** Ultima riscrittura proposta, conservata accanto alla bozza finché Seppia non decide. */
+export interface StoredRewrite {
+  inputHash: string;
+  at: string;
+  model: string | null;
+  styleVersion: string;
+  result: RewriteResult;
+}
+
+/** Ciò che l'editor riceve: la bozza in corso oppure, se non c'è, la versione pubblicata pronta da modificare. */
+export interface SeppiaWork {
+  id: string;
+  number: number;
+  example: boolean;
+  state: SeppiaState;
+  /** Revisione: ogni scrittura dichiara quella da cui parte, così due dispositivi non si sovrascrivono. */
+  rev: number;
+  pending: boolean;
+  draft: PersonalDraft;
+  /** Il racconto libero, com'è stato scritto: privato, mai cancellato da una riscrittura. */
+  originalText: string;
+  rewrite: StoredRewrite | null;
+  published: Recipe | null;
+  createdAt: string;
+  updatedAt: string;
+  /** Solo dopo una pubblicazione: avvisi non bloccanti. */
+  warnings?: string[];
+}
+
+/**
+ * Perché la riscrittura è arrivata dal ripiego e non dall'AI. `demo`: versione di prova, dove l'AI non c'è.
+ * Gli altri valori li decide il server (spento, limite del giorno, quota esaurita, modello non disponibile, …).
+ */
+export type RewritePaused = 'off' | 'limit' | 'quota' | 'busy' | 'model' | 'timeout' | 'unreadable' | 'error' | 'demo';
+
+export interface RewriteReply {
+  result: RewriteResult;
+  inputHash: string;
+  /** Il modello che ha risposto; null se è il ripiego. */
+  model: string | null;
+  styleVersion: string;
+  cached: boolean;
+  paused: RewritePaused | null;
+  today: { requests: number; limit: number };
+}
+
+export interface AiStatus {
+  enabled: boolean;
+  reason: 'off' | 'missing' | 'demo' | null;
+  model: string | null;
+  styleVersion: string;
+  limits: { dailyRequests: number; dailyNeurons: number; maxInputChars: number; minInputChars: number };
+  today: { requests: number; neurons: number };
+  days: Array<{ day: string; requests: number; succeeded: number; failed: number; prompt_tokens: number; completion_tokens: number; neurons: number }>;
+}
+
+/** Il quaderno di Seppia. Ogni chiamata vale solo per chi ha riscattato il regalo: lo decide il server. */
+export interface SeppiaApi {
+  list(): Promise<SeppiaListItem[]>;
+  get(id: string): Promise<SeppiaWork>;
+  create(draft: PersonalDraft, originalText: string): Promise<SeppiaWork>;
+  save(id: string, baseRev: number, draft: PersonalDraft, originalText: string): Promise<SeppiaWork>;
+  publish(id: string, baseRev: number): Promise<SeppiaWork>;
+  /** Butta via le modifiche non pubblicate di una ricetta già pubblicata. */
+  discard(id: string, baseRev: number): Promise<SeppiaWork>;
+  setStatus(id: string, baseRev: number, status: 'active' | 'archived'): Promise<SeppiaWork>;
+  remove(id: string, baseRev: number): Promise<void>;
+  rewrite(id: string, text: string, retry: boolean): Promise<RewriteReply>;
+  ai(): Promise<AiStatus>;
+}
+
 export interface Backend {
   readonly kind: 'api' | 'memory' | 'none' | 'demo';
   /** Solo versione vera: false se l'accesso non è ancora configurato sul server. */
@@ -164,6 +255,9 @@ export interface Backend {
   signOut(): Promise<void>;
   claimInvite(): Promise<Role | null>;
   myRole(): Promise<Role | null>;
+  /** È la persona che ha ricevuto il regalo? Non dipende dal ruolo. */
+  isSeppia(): Promise<boolean>;
+  readonly seppia: SeppiaApi;
 
   listRecipeRows(): Promise<RecipeRow[]>;
   upsertRecipe(row: Pick<RecipeRow, 'id' | 'status' | 'origin' | 'data'>): Promise<void>;

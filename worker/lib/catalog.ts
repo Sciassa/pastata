@@ -5,7 +5,8 @@
  * proteggono identificativi e riferimenti, e che non dipendono dal browser:
  * - "catalog" vale solo per una ricetta che esiste nel catalogo statico di QUESTA versione del sito
  *   (worker/static-catalog.json, generato da data/recipes.json e pubblicato nello stesso deploy);
- * - "custom" non può prendere l'identificativo di una ricetta statica.
+ * - "custom" non può prendere l'identificativo di una ricetta statica;
+ * - una ricetta personale di Seppia (`author = 'seppia'`) non si tocca da qui: ha le sue rotte (worker/routes/seppia.ts).
  */
 import staticCatalog from '../static-catalog.json';
 import type { Env } from '../env';
@@ -51,11 +52,15 @@ export async function writeRecipe(env: Env, w: RecipeWrite, userId: string): Pro
   if (w.origin === 'catalog' && kind === 'custom') throw new HttpError('invalid', 'Questa ricetta non è nel catalogo: va salvata come ricetta nuova.');
   if (w.origin === 'custom' && kind !== 'custom') throw new HttpError('invalid', 'Questo identificativo appartiene a una ricetta del catalogo.');
   const data = w.data === null ? null : JSON.stringify(w.data);
-  await env.DB.prepare(
+  // La condizione sull'autore sta nella stessa istruzione: nemmeno due richieste simultanee possono sovrascrivere
+  // una ricetta di Seppia passando da questa rotta.
+  const res = await env.DB.prepare(
     `INSERT INTO recipes (id, status, origin, data, updated_at, updated_by) VALUES (?1, ?2, ?3, ?4, ?5, ?6)
      ON CONFLICT (id) DO UPDATE SET status = excluded.status, data = excluded.data,
-        updated_at = excluded.updated_at, updated_by = excluded.updated_by`,
+        updated_at = excluded.updated_at, updated_by = excluded.updated_by
+      WHERE recipes.author = 'editorial'`,
   )
     .bind(w.id, w.status, w.origin, data, nowIso(), userId)
     .run();
+  if (!res.meta.changes) throw new HttpError('forbidden', 'Questa è una ricetta di Seppia: si modifica solo dalla sua sezione.');
 }

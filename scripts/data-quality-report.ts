@@ -4,7 +4,7 @@
  */
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { CatalogSchema, CATEGORY_LABELS, type Recipe } from '../src/domain/schema';
+import { CatalogSchema, CATEGORY_LABELS, isEditorial, type EditorialRecipe as Recipe } from '../src/domain/schema';
 import { canonicalUrl } from '../src/domain/text';
 import { execSync } from 'node:child_process';
 import { PRICES } from './lib/prices';
@@ -16,7 +16,7 @@ const read = <T>(p: string): T => JSON.parse(readFileSync(join(root, p), 'utf8')
 const raw = read<unknown>('data/recipes.json');
 const parsed = CatalogSchema.safeParse(raw);
 const all = (raw as { recipes: unknown[] }).recipes;
-const everything: Recipe[] = parsed.success ? parsed.data.recipes : [];
+const everything: Recipe[] = parsed.success ? parsed.data.recipes.filter(isEditorial) : [];
 // Le statistiche riguardano il catalogo visibile: le archiviate restano nel file solo per diario e preferiti.
 const recipes: Recipe[] = everything.filter((r) => r.status === 'active');
 const archivedRecs: Recipe[] = everything.filter((r) => r.status !== 'active');

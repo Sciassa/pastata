@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState, useDeferredValue } from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router';
-import { Search, SlidersHorizontal, X } from 'lucide-react';
+import { ArrowRight, Search, SlidersHorizontal, X } from 'lucide-react';
 import { useCatalog } from '@/state/catalog';
 import { useCollections } from '@/state/collections';
 import { CATEGORIES, DIETS, CATEGORY_LABELS } from '@/domain/constants';
@@ -8,6 +8,7 @@ import { activeFilterCount, applyFilters, EMPTY_FILTERS, filtersToParams, params
 import { ingredientVocabulary } from '@/domain/pantry';
 import { DIET_LABEL } from '@/domain/labels';
 import { RecipeCard } from '@/components/RecipeCard';
+import { Mascot } from '@/components/Brand';
 import { FilterFields } from '@/components/Filters';
 import { Sheet } from '@/components/Sheet';
 import { EmptyState, SkeletonCards } from '@/components/States';
@@ -56,12 +57,14 @@ export default function Catalog() {
   // Il primo disegno resta leggero (ogni card ha un'illustrazione SVG) e non serve un pulsante "carica altro".
   const [shown, sentinelRef] = useProgressive(results.length);
   const vocabulary = useMemo(() => ingredientVocabulary(recipes), [recipes]);
+  const nSeppia = useMemo(() => recipes.filter((r) => r.personal).length, [recipes]);
   const n = activeFilterCount(f) - (f.q.trim() ? 1 : 0);
 
   const activeChips: Array<{ label: string; clear: () => void }> = [
     ...f.ingredients.map((i) => ({ label: i, clear: () => set({ ingredients: f.ingredients.filter((x) => x !== i) }) })),
     ...(f.timeMax ? [{ label: `≤ ${f.timeMax} min`, clear: () => set({ timeMax: null }) }] : []),
     ...(f.availMax ? [{ label: f.availMax === 'A' ? 'Spesa semplice' : 'Niente sperimentali', clear: () => set({ availMax: null }) }] : []),
+    ...(f.from ? [{ label: f.from === 'seppia' ? 'Le ricette di Seppia' : 'Ricettario originale', clear: () => set({ from: null }) }] : []),
     ...(f.costMax ? [{ label: `Costo ≤ ${f.costMax}`, clear: () => set({ costMax: null }) }] : []),
     ...(f.speedMin ? [{ label: `Velocità ≥ ${f.speedMin}`, clear: () => set({ speedMin: null }) }] : []),
     ...(f.complexityMax ? [{ label: `Complessità ≤ ${f.complexityMax}`, clear: () => set({ complexityMax: null }) }] : []),
@@ -75,13 +78,20 @@ export default function Catalog() {
       <header className="page-head wrap">
         <h1 className="t-h1">Ricette</h1>
         <p className="t-muted">
-          <span className="t-data">{ready ? recipes.length : '—'}</span> pastate, ognuna con la sua fonte.
+          <span className="t-data">{ready ? recipes.length : '—'}</span> pastate da cucinare.
         </p>
+        <Link to="/le-ricette-di-seppia" className="seppia-link">
+          <Mascot name="seppia-testa" size={26} />
+          <span>
+            Le ricette di Seppia{nSeppia ? <span className="t-data"> · {nSeppia}</span> : null}
+          </span>
+          <ArrowRight size={16} strokeWidth={2.2} aria-hidden="true" />
+        </Link>
       </header>
 
       <div className="catalog__layout wrap">
         <aside className="catalog__side" aria-label="Filtri">
-          <FilterFields f={f} set={set} vocabulary={vocabulary} showCollections />
+          <FilterFields f={f} set={set} vocabulary={vocabulary} showCollections showProvenance />
           {n > 0 && (
             <button type="button" className="btn btn--ghost btn--block" onClick={reset}>
               Azzera filtri
@@ -199,7 +209,7 @@ export default function Catalog() {
           </>
         }
       >
-        <FilterFields f={f} set={set} vocabulary={vocabulary} showCollections />
+        <FilterFields f={f} set={set} vocabulary={vocabulary} showCollections showProvenance />
       </Sheet>
     </div>
   );

@@ -8,6 +8,7 @@
  */
 import { z } from 'zod';
 import type { RecipeRow } from '@/domain/reconcile';
+import { cleanWorks, createLocalSeppia, seedSeppia, type LocalWork } from './seppia-local';
 import {
   BackendError,
   PRIVATE_SETTINGS,
@@ -44,7 +45,7 @@ export interface DemoPersona {
 }
 /** Persone di prova. Indirizzi nel dominio riservato .invalid: non sono e non possono essere email reali. */
 export const DEMO_PERSONAS: readonly DemoPersona[] = [
-  { id: 'seppia', name: 'Seppia', role: 'owner', blurb: 'Proprietario: ricette, diario, accessi, backup.' },
+  { id: 'seppia', name: 'Seppia', role: 'owner', blurb: 'Chi ha ricevuto il regalo: le sue ricette, diario, accessi, backup.' },
   { id: 'pietro', name: 'Pietro', role: 'collaborator', blurb: 'Collaboratore: scrive e corregge il diario, propone ricette.' },
   { id: 'ospite', name: 'Ospite', role: 'member', blurb: 'Invitato: legge e scrive nel diario, niente pannello.' },
 ];
@@ -62,6 +63,8 @@ interface DemoState {
   /** M07: assenti negli stati salvati prima di questa versione (si leggono come vuoti). */
   proposals?: Proposal[];
   decisions?: CatalogDecision[];
+  /** M10: il quaderno di Seppia. Assente finché la sezione non è stata preparata (poi resta, anche vuota). */
+  seppia?: LocalWork[];
 }
 
 const now = () => new Date().toISOString();
@@ -162,7 +165,8 @@ const ExportSchema = z.object({
   schema: z.number().int().min(1),
   exportedAt: z.string(),
   data: z.object({
-    recipes: z.array(z.object({ id: z.string().max(80), status: z.enum(['active', 'archived', 'deleted']), origin: z.enum(['catalog', 'custom']), data: z.unknown(), updated_at: z.string() })).max(2000),
+    recipes: z.array(z.object({ id: z.string().max(80), status: z.enum(['active', 'archived', 'deleted']), origin: z.enum(['catalog', 'custom']), author: z.enum(['editorial', 'seppia']).optional(), data: z.unknown(), updated_at: z.string() })).max(2000),
+    seppia: z.array(z.unknown()).max(2000).optional(),
     settings: z.record(z.string(), z.unknown()),
     collections: z.array(z.object({ userId: z.string(), recipeId: z.string().max(80), kind: z.enum(['favorite', 'to_try', 'cooked']) })).max(10000),
     diary: z.array(z.looseObject({ id: z.string().max(64), number: z.number().int().min(1).max(99999), photos: z.array(z.looseObject({ id: z.string(), path: z.string().regex(PHOTO_PATH) })) })).max(5000),
@@ -198,6 +202,8 @@ export function createDemoBackend(): Backend & { demo: DemoControls } {
     if (state) return state;
     const db = await conn();
     state = migrateDemoState(await get<DemoState>(db, 'state', 'db'));
+    // La ricetta di esempio c'è dal primo avvio, una volta sola (resta in memoria finché non c'è una scrittura).
+    seedSeppia(state);
     return state;
   }
   /** Scrive il nuovo stato (e le foto) in un'unica transazione: o tutto o niente. */
@@ -265,7 +271,7 @@ export function createDemoBackend(): Backend & { demo: DemoControls } {
           if (b) photos.push({ path: p.path, dataUrl: await blobToDataUrl(b) });
         }
       }
-      const out = { format: 'pastata-demo-export', schema: DEMO_SCHEMA, exportedAt: now(), data: { recipes: s.recipes, settings: s.settings, collections: s.collections, diary: s.diary }, photos };
+      const out = { format: 'pastata-demo-export', schema: DEMO_SCHEMA, exportedAt: now(), data: { recipes: s.recipes, settings: s.settings, collections: s.collections, diary: s.diary, seppia: s.seppia ?? [] }, photos };
       return new Blob([JSON.stringify(out)], { type: 'application/json' });
     },
     async importAll(file) {
@@ -290,6 +296,9 @@ export function createDemoBackend(): Backend & { demo: DemoControls } {
         (s) => {
           // Persone, ruoli e inviti restano quelli della demo: non si importano mai.
           s.recipes = parsed.data.recipes as RecipeRow[];
+          // File salvato prima che la sezione esistesse: si riparte con la ricetta di esempio.
+          s.seppia = cleanWorks(parsed.data.seppia);
+          seedSeppia(s);
           s.settings = Object.fromEntries(Object.entries(parsed.data.settings).filter(([k]) => SETTING_KEYS.includes(k as SettingKey)));
           s.collections = parsed.data.collections.filter((c) => personaIds.has(c.userId));
           s.diary = parsed.data.diary as unknown as DiaryEntry[];
@@ -323,6 +332,13 @@ export function createDemoBackend(): Backend & { demo: DemoControls } {
     },
   };
 
+  const seppia = createLocalSeppia({
+    // Nella demo «Seppia» è la persona di prova con quel nome: simula chi ha riscattato il regalo.
+    allowed: () => persona()?.id === 'seppia',
+    read: load,
+    write: (mut) => commit(mut),
+  });
+
   return {
     kind: 'demo',
     demo,
@@ -348,12 +364,20 @@ export function createDemoBackend(): Backend & { demo: DemoControls } {
     async myRole() {
       return (await access()).r;
     },
+    async isSeppia() {
+      return persona()?.id === 'seppia';
+    },
+    seppia,
     async listRecipeRows() {
       return structuredClone((await load()).recipes);
     },
     async upsertRecipe(row) {
       const a = await access();
       need(a.owner); // M07: catalogo solo dell'owner (come le RLS)
+      // Come il server: le ricette di Seppia non passano dall'editor del ricettario.
+      if (a.s.recipes.some((r) => r.id === row.id && r.author === 'seppia') || (row.data as { personal?: unknown } | null)?.personal) {
+        throw new BackendError('Questa è una ricetta di Seppia: si modifica solo dalla sua sezione.', 'forbidden');
+      }
       await commit((s) => {
         s.recipes = s.recipes.filter((r) => r.id !== row.id).concat({ ...row, updated_at: now() });
       });

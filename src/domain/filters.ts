@@ -5,6 +5,10 @@ import { normalizeIngredient } from './ingredients';
 
 export type SortKey = 'numero' | 'tempo' | 'costo' | 'complessita' | 'alfabetico';
 
+/** Da dove viene una ricetta: dal ricettario preparato per il regalo, o dal quaderno di Seppia. */
+export type Provenance = 'originale' | 'seppia';
+export const provenanceOf = (r: Recipe): Provenance => (r.personal ? 'seppia' : 'originale');
+
 export interface Filters {
   q: string;
   ingredients: string[];
@@ -14,6 +18,8 @@ export interface Filters {
   timeMax: number | null;
   /** Reperibilità massima della ricetta così com'è scritta (A = solo spesa semplice). */
   availMax?: AvailabilityLevel | null;
+  /** Provenienza: solo il ricettario originale oppure solo le ricette di Seppia (assente o null = tutte). */
+  from?: Provenance | null;
   categories: Category[];
   diets: Diet[];
   collection: 'favorite' | 'to_try' | 'not_cooked' | null;
@@ -28,6 +34,7 @@ export const EMPTY_FILTERS: Filters = {
   complexityMax: null,
   timeMax: null,
   availMax: null,
+  from: null,
   categories: [],
   diets: [],
   collection: null,
@@ -49,6 +56,7 @@ export function activeFilterCount(f: Filters): number {
     (f.complexityMax ? 1 : 0) +
     (f.timeMax ? 1 : 0) +
     (f.availMax ? 1 : 0) +
+    (f.from ? 1 : 0) +
     f.categories.length +
     f.diets.length +
     (f.collection ? 1 : 0)
@@ -62,7 +70,7 @@ function indexOf(r: Recipe) {
     const ings = r.ingredients.map((i) => fold(i.name));
     idx = {
       title: fold(r.title + ' ' + (r.originalTitle ?? '')),
-      text: fold([r.description, r.tags.join(' '), r.cuisine, r.region ?? '', r.pasta.shape, r.source.author, r.source.publication].join(' ')),
+      text: fold([r.description, r.tags.join(' '), r.cuisine, r.region ?? '', r.pasta.shape, r.source?.author ?? '', r.source?.publication ?? '', r.personal ? 'seppia ricetta di seppia' : ''].join(' ')),
       ings: [...ings, ...r.ingredients.map((i) => normalizeIngredient(i.name))],
     };
     indexCache.set(r, idx);
@@ -98,6 +106,7 @@ export function matches(r: Recipe, f: Filters, col?: CollectionState): boolean {
   if (f.complexityMax && r.ratings.complexity > f.complexityMax) return false;
   if (f.timeMax && r.times.total > f.timeMax) return false;
   if (f.availMax && !availabilityAtMost(r.availability.level, f.availMax)) return false;
+  if (f.from && provenanceOf(r) !== f.from) return false;
   if (f.categories.length && !f.categories.includes(r.category)) return false;
   if (f.diets.length && !f.diets.every((d) => r.diets.includes(d))) return false;
   if (f.ingredients.length && !f.ingredients.every((i) => hasIngredient(r, i))) return false;
@@ -136,6 +145,7 @@ export function filtersToParams(f: Filters): URLSearchParams {
   if (f.complexityMax) p.set('complessita', String(f.complexityMax));
   if (f.timeMax) p.set('minuti', String(f.timeMax));
   if (f.availMax) p.set('spesa', f.availMax);
+  if (f.from) p.set('da', f.from);
   if (f.categories.length) p.set('cat', f.categories.join(','));
   if (f.diets.length) p.set('dieta', f.diets.join(','));
   if (f.collection) p.set('raccolta', f.collection);
@@ -161,6 +171,7 @@ export function paramsToFilters(p: URLSearchParams, valid: { categories: readonl
     complexityMax: int(p.get('complessita'), 1, 5),
     timeMax: int(p.get('minuti'), 5, 120),
     availMax: p.get('spesa') === 'A' || p.get('spesa') === 'B' ? (p.get('spesa') as 'A' | 'B') : null,
+    from: p.get('da') === 'originale' || p.get('da') === 'seppia' ? (p.get('da') as Provenance) : null,
     categories: list('cat').filter((c) => valid.categories.includes(c)) as Category[],
     diets: list('dieta').filter((d) => valid.diets.includes(d)) as Diet[],
     collection: col === 'favorite' || col === 'to_try' || col === 'not_cooked' ? col : null,

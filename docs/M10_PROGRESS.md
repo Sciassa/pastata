@@ -8,9 +8,9 @@ Ramo `feature/m09-cloudflare-production`, PR 4 (aperta, non unita). Nessuna pubb
 | # | Cosa | Stato |
 | --- | --- | --- |
 | M10.1 | Via il limite di 215 ricette (codice, test, workflow) | fatto |
-| M10.2 | Server: identità di Seppia, tabelle, API `/api/seppia/*`, ricetta di esempio | da fare |
-| M10.3 | Riscrittura del procedimento: guida di stile, Workers AI, controlli, ripiego senza AI | da fare |
-| M10.4 | Interfaccia: pagina «Le ricette di Seppia», badge, filtro di provenienza, editor | da fare |
+| M10.2 | Server: identità di Seppia, tabelle, API `/api/seppia/*`, ricetta di esempio | fatto |
+| M10.3 | Riscrittura del procedimento: guida di stile, Workers AI, controlli, ripiego senza AI | scritto; mancano i test del server con AI finta |
+| M10.4 | Interfaccia: pagina «Le ricette di Seppia», badge, filtro di provenienza, editor | scritta; mancano test e2e e QA visiva |
 | M10.5 | Backup e ripristino, recupero dell'account, prove a 300–5.000 ricette | da fare |
 | M10.6 | Test completi, QA visiva, demo, documentazione, PR | da fare |
 
@@ -32,6 +32,26 @@ Il 215 era il tetto della preparazione iniziale del regalo, non un limite per il
 
 Test che lo dimostrano: `worker/test/catalog.test.ts` («nessun numero massimo di ricette», «identificativi»),
 `scripts/ops/deploy-flow.test.ts`, `src/domain/domain.test.ts`, `scripts/catalog/lib.test.ts`.
+
+## M10.2–M10.4 — dove sta cosa
+
+- Identità: `worker/lib/authz.ts` (`seppiaUserId`, `isSeppia`, `requireSeppia`): è Seppia chi ha riscattato il
+  regalo (`gift_codes.redeemed_by`), qualunque ruolo abbia. `/api/me` risponde anche `seppia: true|false`.
+- Dati: migrazione `worker/migrations/0004_seppia.sql` (colonna `recipes.author`, tabelle `seppia_recipes`,
+  `ai_usage`, `catalog_rev`, ricetta di esempio inserita una volta sola).
+- API: `worker/routes/seppia.ts` (bozze, pubblicazione, archivio, eliminazione, riscrittura, consumo AI). Test:
+  `worker/test/seppia.test.ts`.
+- Regole comuni a sito e server: `src/domain/personal.ts` (bozza → ricetta, valori calcolati o scelti a mano),
+  `src/domain/personal-example.ts` (ricetta di esempio), `src/domain/rewrite/` (regole di stile, messaggi per il
+  modello, controlli sulla risposta, riordino senza AI), `src/domain/illustration.ts` (proposta del disegno).
+- AI: `worker/lib/ai.ts` (modello, limiti, chiamata). Collegamento `AI` dichiarato in `wrangler.jsonc` solo per
+  prova e produzione: in locale, nei test e nella demo non c'è e si usa il riordino automatico, dichiarandolo.
+- Sito: `src/pages/SeppiaRecipes.tsx` (pagina pubblica + quaderno privato), `src/pages/SeppiaEditor.tsx` (editor,
+  riscrittura, anteprima, pubblicazione), `src/components/RecipeFields.tsx` (campi condivisi con l'editor del
+  pannello), `SeppiaBadge`/`RecipeMark` in `src/components/Brand.tsx`, filtro «Provenienza» in
+  `src/domain/filters.ts`. Demo e test dell'interfaccia: `src/lib/backend/seppia-local.ts`.
+- Catalogo: `/api/catalog/rows` risponde con un'etichetta (ETag); il sito la rimanda e, se nulla è cambiato, riceve
+  una risposta vuota (`src/lib/rows-cache.ts`).
 
 ## Da ricordare
 

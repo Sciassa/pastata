@@ -49,7 +49,30 @@ export const StepSchema = z.object({
   technique: z.enum(TECHNIQUES),
 });
 
-const PairingItem = z.object({ style: text(120), why: text(320) });
+/** `why` può restare vuoto solo nelle ricette personali (lo verifica RecipeSchema): lì non si inventa una motivazione. */
+const PairingItem = z.object({ style: text(120), why: z.string().trim().max(320) });
+
+/** Valori che in una ricetta personale Seppia ha scelto a mano: non vengono ricalcolati. */
+export const MANUAL_FIELDS = ['total', 'speed', 'allergens'] as const;
+
+/**
+ * Ricetta personale di Seppia (M10). Compare solo nelle righe del database che il server ha marcato `author = 'seppia'`:
+ * il sito ignora questo campo in qualunque altra riga, quindi non basta scriverlo per ottenere il badge.
+ * Niente fonte esterna verificata, niente audit: è una ricetta sua.
+ */
+export const PersonalSchema = z.object({
+  by: z.literal('seppia'),
+  /** Ricetta di esempio preparata da Pietro: non è un'invenzione di Seppia, e lo si dice. */
+  example: z.boolean(),
+  /** Storia o nota personale, scritta da Seppia. */
+  story: z.string().trim().max(1200).optional(),
+  /** Appunti liberi mostrati in fondo alla scheda. */
+  notes: z.string().trim().max(1200).optional(),
+  /** Link facoltativo a ciò che l'ha ispirata: è un rimando, non una fonte verificata. */
+  link: z.url().max(500).optional(),
+  manual: z.array(z.enum(MANUAL_FIELDS)).max(MANUAL_FIELDS.length).default([]),
+});
+export type Personal = z.infer<typeof PersonalSchema>;
 
 export const SourceSchema = z.object({
   url: z.url(),
@@ -66,10 +89,11 @@ export const SourceSchema = z.object({
   missingInfo: z.string().max(600).optional(),
 });
 
-export const RecipeSchema = z.object({
+export const RecipeSchema = z
+  .object({
   id: z.string().regex(/^[a-z0-9-]+$/).max(80),
   slug: z.string().regex(/^[a-z0-9-]+$/).max(90),
-  number: z.number().int().min(1).max(9999),
+  number: z.number().int().min(1).max(9_999_999),
   title: text(120),
   originalTitle: z.string().max(200).optional(),
   description: text(400),
@@ -97,8 +121,10 @@ export const RecipeSchema = z.object({
   foodSafety: z.array(text(300)).max(6),
   allergens: z.array(z.enum(ALLERGENS)),
   equipment: z.array(text(60)).max(12),
-  pairing: z.object({ wine: PairingItem, beer: PairingItem, soft: PairingItem }),
-  source: SourceSchema,
+  pairing: z.object({ wine: PairingItem.optional(), beer: PairingItem.optional(), soft: PairingItem.optional() }),
+  /** Fonte esterna: obbligatoria per tutte le ricette tranne quelle personali di Seppia. */
+  source: SourceSchema.optional(),
+  personal: PersonalSchema.optional(),
   visual: z.object({
     kind: z.enum(['illustration', 'photo']),
     sauce: z.enum(SAUCES),
@@ -143,9 +169,38 @@ export const RecipeSchema = z.object({
       hash: z.string().max(20),
     })
     .optional(),
-});
+  })
+  .superRefine((r, ctx) => {
+    // Le ricette del ricettario originale e quelle aggiunte dal pannello restano complete come prima: fonte e tre
+    // abbinamenti motivati. Solo una ricetta personale può farne a meno, e in cambio non porta audit né fonte verificata.
+    if (r.personal) {
+      if (r.source) ctx.addIssue({ code: 'custom', path: ['source'], message: 'Una ricetta personale non ha una fonte esterna verificata.' });
+      if (r.audit) ctx.addIssue({ code: 'custom', path: ['audit'], message: 'Una ricetta personale non ha un audit.' });
+      return;
+    }
+    if (!r.source) ctx.addIssue({ code: 'custom', path: ['source'], message: 'Manca la fonte.' });
+    for (const k of ['wine', 'beer', 'soft'] as const) {
+      if (!r.pairing[k]) ctx.addIssue({ code: 'custom', path: ['pairing', k], message: 'Manca l’abbinamento.' });
+      else if (!r.pairing[k].why) ctx.addIssue({ code: 'custom', path: ['pairing', k, 'why'], message: 'Manca la motivazione dell’abbinamento.' });
+    }
+  });
 
 export type Recipe = z.infer<typeof RecipeSchema>;
+export type Source = z.infer<typeof SourceSchema>;
+export type Pairing = z.infer<typeof PairingItem>;
+/** Ricetta del ricettario (catalogo di base o aggiunta dal pannello): fonte e abbinamenti ci sono sempre. */
+export type EditorialRecipe = Omit<Recipe, 'source' | 'pairing' | 'personal'> & {
+  source: Source;
+  pairing: { wine: Pairing; beer: Pairing; soft: Pairing };
+  personal?: undefined;
+};
+export const isEditorial = (r: Recipe): r is EditorialRecipe => !r.personal && !!r.source;
+/** Per il catalogo di base: valida e rifiuta ciò che non è una ricetta del ricettario (es. una personale finita nel file). */
+export function parseEditorial(raw: unknown): EditorialRecipe {
+  const r = RecipeSchema.parse(raw);
+  if (!isEditorial(r)) throw new Error(`«${r.id}» non è una ricetta del ricettario: le ricette personali non stanno nel catalogo di base`);
+  return r;
+}
 export type Ingredient = z.infer<typeof IngredientSchema>;
 export type Step = z.infer<typeof StepSchema>;
 

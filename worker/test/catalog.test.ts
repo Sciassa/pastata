@@ -27,11 +27,15 @@ afterAll(async () => {
 const custom = (n: number) => ({ ...sample, id: `nuova-${n}`, slug: `nuova-${n}`, number: 900 + n, title: `Ricetta nuova ${n}` });
 const put = (b: Browser, id: string, body: unknown) => b.json<{ ok?: boolean; error?: { code: string; message: string } }>(`/api/catalog/recipes/${id}`, { method: 'PUT', json: body });
 const status = async () => (await h.browser().json<{ active: number; staticVersion: string; staticActive: number }>('/api/catalog/status')).body;
-const rows = async () => (await h.browser().json<RecipeRow[]>('/api/catalog/rows')).body;
+const allRows = async () => (await h.browser().json<RecipeRow[]>('/api/catalog/rows')).body;
+/** Le righe scritte dal pannello: la ricetta di esempio di Seppia (inserita dalla migrazione 0004) è a parte. */
+const rows = async () => (await allRows()).filter((r) => r.author !== 'seppia');
+/** Ricette attive in un database appena creato: il ricettario di base più la ricetta di esempio. */
+const BASE = staticActive.length + 1;
 /** Il conteggio del server deve essere sempre quello dell'app (src/domain/reconcile.ts). */
 const sameAsApp = async () => {
   const s = await status();
-  expect(s.active).toBe(countActiveApp(STATIC.activeIds, await rows()));
+  expect(s.active).toBe(countActiveApp(STATIC.activeIds, await allRows()));
   return s.active;
 };
 
@@ -42,10 +46,10 @@ describe('base del catalogo', () => {
   });
   it('stato pubblico: attive e versione, senza massimo né posti liberi', async () => {
     const s = await status();
-    expect(s).toEqual({ active: staticActive.length, staticVersion: STATIC.version, staticActive: staticActive.length });
+    expect(s).toEqual({ active: BASE, staticVersion: STATIC.version, staticActive: staticActive.length });
     expect(JSON.stringify(s)).not.toMatch(/max|free/);
     const health = (await h.browser().json<{ catalog: Record<string, unknown> }>('/api/health')).body.catalog;
-    expect(health).toEqual({ version: STATIC.version, staticActive: staticActive.length, active: staticActive.length });
+    expect(health).toEqual({ version: STATIC.version, staticActive: staticActive.length, active: BASE });
   });
 });
 
@@ -102,11 +106,11 @@ describe('nessun numero massimo di ricette (M10)', () => {
   const add = (n: number) => put(owner, `nuova-${n}`, { status: 'active', origin: 'custom', data: custom(n) });
 
   it('la 216ª ricetta entra, e si arriva a 250 senza archiviare nulla', async () => {
-    const need = 250 - staticActive.length;
+    const need = 250 - BASE;
     for (let i = 1; i <= need; i++) {
       const res = await add(i);
       expect(res.status, `nuova-${i}`).toBe(200);
-      if (staticActive.length + i === 216) expect(await sameAsApp()).toBe(216);
+      if (BASE + i === 216) expect(await sameAsApp()).toBe(216);
     }
     expect(await sameAsApp()).toBe(250);
     const r = await rows();
@@ -115,14 +119,14 @@ describe('nessun numero massimo di ricette (M10)', () => {
   });
 
   it('nessuna risposta parla più di catalogo pieno', async () => {
-    for (let i = 1; i <= 216 - staticActive.length; i++) await add(i);
+    for (let i = 1; i <= 216 - BASE; i++) await add(i);
     const res = await add(999);
     expect(res.status).toBe(200);
     expect(JSON.stringify(res.body)).not.toMatch(/pieno|quota|215/);
   });
 
   it('oltre le 215 si archivia, si riattiva, si modifica e si elimina liberamente', async () => {
-    for (let i = 1; i <= 220 - staticActive.length; i++) await add(i);
+    for (let i = 1; i <= 220 - BASE; i++) await add(i);
     expect(await sameAsApp()).toBe(220);
     expect((await put(owner, 'nuova-1', { status: 'archived', origin: 'custom', data: custom(1) })).status).toBe(200);
     expect(await sameAsApp()).toBe(219);
@@ -136,7 +140,7 @@ describe('nessun numero massimo di ricette (M10)', () => {
   });
 
   it('salvataggi simultanei oltre le 215: passano tutti, nessuno si perde e nessuno si duplica', async () => {
-    for (let i = 1; i <= 214 - staticActive.length; i++) await add(i);
+    for (let i = 1; i <= 214 - BASE; i++) await add(i);
     const results = await Promise.all([801, 802, 803, 804, 805, 806].map((n) => add(n)));
     expect(results.every((r) => r.status === 200)).toBe(true);
     expect(await sameAsApp()).toBe(220);
@@ -150,7 +154,7 @@ describe('nessun numero massimo di ricette (M10)', () => {
     const r = await rows();
     expect(r).toHaveLength(1);
     expect((r[0]!.data as { title: string }).title).toMatch(/^Versione [123]$/);
-    expect(await sameAsApp()).toBe(staticActive.length + 1);
+    expect(await sameAsApp()).toBe(BASE + 1);
   });
 
   it('un aggiornamento non perde dati: la ricetta salvata torna identica', async () => {
@@ -202,9 +206,9 @@ describe('identificativi: restano protetti anche senza tetto', () => {
 
   it('se una riga dell’app finisce comunque con l’id di una ricetta di base, non conta due volte e non la spegne', async () => {
     await h.env.DB.prepare(`INSERT INTO recipes (id, status, origin, data, updated_at) VALUES (?1, 'active', 'custom', NULL, ?2)`).bind(sample.id, new Date().toISOString()).run();
-    expect(await sameAsApp()).toBe(staticActive.length);
+    expect(await sameAsApp()).toBe(BASE);
     await h.env.DB.prepare(`UPDATE recipes SET status = 'archived' WHERE id = ?1`).bind(sample.id).run();
-    expect(await sameAsApp()).toBe(staticActive.length);
+    expect(await sameAsApp()).toBe(BASE);
   });
 });
 

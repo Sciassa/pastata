@@ -8,7 +8,7 @@ import { scaleIngredients, formatQuantity, servingsFromParam } from '@/domain/sc
 import { TECHNIQUE_LABEL } from '@/domain/labels';
 import type { Recipe } from '@/domain/schema';
 import { TechniqueGlyph } from '@/components/TechniqueGlyph';
-import { RecipeNumber, Mascot } from '@/components/Brand';
+import { RecipeMark, Mascot } from '@/components/Brand';
 import { Confirm } from '@/components/Sheet';
 import { EmptyState, Loading } from '@/components/States';
 import { usePageTitle } from '@/lib/usePageTitle';
@@ -167,7 +167,7 @@ function Cook({ recipe: r }: { recipe: Recipe }) {
           <X size={22} aria-hidden="true" />
         </button>
         <div className="cook__title">
-          <RecipeNumber n={r.number} height={11} />
+          <RecipeMark recipe={r} compact />
           <span className="t-small cook__name">{r.title}</span>
         </div>
         <span className="t-data t-small cook__count" aria-hidden="true">

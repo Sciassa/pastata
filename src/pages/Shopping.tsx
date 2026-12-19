@@ -9,7 +9,7 @@ import { aggregate, groupByCategory, shoppingText, type ShoppingItem } from '@/d
 import { shoppingCategory } from '@/domain/ingredients';
 import { clampServings, formatQuantity, SERVINGS_MAX } from '@/domain/scaling';
 import { fold } from '@/domain/text';
-import { RecipeNumber } from '@/components/Brand';
+import { RecipeMark } from '@/components/Brand';
 import { Confirm } from '@/components/Sheet';
 import { EmptyState } from '@/components/States';
 import { usePageTitle } from '@/lib/usePageTitle';
@@ -135,7 +135,7 @@ export default function Shopping() {
                   if (!r) return null;
                   return (
                     <li key={src.recipeId} className="shop-source">
-                      <RecipeNumber n={r.number} height={10} />
+                      <RecipeMark recipe={r} compact />
                       <Link to={`/ricette/${r.slug}`} className="shop-source__title">
                         {r.title}
                       </Link>

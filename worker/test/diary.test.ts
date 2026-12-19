@@ -150,7 +150,7 @@ describe('diario', () => {
 describe('schema D1', () => {
   it('si crea da zero, con chiavi esterne attive e i vincoli principali', async () => {
     const tables = (await h.env.DB.prepare(`SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' AND name NOT LIKE '_cf_%' ORDER BY name`).all<{ name: string }>()).results.map((r) => r.name);
-    expect(tables).toEqual(['audit_log', 'catalog_decisions', 'catalog_lists', 'collections', 'diary_entries', 'diary_photos', 'diary_ratings', 'gift_attempts', 'gift_codes', 'invites', 'members', 'photo_tombstones', 'recipe_proposals', 'recipes', 'sessions', 'site_settings', 'users']);
+    expect(tables).toEqual(['ai_usage', 'audit_log', 'catalog_decisions', 'catalog_lists', 'catalog_rev', 'collections', 'diary_entries', 'diary_photos', 'diary_ratings', 'gift_attempts', 'gift_codes', 'invites', 'members', 'photo_tombstones', 'recipe_proposals', 'recipes', 'seppia_recipes', 'sessions', 'site_settings', 'users']);
     expect((await h.env.DB.prepare('PRAGMA foreign_keys').first<{ foreign_keys: number }>())!.foreign_keys).toBe(1);
     const bad = [
       `INSERT INTO diary_ratings (entry_id, participant, score, updated_at) VALUES ('00000000-0000-4000-8000-000000000000', 'X', 5, 'now')`, // voce inesistente

@@ -1,6 +1,7 @@
 import { memo } from 'react';
 import wordmarkSvg from '@/assets/brand/wordmark.svg?raw';
 import MASCOT_INDEX from '@/assets/mascots/index.json';
+import { PERSONAL_NUMBER_BASE } from '@/domain/constants';
 
 const WM_VIEWBOX = /viewBox="([^"]+)"/.exec(wordmarkSvg)![1]!;
 const WM_PATH = /<path d="([^"]+)"/.exec(wordmarkSvg)![1]!;
@@ -46,6 +47,14 @@ export function RecipeNumber({ n, className }: { n: number; height?: number; cla
       </span>
     </span>
   );
+}
+
+/**
+ * Numero come lo si mostra in grande (estrazione): «047» per il ricettario, «S01» per le ricette di Seppia,
+ * che hanno una numerazione a parte.
+ */
+export function numberText(n: number) {
+  return n > PERSONAL_NUMBER_BASE ? `S${String(n - PERSONAL_NUMBER_BASE).padStart(2, '0')}` : pad3(n);
 }
 
 /** Numero o sigla in evidenza (contatori, #001). Sostituisce il vecchio dot-matrix: testo vero, corsivo pesante. */
@@ -119,4 +128,22 @@ export function Mascot({
       data-mascot={name}
     />
   );
+}
+
+/**
+ * Il segno «Ricetta di Seppia»: la testa della seppia e la scritta. Dove non c'è spazio (`compact`) resta la sola
+ * testa, con il testo per chi usa uno screen reader.
+ */
+export function SeppiaBadge({ compact = false, className }: { compact?: boolean; className?: string }) {
+  return (
+    <span className={`seppia-badge ${compact ? 'seppia-badge--compact' : ''} ${className ?? ''}`}>
+      <Mascot name="seppia-testa" size={compact ? 22 : 20} className="seppia-badge__head" />
+      <span className={compact ? 'sr-only' : undefined}>Ricetta di Seppia</span>
+    </span>
+  );
+}
+
+/** Ciò che identifica una ricetta accanto al titolo: il numero del ricettario oppure il segno di Seppia. */
+export function RecipeMark({ recipe, compact = false, className }: { recipe: { number: number; personal?: unknown }; compact?: boolean; className?: string }) {
+  return recipe.personal ? <SeppiaBadge compact={compact} className={className} /> : <RecipeNumber n={recipe.number} className={className} />;
 }

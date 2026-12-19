@@ -1,5 +1,5 @@
 import { isProduction } from '../env';
-import { audit, requireUser } from '../lib/authz';
+import { audit, isSeppia, requireUser } from '../lib/authz';
 import { safeEqual } from '../lib/crypto';
 import { HttpError, cookie, json, nowIso, parseCookies, redirect } from '../lib/http';
 import { authConfigured, beginLogin, completeLogin, openLoginState, safeNext, sealLoginState } from '../lib/oidc';
@@ -103,6 +103,8 @@ const me = async (c: Ctx) => {
     user: u ? { id: u.id, email: u.email, name: u.name ?? undefined, avatarUrl: u.avatarUrl ?? undefined } : null,
     role: u?.role ?? null,
     displayName: u?.displayName ?? null,
+    // Solo un'indicazione per l'interfaccia (mostrare o no «Crea una ricetta»): i permessi veri li controlla ogni rotta.
+    seppia: await isSeppia(c.env, u),
   });
 };
 
