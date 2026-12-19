@@ -48,7 +48,8 @@ Casi particolari, tutti coperti da test (`worker/test/seppia.test.ts`):
 | Caso | Cosa succede |
 |---|---|
 | Google cancella le credenziali e si ricollega il profilo (`npm run account:relink`) | Il profilo interno resta lo stesso: Seppia resta Seppia e ritrova bozze e ricette |
-| Seppia elimina il proprio account dal sito | Le ricette pubblicate restano visibili a tutti; nessuno eredita i poteri di Seppia. Per riaverli serve un ripristino da backup (§7) |
+| Seppia elimina il proprio account dal sito | Le ricette pubblicate restano visibili a tutti; nessuno eredita i poteri di Seppia dal sito |
+| Seppia passa a un account Google del tutto diverso | Dal sito il nuovo account non diventa Seppia. Lo può spostare solo chi gestisce il database, con il comando di `docs/GOOGLE_OAUTH_RECOVERY.md` §6; il quaderno resta com'era |
 | Ripristino completo da backup | L'associazione viaggia con il backup: rientrando con lo stesso account Google, Seppia è di nuovo Seppia |
 
 ### Privilegi tecnici inevitabili

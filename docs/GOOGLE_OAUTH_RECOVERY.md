@@ -163,6 +163,32 @@ Serve l'accesso all'account Cloudflare. Casi che il comando rifiuta:
 | La persona ha cambiato anche email | Il proprietario la invita di nuovo dal Pannello con l'email nuova. Ritrova diario e foto (sono condivisi); i suoi preferiti personali restano sul profilo vecchio |
 | Il proprietario non entra più e non c'è un secondo proprietario | Prima `account:relink` con la sua email. Se non basta: `npm run owner:bootstrap -- --production --email … --force` (vedi `DISASTER_RECOVERY.md` §2) |
 
+### Le ricette di Seppia (M10)
+
+Nella sezione «Le ricette di Seppia» scrive solo il profilo che ha riscattato il regalo. Con `account:relink` il
+profilo resta lo stesso: **Seppia resta Seppia** e ritrova bozze, racconti e ricette pubblicate (provato:
+`worker/test/seppia.test.ts`, «recupero dell'account Google»).
+
+Caso diverso: Seppia ha perso del tutto il vecchio account Google e ne usa un altro, con un'altra email. Le ricette
+pubblicate restano sul sito e nessun dato si perde, ma **dal sito** il nuovo account non può diventare Seppia: non
+esiste, apposta, nessuna funzione che lo permetta. Può farlo solo chi gestisce l'account Cloudflare, direttamente
+sul database, e solo su richiesta di Seppia:
+
+1. Seppia entra una volta sul sito con l'account nuovo.
+2. Dal PC (sostituisci l'email in entrambi i punti, tutta in minuscolo):
+
+   ```powershell
+   npx wrangler d1 execute pastata --env production --remote --command "UPDATE gift_codes SET redeemed_by = (SELECT id FROM users WHERE email = 'nuova@gmail.com') WHERE redeemed_at IS NOT NULL AND (SELECT count(*) FROM users WHERE email = 'nuova@gmail.com') = 1"
+   ```
+
+   Deve rispondere che ha cambiato **una** riga. Se ne cambia zero, l'email non corrisponde a un solo profilo: non
+   è successo nulla.
+3. Seppia ricarica il sito: ritrova il quaderno com'era. Il ruolo di proprietario è un'altra cosa: se serve, glielo
+   dà un altro proprietario dal Pannello, oppure `owner:bootstrap` (`DISASTER_RECOVERY.md` §2).
+
+Il comando SQL è provato nei test con il database emulato; `wrangler d1 execute` su un account vero non è stato
+provato da chi ha scritto il codice. Fai prima un backup.
+
 ## 7. Cosa NON cambia in tutta questa procedura
 
 - Il database e le foto: non vengono toccati.

@@ -74,5 +74,9 @@ Non esiste un comando che mostri il codice: non è salvato da nessuna parte.
 
 - Seppia è proprietario. Pietro è collaboratore: vede il diario e può correggere le pastate, non tocca catalogo,
   accessi e impostazioni. Seppia può cambiarlo o rimuoverlo da Pannello → Accessi.
+- **Chi riscatta il codice è «Seppia» per il sito** (M10): solo quell'account può scrivere nella sezione *Le ricette
+  di Seppia* e usare la riscrittura. Non dipende dal ruolo: Pietro non può, e nemmeno un altro proprietario che
+  Seppia dovesse nominare. Per questo il codice **vero** non va mai provato: chi lo usa diventa Seppia, e un regalo
+  si riscatta una volta sola. Dettagli: `M10_ARCHITECTURE.md` §2.
 - Pietro resta l'amministratore degli account Cloudflare, Google Cloud e GitHub finché non li passa:
   `OWNER_HANDOVER.md`.

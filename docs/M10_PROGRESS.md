@@ -12,7 +12,7 @@ Ramo `feature/m09-cloudflare-production`, PR 4 (aperta, non unita). Nessuna pubb
 | M10.3 | Riscrittura del procedimento: guida di stile, Workers AI, controlli, ripiego senza AI | fatto (modello vero non provato: serve l'account Cloudflare) |
 | M10.4 | Interfaccia: pagina «Le ricette di Seppia», badge, filtro di provenienza, editor | fatto, con prove nel browser e QA visiva a 8 larghezze |
 | M10.5 | Backup e ripristino, recupero dell'account, prove a 300–5.000 ricette | fatto |
-| M10.6 | Test completi, QA visiva, demo, documentazione, PR | in corso: documenti e PR |
+| M10.6 | Test completi, QA visiva, demo, documentazione, PR | fatto; resta la prova con Workers AI vero (`M10_AI_REWRITE.md` §9) |
 
 ## M10.1 — cosa è cambiato
 
@@ -67,14 +67,13 @@ Test che lo dimostrano: `worker/test/catalog.test.ts` («nessun numero massimo d
 
 ## Da ricordare
 
-- I documenti di M09 parlano ancora del tetto e della prenotazione: si correggono in M10.6 (elenco in fondo).
 - Workers AI: verificato sui documenti ufficiali il 19.12.2026 (10.000 Neurons al giorno nel piano gratuito, oltre
   la soglia le chiamate falliscono). Nessuna chiamata vera è possibile da qui: la qualità del modello va provata in
   anteprima con l'account Cloudflare.
 
-## Documenti da correggere (limite di 215)
+## Documenti (limite di 215)
 
-`README.md`, `docs/DEPLOYMENT_GUIDE.md`, `docs/DISASTER_RECOVERY.md`, `docs/M09_ARCHITECTURE.md`,
-`docs/M09_COSTS_AND_LIMITS.md`, `docs/M09_RELEASE_STATUS.md`, `docs/M09_SECURITY_AUDIT.md`, `docs/M09_TEST_REPORT.md`,
-`docs/OPERAZIONI_PIETRO.md`, `docs/OWNER_HANDOVER.md`, `docs/LIVE_RELEASE_CHECKLIST.md`, `docs/DECISIONS.md`,
-`docs/PROGRESS.md`, `docs/RILASCIO_PASSO_PASSO.md`.
+Corretti il 19.12.2026: guide operative riscritte dove descrivevano il tetto (`DEPLOYMENT_GUIDE`,
+`DISASTER_RECOVERY`, `LIVE_RELEASE_CHECKLIST`, `OPERAZIONI_PIETRO`, `PROGRESS`, `README`); documenti storici di M07 e
+M09 annotati senza riscrivere la storia; `DECISIONS` con le decisioni vecchie marcate «superata» e le nuove in fondo.
+`M09_COSTS_AND_LIMITS.md` non ne parlava.

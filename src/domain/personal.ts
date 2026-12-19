@@ -11,6 +11,8 @@ import { allergenHints, dietFlags, type Allergen } from './ingredients';
 import { speedFromMinutes } from './ratings';
 import { classifyAvailability } from './availability';
 import { ALLERGEN_LABEL, PASTA_LABEL } from './labels';
+import { absoluteQuantityWarning } from './rewrite/check';
+import { extractFacts } from './rewrite/facts';
 import type { RewriteInput } from './rewrite/types';
 import { fold, slugify } from './text';
 
@@ -184,6 +186,11 @@ export function buildPersonal(draft: PersonalDraft, meta: { id: string; number: 
     .filter((s) => s.text.trim())
     .map((s) => ({ text: s.text.trim(), minutes: s.minutes, timerMin: s.timerMin, technique: s.technique ?? ('other' as const) }));
   if (steps.length < 2) issues.push({ where: 'procedimento', message: 'Servono almeno due passaggi.' });
+  // Una dose fissa scritta in un passaggio non seguirebbe il numero di persone: si avvisa, non si blocca (stessa regola
+  // della riscrittura). Vale anche per i passaggi scritti a mano.
+  steps.forEach((step, i) => {
+    for (const q of extractFacts(step.text).quantities) if (!q.soft && !q.water) warnings.push(absoluteQuantityWarning(q, i + 1).message);
+  });
 
   if (draft.times.prep === null || draft.times.cook === null) issues.push({ where: 'valutazioni', message: 'Indica i minuti di preparazione e di cottura.' });
   if (v.total.value !== null && v.total.value < 3) issues.push({ where: 'valutazioni', message: 'Il tempo totale deve essere di almeno 3 minuti.' });

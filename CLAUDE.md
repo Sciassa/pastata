@@ -10,6 +10,7 @@ Il nome è sempre e solo **PASTATA?!**.
 - Niente servizi a pagamento, niente funzionalità finte in produzione. Niente ping o traffico finto per tenere acceso qualcosa.
 - Si pubblica solo con `npm run deploy:*` (`scripts/ops/deploy.ts`): controlla gli identificativi del catalogo e torna alla versione precedente se i controlli falliscono. Il catalogo non ha un numero massimo di ricette (il 215 valeva solo per la preparazione iniziale del regalo). Le migrazioni D1 sono solo aggiunte e dichiarano `-- compat:` nella prima riga.
 - Permessi solo nel Worker (`worker/lib/authz.ts`): ogni rotta nuova ha il suo controllo di ruolo e il suo test. Nessuno diventa proprietario facendo solo l'accesso.
+- Le ricette di Seppia le scrive solo chi ha riscattato il regalo (`requireSeppia`), non il ruolo di proprietario. La riscrittura con l'AI non inventa e non si applica da sola: ogni risposta passa da `src/domain/rewrite/check.ts` e dall'approvazione di Seppia. Nessun fornitore AI a pagamento.
 
 ## Comandi
 - `npm run dev` · `npm run build` · `npm test` (sito + API) · `npm run test:e2e` · `npm run test:e2e:worker` (stack vero in locale) · `npm run typecheck`
@@ -23,6 +24,7 @@ Il nome è sempre e solo **PASTATA?!**.
 - Design system: `docs/DESIGN_SYSTEM.md` · Prodotto: `PRODUCT.md`
 - Dati: `data/` (catalogo statico versionato), schema in `src/domain/schema.ts`
 - Backend (da M09): Cloudflare Worker in `worker/` (API `/api/*`, D1, KV), schema in `worker/migrations/`, test in `worker/test/`, configurazione `wrangler.jsonc`, script in `scripts/ops/`. Architettura: `docs/M09_ARCHITECTURE.md`. Supabase non si usa più: `legacy/supabase/` è solo archivio.
+- Le ricette di Seppia (M10): `docs/M10_ARCHITECTURE.md`, riscrittura con l'AI `docs/M10_AI_REWRITE.md`, costi `docs/M10_COSTS.md`, prove `docs/M10_TEST_REPORT.md`, stato `docs/M10_PROGRESS.md`. Codice: `worker/routes/seppia.ts`, `worker/lib/ai.ts`, `src/domain/personal.ts`, `src/domain/rewrite/`, `src/pages/Seppia*.tsx`
 - Rilascio: guida passo passo `docs/OPERAZIONI_PIETRO.md`, riferimento `docs/DEPLOYMENT_GUIDE.md`, lista corta `docs/RILASCIO_PASSO_PASSO.md`, controlli `docs/LIVE_RELEASE_CHECKLIST.md`, stato `docs/M09_RELEASE_STATUS.md`
 - Regalo e consegna: `docs/GIFT_REDEMPTION.md`, `docs/OWNER_HANDOVER.md` · Guasti: `docs/DISASTER_RECOVERY.md`, accesso Google: `docs/GOOGLE_OAUTH_RECOVERY.md` · Costi: `docs/M09_COSTS_AND_LIMITS.md` · Sicurezza: `docs/M09_SECURITY_AUDIT.md`
 - Demo: `docs/DEMO_GUIDE.md` · QA visiva: `docs/DESIGN_QA_M3.md` (ultima), `docs/DESIGN_QA_RESTYLE.md`, screenshot in `docs/qa/`

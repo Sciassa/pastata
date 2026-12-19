@@ -230,6 +230,30 @@ describe('recupero dell’account Google', () => {
     // il vecchio accesso è stato chiuso
     expect((await seppia.json('/api/seppia/recipes')).status).toBe(401);
   });
+
+  it('account Google del tutto diverso: dal sito non si diventa Seppia; il riscatto lo sposta solo chi gestisce il database, con il comando documentato', async () => {
+    const seppia = await gift();
+    const made = (await create(seppia)).body;
+    await publish(seppia, made.id, 1);
+    const pending = (await create(seppia, draft({ title: 'Bozza da non perdere' }), 'racconto privato')).body;
+    const other = h.browser();
+    await other.login({ sub: 'sub-di-un-altro-account', email: 'seppia.nuova@example.test', name: 'Seppia (account nuovo)' });
+    expect(await me(other)).toMatchObject({ seppia: false });
+    expect(new Set(await tryAll(other))).toEqual(new Set([403]));
+    // docs/GOOGLE_OAUTH_RECOVERY.md §6: un solo comando, che non fa nulla se l'email non corrisponde a un solo profilo
+    const sql = (email: string) =>
+      `UPDATE gift_codes SET redeemed_by = (SELECT id FROM users WHERE email = '${email}') WHERE redeemed_at IS NOT NULL AND (SELECT count(*) FROM users WHERE email = '${email}') = 1`;
+    expect((await h.env.DB.prepare(sql('nessuno@example.test')).run()).meta.changes).toBe(0);
+    expect(await me(seppia)).toMatchObject({ seppia: true });
+    expect((await h.env.DB.prepare(sql('seppia.nuova@example.test')).run()).meta.changes).toBe(1);
+    expect(await me(other)).toMatchObject({ seppia: true });
+    expect(await me(seppia)).toMatchObject({ seppia: false });
+    expect(new Set(await tryAll(seppia))).toEqual(new Set([403]));
+    // il quaderno è lo stesso: bozze, racconti e ricette pubblicate
+    const list = (await other.json<Array<{ id: string; state: string }>>('/api/seppia/recipes')).body;
+    expect(list.map((r) => [r.id, r.state]).sort()).toEqual([[EXAMPLE_ID, 'published'], [made.id, 'published'], [pending.id, 'draft']].sort());
+    expect((await get(other, pending.id)).body.originalText).toBe('racconto privato');
+  });
 });
 
 describe('bozze, pubblicazione, modifica', () => {

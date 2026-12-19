@@ -1,12 +1,58 @@
 # PASTATA?! passa a Seppia
 
 Guida per il proprietario. Non serve saper programmare: si fa quasi tutto dal **pannello dell'app**.
-Stato: 17.12.2026, dopo M09 (il sito gira su Cloudflare; Supabase non c'è più).
+Stato: 19.12.2026, dopo M10 (il sito gira su Cloudflare; c'è la sezione «Le ricette di Seppia»).
 
 **Come Seppia diventa proprietario:** con la cartolina. Inquadra il QR, entra con Google, scrive il codice
 (`GIFT_REDEMPTION.md`). Pietro non deve conoscere la sua email e nessuno condivide password.
 
 Nessuno deve mai condividere le proprie password. Ogni passaggio si fa **invitando l'account dell'altro**, e alla fine Pietro viene rimosso, se Seppia lo vuole.
+
+---
+
+## 0. Le tue ricette (per Seppia, senza parole tecniche)
+
+Dentro PASTATA?! c'è una sezione che è solo tua: **Le ricette di Seppia**. La trovi nella home e in cima al
+catalogo. Tutti la possono leggere; **scrivere ci puoi solo tu**, con l'account Google con cui hai scartato il
+regalo. Nemmeno Pietro può.
+
+**Scrivere una ricetta**
+
+1. Apri *Le ricette di Seppia* e tocca **Scrivi una ricetta**.
+2. Segui i sei passi: nome e formato di pasta, ingredienti, procedimento, tempi e voti, cosa berci e disegno,
+   anteprima. Puoi fermarti quando vuoi: si salva da sola come **bozza**, e la bozza la vedi solo tu.
+3. Nel procedimento puoi **raccontarla come ti viene**, anche tutta di fila e senza punteggiatura, e toccare
+   **Riscrivi in stile PASTATA?!**. Il sito ti propone gli stessi passaggi scritti come le altre ricette.
+4. **Leggi la proposta accanto a quello che avevi scritto.** Se va bene: *Usa questa versione*. Se no: *Riprova*,
+   *Modifica a mano* oppure *Torna all'originale*. Il tuo testo non viene mai cancellato.
+5. Guarda l'anteprima e tocca **Pubblica la ricetta**. Da quel momento è nel ricettario di tutti, con il segno
+   «Ricetta di Seppia». Non serve aspettare nessuno.
+
+**Cose buone da sapere**
+
+- L'aiutante **riscrive, non inventa**: non deve aggiungere ingredienti, dosi o tempi che non hai detto. Se trova
+  qualcosa che non torna con il tuo racconto, si ferma e te lo dice. Può comunque sbagliare (per esempio l'ordine
+  di due passaggi): per questo l'ultima parola è sempre la tua.
+- Se manca un pezzo importante (per esempio non hai detto di cuocere la pasta) non lo aggiunge di testa sua: te lo
+  segnala, e lo scrivi tu.
+- Nei passaggi è meglio non scrivere le dosi («200 g di…»): stanno negli ingredienti, così cambiano da sole quando
+  si sceglie per quante persone cucinare.
+- Tempo, costo, difficoltà e allergeni si calcolano da soli. Se ne cambi uno a mano, resta come l'hai messo tu.
+- Ogni tanto può comparire «Oggi il nostro aiutante è in pausa»: non si è rotto nulla. Puoi scrivere i passaggi a
+  mano o riprovare più tardi. L'aiutante è gratuito e ha un limite giornaliero, molto più alto di quello che ti servirà.
+- **Modificare** una ricetta già pubblicata: le modifiche restano private finché non tocchi *Pubblica le modifiche*.
+- **Archivia** la toglie dal ricettario senza perderla (si può ripristinare). **Elimina** è per sempre.
+- La ricetta **di esempio** che trovi all'inizio è lì solo per farti vedere com'è fatta: puoi cambiarla o
+  eliminarla. Una volta eliminata non torna.
+- Se scrivi dal telefono e dal computer insieme, il sito se ne accorge e ti chiede quale versione tenere: non
+  sovrascrive niente di nascosto.
+- Il ricettario non ha un numero massimo di ricette.
+- Per una copia di sicurezza anche delle tue bozze: *Pannello → Dati e backup → Scarica backup*.
+
+**Se cambi account Google o lo perdi**: le ricette pubblicate restano sul sito, ma solo l'account che ha scartato il
+regalo può scriverne di nuove. Se succede, avvisa Pietro: c'è una procedura per ricollegare il tuo profilo senza
+perdere nulla (`GOOGLE_OAUTH_RECOVERY.md`). Non cancellare il tuo account dal sito «per rifarlo»: i poteri di Seppia
+non passerebbero a quello nuovo.
 
 ---
 
@@ -16,6 +62,7 @@ Si apre da **Profilo → Pannello** dopo aver fatto l'accesso con Google.
 
 | Voglio… | Dove |
 | --- | --- |
+| Scrivere una ricetta **tua** | **Le ricette di Seppia → Scrivi una ricetta** (§0). Non serve una fonte |
 | Aggiungere una ricetta trovata su TikTok, Instagram o un blog | Pannello → Ricette → **Nuova ricetta**. Si incolla il link della fonte e si seguono 6 passaggi guidati; le stelle di velocità e le diete si calcolano da sole |
 | Correggere una ricetta | apri la ricetta → **Modifica** |
 | Nascondere una ricetta senza perderla | Pannello → Ricette → **Archivia** (si può ripristinare) |
@@ -28,7 +75,7 @@ Si apre da **Profilo → Pannello** dopo aver fatto l'accesso con Google.
 | Invitare Pietro o un amico | Pannello → **Accessi → Invita**: email Google e ruolo. *Membro* vede, scrive nel diario e propone ricette; *Collaboratore* può anche correggere le pastate del diario. Solo la proprietaria modifica il catalogo |
 | Togliere l'accesso a qualcuno | Pannello → Accessi → **Rimuovi**. L'effetto è immediato |
 | Fare una copia di sicurezza | Pannello → **Dati e backup → Scarica backup** (ricette, impostazioni, diario, raccolte, accessi, proposte e decisioni) e **Scarica le foto** (archivio ZIP con elenco e impronte). Conviene farlo ogni tanto e tenere i file in un posto privato |
-| Rimettere ricette e impostazioni da un backup | Pannello → Dati e backup → **Ripristina** |
+| Rimettere ricette e impostazioni da un backup | Pannello → Dati e backup → **Ripristina**. Non tocca il diario né le ricette di Seppia: per quelle serve il ripristino completo (`DISASTER_RECOVERY.md` §5) |
 | Vedere quanto spazio occupano le foto | Pannello → **Dati e backup → Foto del diario**. Il sito avvisa al 70% e all'85% e ferma i nuovi caricamenti a 900 MB; non cancella mai nulla da solo |
 | Uscire da tutti i telefoni, cancellare il proprio account | **Profilo** |
 
@@ -65,6 +112,7 @@ Non c'è fretta e non è obbligatorio: il sito funziona allo stesso modo.
 | Cosa | Di chi è dopo il regalo | Come si passa a Seppia | Verificato? |
 | --- | --- | --- | --- |
 | **Ruolo nell'app** | Seppia (proprietario) | Fatto con il codice regalo. Per togliere o cambiare Pietro: Pannello → Accessi | Provato in locale |
+| **Le ricette di Seppia** | Solo dell'account che ha scartato il regalo | Non si passa a un altro account dall'app: è legato al riscatto. Dopo un trasloco con backup resta dello stesso account Google | Provato in locale |
 | **Codice (GitHub)** | Pietro | Repository → *Settings → General → Transfer ownership* → nome utente GitHub di Seppia, che accetta via email. In alternativa Seppia ne fa un *fork* | Procedura standard di GitHub, non provata |
 | **Sito, dati e foto (Cloudflare)** | Pietro | Strada semplice: Pietro invita Seppia nel proprio account Cloudflare (*Manage Account → Members*) come amministratore; l'account resta lo stesso. Strada pulita: Seppia crea il **suo** account e si trasloca con il backup (sotto) | Non provato. Non ho trovato una procedura ufficiale per spostare un Worker con D1 e KV da un account all'altro |
 | **Dominio (OVHcloud)** | Chi lo ha comprato | Cambio di intestatario dall'area cliente OVHcloud. La zona DNS su Cloudflare si sposta con la [guida Cloudflare](https://developers.cloudflare.com/fundamentals/manage-domains/move-domain/) | Non provato: rileggere le pagine dei fornitori prima di farlo |
@@ -81,6 +129,11 @@ Non c'è fretta e non è obbligatorio: il sito funziona allo stesso modo.
 6. Tutti rifanno l'accesso con Google. I ruoli restano quelli del backup.
 
 Dettagli e casi d'errore: `DISASTER_RECOVERY.md` §5. È la stessa procedura del ripristino da zero, provata in locale.
+
+Finché l'account Cloudflare è di Pietro, Pietro può tecnicamente leggere e modificare il database con gli strumenti
+di Cloudflare (bozze comprese): non è una funzione del sito, è ciò che può fare chi possiede il servizio. Il
+trasloco su un account di Seppia chiude anche questo. Il collegamento all'AI viaggia con il progetto: nel nuovo
+account non c'è nulla da configurare.
 
 ## 3. Pulizia finale (se Seppia lo desidera)
 
@@ -101,13 +154,17 @@ Dettagli e casi d'errore: `DISASTER_RECOVERY.md` §5. È la stessa procedura del
   Se succede, i dati non si perdono: procedura in `GOOGLE_OAUTH_RECOVERY.md`.
 - **Se il diario dà errore ma le ricette si vedono**: è stata superata una quota giornaliera del piano gratuito.
   Torna a posto da solo dopo la mezzanotte UTC. Non parte nessun addebito.
-- **Costi**: tutto gratuito tranne il dominio (`M09_COSTS_AND_LIMITS.md`). Nessun servizio passa da solo a un piano
-  a pagamento finché sull'account Cloudflare non c'è una carta di credito.
+- **Se l'aiutante delle ricette è «in pausa» per più giorni**: Cloudflare può aver ritirato il modello o cambiato le
+  condizioni. Le ricette si scrivono comunque a mano. Per cambiare modello o spegnerlo: `M10_AI_REWRITE.md` §3 e §11.
+- **Costi**: tutto gratuito tranne il dominio (`M09_COSTS_AND_LIMITS.md`, `M10_COSTS.md`). Nessun servizio passa da
+  solo a un piano a pagamento finché sull'account Cloudflare non c'è una carta di credito.
 
 ## 5. Cosa non è (ancora) verificato
 
 - L'accesso con Google e il riscatto del regalo sono stati provati in locale con account finti, **non con account
   veri**: la prova generale è in `OPERAZIONI_PIETRO.md` (A8).
 - I due automatismi del catalogo sono stati provati in locale contro l'API locale, non su GitHub con il sito vero.
+- La riscrittura delle ricette è stata provata solo con un modello simulato: la qualità del modello vero si vede
+  nella prova generale (`M10_AI_REWRITE.md` §9).
 - I passaggi degli account tecnici non sono stati provati. Le condizioni dei fornitori cambiano: prima di farli
   conviene rileggere le loro pagine.

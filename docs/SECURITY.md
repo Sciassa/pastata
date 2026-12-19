@@ -47,6 +47,20 @@ richiesta. Il database non è raggiungibile da Internet se non attraverso il Wor
 Circa 100 bit, mostrato una volta; nel database solo il suo HMAC con un segreto del Worker; riscatto atomico e
 unico; limiti ai tentativi. Dettagli: `GIFT_REDEMPTION.md`.
 
+## Le ricette di Seppia e la riscrittura (M10)
+
+- Scrive solo l'account che ha riscattato il regalo (`requireSeppia`, su ogni rotta `/api/seppia/*`): non conta il
+  ruolo, il nome, l'email o l'ordine di accesso. Le rotte generiche del catalogo non possono toccare quelle ricette.
+- Bozze, racconti originali e proposte dell'AI non escono da nessuna rotta pubblica. Le risposte pubbliche non
+  contengono email, identificativi Google o dati di sessione.
+- Al modello vanno solo titolo, formato, persone, ingredienti, tempi dichiarati e racconto. Il racconto è trattato
+  come dato, non come istruzione; il modello non ha strumenti né accesso al database.
+- La risposta del modello non si applica mai da sola: passa da controlli fissi e dall'approvazione di Seppia.
+- Nei registri restano solo contatori: mai il testo. Workers AI, secondo i documenti di Cloudflare letti il
+  19.12.2026, non conserva richieste e risposte e non le usa per addestrare modelli.
+- Chi possiede l'account Cloudflare può intervenire sul database con gli strumenti di Cloudflare: è un privilegio
+  dell'infrastruttura, non una funzione del sito. Dettagli: `M10_ARCHITECTURE.md` §2, `M10_AI_REWRITE.md`.
+
 ## Sito
 
 - **Nessun segreto nel bundle**: il sito non ha chiavi né variabili d'ambiente di backend.
