@@ -19,6 +19,8 @@ import { join } from 'node:path';
 import {
   MUST_BE_EMPTY,
   TABLES,
+  countSql,
+  hasNotebook,
   assertSafeOutDir,
   insideBackup,
   parseManifest,
@@ -36,6 +38,12 @@ import {
 import { Fail, REPO, confirm, d1, d1All, d1File, kvGet, main, parseArgs, requireConfigured, requireSchema, storeFlags, wrangler, wranglerError, type Target } from './lib';
 
 const PAGE = 400;
+
+/** Backup e ripristino leggono anche il quaderno di Seppia: il database deve avere le migrazioni di questa versione. */
+function requireCurrentSchema(t: Target): void {
+  if (d1(t, "SELECT count(*) AS n FROM sqlite_master WHERE type = 'table' AND name = 'seppia_recipes'")[0]?.n !== 1)
+    throw new Fail(`Il database ${t.label} è più vecchio di questa versione del sito: applica prima le migrazioni.\n  npm run ${t.remote ? `db:migrate:remote -- --${t.name}` : 'db:migrate:local'}`);
+}
 
 /** Prima pagina di tutte le tabelle in un solo comando; le tabelle più lunghe proseguono da sole. */
 function readTables(t: Target): Record<Table, Row[]> {
@@ -91,6 +99,7 @@ async function exportBackup(t: Target, dir: string): Promise<void> {
   };
 
   let photoRows: Row[] = [];
+  requireCurrentSchema(t);
   const all = readTables(t);
   for (const table of TABLES) {
     const rows = all[table];
@@ -222,7 +231,9 @@ async function restore(t: Target, dir: string, args: ReturnType<typeof parseArgs
     return;
   }
 
-  const counts = d1(t, `SELECT ${MUST_BE_EMPTY.map((n) => `(SELECT count(*) FROM ${n}) AS ${n}`).join(', ')}`)[0] ?? {};
+  requireCurrentSchema(t);
+  // La ricetta di esempio che ogni database nuovo contiene non conta: è il ripristino a decidere che fine fa.
+  const counts = d1(t, countSql(MUST_BE_EMPTY, true))[0] ?? {};
   const busy = MUST_BE_EMPTY.filter((n) => Number(counts[n]) > 0);
   if (busy.length)
     throw new Fail(
@@ -241,7 +252,8 @@ async function restore(t: Target, dir: string, args: ReturnType<typeof parseArgs
   await confirm(args, `Sto per scrivere ${rowsToWrite} righe e ${manifest.photos.length} foto in ${t.label}.`, 'ripristina');
   uploadPhotos(t, dir, manifest.photos);
   d1File(t, sql);
-  const after = d1(t, `SELECT ${TABLES.map((n) => `(SELECT count(*) FROM ${n}) AS ${n}`).join(', ')}`)[0] ?? {};
+  // Con un backup precedente al quaderno di Seppia l'esempio del database nuovo resta: non va contato tra le righe attese.
+  const after = d1(t, countSql(TABLES, !hasNotebook(manifest)))[0] ?? {};
   const have = new Set(manifest.photos.map((p) => p.key));
   for (const table of TABLES) {
     const expected = table === 'diary_photos' ? (data[table] ?? []).filter((r) => r.status === 'ready' && have.has(String(r.storage_key))).length : (data[table] ?? []).length;

@@ -57,7 +57,6 @@ Torna indietro da solo **solo quando è sicuro**. Non lo fa, e spiega perché, i
 | È la prima pubblicazione | Non esiste una versione precedente | Correggere e ripubblicare |
 | Il guasto c'era già prima di pubblicare | Tornare indietro non lo sistemerebbe | Vedi §1 |
 | La pubblicazione ha applicato una migrazione **non compatibile** con la versione precedente | Il codice vecchio non funzionerebbe con il database nuovo | Correggere e ripubblicare; per i dati, §4 |
-| La versione precedente non era stata pubblicata con `npm run deploy:*` | Non si sa se il suo catalogo rispetta il tetto di 215 | Procedura manuale qui sotto |
 | Hai usato `--no-rollback` | L'hai chiesto tu, per indagare | Procedura manuale qui sotto |
 
 Oggi tutte le migrazioni sono «solo aggiunte» (lo verifica un test): la versione precedente funziona anche con il
@@ -67,7 +66,7 @@ disattiva per quella pubblicazione.
 
 ### Tornare indietro a mano (metodo consigliato)
 
-Si ripubblica il codice di prima, con tutti i controlli della pubblicazione normale (tetto di 215 compreso) e
+Si ripubblica il codice di prima, con tutti i controlli della pubblicazione normale e
 **senza cambiare i segreti**:
 
 ```powershell
@@ -107,10 +106,9 @@ controlli:
 
 1. **I segreti tornano quelli di quella versione.** Se dopo quella data hai cambiato le credenziali Google,
    ricaricale: `npm run cloudflare:secrets -- --production --force`.
-2. **Il tetto di 215 non viene ricontrollato.** Se la versione vecchia ha più ricette di base di quella attuale e nel
-   frattempo ne sono state aggiunte dal pannello, il sito mostrerebbe comunque al massimo 215 ricette (le ultime
-   aggiunte restano archiviate, non eliminate) e bloccherebbe nuove attivazioni. Si rimette in ordine con una
-   pubblicazione normale.
+2. **Gli identificativi del catalogo non vengono ricontrollati.** Se la versione vecchia contiene una ricetta di
+   base con lo stesso identificativo di una creata nel frattempo nell'app, quella dell'app non si vedrebbe finché
+   non si torna a una pubblicazione normale. Nessun dato viene perso.
 3. Cloudflare permette di tornare solo alle ultime 100 versioni, e può eliminare quelle più vecchie di 30 giorni.
 
 Il database non torna indietro con il Worker: se la versione difettosa ha anche rovinato dei dati, vedi §4.
@@ -118,17 +116,14 @@ Il database non torna indietro con il Worker: se la versione difettosa ha anche 
 Se è attivo il deploy automatico da GitHub, annulla anche il commit su `main` (`git revert`), altrimenti la
 versione difettosa viene ripubblicata al prossimo aggiornamento.
 
-### La pubblicazione si rifiuta: «il catalogo nuovo non rispetta il tetto delle ricette attive»
+### La pubblicazione si rifiuta: una ricetta del catalogo nuovo ha lo stesso identificativo di una creata nell'app
 
-Non è un guasto: è la protezione del tetto di 215. Il catalogo che stai pubblicando ha più ricette di base, e
-sommate a quelle aggiunte dal pannello supererebbero 215. Il comando **non ha pubblicato e non ha archiviato
-nulla**; online c'è la versione di prima. Il messaggio dice quante ricette vanno liberate e quali sono quelle
-aggiunte dal pannello. Decide la proprietaria: dal sito, *Pannello → Ricette*, archivia o elimina quelle in più; poi
-si rilancia la pubblicazione. In alternativa si ritira l'ultima pubblicazione mensile (*Actions → Catalogo:
-pubblicazione mensile → Run workflow*, campo «rollback»).
-
-Lo stesso rifiuto arriva se il catalogo nuovo contiene una ricetta con lo stesso identificativo di una creata dal
-pannello: pubblicandolo, quella del pannello sparirebbe dal sito.
+Non è un guasto: è una protezione. Pubblicando, la ricetta creata nell'app (dal pannello o da Seppia nella sua
+sezione) sparirebbe dal sito. Il comando **non ha pubblicato e non ha archiviato nulla**; online c'è la versione di
+prima. Il messaggio dice quali ricette sono in conflitto. Si risolve cambiando l'identificativo della ricetta nuova
+nel catalogo (`data/raw/`, poi `npm run catalog:build`), oppure ritirando l'ultima pubblicazione mensile (*Actions →
+Catalogo: pubblicazione mensile → Run workflow*, campo «rollback»). Non esiste più un numero massimo di ricette: la
+pubblicazione non si rifiuta mai «perché sono troppe».
 
 ## 4. Dati cancellati o rovinati (ultimi 7 giorni)
 
@@ -161,7 +156,15 @@ npm run backup:restore -- private\backup-AAAA-MM-GG --production --photos-only
 6. `npm run backup:restore -- private\backup-AAAA-MM-GG --production --dry-run`, poi senza `--dry-run`.
 7. `npm run health:check -- --production`, poi un accesso di prova.
 
-Il ripristino completo si rifiuta di partire se il database contiene già dati: non sovrascrive mai.
+Il ripristino completo si rifiuta di partire se il database contiene già dati: non sovrascrive mai. La ricetta di
+esempio che ogni database nuovo contiene non conta come «dato»: viene sostituita da ciò che dice il backup.
+
+Cosa torna con il ripristino, per le ricette di Seppia (M10): le ricette pubblicate, le bozze private, i racconti
+originali, le archiviate, e il fatto che l'esempio fosse stato eliminato (non risorge). Numeri e indirizzi delle
+ricette restano gli stessi. Chi era Seppia resta Seppia: deve solo rientrare con lo stesso account Google.
+Un backup fatto prima di M10 si ripristina comunque; in quel caso la ricetta di esempio resta quella nuova.
+Se il database è più vecchio di M10 (manca la tabella del quaderno), il comando si ferma e chiede prima una
+pubblicazione normale, che aggiorna il database.
 Dopo un ripristino tutti devono rifare l'accesso (le sessioni non sono nel backup), e un codice regalo non ancora
 usato non vale più (il segreto `GIFT_PEPPER` è nuovo): se ne crea un altro dal pannello.
 

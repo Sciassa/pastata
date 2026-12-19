@@ -2,6 +2,10 @@
 
 Cosa dipendeva da Supabase, con cosa è stato sostituito, cosa è cambiato per chi usa il sito. Stato: 17.12.2026.
 
+> **Aggiornamento M10 (19.12.2026).** Il limite di 215 ricette valeva solo per la preparazione iniziale del regalo
+> ed è stato tolto: il catalogo può crescere senza un numero massimo. Dove questo documento parla del «limite» o
+> del «tetto di 215» descrive la migrazione com'era in M09; lo stato attuale è in `docs/M10_ARCHITECTURE.md`.
+
 ## 1. Perché
 
 Il piano gratuito di Supabase mette in pausa un progetto dopo un periodo senza attività, e va riattivato a mano.
@@ -24,7 +28,7 @@ nel nuovo sistema con `npm run import:pastata-001` (foto privata, nessun dato in
 | Supabase Auth (Google) | OIDC nel Worker: `worker/lib/oidc.ts`, sessioni in D1 | Il *client secret* sta solo nel Worker |
 | Token in `localStorage` (gestiti dalla libreria) | Cookie `__Host-pastata_session`, HttpOnly | Nessun token leggibile da JavaScript |
 | Postgres + Row Level Security | D1 + controlli nel Worker (`worker/lib/authz.ts`) | Vedi §4 |
-| Funzioni SQL (`claim_invite`, `save_recipe`, limite 215, `next_pastata_number`) | Codice del Worker con istruzioni condizionali e `batch` | Stesse garanzie, provate con richieste contemporanee |
+| Funzioni SQL (`claim_invite`, `save_recipe`, limite 215, `next_pastata_number`) | Codice del Worker con istruzioni condizionali e `batch` | Stesse garanzie, provate con richieste contemporanee. Il limite di 215 è stato tolto in M10 (`docs/M10_ARCHITECTURE.md`) |
 | Trigger (`keep_created_by`, ultimo proprietario) | `created_by` non è mai accettato dal browser; trigger D1 per l'ultimo proprietario | |
 | Storage privato + URL firmati | KV + `GET /api/photos/<id>` con sessione | Nessun indirizzo condivisibile |
 | 7 migrazioni in `supabase/migrations/` | 1 migrazione in `worker/migrations/0001_init.sql` | Le vecchie sono in `legacy/supabase/` |
@@ -50,7 +54,7 @@ report delle milestone precedenti) e nei controlli che ne vietano il ritorno. Ne
 | Solo il proprietario scrive catalogo, impostazioni, inviti, ruoli | `requireOwner` | `catalog.test.ts`, `auth.test.ts` |
 | Non si resta senza proprietario | trigger D1 `members_last_owner_*` | `auth.test.ts`, `gift.test.ts` |
 | Invito valido una volta, per quell'email verificata | `claimInvite`: email verificata da Google, consumo condizionale | `auth.test.ts` |
-| Tetto di 215 anche con scritture contemporanee | `INSERT … SELECT` condizionale | `catalog.test.ts` (concorrenza) |
+| ~~Tetto di 215 anche con scritture contemporanee~~ | ~~`INSERT … SELECT` condizionale~~ | ~~`catalog.test.ts` (concorrenza)~~ Superato in M10: il tetto non esiste più (`docs/M10_ARCHITECTURE.md`) |
 | Foto raggiungibili solo con permesso | byte serviti dal Worker dopo il controllo | `diary.test.ts`, E2E stack |
 | Un account cancellato non rompe il diario | `ON DELETE SET NULL` sulle voci | `auth.test.ts` |
 

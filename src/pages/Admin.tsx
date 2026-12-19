@@ -14,6 +14,7 @@ import { MembersOnly } from '@/components/Gate';
 import { Confirm } from '@/components/Sheet';
 import { EmptyState, ErrorState, Loading } from '@/components/States';
 import { numberText } from '@/components/Brand';
+import { useProgressive } from '@/lib/useProgressive';
 import { usePageTitle } from '@/lib/usePageTitle';
 import { ProposalsTab, QueueTab } from './admin/Queue';
 
@@ -109,6 +110,7 @@ function RecipesTab() {
     return f ? src.filter((r) => fold(r.title).includes(f) || String(r.number) === f) : src;
   }, [recipes, archived, show, q]);
   const isStatic = (id: string) => staticRecipes.some((x) => x.id === id);
+  const [shown, moreRef] = useProgressive(list.length);
 
   const setStatus = async (r: Recipe, status: 'active' | 'archived' | 'deleted') => {
     try {
@@ -141,7 +143,7 @@ function RecipesTab() {
         </button>
       </div>
       <ul className="admin-list">
-        {list.map((r) => (
+        {list.slice(0, shown).map((r) => (
           <li key={r.id} className="admin-row">
             <span className="t-data t-faint">{numberText(r.number)}</span>
             <Link to={`/ricette/${r.slug}`} className="admin-row__title">
@@ -169,6 +171,7 @@ function RecipesTab() {
             </RowTools>
           </li>
         ))}
+        {shown < list.length && <li ref={moreRef} aria-hidden="true" />}
       </ul>
       <Confirm
         open={del !== null}
@@ -437,7 +440,7 @@ function download(name: string, data: unknown) {
 }
 
 function DataTab() {
-  const { backend } = useAuth();
+  const { backend, can } = useAuth();
   const { recipes, archived, reload } = useCatalog();
   const toast = useToast();
   const [busy, setBusy] = useState(false);
@@ -457,13 +460,15 @@ function DataTab() {
         backend!.listProposals(),
         backend!.listCatalogDecisions(),
       ]);
+      // Il quaderno di Seppia (bozze e racconti compresi) lo può scaricare solo Seppia: è una copia da conservare.
+      const notebook = can('seppia') ? await backend!.seppia.list().then((items) => Promise.all(items.map((i) => backend!.seppia.get(i.id)))) : undefined;
       download(`pastata-backup-${stamp()}.json`, {
         format: 'pastata-backup',
         version: 1,
         // La versione vera rifiuta i backup della demo: i dati di prova non passano mai in produzione.
         origin: __DEMO__ ? 'demo' : 'live',
         exportedAt: new Date().toISOString(),
-        note: 'Le foto non sono in questo file: si scaricano dal pannello con «Scarica le foto» (archivio ZIP con elenco e impronte).',
+        note: 'Le foto non sono in questo file: si scaricano dal pannello con «Scarica le foto» (archivio ZIP con elenco e impronte). Le ricette di Seppia sono qui come copia da conservare: «Ripristina» non le tocca.',
         recipeRows: rows,
         settings,
         diary,
@@ -472,6 +477,7 @@ function DataTab() {
         invites,
         proposals,
         catalogDecisions: decisions,
+        ...(notebook ? { seppiaNotebook: notebook } : {}),
       });
       toast.show('Backup scaricato.');
     } catch {
@@ -485,21 +491,27 @@ function DataTab() {
     if (!file) return;
     setBusy(true);
     try {
-      const data = JSON.parse(await file.text()) as { format?: string; origin?: string; recipeRows?: Array<{ id: string; status: 'active' | 'archived' | 'deleted'; origin: 'catalog' | 'custom'; data: unknown }>; settings?: Record<string, unknown> };
+      const data = JSON.parse(await file.text()) as { format?: string; origin?: string; recipeRows?: Array<{ id: string; status: 'active' | 'archived' | 'deleted'; origin: 'catalog' | 'custom'; author?: string; data: unknown }>; settings?: Record<string, unknown> };
       if (data.format !== 'pastata-backup') throw new Error('formato');
       if (!__DEMO__ && data.origin === 'demo') {
         toast.show('Questo è un backup della versione demo: nella versione vera non si importa.', { tone: 'error' });
         return;
       }
       let n = 0;
+      let personal = 0;
       for (const row of data.recipeRows ?? []) {
+        // Le ricette di Seppia non passano da qui: le scrive solo Seppia, dalla sua sezione.
+        if (row.author === 'seppia' || (row.data as { personal?: unknown } | null)?.personal) {
+          personal++;
+          continue;
+        }
         if (row.data && !RecipeSchema.safeParse({ ...(row.data as object), id: row.id }).success) continue;
         await backend!.upsertRecipe({ id: row.id, status: row.status, origin: row.origin, data: row.data });
         n++;
       }
       for (const k of ['dedication', 'categories', 'featured', 'profile', 'story'] as const) if (data.settings?.[k] !== undefined) await backend!.setSetting(k, data.settings[k]);
       await reload();
-      toast.show(`Ripristinate ${n} modifiche alle ricette e le impostazioni. Il diario si ripristina dalla guida.`);
+      toast.show(`Ripristinate ${n} modifiche alle ricette e le impostazioni. Il diario si ripristina dalla guida.${personal ? ' Le ricette di Seppia non sono state toccate.' : ''}`);
     } catch {
       toast.show('File non valido o importazione non riuscita.', { tone: 'error' });
     } finally {
@@ -529,7 +541,7 @@ function DataTab() {
       </section>
       <section className="form">
         <h2 className="t-h3">Ripristina da backup</h2>
-        <p className="t-small t-muted">Reimporta ricette e impostazioni da un file di backup. Non tocca il diario.</p>
+        <p className="t-small t-muted">Reimporta ricette e impostazioni da un file di backup. Non tocca il diario né le ricette di Seppia.</p>
         <button type="button" className="btn btn--ghost" disabled={busy} onClick={() => fileRef.current?.click()}>
           <Upload size={18} aria-hidden="true" /> Scegli file
         </button>

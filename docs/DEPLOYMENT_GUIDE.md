@@ -1,11 +1,13 @@
 # PASTATA?! — guida al deploy (riferimento tecnico)
 
-Stato: 17.12.2026, dopo M09. PASTATA?! gira su **Cloudflare** (Workers + D1 + KV), con accesso **Google**.
+Stato: 19.12.2026, dopo M10. PASTATA?! gira su **Cloudflare** (Workers + D1 + KV, e Workers AI per la riscrittura
+delle ricette di Seppia), con accesso **Google**.
 Supabase non serve più; le vecchie istruzioni sono nella cronologia di git e lo schema in `legacy/supabase/`.
 
 - Vuoi **fare** il rilascio, passo passo, da Windows? → `OPERAZIONI_PIETRO.md`. Questa pagina è il riferimento.
 - Elenco corto dei passi → `RILASCIO_PASSO_PASSO.md`. Controlli prima del via → `LIVE_RELEASE_CHECKLIST.md`.
 - Come è fatto il sistema → `M09_ARCHITECTURE.md`. Costi e limiti → `M09_COSTS_AND_LIMITS.md`.
+- Le ricette di Seppia e la riscrittura con l'AI → `M10_ARCHITECTURE.md`, `M10_AI_REWRITE.md`, `M10_COSTS.md`.
 - La demo su GitHub Pages è separata da tutto questo: `DEMO_GUIDE.md`.
 
 Niente di quanto segue è stato eseguito su un account vero: i comandi sono stati provati in locale, con
@@ -117,16 +119,16 @@ Cosa fa, in ordine (`scripts/ops/deploy-flow.ts`):
 1. compila il sito e ne controlla il contenuto (foto, segreti, header);
 2. annota la versione online e, se l'indirizzo è già noto, come stanno i controlli **prima** di pubblicare;
 3. applica le migrazioni mancanti del database (solo aggiunte);
-4. **prenota il catalogo**: scrive nel database l'elenco delle ricette di base della versione nuova, solo se con
-   quell'elenco le ricette attive restano entro 215. Se non ci stanno, si ferma: niente pubblicazione, nessuna
-   ricetta archiviata. Da questo momento anche il sito online rispetta l'elenco in arrivo;
+4. **controlla gli identificativi del catalogo**: se una ricetta di base della versione nuova ha lo stesso
+   identificativo di una ricetta creata nell'app, si ferma (pubblicando, quella dell'app sparirebbe dal sito):
+   niente pubblicazione, nessuna ricetta archiviata. Non esiste un numero massimo di ricette;
 5. pubblica il Worker, con un'etichetta che dice codice, catalogo e ultima migrazione;
 6. controlla dall'esterno, compreso che online ci sia proprio la versione nuova;
 7. se un controllo che prima passava non passa più, **torna da solo alla versione precedente** quando è sicuro
    (i casi sono in `DISASTER_RECOVERY.md` §3). Il database non viene mai riportato indietro.
 
 `npm run deploy:production -- --no-rollback` pubblica senza tornare indietro da solo (per indagare).
-Non usare `npx wrangler deploy` direttamente: salta la prenotazione del catalogo e i controlli.
+Non usare `npx wrangler deploy` direttamente: salta il controllo degli identificativi e tutti gli altri controlli.
 
 Automatico da GitHub (facoltativo): il workflow `deploy-production.yml` pubblica a ogni modifica su `main`.
 Resta spento finché non si fanno queste tre cose in *Settings → Secrets and variables → Actions*:
@@ -169,8 +171,21 @@ npm run backup:export -- private/backup-2026-12-17 --production
 npm run backup:verify -- private/backup-2026-12-17
 ```
 
-La cartella contiene i dati (un file per tabella), le foto e `manifest.json` con le impronte SHA-256. Non
-contiene segreti né sessioni. Deve stare in `private/` o fuori dal repository. Ripristino: `DISASTER_RECOVERY.md` §5.
+La cartella contiene i dati (un file per tabella), le foto e `manifest.json` con le impronte SHA-256. Da M10
+contiene anche il quaderno di Seppia: ricette pubblicate, **bozze private**, racconti originali, stato della
+ricetta di esempio e chi è Seppia. Non contiene segreti, sessioni né contatori dell'AI. Deve stare in `private/` o
+fuori dal repository. Ripristino: `DISASTER_RECOVERY.md` §5.
+
+## 8 bis. Workers AI (riscrittura delle ricette di Seppia)
+
+- Il collegamento è già dichiarato in `wrangler.jsonc` per prova e produzione: `"ai": { "binding": "AI" }`. Non
+  servono chiavi né segreti. In locale e nei test non è dichiarato: lì si usa la sistemazione automatica.
+- È dentro la quota gratuita (10.000 Neurons al giorno); oltre, le chiamate falliscono e l'aiutante va «in pausa».
+- Variabili facoltative, in `vars` dell'ambiente: `AI_MODEL` (cambia modello), `AI_REWRITE` = `"off"` (spegne
+  l'aiutante e lascia acceso tutto il resto), `AI_DAILY_REQUESTS`, `AI_DAILY_NEURONS`.
+- Se alla prima pubblicazione Cloudflare chiede una carta o un piano a pagamento per l'AI: **non accettare**.
+  Metti `"AI_REWRITE": "off"` oppure togli la riga del collegamento, e ripubblica.
+- Come provarla davvero in anteprima e come leggere il consumo: `M10_AI_REWRITE.md` §9.
 
 ## 9. Controlli prima di ogni pubblicazione
 
@@ -185,7 +200,8 @@ contiene segreti né sessioni. Deve stare in `private/` o fuori dal repository. 
 
 ## 10. Cosa non fare
 
-- Non mettere una carta di credito su Cloudflare e non attivare Workers Paid o R2: è ciò che rende possibili gli addebiti.
+- Non mettere una carta di credito su Cloudflare e non attivare Workers Paid o R2: è ciò che rende possibili gli addebiti
+  (vale anche per Workers AI: sul piano gratuito oltre la quota si ferma, non fattura).
 - Non salvare segreti in `wrangler.jsonc`, in GitHub o in file del progetto.
 - Non cambiare `GIFT_PEPPER` finché esiste un codice regalo non usato.
 - Non pubblicare a mano la cartella della demo su Cloudflare: `deploy:preview` e `deploy:production` ricompilano sempre la versione vera prima di pubblicare, e conviene usare solo quelli.

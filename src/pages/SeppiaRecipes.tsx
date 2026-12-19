@@ -14,6 +14,7 @@ import { Sheet } from '@/components/Sheet';
 import { Mascot } from '@/components/Brand';
 import { EmptyState, SkeletonCards } from '@/components/States';
 import { usePageTitle } from '@/lib/usePageTitle';
+import { useProgressive } from '@/lib/useProgressive';
 
 const SORTS: Array<[SortKey | 'recenti', string]> = [
   ['recenti', 'Ultime scritte'],
@@ -47,6 +48,8 @@ export default function SeppiaRecipes() {
   }, [all, f, sets, recent]);
   const vocabulary = useMemo(() => ingredientVocabulary(all), [all]);
   const n = activeFilterCount(f) - (f.q.trim() ? 1 : 0);
+  // Come nel catalogo: le prime card subito, le altre mentre si scorre. Il quaderno può crescere quanto vuole.
+  const [shown, sentinelRef] = useProgressive(results.length);
 
   return (
     <div className="page seppia-page">
@@ -150,9 +153,10 @@ export default function SeppiaRecipes() {
               </p>
             )}
             <div className="grid-cards">
-              {results.map((r, i) => (
+              {results.slice(0, shown).map((r, i) => (
                 <RecipeCard key={r.id} recipe={r} eager={i < 4} />
               ))}
+              {shown < results.length && <span ref={sentinelRef} className="grid-cards__more" aria-hidden="true" />}
             </div>
           </>
         )}

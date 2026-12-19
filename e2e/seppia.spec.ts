@@ -329,3 +329,29 @@ test('due dispositivi: una modifica fatta altrove non viene sovrascritta in sile
   await expect(page.getByLabel('Come si chiama')).toHaveValue('Spaghetti aglio, olio e peperoncino');
   await saved(page);
 });
+
+test('backup dal pannello: Seppia scarica anche il suo quaderno; «Ripristina» non tocca le sue ricette e non si ferma', async ({ page }) => {
+  await fresh(page, '/admin?tab=dati');
+  // un proprietario che non è Seppia non riceve il quaderno
+  await loginAs(page, 'owner@example.com', 'owner');
+  let dl = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Scarica backup' }).click();
+  const fs = await import('node:fs/promises');
+  const ownerFile = JSON.parse(await fs.readFile(await (await dl).path(), 'utf8')) as Record<string, unknown>;
+  expect(ownerFile).not.toHaveProperty('seppiaNotebook');
+
+  await loginSeppia(page);
+  await page.goto('/admin?tab=dati');
+  dl = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Scarica backup' }).click();
+  const path = await (await dl).path();
+  const file = JSON.parse(await fs.readFile(path, 'utf8')) as { recipeRows: { id: string; author?: string }[]; seppiaNotebook?: { id: string }[] };
+  expect(file.recipeRows.find((r) => r.id === EXAMPLE)?.author).toBe('seppia');
+  expect(file.seppiaNotebook?.map((w) => w.id)).toContain(EXAMPLE);
+
+  // lo stesso file, reimportato: prima si fermava sulla ricetta di Seppia, che il server rifiuta da questa strada
+  await page.locator('input[type=file]').setInputFiles(path);
+  await expect(page.getByText('Le ricette di Seppia non sono state toccate.')).toBeVisible();
+  await page.goto(`/ricette/${EXAMPLE}`);
+  await expect(page.getByRole('heading', { level: 1, name: /Spaghetti aglio, olio e peperoncino/ })).toBeVisible();
+});

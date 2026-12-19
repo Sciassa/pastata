@@ -7,14 +7,17 @@ import { isAbsolute, relative, resolve, sep } from 'node:path';
 
 /**
  * Tabelle esportate, nell'ordine in cui si possono reinserire (prima le tabelle a cui le altre puntano).
- * Restano fuori di proposito: `sessions` (accessi ancora validi), `gift_attempts` (tentativi, inutili altrove)
- * e `photo_tombstones` (lavori di pulizia in sospeso).
+ * Restano fuori di proposito: `sessions` (accessi ancora validi), `gift_attempts` (tentativi, inutili altrove),
+ * `photo_tombstones` (lavori di pulizia in sospeso), `ai_usage` (contatori giornalieri della riscrittura) e
+ * `catalog_rev` (si ricalcola da solo). `seppia_recipes` è il quaderno di Seppia: bozze, racconti originali e i
+ * segnaposto delle ricette eliminate, che impediscono a una ricetta tolta (esempio compreso) di tornare.
  */
 export const TABLES = [
   'users',
   'members',
   'invites',
   'recipes',
+  'seppia_recipes',
   'site_settings',
   'collections',
   'diary_entries',
@@ -28,7 +31,26 @@ export const TABLES = [
 export type Table = (typeof TABLES)[number];
 
 /** Se una di queste ha righe, il database non è vuoto e il ripristino si rifiuta di partire. */
-export const MUST_BE_EMPTY: Table[] = ['users', 'members', 'recipes', 'diary_entries', 'diary_photos', 'collections', 'site_settings'];
+export const MUST_BE_EMPTY: Table[] = ['users', 'members', 'invites', 'recipes', 'seppia_recipes', 'diary_entries', 'diary_photos', 'collections', 'site_settings', 'gift_codes'];
+
+/**
+ * La ricetta di esempio che le migrazioni mettono in ogni database nuovo (0004_seppia.sql). Finché nessuno l'ha
+ * toccata non conta come «dato»: un database appena creato resta «vuoto» per il ripristino, che la sostituisce con
+ * lo stato scritto nel backup (pubblicata, modificata oppure eliminata).
+ */
+export const SEED_EXAMPLE = { id: 'spaghetti-aglio-olio-e-peperoncino-esempio', at: '2026-12-19T00:00:00.000Z' } as const;
+const SEED_WHERE: Partial<Record<Table, string>> = {
+  recipes: `id = '${SEED_EXAMPLE.id}' AND author = 'seppia' AND updated_at = '${SEED_EXAMPLE.at}'`,
+  seppia_recipes: `id = '${SEED_EXAMPLE.id}' AND example = 1 AND rev = 1 AND draft IS NULL AND deleted_at IS NULL AND updated_at = '${SEED_EXAMPLE.at}'`,
+};
+
+/** Un backup fatto prima che esistesse il quaderno di Seppia non ne parla: l'esempio del database nuovo resta dov'è. */
+export const hasNotebook = (m: Pick<Manifest, 'tables'>): boolean => 'seppia_recipes' in m.tables;
+
+/** Conta le righe per tabella, senza la ricetta di esempio intatta quando `ignoreSeed` è vero. */
+export function countSql(tables: readonly Table[], ignoreSeed: boolean): string {
+  return `SELECT ${tables.map((n) => `(SELECT count(*) FROM ${n}${ignoreSeed && SEED_WHERE[n] ? ` WHERE NOT (${SEED_WHERE[n]})` : ''}) AS ${n}`).join(', ')}`;
+}
 
 export const KEY_RE = /^photo\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
@@ -126,6 +148,8 @@ export function insertSql(table: Table, rows: Row[]): string[] {
 export function restoreSql(data: Partial<Record<Table, Row[]>>, m: Manifest): string {
   const have = new Set(m.photos.map((p) => p.key));
   const out: string[] = ['PRAGMA defer_foreign_keys = true;'];
+  // Il backup dice com'era il quaderno di Seppia: l'esempio intatto del database nuovo lascia il posto a quello stato.
+  if (hasNotebook(m)) out.push(`DELETE FROM seppia_recipes WHERE ${SEED_WHERE.seppia_recipes};`, `DELETE FROM recipes WHERE ${SEED_WHERE.recipes};`);
   for (const table of TABLES) {
     let rows = data[table] ?? [];
     if (table === 'diary_photos') rows = rows.filter((r) => r.status === 'ready' && have.has(String(r.storage_key)));

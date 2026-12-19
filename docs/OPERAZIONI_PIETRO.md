@@ -22,6 +22,14 @@ Quelli con `--preview` lavorano su una copia di prova separata, dove puoi sbagli
 Se oggi il dominio non fa in tempo ad attivarsi, c'è un **piano B** già pronto (Fase B, punto B8): la cartolina può
 puntare all'indirizzo `workers.dev`, che funziona subito, e il dominio si aggiunge dopo senza ristampare nulla.
 
+**Novità di M10 (19 dic): Le ricette di Seppia.** Dopo il regalo, Seppia ha una sezione tutta sua dove scrive le
+proprie ricette e può farsi riscrivere il procedimento «in stile PASTATA?!». Per te cambia poco: non c'è nulla di
+nuovo da comprare o configurare (il collegamento all'AI di Cloudflare è già nel progetto ed è gratuito). Ci sono
+solo **due prove in più** nella prova generale (A8, punti 8 e 9, circa 15 minuti) e una regola: **sul sito vero non
+scrivere nulla nella sezione di Seppia e non riscattare mai il codice vero**, perché chi lo riscatta diventa Seppia.
+Se hai già pubblicato prova e vero prima di M10, basta ripubblicarli (`npm run deploy:preview`, poi
+`npm run deploy:production`): il database si aggiorna da solo, senza perdere nulla.
+
 ---
 
 ## FASE A — Mettere online il sito (senza dominio)
@@ -199,6 +207,18 @@ Ti servono due account Google: il tuo e uno qualsiasi altro (un secondo account 
    con la tua foto.
 6. Torna nella prima finestra e ricarica: il tuo account è diventato **collaboratore** (vede il diario, non il Pannello).
 7. Prova anche dal **telefono**: apri l'indirizzo di prova, accedi, e dal menu del browser scegli **Installa app**.
+8. **Le ricette di Seppia.** Con il **tuo** account apri *Le ricette di Seppia* (dalla home o dal catalogo): vedi la
+   ricetta di esempio e **non** vedi «Scrivi una ricetta» (giusto: non sei Seppia). Con il **secondo** account (quello
+   che ha scartato il regalo di prova) il pulsante c'è: crea una ricetta, pubblicala, poi aprila da una finestra in
+   incognito senza accedere: si deve vedere, con il badge «Ricetta di Seppia».
+9. **La riscrittura vera.** Sempre con il secondo account, nel passo «Procedimento» dell'editor prova i sei racconti
+   di `docs/M10_AI_REWRITE.md` §9 e premi **Riscrivi in stile PASTATA?!**. È l'unica prova possibile della qualità
+   dell'italiano: da chi ha scritto il codice non poteva essere fatta. Tre esiti:
+   - scrive bene e non inventa nulla → a posto;
+   - scrive male → prova l'altro modello (stessa pagina, punto 6);
+   - risponde sempre «Oggi il nostro aiutante è in pausa» → spegnilo (`docs/M10_AI_REWRITE.md` §11) e scrivimi
+     l'errore che vedi con `npx wrangler tail --env preview`. Il resto del sito funziona comunque: Seppia può
+     scrivere le ricette a mano.
 
 Se tutto questo funziona, la parte difficile è fatta. Se qualcosa non va, fermati qui e scrivimi cosa vedi.
 
@@ -445,6 +465,7 @@ Ti chiede il codice e salva i file in `private\stampa\` (cartella privata). Il c
 - [ ] Sei entrato sul sito vero con Google dal telefono
 - [ ] La Pastata #001 si vede nel diario, con la foto
 - [ ] La dedica è quella giusta
+- [ ] Sul sito vero, *Le ricette di Seppia* mostra solo la ricetta di esempio e a te non offre «Scrivi una ricetta»
 - [ ] `npm run gift:status -- --production` dice **ATTIVO, in attesa di essere usato**
 - [ ] Cartolina stampata, codice scritto, QR provato dal telefono
 - [ ] Backup su chiavetta
@@ -466,6 +487,9 @@ sulla schermata Home (sul Nothing Phone: menu ⋮ di Chrome → **Installa app**
 
 Da quel momento **Seppia è il proprietario**, tu diventi **collaboratore**: vedi il diario e puoi aggiungere pastate,
 ma il Pannello è suo. Può cambiare il tuo ruolo o toglierti da **Pannello → Accessi**.
+
+Da quel momento, inoltre, **solo quell'account** può scrivere in *Le ricette di Seppia*: non tu, non altri
+proprietari che Seppia dovesse nominare. La ricetta di esempio diventa sua: può modificarla o eliminarla.
 
 **Se qualcosa va storto:**
 
@@ -499,12 +523,17 @@ ma il Pannello è suo. Può cambiare il tuo ruolo o toglierti da **Pannello → 
   prova, A8): a 300 KB l'una sono circa 3.000 foto. Con due pastate a settimana e tre foto l'una
   bastano per oltre nove anni. Il sito avvisa al 70% e all'85% e blocca i nuovi caricamenti a 900 MB; non cancella
   mai le foto vecchie da solo.
+- La riscrittura delle ricette usa l'AI di Cloudflare, gratuita fino a 10.000 «Neurons» al giorno: una riscrittura
+  ne usa circa 25, e il sito si ferma da solo molto prima del limite. Oltre il limite l'aiutante va «in pausa» fino
+  al giorno dopo; **non parte nessun addebito**. Dettagli in `docs/M10_COSTS.md`.
+- Il ricettario non ha un numero massimo di ricette: può crescere quanto volete.
 - Nessuno di questi servizi promette di restare gratuito per sempre: se Cloudflare cambiasse le condizioni, il
   backup (dati + foto) permette di spostarsi altrove.
 
 **Aggiornamenti del sito.** Per pubblicare una modifica dal PC: `git pull`, `npm install`, poi
-`npm run deploy:production`. Usa sempre questo comando e non `wrangler deploy` a mano: è lui che controlla il tetto
-di 215 ricette e che torna indietro da solo se la versione nuova non funziona.
+`npm run deploy:production`. Usa sempre questo comando e non `wrangler deploy` a mano: è lui che controlla il
+catalogo e che torna indietro da solo se la versione nuova non funziona. Le ricette che Seppia scrive nella sua
+sezione **non** hanno bisogno di nessuna pubblicazione: compaiono sul sito appena le pubblica dall'app.
 In alternativa puoi attivare il deploy automatico da GitHub a ogni modifica su `main`: è descritto in
 `docs/DEPLOYMENT_GUIDE.md` (serve creare un token Cloudflare dedicato). Non è necessario per il regalo.
 
@@ -524,7 +553,7 @@ OVH (dominio). Come passarli a Seppia, se e quando vorrete, è in `docs/OWNER_HA
 | `npm run cloudflare:secrets -- --preview\|--production` | Carica i segreti (Google, sessioni, regalo) |
 | `npm run cloudflare:domain -- --production --domain www.pastata.it` | Collega il dominio definitivo |
 | `npm run db:migrate:remote -- --preview\|--production` | Aggiorna lo schema del database (lo fa già il deploy) |
-| `npm run deploy:preview` · `npm run deploy:production` | Compila, controlla il tetto di 215, pubblica, verifica; se la versione nuova non funziona torna alla precedente (`-- --no-rollback` per non farlo) |
+| `npm run deploy:preview` · `npm run deploy:production` | Compila, controlla gli identificativi del catalogo, pubblica, verifica; se la versione nuova non funziona torna alla precedente (`-- --no-rollback` per non farlo) |
 | `npm run deploy:check` | Prova di deploy senza pubblicare |
 | `npm run health:check -- <indirizzo>` | Controlla sito e API dall'esterno |
 | `npm run owner:bootstrap -- --production --email …` | Prepara il primo proprietario (una volta) |

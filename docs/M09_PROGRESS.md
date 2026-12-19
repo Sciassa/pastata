@@ -7,6 +7,11 @@ Per riprendere dopo un'interruzione: «Riprendi da docs/M09_PROGRESS.md».
 - Pull request: Sciassa/pastata, numero 4, verso `main`. **Non unita**: decide Pietro.
 - Aggiornato: 17.12.2026.
 
+> **Aggiornamento M10 (19.12.2026).** Il limite di 215 ricette valeva solo per la preparazione iniziale del regalo
+> ed è stato tolto: il catalogo può crescere senza un numero massimo. Dove questo documento parla del «tetto di 215»
+> o della prenotazione del catalogo (`catalog_lists`) descrive il lavoro di M09; lo stato attuale è in
+> `docs/M10_ARCHITECTURE.md`, il dettaglio di cosa è cambiato in `docs/M10_PROGRESS.md`.
+
 ## Stato delle attività
 
 | Fase | Attività | Stato |
@@ -18,7 +23,7 @@ Per riprendere dopo un'interruzione: «Riprendi da docs/M09_PROGRESS.md».
 | M09.4 | Accesso Google (OIDC + PKCE, sessioni in D1) | fatto; **non provato con Google vero** |
 | M09.5 | Codice regalo e passaggio di proprietà | fatto |
 | M09.6 | Foto in KV e diario | fatto |
-| M09.7 | Catalogo (tetto di 215 nel Worker) e automazioni | fatto; workflow non provati contro il sito vero |
+| M09.7 | Catalogo (tetto di 215 nel Worker) e automazioni | fatto; workflow non provati contro il sito vero. Tetto tolto in M10 |
 | M09.8 | Backup e ripristino | fatto, andata e ritorno provata in locale |
 | M09.9 | PWA, prestazioni, QA | fatto; Lighthouse sotto 90 in locale |
 | M09.10 | Documentazione e procedura di rilascio | fatto |
@@ -30,7 +35,7 @@ Passaggio mirato chiesto da Pietro dopo la sua revisione. Niente architettura nu
 
 | Punto | Cosa c'era | Cosa c'è ora | Stato |
 |---|---|---|---|
-| 1. Tetto di 215 durante il deploy | Il tetto valeva solo per le scritture dal pannello: 213 di base + 2 del pannello, pubblicando 215 di base, dava 217 | `deploy` prenota l'elenco nuovo in D1 (`catalog_lists`, migrazione 0002) con una sola istruzione condizionale; il Worker rispetta il proprio elenco e quelli in vigore; il ripristino di un backup rifiuta oltre 215 | fatto |
+| 1. Tetto di 215 durante il deploy | Il tetto valeva solo per le scritture dal pannello: 213 di base + 2 del pannello, pubblicando 215 di base, dava 217 | `deploy` prenota l'elenco nuovo in D1 (`catalog_lists`, migrazione 0002) con una sola istruzione condizionale; il Worker rispetta il proprio elenco e quelli in vigore; il ripristino di un backup rifiuta oltre 215 | fatto; **superato in M10**: tetto, prenotazione e rifiuto del backup oltre 215 non esistono più; `catalog_lists` resta nel database, inutilizzata |
 | 2. Deploy e rollback | Dopo la pubblicazione, se i controlli fallivano restava online la versione difettosa | `scripts/ops/deploy-flow.ts`: ritorno automatico alla versione precedente quando è sicuro; migrazioni dichiarate `additive`/`breaking`; procedura manuale in `DISASTER_RECOVERY.md` §3 | fatto; **non provato su Cloudflare vero** |
 | 3. Inattività Google OAuth | Una riga nella guida | `GOOGLE_OAUTH_RECOVERY.md` con la regola ufficiale, ripristino, credenziali nuove, verifica dell'identità, valutazione passkey; comando `account:relink` | fatto; identità con credenziali nuove **dedotta, non provata** |
 | 4. Quota fotografie | Le foto eliminate ma non ancora ripulite non contavano | Conto di attive + in caricamento + da ripulire (migrazione 0003); `storage:audit` (orfane, mancanti, prova + vero sullo stesso GB); `storage:clean-preview` | fatto |
@@ -50,7 +55,8 @@ Elenco completo in `DECISIONS.md` (voci del 17.12.2026). Le principali:
 - Codice regalo: 100 bit, in D1 solo l'HMAC con un segreto del Worker; riscatto in una transazione; creato dal pannello.
 - Foto: byte in KV, metadati e spazio in D1; servite solo dal Worker dopo il controllo della sessione.
 - Primo proprietario: solo con `npm run owner:bootstrap`. Nessun indirizzo dell'API lo crea.
-- Tetto di 215: elenco delle ricette di base dentro il Worker, stesso deploy del sito.
+- Tetto di 215: elenco delle ricette di base dentro il Worker, stesso deploy del sito. (Superato in M10: il tetto
+  non esiste più; l'elenco resta nel Worker per le regole sugli identificativi, vedi `docs/M10_ARCHITECTURE.md`.)
 - Niente R2, niente cron, niente ping: nessun processo periodico serve al funzionamento.
 - Deploy automatico da GitHub spento finché Pietro non lo accende.
 

@@ -2,6 +2,11 @@
 
 Aggiornato il 17.12.2026.
 
+> **Aggiornamento M10 (19.12.2026).** Il limite di 215 ricette valeva solo per la preparazione iniziale del regalo
+> ed è stato tolto: il catalogo può crescere senza un numero massimo. Dove questo documento parla del «limite di
+> 215» o della «prenotazione del catalogo» descrive la situazione di M09; lo stato attuale è in
+> `docs/M10_ARCHITECTURE.md`.
+
 ## Verdetto
 
 **GO per la configurazione e i test reali, con riserve.**
@@ -31,7 +36,7 @@ Le riserve:
 | D1 configurabile con procedura documentata | sì, **non provata su account vero** | `cloudflare:setup`, `db:migrate:remote` |
 | KV configurabile con procedura documentata | sì, **non provata su account vero** | `cloudflare:setup` |
 | Le fotografie sono private e compresse | sì | Servite solo dal Worker; circa 300 KB, massimo 500 KB |
-| Il limite di 215 è realmente imposto | sì | Nel Worker, anche con salvataggi contemporanei; da M09.1 anche mentre si pubblica un catalogo nuovo |
+| Il limite di 215 è realmente imposto | sì in M09; **superato in M10** | Nel Worker, anche con salvataggi contemporanei; da M09.1 anche mentre si pubblica un catalogo nuovo. In M10 il limite è stato tolto: il catalogo non ha un numero massimo (`docs/M10_ARCHITECTURE.md`) |
 | Il login Google è implementato | sì, **non provato con Google vero** | Provato con un provider finto che usa lo stesso protocollo |
 | Il codice regalo è monouso e sicuro | sì | 100 bit, solo HMAC nel database, riscatto atomico |
 | Non devo conoscere l'email di Seppia | sì | Seppia entra con il suo Google e scrive il codice |
@@ -72,7 +77,8 @@ Le riserve:
 - Deploy automatico da GitHub e permessi del token (facoltativo).
 - Catalogo mensile contro il sito vero.
 - `wrangler rollback` (anche quello automatico del deploy), `wrangler deployments status`, Time Travel di D1.
-- Prenotazione del catalogo su D1 remoto (primo `deploy:preview`).
+- ~~Prenotazione del catalogo su D1 remoto (primo `deploy:preview`).~~ Superato in M10: la prenotazione non esiste
+  più; al suo posto il deploy controlla gli identificativi del catalogo (`docs/M10_ARCHITECTURE.md`).
 - Che Google dia lo stesso identificativo alla stessa persona con credenziali nuove (facoltativo, `GOOGLE_OAUTH_RECOVERY.md` §5).
 - `storage:audit` e `storage:clean-preview` su KV remoto (dopo la prova generale).
 - Comandi con account su Windows PowerShell; criterio di esecuzione degli script su un PC nuovo (A2).

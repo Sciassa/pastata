@@ -9,10 +9,10 @@ Ramo `feature/m09-cloudflare-production`, PR 4 (aperta, non unita). Nessuna pubb
 | --- | --- | --- |
 | M10.1 | Via il limite di 215 ricette (codice, test, workflow) | fatto |
 | M10.2 | Server: identità di Seppia, tabelle, API `/api/seppia/*`, ricetta di esempio | fatto |
-| M10.3 | Riscrittura del procedimento: guida di stile, Workers AI, controlli, ripiego senza AI | scritto; mancano i test del server con AI finta |
-| M10.4 | Interfaccia: pagina «Le ricette di Seppia», badge, filtro di provenienza, editor | scritta; mancano test e2e e QA visiva |
-| M10.5 | Backup e ripristino, recupero dell'account, prove a 300–5.000 ricette | da fare |
-| M10.6 | Test completi, QA visiva, demo, documentazione, PR | da fare |
+| M10.3 | Riscrittura del procedimento: guida di stile, Workers AI, controlli, ripiego senza AI | fatto (modello vero non provato: serve l'account Cloudflare) |
+| M10.4 | Interfaccia: pagina «Le ricette di Seppia», badge, filtro di provenienza, editor | fatto, con prove nel browser e QA visiva a 8 larghezze |
+| M10.5 | Backup e ripristino, recupero dell'account, prove a 300–5.000 ricette | fatto |
+| M10.6 | Test completi, QA visiva, demo, documentazione, PR | in corso: documenti e PR |
 
 ## M10.1 — cosa è cambiato
 
@@ -52,6 +52,18 @@ Test che lo dimostrano: `worker/test/catalog.test.ts` («nessun numero massimo d
   `src/domain/filters.ts`. Demo e test dell'interfaccia: `src/lib/backend/seppia-local.ts`.
 - Catalogo: `/api/catalog/rows` risponde con un'etichetta (ETag); il sito la rimanda e, se nulla è cambiato, riceve
   una risposta vuota (`src/lib/rows-cache.ts`).
+
+## M10.5 — cosa è cambiato
+
+- Backup (`scripts/lib/backup.ts`, `scripts/ops/backup.ts`): c'è anche `seppia_recipes`. Un database nuovo contiene
+  già la ricetta di esempio: non conta come dato esistente, e il ripristino la sostituisce con lo stato del backup
+  (intatta, modificata o eliminata). Test: `worker/test/backup.test.ts`.
+- Backup dal pannello (`src/pages/Admin.tsx`): Seppia scarica anche il suo quaderno; «Ripristina» salta le ricette
+  di Seppia invece di fermarsi (il server le rifiuta da quella strada). Test: `e2e/seppia.spec.ts`.
+- `/api/catalog/rows`: se nulla è cambiato legge una riga sola; la risposta piena non rielabora ogni ricetta.
+- Card disegnate 12 alla volta anche nella sezione di Seppia e nell'elenco del pannello (`src/lib/useProgressive.ts`);
+  l'elaborazione di elenchi lunghi parte dopo il primo disegno (`src/state/catalog.tsx`).
+- Misure a 300, 500, 1.000 e 5.000 ricette: `worker/test/scale.test.ts` e `docs/M10_TEST_REPORT.md` §5.
 
 ## Da ricordare
 

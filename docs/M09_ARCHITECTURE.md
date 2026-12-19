@@ -4,6 +4,11 @@ Come è fatta PASTATA?! dopo il passaggio da Supabase a Cloudflare. Stato: 17.12
 Tutto ciò che è scritto qui è nel codice ed è stato provato **in locale** con l'emulatore ufficiale di Cloudflare
 (`wrangler dev`). Niente è ancora stato pubblicato su un account Cloudflare vero: vedi `M09_RELEASE_STATUS.md`.
 
+> **Aggiornamento M10 (19.12.2026).** Il limite di 215 ricette valeva solo per la preparazione iniziale del regalo
+> ed è stato tolto: il catalogo può crescere senza un numero massimo. Le sezioni 8 e 9 sono state riscritte e
+> descrivono il comportamento attuale; il «tetto di 215» e la «prenotazione del catalogo» di M09 non esistono più.
+> Le novità di M10, comprese le ricette personali di Seppia, sono in `docs/M10_ARCHITECTURE.md`.
+
 ## 1. I pezzi
 
 | Pezzo | Servizio | Cosa fa | Dove sta nel repository |
@@ -117,28 +122,34 @@ Dettagli e messaggi in `GIFT_REDEMPTION.md`. In breve:
 - KV è «a consistenza finale»: una foto appena caricata può metterci fino a un minuto a comparire ovunque.
   L'app riprova da sola. Per questo motivo permessi e codice regalo **non** passano da KV ma da D1.
 
-## 8. Catalogo e tetto di 215
+## 8. Catalogo
 
 - Il catalogo di base (213 ricette attive) è dentro il sito: funziona anche offline e senza Worker.
 - Le modifiche della proprietaria (ricette nuove, correzioni, archiviazioni) stanno in D1 e si sovrappongono.
-- Il tetto è imposto dal Worker: `worker/static-catalog.json` elenca le ricette di base attive, lo genera
-  `catalog:build`, lo verifica `catalog:check` e viaggia con il sito nello stesso deploy. La scrittura è una sola
-  istruzione condizionale: con due salvataggi contemporanei per l'ultimo posto, ne passa uno.
-- Durante una pubblicazione (M09.1): la tabella `catalog_lists` tiene gli elenchi «in vigore» (quello online e
-  quello della versione in arrivo). `deploy` prenota l'elenco nuovo con una sola istruzione condizionale, prima di
-  pubblicare; il Worker rispetta il proprio elenco **e** tutti quelli in vigore. Così il tetto regge anche fra il
-  controllo e la pubblicazione, e fra due versioni attive nello stesso momento. Nessuna ricetta viene archiviata in
-  automatico: se il catalogo nuovo non ci sta, la pubblicazione si ferma.
+- Non c'è un numero massimo di ricette (da M10): il 215 era il tetto della preparazione iniziale del regalo.
+  `GET /api/catalog/status` e `GET /api/health` dicono quante ricette sono attive, senza massimo né posti liberi.
+- Il Worker fa rispettare solo le regole sugli identificativi. `worker/static-catalog.json` elenca le ricette di
+  base, lo genera `catalog:build`, lo verifica `catalog:check` e viaggia con il sito nello stesso deploy: una
+  scrittura con origine `catalog` vale solo per una ricetta di quell'elenco, e una ricetta nuova (`custom`) non può
+  prenderne l'identificativo (`worker/lib/catalog.ts`).
+- Durante una pubblicazione `deploy` controlla gli identificativi (`idClashes` in `scripts/ops/deploy-flow.ts`): se
+  il catalogo nuovo riusa l'identificativo di una ricetta creata nell'app, quella ricetta sparirebbe dal sito, quindi
+  la pubblicazione si ferma. Nessuna ricetta viene archiviata o eliminata in automatico.
+- La tabella `catalog_lists` (migrazione 0002, la «prenotazione del catalogo» di M09.1) resta nel database ma nessuno
+  la legge o la scrive: toglierla sarebbe una migrazione incompatibile con la versione precedente.
+- Le ricette personali di Seppia hanno rotte e regole proprie: `docs/M10_ARCHITECTURE.md`.
 - Automatismi: `catalog-weekly.yml` cerca candidate; `catalog-monthly.yml` pubblica solo quelle approvate, leggendo
-  le approvazioni da `GET /api/catalog/decisions` (pubblico, senza note). Nessuna chiave nei workflow del catalogo.
+  le approvazioni da `GET /api/catalog/decisions` (pubblico, senza note), senza un numero massimo. Nessuna chiave nei
+  workflow del catalogo.
 
 ## 9. Pubblicazione e ritorno indietro
 
 - `npm run deploy:preview` / `deploy:production`: build, controlli della build, migrazioni D1 (solo aggiunte),
-  prenotazione del catalogo, deploy, controllo di salute. In produzione chiede conferma.
+  controllo degli identificativi del catalogo (§8), deploy, controllo di salute. In produzione chiede conferma.
 - Se dopo la pubblicazione un controllo che prima passava non passa più, lo script torna da solo alla versione
-  precedente del Worker (`wrangler rollback`), quando è sicuro: esiste, è stata pubblicata con questa procedura e
-  nessuna migrazione applicata è incompatibile con essa. Il database non si riporta mai indietro.
+  precedente del Worker (`wrangler rollback`), quando è sicuro: una versione precedente esiste e nessuna migrazione
+  applicata è incompatibile con essa. Non dipende più da un catalogo «in vigore» né da come era stata pubblicata la
+  versione precedente. Il database non si riporta mai indietro.
 - Ogni migrazione dichiara `-- compat: additive` o `-- compat: breaking`; un test verifica che le «additive»
   aggiungano soltanto.
 - Automatica (facoltativa): `deploy-production.yml`, solo da `main` e solo se la variabile del repository

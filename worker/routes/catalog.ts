@@ -12,16 +12,24 @@ import { requireMember } from '../lib/authz';
  * Bozze, racconti originali e riscritture stanno in un'altra tabella e da qui non passano mai.
  * Il sito ricorda l'ultima versione ricevuta: se non è cambiato nulla la risposta è vuota (304) e costa una riga letta.
  */
+/**
+ * Pubblico: lo stato di ogni ricetta che il database conosce (modifiche, archiviazioni, ricette di Seppia pubblicate).
+ * Pensato per un catalogo che cresce senza un tetto:
+ * - «è cambiato qualcosa?» (If-None-Match) costa la lettura di una sola riga, quante che siano le ricette;
+ * - la risposta completa si compone accostando il JSON già salvato (il database accetta solo JSON valido in `data`),
+ *   senza rileggerlo e riscriverlo ricetta per ricetta: il lavoro del Worker non cresce con la lunghezza dei testi.
+ * L'etichetta si legge prima delle righe: se nel mezzo arriva una modifica, il client la riceve già e alla visita dopo
+ * richiede l'elenco una volta di più. Mai il contrario (etichetta nuova su dati vecchi).
+ */
 const rows = async (c: Ctx) => {
-  const [rev, res] = await c.env.DB.batch<Record<string, unknown>>([
-    c.env.DB.prepare('SELECT rev FROM catalog_rev WHERE id = 1'),
-    c.env.DB.prepare('SELECT id, status, origin, author, data, updated_at FROM recipes'),
-  ]);
-  const etag = `"${STATIC.version}-${Number((rev!.results[0] as { rev: number } | undefined)?.rev ?? 0)}"`;
-  const headers = { ETag: etag };
-  if (c.req.headers.get('if-none-match') === etag) return new Response(null, { status: 304, headers: { ...API_HEADERS, ...headers } });
-  const list = res!.results as unknown as Array<{ id: string; status: string; origin: string; author: string; data: string | null; updated_at: string }>;
-  return json(list.map((r) => ({ ...r, data: r.data ? (JSON.parse(r.data) as unknown) : null })), { headers });
+  const rev = await c.env.DB.prepare('SELECT rev FROM catalog_rev WHERE id = 1').first<{ rev: number }>();
+  const etag = `"${STATIC.version}-${Number(rev?.rev ?? 0)}"`;
+  const headers = { ...API_HEADERS, ETag: etag };
+  if (c.req.headers.get('if-none-match') === etag) return new Response(null, { status: 304, headers });
+  const res = await c.env.DB.prepare('SELECT id, status, origin, author, data, updated_at FROM recipes').all<{ id: string; status: string; origin: string; author: string; data: string | null; updated_at: string }>();
+  const q = JSON.stringify;
+  const body = `[${res.results.map((r) => `{"id":${q(r.id)},"status":${q(r.status)},"origin":${q(r.origin)},"author":${q(r.author)},"data":${r.data ?? 'null'},"updated_at":${q(r.updated_at)}}`).join(',')}]`;
+  return new Response(body, { headers: { ...headers, 'Content-Type': 'application/json; charset=utf-8' } });
 };
 
 /** Pubblico: quante ricette sono attive e con quale versione del catalogo di base. Non esiste un numero massimo. */

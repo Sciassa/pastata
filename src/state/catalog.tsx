@@ -77,6 +77,13 @@ if (typeof window !== 'undefined') {
   else window.addEventListener('load', prefetch, { once: true });
 }
 
+/** Aspetta che il browser abbia un momento libero (o al più un secondo e mezzo): il primo disegno passa avanti. */
+const whenIdle = () =>
+  new Promise<void>((resolve) => {
+    if (typeof requestIdleCallback === 'function') requestIdleCallback(() => resolve(), { timeout: 1500 });
+    else setTimeout(resolve, 0);
+  });
+
 const subscribe = (l: () => void) => {
   listeners.add(l);
   return () => listeners.delete(l);
@@ -116,6 +123,9 @@ export function CatalogProvider({ children }: { children: ReactNode }) {
     setSync('syncing');
     try {
       const [rows, s] = await Promise.all([b.listRecipeRows(), b.getSettings().catch(() => ({}))]);
+      // Con molte ricette aggiunte la riconciliazione tiene occupato il telefono per un po': prima si lascia
+      // disegnare la pagina con il ricettario di base, poi si lavora.
+      if (rows.length > 50) await whenIdle();
       // Zod (validazione delle righe remote) arriva solo qui, dopo il primo disegno.
       const { reconcile } = await import('@/domain/reconcile');
       const res = reconcile(base, rows, { staticArchivedIds: new Set(cachedArchived.map((r) => r.id)) });
@@ -124,7 +134,9 @@ export function CatalogProvider({ children }: { children: ReactNode }) {
       applyCategoryLabels((s as Record<string, unknown>).categories);
       setSettings(s);
       setSync('synced');
-      writeCachedRows(rows);
+      // La copia per l'uso offline può essere grande: si scrive quando la pagina è già aggiornata.
+      if (rows.length > 50) void whenIdle().then(() => writeCachedRows(rows));
+      else writeCachedRows(rows);
     } catch {
       // Backend in pausa o irraggiungibile: il catalogo statico resta usabile, con le ultime modifiche note.
       const cachedRows = readCachedRows();
