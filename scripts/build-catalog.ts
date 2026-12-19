@@ -25,7 +25,6 @@ import {
 } from '../src/domain/schema';
 import { speedFromMinutes } from '../src/domain/ratings';
 import { classifyAvailability } from '../src/domain/availability';
-import { MAX_ACTIVE_RECIPES } from '../src/domain/reconcile';
 import { costStars, firstShoppingCost, ingredientCost } from './lib/prices';
 import { dietFlags, normalizeIngredient } from '../src/domain/ingredients';
 import { findDuplicates, type DedupFinding } from '../src/domain/dedup';
@@ -437,8 +436,7 @@ function check(): void {
     if (problem) throw new Error(problem);
   }
   const active = catalog.recipes.filter((r) => r.status === 'active').length;
-  if (active > MAX_ACTIVE_RECIPES) throw new Error(`troppe ricette attive: ${active} (massimo ${MAX_ACTIVE_RECIPES})`);
-  // M09: l'elenco che il server usa per il limite deve corrispondere a questo catalogo, altrimenti il deploy si ferma.
+  // M09: l'elenco delle ricette di base dentro il Worker deve corrispondere a questo catalogo, altrimenti il deploy si ferma.
   const expected = JSON.stringify(staticCatalogFor(catalog.recipes), null, 1) + '\n';
   if (!existsSync(WORKER_STATIC) || readFileSync(WORKER_STATIC, 'utf8') !== expected)
     throw new Error('worker/static-catalog.json non corrisponde a data/recipes.json: rigenera con npm run catalog:build');
@@ -524,10 +522,7 @@ function build(): void {
   const audits = loadAudits();
   // Pacchetto M06 (data/staging): import idempotente per candidate_id, mai pubblicato senza audit superato.
   const STAGED = join(DATA, 'staging', 'm06', 'candidati-141.json');
-  const plan = readJson<{ initial_candidates: string[]; max_active_count: number }>(
-    join(DATA, 'staging', 'm06', 'piano-catalogo.json'),
-    { initial_candidates: [], max_active_count: 215 },
-  );
+  const plan = readJson<{ initial_candidates: string[] }>(join(DATA, 'staging', 'm06', 'piano-catalogo.json'), { initial_candidates: [] });
   const initial = new Set(plan.initial_candidates);
   const archivedOut: Array<{ raw: Raw; rec: Omit<Recipe, 'id' | 'slug' | 'number'>; id: string }> = [];
   const auditLog: Record<string, { status: string; decision: string; hash: string; outcome: string }> = {};
@@ -699,7 +694,6 @@ function build(): void {
     recipes.push(recipe);
   }
   const active = recipes.length;
-  if (active > plan.max_active_count) throw new Error(`catalogo attivo ${active} oltre il massimo ${plan.max_active_count}`);
   for (const a of archivedOut) {
     if (!numbering[a.id]) numbering[a.id] = next++;
     recipes.push(RecipeSchema.parse({ ...a.rec, id: a.id, slug: a.id, number: numbering[a.id] }));
@@ -744,7 +738,7 @@ function build(): void {
   // Coda dell'owner: candidate non attive con esito dell'audit e impronta da approvare (nessun testo integrale).
   writeFileSync(
     join(DATA, 'queue', 'candidates.json'),
-    JSON.stringify({ note: 'Candidate non pubblicate. Approvabili solo se verificate; l\'approvazione vale per l\'impronta indicata.', maxActive: plan.max_active_count, active, items: queueOut }, null, 1) + '\n',
+    JSON.stringify({ note: 'Candidate non pubblicate. Approvabili solo se verificate; l\'approvazione vale per l\'impronta indicata.', active, items: queueOut }, null, 1) + '\n',
   );
   // Costi in euro: solo per la redazione, mai importati dall'app.
   writeFileSync(

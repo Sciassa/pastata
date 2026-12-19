@@ -8,7 +8,7 @@ Il nome è sempre e solo **PASTATA?!**.
 - Non inventare ricordi, voti, date o ricette delle pastate reali. Solo Pastata #001 esiste (foto autentica; ingredienti noti: crema di peperoni, speck croccante, robiola; procedimento ignoto).
 - Niente prezzi in euro. Rating 1–5 con etichette (vedi `docs/RECIPE_RATING_METHODOLOGY.md`).
 - Niente servizi a pagamento, niente funzionalità finte in produzione. Niente ping o traffico finto per tenere acceso qualcosa.
-- Si pubblica solo con `npm run deploy:*` (`scripts/ops/deploy.ts`): prenota il catalogo (tetto di 215) e torna alla versione precedente se i controlli falliscono. Le migrazioni D1 sono solo aggiunte e dichiarano `-- compat:` nella prima riga.
+- Si pubblica solo con `npm run deploy:*` (`scripts/ops/deploy.ts`): controlla gli identificativi del catalogo e torna alla versione precedente se i controlli falliscono. Il catalogo non ha un numero massimo di ricette (il 215 valeva solo per la preparazione iniziale del regalo). Le migrazioni D1 sono solo aggiunte e dichiarano `-- compat:` nella prima riga.
 - Permessi solo nel Worker (`worker/lib/authz.ts`): ogni rotta nuova ha il suo controllo di ruolo e il suo test. Nessuno diventa proprietario facendo solo l'accesso.
 
 ## Comandi

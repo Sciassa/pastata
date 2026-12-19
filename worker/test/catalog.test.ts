@@ -2,8 +2,8 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { bootstrapOwner, createHarness, joinAs, type Browser, type Harness } from './harness';
-import { MAX_ACTIVE_RECIPES, STATIC, countActive, countOwnActive, writeRecipe } from '../lib/catalog';
-import { confirmSql, releaseSql, reserveSql, reserveStoredSql, reservedSql, type StaticList } from '../lib/catalog-guard';
+import { STATIC, countActive, writeRecipe } from '../lib/catalog';
+import { idClashes, type Row, type StaticList } from '../../scripts/ops/deploy-flow';
 import { countActive as countActiveApp, type RecipeRow } from '../../src/domain/reconcile';
 import { staticCatalogFor } from '../../scripts/catalog/lib';
 
@@ -26,7 +26,7 @@ afterAll(async () => {
 
 const custom = (n: number) => ({ ...sample, id: `nuova-${n}`, slug: `nuova-${n}`, number: 900 + n, title: `Ricetta nuova ${n}` });
 const put = (b: Browser, id: string, body: unknown) => b.json<{ ok?: boolean; error?: { code: string; message: string } }>(`/api/catalog/recipes/${id}`, { method: 'PUT', json: body });
-const status = async () => (await h.browser().json<{ max: number; active: number; free: number; staticVersion: string; staticActive: number }>('/api/catalog/status')).body;
+const status = async () => (await h.browser().json<{ active: number; staticVersion: string; staticActive: number }>('/api/catalog/status')).body;
 const rows = async () => (await h.browser().json<RecipeRow[]>('/api/catalog/rows')).body;
 /** Il conteggio del server deve essere sempre quello dell'app (src/domain/reconcile.ts). */
 const sameAsApp = async () => {
@@ -39,10 +39,13 @@ describe('base del catalogo', () => {
   it('l’elenco nel Worker è quello di data/recipes.json (stesso deploy, stessa versione)', () => {
     expect(staticCatalogFor(catalog.recipes)).toEqual({ version: STATIC.version, activeIds: STATIC.activeIds, archivedIds: STATIC.archivedIds });
     expect(STATIC.activeIds).toHaveLength(staticActive.length);
-    expect(STATIC.activeIds.length).toBeLessThanOrEqual(MAX_ACTIVE_RECIPES);
   });
-  it('stato pubblico: attive, massimo, posti liberi, versione', async () => {
-    expect(await status()).toEqual({ max: 215, active: staticActive.length, free: 215 - staticActive.length, staticVersion: STATIC.version, staticActive: staticActive.length });
+  it('stato pubblico: attive e versione, senza massimo né posti liberi', async () => {
+    const s = await status();
+    expect(s).toEqual({ active: staticActive.length, staticVersion: STATIC.version, staticActive: staticActive.length });
+    expect(JSON.stringify(s)).not.toMatch(/max|free/);
+    const health = (await h.browser().json<{ catalog: Record<string, unknown> }>('/api/health')).body.catalog;
+    expect(health).toEqual({ version: STATIC.version, staticActive: staticActive.length, active: staticActive.length });
   });
 });
 
@@ -71,13 +74,13 @@ describe('scrittura delle ricette', () => {
     expect(await rows()).toHaveLength(0);
   });
 
-  it('modificare una statica attiva non occupa un posto', async () => {
+  it('modificare una statica attiva non cambia il conto', async () => {
     const before = await sameAsApp();
     expect((await put(owner, sample.id, { status: 'active', origin: 'catalog', data: { ...sample, title: 'Titolo corretto' } })).status).toBe(200);
     expect(await sameAsApp()).toBe(before);
   });
 
-  it('archiviare o eliminare una statica libera un posto; riattivarla lo riprende', async () => {
+  it('archiviare o eliminare una statica la toglie dal conto; riattivarla la rimette', async () => {
     const before = await sameAsApp();
     await put(owner, sample.id, { status: 'archived', origin: 'catalog', data: null });
     expect(await sameAsApp()).toBe(before - 1);
@@ -95,223 +98,113 @@ describe('scrittura delle ricette', () => {
   });
 });
 
-describe('limite di 215', () => {
-  const free = MAX_ACTIVE_RECIPES - staticActive.length;
-  const fill = async () => {
-    for (let i = 1; i <= free; i++) expect((await put(owner, `nuova-${i}`, { status: 'active', origin: 'custom', data: custom(i) })).status, `nuova-${i}`).toBe(200);
-    expect(await sameAsApp()).toBe(MAX_ACTIVE_RECIPES);
-  };
+describe('nessun numero massimo di ricette (M10)', () => {
+  const add = (n: number) => put(owner, `nuova-${n}`, { status: 'active', origin: 'custom', data: custom(n) });
 
-  it('si arriva a 215 e la 216ª viene rifiutata dal server', async () => {
-    await fill();
-    const res = await put(owner, 'nuova-999', { status: 'active', origin: 'custom', data: custom(999) });
-    expect(res.status).toBe(413);
-    expect(res.body.error).toMatchObject({ code: 'quota', max: 215 });
-    expect(await sameAsApp()).toBe(215);
-    expect((await status()).free).toBe(0);
+  it('la 216ª ricetta entra, e si arriva a 250 senza archiviare nulla', async () => {
+    const need = 250 - staticActive.length;
+    for (let i = 1; i <= need; i++) {
+      const res = await add(i);
+      expect(res.status, `nuova-${i}`).toBe(200);
+      if (staticActive.length + i === 216) expect(await sameAsApp()).toBe(216);
+    }
+    expect(await sameAsApp()).toBe(250);
+    const r = await rows();
+    expect(r.filter((x) => x.status === 'active')).toHaveLength(need);
+    expect(r.filter((x) => x.status !== 'active')).toHaveLength(0);
   });
 
-  it('a catalogo pieno: si salva archiviata, si modifica una attiva, ma non si riattiva', async () => {
-    await fill();
-    expect((await put(owner, 'nuova-999', { status: 'archived', origin: 'custom', data: custom(999) })).status).toBe(200);
+  it('nessuna risposta parla più di catalogo pieno', async () => {
+    for (let i = 1; i <= 216 - staticActive.length; i++) await add(i);
+    const res = await add(999);
+    expect(res.status).toBe(200);
+    expect(JSON.stringify(res.body)).not.toMatch(/pieno|quota|215/);
+  });
+
+  it('oltre le 215 si archivia, si riattiva, si modifica e si elimina liberamente', async () => {
+    for (let i = 1; i <= 220 - staticActive.length; i++) await add(i);
+    expect(await sameAsApp()).toBe(220);
+    expect((await put(owner, 'nuova-1', { status: 'archived', origin: 'custom', data: custom(1) })).status).toBe(200);
+    expect(await sameAsApp()).toBe(219);
     expect((await put(owner, 'nuova-1', { status: 'active', origin: 'custom', data: { ...custom(1), title: 'Titolo rivisto' } })).status).toBe(200);
-    expect((await put(owner, sample.id, { status: 'active', origin: 'catalog', data: { ...sample, title: 'Rivista' } })).status).toBe(200);
-    expect((await put(owner, 'nuova-999', { status: 'active', origin: 'custom', data: custom(999) })).status).toBe(413);
-    expect(await sameAsApp()).toBe(215);
+    expect((await put(owner, sample.id, { status: 'archived', origin: 'catalog', data: null })).status).toBe(200);
+    expect((await put(owner, sample.id, { status: 'active', origin: 'catalog', data: null })).status).toBe(200);
+    expect((await put(owner, 'nuova-2', { status: 'deleted', origin: 'custom', data: null })).status).toBe(200);
+    expect(await sameAsApp()).toBe(219);
+    const r = await rows();
+    expect((r.find((x) => x.id === 'nuova-1')!.data as { title: string }).title).toBe('Titolo rivisto');
   });
 
-  it('archiviare libera davvero un posto (statica o nuova), eliminare anche', async () => {
-    await fill();
-    await put(owner, 'nuova-1', { status: 'archived', origin: 'custom', data: custom(1) });
-    expect(await sameAsApp()).toBe(214);
-    expect((await put(owner, 'nuova-998', { status: 'active', origin: 'custom', data: custom(998) })).status).toBe(200);
-    expect((await put(owner, 'nuova-997', { status: 'active', origin: 'custom', data: custom(997) })).status).toBe(413);
-    await put(owner, sample.id, { status: 'deleted', origin: 'catalog', data: null });
-    expect((await put(owner, 'nuova-997', { status: 'active', origin: 'custom', data: custom(997) })).status).toBe(200);
-    expect(await sameAsApp()).toBe(215);
-    // ripristinare la statica a catalogo pieno: rifiutato
-    expect((await put(owner, sample.id, { status: 'active', origin: 'catalog', data: null })).status).toBe(413);
+  it('salvataggi simultanei oltre le 215: passano tutti, nessuno si perde e nessuno si duplica', async () => {
+    for (let i = 1; i <= 214 - staticActive.length; i++) await add(i);
+    const results = await Promise.all([801, 802, 803, 804, 805, 806].map((n) => add(n)));
+    expect(results.every((r) => r.status === 200)).toBe(true);
+    expect(await sameAsApp()).toBe(220);
+    const ids = (await rows()).map((x) => x.id);
+    expect(new Set(ids).size).toBe(ids.length);
   });
 
-  it('due salvataggi simultanei per l’ultimo posto: ne passa uno solo', async () => {
-    for (let i = 1; i < free; i++) await put(owner, `nuova-${i}`, { status: 'active', origin: 'custom', data: custom(i) });
-    expect((await status()).free).toBe(1);
-    const results = await Promise.all([801, 802, 803, 804].map((n) => put(owner, `nuova-${n}`, { status: 'active', origin: 'custom', data: custom(n) })));
-    expect(results.filter((r) => r.status === 200)).toHaveLength(1);
-    expect(results.filter((r) => r.status === 413)).toHaveLength(3);
-    expect(await sameAsApp()).toBe(215);
+  it('due salvataggi simultanei della stessa ricetta: una sola riga, vince l’ultimo, nessun doppione', async () => {
+    const res = await Promise.all([1, 2, 3].map((k) => put(owner, 'nuova-1', { status: 'active', origin: 'custom', data: { ...custom(1), title: `Versione ${k}` } })));
+    expect(res.every((r) => r.status === 200)).toBe(true);
+    const r = await rows();
+    expect(r).toHaveLength(1);
+    expect((r[0]!.data as { title: string }).title).toMatch(/^Versione [123]$/);
+    expect(await sameAsApp()).toBe(staticActive.length + 1);
   });
 
-  it('il conteggio non si fida del browser: scrivere direttamente nel database oltre il tetto non passa dalla funzione', async () => {
+  it('un aggiornamento non perde dati: la ricetta salvata torna identica', async () => {
+    await add(1);
+    const changed = { ...custom(1), title: 'Rivista', description: 'Una descrizione nuova, più lunga di prima.' };
+    expect((await put(owner, 'nuova-1', { status: 'active', origin: 'custom', data: changed })).status).toBe(200);
+    const saved = (await rows())[0]!.data as Record<string, unknown>;
+    expect(saved.title).toBe('Rivista');
+    expect(saved.description).toBe(changed.description);
+    expect(saved.ingredients).toEqual(sample.ingredients);
+    expect(saved.steps).toEqual(sample.steps);
+  });
+
+  it('la funzione di scrittura non ha più un tetto da ricevere', async () => {
     const uid = (await owner.json<{ user: { id: string } }>('/api/me')).body.user.id;
-    // tetto abbassato alla situazione attuale: nessun posto libero
-    const now = await countActive(h.env);
-    await expect(writeRecipe(h.env, { id: 'nuova-1', status: 'active', origin: 'custom', data: custom(1) }, uid, now)).rejects.toThrow(/pieno/);
-    await writeRecipe(h.env, { id: 'nuova-1', status: 'active', origin: 'custom', data: custom(1) }, uid, now + 1);
-    expect(await countActive(h.env)).toBe(now + 1);
-  });
-
-  it('catalogo statico aggiornato con ricette nuove già presenti: il conteggio resta coerente', async () => {
-    // Una ricetta "custom" il cui id entra poi nel catalogo statico non viene contata due volte.
-    await h.env.DB.prepare(`INSERT INTO recipes (id, status, origin, data, updated_at) VALUES (?1, 'active', 'custom', NULL, ?2)`).bind(sample.id, new Date().toISOString()).run();
-    expect(await sameAsApp()).toBe(staticActive.length);
-  });
-
-  it('una riga "custom" archiviata con l’id di una statica non la spegne: il sito la ignora e la statica conta', async () => {
-    await h.env.DB.prepare(`INSERT INTO recipes (id, status, origin, data, updated_at) VALUES (?1, 'archived', 'custom', NULL, ?2)`).bind(sample.id, new Date().toISOString()).run();
-    expect(await sameAsApp()).toBe(staticActive.length);
+    expect(writeRecipe.length).toBe(3);
+    const before = await countActive(h.env);
+    await writeRecipe(h.env, { id: 'nuova-1', status: 'active', origin: 'custom', data: custom(1) }, uid);
+    expect(await countActive(h.env)).toBe(before + 1);
   });
 });
 
-/**
- * M09.1 — Il tetto durante una pubblicazione. Il Worker di questi test ha il proprio elenco (213 statiche attive);
- * la «versione nuova» è un elenco diverso prenotato nel database, come fa scripts/ops/deploy-flow.ts prima di pubblicare.
- */
-describe('tetto di 215 mentre si pubblica un catalogo nuovo', () => {
-  const free = MAX_ACTIVE_RECIPES - staticActive.length;
-  const grown = (extra: number, version = 'nuovo-catalogo'): StaticList => ({
-    version,
-    activeIds: [...STATIC.activeIds, ...Array.from({ length: extra }, (_, i) => `statica-nuova-${i + 1}`)],
-    archivedIds: STATIC.archivedIds,
-  });
-  /** Come la pubblicazione: una sola istruzione, poi si rilegge se la prenotazione è in vigore. */
-  const reserve = async (list: StaticList, token = `t-${Math.random()}`) => {
-    await h.env.DB.prepare(reserveSql(list, token)).run();
-    return (await h.env.DB.prepare(reservedSql(list.version, token)).all()).results.length === 1;
+describe('identificativi: restano protetti anche senza tetto', () => {
+  const clashes = async (list: StaticList) => {
+    const sql = "SELECT id, json_extract(data, '$.title') AS title FROM recipes WHERE origin = 'custom' AND status <> 'deleted'";
+    const found = (await h.env.DB.prepare(sql).all<Row>()).results;
+    // la stessa interrogazione che fa la pubblicazione (scripts/ops/deploy-flow.ts), sul database vero di prova
+    return idClashes({ query: (q) => (q === sql ? found : (() => { throw new Error(`interrogazione diversa: ${q}`); })()) }, list);
   };
-  const under = async (list: StaticList) => countActiveApp(list.activeIds, await rows());
-  const fillCustom = async () => {
-    for (let i = 1; i <= free; i++) expect((await put(owner, `nuova-${i}`, { status: 'active', origin: 'custom', data: custom(i) })).status).toBe(200);
-  };
+  const base: StaticList = { version: STATIC.version, activeIds: STATIC.activeIds, archivedIds: STATIC.archivedIds };
 
-  it('213 statiche + 2 nuove attive = 215: una versione con 215 statiche NON si può prenotare; nulla viene archiviato da solo', async () => {
-    expect(free).toBeGreaterThan(0);
-    await fillCustom();
-    expect(await sameAsApp()).toBe(215);
-    const next = grown(free);
-    expect(next.activeIds).toHaveLength(215);
-    expect(await under(next)).toBe(215 + free); // senza protezione il sito ne avrebbe 217
-    expect(await reserve(next)).toBe(false);
-    expect((await h.env.DB.prepare('SELECT count(*) AS n FROM catalog_lists').first<{ n: number }>())!.n).toBe(0);
-    // le ricette del pannello sono rimaste com'erano
-    expect((await rows()).filter((r) => r.origin === 'custom' && r.status === 'active')).toHaveLength(free);
-    // decisione esplicita del proprietario: ne archivia quante servono, e allora la pubblicazione passa
-    for (let i = 1; i < free; i++) await put(owner, `nuova-${i}`, { status: 'archived', origin: 'custom', data: custom(i) });
-    expect(await reserve(next)).toBe(false); // ne manca ancora una
-    await put(owner, `nuova-${free}`, { status: 'archived', origin: 'custom', data: custom(free) });
-    expect(await reserve(next)).toBe(true);
-    expect(await under(next)).toBe(215);
+  it('una ricetta creata nell’app non può prendere l’identificativo di una ricetta di base, attiva o archiviata', async () => {
+    expect((await put(owner, sample.id, { status: 'active', origin: 'custom', data: sample })).status).toBe(400);
+    expect((await put(owner, staticArchived[0]!.id, { status: 'active', origin: 'custom', data: { ...sample, id: staticArchived[0]!.id } })).status).toBe(400);
+    expect(await rows()).toHaveLength(0);
   });
 
-  it('con una versione prenotata il pannello rispetta anche il suo elenco (intervallo fra controllo e pubblicazione)', async () => {
-    const next = grown(free);
-    expect(await reserve(next)).toBe(true);
-    // per questo Worker ci sarebbero posti liberi, per la versione in arrivo no
-    expect(await countOwnActive(h.env)).toBe(staticActive.length);
-    expect(await status()).toMatchObject({ active: 215, free: 0 });
-    const res = await put(owner, 'nuova-1', { status: 'active', origin: 'custom', data: custom(1) });
-    expect(res.status).toBe(413);
-    expect(res.body.error?.code).toBe('quota');
-    // archiviata si salva; riattivarla no; modificare una statica attiva sì
-    expect((await put(owner, 'nuova-1', { status: 'archived', origin: 'custom', data: custom(1) })).status).toBe(200);
-    expect((await put(owner, 'nuova-1', { status: 'active', origin: 'custom', data: custom(1) })).status).toBe(413);
-    expect((await put(owner, sample.id, { status: 'active', origin: 'catalog', data: { ...sample, title: 'Rivista' } })).status).toBe(200);
-    // archiviare una statica presente in entrambi gli elenchi libera un posto in entrambi
-    expect((await put(owner, sample.id, { status: 'archived', origin: 'catalog', data: null })).status).toBe(200);
-    expect((await put(owner, 'nuova-1', { status: 'active', origin: 'custom', data: custom(1) })).status).toBe(200);
-    expect(await under(next)).toBe(215);
-    expect((await put(owner, 'nuova-2', { status: 'active', origin: 'custom', data: custom(2) })).status).toBe(413);
+  it('un catalogo nuovo che riusa l’identificativo di una ricetta dell’app viene riconosciuto prima di pubblicare', async () => {
+    await put(owner, 'nuova-1', { status: 'active', origin: 'custom', data: custom(1) });
+    await put(owner, 'nuova-2', { status: 'archived', origin: 'custom', data: custom(2) });
+    await put(owner, 'nuova-3', { status: 'active', origin: 'custom', data: custom(3) });
+    await put(owner, 'nuova-3', { status: 'deleted', origin: 'custom', data: null });
+    expect(await clashes(base)).toEqual([]);
+    const next: StaticList = { version: 'prossimo', activeIds: [...STATIC.activeIds, 'nuova-1', 'nuova-3'], archivedIds: [...STATIC.archivedIds, 'nuova-2'] };
+    // attiva e archiviata sono un conflitto; quella eliminata non è più sul sito e non blocca
+    expect((await clashes(next)).map((c) => c.id).sort()).toEqual(['nuova-1', 'nuova-2']);
+    expect((await clashes(next)).find((c) => c.id === 'nuova-1')!.title).toBe('Ricetta nuova 1');
   });
 
-  it('prenotazione e salvataggi nello stesso istante: nessun ordine porta un elenco in vigore oltre 215', async () => {
-    for (let round = 0; round < 6; round++) {
-      h = await createHarness();
-      all.push(h);
-      owner = await bootstrapOwner(h);
-      // versione nuova con una statica in più: resta UN posto se la prenotazione passa
-      const next = grown(1, `gara-${round}`);
-      const writers = [1, 2, 3].map((n) => () => put(owner, `nuova-${n}`, { status: 'active', origin: 'custom', data: custom(n) }));
-      const jobs: Array<() => Promise<unknown>> = round % 2 ? [() => reserve(next, 'gara'), ...writers] : [...writers.slice(0, 2), () => reserve(next, 'gara'), writers[2]!];
-      await Promise.all(jobs.map((j) => j()));
-      const reserved = (await h.env.DB.prepare(reservedSql(next.version, 'gara')).all()).results.length === 1;
-      // lo stato pubblico riporta il conteggio che vincola: il più alto fra l'elenco di questo Worker e quelli in vigore
-      expect((await status()).active).toBe(Math.max(await under(grown(0)), reserved ? await under(next) : 0));
-      expect(await under(grown(0))).toBeLessThanOrEqual(215);
-      if (reserved) expect(await under(next)).toBeLessThanOrEqual(215);
-      // e in ogni caso: se la versione nuova non è prenotata, pubblicarla resta vietato finché non ci sta
-      else expect(await under(next)).toBeGreaterThan(215);
-    }
-  });
-
-  it('stesso id: una ricetta del pannello non viene nascosta da una statica in arrivo, e non può prenderne l’id', async () => {
-    expect((await put(owner, 'statica-nuova-1', { status: 'active', origin: 'custom', data: { ...custom(1), id: 'statica-nuova-1', slug: 'statica-nuova-1' } })).status).toBe(200);
-    const next = grown(1);
-    expect(await reserve(next)).toBe(false); // attiva: il sito mostrerebbe la statica al posto di quella del pannello
-    await put(owner, 'statica-nuova-1', { status: 'archived', origin: 'custom', data: { ...custom(1), id: 'statica-nuova-1', slug: 'statica-nuova-1' } });
-    expect(await reserve(next)).toBe(false); // archiviata: sparirebbe dal pannello
-    await put(owner, 'statica-nuova-1', { status: 'deleted', origin: 'custom', data: null });
-    expect(await reserve(next)).toBe(true); // eliminata per scelta del proprietario: via libera
-    expect(await under(next)).toBe(staticActive.length + 1); // l'id conta una volta sola
-    // a prenotazione fatta, il pannello non può creare una ricetta con un id del catalogo in arrivo
-    const res = await put(owner, 'statica-nuova-1', { status: 'active', origin: 'custom', data: { ...custom(1), id: 'statica-nuova-1', slug: 'statica-nuova-1' } });
-    expect(res.status).toBe(400);
-    expect(res.body.error?.message).toMatch(/catalogo in arrivo/);
-  });
-
-  it('statiche archiviate o eliminate dal pannello liberano posti anche per la versione nuova; quelle tolte dal catalogo non contano', async () => {
-    await fillCustom();
-    const next = grown(free);
-    expect(await reserve(next)).toBe(false);
-    // il proprietario archivia una statica ed elimina un'altra: due posti liberi anche nel catalogo nuovo (se free = 2)
-    const [s1, s2] = staticActive.slice(0, 2).map((r) => r.id);
-    await put(owner, s1!, { status: 'archived', origin: 'catalog', data: null });
-    await put(owner, s2!, { status: 'deleted', origin: 'catalog', data: null });
-    expect(await under(next)).toBe(215 + free - 2);
-    if (free <= 2) expect(await reserve(next)).toBe(true);
-    // una statica con modifiche dal pannello che il catalogo nuovo archivia: la riga resta, ma non conta più
-    const kept = staticActive[5]!.id;
-    await put(owner, kept, { status: 'active', origin: 'catalog', data: { ...staticActive[5]!, title: 'Modificata dal pannello' } });
-    const shrunk: StaticList = { version: 'ritiro', activeIds: STATIC.activeIds.filter((id) => id !== kept), archivedIds: [...STATIC.archivedIds, kept] };
-    expect(await under(shrunk)).toBe((await under({ ...shrunk, activeIds: STATIC.activeIds })) - 1);
-  });
-
-  it('pubblicazione riuscita, annullata, e ritorno a una versione precedente', async () => {
-    const now = new Date().toISOString();
-    const base: StaticList = { version: STATIC.version, activeIds: STATIC.activeIds, archivedIds: STATIC.archivedIds };
-    const run = async (sql: string | string[]) => {
-      for (const q of [sql].flat()) await h.env.DB.prepare(q).run();
-    };
-    const enforced = async () => (await h.env.DB.prepare('SELECT version FROM catalog_lists WHERE enforced = 1 ORDER BY version').all<{ version: string }>()).results.map((r) => r.version);
-    expect(await reserve(base)).toBe(true);
-    await run(confirmSql(base.version, now));
-    // pubblicazione annullata (deploy fallito o tornato indietro): l'elenco prenotato esce dal vincolo
-    const next = grown(free);
-    expect(await reserve(next)).toBe(true);
-    expect(await enforced()).toEqual([base.version, next.version].sort());
-    expect((await put(owner, 'nuova-1', { status: 'active', origin: 'custom', data: custom(1) })).status).toBe(413);
-    await run(releaseSql(next.version));
-    expect(await enforced()).toEqual([base.version]);
-    expect((await put(owner, 'nuova-1', { status: 'active', origin: 'custom', data: custom(1) })).status).toBe(200);
-    // ora la versione nuova non ci sta più: nemmeno riprendendola dall'archivio
-    await run(reserveStoredSql(next.version, 'ritorno'));
-    expect(await enforced()).toEqual([base.version]);
-    // il proprietario libera il posto: la prenotazione passa, la conferma lascia in vigore un solo elenco
-    await put(owner, 'nuova-1', { status: 'archived', origin: 'custom', data: custom(1) });
-    await run(reserveStoredSql(next.version, 'ritorno'));
-    expect(await enforced()).toEqual([base.version, next.version].sort());
-    await run(confirmSql(next.version, now));
-    expect(await enforced()).toEqual([next.version]);
-    // tornare alla versione precedente: è sempre possibile se le attive ci stanno (qui sì: ha meno statiche)
-    await run(reserveStoredSql(base.version, 'indietro'));
-    expect(await enforced()).toEqual([base.version, next.version].sort());
-    // la conferma di una versione non prenotata non spegne nulla
-    await run(confirmSql('mai-vista', now));
-    expect(await enforced()).toEqual([base.version, next.version].sort());
-  });
-
-  it('identificativi e versioni strani non entrano nell’istruzione', () => {
-    expect(() => reserveSql({ version: "x'; DROP TABLE recipes; --", activeIds: [], archivedIds: [] }, 't')).toThrow();
-    expect(() => reserveSql({ version: 'ok', activeIds: ["a'b"], archivedIds: [] }, 't')).toThrow();
+  it('se una riga dell’app finisce comunque con l’id di una ricetta di base, non conta due volte e non la spegne', async () => {
+    await h.env.DB.prepare(`INSERT INTO recipes (id, status, origin, data, updated_at) VALUES (?1, 'active', 'custom', NULL, ?2)`).bind(sample.id, new Date().toISOString()).run();
+    expect(await sameAsApp()).toBe(staticActive.length);
+    await h.env.DB.prepare(`UPDATE recipes SET status = 'archived' WHERE id = ?1`).bind(sample.id).run();
+    expect(await sameAsApp()).toBe(staticActive.length);
   });
 });
 

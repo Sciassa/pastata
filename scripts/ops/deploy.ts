@@ -1,9 +1,9 @@
 /**
  * `npm run deploy:preview` · `npm run deploy:production`   (il sito viene prima compilato da `npm run build`)
  *
- * In ordine (scripts/ops/deploy-flow.ts): annota la versione online, applica le migrazioni mancanti, PRENOTA il
- * catalogo nel database (tetto di 215 ricette attive: se non ci sta, si ferma senza pubblicare), pubblica il Worker
- * (sito + API), controlla dall'esterno. Se dopo la pubblicazione qualcosa che prima funzionava non funziona più,
+ * In ordine (scripts/ops/deploy-flow.ts): annota la versione online, applica le migrazioni mancanti, controlla che
+ * il catalogo nuovo non copra una ricetta creata nell'app (stesso identificativo: in quel caso si ferma senza
+ * pubblicare), pubblica il Worker (sito + API), controlla dall'esterno. Se dopo la pubblicazione qualcosa che prima funzionava non funziona più,
  * torna da solo alla versione precedente del Worker, quando è sicuro farlo. I dati non si toccano mai.
  * La produzione chiede una conferma scritta.
  *
@@ -17,7 +17,7 @@ import { join } from 'node:path';
 import { migrationCompat } from '../lib/migrations';
 import { runDeploy, type DeployIO } from './deploy-flow';
 import { healthCheck } from './health';
-import { Fail, REPO, confirm, d1, d1File, envConfig, main, parseArgs, requireConfigured, wrangler, wranglerError, type Target } from './lib';
+import { Fail, REPO, confirm, d1, envConfig, main, parseArgs, requireConfigured, wrangler, wranglerError, type Target } from './lib';
 
 const MIGRATIONS = join(REPO, 'worker', 'migrations');
 
@@ -52,7 +52,6 @@ function realIO(t: Target): DeployIO {
       if (r.status !== 0) throw new Error('leggi il messaggio qui sopra.');
     },
     query: (sql) => d1(t, sql),
-    exec: (sql) => d1File(t, [sql].flat().map((q) => (q.trimEnd().endsWith(';') ? q : `${q};`)).join('\n')),
     publish: (message) => {
       const dep = wrangler(['deploy', ...env, '--message', message]);
       const output = dep.stdout.toString('utf8');
@@ -126,7 +125,7 @@ main(async () => {
       );
       return;
     case 'refused':
-      throw new Fail(`NON ho pubblicato: il catalogo nuovo non rispetta il tetto delle ricette attive.\n  ${res.reason}\n  Online è rimasta la versione precedente.`);
+      throw new Fail(`NON ho pubblicato: il catalogo nuovo va in conflitto con ricette create nell’app.\n  ${res.reason}\n  Online è rimasta la versione precedente.`);
     case 'not_published':
       throw new Fail(`NON ho pubblicato. ${res.reason}`);
     case 'rolled_back': {

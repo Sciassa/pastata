@@ -8,9 +8,9 @@
 # - Usa due segreti del repository: CLOUDFLARE_API_TOKEN (token dedicato, permessi minimi, vedi
 #   docs/DEPLOYMENT_GUIDE.md) e CLOUDFLARE_ACCOUNT_ID. Non usa la Global API Key.
 # - Prima di pubblicare rifà tipi, test e build con i controlli di sicurezza. Poi `scripts/ops/deploy.ts`:
-#   applica le migrazioni mancanti (solo aggiunte), PRENOTA il catalogo nel database (se con il catalogo nuovo le
-#   ricette attive supererebbero 215 si ferma senza pubblicare e senza archiviare nulla), pubblica, e controlla
-#   dall'esterno che sito e API rispondano.
+#   applica le migrazioni mancanti (solo aggiunte), controlla che il catalogo nuovo non riusi l'identificativo di
+#   una ricetta creata nell'app (in quel caso si ferma senza pubblicare e senza toccarla), pubblica, e controlla
+#   dall'esterno che sito e API rispondano. Il catalogo non ha un numero massimo di ricette.
 # - Se un passo fallisce PRIMA della pubblicazione, online resta la versione precedente.
 #   Se falliscono i controlli DOPO la pubblicazione, lo script torna da solo alla versione precedente del Worker
 #   quando è sicuro farlo (docs/DISASTER_RECOVERY.md §3) e il workflow risulta comunque fallito. Il database non

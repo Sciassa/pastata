@@ -144,7 +144,6 @@ export function createApiBackend(): Backend {
     async upsertRecipe(row) {
       await request(`/api/catalog/recipes/${encodeURIComponent(row.id)}`, { method: 'PUT', json: { status: row.status, origin: row.origin, data: row.data ?? null } });
     },
-    catalogStatus: () => request('/api/catalog/status'),
 
     getSettings: () => request<Partial<Record<SettingKey, unknown>>>('/api/settings'),
     async setSetting(key, value) {

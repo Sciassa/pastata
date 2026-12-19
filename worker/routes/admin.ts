@@ -1,5 +1,5 @@
 import { requireMember, requireOwner } from '../lib/authz';
-import { MAX_ACTIVE_RECIPES, STATIC, countActive } from '../lib/catalog';
+import { STATIC, countActive } from '../lib/catalog';
 import { json } from '../lib/http';
 import { authConfigured } from '../lib/oidc';
 import { dropStalePending, purgeTombstones, storageStats } from '../lib/photos';
@@ -31,7 +31,7 @@ const health = async (c: Ctx) => {
       photos,
       login: authConfigured(c.env) ? 'configurato' : 'da configurare',
       gift: c.env.GIFT_PEPPER && c.env.GIFT_PEPPER.length >= 32 ? 'configurato' : 'da configurare',
-      catalog: { version: STATIC.version, staticActive: STATIC.activeIds.length, active, max: MAX_ACTIVE_RECIPES },
+      catalog: { version: STATIC.version, staticActive: STATIC.activeIds.length, active },
     },
     { status: ok ? 200 : 503 },
   );

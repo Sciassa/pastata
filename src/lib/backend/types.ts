@@ -144,8 +144,6 @@ export interface Backend {
   signOutEverywhere?(): Promise<void>;
   /** Cancella il proprio account (profilo, ruolo, sessioni, raccolte). */
   deleteAccount?(): Promise<void>;
-  /** Solo versione vera: conteggio delle ricette attive secondo il server. */
-  catalogStatus?(): Promise<{ max: number; active: number; free: number; staticVersion: string }>;
   storage?(): Promise<StorageInfo>;
   /** Ultimo livello di spazio noto (dopo un caricamento), senza chiamate. */
   storageLevelHint?(): StorageInfo['level'];

@@ -95,7 +95,8 @@ test('pannello: il collaboratore non modifica il catalogo, propone una ricetta',
 test('pannello: la proprietaria vede la coda delle candidate con le novità dai siti', async ({ page }) => {
   await fresh(page, '/admin?tab=coda');
   await loginAs(page, 'owner@example.com', 'owner', 'Owner');
-  await expect(page.getByText(/In catalogo \d+ ricette, massimo 215/)).toBeVisible();
+  await expect(page.getByText(/Le approvazioni entrano nel catalogo con la pubblicazione mensile/)).toBeVisible();
+  await expect(page.getByText(/massimo 215|c'è posto per/)).toHaveCount(0);
   await page.getByRole('radio', { name: 'Novità dai siti' }).click();
   await expect(page.getByRole('link', { name: 'Aggiungi a mano' }).first()).toBeVisible();
 });

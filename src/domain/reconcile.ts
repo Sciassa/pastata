@@ -17,13 +17,9 @@ export interface ReconcileResult {
   invalid: string[];
 }
 
-/** Tetto delle ricette attive (statiche + nuove dal pannello), lo stesso imposto dal database. */
-export const MAX_ACTIVE_RECIPES = 215;
-
 export interface ReconcileOptions {
   /** Id delle ricette statiche archiviate dalla pipeline (audit non superato): una riga del database non le riattiva. */
   staticArchivedIds?: ReadonlySet<string>;
-  max?: number;
 }
 
 /**
@@ -35,17 +31,15 @@ export interface ReconcileOptions {
  * Regole che una scrittura diretta nel database non può aggirare (M08):
  * - una riga `catalog` vale solo per una ricetta che esiste nel catalogo statico: non pubblica candidate della coda;
  * - una ricetta archiviata dalla pipeline resta archiviata (si può correggere, non riattivare senza nuovo audit);
- * - una riga `custom` non può prendere l'id di una ricetta statica;
- * - oltre il tetto di 215 attive le ricette nuove più recenti restano archiviate.
+ * - una riga `custom` non può prendere l'id di una ricetta statica.
+ * Non esiste un numero massimo di ricette attive (M10): il catalogo cresce quanto serve.
  */
 export function reconcile(staticRecipes: Recipe[], rows: RecipeRow[], opts: ReconcileOptions = {}): ReconcileResult {
   const staticIds = new Set(staticRecipes.map((r) => r.id));
   const archivedIds = opts.staticArchivedIds ?? new Set<string>();
-  const max = opts.max ?? MAX_ACTIVE_RECIPES;
   const byId = new Map(staticRecipes.map((r) => [r.id, r]));
   const archived: Recipe[] = [];
   const invalid: string[] = [];
-  const customActive: string[] = [];
   const ordered = [...rows].sort((x, y) => x.updated_at.localeCompare(y.updated_at));
   for (const row of ordered) {
     const known = staticIds.has(row.id) || archivedIds.has(row.id);
@@ -76,18 +70,8 @@ export function reconcile(staticRecipes: Recipe[], rows: RecipeRow[], opts: Reco
       archived.push({ ...rec, status: 'archived' });
     } else {
       byId.set(row.id, { ...rec, status: 'active' });
-      if (row.origin === 'custom') customActive.push(row.id);
     }
   }
-  // Tetto: le statiche attive hanno la precedenza; le nuove entrano in ordine di salvataggio.
-  const overflow = byId.size - max;
-  if (overflow > 0)
-    for (const id of customActive.slice(-overflow)) {
-      const rec = byId.get(id)!;
-      byId.delete(id);
-      archived.push({ ...rec, status: 'archived' });
-      invalid.push(id);
-    }
   const recipes = [...byId.values()].sort((a, b) => a.number - b.number);
   return { recipes, archived, invalid };
 }
@@ -95,7 +79,6 @@ export function reconcile(staticRecipes: Recipe[], rows: RecipeRow[], opts: Reco
 /**
  * Conteggio delle ricette attive, identico a quello del server (worker/lib/catalog.ts, verificato dai test):
  * statiche attive non archiviate né eliminate da una riga del database, più le nuove (`custom`) attive.
- * Archiviare o eliminare una ricetta, statica o nuova, libera un posto.
  */
 export function countActive(
   staticActiveIds: Iterable<string>,

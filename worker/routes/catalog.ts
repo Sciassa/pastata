@@ -1,6 +1,6 @@
 import { RecipeSchema } from '../../src/domain/schema';
 import { audit, isOwner, requireOwner } from '../lib/authz';
-import { MAX_ACTIVE_RECIPES, STATIC, countActive, writeRecipe } from '../lib/catalog';
+import { STATIC, countActive, writeRecipe } from '../lib/catalog';
 import { HttpError, RECIPE_ID_RE, json, nowIso, readJson } from '../lib/http';
 import type { Ctx, Route } from '../lib/router';
 import { currentUser } from '../lib/session';
@@ -13,11 +13,8 @@ const rows = async (c: Ctx) => {
   return json(res.results.map((r) => ({ ...r, data: r.data ? (JSON.parse(r.data) as unknown) : null })));
 };
 
-/** Pubblico: lo usano il pannello e la pubblicazione mensile per sapere quanti posti restano. */
-const status = async (c: Ctx) => {
-  const active = await countActive(c.env);
-  return json({ max: MAX_ACTIVE_RECIPES, active, free: Math.max(0, MAX_ACTIVE_RECIPES - active), staticVersion: STATIC.version, staticActive: STATIC.activeIds.length });
-};
+/** Pubblico: quante ricette sono attive e con quale versione del catalogo di base. Non esiste un numero massimo. */
+const status = async (c: Ctx) => json({ active: await countActive(c.env), staticVersion: STATIC.version, staticActive: STATIC.activeIds.length });
 
 const putRecipe = async (c: Ctx) => {
   const u = await requireOwner(c.env, c.req);

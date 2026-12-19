@@ -13,11 +13,9 @@
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { countActive, MAX_ACTIVE_RECIPES, type RecipeRow } from '../../src/domain/reconcile';
 import { selectApprovals, type Approval, type QueueCandidate, type RemoteDecision } from './lib';
 
 const ROOT = process.cwd();
-const MAX_ACTIVE = MAX_ACTIVE_RECIPES;
 const DATA = join(ROOT, 'data');
 const readJson = <T,>(p: string, f: T): T => (existsSync(p) ? (JSON.parse(readFileSync(p, 'utf8')) as T) : f);
 const out = (k: string, v: string) => process.env.GITHUB_OUTPUT && writeFileSync(process.env.GITHUB_OUTPUT, `${k}=${v}\n`, { flag: 'a' });
@@ -69,18 +67,7 @@ async function main() {
     (d): RemoteDecision => ({ candidate_id: d.candidateId, hash: d.hash, decision: d.decision, decided_at: d.decidedAt }),
   );
   const queue = readJson<{ items: QueueCandidate[] }>(join(DATA, 'queue', 'candidates.json'), { items: [] });
-  // Tetto di 215 attive, contato come l'app e il Worker (countActive): statiche attive non archiviate né eliminate
-  // dal pannello, più le ricette nuove attive. Si usa il catalogo statico del repository (quello che verrà
-  // pubblicato) insieme alle righe del pannello lette dall'API pubblica.
-  const staticIds = readJson<{ recipes: Array<{ id: string; status: string }> }>(join(DATA, 'recipes.json'), { recipes: [] })
-    .recipes.filter((r) => r.status === 'active')
-    .map((r) => r.id);
-  const rows = await api<RecipeRow[]>('/api/catalog/rows', 'ricette del pannello');
-  const active = countActive(staticIds, rows);
-  const freeSlots = Math.max(0, MAX_ACTIVE - active);
-  console.log(`posti liberi: ${freeSlots} (attive ${active}, tetto ${MAX_ACTIVE})`);
-  const { approvals: next, added, stale, skipped, waiting } = selectApprovals(decisions, queue.items, approvals, freeSlots);
-  for (const id of waiting) console.log(`${id}: approvata, ma il catalogo è pieno: entrerà quando si libera un posto`);
+  const { approvals: next, added, stale, skipped } = selectApprovals(decisions, queue.items, approvals);
   for (const id of stale) console.log(`approvazione scaduta per ${id}: i dati sono cambiati dopo l'approvazione, serve una nuova approvazione`);
   for (const id of skipped) console.log(`${id}: non approvabile (candidata assente o audit non verificato)`);
   if (!added.length) {

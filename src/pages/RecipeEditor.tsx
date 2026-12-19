@@ -24,7 +24,7 @@ import { ALLERGEN_LABEL, CUISINE_LABEL, PASTA_LABEL, TECHNIQUE_LABEL } from '@/d
 import { RATING_LABELS, speedFromMinutes } from '@/domain/ratings';
 import { classifyAvailability } from '@/domain/availability';
 import { dietFlags } from '@/domain/ingredients';
-import { MAX_ACTIVE_RECIPES, nextNumber } from '@/domain/reconcile';
+import { nextNumber } from '@/domain/reconcile';
 import { canonicalUrl, shortHash, slugify } from '@/domain/text';
 import { MembersOnly } from '@/components/Gate';
 import { ChipToggle } from '@/components/Filters';
@@ -148,9 +148,7 @@ function Wizard({ initial, isNew }: { initial: Recipe; isNew: boolean }) {
   const [spicy, setSpicy] = useState(initial.diets.includes('piccante'));
   const [saving, setSaving] = useState(false);
   const { backend } = useAuth();
-  const { reload, staticRecipes, recipes: activeRecipes } = useCatalog();
-  // M08: tetto di 215 attive (lo impone anche il database); una modifica a una ricetta esistente passa sempre.
-  const full = isNew && activeRecipes.length >= MAX_ACTIVE_RECIPES;
+  const { reload, staticRecipes } = useCatalog();
   const toast = useToast();
   const navigate = useNavigate();
   const set = (patch: Partial<Recipe>) => setR((x) => ({ ...x, ...patch }));
@@ -200,7 +198,7 @@ function Wizard({ initial, isNew }: { initial: Recipe; isNew: boolean }) {
   const issues = check.success ? [] : check.error.issues.map((i) => `${i.path.join(' › ')}: ${i.message}`);
 
   const save = async () => {
-    if (!check.success || !backend || full) return;
+    if (!check.success || !backend) return;
     setSaving(true);
     try {
       await backend.upsertRecipe({ id: final.id, status: 'active', origin: staticRecipes.some((x) => x.id === final.id) ? 'catalog' : 'custom', data: check.data });
@@ -494,11 +492,6 @@ function Wizard({ initial, isNew }: { initial: Recipe; isNew: boolean }) {
             <p className="t-small t-muted">
               N. {final.number} · {final.ingredients.length} ingredienti · {final.steps.length} passaggi · {final.times.total} min
             </p>
-            {full && (
-              <div className="callout callout--warn" role="alert">
-                <p>Il catalogo è pieno: {MAX_ACTIVE_RECIPES} ricette attive. Per aggiungerne una, archiviane prima un'altra dal pannello.</p>
-              </div>
-            )}
             {issues.length ? (
               <div className="callout callout--warn" role="alert">
                 <p>Prima di salvare manca qualcosa:</p>
@@ -524,7 +517,7 @@ function Wizard({ initial, isNew }: { initial: Recipe; isNew: boolean }) {
             Avanti <ArrowRight size={18} aria-hidden="true" />
           </button>
         ) : (
-          <button type="button" className="btn btn--primary" onClick={() => void save()} disabled={!check.success || saving || full}>
+          <button type="button" className="btn btn--primary" onClick={() => void save()} disabled={!check.success || saving}>
             {saving ? 'Salvo…' : 'Salva ricetta'}
           </button>
         )}
