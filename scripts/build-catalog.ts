@@ -6,12 +6,11 @@
  * `--check`: verifica soltanto che data/recipes.json rispetti lo schema e le regole (usato da `npm run build`).
  */
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
-import { activeRecipeProblem, candidateVersionHash, servingsEstimated, stagedOutcome, stepQuantities } from './catalog/lib';
+import { activeRecipeProblem, candidateVersionHash, servingsEstimated, stagedOutcome, staticCatalogFor, stepQuantities } from './catalog/lib';
 import { join } from 'node:path';
 import { z } from 'zod';
 import {
   CatalogSchema,
-  RecipeSchema,
   UNITS,
   CATEGORIES,
   TECHNIQUES,
@@ -20,20 +19,21 @@ import {
   PASTA_SHAPES,
   ALLERGENS,
   CUISINES,
-  type Recipe,
+  parseEditorial,
+  type EditorialRecipe as Recipe,
   type Diet,
 } from '../src/domain/schema';
 import { speedFromMinutes } from '../src/domain/ratings';
 import { classifyAvailability } from '../src/domain/availability';
-import { MAX_ACTIVE_RECIPES } from '../src/domain/reconcile';
 import { costStars, firstShoppingCost, ingredientCost } from './lib/prices';
-import { dietFlags, normalizeIngredient } from '../src/domain/ingredients';
+import { detectAllergens, dietFlags, normalizeIngredient } from '../src/domain/ingredients';
 import { findDuplicates, type DedupFinding } from '../src/domain/dedup';
 import { canonicalUrl, shortHash, slugify, fold } from '../src/domain/text';
 
 const ROOT = join(import.meta.dirname, '..');
 const DRY = process.argv.includes('--dry');
 const DATA = join(ROOT, 'data');
+const WORKER_STATIC = join(ROOT, 'worker', 'static-catalog.json');
 
 // ---------- schema dei record grezzi (tollerante, poi normalizzato) ----------
 const RawIngredient = z.object({
@@ -118,27 +118,6 @@ interface Issue {
   level: 'error' | 'fixed' | 'warning';
   message: string;
 }
-
-const ALLERGEN_RULES: Array<[RegExp, (typeof ALLERGENS)[number]]> = [
-  [
-    /\b(?:parmigiano|pecorino|grana|mozzarella|burrata|ricotta|stracciatella|provola|scamorza|fontina|gorgonzola|taleggio|feta|mascarpone|formaggio(?! (?:vegetale|vegano|di anacardi))|cheddar|burro(?! (?:di arachidi|di cacao|vegetale|di anacardi|di mandorle))|panna(?! (?:vegetale|di soia|di avena|di cocco))|latte(?! (?:di cocco|di soia|di avena|di mandorl|di riso|vegetale))|yogurt(?! (?:di soia|vegetale|di cocco))|stracchino|caciocavallo|halloumi|robiola|ghee)/,
-    'latte',
-  ],
-  [/\b(?:uov|tuorl|(?:tagliatelle|pappardelle|fettuccine)(?! di semola)|maionese)/, 'uova'],
-  [
-    /\b(?:acciug|tonno|salmone|sgombro|sarde|bottarga|baccala|pesce|colatura|fish sauce|salsa di pesce|katsuobushi|dashi)/,
-    'pesce',
-  ],
-  [/\b(?:gamber|scampi|mazzancolle|granchio|astice|aragosta)/, 'crostacei'],
-  [/\b(?:cozze|vongole|calamar|seppi|polpo|totani|ricci di mare|ostric)/, 'molluschi'],
-  [/\b(?:noci\b|mandorl|nocciol|pistacch|anacard|pinoli|noci pecan|macadamia)/, 'frutta-a-guscio'],
-  [/arachid/, 'arachidi'],
-  [/soia|miso|tofu|edamame|tempeh/, 'soia'],
-  [/sesamo|tahina|tahini/, 'sesamo'],
-  [/\bsedano/, 'sedano'],
-  [/senape/, 'senape'],
-  [/\b(?:vino|aceto|mirin|sake)\b/, 'solfiti'],
-];
 
 // ---------- revisione M04: patch per ricetta applicate ai record grezzi (tracciabili, riproducibili) ----------
 interface ReviewPatch {
@@ -269,20 +248,12 @@ function mapRaw(r: Raw, issues: Issue[], titleOnly: boolean): Omit<Recipe, 'id' 
   const names = r.ingredients.map((i) => i.name);
   const folded = names.map(fold);
 
-  // Allergeni: completati da regole quando mancano (dichiarato nel log).
+  // Allergeni: completati da regole quando mancano (dichiarato nel log). Regole in src/domain/ingredients.ts.
   const allergens = new Set(r.allergens);
-  const wheat =
-    !['noodles', 'ramen', 'udon'].includes(r.pasta_shape) ||
-    folded.some((n) => /grano|frumento|udon|ramen/.test(n));
-  if (wheat && !allergens.has('glutine') && !folded.some((n) => /senza glutine|di riso|di mais/.test(n))) {
-    allergens.add('glutine');
-    fix('allergene "glutine" aggiunto (pasta di grano)');
-  }
-  for (const [re, a] of ALLERGEN_RULES) {
-    if (!allergens.has(a) && folded.some((n) => re.test(n))) {
-      allergens.add(a);
-      fix(`allergene "${a}" aggiunto da ingrediente`);
-    }
+  for (const a of detectAllergens(names, r.pasta_shape)) {
+    if (allergens.has(a)) continue;
+    allergens.add(a);
+    fix(a === 'glutine' ? 'allergene "glutine" aggiunto (pasta di grano)' : `allergene "${a}" aggiunto da ingrediente`);
   }
 
   // Preferenze alimentari derivate dagli ingredienti, controllate contro i tag dichiarati.
@@ -436,7 +407,10 @@ function check(): void {
     if (problem) throw new Error(problem);
   }
   const active = catalog.recipes.filter((r) => r.status === 'active').length;
-  if (active > MAX_ACTIVE_RECIPES) throw new Error(`troppe ricette attive: ${active} (massimo ${MAX_ACTIVE_RECIPES})`);
+  // M09: l'elenco delle ricette di base dentro il Worker deve corrispondere a questo catalogo, altrimenti il deploy si ferma.
+  const expected = JSON.stringify(staticCatalogFor(catalog.recipes), null, 1) + '\n';
+  if (!existsSync(WORKER_STATIC) || readFileSync(WORKER_STATIC, 'utf8') !== expected)
+    throw new Error('worker/static-catalog.json non corrisponde a data/recipes.json: rigenera con npm run catalog:build');
   console.log(`catalogo valido: ${catalog.recipes.length} ricette (${active} attive)`);
 }
 
@@ -519,10 +493,7 @@ function build(): void {
   const audits = loadAudits();
   // Pacchetto M06 (data/staging): import idempotente per candidate_id, mai pubblicato senza audit superato.
   const STAGED = join(DATA, 'staging', 'm06', 'candidati-141.json');
-  const plan = readJson<{ initial_candidates: string[]; max_active_count: number }>(
-    join(DATA, 'staging', 'm06', 'piano-catalogo.json'),
-    { initial_candidates: [], max_active_count: 215 },
-  );
+  const plan = readJson<{ initial_candidates: string[] }>(join(DATA, 'staging', 'm06', 'piano-catalogo.json'), { initial_candidates: [] });
   const initial = new Set(plan.initial_candidates);
   const archivedOut: Array<{ raw: Raw; rec: Omit<Recipe, 'id' | 'slug' | 'number'>; id: string }> = [];
   const auditLog: Record<string, { status: string; decision: string; hash: string; outcome: string }> = {};
@@ -690,14 +661,13 @@ function build(): void {
   for (const a of accepted) {
     if (drop.has(a.id)) continue;
     if (!numbering[a.id]) numbering[a.id] = next++;
-    const recipe = RecipeSchema.parse({ ...a.rec, id: a.id, slug: a.id, number: numbering[a.id] });
+    const recipe = parseEditorial({ ...a.rec, id: a.id, slug: a.id, number: numbering[a.id] });
     recipes.push(recipe);
   }
   const active = recipes.length;
-  if (active > plan.max_active_count) throw new Error(`catalogo attivo ${active} oltre il massimo ${plan.max_active_count}`);
   for (const a of archivedOut) {
     if (!numbering[a.id]) numbering[a.id] = next++;
-    recipes.push(RecipeSchema.parse({ ...a.rec, id: a.id, slug: a.id, number: numbering[a.id] }));
+    recipes.push(parseEditorial({ ...a.rec, id: a.id, slug: a.id, number: numbering[a.id] }));
   }
   recipes.sort((x, y) => x.number - y.number);
 
@@ -725,6 +695,7 @@ function build(): void {
     return;
   }
   writeFileSync(join(DATA, 'recipes.json'), JSON.stringify(catalog, null, 1) + '\n');
+  writeFileSync(WORKER_STATIC, JSON.stringify(staticCatalogFor(catalog.recipes), null, 1) + '\n');
   writeFileSync(join(DATA, 'numbering.json'), JSON.stringify(numbering, null, 1) + '\n');
   writeFileSync(join(DATA, 'ids.json'), JSON.stringify(ids, null, 1) + '\n');
   // Ricette accorpate o archiviate: il vecchio id/slug resta valido e porta alla ricetta che la sostituisce.
@@ -738,7 +709,7 @@ function build(): void {
   // Coda dell'owner: candidate non attive con esito dell'audit e impronta da approvare (nessun testo integrale).
   writeFileSync(
     join(DATA, 'queue', 'candidates.json'),
-    JSON.stringify({ note: 'Candidate non pubblicate. Approvabili solo se verificate; l\'approvazione vale per l\'impronta indicata.', maxActive: plan.max_active_count, active, items: queueOut }, null, 1) + '\n',
+    JSON.stringify({ note: 'Candidate non pubblicate. Approvabili solo se verificate; l\'approvazione vale per l\'impronta indicata.', active, items: queueOut }, null, 1) + '\n',
   );
   // Costi in euro: solo per la redazione, mai importati dall'app.
   writeFileSync(

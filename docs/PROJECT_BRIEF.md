@@ -11,13 +11,13 @@ Sintesi operativa del Master Development Prompt (Founding Edition) ricevuto il 1
 
 ## Vincoli
 - Pronto per revisione entro il 17.12.2026; consegna 22.12.2026. Pietro è all'estero dal 18 al 21.
-- Budget totale ≤ 25 € (dominio escluso dal lavoro qui, lo compra Pietro). Infrastruttura gratuita: Cloudflare Pages Free + Supabase Free.
+- Budget totale ≤ 20 € (dominio e materiale fisico compresi; il dominio lo compra Pietro). Infrastruttura gratuita: da M09 Cloudflare Workers, D1 e KV nei piani Free (prima era previsto Supabase Free, sostituito perché mette in pausa i progetti inattivi).
 - Nessuna pubblicazione definitiva senza approvazione. Nessun dominio hardcodato.
 - Repository GitHub **pubblico** → foto e dati personali mai nel repo.
 
 ## Prodotto (P0)
 Brand originale (wordmark, mascotte seppia dot-matrix), home editoriale, ≥100 ricette da ≥100 fonti indipendenti verificate,
-visual per ogni ricetta, rating, abbinamenti, catalogo con ricerca e filtri, estrazione casuale, login Google reale (Supabase),
+visual per ogni ricetta, rating, abbinamenti, catalogo con ricerca e filtri, estrazione casuale, login Google reale (da M09 gestito dal Worker),
 diario privato con foto, preferiti, pannello proprietario con ruoli lato database, responsive, PWA, sicurezza (RLS), export,
 pagina regalo, build, documentazione di deploy e handover.
 

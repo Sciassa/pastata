@@ -3,7 +3,7 @@ import { Link, useSearchParams } from 'react-router';
 import { useCatalog } from '@/state/catalog';
 import { matchPantry, ingredientVocabulary, BASE_PANTRY } from '@/domain/pantry';
 import { RecipeVisual } from '@/components/RecipeVisual';
-import { RecipeNumber } from '@/components/Brand';
+import { RecipeMark } from '@/components/Brand';
 import { Minutes } from '@/components/RecipeCard';
 import { TagInput } from '@/components/Filters';
 import { EmptyState, SkeletonCards } from '@/components/States';
@@ -112,7 +112,7 @@ function MatchRow({ m }: { m: ReturnType<typeof matchPantry>[number] }) {
         </span>
         <span className="match__body">
           <span className="match__meta">
-            <RecipeNumber n={m.recipe.number} height={10} />
+            <RecipeMark recipe={m.recipe} compact />
             <Minutes m={m.recipe.times.total} />
           </span>
           <span className="match__title">{m.recipe.title}</span>

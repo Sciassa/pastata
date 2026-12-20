@@ -76,18 +76,16 @@ describe('catalogo vivo: pubblicazione delle sole approvazioni valide', () => {
   });
 });
 
-describe('catalogo vivo: tetto, impronta completa, rollback (M08)', () => {
+describe('catalogo vivo: impronta completa, rollback (M08)', () => {
   const cand = [
     { id: 'A', audit: { status: 'verified', hash: 'aaaa1111' } },
     { id: 'B', audit: { status: 'verified', hash: 'bbbb2222' } },
   ];
   const d = (candidate_id: string, hash: string): RemoteDecision => ({ candidate_id, hash, decision: 'approve', decided_at: '2026-12-10T10:00:00Z' });
-  it('con un solo posto libero ne entra una, l\'altra aspetta (approvazione conservata nel database)', () => {
-    const r = selectApprovals([d('A', 'aaaa1111'), d('B', 'bbbb2222')], cand, {}, 1);
-    expect(r.added).toEqual(['A']);
-    expect(r.waiting).toEqual(['B']);
-    expect(r.approvals.B).toBeUndefined();
-    expect(selectApprovals([d('A', 'aaaa1111')], cand, {}, 0).added).toEqual([]);
+  it('nessun numero massimo: tutte le approvazioni valide entrano insieme', () => {
+    const r = selectApprovals([d('A', 'aaaa1111'), d('B', 'bbbb2222')], cand, {});
+    expect(r.added).toEqual(['A', 'B']);
+    expect(Object.keys(r.approvals)).toEqual(['A', 'B']);
   });
   const audit = { status: 'verified', decision: 'reserve', source_url: 'https://x.it/r', source_servings: 4, patch: { total_min: 25 }, findings: ['ok'] };
   const raw = { candidate_id: 'M9', title_it: 'Pasta', ingredients: [{ name: 'pasta', qty: 320 }] };

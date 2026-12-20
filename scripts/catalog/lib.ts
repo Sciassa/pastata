@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 /**
  * Catalogo vivo (M07): funzioni pure condivise da scoperta settimanale, pubblicazione mensile e test.
  * Nessuna rete qui: solo parsing, deduplica e regole di pubblicazione.
@@ -106,9 +107,7 @@ export function selectApprovals(
   decisions: RemoteDecision[],
   candidates: QueueCandidate[],
   current: Record<string, Approval>,
-  /** Posti liberi sotto il tetto di 215 (statiche + nuove dal pannello): le approvazioni in più aspettano il mese dopo. */
-  freeSlots = Infinity,
-): { approvals: Record<string, Approval>; added: string[]; stale: string[]; skipped: string[]; waiting: string[] } {
+): { approvals: Record<string, Approval>; added: string[]; stale: string[]; skipped: string[] } {
   const byId = new Map(candidates.map((c) => [c.id, c]));
   const latest = new Map<string, RemoteDecision>();
   for (const d of [...decisions].sort((a, b) => a.decided_at.localeCompare(b.decided_at))) latest.set(d.candidate_id, d);
@@ -116,7 +115,6 @@ export function selectApprovals(
   const added: string[] = [];
   const stale: string[] = [];
   const skipped: string[] = [];
-  const waiting: string[] = [];
   for (const [id, d] of latest) {
     if (d.decision !== 'approve') continue;
     const c = byId.get(id);
@@ -134,14 +132,10 @@ export function selectApprovals(
     }
     const prev = approvals[id];
     if (prev && prev.hash === d.hash) continue; // già pubblicata, oppure ritirata: non si ripubblica
-    if (added.length >= freeSlots) {
-      waiting.push(id); // catalogo pieno: resta approvata nel database, entra quando si libera un posto
-      continue;
-    }
     approvals[id] = { hash: d.hash, approvedAt: d.decided_at.slice(0, 10) };
     added.push(id);
   }
-  return { approvals, added, stale, skipped, waiting };
+  return { approvals, added, stale, skipped };
 }
 
 /** Audit come lo legge la pipeline (sottoinsieme usato per impronta ed esito). */
@@ -211,3 +205,15 @@ export function servingsEstimated(a: { findings: readonly string[] }): boolean {
   return a.findings.some((f) => /\bC2\b/.test(f) && /non dichiara le porzioni/i.test(f));
 }
 
+
+/**
+ * Elenco delle ricette statiche attive e archiviate di questa versione del catalogo, scritto in
+ * worker/static-catalog.json e incluso nel Worker: sito e server partono dallo stesso deploy con lo stesso elenco
+ * (il server lo usa per distinguere le ricette di base da quelle create nell'app). `version` è l'impronta dei due elenchi.
+ */
+export function staticCatalogFor(recipes: ReadonlyArray<{ id: string; status: string }>): { version: string; activeIds: string[]; archivedIds: string[] } {
+  const activeIds = recipes.filter((r) => r.status === 'active').map((r) => r.id).sort();
+  const archivedIds = recipes.filter((r) => r.status !== 'active').map((r) => r.id).sort();
+  const version = createHash('sha256').update(JSON.stringify([activeIds, archivedIds])).digest('hex').slice(0, 16);
+  return { version, activeIds, archivedIds };
+}

@@ -6,8 +6,9 @@ import { ErrorState, Loading } from '@/components/States';
 import { usePageTitle } from '@/lib/usePageTitle';
 
 /**
- * Ritorno da Google (flusso PKCE di Supabase): supabase-js scambia il codice all'avvio del client.
- * Qui si attende la sessione e si torna solo a un percorso interno (niente open redirect).
+ * Pagina di servizio dell'accesso. Il ritorno da Google lo gestisce il server (/api/auth/callback), che poi porta
+ * direttamente alla pagina richiesta; qui si arriva quando qualcosa non è andato (accesso annullato, richiesta scaduta)
+ * e, nei test, dopo l'accesso simulato. Si torna solo a un percorso interno (niente open redirect).
  */
 export default function AuthCallback() {
   usePageTitle('Accesso', { noindex: true });

@@ -1,55 +1,87 @@
-# Checklist prima della versione vera (live)
+# Checklist prima della versione vera
 
-Stato al 16.12.2026. La **demo** può andare online subito (vedi `DEMO_GUIDE.md`). La **versione vera** (Supabase + Google)
-richiede i passaggi qui sotto. Ogni voce dice se è **chiusa** (con la prova), **aperta**, o **da fare da Pietro**.
+Stato al 19.12.2026, dopo M10 (Cloudflare + Google; Le ricette di Seppia; nessun numero massimo di ricette).
+Ogni voce dice se è **chiusa** (con la prova) oppure **da fare da Pietro** su servizi veri.
+I passi operativi sono in `OPERAZIONI_PIETRO.md`; qui c'è solo cosa deve risultare vero prima di consegnare.
 
-## A. Problemi di sicurezza trovati nell'audit della milestone 02
+## A. Chiuso nel codice (provato in locale)
 
-| # | Problema | Stato | Prova |
-|---|---|---|---|
-| A1 | `claim_invite()` accettava `user_metadata.email_verified`, che l'utente può scrivere da solo: con la registrazione via email attiva, un impostore poteva accettare un invito altrui, anche da owner | **chiuso** — migrazione `20261216000002`: email e conferma lette da `auth.users` | `npm run test:db`, test "impostore": fallisce senza la migrazione, passa con |
-| A2 | Le policy di update del diario non bloccavano il cambio di `created_by`: chi poteva modificare una voce poteva intestarla a un altro | **chiuso** — trigger `keep_created_by` (migrazione `20261216000001`) | `npm run test:db`, 3 casi (membro, collaboratore, voti) |
-| A3 | `created_by NOT NULL` con `on delete set null`: cancellare un account che aveva scritto nel diario falliva | **chiuso** — colonna nullable, stessa migrazione | `npm run test:db`, "account cancellato" |
-| A4 | Le ricette archiviate o eliminate riapparivano se il server non rispondeva (offline o progetto in pausa) | **chiuso** — ultime righe note salvate in locale e riconciliate anche offline | revisione del codice (`src/state/catalog.tsx`); scenario non coperto da E2E perché serve un backend che cada a metà |
-| A5 | Un backup del pannello fatto nella demo si poteva ripristinare nella versione vera | **chiuso** — i backup portano `origin`; la versione vera rifiuta `demo` | E2E `pannello: un backup della demo non si importa` |
-| A6 | Inviti: l'email dell'invito è normalizzata in minuscolo e accettata una sola volta | verificato | test RLS esistenti (§2, §7) |
-| A7 | Il ripristino da backup non reimporta il diario (solo ricette e impostazioni) | **aperto, voluto** — il diario contiene dati personali e foto: si ripristina dal backup di Supabase o a mano, non con un file caricato dal browser | `DEPLOYMENT_GUIDE.md` §7 |
-| A8 | Nessuna pipeline di controllo automatica | **chiuso** — `.github/workflows/ci.yml` (lint, unit, build live e demo con `check-build`) | file nel repository |
+| # | Requisito | Prova |
+|---|---|---|
+| A1 | Nessuno diventa proprietario facendo solo l'accesso; il primo proprietario nasce solo da `owner:bootstrap` | `auth.test.ts`; E2E stack |
+| A2 | Accesso Google lato server (PKCE, `state`, `nonce`); nessun token in `localStorage`; *client secret* solo nel Worker | `auth.test.ts`; `check-build` |
+| A3 | Ruoli controllati dal server a ogni richiesta; ogni rotta provata con ogni ruolo | `npm run test:worker` (192 test) |
+| A4 | Codice regalo monouso, atomico, non recuperabile dal database, non riscattabile da chi lo crea | `gift.test.ts`; E2E stack |
+| A5 | Foto private: servite solo a chi ha il permesso, compresse, senza metadati, con soglie di spazio | `photos.test.ts` |
+| A6 | Nessun numero massimo di ricette; identificativi unici anche con salvataggi contemporanei; la pubblicazione si ferma se un identificativo è riusato | `catalog.test.ts`, `deploy-flow.test.ts`, `scale.test.ts` |
+| A7 | Backup completo (dati + foto) verificabile e ripristinabile; il ripristino non sovrascrive | prove locali di andata e ritorno, `backup.test.ts` |
+| A8 | Nessun segreto, nessuna foto, nessuna traccia di Supabase o di codice demo nella build vera | `npm run build` (`check-build`) |
+| A9 | La demo non contiene codice dell'API né dati veri | `npm run build:demo` (`check-build`) |
+| A10 | Correzioni della revisione di sicurezza indipendente | `M09_SECURITY_AUDIT.md` §2 |
+| A11 | Controlli automatici a ogni modifica (tipi, stile, test, build, prova di deploy, E2E stack) | `.github/workflows/ci.yml` |
+| A12 | Le ricette di Seppia le scrive solo chi ha riscattato il regalo: non Pietro, non altri proprietari, nessuno prima del riscatto | `seppia.test.ts`; E2E stack |
+| A13 | Bozze, racconti originali e proposte dell'AI non escono da nessuna rotta pubblica | `seppia.test.ts`, `rewrite.test.ts` |
+| A14 | La riscrittura non applica nulla da sola; ciò che non torna con il racconto viene bloccato; senza AI il sito funziona | `src/domain/rewrite/rewrite.test.ts`, `rewrite.test.ts` (modello **simulato**) |
+| A15 | La ricetta di esempio c'è una volta sola e, eliminata, non torna (nemmeno dopo un ripristino) | `seppia.test.ts`, `backup.test.ts` |
+| A16 | Il backup comprende il quaderno di Seppia e si ripristina senza doppioni | `backup.test.ts`; prova locale di andata e ritorno |
 
-## B. Mai verificato su servizi reali (serve un account)
+## B. Da verificare su servizi veri — *Pietro, nella prova generale (A8 della guida)*
 
-- [ ] **Login Google vero**, con due account reali (uno invitato, uno no). I test usano un backend in memoria. — *Pietro*
-- [ ] **Policy RLS su Supabase vero**: ripetere a mano le verifiche di `DEPLOYMENT_GUIDE.md` §5. I test girano su
-      Postgres locale con uno shim di `auth` e `storage`, non sul server Supabase. — *Pietro*
-- [ ] **Storage**: caricare una foto, aprirla con URL firmato, verificare che l'URL scada e che un account non invitato
-      non la apra. — *Pietro*
-- [ ] **Callback OAuth** sull'indirizzo `pages.dev` e poi sul dominio definitivo. — *Pietro*
+- [ ] **Accesso con Google vero** con due account: uno invitato, uno no. Il non invitato vede «non sei invitato».
+- [ ] **Diario**: creare una pastata, caricare una foto dal telefono, vederla dall'altro account dopo un minuto.
+- [ ] **Foto privata**: copiare l'indirizzo di una foto e aprirlo in una finestra anonima → non si deve vedere.
+- [ ] **Regalo di prova**: creare un codice `TEST-…`, riscattarlo con il secondo account, controllare che i ruoli
+      si scambino e che il codice non valga una seconda volta.
+- [ ] **Uscita**: «Esci» e «Esci da tutti i dispositivi» fanno davvero uscire.
+- [ ] **Le ricette di Seppia, prima del regalo di prova**: con l'account di Pietro (proprietario) la pagina mostra
+      solo la ricetta di esempio e **non** c'è «Scrivi una ricetta».
+- [ ] **Dopo il regalo di prova**, con il secondo account: «Scrivi una ricetta» c'è; si crea una ricetta, si
+      pubblica, si vede da una finestra anonima con il badge; con l'account di Pietro non si può modificare.
+- [ ] **Riscrittura vera**: i sei racconti di prova di `M10_AI_REWRITE.md` §9. È l'unico modo per sapere se
+      l'italiano del modello va bene. Se non va o non parte: `AI_REWRITE = "off"` e si scrive a mano.
+- [ ] **Consumo AI**: dopo le prove, *Cloudflare → AI → Workers AI* mostra un consumo di poche centinaia di Neurons.
+- [ ] **Telefono Android**: installazione sulla schermata Home; il catalogo si apre in modalità aereo.
+- [ ] `npm run health:check` sull'indirizzo di prova e poi su quello vero → «Tutto a posto.»
 
-## C. Configurazione (DEPLOYMENT_GUIDE.md)
+## C. Configurazione dell'ambiente vero
 
-- [ ] Eseguire **tutte e sette** le migrazioni, nell'ordine (§1).
-- [ ] Supabase Auth: **provider Email disattivato** (solo Google), o almeno "Confirm email" acceso (§2).
-- [ ] Redirect URL solo verso gli indirizzi veri, niente `*` sul dominio.
-- [ ] Bucket `diary-photos` **Private**.
-- [ ] Nessuna variabile oltre a `VITE_SUPABASE_URL` e `VITE_SUPABASE_PUBLISHABLE_KEY` su Cloudflare; **mai** `VITE_APP_MODE=demo`
-      sul progetto live (il build live verrebbe fatto come demo: `check-build` lo segnala).
-- [ ] Invito owner per l'email Google di Seppia dal SQL editor (§4).
-- [ ] Foto #001 nello storage privato con `npm run import:pastata-001` (§4). Mai nel repository né nella demo.
-- [ ] Primo backup delle foto con `npm run backup:photos -- export private/…` e `verify` (§7), copia fuori dal repository.
-- [ ] Variabili del repository GitHub `SUPABASE_URL` e `SUPABASE_ANON_KEY` (chiave publishable) per il workflow mensile; nessuna `service_role` nei workflow.
-- [ ] Aprire il pannello una volta da owner: sincronizza `catalog_limits.staticIds` con le ricette statiche attive. Finché non è fatto, il database rifiuta nuove ricette (tetto di 215).
+- [ ] `npm run cloudflare:setup -- --production` fatto; `wrangler.jsonc` salvato su GitHub (solo identificativi).
+- [ ] `npm run deploy:production` riuscito.
+- [ ] `npm run cloudflare:secrets -- --production` fatto. Nessun segreto in file, GitHub o chat.
+- [ ] Google: app **In production**, solo `openid email profile`, indirizzi di ritorno esatti (prova, vero, dominio).
+- [ ] **Nessuna carta di credito** sull'account Cloudflare; Workers Paid e R2 non attivati. Workers AI resta nella
+      quota gratuita: se chiede un pagamento, non accettare e spegni l'aiutante.
+- [ ] Verifica in due passaggi attiva sugli account Cloudflare, Google e GitHub.
+- [ ] `npm run owner:bootstrap -- --production --email …` e primo accesso di Pietro: è proprietario.
+- [ ] Dominio: `www.pastata.it` risponde in HTTPS; `pastata.it` rimanda a `www`; oppure piano B dichiarato.
+- [ ] Variabile del repository `PASTATA_API_URL` impostata (per il catalogo mensile). Facoltativo: deploy automatico.
 
-## D. Prima di pubblicare
+## D. Prima di consegnare
 
-- [ ] `npm run build` passa (contiene `check-build` live: niente codice demo, niente segreti, niente foto).
-- [ ] `npm test`, `npm run test:e2e`, `npm run test:db` verdi.
-- [ ] La demo e la versione vera sono due progetti separati: nessun dato della demo va copiato in produzione.
-- [ ] QR della cartolina generato solo con il dominio vero: `npm run print:postcard -- --url https://…/regalo`.
+- [ ] Pastata #001 importata: si vede nel diario con la foto; nessun dato inventato.
+- [ ] Dedica e contenuti controllati dal pannello.
+- [ ] In produzione **nessuno** ha ancora scritto nella sezione di Seppia: c'è solo la ricetta di esempio.
+- [ ] Backup fatto, verificato e copiato su una chiavetta.
+- [ ] Codice regalo **vero** creato dal pannello, scritto sulla cartolina, **non provato**.
+      `npm run gift:status -- --production` → «ATTIVO, in attesa di essere usato».
+- [ ] Cartolina stampata al 100%; QR inquadrato dal telefono: apre `/regalo`.
+- [ ] La demo e la versione vera restano separate: nessun dato della demo va copiato in produzione.
 
 ## E. Limiti noti, accettati
 
-- GitHub Pages (demo) non permette header HTTP: niente `frame-ancestors` né HSTS sulla demo. Non contiene dati reali.
-- Le azioni nel workflow sono fissate alla versione principale (`@v4`, `@v5`), non a un commit: da questo ambiente non era
-  possibile leggere i repository delle azioni per ricavare gli hash. Si può irrigidire in seguito.
-- Catalogo: 89 ricette verificate dai risultati di ricerca (non dalla pagina letta), 19 ricostruite dal solo titolo;
-  65% entro 25 minuti (obiettivo 70%). Dettagli in `DATA_QUALITY_REPORT.md`.
+- Niente è stato provato su Cloudflare, Google e OVHcloud veri da chi ha scritto il codice: è lo scopo della sezione B.
+- La riscrittura con l'AI è stata provata solo con un modello simulato. I controlli riducono gli errori ma non li
+  azzerano (non verificano, per esempio, l'ordine dei passaggi): Seppia rilegge sempre prima di accettare.
+- Oltre circa 1.400 ricette aggiunte nell'app la copia offline non contiene più quelle aggiunte (`M10_ARCHITECTURE.md` §8).
+- Lighthouse mobile sotto 90 nelle misure locali (Home 78–80, Ricette 70): da rimisurare sul sito vero, che
+  comprime i file.
+- Sessioni di 90 giorni; foto a circa 300 KB; una foto nuova può impiegare fino a un minuto a comparire ovunque.
+- Quote giornaliere del piano gratuito: oltre, l'API si ferma fino a mezzanotte UTC; il catalogo resta visibile.
+- Google cancella le credenziali non usate per 6 mesi; GitHub spegne i lavori pianificati dopo 60 giorni senza
+  attività nel repository. Rimedi in `GOOGLE_OAUTH_RECOVERY.md`, `DISASTER_RECOVERY.md` e `OWNER_HANDOVER.md`.
+- Prova e vero dividono lo stesso gigabyte di foto: dopo il collaudo, `npm run storage:clean-preview`.
+- Si pubblica solo con `npm run deploy:*` (o il workflow, che usa lo stesso script): `wrangler deploy` a mano salta
+  il controllo degli identificativi del catalogo e il ritorno automatico alla versione precedente.
+- Le azioni dei workflow sono fissate alla versione principale (`@v4`), non a un commit.
+- GitHub Pages (demo) non permette intestazioni HTTP. La demo non contiene dati veri.
+- Catalogo: stato e numeri in `DATA_QUALITY_REPORT.md`.

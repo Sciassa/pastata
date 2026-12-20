@@ -1,30 +1,23 @@
-# Guida al deploy — PASTATA?!
+# PASTATA?! — guida al deploy (riferimento tecnico)
 
-Per Pietro (e, dopo il passaggio, per Seppia). Ogni passaggio indica se serve **un account**, **una conferma umana** o **un'informazione che ancora manca**.
+Stato: 19.12.2026, dopo M10. PASTATA?! gira su **Cloudflare** (Workers + D1 + KV, e Workers AI per la riscrittura
+delle ricette di Seppia), con accesso **Google**.
+Supabase non serve più; le vecchie istruzioni sono nella cronologia di git e lo schema in `legacy/supabase/`.
 
-Tempo stimato: circa 60–90 minuti la prima volta. Costo: 0 €, escluso il dominio.
+- Vuoi **fare** il rilascio, passo passo, da Windows? → `OPERAZIONI_PIETRO.md`. Questa pagina è il riferimento.
+- Elenco corto dei passi → `RILASCIO_PASSO_PASSO.md`. Controlli prima del via → `LIVE_RELEASE_CHECKLIST.md`.
+- Come è fatto il sistema → `M09_ARCHITECTURE.md`. Costi e limiti → `M09_COSTS_AND_LIMITS.md`.
+- Le ricette di Seppia e la riscrittura con l'AI → `M10_ARCHITECTURE.md`, `M10_AI_REWRITE.md`, `M10_COSTS.md`.
+- La demo su GitHub Pages è separata da tutto questo: `DEMO_GUIDE.md`.
 
-**Ordine consigliato**
-1. Supabase
-2. Google OAuth
-3. Cloudflare Pages su `*.pages.dev`
-4. Owner e foto #001
-5. Verifiche
-6. Dominio (quando c'è)
-7. Passaggio a Seppia (`OWNER_HANDOVER.md`)
+Niente di quanto segue è stato eseguito su un account vero: i comandi sono stati provati in locale, con
+l'emulatore ufficiale e con `--dry-run`. Dove un passo dipende da Cloudflare, Google o OVH è scritto.
 
-> Decisione da prendere prima: **di chi sono gli account?** La strada più pulita è creare Supabase, Cloudflare e Google Cloud direttamente con l'account di Seppia, il giorno della consegna o dopo. Se Pietro prepara tutto prima con i propri account, servirà poi il trasferimento descritto in `OWNER_HANDOVER.md`. Entrambe le strade funzionano: questa guida vale per tutte e due.
+## 0. Prerequisiti
 
----
-
-> **Versione demo.** Per far provare il sito senza account c'è anche la demo su GitHub Pages, separata da tutto
-> questo: vedi `docs/DEMO_GUIDE.md` (sezione "Per Pietro"). Non usa Supabase, Google né Cloudflare.
-> Prima della versione vera, ripassa `docs/LIVE_RELEASE_CHECKLIST.md`.
-
-## 0. Prerequisiti locali
-
-- Node.js ≥ 20.19 (consigliato 22), npm, git.
-- Comandi:
+- Node.js **22.19 o più recente**, npm, git. `npm run setup:check` controlla tutto e non modifica nulla.
+- Account gratuiti: Cloudflare, Google (per Google Cloud Console), GitHub. OVHcloud solo per il dominio.
+- Nessuna carta di credito su Cloudflare: i piani gratuiti non la chiedono, e senza carta non possono partire addebiti.
 
 ```bash
 git clone https://github.com/Sciassa/pastata.git
@@ -35,175 +28,180 @@ cd pastata && npm ci
 ```
 
 ```bash
-npm run build
+npm run setup:check
 ```
 
-`npm run build` controlla il catalogo, esegue il type-check e produce `dist/`. Se passa, il progetto è pronto per l'hosting.
-
-Per provarlo in locale senza backend:
+## 1. Provare tutto sul PC, senza Cloudflare
 
 ```bash
-npm run dev
+npm run setup:local
 ```
-
-Il catalogo funziona; diario e login mostrano "backend non configurato".
-
----
-
-## 1. Supabase *(account Supabase, gratuito)*
-
-1. Su <https://supabase.com> crea un'organizzazione con piano **Free** e un progetto (regione consigliata: `eu-central-1` Francoforte o `eu-west`). Salva la password del database in un password manager: non va nel repository.
-2. **Schema.** Dashboard → *SQL Editor* → incolla ed esegui, **in quest'ordine**, il contenuto di:
-   1. `supabase/migrations/20261214000001_init.sql`
-   2. `supabase/migrations/20261214000002_storage.sql`
-   3. `supabase/migrations/20261215000001_diary_unknown_recipe.sql`
-   4. `supabase/migrations/20261216000001_story_and_created_by.sql` (pagina "La nostra storia", autore delle voci non modificabile)
-   5. `supabase/migrations/20261216000002_claim_invite_confirmed_email.sql` (gli inviti si accettano solo con email confermata dal server)
-   6. `supabase/migrations/20261217000001_catalog_owner_and_proposals.sql` (solo la proprietaria modifica il catalogo; proposte e decisioni sulle candidate)
-   7. `supabase/migrations/20261217000002_catalog_cap_and_validation.sql` (tetto di 215 ricette attive contando anche quelle aggiunte dal pannello, controllo di forma su ogni ricetta salvata)
-
-   In alternativa, con la Supabase CLI: `supabase link` e poi `supabase db push`. Le migrazioni sono idempotenti: rieseguirle non duplica nulla.
-3. **Bucket.** La seconda migrazione crea il bucket privato `diary-photos`. Verifica in *Storage* che sia segnato come **Private**.
-4. **Ricette.** Non c'è niente da importare: il catalogo è statico, dentro il sito (`data/recipes.json`). Il database conserva solo modifiche, ricette nuove ed eliminazioni fatte dal pannello.
-5. **Chiavi.** *Project Settings → API*: copia **Project URL** e la chiave **publishable** (o `anon`). La `service_role` / secret key **non** va mai in Cloudflare né nel repository.
-
-## 2. Google OAuth *(account Google; conferma umana sulla console)*
-
-1. <https://console.cloud.google.com> → nuovo progetto "PASTATA".
-2. *APIs & Services → OAuth consent screen*:
-   - tipo **External**, nome app `PASTATA?!`, email di supporto;
-   - scope solo `openid`, `email`, `profile`.
-   - Finché l'app è in modalità *Testing*, aggiungi come *Test users* le email Google di Seppia, di Pietro e dei collaboratori. In alternativa pubblica l'app: con soli scope di base non serve la verifica di Google.
-3. *Credentials → Create credentials → OAuth client ID*, tipo **Web application**:
-   - *Authorized JavaScript origins*: `https://<progetto>.pages.dev` (e più avanti il dominio definitivo), `http://localhost:5173` per lo sviluppo.
-   - *Authorized redirect URIs*: **`https://<ref-progetto>.supabase.co/auth/v1/callback`**. È l'indirizzo di Supabase, non quello del sito: lo trovi in Supabase → *Authentication → Providers → Google*.
-4. In Supabase → *Authentication → Providers → Google*: abilita e incolla **Client ID** e **Client Secret**. Il secret resta solo lì.
-   Nella stessa pagina **disattiva il provider Email** (registrazione con email e password): PASTATA?! usa solo Google.
-   Se resta attivo, tieni almeno **Confirm email** acceso. Il database accetta un invito solo se l'email è confermata
-   dal server (migrazione `20261216000002`), ma meno porte aperte è meglio.
-5. Supabase → *Authentication → URL Configuration*:
-   - **Site URL**: `https://<progetto>.pages.dev`
-   - **Redirect URLs**: `https://<progetto>.pages.dev/auth/callback**` e `http://localhost:5173/auth/callback**`. Il `**` serve perché l'app aggiunge `?next=…` per tornare alla pagina di partenza.
-
-> **Stato attuale:** il codice del login è completo (PKCE, callback, errori, sessione scaduta, logout), ma **non è stato provato con un account Google reale**, perché durante lo sviluppo non c'erano credenziali. Va provato al passo 5.
-
-## 3. Cloudflare Pages *(account Cloudflare, gratuito)*
-
-1. Dashboard Cloudflare → *Workers & Pages → Create → Pages → Connect to Git* → repository `pastata` (serve autorizzare l'app GitHub di Cloudflare sul repository).
-2. Build settings:
-   - Framework preset: **None** (oppure Vite)
-   - Build command: `npm run build`
-   - Output directory: `dist`
-   - Environment variables (Production e Preview):
-     - `VITE_SUPABASE_URL` = Project URL
-     - `VITE_SUPABASE_PUBLISHABLE_KEY` = chiave publishable
-     - `NODE_VERSION` = `22`
-3. *Save and Deploy*. L'indirizzo sarà `https://<progetto>.pages.dev`. Nome consigliato: `pastata`, se libero.
-4. `public/_headers` (CSP e sicurezza) e `public/_redirects` (routing della SPA) vengono applicati automaticamente.
-5. **Non pubblicare il link prima della revisione:** il progetto `pages.dev` è raggiungibile da chiunque abbia l'indirizzo, ma i dati privati restano protetti dal database. `/regalo` è `noindex`.
-
-Alternativa senza Git: `npm run build`, poi `npx wrangler pages deploy dist --project-name pastata`. Richiede il login a Cloudflare.
-
-## 4. Owner e Pastata #001 *(accesso alla dashboard Supabase)*
-
-**Nominare l'owner.** Nessun login diventa owner da solo. Nel *SQL Editor*:
-
-```sql
-insert into public.invites (email, role) values ('email-google-di-seppia@gmail.com', 'owner')
-on conflict (email) do update set role = 'owner', accepted_at = null;
-```
-
-Al primo accesso con quell'account Google l'invito diventa ruolo owner. Se Pietro deve preparare i contenuti prima della consegna, può creare anche un invito `owner` per sé e, dopo la consegna, farsi retrocedere o rimuovere da Seppia (pannello → Accessi). L'ultimo owner non può essere rimosso.
-
-Gli altri accessi (Pietro, amici) li crea poi l'owner dal pannello: *Pannello → Accessi → Invita*, con email e ruolo (membro o collaboratore).
-
-**Foto della prima pastata.** Sulla macchina di Pietro, dove sta il file originale:
-
-1. Copia la foto in `private/pastata-001.jpg`. La cartella è ignorata da git.
-2. Prova senza caricare nulla:
 
 ```bash
-npm run import:pastata-001 -- private/pastata-001.jpg --dry-run
+npm run dev:stack
 ```
 
-   Crea `private/pastata-001.preview.webp`: controlla che sia la foto giusta, solo ridimensionata e compressa.
-3. Caricamento reale. La chiave di servizio va **solo** nella shell, per questo comando, e non viene salvata da nessuna parte:
+`setup:local` crea `.dev.vars` (segreti finti, ignorato da git) e il database locale. `dev:stack` compila il sito
+e avvia Worker, D1, KV e un provider di accesso finto su `http://localhost:8788`: si entra come «Pietro (prova)»
+o «Seppia (prova)» senza Google. Serve per le prove e per `npm run test:e2e:worker`.
+
+## 2. Ambienti
+
+| | Prova | Vero |
+|---|---|---|
+| Opzione dei comandi | `--preview` | `--production` (chiede una conferma scritta) |
+| Worker | `pastata-prova` | `pastata` |
+| Indirizzo iniziale | `https://pastata-prova.<sub>.workers.dev` | `https://pastata.<sub>.workers.dev`, poi `https://www.pastata.it` |
+| Codici regalo | iniziano con `TEST-` | veri |
+
+I due ambienti hanno database, foto e segreti separati. Tutto ciò che si prova in «prova» non tocca il vero.
+
+## 3. Prima pubblicazione di un ambiente
+
+Nell'ordine (esempio per la prova; per il vero si sostituisce `--preview` con `--production`):
+
+| # | Comando | Cosa fa |
+|---|---|---|
+| 1 | `npm run cloudflare:login` | Apre il browser e collega il PC all'account Cloudflare |
+| 2 | `npm run cloudflare:setup -- --preview` | Crea il database D1 e l'archivio KV se non esistono, e scrive i loro identificativi in `wrangler.jsonc`. Rilanciarlo non crea doppioni |
+| 3 | `npm run deploy:preview` | Build, controlli della build, migrazioni D1, pubblicazione, controllo di salute |
+| 4 | Credenziali Google (§4) | |
+| 5 | `npm run cloudflare:secrets -- --preview` | Genera `SESSION_SECRET` e `GIFT_PEPPER` se mancano; chiede Client ID e Client secret di Google senza mostrarli |
+| 6 | `npm run health:check -- https://pastata-prova.<sub>.workers.dev` | Controlla da fuori sito, API, intestazioni e configurazione. Con `--production` al posto dell'indirizzo funziona dopo aver collegato il dominio |
+| 7 | `npm run owner:bootstrap -- --preview --email TUA-EMAIL@gmail.com` | Registra l'invito da proprietario. Poi si entra nel sito con quell'account |
+
+Dopo il passo 2 sul vero, `wrangler.jsonc` va salvato su GitHub: contiene identificativi, non segreti.
+
+## 4. Google: credenziali di accesso
+
+Google Cloud Console → **Google Auth Platform** (dettaglio delle schermate in `OPERAZIONI_PIETRO.md` A6):
+
+- Tipo di pubblico: **External**; stato: **In production** (in «Testing» gli accessi scadono dopo 7 giorni).
+- Dati richiesti: solo `openid`, `email`, `profile`. Con questi non serve la verifica dell'app da parte di Google.
+- Client di tipo **Web application**. *Authorized redirect URIs*, uno per indirizzo usato:
+  - `https://pastata-prova.<sub>.workers.dev/api/auth/callback`
+  - `https://pastata.<sub>.workers.dev/api/auth/callback`
+  - `https://www.pastata.it/api/auth/callback`
+- Il *Client secret* va solo in `npm run cloudflare:secrets`. Mai in un file, in GitHub o in chat.
+
+Google cancella i client che nessuno usa per 6 mesi (avvisa via email 30 giorni prima): `DISASTER_RECOVERY.md` §6.
+
+## 5. Dominio
+
+1. Acquisto di `pastata.it` su OVHcloud (solo il dominio, nessun servizio aggiuntivo).
+2. Cloudflare → *Add a domain* → piano **Free** → Cloudflare indica due nameserver.
+3. OVHcloud → dominio → *Server DNS* → si mettono i due nameserver di Cloudflare. Può servire fino a 48 ore.
+4. `npm run cloudflare:domain -- --production --domain www.pastata.it`, poi `npm run deploy:production`.
+   Il Worker risponde su `www.pastata.it` e l'API accetta solo quell'indirizzo (`APP_ORIGINS`).
+5. Google: aggiungere `https://www.pastata.it/api/auth/callback`.
+6. Cloudflare → *Rules → Redirect Rules* → modello **Redirect from root to WWW**; un record DNS per `pastata.it`
+   con la nuvola arancione; *SSL/TLS → Edge Certificates → Always Use HTTPS* acceso.
+7. `npm run health:check -- https://www.pastata.it`
+
+Se il dominio non è pronto in tempo: `npm run cloudflare:domain -- --production --domain www.pastata.it
+--keep-workers-dev https://pastata.<sub>.workers.dev` tiene validi entrambi gli indirizzi.
+Per tornare al solo `workers.dev`: `--domain none`.
+
+## 6. Pubblicare un aggiornamento
+
+Dal PC:
 
 ```bash
-SUPABASE_URL=https://<ref>.supabase.co SUPABASE_SERVICE_ROLE_KEY=<secret> OWNER_EMAIL=<email-owner> npm run import:pastata-001 -- private/pastata-001.jpg
+git pull
 ```
-
-   L'owner deve aver già fatto almeno un accesso all'app. Lo script crea la voce **Pastata #001** (data "non registrata", nessuna ricetta, nessun voto: si completano dall'app) e carica la foto nel bucket privato senza metadati EXIF/GPS. È rieseguibile senza creare doppioni.
-
-**Dedica del regalo.** Il testo predefinito è in `src/domain/settings.ts` (`DEFAULT_DEDICATION`); `{n}` diventa il numero reale di ricette. Due modi per cambiarlo:
-- modificare quel file e rifare il deploy: il testo vale per tutti, anche senza login;
-- *Pannello → Contenuti → Dedica*: il testo salvato è privato, quindi lo vede **solo chi ha fatto l'accesso**. Gli altri vedono il testo predefinito.
-
-## 5. Verifiche dopo il deploy *(due account Google reali)*
-
-Account A = owner, account B = Google non invitato.
-
-- [ ] Home, catalogo, ricetta, estrazione, cucina e spesa funzionano senza login.
-- [ ] *Profilo → Accedi con Google* con A: torni alla pagina di partenza e il Profilo mostra il ruolo Owner.
-- [ ] Il diario mostra Pastata #001 con la foto. Il pulsante "Scarica foto" funziona.
-- [ ] Con B, da una finestra in incognito: il diario dice "privato" e il pannello nega l'accesso.
-- [ ] Con B, dalla console del browser: `fetch` diretto a `<ref>.supabase.co/rest/v1/diary_entries` con la chiave publishable restituisce `[]`.
-- [ ] L'URL di una foto copiato e aperto dopo 10 minuti, o da B, non funziona.
-- [ ] Logout: il diario sparisce. Ricaricando la pagina non resta nulla di privato.
-- [ ] Installazione PWA su Android (Chrome: *Installa app*) e iOS (Safari: *Condividi → Aggiungi a Home*). In modalità aereo il catalogo si apre.
-- [ ] *Pannello → Dati e backup → Scarica backup* produce un file JSON.
-- [ ] Lighthouse (Chrome DevTools, mobile) sull'URL pubblico: registra i punteggi reali in `docs/PROGRESS.md`.
-
-## 6. Dominio definitivo *(acquisto di Pietro; informazione mancante: il nome)*
-
-1. Acquista il dominio. Cloudflare Registrar vende a prezzo di costo e semplifica il DNS; va bene anche un altro registrar.
-2. Cloudflare Pages → progetto → *Custom domains → Set up a domain*. Se il DNS è su Cloudflare, il record viene creato da solo; altrimenti aggiungi il `CNAME` indicato, oppure sposta i nameserver su Cloudflare. HTTPS è automatico, con certificato gestito.
-3. Aggiorna gli URL:
-   - Supabase → *URL Configuration*: Site URL = `https://dominio`; aggiungi `https://dominio/auth/callback**` tra i Redirect URLs (tieni quello `pages.dev` finché serve).
-   - Google Cloud → client OAuth: aggiungi `https://dominio` alle *JavaScript origins*. Il redirect URI di Supabase non cambia.
-4. Rigenera la cartolina con il QR **reale**:
 
 ```bash
-npm run print:postcard -- --url https://dominio/regalo
+npm run deploy:production
 ```
 
-   I file pronti per la stampa sono in `print/*.pdf`. Senza `--url` il riquadro del QR resta vuoto e dichiarato: nessun QR finto.
+Cosa fa, in ordine (`scripts/ops/deploy-flow.ts`):
 
-## 7. Backup e ripristino
+1. compila il sito e ne controlla il contenuto (foto, segreti, header);
+2. annota la versione online e, se l'indirizzo è già noto, come stanno i controlli **prima** di pubblicare;
+3. applica le migrazioni mancanti del database (solo aggiunte);
+4. **controlla gli identificativi del catalogo**: se una ricetta di base della versione nuova ha lo stesso
+   identificativo di una ricetta creata nell'app, si ferma (pubblicando, quella dell'app sparirebbe dal sito):
+   niente pubblicazione, nessuna ricetta archiviata. Non esiste un numero massimo di ricette;
+5. pubblica il Worker, con un'etichetta che dice codice, catalogo e ultima migrazione;
+6. controlla dall'esterno, compreso che online ci sia proprio la versione nuova;
+7. se un controllo che prima passava non passa più, **torna da solo alla versione precedente** quando è sicuro
+   (i casi sono in `DISASTER_RECOVERY.md` §3). Il database non viene mai riportato indietro.
 
-- **Dall'app** (owner): *Pannello → Dati e backup → Scarica backup*. Contiene ricette modificate e nuove, eliminazioni, impostazioni, diario (con voti e riferimenti alle foto), raccolte, membri e inviti. Le foto vanno scaricate a parte (vedi sotto). *Ripristina* reimporta ricette e impostazioni, non il diario.
-- **Database completo**: Supabase → *Database → Backups*. Il piano Free ha backup giornalieri limitati; in alternativa `pg_dump` con la connection string, conservando il file **fuori** dal repository.
-- **Foto** (script, dal computer di Seppia o di Pietro). La chiave di servizio sta solo nella shell, per quel comando:
+`npm run deploy:production -- --no-rollback` pubblica senza tornare indietro da solo (per indagare).
+Non usare `npx wrangler deploy` direttamente: salta il controllo degli identificativi e tutti gli altri controlli.
+
+Automatico da GitHub (facoltativo): il workflow `deploy-production.yml` pubblica a ogni modifica su `main`.
+Resta spento finché non si fanno queste tre cose in *Settings → Secrets and variables → Actions*:
+
+| Tipo | Nome | Valore |
+|---|---|---|
+| Secret | `CLOUDFLARE_API_TOKEN` | Token **dedicato**: Cloudflare → *My Profile → API Tokens → Create Token* → modello **Edit Cloudflare Workers**, limitato al proprio account, con in più il permesso **D1: Edit**. Mai la *Global API Key* |
+| Secret | `CLOUDFLARE_ACCOUNT_ID` | L'identificativo dell'account (Cloudflare → Workers & Pages, colonna di destra) |
+| Variable | `CLOUDFLARE_DEPLOY` | `true` |
+
+**Non verificato**: l'insieme minimo di permessi del token va confermato al primo deploy automatico. Se manca un
+permesso il workflow si ferma con l'errore di Cloudflare: prima della pubblicazione online resta la versione
+precedente; dopo, lo script prova a tornarci da solo (serve lo stesso permesso che serve per pubblicare).
+L'integrazione «Workers Builds» di Cloudflare non va attivata: ci sarebbero due sistemi di pubblicazione.
+
+Per gli automatismi del catalogo serve una sola variabile (non segreta): `PASTATA_API_URL` =
+`https://www.pastata.it`. Senza, il mensile non trova approvazioni e non pubblica nulla.
+
+## 7. Pastata #001
 
 ```bash
-SUPABASE_URL=https://<ref>.supabase.co SUPABASE_SERVICE_ROLE_KEY=<secret> npm run backup:photos -- export private/backup-foto-2026-12-22
+npm run import:pastata-001 -- private/pastata-001.jpg --production --dry-run
 ```
 
-  Scarica tutte le foto del diario con un `manifest.json` (impronte SHA-256, voce del diario, dimensioni, didascalia). La cartella deve stare in `private/` (ignorata da git) o fuori dal repository: altrimenti lo script si rifiuta. Poi copia la cartella su un disco o un cloud personale.
-  - Controllo del backup, senza rete: `npm run backup:photos -- verify <cartella>`.
-  - Ripristino: prima `npm run backup:photos -- restore <cartella> --dry-run` (mostra il piano), poi senza `--dry-run`. È solo additivo: ricarica le foto mancanti e ricollega le righe del diario, non sovrascrive e non cancella nulla. Le foto di voci del diario non più esistenti vengono ignorate.
-  - In alternativa, a mano: Supabase → *Storage → diary-photos* → download.
-- **Progetto in pausa** (dopo 1 settimana senza uso): Supabase → progetto → *Restore project*. Il sito resta online e il catalogo funziona anche durante la pausa.
-- **Ripristino da zero** (nuovo progetto Supabase):
-  1. Ripeti i passi 1–2.
-  2. Ricrea l'invito owner.
-  3. Accedi.
-  4. *Pannello → Ripristina* con il JSON.
-  5. Il diario non si reimporta dal pannello: ripristina il dump `pg_dump` (voci, voti, righe delle foto) oppure ricrea le voci dall'app.
-  6. Ricarica le foto con `npm run backup:photos -- restore <cartella>`: le voci devono già esistere, con gli stessi id del dump.
+```bash
+npm run import:pastata-001 -- private/pastata-001.jpg --production
+```
 
-## 8. Aggiornare il sito
+La foto viene ridimensionata, compressa in WebP, ripulita dai metadati e caricata nell'archivio privato. La voce
+#001 nasce con i soli dati certi (crema di peperoni, speck croccante, robiola): data, voti e procedimento restano
+vuoti, li completa chi li ricorda. Serve che esista già un proprietario. Rilanciarlo non crea doppioni.
 
-Ogni push sul branch di produzione collegato a Cloudflare Pages avvia un nuovo deploy. Agli utenti l'app installata mostra "È disponibile una nuova versione di PASTATA?!", senza ricaricare la pagina di nascosto.
+## 8. Backup e ripristino
 
-Le ricette nuove arrivano dalla coda: il workflow *Catalogo settimanale* aggiorna le candidate (e avvia il deploy, così compaiono nel pannello), Seppia le approva, il workflow *Catalogo mensile* le pubblica il 1° del mese (variabili del repository `SUPABASE_URL` e `SUPABASE_ANON_KEY`, vedi `OWNER_HANDOVER.md`). Per aggiungerne a mano al catalogo statico: file in `data/raw/`, poi `npm run catalog:build && npm run catalog:report`. Il formato è in `docs/RECIPE_RAW_FORMAT.md`. Più semplice: *Pannello → Ricette → Nuova ricetta*, senza codice.
+```bash
+npm run backup:export -- private/backup-2026-12-17 --production
+```
 
-## 9. Riepilogo: cosa serve da Pietro
+```bash
+npm run backup:verify -- private/backup-2026-12-17
+```
 
-| Cosa | Perché | Quando |
-| --- | --- | --- |
-| Account Supabase, Google Cloud e Cloudflare (suoi o di Seppia) | infrastruttura | prima del 17.12 |
-| Email Google di Seppia | invito owner e test user OAuth | prima del 17.12 |
-| File originale della foto #001 sulla propria macchina | import nello storage privato | dopo il passo 4 |
-| Nome del dominio | QR, URL autorizzati | quando acquistato |
-| Testo della dedica, se diverso | pagina `/regalo` | facoltativo |
+La cartella contiene i dati (un file per tabella), le foto e `manifest.json` con le impronte SHA-256. Da M10
+contiene anche il quaderno di Seppia: ricette pubblicate, **bozze private**, racconti originali, stato della
+ricetta di esempio e chi è Seppia. Non contiene segreti, sessioni né contatori dell'AI. Deve stare in `private/` o
+fuori dal repository. Ripristino: `DISASTER_RECOVERY.md` §5.
+
+## 8 bis. Workers AI (riscrittura delle ricette di Seppia)
+
+- Il collegamento è già dichiarato in `wrangler.jsonc` per prova e produzione: `"ai": { "binding": "AI" }`. Non
+  servono chiavi né segreti. In locale e nei test non è dichiarato: lì si usa la sistemazione automatica.
+- È dentro la quota gratuita (10.000 Neurons al giorno); oltre, le chiamate falliscono e l'aiutante va «in pausa».
+- Variabili facoltative, in `vars` dell'ambiente: `AI_MODEL` (cambia modello), `AI_REWRITE` = `"off"` (spegne
+  l'aiutante e lascia acceso tutto il resto), `AI_DAILY_REQUESTS`, `AI_DAILY_NEURONS`.
+- Se alla prima pubblicazione Cloudflare chiede una carta o un piano a pagamento per l'AI: **non accettare**.
+  Metti `"AI_REWRITE": "off"` oppure togli la riga del collegamento, e ripubblica.
+- Come provarla davvero in anteprima e come leggere il consumo: `M10_AI_REWRITE.md` §9.
+
+## 9. Controlli prima di ogni pubblicazione
+
+| Comando | Cosa controlla |
+|---|---|
+| `npm run typecheck` · `npm run lint` | Tipi e stile |
+| `npm test` | Test del sito e dell'API (D1 e KV emulati) |
+| `npm run test:e2e` · `npm run test:e2e:demo` | Prove nel browser (backend in memoria; demo) |
+| `npm run test:e2e:worker` | Prove nel browser sullo stack vero in locale |
+| `npm run build` | Build vera con `check-build`: niente segreti, niente foto, niente codice demo |
+| `npm run deploy:check` | Prova di deploy dei due ambienti senza pubblicare |
+
+## 10. Cosa non fare
+
+- Non mettere una carta di credito su Cloudflare e non attivare Workers Paid o R2: è ciò che rende possibili gli addebiti
+  (vale anche per Workers AI: sul piano gratuito oltre la quota si ferma, non fattura).
+- Non salvare segreti in `wrangler.jsonc`, in GitHub o in file del progetto.
+- Non cambiare `GIFT_PEPPER` finché esiste un codice regalo non usato.
+- Non pubblicare a mano la cartella della demo su Cloudflare: `deploy:preview` e `deploy:production` ricompilano sempre la versione vera prima di pubblicare, e conviene usare solo quelli.

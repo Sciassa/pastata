@@ -3,7 +3,7 @@
 ## Cos'è
 
 Una copia di PASTATA?! che funziona **tutta nel browser**, senza account e senza server.
-Serve a provare tutto (ricettario, diario, foto, pannello) prima che esista la versione vera con Supabase e Google.
+Serve a provare tutto (ricettario, diario, foto, pannello) senza toccare la versione vera (Cloudflare e Google), da cui è del tutto separata.
 
 Indirizzo, quando GitHub Pages è attivo: **https://sciassa.github.io/pastata/**
 (gli indirizzi interni hanno un `#`, per esempio `https://sciassa.github.io/pastata/#/ricette`).
@@ -19,6 +19,11 @@ Indirizzo, quando GitHub Pages è attivo: **https://sciassa.github.io/pastata/**
    - **Ospite**, invitato: scrive nel diario, niente pannello.
    Sono persone finte: nomi e ruoli valgono solo nella demo.
 5. Per uscire o cambiare persona: striscia gialla → "Sei Seppia · cambia".
+6. **Le ricette di Seppia** (dalla home o dal catalogo): tutti vedono la ricetta di esempio. Come **Seppia** compare
+   «Scrivi una ricetta»: puoi crearne una, pubblicarla, modificarla, archiviarla, eliminarla. Come Pietro o Ospite
+   no: è così anche nella versione vera, dove può scrivere solo chi ha ricevuto il regalo.
+7. Nell'editor, «Riscrivi in stile PASTATA?!» nella demo **non usa l'AI**: fa solo un riordino automatico (passaggi
+   separati, maiuscole, punteggiatura) e lo dice. La riscrittura vera c'è solo sul sito vero.
 
 ## Dove finiscono i dati
 
@@ -39,6 +44,7 @@ Dalla pagina **Versione demo** (striscia gialla → link):
 ## Cosa la demo NON fa
 
 - Niente login con Google: c'è solo nella versione vera.
+- Niente AI: nessuna chiamata a servizi esterni, nessuna risposta «finta» spacciata per vera.
 - Niente sincronizzazione tra dispositivi.
 - Niente notifiche.
 - I dati della demo non si trasferiscono nella versione vera: i backup della demo vengono rifiutati.

@@ -1,6 +1,7 @@
-# Header di sicurezza per Cloudflare Pages (stessa policy usata da `vite preview` per i test).
+# Header di sicurezza dei file statici su Cloudflare (stessa policy usata da `vite preview` per i test).
+# Le risposte dell'API (/api/*) impostano i propri header nel Worker.
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob: https://*.supabase.co; font-src 'self'; connect-src 'self' https://*.supabase.co; media-src 'none'; object-src 'none'; frame-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; media-src 'none'; object-src 'none'; frame-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(self), geolocation=(), microphone=(), payment=(), usb=(), interest-cohort=()
@@ -14,9 +15,11 @@
 /sw.js
   Cache-Control: no-cache
 
-/regalo
+/regalo*
   X-Robots-Tag: noindex, nofollow
 /diario*
   X-Robots-Tag: noindex, nofollow
 /admin*
+  X-Robots-Tag: noindex, nofollow
+/profilo*
   X-Robots-Tag: noindex, nofollow

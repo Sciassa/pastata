@@ -1,5 +1,13 @@
 # Milestone 07 — ricognizione e matrice dei requisiti (16.12.2026)
 
+> **Documento storico.** Descrive lo stato prima di M09 (17.12.2026), quando il backend previsto era Supabase.
+> Oggi il backend è su Cloudflare: vedi `M09_ARCHITECTURE.md` e `M09_MIGRATION_AUDIT.md`. I comandi e i file
+> citati qui con «Supabase» o `test:db` non esistono più.
+>
+> **Aggiornamento M10 (19.12.2026).** Il «max 215» della matrice era il limite per la preparazione iniziale del
+> regalo ed è stato tolto: il catalogo può crescere senza un numero massimo. Lo stato attuale è in
+> `docs/M10_ARCHITECTURE.md`.
+
 Brief: megaprompt operativo di Pietro (15.12) con i pacchetti M06 (catalogo 210) e checkpoint audit.
 Branch di lavoro: `claude/stoic-edison-67l0pd`, partito da `f784fd8` (= baseline del pacchetto M06, 103 ricette attive).
 `main` è a `edd0588` (demo pubblicata con 108 ricette); il branch è 13 commit avanti, nessuna PR aperta.
@@ -21,7 +29,7 @@ Legenda: **FATTO** esiste e funziona, con test · **PARZIALE** fatto in parte, i
 
 | Requisito | Stato | Dove / note |
 |---|---|---|
-| Catalogo 210, max 215, riserve fuori | **PARZIALE: 158 attive** | 93 storiche + 65 nuove M06. Le nuove entrano solo se `verified`. Le altre 76 candidate (riserve, stime dichiarate, fonti non lette) restano nella coda della proprietaria. Non ho pubblicato ricette non validate per arrivare a 210 |
+| Catalogo 210, max 215, riserve fuori | **PARZIALE: 158 attive** | 93 storiche + 65 nuove M06. Le nuove entrano solo se `verified`. Le altre 76 candidate (riserve, stime dichiarate, fonti non lette) restano nella coda della proprietaria. Non ho pubblicato ricette non validate per arrivare a 210. (Il massimo di 215 è superato in M10: non esiste più) |
 | Audit puntuale di ogni ricetta contro la fonte | FATTO | 235 record in `data/audit/m07/`: 148 da dati strutturati della pagina, 61 dal testo, 1 da fonte alternativa, 25 non lette (403/404/429/502, nessun aggiramento). 9 riserve non ancora esaminate |
 | Stati workflow e gate di pubblicazione | FATTO | `verified` / `corrected_pending_review` / `needs_review`; decisione `publish` / `archive` / `reserve`; impronta che lega l'esito alla versione esatta |
 | Storiche con fonte illeggibile | FATTO | 10 archiviate: non compaiono, ma diario e preferiti che le citano le ritrovano |

@@ -3,12 +3,13 @@
  * - orientamento corretto (EXIF applicato da createImageBitmap);
  * - ridimensionamento proporzionale;
  * - ricodifica su canvas: i metadati (EXIF, GPS, modello del telefono) non sopravvivono;
- * - qualità scelta per stare intorno a 200–500 KB.
+ * - lato lungo 1600 px, qualità scelta per stare di preferenza entro 300 KB e mai oltre 500 KB
+ *   (lo stesso limite che il server impone: una foto più pesante verrebbe rifiutata).
  */
 export const ACCEPTED = ['image/jpeg', 'image/png', 'image/webp', 'image/heic', 'image/heif', 'image/avif'];
 export const MAX_INPUT_BYTES = 30 * 1024 * 1024;
-export const TARGET_MAX_BYTES = 500 * 1024;
-export const HARD_MAX_BYTES = 5 * 1024 * 1024; // stesso limite del bucket
+export const TARGET_MAX_BYTES = 300 * 1024;
+export const HARD_MAX_BYTES = 500 * 1024; // stesso limite del server (worker/lib/image.ts)
 
 export interface PreparedImage {
   blob: Blob;
@@ -64,7 +65,11 @@ export async function prepareImage(file: File): Promise<PreparedImage> {
   const src = await decode(file);
   const sw = 'naturalWidth' in src ? src.naturalWidth : src.width;
   const sh = 'naturalHeight' in src ? src.naturalHeight : src.height;
-  for (const max of [1600, 1280, 1024]) {
+  const done = (blob: Blob, width: number, height: number, ext: 'webp' | 'jpg'): PreparedImage => {
+    if ('close' in src) src.close();
+    return { blob, width, height, ext, previewUrl: URL.createObjectURL(blob) };
+  };
+  for (const max of [1600, 1280, 1024, 800]) {
     const { width, height } = fitSize(sw, sh, max);
     const canvas = document.createElement('canvas');
     canvas.width = width;
@@ -73,7 +78,9 @@ export async function prepareImage(file: File): Promise<PreparedImage> {
     if (!ctx) throw new ImageError('Canvas non disponibile.');
     ctx.imageSmoothingQuality = 'high';
     ctx.drawImage(src, 0, 0, width, height);
-    for (const q of [0.82, 0.74, 0.66, 0.58]) {
+    // La prima (qualità più alta) che sta nel peso preferito; altrimenti la migliore entro il limite, a questa misura.
+    let fallback: { blob: Blob; ext: 'webp' | 'jpg' } | null = null;
+    for (const q of [0.82, 0.74, 0.66, 0.58, 0.5]) {
       let blob = await toBlob(canvas, 'image/webp', q);
       let ext: 'webp' | 'jpg' = 'webp';
       if (!blob || blob.type !== 'image/webp') {
@@ -81,14 +88,13 @@ export async function prepareImage(file: File): Promise<PreparedImage> {
         ext = 'jpg';
       }
       if (!blob) continue;
-      if (blob.size <= TARGET_MAX_BYTES || (max === 1024 && q === 0.58 && blob.size <= HARD_MAX_BYTES)) {
-        if ('close' in src) src.close();
-        return { blob, width, height, ext, previewUrl: URL.createObjectURL(blob) };
-      }
+      if (blob.size <= TARGET_MAX_BYTES) return done(blob, width, height, ext);
+      if (!fallback && blob.size <= HARD_MAX_BYTES) fallback = { blob, ext };
     }
+    if (fallback) return done(fallback.blob, width, height, fallback.ext);
   }
   if ('close' in src) src.close();
-  throw new ImageError('Non sono riuscito a comprimere la foto sotto i 5 MB.');
+  throw new ImageError('Non sono riuscito a comprimere la foto sotto i 500 KB. Prova con un’altra foto.');
 }
 
 export function formatBytes(n: number): string {

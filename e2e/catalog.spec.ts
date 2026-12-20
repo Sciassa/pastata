@@ -16,6 +16,8 @@ test('catalogo: ricerca, filtri combinati, URL condivisibile, reset, risultati v
   await fresh(page, '/ricette');
   const count = page.locator('.results-count');
   await expect(count).toContainText(/\d+ ricette/);
+  // il totale si legge quando sono arrivate anche le ricette aggiunte nell'app (qui: l'esempio di Seppia)
+  await expect(page.locator('.seppia-link')).toBeVisible();
   const total = Number((await count.textContent())!.match(/\d+/)![0]);
 
   await page.getByPlaceholder('Ricetta o ingrediente').fill('limone');

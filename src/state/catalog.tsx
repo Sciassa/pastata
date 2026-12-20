@@ -12,7 +12,7 @@ import type { Recipe } from '@/domain/schema';
 import { getBackend } from '@/lib/backend';
 import { applyCategoryLabels } from '@/domain/settings';
 import type { SettingKey } from '@/lib/backend/types';
-import type { RecipeRow } from '@/domain/reconcile';
+import { readCachedRows, writeCachedRows } from '@/lib/rows-cache';
 import { aliasEntries } from '@/domain/aliases';
 import catalogUrl from '@data/recipes.json?url';
 
@@ -77,42 +77,18 @@ if (typeof window !== 'undefined') {
   else window.addEventListener('load', prefetch, { once: true });
 }
 
+/** Aspetta che il browser abbia un momento libero (o al più un secondo e mezzo): il primo disegno passa avanti. */
+const whenIdle = () =>
+  new Promise<void>((resolve) => {
+    if (typeof requestIdleCallback === 'function') requestIdleCallback(() => resolve(), { timeout: 1500 });
+    else setTimeout(resolve, 0);
+  });
+
 const subscribe = (l: () => void) => {
   listeners.add(l);
   return () => listeners.delete(l);
 };
 const snapshot = () => cached;
-
-/**
- * Ultime righe ricevute dal backend (dati pubblici: modifiche, archiviazioni, tombstone).
- * Se il server non risponde, il catalogo si riconcilia con queste: le ricette archiviate o eliminate
- * non ricompaiono offline. Namespace separato per demo e live.
- */
-const ROWS_KEY = `pastata:${__DEMO__ ? 'demo' : 'live'}:recipe-rows:v1`;
-function readCachedRows(): RecipeRow[] | null {
-  try {
-    const raw = localStorage.getItem(ROWS_KEY);
-    const v = raw ? (JSON.parse(raw) as unknown) : null;
-    return Array.isArray(v) ? (v as RecipeRow[]) : null;
-  } catch {
-    return null;
-  }
-}
-function writeCachedRows(rows: RecipeRow[]) {
-  try {
-    localStorage.setItem(ROWS_KEY, JSON.stringify(rows));
-  } catch {
-    // Spazio esaurito: si tengono almeno i soli stati (senza dati) per non far riapparire ciò che è stato tolto.
-    try {
-      localStorage.setItem(
-        ROWS_KEY,
-        JSON.stringify(rows.filter((r) => r.status !== 'active').map((r) => ({ ...r, data: null }))),
-      );
-    } catch {
-      /* ignora */
-    }
-  }
-}
 
 export function CatalogProvider({ children }: { children: ReactNode }) {
   const base = useSyncExternalStore(subscribe, snapshot, snapshot);
@@ -147,6 +123,9 @@ export function CatalogProvider({ children }: { children: ReactNode }) {
     setSync('syncing');
     try {
       const [rows, s] = await Promise.all([b.listRecipeRows(), b.getSettings().catch(() => ({}))]);
+      // Con molte ricette aggiunte la riconciliazione tiene occupato il telefono per un po': prima si lascia
+      // disegnare la pagina con il ricettario di base, poi si lavora.
+      if (rows.length > 50) await whenIdle();
       // Zod (validazione delle righe remote) arriva solo qui, dopo il primo disegno.
       const { reconcile } = await import('@/domain/reconcile');
       const res = reconcile(base, rows, { staticArchivedIds: new Set(cachedArchived.map((r) => r.id)) });
@@ -155,7 +134,9 @@ export function CatalogProvider({ children }: { children: ReactNode }) {
       applyCategoryLabels((s as Record<string, unknown>).categories);
       setSettings(s);
       setSync('synced');
-      writeCachedRows(rows);
+      // La copia per l'uso offline può essere grande: si scrive quando la pagina è già aggiornata.
+      if (rows.length > 50) void whenIdle().then(() => writeCachedRows(rows));
+      else writeCachedRows(rows);
     } catch {
       // Backend in pausa o irraggiungibile: il catalogo statico resta usabile, con le ultime modifiche note.
       const cachedRows = readCachedRows();

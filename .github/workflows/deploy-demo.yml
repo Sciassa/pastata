@@ -1,8 +1,8 @@
 # Pubblica la VERSIONE DEMO su GitHub Pages (https://<utente>.github.io/pastata/).
 # - Parte da push sul branch main (o a mano su main): nessun altro branch viene pubblicato.
 # - Nessun segreto, nessun token personale: usa solo il GITHUB_TOKEN con i permessi minimi qui sotto.
-# - Il build demo si ferma se trova variabili Supabase; check-build blocca foto, segreti e codice Supabase.
-# - La versione live (Supabase) NON si pubblica da qui.
+# - check-build blocca foto, segreti, backend esterni e qualunque chiamata all'API vera: la demo vive solo nel browser.
+# - La versione vera (Cloudflare) NON si pubblica da qui: vedi deploy-production.yml.
 name: Demo su GitHub Pages
 
 on:
@@ -29,22 +29,19 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+          check-latest: true
           cache: npm
       - run: npm ci --no-audit --no-fund
       - name: Controlli di base
         run: |
           npm run catalog:check
-          npx tsc -b
+          npm run typecheck
           npx vitest run
-      - name: Build demo (con controllo di foto, segreti e Supabase)
+      - name: Build demo (con controllo di foto, segreti e chiamate esterne)
         run: npm run build:demo
-        env:
-          # vuote apposta: se qualcuno le aggiungesse al repository, il build demo si fermerebbe
-          VITE_SUPABASE_URL: ''
-          VITE_SUPABASE_PUBLISHABLE_KEY: ''
       - name: Nessun file privato nel repository pubblicato
         run: |
-          if git ls-files | grep -iE '(^|/)private/|\.(jpe?g|heic)$|whatsapp'; then
+          if git ls-files | grep -iE '(^|/)private/|\.(jpe?g|heic)$|whatsapp|(^|/)\.dev\.vars$'; then
             echo "File privati o foto JPEG tracciati in git: pubblicazione fermata." && exit 1
           fi
       - uses: actions/configure-pages@v5

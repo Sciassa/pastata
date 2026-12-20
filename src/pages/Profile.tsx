@@ -9,7 +9,6 @@ import { applyTheme, themeStore, type ThemePref } from '@/state/theme';
 import { useStore } from '@/state/storage';
 import { useToast } from '@/state/toast';
 import { useInstall } from '@/lib/install';
-import { backendConfigured } from '@/lib/env';
 import { SignInButton } from '@/components/Gate';
 import type { Proposal } from '@/lib/backend';
 import { Confirm } from '@/components/Sheet';
@@ -125,6 +124,7 @@ function Account() {
   const { status, user, role, signOut, backend } = useAuth();
   const toast = useToast();
   const [name, setName] = useState(user?.name ?? '');
+  const [confirmDelete, setConfirmDelete] = useState(false);
   return (
     <section className="band" aria-labelledby="h-account">
       <h2 id="h-account" className="t-h3">
@@ -181,6 +181,51 @@ function Account() {
           <button type="button" className="btn btn--ghost" onClick={() => void signOut().then(() => toast.show('Sei uscito. I dati personali in cache sono stati cancellati.'))}>
             <LogOut size={18} aria-hidden="true" /> Esci
           </button>
+          {backend?.deleteAccount && (
+            <div className="row-actions">
+              {backend.signOutEverywhere && (
+                <button
+                  type="button"
+                  className="link-btn"
+                  onClick={() =>
+                    void backend.signOutEverywhere!()
+                      .then(() => signOut().catch(() => undefined))
+                      .then(() => toast.show('Sei uscito da tutti i dispositivi.'))
+                      .catch(() => toast.show('Non riuscito: controlla la connessione.', { tone: 'error' }))
+                  }
+                >
+                  Esci da tutti i dispositivi
+                </button>
+              )}
+              <button type="button" className="link-btn link-btn--danger" onClick={() => setConfirmDelete(true)}>
+                Elimina il mio account
+              </button>
+              <Link to="/privacy" className="link-btn">
+                Privacy
+              </Link>
+            </div>
+          )}
+          <Confirm
+            open={confirmDelete}
+            title="Eliminare il tuo account?"
+            body={
+              <>
+                <p>Cancello il tuo profilo, il ruolo, gli accessi e le tue raccolte. Non si può annullare.</p>
+                <p className="t-small t-muted">Le pastate del diario sono ricordi condivisi: restano, senza più il collegamento al tuo account.</p>
+              </>
+            }
+            confirmLabel="Elimina account"
+            danger
+            onClose={() => setConfirmDelete(false)}
+            onConfirm={() => {
+              setConfirmDelete(false);
+              void backend
+                ?.deleteAccount?.()
+                .then(() => signOut().catch(() => undefined))
+                .then(() => toast.show('Account eliminato.'))
+                .catch((e: unknown) => toast.show(e instanceof Error && e.message ? e.message : 'Non riuscito: controlla la connessione.', { tone: 'error' }));
+            }}
+          />
         </>
       )}
     </section>
@@ -319,7 +364,7 @@ function Status() {
         <div>
           <dt>Database</dt>
           <dd>
-            {!backendConfigured
+            {status === 'unconfigured'
               ? 'non configurato'
               : sync === 'synced'
                 ? 'raggiungibile'
@@ -335,10 +380,10 @@ function Status() {
           <dd>{status === 'member' ? 'attivo' : status === 'unconfigured' ? 'non configurato' : status === 'offline' ? 'non verificabile' : 'non effettuato'}</dd>
         </div>
       </dl>
-      {sync === 'unavailable' && (
+      {sync === 'unavailable' && status !== 'unconfigured' && (
         <div className="callout">
           <p className="t-small">
-            Il database gratuito (Supabase) si mette in pausa dopo circa una settimana senza utilizzo. Il proprietario lo riattiva così: accedi a supabase.com, apri il progetto, premi “Restore project” e attendi qualche minuto. I dati restano dove sono.
+            Il server non risponde: può essere la connessione, oppure il limite giornaliero del servizio gratuito, che si azzera da solo a mezzanotte (ora UTC). Non c'è niente da riattivare a mano: le ricette restano consultabili e i dati sono al loro posto.
           </p>
         </div>
       )}

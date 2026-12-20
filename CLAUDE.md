@@ -4,22 +4,28 @@ Regalo di Natale di Pietro per Seppia (consegna 22.12.2026). Web app di ricette 
 Il nome è sempre e solo **PASTATA?!**.
 
 ## Regole non negoziabili
-- Il repository è **pubblico**: nessuna foto personale, nessun dato personale, nessun segreto. Le foto private stanno in `private/` (ignorata da git) e vanno solo nello storage privato Supabase.
+- Il repository è **pubblico**: nessuna foto personale, nessun dato personale, nessun segreto. Le foto private stanno in `private/` (ignorata da git) e vanno solo nell'archivio privato (Cloudflare KV, dietro l'API). Mai committare `.dev.vars`, `.wrangler/`, backup o codici regalo.
 - Non inventare ricordi, voti, date o ricette delle pastate reali. Solo Pastata #001 esiste (foto autentica; ingredienti noti: crema di peperoni, speck croccante, robiola; procedimento ignoto).
 - Niente prezzi in euro. Rating 1–5 con etichette (vedi `docs/RECIPE_RATING_METHODOLOGY.md`).
-- Niente servizi a pagamento, niente funzionalità finte in produzione.
+- Niente servizi a pagamento, niente funzionalità finte in produzione. Niente ping o traffico finto per tenere acceso qualcosa.
+- Si pubblica solo con `npm run deploy:*` (`scripts/ops/deploy.ts`): controlla gli identificativi del catalogo e torna alla versione precedente se i controlli falliscono. Il catalogo non ha un numero massimo di ricette (il 215 valeva solo per la preparazione iniziale del regalo). Le migrazioni D1 sono solo aggiunte e dichiarano `-- compat:` nella prima riga.
+- Permessi solo nel Worker (`worker/lib/authz.ts`): ogni rotta nuova ha il suo controllo di ruolo e il suo test. Nessuno diventa proprietario facendo solo l'accesso.
+- Le ricette di Seppia le scrive solo chi ha riscattato il regalo (`requireSeppia`), non il ruolo di proprietario. La riscrittura con l'AI non inventa e non si applica da sola: ogni risposta passa da `src/domain/rewrite/check.ts` e dall'approvazione di Seppia. Nessun fornitore AI a pagamento.
 
 ## Comandi
-- `npm run dev` · `npm run build` · `npm test` · `npm run test:e2e` · `npm run test:db` (Postgres locale)
+- `npm run dev` · `npm run build` · `npm test` (sito + API) · `npm run test:e2e` · `npm run test:e2e:worker` (stack vero in locale) · `npm run typecheck`
+- Backend in locale: `npm run setup:local`, poi `npm run dev:stack` (Worker + D1 + KV + accesso finto su `localhost:8788`). Comandi operativi (`cloudflare:*`, `deploy:*`, `owner:bootstrap`, `gift:*`, `backup:*`, `storage:*`, `account:relink`, `import:pastata-001`, `print:postcard`): tabella in `docs/OPERAZIONI_PIETRO.md`.
 - Demo nel browser (GitHub Pages, IndexedDB): `npm run dev:demo` · `npm run build:demo` · `npm run preview:demo` · `npm run test:e2e:demo`.
-  `__DEMO__` è sostituito al build: nel build live il codice demo non c'è. Mai variabili Supabase nella demo.
+  `__DEMO__` è sostituito al build: nel build live il codice demo non c'è. La demo non parla mai con l'API (`check-build` lo verifica).
 - `npm run catalog:build` rigenera `data/recipes.json` da `data/raw/*.json`; `npm run catalog:report` il report qualità.
 
 ## Dove sta cosa
 - Brief e decisioni: `docs/PROJECT_BRIEF.md`, `docs/DECISIONS.md`, stato: `docs/PROGRESS.md`
 - Design system: `docs/DESIGN_SYSTEM.md` · Prodotto: `PRODUCT.md`
 - Dati: `data/` (catalogo statico versionato), schema in `src/domain/schema.ts`
-- Backend: `supabase/migrations/`, test RLS in `supabase/tests/`
-- Deploy e consegna: `docs/DEPLOYMENT_GUIDE.md`, `docs/OWNER_HANDOVER.md`, prima del live `docs/LIVE_RELEASE_CHECKLIST.md`, lista corta `docs/RILASCIO_PASSO_PASSO.md`
+- Backend (da M09): Cloudflare Worker in `worker/` (API `/api/*`, D1, KV), schema in `worker/migrations/`, test in `worker/test/`, configurazione `wrangler.jsonc`, script in `scripts/ops/`. Architettura: `docs/M09_ARCHITECTURE.md`. Supabase non si usa più: `legacy/supabase/` è solo archivio.
+- Le ricette di Seppia (M10): `docs/M10_ARCHITECTURE.md`, riscrittura con l'AI `docs/M10_AI_REWRITE.md`, costi `docs/M10_COSTS.md`, prove `docs/M10_TEST_REPORT.md`, stato `docs/M10_PROGRESS.md`. Codice: `worker/routes/seppia.ts`, `worker/lib/ai.ts`, `src/domain/personal.ts`, `src/domain/rewrite/`, `src/pages/Seppia*.tsx`
+- Rilascio: guida passo passo `docs/OPERAZIONI_PIETRO.md`, riferimento `docs/DEPLOYMENT_GUIDE.md`, lista corta `docs/RILASCIO_PASSO_PASSO.md`, controlli `docs/LIVE_RELEASE_CHECKLIST.md`, stato `docs/M09_RELEASE_STATUS.md`
+- Regalo e consegna: `docs/GIFT_REDEMPTION.md`, `docs/OWNER_HANDOVER.md` · Guasti: `docs/DISASTER_RECOVERY.md`, accesso Google: `docs/GOOGLE_OAUTH_RECOVERY.md` · Costi: `docs/M09_COSTS_AND_LIMITS.md` · Sicurezza: `docs/M09_SECURITY_AUDIT.md`
 - Demo: `docs/DEMO_GUIDE.md` · QA visiva: `docs/DESIGN_QA_M3.md` (ultima), `docs/DESIGN_QA_RESTYLE.md`, screenshot in `docs/qa/`
 - Mascotte: `src/assets/mascots/` via `<Mascot name>`; usi e regole in `docs/DESIGN_SYSTEM.md` §6

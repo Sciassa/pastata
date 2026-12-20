@@ -1,4 +1,5 @@
 import { fold } from './text';
+import type { ALLERGENS } from './constants';
 
 /**
  * Normalizzazione degli ingredienti: serve a deduplicare, aggregare la lista della spesa e confrontare
@@ -131,3 +132,43 @@ export function dietFlags(ingredientNames: string[]): DietFlags {
     dairy: all.some((n) => DAIRY.test(n)),
   };
 }
+
+// Allergeni riconoscibili dai nomi degli ingredienti. Stesse regole per il catalogo di base (scripts/build-catalog.ts)
+// e per le ricette personali: servono a non dimenticarne uno, non sostituiscono la lettura delle etichette.
+const ALLERGEN_RULES: Array<[RegExp, (typeof ALLERGENS)[number]]> = [
+  [
+    /\b(?:parmigiano|pecorino|grana|mozzarella|burrata|ricotta|stracciatella|provola|scamorza|fontina|gorgonzola|taleggio|feta|mascarpone|formaggio(?! (?:vegetale|vegano|di anacardi))|cheddar|burro(?! (?:di arachidi|di cacao|vegetale|di anacardi|di mandorle))|panna(?! (?:vegetale|di soia|di avena|di cocco))|latte(?! (?:di cocco|di soia|di avena|di mandorl|di riso|vegetale))|yogurt(?! (?:di soia|vegetale|di cocco))|stracchino|caciocavallo|halloumi|robiola|ghee)/,
+    'latte',
+  ],
+  [/\b(?:uov|tuorl|(?:tagliatelle|pappardelle|fettuccine)(?! di semola)|maionese)/, 'uova'],
+  [
+    /\b(?:acciug|tonno|salmone|sgombro|sarde|bottarga|baccala|pesce|colatura|fish sauce|salsa di pesce|katsuobushi|dashi)/,
+    'pesce',
+  ],
+  [/\b(?:gamber|scampi|mazzancolle|granchio|astice|aragosta)/, 'crostacei'],
+  [/\b(?:cozze|vongole|calamar|seppi|polpo|totani|ricci di mare|ostric)/, 'molluschi'],
+  [/\b(?:noci\b|mandorl|nocciol|pistacch|anacard|pinoli|noci pecan|macadamia)/, 'frutta-a-guscio'],
+  [/arachid/, 'arachidi'],
+  [/soia|miso|tofu|edamame|tempeh/, 'soia'],
+  [/sesamo|tahina|tahini/, 'sesamo'],
+  [/\bsedano/, 'sedano'],
+  [/senape/, 'senape'],
+  [/\b(?:vino|aceto|mirin|sake)\b/, 'solfiti'],
+];
+
+export type Allergen = (typeof ALLERGENS)[number];
+
+/** Allergeni che gli ingredienti lasciano prevedere, con l'ingrediente che li ha fatti scattare. */
+export function allergenHints(ingredientNames: string[], pastaShape: string): Array<{ allergen: Allergen; because: string }> {
+  const folded = ingredientNames.map((n) => ({ name: n, f: fold(n) }));
+  const out: Array<{ allergen: Allergen; because: string }> = [];
+  const wheat = !['noodles', 'ramen', 'udon'].includes(pastaShape) || folded.some((n) => /grano|frumento|udon|ramen/.test(n.f));
+  if (wheat && !folded.some((n) => /senza glutine|di riso|di mais/.test(n.f))) out.push({ allergen: 'glutine', because: 'pasta di grano' });
+  for (const [re, a] of ALLERGEN_RULES) {
+    const hit = folded.find((n) => re.test(n.f));
+    if (hit) out.push({ allergen: a, because: hit.name });
+  }
+  return out;
+}
+
+export const detectAllergens = (ingredientNames: string[], pastaShape: string): Allergen[] => allergenHints(ingredientNames, pastaShape).map((h) => h.allergen);

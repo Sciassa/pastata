@@ -37,7 +37,7 @@ interface Discovered {
 export function QueueTab() {
   const { backend } = useAuth();
   const toast = useToast();
-  const [queue, setQueue] = useState<{ items: QueueItem[]; active: number; maxActive: number } | null>(null);
+  const [queue, setQueue] = useState<{ items: QueueItem[]; active: number } | null>(null);
   const [found, setFound] = useState<Discovered[]>([]);
   const [decisions, setDecisions] = useState<CatalogDecision[] | null>(null);
   const [error, setError] = useState(false);
@@ -46,7 +46,7 @@ export function QueueTab() {
   const load = useCallback(async () => {
     try {
       const [q, d, dec] = await Promise.all([
-        import('@data/queue/candidates.json').then((m) => m.default as unknown as { items: QueueItem[]; active: number; maxActive: number }),
+        import('@data/queue/candidates.json').then((m) => m.default as unknown as { items: QueueItem[]; active: number }),
         import('@data/queue/discovered.json').then((m) => (m.default as unknown as { items: Discovered[] }).items).catch(() => [] as Discovered[]),
         backend!.listCatalogDecisions(),
       ]);
@@ -81,14 +81,11 @@ export function QueueTab() {
   if (error) return <ErrorState title="Coda non disponibile">Riprova tra poco: la coda si carica dal sito, le decisioni dal database.</ErrorState>;
   if (!queue || !decisions) return <Loading />;
   const items = show === 'approvabili' ? queue.items.filter((i) => i.approvable) : queue.items;
-  const room = queue.maxActive - queue.active;
 
   return (
     <section className="queue">
       <p className="t-small t-muted">
-        In catalogo <span className="t-data">{queue.active}</span> ricette, massimo <span className="t-data">{queue.maxActive}</span>
-        {room <= 0 ? ': per approvarne una nuova, prima archiviane una.' : `: c'è posto per ${room}.`} Le approvazioni entrano nel catalogo con la
-        pubblicazione mensile, solo se i dati non sono cambiati nel frattempo.
+        Le approvazioni entrano nel catalogo con la pubblicazione mensile, solo se i dati non sono cambiati nel frattempo.
       </p>
       <div className="seg-row" role="radiogroup" aria-label="Cosa mostrare">
         {(
@@ -164,7 +161,7 @@ export function QueueTab() {
                   {stale && <span className="t-small basis-warn">I dati sono cambiati dopo la tua decisione: va ripresa.</span>}
                   {it.approvable && (
                     <>
-                      <button type="button" className="btn btn--primary btn--sm" disabled={current === 'approve' || room <= 0} onClick={() => void decide(it, 'approve')}>
+                      <button type="button" className="btn btn--primary btn--sm" disabled={current === 'approve'} onClick={() => void decide(it, 'approve')}>
                         <Check size={16} aria-hidden="true" /> Approva
                       </button>
                       <button type="button" className="btn btn--outline btn--sm" disabled={current === 'reject'} onClick={() => void decide(it, 'reject')}>
