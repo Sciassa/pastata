@@ -7,7 +7,7 @@ import { useToast } from '@/state/toast';
 import { useDiary, formatDiaryDate, averageScore } from '@/state/diary';
 import { SignedInOnly } from '@/components/Gate';
 import { Avatar } from '@/components/Avatar';
-import { FriendPicker, linkedUsernames, sameSet, useFriends } from '@/components/FriendPicker';
+import { FriendPicker, linkedUsernames, sameSet, saveMemoryPeople, useFriends } from '@/components/FriendPicker';
 import { PrivatePhoto } from '@/components/PrivatePhoto';
 import { BigNumber, Mascot, pad3 } from '@/components/Brand';
 import { Confirm, Sheet } from '@/components/Sheet';
@@ -316,7 +316,7 @@ function ShareSheet({ entry, onClose, onSaved }: { entry: DiaryEntry; onClose: (
     if (!backend) return;
     setBusy(true);
     try {
-      const saved = await backend.setMemoryPeople(entry.id, selected);
+      const saved = await saveMemoryPeople(backend, entry, selected);
       // Voti e foto di chi è stato tolto spariscono con lui: vale ciò che dice il server.
       onSaved(saved);
       const added = selected.filter((u) => !before.includes(u)).length;

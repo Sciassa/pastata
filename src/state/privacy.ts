@@ -7,8 +7,15 @@ import { clearPersonalStores, keptStoreKeys } from './storage';
  * Restano solo le preferenze non personali (il tema) e il catalogo pubblico.
  */
 
-/** Chiavi che non sono di nessuno: il catalogo pubblico in copia e, nei test, il finto database. */
-const PUBLIC_KEYS = [/^pastata:(live|demo):recipe-rows:/, /^pastata:e2e-db$/];
+/** Chiavi che non sono di nessuno: il catalogo pubblico in copia. */
+const PUBLIC_KEYS = [/^pastata:(live|demo):recipe-rows:/];
+/**
+ * Il backend delle prove tiene il suo finto «server» in localStorage: lo dichiara lui, da qui, così il suo nome
+ * esiste solo nel build delle prove e mai in quello vero (lo controlla `check-build`).
+ */
+export function keepOnDevice(key: RegExp): void {
+  PUBLIC_KEYS.push(key);
+}
 /** Di chi sono i dati personali su questo dispositivo (identificativo dell'account, mai l'email). */
 const DEVICE_ACCOUNT = 'pastata:device-account';
 

@@ -78,7 +78,7 @@ test('demo: accesso esplicito con persona di prova, niente Google', async ({ pag
   await page.locator('main').getByRole('link', { name: 'Entra nella versione demo' }).click();
   await page.getByRole('button', { name: 'Prova come Seppia' }).click();
   await expect(page).toHaveURL(/#\/diario$/);
-  await expect(page.getByRole('heading', { name: 'Diario delle pastate' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Il tuo diario' })).toBeVisible();
   await expect(page.getByRole('note')).toContainText('Sei Seppia');
 });
 
@@ -118,6 +118,54 @@ test('demo: diario con foto sintetica, persiste dopo il refresh, modifica ed eli
   await expect(page.getByText('Ancora nessuna pastata registrata')).toBeVisible();
   await page.reload();
   await expect(page.getByText('Ancora nessuna pastata registrata')).toBeVisible();
+  expect(outside).toEqual([]);
+});
+
+test('demo: ogni persona ha il suo diario; amici e ricordi condivisi funzionano tra le persone di prova', async ({ page }) => {
+  const outside = await start(page);
+  // Seppia e Pietro sono già amici; l'ospite non è amico di nessuno.
+  await enterAs(page, 'Seppia');
+  await go(page, '/diario/nuova');
+  await page.getByRole('radio', { name: 'Altra ricetta' }).click();
+  await page.getByLabel('Nome della ricetta').fill('Privata di Seppia');
+  await page.getByRole('radio', { name: 'Non so' }).click();
+  await page.getByRole('button', { name: 'Salva' }).click();
+  await expect(page.getByRole('heading', { name: 'Privata di Seppia' })).toBeVisible();
+  await go(page, '/diario/nuova');
+  await page.getByRole('radio', { name: 'Altra ricetta' }).click();
+  await page.getByLabel('Nome della ricetta').fill('Condivisa con Pietro');
+  await page.getByRole('radio', { name: 'Non so' }).click();
+  await page.locator('.friend-chip', { hasText: 'Pietro' }).click();
+  await page.getByRole('button', { name: 'Salva' }).click();
+  await expect(page.getByRole('heading', { name: 'Condivisa con Pietro' })).toBeVisible();
+  await expect(page.locator('.memory__person')).toContainText('invito in attesa');
+
+  // Pietro: vede solo l'invito; accetta e ritrova quel ricordo, non l'altro.
+  await enterAs(page, 'Pietro');
+  await go(page, '/diario');
+  await expect(page.locator('.album__item')).toHaveCount(0);
+  await expect(page.locator('.invite')).toContainText('Condivisa con Pietro');
+  await page.locator('.invite').getByRole('button', { name: 'Accetta' }).click();
+  await expect(page.locator('.album__item')).toHaveCount(1);
+  await expect(page.locator('.album__item')).toContainText('di @seppia');
+  await expect(page.locator('body')).not.toContainText('Privata di Seppia');
+  await page.reload();
+  await expect(page.locator('.album__item')).toHaveCount(1);
+
+  // L'ospite ha un account qualsiasi: diario vuoto, nessun amico; trova Seppia solo con lo username esatto.
+  await enterAs(page, 'Ospite');
+  await go(page, '/diario');
+  await expect(page.getByText('Ancora nessuna pastata registrata')).toBeVisible();
+  await go(page, '/amici');
+  await expect(page.getByText('Qui non c’è ancora nessuno.')).toBeVisible();
+  await page.getByLabel('Username esatto').fill('seppia');
+  await page.getByRole('button', { name: 'Cerca' }).click();
+  await page.locator('.person-card').getByRole('button', { name: "Chiedi l'amicizia" }).click();
+  await expect(page.locator('.person-card')).toContainText('Richiesta inviata');
+  await enterAs(page, 'Seppia');
+  await go(page, '/notifiche');
+  await expect(page.locator('.notif.is-unread').first()).toBeVisible();
+  await expect(page.locator('.notif-list')).toContainText("Ospite ti ha chiesto l'amicizia");
   expect(outside).toEqual([]);
 });
 

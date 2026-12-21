@@ -6,7 +6,7 @@ import { useAuth } from '@/state/auth';
 import { useToast } from '@/state/toast';
 import { useDiary } from '@/state/diary';
 import { SignedInOnly } from '@/components/Gate';
-import { FriendPicker, linkedUsernames, sameSet, useFriends } from '@/components/FriendPicker';
+import { FriendPicker, linkedUsernames, sameSet, saveMemoryPeople, useFriends } from '@/components/FriendPicker';
 import { PrivatePhoto } from '@/components/PrivatePhoto';
 import { StorageNotice } from '@/components/StorageNotice';
 import { TagInput } from '@/components/Filters';
@@ -211,7 +211,7 @@ function Form({ existing }: { existing?: DiaryEntry }) {
       let invited = 0;
       if (!sameSet(linkedUsernames(saved.people), people)) {
         try {
-          const withPeople = await backend.setMemoryPeople(saved.id, people);
+          const withPeople = await saveMemoryPeople(backend, saved, people);
           invited = people.filter((u) => !linkedUsernames(saved.people).includes(u)).length;
           current = withPeople;
           upsertLocal(current);
@@ -248,6 +248,9 @@ function Form({ existing }: { existing?: DiaryEntry }) {
         <p className="t-muted">Scrivi solo quello che ricordi: tutto tranne il numero è facoltativo. Il ricordo nasce privato.</p>
       </header>
 
+      {/* Due colonne su schermo largo: a sinistra che cosa, quando e con chi; a destra il racconto e le foto. */}
+      <div className="diary-form__cols">
+      <div className="diary-form__main">
       <div className="field field--inline">
         <label htmlFor="d-num">Numero</label>
         <input id="d-num" className="input input--short t-data" type="number" min={1} max={9999} value={number || ''} onChange={(e) => setNumber(Number(e.target.value))} required aria-invalid={usedNumber} />
@@ -388,6 +391,8 @@ function Form({ existing }: { existing?: DiaryEntry }) {
         {people.length > 0 && <p className="t-small t-faint">Gli amici che inviti mettono il loro voto da soli, dopo aver accettato.</p>}
       </fieldset>
 
+      </div>
+      <div className="diary-form__side">
       <fieldset className="field">
         <legend>Da rifare?</legend>
         <div className="seg-row" role="radiogroup">
@@ -474,6 +479,9 @@ function Form({ existing }: { existing?: DiaryEntry }) {
           </ul>
         )}
       </fieldset>
+
+      </div>
+      </div>
 
       <div className="form__actions">
         <Link to={existing ? `/diario/${existing.id}` : '/diario'} className="btn btn--ghost">

@@ -7,6 +7,7 @@
 import type { RecipeRow } from '@/domain/reconcile';
 import type { ModelOutput } from '@/domain/rewrite/types';
 import { isAvatar, normalizeUsername, type Avatar } from '@/domain/social';
+import { keepOnDevice } from '@/state/privacy';
 import { createLocalSeppia, seedSeppia, type LocalWork } from './seppia-local';
 import * as social from './social-local';
 import { BackendError, PRIVATE_SETTINGS, type Backend, type CatalogDecision, type Invite, type Proposal, type Member, type Role, type SessionUser, type SettingKey, type StorageInfo } from './types';
@@ -56,6 +57,8 @@ export interface E2ELoginOptions {
 }
 
 export function createMemoryBackend(): Backend {
+  // Il finto «server» sta in localStorage: la pulizia dei dati personali all'uscita non deve cancellarlo.
+  keepOnDevice(new RegExp(`^${KEY}$`));
   let db = load();
   const listeners = new Set<(u: SessionUser | null) => void>();
   const save = () => localStorage.setItem(KEY, JSON.stringify(db));

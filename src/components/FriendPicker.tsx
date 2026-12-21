@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { Check } from 'lucide-react';
 import { useAuth } from '@/state/auth';
-import type { MemoryPerson, Person } from '@/lib/backend';
+import type { Backend, DiaryEntry, MemoryPerson, Person } from '@/lib/backend';
 import { Avatar } from './Avatar';
 
 const STATUS_NOTE: Record<MemoryPerson['status'], string> = {
@@ -71,3 +71,13 @@ export function FriendPicker({ friends, linked = [], selected, onChange }: { fri
 /** Chi è collegato al ricordo adesso (in attesa o accettato): è l'elenco da cui parte la scelta. */
 export const linkedUsernames = (people: MemoryPerson[]) => people.filter((p) => p.status !== 'declined').map((p) => p.username);
 export const sameSet = (a: string[], b: string[]) => a.length === b.length && a.every((x) => b.includes(x));
+
+/**
+ * Salva l'elenco delle persone collegate a un ricordo. Chi aveva rifiutato e viene scelto di nuovo va prima tolto e
+ * poi invitato da capo (un invito rifiutato non torna «in attesa» da solo): due richieste, solo in quel caso raro.
+ */
+export async function saveMemoryPeople(backend: Backend, entry: Pick<DiaryEntry, 'id' | 'people'>, selected: string[]): Promise<DiaryEntry> {
+  const again = entry.people.filter((p) => p.status === 'declined' && selected.includes(p.username)).map((p) => p.username);
+  if (again.length) await backend.setMemoryPeople(entry.id, selected.filter((u) => !again.includes(u)));
+  return backend.setMemoryPeople(entry.id, selected);
+}
