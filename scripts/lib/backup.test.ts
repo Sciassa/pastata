@@ -10,6 +10,8 @@ import {
   planPhotoRestore,
   restoreSql,
   sha256,
+  SOCIAL_BACKFILL_SQL,
+  SOCIAL_MIGRATION,
   sqlValue,
   verifyBackup,
   type Manifest,
@@ -119,7 +121,10 @@ describe('backup completo', () => {
     );
     const lines = sql.trim().split('\n');
     expect(lines[0]).toBe('PRAGMA defer_foreign_keys = true;');
-    expect(lines.slice(1).map((l) => l.split(' ')[2])).toEqual(['users', 'diary_entries', 'diary_photos']);
+    // Il manifest di prova è di un backup precedente agli account personali: dopo le righe, il ripristino assegna
+    // ogni ricordo a chi l'aveva scritto (le stesse due istruzioni della migrazione 0005).
+    expect(lines.slice(1).map((l) => (l.startsWith('INSERT') ? l.split(' ')[2] : l))).toEqual(['users', 'diary_entries', 'diary_photos', ...SOCIAL_BACKFILL_SQL]);
+    expect(restoreSql({ users: [{ id: E2 }] }, { ...manifest([]), migrations: ['0001_init.sql', SOCIAL_MIGRATION] })).not.toContain('UPDATE');
     expect(sql).toContain(a.key);
     expect(sql).not.toContain(uuid('b'));
     expect(sql).not.toContain(uuid('c'));
