@@ -537,6 +537,7 @@
   min-width: 0;
 }
 .friends__block--hot {
+  margin-bottom: var(--s-6);
   padding: var(--s-4);
   border: 1.5px solid var(--c-red);
   border-radius: var(--r-lg);
@@ -704,9 +705,28 @@
     border-color: var(--c-ink);
   }
 }
+.notifications__grid {
+  display: grid;
+  gap: var(--s-6);
+  align-items: start;
+}
+.notifications__aside {
+  display: grid;
+  gap: var(--s-3);
+  padding: var(--s-5);
+  border-radius: var(--r-lg);
+  background: var(--c-pasta-soft);
+}
 @media (min-width: 1100px) {
   .notifications .state {
     padding-block: var(--s-8);
+  }
+  .notifications__grid {
+    grid-template-columns: minmax(0, 1.9fr) minmax(280px, 1fr);
+    gap: var(--s-7);
+  }
+  .notif-list {
+    max-width: none;
   }
 }
 
@@ -776,7 +796,19 @@
   }
 }
 @media (min-width: 1100px) {
+  /* Su schermo largo: a sinistra di che cosa si tratta, a destra gli inviti. */
+  .invites {
+    grid-template-columns: minmax(240px, 340px) minmax(0, 1fr);
+    gap: var(--s-3) var(--s-7);
+    align-items: start;
+  }
+  .invites > h2,
+  .invites > p {
+    grid-column: 1;
+  }
   .invites__list {
+    grid-column: 2;
+    grid-row: 1 / span 2;
     grid-template-columns: repeat(auto-fill, minmax(520px, 1fr));
   }
 }

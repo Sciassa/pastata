@@ -138,30 +138,30 @@ function Friends() {
   const empty = overview.friends.length + overview.received.length + overview.sent.length === 0;
 
   return (
+    <>
+      {overview.received.length > 0 && (
+        <section className="friends__block friends__block--hot" aria-labelledby="h-received">
+          <h2 id="h-received" className="kicker kicker--red">
+            Ti hanno chiesto l'amicizia
+          </h2>
+          <ul className="people-list" role="list">
+            {overview.received.map((p) => (
+              <li key={p.username}>
+                <PersonLine person={p}>
+                  <button type="button" className="btn btn--primary" disabled={busy === p.username} onClick={() => void act(p, 'accept')}>
+                    <Check size={16} aria-hidden="true" /> Accetta
+                  </button>
+                  <button type="button" className="btn btn--ghost" disabled={busy === p.username} onClick={() => void act(p, 'decline')}>
+                    Rifiuta
+                  </button>
+                </PersonLine>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     <div className="friends__grid">
       <div className="friends__main">
-        {overview.received.length > 0 && (
-          <section className="friends__block friends__block--hot" aria-labelledby="h-received">
-            <h2 id="h-received" className="kicker kicker--red">
-              Ti hanno chiesto l'amicizia
-            </h2>
-            <ul className="people-list" role="list">
-              {overview.received.map((p) => (
-                <li key={p.username}>
-                  <PersonLine person={p}>
-                    <button type="button" className="btn btn--primary" disabled={busy === p.username} onClick={() => void act(p, 'accept')}>
-                      <Check size={16} aria-hidden="true" /> Accetta
-                    </button>
-                    <button type="button" className="btn btn--ghost" disabled={busy === p.username} onClick={() => void act(p, 'decline')}>
-                      Rifiuta
-                    </button>
-                  </PersonLine>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
-
         <section className="friends__block" aria-labelledby="h-friends">
           <h2 id="h-friends" className="kicker">
             I tuoi amici{overview.friends.length ? ` · ${overview.friends.length}` : ''}
@@ -352,6 +352,7 @@ function Friends() {
         }}
       />
     </div>
+    </>
   );
 }
 

@@ -107,6 +107,7 @@ function List() {
           <p>Qui arrivano le richieste di amicizia, gli inviti ai ricordi e le foto nuove nelle pastate condivise. Niente email, niente notifiche sul telefono: le trovi quando apri PASTATA?!.</p>
         </EmptyState>
       ) : (
+        <div className="notifications__grid">
         <ul className="notif-list" role="list">
           {items.map((n) => (
             <li key={n.id}>
@@ -127,6 +128,19 @@ function List() {
             </li>
           ))}
         </ul>
+        <aside className="notifications__aside">
+          <p className="kicker">Come funzionano</p>
+          <p className="t-small t-muted">Arrivano qui le richieste di amicizia, gli inviti ai ricordi e le foto nuove nelle pastate condivise. Niente email e niente avvisi sul telefono: le trovi quando apri PASTATA?!.</p>
+          <div className="row-actions">
+            <Link to="/amici" className="btn btn--ghost">
+              Amici
+            </Link>
+            <Link to="/diario" className="btn btn--ghost">
+              Diario
+            </Link>
+          </div>
+        </aside>
+        </div>
       )}
     </>
   );
