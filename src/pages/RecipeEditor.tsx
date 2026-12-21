@@ -23,7 +23,7 @@ import { classifyAvailability } from '@/domain/availability';
 import { dietFlags } from '@/domain/ingredients';
 import { nextNumber } from '@/domain/reconcile';
 import { canonicalUrl, shortHash, slugify } from '@/domain/text';
-import { MembersOnly } from '@/components/Gate';
+import { SignedInOnly } from '@/components/Gate';
 import { ChipToggle } from '@/components/Filters';
 import { IllustrationFields, IngredientRows, RatingChoice, StepRows } from '@/components/RecipeFields';
 import { RecipeVisual } from '@/components/RecipeVisual';
@@ -101,9 +101,9 @@ export default function RecipeEditor() {
   usePageTitle(id ? 'Modifica ricetta' : 'Nuova ricetta', { noindex: true });
   return (
     <div className="page wrap page--narrow">
-      <MembersOnly what="la modifica delle ricette">
+      <SignedInOnly what="la modifica delle ricette">
         <Gatekeeper id={id} />
-      </MembersOnly>
+      </SignedInOnly>
     </div>
   );
 }

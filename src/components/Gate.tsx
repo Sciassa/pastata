@@ -36,16 +36,16 @@ export function SignInButton({ next, className = 'btn btn--ink' }: { next?: stri
 }
 
 /**
- * Mostra i contenuti privati solo ai membri invitati. La protezione vera è sul server:
- * questo componente evita solo di mostrare schermate inutili.
+ * Mostra le pagine personali (diario, amici, notifiche) a chi ha fatto l'accesso: ogni account ha le sue.
+ * La protezione vera è sul server; questo componente evita solo di mostrare schermate inutili.
  */
-export function MembersOnly({ children, what = 'il diario' }: { children: ReactNode; what?: string }) {
-  const { status, user, signOut, refreshRole } = useAuth();
+export function SignedInOnly({ children, what = 'il diario' }: { children: ReactNode; what?: string }) {
+  const { status, refreshRole } = useAuth();
   if (status === 'loading') return <Loading label="Controllo l'accesso" />;
-  if (status === 'member') return <>{children}</>;
+  if (status === 'user') return <>{children}</>;
   if (status === 'unconfigured')
     return (
-      <EmptyState title="Area privata non ancora attiva" pose="seppia" action={<Link to="/profilo#stato" className="btn btn--ghost">Dettagli</Link>}>
+      <EmptyState title="Gli account non sono ancora attivi" pose="seppia" action={<Link to="/profilo#stato" className="btn btn--ghost">Dettagli</Link>}>
         <p>Il ricettario funziona già. Per {what} serve completare la configurazione dell'accesso: è un passaggio descritto nella guida di pubblicazione.</p>
       </EmptyState>
     );
@@ -65,25 +65,10 @@ export function MembersOnly({ children, what = 'il diario' }: { children: ReactN
         </p>
       </ErrorState>
     );
-  if (status === 'outsider')
-    return (
-      <EmptyState
-        title="Questo account non è invitato"
-        pose="seppia"
-        action={
-          <button type="button" className="btn btn--ghost" onClick={() => void signOut()}>
-            Esci
-          </button>
-        }
-      >
-        <p>
-          Hai fatto l'accesso come <strong>{user?.email}</strong>, ma {what} è riservato alle persone invitate dal proprietario.
-        </p>
-      </EmptyState>
-    );
   return (
     <EmptyState title={`Per ${what} serve l'accesso`} pose="seppia" action={<SignInButton />}>
-      <p>Il ricettario è aperto a tutti; le pastate cucinate, le foto e i voti restano privati.</p>
+      <p>Accedi con Google per creare il tuo diario, salvare le tue pastate e condividere i ricordi con gli amici.</p>
+      <p className="t-small">Il ricettario resta aperto a tutti; quello che scrivi tu lo vedi solo tu, finché non inviti qualcuno.</p>
     </EmptyState>
   );
 }

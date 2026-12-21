@@ -4,26 +4,15 @@
  * Tutto resta in questo browser: IndexedDB per dati e foto (le foto come Blob, mai Base64 in localStorage),
  * localStorage solo per la persona scelta. Nessuna richiesta di rete, nessun account reale, nessun token.
  * Le persone sono finte e i loro ruoli valgono solo qui: non esistono nella versione vera e non vi si possono importare.
- * Le regole di accesso imitano le policy RLS, perché la demo mostri lo stesso comportamento della versione vera.
+ * Le regole sono quelle del server (account personali, diario privato, amici, ricordi condivisi: `social-local.ts`),
+ * perché la demo mostri lo stesso comportamento della versione vera.
  */
 import { z } from 'zod';
 import type { RecipeRow } from '@/domain/reconcile';
+import type { Avatar } from '@/domain/social';
 import { cleanWorks, createLocalSeppia, seedSeppia, type LocalWork } from './seppia-local';
-import {
-  BackendError,
-  PRIVATE_SETTINGS,
-  type Backend,
-  type CollectionKind,
-  type DiaryEntry,
-  type DiaryPhoto,
-  type Invite,
-  type Member,
-  type Role,
-  type SessionUser,
-  type SettingKey,
-  type Proposal,
-  type CatalogDecision,
-} from './types';
+import * as social from './social-local';
+import { BackendError, PRIVATE_SETTINGS, type Backend, type Invite, type Member, type Role, type SessionUser, type SettingKey, type Proposal, type CatalogDecision } from './types';
 
 // La CSP vieta eval: Zod non prova nemmeno a compilare i validatori con new Function.
 z.config({ jitless: true });
@@ -31,7 +20,7 @@ z.config({ jitless: true });
 export const DEMO_DB_NAME = 'pastata-demo';
 const DB_VERSION = 1;
 /** Versione del documento salvato. Se cambia la forma dei dati, aggiungere un passo in MIGRATIONS. */
-export const DEMO_SCHEMA = 1;
+export const DEMO_SCHEMA = 2;
 const SESSION_KEY = 'pastata-demo:persona';
 const MAX_IMPORT_BYTES = 80 * 1024 * 1024;
 const MAX_PHOTO_BYTES = 6 * 1024 * 1024;
@@ -40,26 +29,30 @@ export type DemoPersonaId = 'seppia' | 'pietro' | 'ospite';
 export interface DemoPersona {
   id: DemoPersonaId;
   name: string;
-  role: Role;
+  /** Ruolo nel ricettario; null = nessuno, come la maggior parte delle persone nella versione vera. */
+  role: Role | null;
+  username: string;
+  avatar: Avatar;
   blurb: string;
 }
 /** Persone di prova. Indirizzi nel dominio riservato .invalid: non sono e non possono essere email reali. */
 export const DEMO_PERSONAS: readonly DemoPersona[] = [
-  { id: 'seppia', name: 'Seppia', role: 'owner', blurb: 'Chi ha ricevuto il regalo: le sue ricette, diario, accessi, backup.' },
-  { id: 'pietro', name: 'Pietro', role: 'collaborator', blurb: 'Collaboratore: scrive e corregge il diario, propone ricette.' },
-  { id: 'ospite', name: 'Ospite', role: 'member', blurb: 'Invitato: legge e scrive nel diario, niente pannello.' },
+  { id: 'seppia', name: 'Seppia', role: 'owner', username: 'seppia', avatar: 'seppia', blurb: 'Chi ha ricevuto il regalo: gestisce il ricettario, scrive le sue ricette, ha il suo diario.' },
+  { id: 'pietro', name: 'Pietro', role: 'collaborator', username: 'pietro', avatar: 'scimmia', blurb: 'Collaboratore del ricettario e amico di Seppia: possono invitarsi ai ricordi.' },
+  { id: 'ospite', name: 'Ospite', role: null, username: 'ospite', avatar: 'pastata', blurb: 'Un account qualsiasi: il suo diario privato, nessun ruolo, ancora nessun amico.' },
 ];
 const personaUser = (p: DemoPersona): SessionUser => ({ id: `demo-${p.id}`, email: `${p.id}@demo.invalid`, name: p.name });
+const PERSONA_IDS: ReadonlySet<string> = new Set(DEMO_PERSONAS.map((p) => personaUser(p).id));
+const FALLBACK_OWNER = personaUser(DEMO_PERSONAS[0]!).id;
 
-interface DemoState {
+interface DemoState extends social.SocialStore {
   schema: number;
   createdAt: string;
+  /** Chi ha un ruolo nel ricettario (non è l'elenco degli account: quello è `users`). */
   members: Member[];
   invites: Invite[];
   recipes: RecipeRow[];
   settings: Partial<Record<SettingKey, unknown>>;
-  collections: Array<{ userId: string; recipeId: string; kind: CollectionKind }>;
-  diary: DiaryEntry[];
   /** M07: assenti negli stati salvati prima di questa versione (si leggono come vuoti). */
   proposals?: Proposal[];
   decisions?: CatalogDecision[];
@@ -68,21 +61,41 @@ interface DemoState {
 }
 
 const now = () => new Date().toISOString();
+/** Profili già pronti per le persone di prova; Seppia e Pietro sono amici (come dopo il regalo), l'Ospite no. */
+function seedPeople(s: social.SocialStore) {
+  for (const p of DEMO_PERSONAS) {
+    const u = social.ensureUser(s, personaUser(p), { username: p.username, avatar: p.avatar });
+    u.username ??= p.username;
+  }
+}
 function freshState(): DemoState {
-  return {
+  const s: DemoState = {
+    ...social.emptySocial(),
     schema: DEMO_SCHEMA,
     createdAt: now(),
-    members: DEMO_PERSONAS.map((p) => ({ userId: personaUser(p).id, email: personaUser(p).email, displayName: p.name, role: p.role, createdAt: now() })),
+    members: DEMO_PERSONAS.flatMap((p) => (p.role ? [{ userId: personaUser(p).id, email: personaUser(p).email, displayName: p.name, role: p.role, createdAt: now() }] : [])),
     invites: [],
     recipes: [],
     settings: {},
-    collections: [],
-    diary: [],
   };
+  seedPeople(s);
+  s.friendships.push({ a: 'demo-pietro', b: 'demo-seppia', status: 'accepted', requestedBy: 'demo-pietro', at: now() });
+  return s;
 }
 
-/** Passi di migrazione: chiave = versione di partenza. Oggi non ce ne sono (schema 1). */
-const MIGRATIONS: Record<number, (s: DemoState) => DemoState> = {};
+/** Passi di migrazione: chiave = versione di partenza. */
+const MIGRATIONS: Record<number, (s: DemoState) => DemoState> = {
+  // 1 → 2: dal diario comune ai diari personali. Ogni pastata resta a chi l'aveva scritta (o a Seppia, se non si sa).
+  1: (old) => {
+    const { diary, ...rest } = old as DemoState & { diary?: unknown };
+    const s: DemoState = { ...social.emptySocial(), ...rest, collections: (rest.collections ?? []).filter((c) => PERSONA_IDS.has(c.userId)) };
+    seedPeople(s);
+    // Nel diario comune si vedevano già tutto: restano almeno amici, così possono invitarsi ai ricordi.
+    s.friendships.push({ a: 'demo-pietro', b: 'demo-seppia', status: 'accepted', requestedBy: 'demo-pietro', at: now() });
+    s.entries = social.cleanEntries(diary, PERSONA_IDS, FALLBACK_OWNER);
+    return s;
+  },
+};
 export function migrateDemoState(raw: unknown): DemoState {
   if (!raw || typeof raw !== 'object') return freshState();
   let s = raw as DemoState;
@@ -181,11 +194,17 @@ export interface DemoControls {
   signInAs(id: DemoPersonaId): Promise<void>;
   /** File JSON con dati e foto della demo. Persone e ruoli non sono inclusi. */
   exportAll(): Promise<Blob>;
-  /** Sostituisce diario, foto, ricette e impostazioni con quelli del file. Persone e ruoli non si importano. */
+  /** Sostituisce diari, foto, ricette e impostazioni con quelli del file. Persone, ruoli e amicizie non si importano. */
   importAll(file: Blob): Promise<{ entries: number; photos: number }>;
   /** Cancella tutto ciò che la demo ha salvato in questo browser. */
   reset(): Promise<void>;
   usage(): Promise<{ usage: number; quota: number } | null>;
+}
+
+interface PhotoOps {
+  put?: Array<[string, Blob]>;
+  del?: string[];
+  clear?: boolean;
 }
 
 export function createDemoBackend(): Backend & { demo: DemoControls } {
@@ -197,6 +216,14 @@ export function createDemoBackend(): Backend & { demo: DemoControls } {
   let state: DemoState | null = null;
   const listeners = new Set<(u: SessionUser | null) => void>();
   const urls = new Map<string, string>();
+  /** Gli indirizzi temporanei delle foto valgono per una persona sola: cambiando persona si buttano tutti. */
+  const forgetUrls = (paths?: string[]) => {
+    for (const p of paths ?? [...urls.keys()]) {
+      const u = urls.get(p);
+      if (u) URL.revokeObjectURL(u);
+      urls.delete(p);
+    }
+  };
 
   async function load(): Promise<DemoState> {
     if (state) return state;
@@ -206,25 +233,31 @@ export function createDemoBackend(): Backend & { demo: DemoControls } {
     seedSeppia(state);
     return state;
   }
-  /** Scrive il nuovo stato (e le foto) in un'unica transazione: o tutto o niente. */
-  async function commit(mut: (s: DemoState) => void, photos: { put?: Array<[string, Blob]>; del?: string[]; clear?: boolean } = {}) {
+  /** Scrive il nuovo stato (e le foto) in un'unica transazione: o tutto o niente. Se `mut` lancia un errore non si salva nulla. */
+  async function commit<T>(mut: (s: DemoState) => T, photos: (out: T) => PhotoOps = () => ({})): Promise<T> {
     const cur = await load();
     const next = structuredClone(cur);
-    mut(next);
+    const out = mut(next);
+    const ops = photos(out);
     const db = await conn();
     try {
       const tx = db.transaction(['state', 'photos'], 'readwrite');
       const ps = tx.objectStore('photos');
-      if (photos.clear) ps.clear();
-      photos.del?.forEach((p) => ps.delete(p));
-      photos.put?.forEach(([p, b]) => ps.put(b, p));
+      if (ops.clear) ps.clear();
+      ops.del?.forEach((p) => ps.delete(p));
+      ops.put?.forEach(([p, b]) => ps.put(b, p));
       tx.objectStore('state').put(next, 'db');
       await done(tx);
     } catch (e) {
       throw wrap(e);
     }
     state = next;
+    if (ops.clear) forgetUrls();
+    else if (ops.del?.length) forgetUrls(ops.del);
+    return out;
   }
+  /** Una modifica che può togliere foto: i file tolti dallo stato si cancellano nella stessa transazione. */
+  const dropping = (mut: (s: DemoState) => string[]) => commit(mut, (del) => ({ del })).then(() => undefined);
 
   const persona = (): DemoPersona | null => {
     try {
@@ -238,6 +271,7 @@ export function createDemoBackend(): Backend & { demo: DemoControls } {
     const p = persona();
     return p ? personaUser(p) : null;
   };
+  const uid = () => user()?.id ?? null;
   const role = (s: DemoState): Role | null => {
     const u = user();
     return u ? (s.members.find((m) => m.userId === u.id)?.role ?? null) : null;
@@ -248,16 +282,21 @@ export function createDemoBackend(): Backend & { demo: DemoControls } {
   const access = async () => {
     const s = await load();
     const r = role(s);
-    return { s, r, uid: user()?.id ?? null, member: r !== null, editor: r === 'collaborator' || r === 'owner', owner: r === 'owner' };
+    const id = uid();
+    if (!id) throw new BackendError('Accesso richiesto.', 'auth');
+    return { s, r, uid: id, hasRole: r !== null, owner: r === 'owner' };
   };
   const emit = () => listeners.forEach((l) => l(user()));
   const lastOwner = (s: DemoState, userId: string) => s.members.find((m) => m.userId === userId)?.role === 'owner' && s.members.filter((m) => m.role === 'owner').length < 2;
+  // Nella demo «Seppia» è la persona di prova con quel nome: simula chi ha riscattato il regalo.
+  const isSeppia = () => persona()?.id === 'seppia';
 
   const demo: DemoControls = {
     personas: DEMO_PERSONAS,
     current: persona,
     async signInAs(id) {
       if (!DEMO_PERSONAS.some((p) => p.id === id)) throw new BackendError('Persona sconosciuta.', 'invalid');
+      forgetUrls();
       localStorage.setItem(SESSION_KEY, id);
       emit();
     },
@@ -265,13 +304,13 @@ export function createDemoBackend(): Backend & { demo: DemoControls } {
       const s = await load();
       const db = await conn();
       const photos: Array<{ path: string; dataUrl: string }> = [];
-      for (const e of s.diary) {
+      for (const e of s.entries) {
         for (const p of e.photos) {
           const b = await get<Blob>(db, 'photos', p.path);
           if (b) photos.push({ path: p.path, dataUrl: await blobToDataUrl(b) });
         }
       }
-      const out = { format: 'pastata-demo-export', schema: DEMO_SCHEMA, exportedAt: now(), data: { recipes: s.recipes, settings: s.settings, collections: s.collections, diary: s.diary, seppia: s.seppia ?? [] }, photos };
+      const out = { format: 'pastata-demo-export', schema: DEMO_SCHEMA, exportedAt: now(), data: { recipes: s.recipes, settings: s.settings, collections: s.collections, diary: s.entries, seppia: s.seppia ?? [] }, photos };
       return new Blob([JSON.stringify(out)], { type: 'application/json' });
     },
     async importAll(file) {
@@ -283,8 +322,9 @@ export function createDemoBackend(): Backend & { demo: DemoControls } {
         throw new BackendError('Questo file non è un\'esportazione della demo di PASTATA?!.', 'invalid');
       }
       if (parsed.schema > DEMO_SCHEMA) throw new BackendError('File creato da una versione più recente della demo.', 'invalid');
-      const personaIds = new Set(DEMO_PERSONAS.map((p) => personaUser(p).id));
-      const wanted = new Set(parsed.data.diary.flatMap((e) => e.photos.map((p) => p.path)));
+      // Anche i file della versione precedente (diario comune): ogni pastata va a chi l'aveva scritta.
+      const entries = social.cleanEntries(parsed.data.diary, PERSONA_IDS, FALLBACK_OWNER);
+      const wanted = new Set(entries.flatMap((e) => e.photos.map((p) => p.path)));
       const put: Array<[string, Blob]> = [];
       for (const p of parsed.photos) {
         if (!wanted.has(p.path)) continue;
@@ -294,24 +334,22 @@ export function createDemoBackend(): Backend & { demo: DemoControls } {
       }
       await commit(
         (s) => {
-          // Persone, ruoli e inviti restano quelli della demo: non si importano mai.
+          // Persone, ruoli, inviti e amicizie restano quelli della demo: non si importano mai.
           s.recipes = parsed.data.recipes as RecipeRow[];
           // File salvato prima che la sezione esistesse: si riparte con la ricetta di esempio.
           s.seppia = cleanWorks(parsed.data.seppia);
           seedSeppia(s);
           s.settings = Object.fromEntries(Object.entries(parsed.data.settings).filter(([k]) => SETTING_KEYS.includes(k as SettingKey)));
-          s.collections = parsed.data.collections.filter((c) => personaIds.has(c.userId));
-          s.diary = parsed.data.diary as unknown as DiaryEntry[];
+          s.collections = parsed.data.collections.filter((c) => PERSONA_IDS.has(c.userId));
+          s.entries = entries;
+          s.notifications = [];
         },
-        { clear: true, put },
+        () => ({ clear: true, put }),
       );
-      urls.forEach((u) => URL.revokeObjectURL(u));
-      urls.clear();
-      return { entries: parsed.data.diary.length, photos: put.length };
+      return { entries: entries.length, photos: put.length };
     },
     async reset() {
-      urls.forEach((u) => URL.revokeObjectURL(u));
-      urls.clear();
+      forgetUrls();
       state = null;
       const db = await dbp?.catch(() => null);
       db?.close();
@@ -333,8 +371,7 @@ export function createDemoBackend(): Backend & { demo: DemoControls } {
   };
 
   const seppia = createLocalSeppia({
-    // Nella demo «Seppia» è la persona di prova con quel nome: simula chi ha riscattato il regalo.
-    allowed: () => persona()?.id === 'seppia',
+    allowed: isSeppia,
     read: load,
     write: (mut) => commit(mut),
   });
@@ -353,27 +390,62 @@ export function createDemoBackend(): Backend & { demo: DemoControls } {
       throw new BackendError('Nella demo non c\'è login Google: scegli una persona di prova.', 'not_configured');
     },
     async signOut() {
+      forgetUrls();
       localStorage.removeItem(SESSION_KEY);
       emit();
     },
     async claimInvite() {
-      const { r, uid } = await access();
-      if (!uid) throw new BackendError('Accesso richiesto', 'auth');
-      return r;
-    },
-    async myRole() {
       return (await access()).r;
     },
+    async myRole() {
+      const s = await load();
+      return role(s);
+    },
     async isSeppia() {
-      return persona()?.id === 'seppia';
+      return isSeppia();
     },
     seppia,
+
+    async profile() {
+      return social.profileOf(await load(), uid());
+    },
+    updateProfile: (patch) => commit((s) => social.updateProfile(s, uid(), patch, { gift: isSeppia() })),
+    async exportMyData() {
+      const s = await load();
+      return { ...social.exportMyData(s, uid()), origin: 'demo', proposals: (s.proposals ?? []).filter((p) => p.createdBy === uid()) };
+    },
+    async getState(key) {
+      return social.getState(await load(), uid(), key);
+    },
+    putState: (key, value) => commit((s) => social.putState(s, uid(), key, value)),
+
+    async friends() {
+      return social.friendsOverview(await load(), uid());
+    },
+    async findPerson(username) {
+      return social.findPerson(await load(), uid(), username);
+    },
+    requestFriend: (username) => commit((s) => social.requestFriend(s, uid(), username)),
+    answerFriend: (username, accept) => commit((s) => social.answerFriend(s, uid(), username, accept)),
+    cancelFriendRequest: (username) => commit((s) => social.cancelFriendRequest(s, uid(), username)),
+    removeFriend: (username) => commit((s) => social.removeFriend(s, uid(), username)),
+    blockPerson: (username) => dropping((s) => social.blockPerson(s, uid(), username)),
+    unblockPerson: (username) => commit((s) => social.unblockPerson(s, uid(), username)),
+
+    async listNotifications() {
+      return social.listNotifications(await load(), uid());
+    },
+    markNotificationsRead: (ids) => commit((s) => social.markNotificationsRead(s, uid(), ids)),
+    async unreadCount() {
+      return social.unreadCount(await load(), uid());
+    },
+
     async listRecipeRows() {
       return structuredClone((await load()).recipes);
     },
     async upsertRecipe(row) {
       const a = await access();
-      need(a.owner); // M07: catalogo solo dell'owner (come le RLS)
+      need(a.owner); // M07: catalogo solo dell'owner (come sul server)
       // Come il server: le ricette di Seppia non passano dall'editor del ricettario.
       if (a.s.recipes.some((r) => r.id === row.id && r.author === 'seppia') || (row.data as { personal?: unknown } | null)?.personal) {
         throw new BackendError('Questa è una ricetta di Seppia: si modifica solo dalla sua sezione.', 'forbidden');
@@ -383,9 +455,10 @@ export function createDemoBackend(): Backend & { demo: DemoControls } {
       });
     },
     async getSettings() {
-      const a = await access();
-      const all = structuredClone(a.s.settings);
-      return a.member ? all : Object.fromEntries(Object.entries(all).filter(([k]) => !PRIVATE_SETTINGS.includes(k as SettingKey)));
+      const s = await load();
+      const all = structuredClone(s.settings);
+      // Dedica e storia sono del regalo: le legge solo chi ha un ruolo nel ricettario.
+      return role(s) ? all : Object.fromEntries(Object.entries(all).filter(([k]) => !PRIVATE_SETTINGS.includes(k as SettingKey)));
     },
     async setSetting(key, value) {
       need((await access()).owner);
@@ -394,106 +467,46 @@ export function createDemoBackend(): Backend & { demo: DemoControls } {
       });
     },
     async listCollections() {
-      const a = await access();
-      need(a.member);
-      return a.s.collections.filter((c) => c.userId === a.uid).map(({ recipeId, kind }) => ({ recipeId, kind }));
+      return social.listCollections(await load(), uid());
     },
-    async setCollection(recipeId, kind, on) {
-      const a = await access();
-      need(a.member);
-      await commit((s) => {
-        s.collections = s.collections.filter((c) => !(c.userId === a.uid && c.recipeId === recipeId && c.kind === kind));
-        if (on) s.collections.push({ userId: a.uid!, recipeId, kind });
-      });
-    },
+    setCollection: (recipeId, kind, on) => commit((s) => social.setCollection(s, uid(), recipeId, kind, on)),
+
     async listDiary() {
-      const a = await access();
-      need(a.member);
-      return structuredClone(a.s.diary).sort((x, y) => y.number - x.number);
+      return social.listDiary(await load(), uid());
     },
     async nextDiaryNumber() {
-      return (await load()).diary.reduce((m, e) => Math.max(m, e.number), 0) + 1;
+      return social.nextDiaryNumber(await load(), uid());
     },
-    async saveDiaryEntry(e) {
-      const a = await access();
-      need(a.member);
-      let saved: DiaryEntry | undefined;
-      if (e.id) {
-        const cur = a.s.diary.find((d) => d.id === e.id);
-        if (!cur) throw new BackendError('Voce non trovata', 'invalid');
-        need(cur.createdBy === a.uid || a.editor);
-        if (a.s.diary.some((d) => d.number === e.number && d.id !== e.id)) throw new BackendError('Numero già usato', 'invalid');
-        await commit((s) => {
-          const t = s.diary.find((d) => d.id === e.id)!;
-          // created_by non cambia mai, come nel trigger keep_created_by.
-          Object.assign(t, e, { createdBy: t.createdBy, updatedAt: now() });
-          saved = t;
-        });
-      } else {
-        if (a.s.diary.some((d) => d.number === e.number)) throw new BackendError('Numero già usato', 'invalid');
-        const entry: DiaryEntry = { ...e, id: crypto.randomUUID(), createdBy: a.uid, createdAt: now(), updatedAt: now(), ratings: [], photos: [] };
-        await commit((s) => {
-          s.diary.push(entry);
-        });
-        saved = entry;
-      }
-      return structuredClone(saved!);
+    saveDiaryEntry: (e) => commit((s) => social.saveDiaryEntry(s, uid(), e)),
+    deleteDiaryEntry: (id) => dropping((s) => social.deleteDiaryEntry(s, uid(), id)),
+    setRatings: (entryId, ratings) => commit((s) => social.setRatings(s, uid(), entryId, ratings)),
+    async setMemoryPeople(entryId, usernames) {
+      return (
+        await commit(
+          (s) => social.setMemoryPeople(s, uid(), entryId, usernames),
+          (res) => ({ del: res.removed }),
+        )
+      ).entry;
     },
-    async deleteDiaryEntry(id) {
-      const a = await access();
-      const cur = a.s.diary.find((d) => d.id === id);
-      need(Boolean(cur) && a.member && (a.editor || cur!.createdBy === a.uid));
-      await commit(
-        (s) => {
-          s.diary = s.diary.filter((d) => d.id !== id);
-        },
-        { del: cur!.photos.map((p) => p.path) },
-      );
+    async listMemoryInvites() {
+      return social.listMemoryInvites(await load(), uid());
     },
-    async setRatings(entryId, ratings) {
-      const a = await access();
-      need(a.member);
-      if (!a.s.diary.some((d) => d.id === entryId)) throw new BackendError('Voce non trovata', 'invalid');
-      const clean = ratings.filter((r) => r.participant.trim() && Number.isInteger(r.score) && r.score >= 1 && r.score <= 10).slice(0, 20);
-      await commit((s) => {
-        s.diary.find((d) => d.id === entryId)!.ratings = clean;
-      });
-    },
+    answerMemoryInvite: (entryId, accept) => commit((s) => social.answerMemoryInvite(s, uid(), entryId, accept)),
+    leaveMemory: (entryId) => dropping((s) => social.leaveMemory(s, uid(), entryId)),
     async uploadPhoto(entryId, file, meta, onProgress) {
-      const a = await access();
-      need(a.member);
-      if (!a.s.diary.some((d) => d.id === entryId)) throw new BackendError('Voce non trovata', 'invalid');
       if (!['image/webp', 'image/jpeg'].includes(file.type)) throw new BackendError('Formato non supportato.', 'invalid');
       if (file.size > MAX_PHOTO_BYTES) throw new BackendError('Foto troppo grande.', 'invalid');
-      const id = crypto.randomUUID();
-      const path = `entries/${entryId}/${id}.${meta.ext}`;
-      const photo: DiaryPhoto = { id, entryId, path, width: meta.width, height: meta.height, bytes: file.size, caption: null, createdBy: a.uid, createdAt: now() };
       onProgress?.(0.5);
-      await commit(
-        (s) => {
-          s.diary.find((d) => d.id === entryId)!.photos.push(photo);
-        },
-        { put: [[path, file]] },
+      const photo = await commit(
+        (s) => social.addPhoto(s, uid(), entryId, { id: crypto.randomUUID(), ext: meta.ext, width: meta.width, height: meta.height, bytes: file.size }),
+        (p) => ({ put: [[p.path, file]] }),
       );
       onProgress?.(1);
-      return structuredClone(photo);
+      return photo;
     },
-    async deletePhoto(photo) {
-      const a = await access();
-      need(a.member && (a.editor || photo.createdBy === a.uid));
-      await commit(
-        (s) => {
-          const e = s.diary.find((d) => d.id === photo.entryId);
-          if (e) e.photos = e.photos.filter((p) => p.id !== photo.id);
-        },
-        { del: [photo.path] },
-      );
-      const u = urls.get(photo.path);
-      if (u) URL.revokeObjectURL(u);
-      urls.delete(photo.path);
-    },
+    deletePhoto: (photo) => dropping((s) => social.deletePhoto(s, uid(), photo.id)),
     async photoUrl(path) {
-      need((await access()).member);
+      need(social.canSeePhoto(await load(), uid(), path));
       const cached = urls.get(path);
       if (cached) return cached;
       const b = await get<Blob>(await conn(), 'photos', path);
@@ -502,8 +515,10 @@ export function createDemoBackend(): Backend & { demo: DemoControls } {
       urls.set(path, u);
       return u;
     },
+
     async listMembers() {
-      need((await access()).member);
+      // Solo chi gestisce il ricettario, e solo chi ha un ruolo: non è l'elenco degli account.
+      need((await access()).owner);
       return structuredClone((await load()).members);
     },
     async setMemberRole(userId, r) {
@@ -519,16 +534,9 @@ export function createDemoBackend(): Backend & { demo: DemoControls } {
       const a = await access();
       need(a.owner);
       if (lastOwner(a.s, userId)) throw new BackendError('Serve almeno un owner: nomina prima un altro owner.', 'invalid');
+      // Si toglie il ruolo, non l'account: diario, amici e raccolte di quella persona restano suoi.
       await commit((s) => {
         s.members = s.members.filter((x) => x.userId !== userId);
-      });
-    },
-    async updateMyName(name) {
-      const a = await access();
-      need(a.member);
-      await commit((s) => {
-        const m = s.members.find((x) => x.userId === a.uid);
-        if (m) m.displayName = name.slice(0, 60);
       });
     },
     async listInvites() {
@@ -552,12 +560,10 @@ export function createDemoBackend(): Backend & { demo: DemoControls } {
     },
     async listProposals() {
       const a = await access();
-      need(a.member);
       return structuredClone((a.s.proposals ?? []).filter((p) => a.owner || p.createdBy === a.uid));
     },
     async submitProposal(p) {
       const a = await access();
-      need(a.member);
       const title = p.title.trim().slice(0, 120);
       if (title.length < 3) throw new BackendError('Scrivi almeno un titolo.', 'invalid');
       if (p.sourceUrl && !/^https:\/\/\S+$/.test(p.sourceUrl)) throw new BackendError('Il link deve iniziare con https://', 'invalid');
@@ -578,7 +584,7 @@ export function createDemoBackend(): Backend & { demo: DemoControls } {
     async deleteProposal(id) {
       const a = await access();
       const p = (a.s.proposals ?? []).find((x) => x.id === id);
-      need(Boolean(p) && a.member && (a.owner || (p!.createdBy === a.uid && p!.status === 'pending')));
+      need(Boolean(p) && (a.owner || (p!.createdBy === a.uid && p!.status === 'pending')));
       await commit((s) => {
         s.proposals = (s.proposals ?? []).filter((x) => x.id !== id);
       });

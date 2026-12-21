@@ -3,6 +3,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router';
 import { useCatalog } from '@/state/catalog';
 import { useAuth } from '@/state/auth';
 import { useDiary } from '@/state/diary';
+import { firstPastata } from '@/domain/diary';
 import { readDedication, readProfile } from '@/domain/settings';
 import { Wordmark, Mascot, BigNumber } from '@/components/Brand';
 import { SignInButton } from '@/components/Gate';
@@ -113,8 +114,10 @@ export default function Gift() {
 
 function FirstPastata({ status }: { status: ReturnType<typeof useAuth>['status'] }) {
   const { entries } = useDiary();
-  if (status === 'member') {
-    const first = entries.find((e) => e.number === 1);
+  const { role, seppia } = useAuth();
+  if (status === 'user') {
+    // Solo chi ha fatto o ricevuto il regalo ha questa pastata nel diario; il n. 1 di chiunque altro è un'altra storia.
+    const first = firstPastata(entries, { seppia, hasRole: role !== null });
     return first ? (
       <Link to={`/diario/${first.id}`} className="gift__first">
         <BigNumber text="#001" size="sm" /> <span>La prima pastata</span>
@@ -124,7 +127,7 @@ function FirstPastata({ status }: { status: ReturnType<typeof useAuth>['status']
   if (status === 'guest')
     return (
       <div className="gift__first gift__first--locked">
-        <p className="t-small t-muted">La foto della Pastata #001 è nel diario privato.</p>
+        <p className="t-small t-muted">La foto della Pastata #001 sta nel diario privato di chi c'era.</p>
         <SignInButton next="/regalo" className="btn btn--outline" />
       </div>
     );
@@ -143,7 +146,7 @@ function formatCode(raw: string): string {
 function Unwrap({ onRedeemed, onPeek }: { onRedeemed: () => Promise<void>; onPeek: () => void }) {
   const { status, user, backend, signOut } = useAuth();
   const [params] = useSearchParams();
-  const signedIn = status === 'member' || status === 'outsider';
+  const signedIn = status === 'user';
   const [open, setOpen] = useState(params.get('scarta') === '1');
   const [code, setCode] = useState('');
   const [busy, setBusy] = useState(false);

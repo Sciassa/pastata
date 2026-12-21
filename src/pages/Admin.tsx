@@ -10,7 +10,7 @@ import { fold } from '@/domain/text';
 import { BackendError, type GiftAdminState, type Invite, type Member, type Role, type StorageInfo } from '@/lib/backend';
 import { buildZip, sha256Hex, type ZipEntry } from '@/lib/zip';
 import { StorageNotice } from '@/components/StorageNotice';
-import { MembersOnly } from '@/components/Gate';
+import { SignedInOnly } from '@/components/Gate';
 import { Confirm } from '@/components/Sheet';
 import { EmptyState, ErrorState, Loading } from '@/components/States';
 import { numberText } from '@/components/Brand';
@@ -27,9 +27,9 @@ export default function Admin() {
       <header className="page-head">
         <h1 className="t-h1">Pannello</h1>
       </header>
-      <MembersOnly what="il pannello">
+      <SignedInOnly what="il pannello">
         <Panel />
-      </MembersOnly>
+      </SignedInOnly>
     </div>
   );
 }
@@ -664,7 +664,7 @@ function PhotoStorage() {
               </dd>
             </div>
           </dl>
-          <StorageNotice level={info.level} owner />
+          <StorageNotice level={info.level} manager />
           {(info.toDelete ?? 0) + (info.pending ?? 0) > 0 && (
             <p className="t-small t-muted">
               Ci sono {(info.toDelete ?? 0) + (info.pending ?? 0)} residui di foto eliminate o caricamenti interrotti

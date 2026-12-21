@@ -6,8 +6,10 @@ describe('demo: stato e migrazioni', () => {
   it('senza dati salvati crea uno stato vuoto con le persone di prova', () => {
     const s = migrateDemoState(undefined);
     expect(s.schema).toBe(DEMO_SCHEMA);
-    expect(s.diary).toEqual([]);
-    expect(s.members.map((m) => m.role)).toEqual(['owner', 'collaborator', 'member']);
+    expect(s.entries).toEqual([]);
+    // Un ruolo nel ricettario lo hanno solo due persone di prova: la terza ha un account personale e basta.
+    expect(s.members.map((m) => m.role)).toEqual(['owner', 'collaborator']);
+    expect(Object.values(s.users).map((u) => u.username)).toEqual(['seppia', 'pietro', 'ospite']);
     // indirizzi nel dominio riservato: mai email reali
     for (const m of s.members) expect(m.email).toMatch(/@demo\.invalid$/);
   });

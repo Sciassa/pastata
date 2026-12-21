@@ -1,10 +1,15 @@
 import { useCallback, useEffect, useSyncExternalStore } from 'react';
+import { byMemoryDate } from '@/domain/diary';
 import type { DiaryEntry } from '@/lib/backend';
 import { useAuth } from './auth';
+import { onPersonalDataClear } from './privacy';
+
+export { averageScore, formatDiaryDate } from '@/domain/diary';
 
 /**
- * Diario in sola memoria: i dati personali non finiscono in localStorage né nella cache del service worker.
- * Condiviso tra elenco, voce e Hall of Fame; si svuota al logout (ricarica dell'utente).
+ * Il mio diario (i miei ricordi e quelli condivisi con me che ho accettato), in sola memoria: i dati personali non
+ * finiscono in localStorage né nella cache del service worker. Condiviso tra elenco, ricordo e Hall of Fame;
+ * si svuota all'uscita e quando l'account cambia.
  */
 interface DiaryState {
   status: 'idle' | 'loading' | 'ready' | 'error';
@@ -12,7 +17,8 @@ interface DiaryState {
   error: string | null;
   owner: string | null;
 }
-let state: DiaryState = { status: 'idle', entries: [], error: null, owner: null };
+const IDLE: DiaryState = { status: 'idle', entries: [], error: null, owner: null };
+let state: DiaryState = IDLE;
 const subs = new Set<() => void>();
 const set = (patch: Partial<DiaryState>) => {
   state = { ...state, ...patch };
@@ -24,52 +30,47 @@ const subscribe = (f: () => void) => {
 };
 
 export function resetDiaryCache() {
-  set({ status: 'idle', entries: [], error: null, owner: null });
+  if (state !== IDLE) {
+    state = IDLE;
+    subs.forEach((s) => s());
+  }
 }
+onPersonalDataClear(resetDiaryCache);
 
 export function useDiary() {
   const { status, backend, user } = useAuth();
   const s = useSyncExternalStore(subscribe, () => state, () => state);
-  const allowed = status === 'member' && backend !== null;
+  const uid = user?.id ?? null;
+  const allowed = status === 'user' && backend !== null && uid !== null;
 
   const load = useCallback(async () => {
     if (!allowed || !backend) return;
-    set({ status: 'loading', error: null, owner: user?.id ?? null });
+    // I ricordi di un altro account non restano a schermo nemmeno per il tempo del caricamento.
+    set({ status: 'loading', error: null, owner: uid, ...(state.owner !== uid ? { entries: [] } : {}) });
     try {
       const entries = await backend.listDiary();
-      set({ status: 'ready', entries });
+      if (state.owner !== uid) return; // nel frattempo è cambiato l'account
+      set({ status: 'ready', entries: [...entries].sort(byMemoryDate) });
     } catch (e) {
-      set({ status: 'error', error: e instanceof Error ? e.message : 'Errore' });
+      if (state.owner === uid) set({ status: 'error', error: e instanceof Error ? e.message : 'Errore' });
     }
-  }, [allowed, backend, user?.id]);
+  }, [allowed, backend, uid]);
 
   useEffect(() => {
     if (!allowed) {
-      if (state.status !== 'idle') resetDiaryCache();
+      resetDiaryCache();
       return;
     }
-    if (state.status === 'idle' || state.owner !== (user?.id ?? null)) void load();
-  }, [allowed, load, user?.id]);
+    if (state.status === 'idle' || state.owner !== uid) void load();
+  }, [allowed, load, uid]);
 
   const upsertLocal = useCallback((e: DiaryEntry) => {
     const others = state.entries.filter((x) => x.id !== e.id);
-    set({ entries: [...others, e].sort((a, b) => b.number - a.number) });
+    set({ entries: [...others, e].sort(byMemoryDate) });
   }, []);
   const removeLocal = useCallback((id: string) => set({ entries: state.entries.filter((x) => x.id !== id) }), []);
 
-  return { ...s, reload: load, upsertLocal, removeLocal };
-}
-
-export function formatDiaryDate(e: Pick<DiaryEntry, 'cookedOn' | 'datePrecision'>): string {
-  if (!e.cookedOn || e.datePrecision === 'unknown') return 'Data non registrata';
-  const d = new Date(`${e.cookedOn}T12:00:00`);
-  if (Number.isNaN(d.getTime())) return 'Data non registrata';
-  if (e.datePrecision === 'year') return String(d.getFullYear());
-  if (e.datePrecision === 'month') return d.toLocaleDateString('it-IT', { month: 'long', year: 'numeric' });
-  return d.toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' });
-}
-
-export function averageScore(e: Pick<DiaryEntry, 'ratings'>): number | null {
-  if (!e.ratings.length) return null;
-  return e.ratings.reduce((s, r) => s + r.score, 0) / e.ratings.length;
+  // Chi non è l'account del diario in memoria non riceve niente, nemmeno per un istante.
+  const visible = allowed && s.owner === uid ? s : IDLE;
+  return { ...visible, reload: load, upsertLocal, removeLocal };
 }

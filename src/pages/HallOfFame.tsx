@@ -2,7 +2,7 @@ import { Link } from 'react-router';
 import { useCatalog } from '@/state/catalog';
 import { useDiary, averageScore, formatDiaryDate } from '@/state/diary';
 import { CATEGORY_LABELS, type Category } from '@/domain/constants';
-import { MembersOnly } from '@/components/Gate';
+import { SignedInOnly } from '@/components/Gate';
 import { BigNumber, pad3 } from '@/components/Brand';
 import { EmptyState, Loading } from '@/components/States';
 import { usePageTitle } from '@/lib/usePageTitle';
@@ -16,9 +16,9 @@ export default function HallOfFame() {
         <h1 className="t-h1">Hall of Fame</h1>
         <p className="t-muted">Calcolata solo dalle pastate scritte nel diario.</p>
       </header>
-      <MembersOnly what="la Hall of Fame">
+      <SignedInOnly what="la Hall of Fame">
         <Board />
-      </MembersOnly>
+      </SignedInOnly>
     </div>
   );
 }

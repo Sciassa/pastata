@@ -4,6 +4,7 @@ import { ArrowRight, Plus } from 'lucide-react';
 import { useCatalog } from '@/state/catalog';
 import { useAuth } from '@/state/auth';
 import { useDiary, formatDiaryDate } from '@/state/diary';
+import { firstPastata } from '@/domain/diary';
 import { readStory, storyParts, FIRST_PASTATA_INGREDIENTS } from '@/domain/settings';
 import { Mascot, pad3, type MascotName } from '@/components/Brand';
 import { PrivatePhoto } from '@/components/PrivatePhoto';
@@ -19,20 +20,23 @@ const INGREDIENT_ART: Record<(typeof FIRST_PASTATA_INGREDIENTS)[number], MascotN
 };
 
 /**
- * "La nostra storia". Contiene solo ciò che è vero: il testo (modificabile dal proprietario),
+ * "La nostra storia". Contiene solo ciò che è vero: il testo (lo scrive chi gestisce il ricettario),
  * le pastate davvero registrate nel diario, la data del regalo. La foto autentica della #001
- * resta nel diario privato e si vede solo dopo l'accesso.
+ * resta nel diario privato di chi c'era: la vede solo chi ha quel ricordo.
  */
 export default function StoryPage() {
   usePageTitle('La nostra storia', { noindex: true });
   const { settings, recipes } = useCatalog();
-  const { status } = useAuth();
+  const { status, role, seppia } = useAuth();
   const { entries } = useDiary();
   const story = storyParts(readStory(settings.story).text);
   const byId = useMemo(() => new Map(recipes.map((r) => [r.id, r])), [recipes]);
-  const member = status === 'member';
-  const sorted = useMemo(() => [...entries].sort((a, b) => a.number - b.number), [entries]);
-  const first = sorted.find((e) => e.number === 1);
+  const signedIn = status === 'user';
+  // Questa è la storia di chi ha fatto e ricevuto il regalo: solo loro (chi ha un ruolo nel ricettario) ci ritrovano
+  // le proprie pastate. Per chiunque altro il diario è un'altra storia, e qui non compare.
+  const member = signedIn && (role !== null || seppia);
+  const sorted = useMemo(() => (member ? [...entries].sort((a, b) => (a.cookedOn ?? a.createdAt).localeCompare(b.cookedOn ?? b.createdAt)) : []), [entries, member]);
+  const first = firstPastata(entries, { seppia, hasRole: role !== null });
   const firstPhoto = first?.photos[0];
   // La ricetta replicabile della #001 (M04): trovata per tag, così resta collegata anche se il pannello la modifica.
   const firstRecipe = useMemo(() => recipes.find((r) => r.tags.includes('pastata-001')), [recipes]);
@@ -108,7 +112,7 @@ export default function StoryPage() {
               )
             ) : (
               <>
-                <p className="t-muted">La foto vera della prima pastata sta nel diario privato. Si vede dopo l'accesso.</p>
+                <p className="t-muted">La foto vera della prima pastata sta nel diario privato di chi c'era: qui resta l'illustrazione.</p>
                 {status === 'guest' && <SignInButton next="/la-nostra-storia" className="btn btn--outline" />}
               </>
             )}
@@ -156,7 +160,7 @@ export default function StoryPage() {
           </li>
         </ol>
         <div className="row-actions">
-          {member ? (
+          {signedIn ? (
             <Link to="/diario/nuova" className="btn btn--outline">
               <Plus size={18} aria-hidden="true" /> Aggiungi un ricordo
             </Link>

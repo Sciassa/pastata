@@ -10,7 +10,7 @@ export function DemoBanner() {
       <strong>Modalità demo</strong>
       <span className="demo-banner__text">dati salvati su questo dispositivo</span>
       <Link to="/demo" className="demo-banner__link">
-        {status === 'member' && who ? `Sei ${who.name} · cambia` : 'Prova come Seppia'}
+        {status === 'user' && who ? `Sei ${who.name} · cambia` : 'Prova come Seppia'}
       </Link>
     </div>
   );
