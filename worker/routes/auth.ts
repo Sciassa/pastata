@@ -11,6 +11,7 @@ import type { Ctx, Route } from '../lib/router';
 import { clearSessionCookie, createSession, currentUser, destroySession, isSecure, loginCookieName, purgeExpiredSessions, type SessionUser } from '../lib/session';
 import { ProfileBody, StateKeySchema, parse } from '../lib/validate';
 import { readJson } from '../lib/http';
+import { parkIdentityStmts, restoreIdentity } from '../lib/identity';
 import type { Env } from '../env';
 
 /** La pagina /auth/callback dell'app mostra l'errore con le sue parole e il suo stile. */
@@ -71,6 +72,7 @@ const callback = async (c: Ctx) => {
     return loginFailed(c, e instanceof HttpError ? e.message : 'Accesso non completato. Riprova.', next);
   }
   const now = nowIso();
+  const freshId = crypto.randomUUID();
   const user = await c.env.DB.prepare(
     // Primo accesso: nasce l'account personale (nome di Google come nome iniziale; lo username si sceglie subito dopo).
     // Accessi successivi: stessa riga, trovata con il "sub" di Google (stabile anche se l'email cambia); il nome scelto resta.
@@ -80,9 +82,11 @@ const callback = async (c: Ctx) => {
        last_login_at = excluded.last_login_at
      RETURNING id`,
   )
-    .bind(crypto.randomUUID(), identity.sub, identity.email, identity.name, identity.picture, now)
+    .bind(freshId, identity.sub, identity.email, identity.name, identity.picture, now)
     .first<{ id: string }>();
   if (!user) return loginFailed(c, 'Accesso non completato. Riprova.', next);
+  // Account appena nato: se questa identità Google aveva già un account (poi eliminato), ritrova blocchi e limiti di oggi.
+  if (user.id === freshId) await restoreIdentity(c.env, user.id, identity.sub);
   await c.env.DB.prepare('UPDATE members SET email = ?2 WHERE user_id = ?1 AND email <> ?2').bind(user.id, identity.email).run();
   // Nuova sessione a ogni accesso (niente session fixation): l'eventuale sessione precedente di questo browser viene chiusa.
   await destroySession(c.env, c.req);
@@ -95,15 +99,21 @@ const callback = async (c: Ctx) => {
   return redirect(next, headers);
 };
 
+/**
+ * Chi esce non lascia niente sul dispositivo: oltre al cookie, il browser svuota la sua cache HTTP di questo sito
+ * (le foto private già viste, che altrimenti resterebbero su disco fino alla prossima riconvalida).
+ */
+const leaving = (c: Ctx) => ({ 'Set-Cookie': clearSessionCookie(c.req), 'Clear-Site-Data': '"cache"' });
+
 const logout = async (c: Ctx) => {
   await destroySession(c.env, c.req);
-  return json({ ok: true }, { headers: { 'Set-Cookie': clearSessionCookie(c.req) } });
+  return json({ ok: true }, { headers: leaving(c) });
 };
 
 const logoutAll = async (c: Ctx) => {
   const u = await requireUser(c.env, c.req);
   await c.env.DB.prepare('DELETE FROM sessions WHERE user_id = ?1').bind(u.id).run();
-  return json({ ok: true }, { headers: { 'Set-Cookie': clearSessionCookie(c.req) } });
+  return json({ ok: true }, { headers: leaving(c) });
 };
 
 const profileOut = (u: SessionUser) => ({ username: u.username, displayName: u.displayName, avatar: u.avatar, joinedAt: u.createdAt });
@@ -114,11 +124,15 @@ const me = async (c: Ctx) => {
   const extra = u
     ? await c.env.DB.prepare(
         `SELECT (SELECT redeemed_by FROM gift_codes WHERE redeemed_at IS NOT NULL AND redeemed_by IS NOT NULL) AS seppia,
-                (SELECT count(*) FROM notifications WHERE user_id = ?1 AND read_at IS NULL) AS unread`,
+                (SELECT count(*) FROM notifications WHERE user_id = ?1 AND read_at IS NULL) AS unread,
+                EXISTS (SELECT 1 FROM photo_tombstones) AS leftovers`,
       )
         .bind(u.id)
-        .first<{ seppia: string | null; unread: number }>()
+        .first<{ seppia: string | null; unread: number; leftovers: number }>()
     : null;
+  // Foto eliminate i cui byte sono ancora nell'archivio (un account cancellato con molte foto, un blocco): si finisce
+  // di toglierle un po' alla volta, a ogni apertura dell'app di chiunque, senza aspettare un'altra eliminazione.
+  if (extra?.leftovers) c.waitUntil(purgeTombstones(c.env));
   return json({
     configured: authConfigured(c.env),
     environment: isProduction(c.env) ? 'production' : c.env.ENVIRONMENT,
@@ -206,7 +220,8 @@ const exportMe = async (c: Ctx) => {
     db.prepare(`SELECT p.entry_id, p.status, p.invited_at, x.username FROM memory_participants p JOIN diary_entries e ON e.id = p.entry_id JOIN users x ON x.id = p.user_id WHERE e.owner_id = ?1`).bind(u.id),
     db.prepare(`SELECT p.entry_id, p.status, p.invited_at, o.username AS owner FROM memory_participants p JOIN diary_entries e ON e.id = p.entry_id LEFT JOIN users o ON o.id = e.owner_id WHERE p.user_id = ?1`).bind(u.id),
     db.prepare(`SELECT f.status, f.requested_by = ?1 AS by_me, f.created_at, ${personCols('x')} FROM friendships f JOIN users x ON x.id = CASE WHEN f.user_a = ?1 THEN f.user_b ELSE f.user_a END WHERE f.user_a = ?1 OR f.user_b = ?1`).bind(u.id),
-    db.prepare(`SELECT b.created_at, ${personCols('x')} FROM user_blocks b JOIN users x ON x.id = b.blocked_id WHERE b.blocker_id = ?1`).bind(u.id),
+    // Come nell'elenco degli amici: chi a sua volta mi ha bloccato non compare.
+    db.prepare(`SELECT b.created_at, ${personCols('x')} FROM user_blocks b JOIN users x ON x.id = b.blocked_id WHERE b.blocker_id = ?1 AND NOT EXISTS (SELECT 1 FROM user_blocks r WHERE r.blocker_id = x.id AND r.blocked_id = ?1)`).bind(u.id),
     db.prepare('SELECT title, source_url, note, status, owner_note, created_at FROM recipe_proposals WHERE created_by = ?1 ORDER BY created_at').bind(u.id),
   ]);
   const rows = <T>(r: D1Result | undefined) => (r?.results ?? []) as T[];
@@ -236,6 +251,7 @@ const exportMe = async (c: Ctx) => {
  */
 const deleteMe = async (c: Ctx) => {
   const u = await requireUser(c.env, c.req);
+  const park = await parkIdentityStmts(c.env, u.id);
   await c.env.DB.batch([
     c.env.DB.prepare('INSERT INTO audit_log (at, actor, action, detail) VALUES (?1, NULL, ?2, ?3)').bind(nowIso(), 'account.deleted', u.role ?? 'nessun ruolo'),
     // Ciò che ha aggiunto ai ricordi degli altri («IS NOT» perché una voce senza proprietario ha owner_id nullo).
@@ -244,12 +260,17 @@ const deleteMe = async (c: Ctx) => {
     // Voci scritte da lui e rimaste senza proprietario (scritte con una versione precedente dell'app).
     c.env.DB.prepare('DELETE FROM diary_entries WHERE owner_id IS NULL AND created_by = ?1').bind(u.id),
     c.env.DB.prepare('DELETE FROM recipe_proposals WHERE created_by = ?1').bind(u.id),
-    c.env.DB.prepare('DELETE FROM rate_counters WHERE scope = ?1').bind(u.id),
+    // L'invito con cui era entrato nel ricettario porta la sua email: se ne va con lui.
+    c.env.DB.prepare('DELETE FROM invites WHERE accepted_by = ?1').bind(u.id),
+    // Nel registro delle azioni sul ricettario il suo identificativo non serve più a nessuno.
+    c.env.DB.prepare(`UPDATE audit_log SET detail = replace(detail, ?1, 'account eliminato') WHERE instr(coalesce(detail, ''), ?1) > 0`).bind(u.id),
+    // I blocchi ricevuti e i contatori di oggi non si azzerano cancellando l'account (worker/lib/identity.ts).
+    ...park,
     // Tutto il resto segue l'account (ON DELETE CASCADE): i suoi ricordi, e con loro foto, voti, inviti, avvisi.
     c.env.DB.prepare('DELETE FROM users WHERE id = ?1').bind(u.id),
   ]);
   c.waitUntil(purgeTombstones(c.env).then(() => dropStalePending(c.env)));
-  return json({ ok: true }, { headers: { 'Set-Cookie': clearSessionCookie(c.req) } });
+  return json({ ok: true }, { headers: leaving(c) });
 };
 
 export const authRoutes: Route[] = [

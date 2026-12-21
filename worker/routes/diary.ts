@@ -14,6 +14,7 @@ import { requireOnboarded, requireUser } from '../lib/authz';
 import { sha256Hex } from '../lib/crypto';
 import { API_HEADERS, HttpError, UUID_RE, json, nowIso, readBytes, readJson } from '../lib/http';
 import { MAX_PHOTO_BYTES, inspectImage } from '../lib/image';
+import { normalizeUsername } from '../../src/domain/social';
 import { blockedSql, dropContributionsStmts, pair, personCols, personOut, userByUsername, type PersonRow } from '../lib/people';
 import { MAX_PHOTOS_PER_ENTRY, USED_BYTES_SQL, USER_BYTES_SQL, dropStalePending, levelFor, limitBytes, purgeTombstones, userLimitBytes } from '../lib/photos';
 import { GLOBAL, hit, hitOrThrow } from '../lib/rate';
@@ -22,17 +23,20 @@ import { DiaryEntryBody, PeopleBody, RatingsBody, parse } from '../lib/validate'
 import type { Env } from '../env';
 
 /** Ricordi per account: abbastanza per una vita di pastate, non abbastanza per riempire il database da soli. */
-export const MAX_ENTRIES_PER_USER = 1500;
+export const MAX_ENTRIES_PER_USER = 600;
 export const MAX_PEOPLE_PER_ENTRY = 12;
 
 /** «Posso leggere il ricordo `e`»: è mio, oppure partecipo e ho accettato. `u` è il segnaposto dell'utente (es. ?1). */
 const canRead = (u: string) => `(e.owner_id = ${u} OR EXISTS (SELECT 1 FROM memory_participants mp WHERE mp.entry_id = e.id AND mp.user_id = ${u} AND mp.status = 'accepted'))`;
 
 /**
- * Il primo numero tecnico libero (1–9999). `diary_entries.number` è unico in tutta la tabella (schema 0001) e non è
+ * Un numero tecnico libero (1–9999): di norma il successivo al più alto (una lettura sull'indice); solo quando si è
+ * arrivati in fondo si cerca un buco lasciato da un ricordo eliminato. `diary_entries.number` è unico in tutta la tabella (schema 0001) e non è
  * più il numero che si vede: quello è `seq`, per proprietario. Se sono finiti l'inserimento fallisce e si risponde con garbo.
  */
-const FREE_NUMBER = `(SELECT CASE WHEN NOT EXISTS (SELECT 1 FROM diary_entries WHERE number = 1) THEN 1
+export const FREE_NUMBER = `(SELECT CASE
+  WHEN coalesce((SELECT max(number) FROM diary_entries), 0) < 9999 THEN coalesce((SELECT max(number) FROM diary_entries), 0) + 1
+  WHEN NOT EXISTS (SELECT 1 FROM diary_entries WHERE number = 1) THEN 1
   ELSE (SELECT min(d.number) + 1 FROM diary_entries d WHERE d.number < 9999 AND NOT EXISTS (SELECT 1 FROM diary_entries x WHERE x.number = d.number + 1)) END)`;
 
 interface EntryRow {
@@ -124,19 +128,27 @@ function entryOut(e: EntryRow, me: string, ratings: RatingRow[], photos: PhotoRo
   };
 }
 
-/** I ricordi che `me` può leggere (tutti, o uno solo) in quattro letture: ricordi, voti, foto, persone. Mai una per ricordo. */
+/**
+ * I ricordi che `me` può leggere (tutti, o uno solo) in quattro letture: ricordi, voti, foto, persone. Mai una per ricordo.
+ * Ogni lettura parte dall'elenco dei MIEI ricordi (trovato con gli indici per proprietario e per partecipante): il costo
+ * dipende da quanti ricordi ho io, non da quanti ne esistono in tutto il sito.
+ * In un ricordo condiviso con più persone, due partecipanti tra cui c'è un blocco non vedono l'uno le cose dell'altro.
+ */
 async function loadEntries(env: Env, me: string, id?: string) {
-  const one = id ? 'AND e.id = ?2' : '';
+  const ids = id
+    ? `(SELECT e.id FROM diary_entries e WHERE e.id = ?2 AND ${canRead('?1')})`
+    : `(SELECT id FROM diary_entries WHERE owner_id = ?1 UNION SELECT entry_id FROM memory_participants WHERE user_id = ?1 AND status = 'accepted')`;
   const bind = (sql: string) => (id ? env.DB.prepare(sql).bind(me, id) : env.DB.prepare(sql).bind(me));
   const [e, r, p, m] = await env.DB.batch([
     bind(`SELECT e.*, ${personCols('o', 'o_')} FROM diary_entries e LEFT JOIN users o ON o.id = e.owner_id
-           WHERE ${canRead('?1')} ${one} ORDER BY coalesce(e.seq, e.number) DESC, e.created_at DESC`),
-    bind(`SELECT r.entry_id, r.participant, r.score, r.created_by FROM diary_ratings r JOIN diary_entries e ON e.id = r.entry_id
-           WHERE ${canRead('?1')} ${one} ORDER BY r.participant`),
-    bind(`SELECT ph.*, x.username AS by_username FROM diary_photos ph JOIN diary_entries e ON e.id = ph.entry_id LEFT JOIN users x ON x.id = ph.created_by
-           WHERE ${canRead('?1')} ${one} AND ph.status = 'ready' ORDER BY ph.created_at, ph.id`),
-    bind(`SELECT p.entry_id, p.status, ${personCols('x')} FROM memory_participants p JOIN diary_entries e ON e.id = p.entry_id JOIN users x ON x.id = p.user_id
-           WHERE ${canRead('?1')} ${one} ORDER BY p.invited_at`),
+           WHERE e.id IN ${ids} ORDER BY coalesce(e.seq, e.number) DESC, e.created_at DESC`),
+    bind(`SELECT r.entry_id, r.participant, r.score, r.created_by FROM diary_ratings r
+           WHERE r.entry_id IN ${ids} AND NOT ${blockedSql('r.created_by', '?1')} ORDER BY r.participant`),
+    // «+ph.status»: la ricerca parte dall'indice per ricordo, non da quello per stato (che leggerebbe tutte le foto del sito).
+    bind(`SELECT ph.*, x.username AS by_username FROM diary_photos ph LEFT JOIN users x ON x.id = ph.created_by
+           WHERE ph.entry_id IN ${ids} AND +ph.status = 'ready' AND NOT ${blockedSql('ph.created_by', '?1')} ORDER BY ph.created_at, ph.id`),
+    bind(`SELECT p.entry_id, p.status, ${personCols('x')} FROM memory_participants p JOIN users x ON x.id = p.user_id
+           WHERE p.entry_id IN ${ids} AND NOT ${blockedSql('p.user_id', '?1')} ORDER BY p.invited_at`),
   ]);
   const group = <T extends { entry_id: string }>(rows: T[]) => {
     const map = new Map<string, T[]>();
@@ -287,6 +299,9 @@ const setRatings = async (c: Ctx) => {
  * L'elenco completo degli amici collegati al ricordo: chi è nuovo riceve un invito, chi manca viene tolto (con ciò
  * che aveva aggiunto). Solo chi ha scritto il ricordo, e solo verso i propri amici.
  */
+/** Una risposta sola per «non esiste», «non è tuo amico» e «ti ha bloccato»: da qui non si scopre chi è iscritto. */
+const notFriend = (raw: string) => `Puoi invitare solo i tuoi amici: «${normalizeUsername(raw) || raw}» non è tra loro.`;
+
 const setPeople = async (c: Ctx) => {
   const u = await requireOnboarded(c.env, c.req);
   const id = entryId(c);
@@ -296,7 +311,7 @@ const setPeople = async (c: Ctx) => {
   const wanted = new Map<string, PersonRow>();
   for (const raw of usernames) {
     const p = await userByUsername(c.env, raw);
-    if (!p || p.id === u.id) throw new HttpError('invalid', `Non trovo «${raw}» tra i tuoi amici.`);
+    if (!p || p.id === u.id) throw new HttpError('invalid', notFriend(raw));
     wanted.set(p.id, p);
   }
   const cur = await c.env.DB.prepare('SELECT user_id, status FROM memory_participants WHERE entry_id = ?1').bind(id).all<{ user_id: string; status: string }>();
@@ -308,7 +323,7 @@ const setPeople = async (c: Ctx) => {
   for (const p of add) {
     const [a, b] = pair(u.id, p.id);
     const ok = await c.env.DB.prepare(`SELECT 1 FROM friendships WHERE user_a = ?1 AND user_b = ?2 AND status = 'accepted' AND NOT ${blockedSql('?1', '?2')}`).bind(a, b).first();
-    if (!ok) throw new HttpError('invalid', `Puoi invitare solo i tuoi amici: @${p.username} non lo è (ancora).`);
+    if (!ok) throw new HttpError('invalid', notFriend(p.username ?? ''));
   }
   // Un conteggio per richiesta (non per persona): il piano gratuito di D1 concede 50 interrogazioni a richiesta.
   if (add.length) await hitOrThrow(c.env, u.id, 'memory_invite', 'Hai mandato tantissimi inviti oggi: riprendi domani.');
@@ -483,7 +498,7 @@ const upload = async (c: Ctx) => {
          SELECT x.uid, 'memory_photo', ?2, ?1, ?3 FROM (
            SELECT owner_id AS uid FROM diary_entries WHERE id = ?1
            UNION SELECT user_id FROM memory_participants WHERE entry_id = ?1 AND status = 'accepted') x
-          WHERE x.uid IS NOT NULL AND x.uid <> ?2 AND EXISTS (SELECT 1 FROM diary_photos WHERE id = ?4 AND status = 'ready')`,
+          WHERE x.uid IS NOT NULL AND x.uid <> ?2 AND NOT ${blockedSql('x.uid', '?2')} AND EXISTS (SELECT 1 FROM diary_photos WHERE id = ?4 AND status = 'ready')`,
       ).bind(entry, u.id, now, id),
     ]);
     if (!done[0]?.meta.changes) {
@@ -501,7 +516,7 @@ const upload = async (c: Ctx) => {
 const photoRow = async (c: Ctx, me: string): Promise<PhotoRow & { owner_id: string | null }> => {
   const id = c.params.id!;
   if (!UUID_RE.test(id)) throw new HttpError('not_found', 'Foto non trovata.');
-  const row = await c.env.DB.prepare(`SELECT ph.*, e.owner_id FROM diary_photos ph JOIN diary_entries e ON e.id = ph.entry_id WHERE ph.id = ?2 AND ph.status = 'ready' AND ${canRead('?1')}`)
+  const row = await c.env.DB.prepare(`SELECT ph.*, e.owner_id FROM diary_photos ph JOIN diary_entries e ON e.id = ph.entry_id WHERE ph.id = ?2 AND ph.status = 'ready' AND ${canRead('?1')} AND NOT ${blockedSql('ph.created_by', '?1')}`)
     .bind(me, id)
     .first<PhotoRow & { owner_id: string | null }>();
   if (!row) throw new HttpError('not_found', 'Foto non trovata.');

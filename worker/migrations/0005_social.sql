@@ -85,6 +85,17 @@ CREATE TABLE user_blocks (
 );
 CREATE INDEX user_blocks_blocked ON user_blocks (blocked_id);
 
+-- Un blocco non si aggira cancellando l'account e rientrando con lo stesso account Google: quando una persona
+-- bloccata elimina il proprio account, del blocco resta l'impronta (HMAC con un segreto del Worker, non reversibile)
+-- della sua identità Google. Se rientra, il blocco torna in user_blocks e questa riga sparisce.
+CREATE TABLE blocked_identities (
+  blocker_id TEXT NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+  sub_hash TEXT NOT NULL CHECK (length(sub_hash) = 64),
+  created_at TEXT NOT NULL,
+  PRIMARY KEY (blocker_id, sub_hash)
+);
+CREATE INDEX blocked_identities_hash ON blocked_identities (sub_hash);
+
 -- ---------------------------------------------------------------------------
 -- 5. Notifiche interne. Spariscono da sole con la persona o il ricordo a cui si riferiscono.
 -- ---------------------------------------------------------------------------
@@ -105,7 +116,8 @@ CREATE UNIQUE INDEX notifications_once ON notifications (user_id, kind, actor_id
 -- 6. Limiti giornalieri (anti-abuso). scope = identificativo dell'account, oppure '*' per i limiti di tutto il sito.
 -- ---------------------------------------------------------------------------
 CREATE TABLE rate_counters (
-  scope TEXT NOT NULL CHECK (length(scope) BETWEEN 1 AND 40),
+  -- Un account (il suo id), tutto il sito ('*'), oppure l'impronta dell'identità di un account eliminato ('sub:' + 64 caratteri).
+  scope TEXT NOT NULL CHECK (length(scope) BETWEEN 1 AND 80),
   kind TEXT NOT NULL CHECK (length(kind) BETWEEN 1 AND 24),
   day TEXT NOT NULL CHECK (length(day) = 10),
   n INTEGER NOT NULL DEFAULT 0 CHECK (n >= 0),

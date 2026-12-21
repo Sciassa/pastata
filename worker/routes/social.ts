@@ -48,7 +48,12 @@ const overview = async (c: Ctx) => {
         WHERE (f.user_a = ?1 OR f.user_b = ?1) AND x.username IS NOT NULL
         ORDER BY lower(coalesce(x.display_name, x.name, x.username))`,
     ).bind(u.id),
-    c.env.DB.prepare(`SELECT ${personCols('x')} FROM user_blocks k JOIN users x ON x.id = k.blocked_id WHERE k.blocker_id = ?1 AND x.username IS NOT NULL ORDER BY k.created_at DESC`).bind(u.id),
+    // Chi a sua volta mi ha bloccato non compare: per me quell'account non esiste, e da qui non ne leggo il profilo.
+    c.env.DB.prepare(
+      `SELECT ${personCols('x')} FROM user_blocks k JOIN users x ON x.id = k.blocked_id
+        WHERE k.blocker_id = ?1 AND x.username IS NOT NULL AND NOT EXISTS (SELECT 1 FROM user_blocks r WHERE r.blocker_id = x.id AND r.blocked_id = ?1)
+        ORDER BY k.created_at DESC`,
+    ).bind(u.id),
   ]);
   const rows = (f?.results ?? []) as Array<PersonRow & { status: string; requested_by: string }>;
   return json({
@@ -59,10 +64,17 @@ const overview = async (c: Ctx) => {
   });
 };
 
+/**
+ * Ogni rotta che dice qualcosa di una persona a partire dal suo username conta come una ricerca: altrimenti il limite
+ * delle ricerche si aggirerebbe chiedendo «esiste?» a un'altra porta. Rifiutare, togliere e sbloccare non dicono
+ * niente (rispondono sempre allo stesso modo) e restano sempre possibili.
+ */
+const lookup = (c: Ctx, me: string) => hitOrThrow(c.env, me, 'search', 'Hai fatto tantissime ricerche oggi. Riprova domani.');
+
 /** Scheda minima di una persona, cercata con lo username esatto. Ricerche limitate: niente raccolta di account. */
 const person = async (c: Ctx) => {
   const u = await requireUser(c.env, c.req);
-  await hitOrThrow(c.env, u.id, 'search', 'Hai fatto tantissime ricerche oggi. Riprova domani.');
+  await lookup(c, u.id);
   const p = await visiblePerson(c.env, u.id, c.params.username!);
   return json({ ...personOut(p), relation: await relationWith(c.env, u.id, p.id) });
 };
@@ -74,20 +86,24 @@ const person = async (c: Ctx) => {
 const requestFriend = async (c: Ctx) => {
   const u = await requireOnboarded(c.env, c.req);
   const { username } = parse(UsernameBody, await readJson(c.req));
+  await lookup(c, u.id);
   const p = await visiblePerson(c.env, u.id, username);
   if (p.id === u.id) throw new HttpError('invalid', 'Con te stesso sei già in ottimi rapporti.');
   const before = await relationWith(c.env, u.id, p.id);
   if (before === 'blocked') throw new HttpError('conflict', 'Hai bloccato questa persona: sbloccala, se vuoi chiederle l’amicizia.');
   if (before === 'friends' || before === 'sent') return json({ relation: before });
-  if (before === 'none') {
-    const counts = await c.env.DB.prepare(
+  let counts: { sent: number; friends: number } | null = null;
+  if (before === 'none' || before === 'received') {
+    counts = await c.env.DB.prepare(
       `SELECT (SELECT count(*) FROM friendships WHERE requested_by = ?1 AND status = 'pending') AS sent,
               (SELECT count(*) FROM friendships WHERE (user_a = ?1 OR user_b = ?1) AND status = 'accepted') AS friends`,
     )
       .bind(u.id)
       .first<{ sent: number; friends: number }>();
-    if ((counts?.sent ?? 0) >= MAX_PENDING_SENT) throw new HttpError('quota', 'Hai già molte richieste in attesa: aspetta qualche risposta o annullane qualcuna.');
     if ((counts?.friends ?? 0) >= MAX_FRIENDS) throw new HttpError('quota', 'Hai raggiunto il numero massimo di amici.');
+  }
+  if (before === 'none') {
+    if ((counts?.sent ?? 0) >= MAX_PENDING_SENT) throw new HttpError('quota', 'Hai già molte richieste in attesa: aspetta qualche risposta o annullane qualcuna.');
     await hitOrThrow(c.env, u.id, 'friend_request', 'Hai mandato tantissime richieste oggi. Riprova domani.');
   }
   const [a, b] = pair(u.id, p.id);
@@ -113,15 +129,21 @@ const requestFriend = async (c: Ctx) => {
 /** Accetto la richiesta che mi ha fatto questa persona. */
 const acceptFriend = async (c: Ctx) => {
   const u = await requireOnboarded(c.env, c.req);
-  const p = await visiblePerson(c.env, u.id, c.params.username!);
+  await lookup(c, u.id);
+  // Una risposta sola se la persona non esiste, mi ha bloccato o non mi ha chiesto niente: «la richiesta non c'è».
+  const gone = new HttpError('not_found', 'Questa richiesta non c’è più.');
+  const p = await userByUsername(c.env, c.params.username!);
+  if (!p || p.id === u.id) throw gone;
   const [a, b] = pair(u.id, p.id);
   const now = nowIso();
   const res = await c.env.DB.prepare(
-    `UPDATE friendships SET status = 'accepted', responded_at = ?4 WHERE user_a = ?1 AND user_b = ?2 AND status = 'pending' AND requested_by = ?3 AND NOT ${blockedSql('?1', '?2')}`,
+    `UPDATE friendships SET status = 'accepted', responded_at = ?4
+      WHERE user_a = ?1 AND user_b = ?2 AND status = 'pending' AND requested_by = ?3 AND NOT ${blockedSql('?1', '?2')}
+        AND (SELECT count(*) FROM friendships WHERE (user_a = ?5 OR user_b = ?5) AND status = 'accepted') < ?6`,
   )
-    .bind(a, b, p.id, now)
+    .bind(a, b, p.id, now, u.id, MAX_FRIENDS)
     .run();
-  if (!res.meta.changes) throw new HttpError('not_found', 'Questa richiesta non c’è più.');
+  if (!res.meta.changes) throw gone;
   await c.env.DB.batch([notifyStmt(c.env, p.id, 'friend_accepted', u.id, null, now), unnotifyStmt(c.env, u.id, 'friend_request', p.id, null)]);
   return json({ ok: true });
 };
@@ -168,8 +190,11 @@ const removeFriend = async (c: Ctx) => {
  */
 const block = async (c: Ctx) => {
   const u = await requireUser(c.env, c.req);
+  // Contato: chi blocca qualcuno ne vede poi il nome nell'elenco dei bloccati, e non deve diventare un modo per cercare account.
+  await hitOrThrow(c.env, u.id, 'block', 'Hai bloccato tantissime persone oggi. Riprova domani.');
   const p = await userByUsername(c.env, c.params.username!);
-  if (!p) throw new HttpError('not_found', NOT_FOUND_PERSON);
+  // Stessa risposta se lo username non esiste: bloccare non serve a scoprire chi è iscritto (o chi mi ha bloccato).
+  if (!p) return json({ ok: true });
   if (p.id === u.id) throw new HttpError('invalid', 'Non puoi bloccare te stesso.');
   const [a, b] = pair(u.id, p.id);
   const between = (x: string, y: string) => `user_id = ${y} AND entry_id IN (SELECT id FROM diary_entries WHERE owner_id = ${x})`;

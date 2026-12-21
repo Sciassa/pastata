@@ -13,8 +13,11 @@ export const LIMITS = {
   /** Ricerche di persone per username. */
   search: 120,
   friend_request: 30,
+  /** Blocchi: un contatore a parte, così chi ha finito le ricerche può ancora bloccare qualcuno. */
+  block: 60,
   memory_invite: 60,
-  memory_create: 60,
+  /** Ricordi nuovi: il numero tecnico delle pastate è uno solo per tutto il sito (1–9999), non va consumato in fretta. */
+  memory_create: 30,
   photo_upload: 80,
   /** Caricamenti di tutto il sito: KV gratuito accetta 1.000 scritture al giorno. */
   photo_upload_all: 800,
@@ -22,6 +25,11 @@ export const LIMITS = {
   state_put: 600,
   proposal: 20,
   export: 20,
+  /** Preferiti e raccolte: aggiunte e rimozioni. */
+  collection_put: 600,
+  /** Codici regalo sbagliati, per account e (scope '*') per tutto il sito: si aggiungono ai limiti a finestra di gift.ts. */
+  gift_wrong: 20,
+  gift_wrong_all: 200,
 } as const;
 export type RateKind = keyof typeof LIMITS;
 

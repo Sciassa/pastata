@@ -29,6 +29,7 @@ export const TABLES = [
   'memory_participants',
   'friendships',
   'user_blocks',
+  'blocked_identities',
   'user_state',
   'recipe_proposals',
   'catalog_decisions',
@@ -41,7 +42,7 @@ export type Table = (typeof TABLES)[number];
  * Tabelle nate con gli account personali (migrazione 0005). Un database non ancora aggiornato non le ha: il backup si
  * fa lo stesso (è proprio quello da fare PRIMA di aggiornare) e per queste tabelle scrive un elenco vuoto.
  */
-export const SOCIAL_TABLES: readonly Table[] = ['memory_participants', 'friendships', 'user_blocks', 'user_state'];
+export const SOCIAL_TABLES: readonly Table[] = ['memory_participants', 'friendships', 'user_blocks', 'blocked_identities', 'user_state'];
 
 /** Se una di queste ha righe, il database non è vuoto e il ripristino si rifiuta di partire. */
 export const MUST_BE_EMPTY: Table[] = ['users', 'members', 'invites', 'recipes', 'seppia_recipes', 'diary_entries', 'diary_photos', 'collections', 'site_settings', 'gift_codes'];

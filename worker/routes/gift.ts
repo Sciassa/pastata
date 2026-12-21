@@ -1,6 +1,7 @@
 import { audit, requireOwner, requireUser } from '../lib/authz';
 import { GIFT_LIMITS, formatGiftCode, generateGiftCode, giftHmac, normalizeGiftCode } from '../lib/gift';
 import { HttpError, json, nowIso, readJson } from '../lib/http';
+import { GLOBAL, hit } from '../lib/rate';
 import type { Ctx, Route } from '../lib/router';
 import { currentUser } from '../lib/session';
 import { GiftCreateBody, GiftRedeemBody, parse } from '../lib/validate';
@@ -69,6 +70,8 @@ const redeem = async (c: Ctx) => {
    * passa sempre, così nessuno può impedire a chi riceve il regalo di scartarlo riempiendo il contatore.
    */
   const wrong = async (): Promise<never> => {
+    // Contatori giornalieri che non si azzerano cancellando l'account e rientrando (worker/lib/identity.ts).
+    if (!(await hit(c.env, u.id, 'gift_wrong')) || !(await hit(c.env, GLOBAL, 'gift_wrong_all'))) throw tooMany(false);
     const res = await c.env.DB.prepare(
       `INSERT INTO gift_attempts (user_id, at, ok)
        SELECT ?1, ?2, 0
