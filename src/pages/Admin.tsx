@@ -8,9 +8,8 @@ import { CATEGORIES, CATEGORY_LABELS, RecipeSchema, type Category, type Recipe }
 import { readDedication, readProfile, readStory, defaultCategoryLabel, DEFAULT_DEDICATION, DEFAULT_STORY, applyCategoryLabels } from '@/domain/settings';
 import { fold } from '@/domain/text';
 import { BackendError, type GiftAdminState, type Invite, type Member, type Role, type StorageInfo } from '@/lib/backend';
-import { buildZip, sha256Hex, type ZipEntry } from '@/lib/zip';
 import { StorageNotice } from '@/components/StorageNotice';
-import { MembersOnly } from '@/components/Gate';
+import { SignedInOnly } from '@/components/Gate';
 import { Confirm } from '@/components/Sheet';
 import { EmptyState, ErrorState, Loading } from '@/components/States';
 import { numberText } from '@/components/Brand';
@@ -27,9 +26,9 @@ export default function Admin() {
       <header className="page-head">
         <h1 className="t-h1">Pannello</h1>
       </header>
-      <MembersOnly what="il pannello">
+      <SignedInOnly what="il pannello">
         <Panel />
-      </MembersOnly>
+      </SignedInOnly>
     </div>
   );
 }
@@ -43,18 +42,18 @@ function Panel() {
     ['coda', 'Candidate'],
     ['proposte', 'Proposte'],
     ['contenuti', 'Contenuti'],
-    ['accessi', 'Accessi'],
+    ['accessi', 'Ruoli nel ricettario'],
     ['dati', 'Dati e backup'],
   ];
   // Il regalo con codice esiste solo nella versione vera (non nella demo).
   if (backend?.gift) tabs.splice(5, 0, ['regalo', 'Regalo']);
   const tab = (tabs.find(([k]) => k === params.get('tab'))?.[0] ?? 'ricette') as Tab;
-  // M07: il pannello (catalogo, coda, accessi) è solo della proprietaria; gli altri propongono dal profilo.
+  // Il pannello (catalogo, candidate, ruoli) è solo di chi gestisce il ricettario; gli altri propongono dal profilo.
   if (!owner)
     return (
-      <EmptyState title="Il pannello è della proprietaria" pose="scimmia">
+      <EmptyState title="Il pannello è di chi gestisce il ricettario" pose="scimmia">
         <p>
-          Il tuo ruolo è {role ? ROLE_LABELS[role].toLowerCase() : 'nessuno'}: puoi usare diario e raccolte, e{' '}
+          Il diario, le raccolte e gli amici sono tuoi e non passano da qui. Se hai visto una pasta da provare, puoi{' '}
           <Link to="/profilo#proponi">proporre una ricetta</Link>.
         </p>
       </EmptyState>
@@ -62,7 +61,7 @@ function Panel() {
   return (
     <>
       <ActiveTabInView tab={tab} />
-      <p className="t-small t-muted">Ruolo: {role ? ROLE_LABELS[role] : '—'}. I permessi sono controllati dal server, non solo da questa pagina.</p>
+      <p className="t-small t-muted">Ruolo: {role ? ROLE_LABELS[role] : '—'}. Da qui si gestisce il ricettario, non le persone: diari, foto e raccolte di ognuno restano di ognuno e nel pannello non compaiono.</p>
       <div className="tabs" role="tablist" aria-label="Sezioni del pannello">
         {tabs.map(([k, l]) => (
           <button key={k} type="button" role="tab" id={`tab-${k}`} aria-selected={tab === k} aria-controls={`panel-${k}`} className={`tab ${tab === k ? 'is-on' : ''}`} onClick={() => setParams({ tab: k }, { replace: true })}>
@@ -334,18 +333,19 @@ function AccessTab() {
       toast.show(ok);
       await load();
     } catch (e) {
-      toast.show(e instanceof Error && /owner|proprietario/i.test(e.message) ? 'Deve restare almeno un proprietario.' : 'Operazione non riuscita.', { tone: 'error' });
+      toast.show(e instanceof Error && /owner|proprietario|gestione|gestisc/i.test(e.message) ? 'Deve restare almeno una persona che gestisce il ricettario.' : 'Operazione non riuscita.', { tone: 'error' });
     }
   };
 
-  if (error) return <ErrorState title="Accessi non caricati" action={<button type="button" className="btn btn--ink" onClick={() => void load()}>Riprova</button>} />;
+  if (error) return <ErrorState title="Ruoli non caricati" action={<button type="button" className="btn btn--ink" onClick={() => void load()}>Riprova</button>} />;
   if (!members) return <Loading />;
   const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
 
   return (
     <div className="admin-sections">
       <section>
-        <h2 className="t-h3">Persone con accesso</h2>
+        <h2 className="t-h3">Chi ha un ruolo nel ricettario</h2>
+        <p className="t-small t-muted">Per avere un account non serve un invito: chiunque acceda con Google ha il suo diario. Qui compare solo chi ha un ruolo nel ricettario.</p>
         <ul className="admin-list">
           {members.map((m) => (
             <li key={m.userId} className="admin-row">
@@ -368,17 +368,20 @@ function AccessTab() {
             </li>
           ))}
         </ul>
-        <p className="t-small t-faint">Membro: diario, raccolte e proposte di ricette. Collaboratore: anche correzione delle voci del diario di tutti. Proprietario: catalogo, candidate, accessi e dati.</p>
+        <p className="t-small t-faint">
+          {ROLE_LABELS.member}: legge la dedica e la storia del regalo. {ROLE_LABELS.collaborator}: come sopra, ed è tra le persone del ricettario. {ROLE_LABELS.owner}: catalogo, candidate, ruoli e impostazioni. Nessun ruolo
+          fa vedere il diario, le foto o le raccolte di un'altra persona.
+        </p>
       </section>
 
       <section className="form">
-        <h2 className="t-h3">Invita</h2>
-        <p className="t-small t-muted">L'invito vale per l'indirizzo Google indicato: al primo accesso con quell'account il ruolo viene assegnato.</p>
+        <h2 className="t-h3">Dai un ruolo</h2>
+        <p className="t-small t-muted">Serve solo per dare un ruolo nel ricettario: vale per l'indirizzo Google indicato, e il ruolo viene assegnato al suo prossimo accesso. Per tutto il resto non servono inviti.</p>
         <div className="field-grid">
           <input aria-label="Email da invitare" className="input" type="email" inputMode="email" autoComplete="off" value={email} onChange={(e) => setEmail(e.target.value)} placeholder={__DEMO__ ? 'nome@demo.invalid' : 'indirizzo dell\u2019account Google'} />
           <select aria-label="Ruolo" className="input input--short" value={newRole} onChange={(e) => setNewRole(e.target.value as Role)}>
-            <option value="member">Membro</option>
-            <option value="collaborator">Collaboratore</option>
+            <option value="member">{ROLE_LABELS.member}</option>
+            <option value="collaborator">{ROLE_LABELS.collaborator}</option>
           </select>
           <button
             type="button"
@@ -415,15 +418,15 @@ function AccessTab() {
 
       <Confirm
         open={removing !== null}
-        title="Togliere l'accesso?"
-        body={<p>{removing?.email} non vedrà più diario e foto. Le pastate che ha scritto restano.</p>}
-        confirmLabel="Togli accesso"
+        title="Togliere il ruolo?"
+        body={<p>{removing?.email} non avrà più un ruolo nel ricettario. Il suo account, il suo diario e le sue foto restano suoi: da qui non si toccano.</p>}
+        confirmLabel="Togli il ruolo"
         danger
         onClose={() => setRemoving(null)}
         onConfirm={() => {
           const m = removing;
           setRemoving(null);
-          if (m) void run(() => backend!.removeMember(m.userId), 'Accesso rimosso.');
+          if (m) void run(() => backend!.removeMember(m.userId), 'Ruolo tolto.');
         }}
       />
     </div>
@@ -450,11 +453,11 @@ function DataTab() {
   const exportAll = async () => {
     setBusy(true);
     try {
-      const [rows, settings, diary, collections, members, invites, proposals, decisions] = await Promise.all([
+      // Solo il ricettario: ricette, impostazioni, ruoli, proposte, decisioni. I dati personali (diario, foto, raccolte,
+      // amici) non passano dal pannello, nemmeno i miei: ognuno scarica i propri dal profilo.
+      const [rows, settings, members, invites, proposals, decisions] = await Promise.all([
         backend!.listRecipeRows(),
         backend!.getSettings(),
-        backend!.listDiary(),
-        backend!.listCollections(),
         backend!.listMembers(),
         backend!.listInvites(),
         backend!.listProposals(),
@@ -464,15 +467,13 @@ function DataTab() {
       const notebook = can('seppia') ? await backend!.seppia.list().then((items) => Promise.all(items.map((i) => backend!.seppia.get(i.id)))) : undefined;
       download(`pastata-backup-${stamp()}.json`, {
         format: 'pastata-backup',
-        version: 1,
+        version: 2,
         // La versione vera rifiuta i backup della demo: i dati di prova non passano mai in produzione.
         origin: __DEMO__ ? 'demo' : 'live',
         exportedAt: new Date().toISOString(),
-        note: 'Le foto non sono in questo file: si scaricano dal pannello con «Scarica le foto» (archivio ZIP con elenco e impronte). Le ricette di Seppia sono qui come copia da conservare: «Ripristina» non le tocca.',
+        note: 'Questo file contiene solo il ricettario: ricette, impostazioni, ruoli, proposte e decisioni. Diari, foto, raccolte e amicizie sono di ogni persona e si scaricano dal profilo («Scarica i miei dati»). Le ricette di Seppia sono qui come copia da conservare: «Ripristina» non le tocca.',
         recipeRows: rows,
         settings,
-        diary,
-        collections,
         members,
         invites,
         proposals,
@@ -511,7 +512,7 @@ function DataTab() {
       }
       for (const k of ['dedication', 'categories', 'featured', 'profile', 'story'] as const) if (data.settings?.[k] !== undefined) await backend!.setSetting(k, data.settings[k]);
       await reload();
-      toast.show(`Ripristinate ${n} modifiche alle ricette e le impostazioni. Il diario si ripristina dalla guida.${personal ? ' Le ricette di Seppia non sono state toccate.' : ''}`);
+      toast.show(`Ripristinate ${n} modifiche alle ricette e le impostazioni.${personal ? ' Le ricette di Seppia non sono state toccate.' : ''}`);
     } catch {
       toast.show('File non valido o importazione non riuscita.', { tone: 'error' });
     } finally {
@@ -523,8 +524,11 @@ function DataTab() {
   return (
     <div className="admin-sections">
       <section className="form">
-        <h2 className="t-h3">Backup dei dati</h2>
-        <p className="t-small t-muted">Ricette modificate o aggiunte, impostazioni, diario con voti, raccolte, accessi, proposte e decisioni sulle candidate, in un file JSON. Le foto si scaricano a parte, qui sotto. Conservalo in un posto privato: contiene dati personali.</p>
+        <h2 className="t-h3">Backup del ricettario</h2>
+        <p className="t-small t-muted">
+          Ricette modificate o aggiunte, impostazioni, ruoli, proposte e decisioni sulle candidate, in un file JSON. Non contiene diari, foto, raccolte o amicizie di nessuno: i tuoi dati personali li scarichi dal{' '}
+          <Link to="/profilo#privacy">profilo</Link>. Conservalo in un posto privato: ci sono gli indirizzi email di chi ha un ruolo.
+        </p>
         <button type="button" className="btn btn--ink" disabled={busy} onClick={() => void exportAll()}>
           <Download size={18} aria-hidden="true" /> Scarica backup
         </button>
@@ -541,7 +545,7 @@ function DataTab() {
       </section>
       <section className="form">
         <h2 className="t-h3">Ripristina da backup</h2>
-        <p className="t-small t-muted">Reimporta ricette e impostazioni da un file di backup. Non tocca il diario né le ricette di Seppia.</p>
+        <p className="t-small t-muted">Reimporta ricette e impostazioni da un file di backup. Non tocca i diari di nessuno né le ricette di Seppia.</p>
         <button type="button" className="btn btn--ghost" disabled={busy} onClick={() => fileRef.current?.click()}>
           <Upload size={18} aria-hidden="true" /> Scegli file
         </button>
@@ -552,15 +556,13 @@ function DataTab() {
 }
 
 const mb = (n: number | undefined) => `${((n ?? 0) / 1_000_000).toFixed(n && n < 10_000_000 ? 1 : 0)} MB`;
-const ZIP_PART_BYTES = 150_000_000;
 
-/** Spazio delle foto private e loro copia di sicurezza. Solo versione vera, solo proprietario. */
+/** Spazio comune delle foto: solo numeri (quanto è pieno, quante sono). Le foto degli altri da qui non si vedono né si scaricano. */
 function PhotoStorage() {
   const { backend } = useAuth();
   const toast = useToast();
   const [info, setInfo] = useState<StorageInfo | null>(null);
   const [failed, setFailed] = useState(false);
-  const [progress, setProgress] = useState<string | null>(null);
   const load = useCallback(() => {
     setFailed(false);
     backend
@@ -569,56 +571,6 @@ function PhotoStorage() {
       .catch(() => setFailed(true));
   }, [backend]);
   useEffect(load, [load]);
-
-  const downloadPhotos = async () => {
-    if (!backend) return;
-    setProgress('Preparo l’elenco…');
-    try {
-      const diary = await backend.listDiary();
-      const photos = diary.flatMap((e) => e.photos.map((p) => ({ entry: e, photo: p })));
-      if (!photos.length) {
-        toast.show('Non ci sono foto da scaricare.');
-        return;
-      }
-      const stamp = new Date().toISOString().slice(0, 10);
-      const manifest: Array<Record<string, unknown>> = [];
-      let part: ZipEntry[] = [];
-      let partBytes = 0;
-      let partNo = 1;
-      const parts = Math.max(1, Math.ceil(photos.reduce((n, x) => n + (x.photo.bytes ?? 0), 0) / ZIP_PART_BYTES));
-      const flush = (last: boolean) => {
-        if (last) part.push({ name: 'manifest.json', bytes: new TextEncoder().encode(JSON.stringify({ format: 'pastata-foto', version: 1, exportedAt: new Date().toISOString(), photos: manifest }, null, 2)) });
-        if (!part.length) return;
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(buildZip(part));
-        a.download = `pastata-foto-${stamp}${parts > 1 ? `-${partNo}-di-${parts}` : ''}.zip`;
-        a.click();
-        setTimeout(() => URL.revokeObjectURL(a.href), 10_000);
-        part = [];
-        partBytes = 0;
-        partNo++;
-      };
-      let i = 0;
-      for (const { entry, photo } of photos) {
-        setProgress(`Scarico ${++i} di ${photos.length}…`);
-        const res = await fetch(await backend.photoUrl(photo.path), { credentials: 'same-origin', cache: 'no-store' });
-        if (!res.ok) throw new Error('foto');
-        const bytes = new Uint8Array(await res.arrayBuffer());
-        const ext = (res.headers.get('content-type') ?? '').includes('jpeg') ? 'jpg' : 'webp';
-        const name = `foto/pastata-${String(entry.number).padStart(3, '0')}/${photo.id}.${ext}`;
-        if (partBytes + bytes.length > ZIP_PART_BYTES) flush(false);
-        part.push({ name, bytes });
-        partBytes += bytes.length;
-        manifest.push({ file: name, photoId: photo.id, entryId: entry.id, entryNumber: entry.number, bytes: bytes.length, sha256: await sha256Hex(bytes), width: photo.width, height: photo.height, createdAt: photo.createdAt });
-      }
-      flush(true);
-      toast.show(`Scaricate ${photos.length} foto. Conserva l’archivio in un posto privato.`);
-    } catch {
-      toast.show('Scaricamento interrotto: controlla la connessione e riprova.', { tone: 'error' });
-    } finally {
-      setProgress(null);
-    }
-  };
 
   const cleanup = () =>
     backend
@@ -633,8 +585,9 @@ function PhotoStorage() {
   return (
     <section className="form" aria-labelledby="h-storage">
       <h2 id="h-storage" className="t-h3">
-        Foto del diario
+        Spazio delle foto
       </h2>
+      <p className="t-small t-muted">Quanto spazio occupano, in tutto, le foto di tutti i diari. Sono solo numeri: le foto e i ricordi degli altri da qui non si vedono e non si scaricano.</p>
       {failed && (
         <p className="t-small t-muted">
           Lo spazio non è leggibile in questo momento.{' '}
@@ -664,7 +617,7 @@ function PhotoStorage() {
               </dd>
             </div>
           </dl>
-          <StorageNotice level={info.level} owner />
+          <StorageNotice level={info.level} manager />
           {(info.toDelete ?? 0) + (info.pending ?? 0) > 0 && (
             <p className="t-small t-muted">
               Ci sono {(info.toDelete ?? 0) + (info.pending ?? 0)} residui di foto eliminate o caricamenti interrotti
@@ -677,10 +630,9 @@ function PhotoStorage() {
           )}
         </>
       )}
-      <p className="t-small t-muted">La copia delle foto è un archivio ZIP con l’elenco e l’impronta di ogni file. Le foto vecchie non vengono mai cancellate da sole.</p>
-      <button type="button" className="btn btn--ghost" disabled={progress !== null} onClick={() => void downloadPhotos()}>
-        <Download size={18} aria-hidden="true" /> {progress ?? 'Scarica le foto'}
-      </button>
+      <p className="t-small t-muted">
+        Le foto vecchie non vengono mai cancellate da sole. Le tue le scarichi dal <Link to="/profilo#privacy">profilo</Link>, in un archivio ZIP con l’elenco e l’impronta di ogni file.
+      </p>
     </section>
   );
 }
@@ -696,7 +648,7 @@ function ActiveTabInView({ tab }: { tab: string }) {
   return null;
 }
 
-/** Codice regalo monouso: si crea qui, si vede una volta sola, e chi lo usa diventa proprietario. */
+/** Codice regalo monouso: si crea qui, si vede una volta sola, e chi lo usa prende la gestione del ricettario. */
 function GiftTab() {
   const { backend } = useAuth();
   const toast = useToast();
@@ -760,8 +712,9 @@ function GiftTab() {
         ) : (
           <>
             <p className="t-small t-muted">
-              Chi apre la pagina del regalo, entra con Google e scrive questo codice diventa proprietario del ricettario; chi lo era resta come collaboratore. Il codice vale una volta sola e qui si vede una
-              volta sola: nel database non c’è, quindi non si può rileggere. Se lo perdi, creane un altro (il precedente smette di valere).
+              Chi apre la pagina del regalo, entra con Google e scrive questo codice prende la gestione del ricettario; chi la aveva resta in collaborazione. Insieme al regalo riceve, condiviso, il ricordo della
+              Pastata #001 (resta tuo), e diventate amici in cucina. Nient'altro di tuo passa: né il diario, né le foto, né le raccolte. Il codice vale una volta sola e qui si vede una volta sola:
+              nel database non c’è, quindi non si può rileggere. Se lo perdi, creane un altro (il precedente smette di valere).
             </p>
             <p className="t-small">
               {state.state === 'active' && `C’è un codice valido, creato il ${day(state.createdAt)}${state.expiresAt ? `, scade il ${day(state.expiresAt)}` : ', senza scadenza'}.`}

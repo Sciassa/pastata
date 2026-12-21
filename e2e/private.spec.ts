@@ -1,8 +1,9 @@
+import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import { fresh, loginAs } from './helpers';
 
 // Backend di test in memoria: verifica l'interfaccia e i controlli di ruolo lato client.
-// Le regole vere sono nel database (RLS), coperte da `npm run test:db`.
+// Le regole vere le impone il server (Worker), coperte dai suoi test.
 
 test('diario: ospite vede la richiesta di accesso, non i dati', async ({ page }) => {
   await fresh(page, '/diario');
@@ -10,10 +11,14 @@ test('diario: ospite vede la richiesta di accesso, non i dati', async ({ page })
   await expect(page.getByRole('button', { name: 'Accedi con Google' })).toBeVisible();
 });
 
-test('diario: account non invitato resta fuori', async ({ page }) => {
+// Non esistono più account «non invitati»: chi accede ha il suo diario, vuoto e solo suo.
+test('diario: chi accede senza alcun invito ha il suo diario personale', async ({ page }) => {
   await fresh(page, '/diario');
   await loginAs(page, 'estraneo@example.com', null);
-  await expect(page.getByRole('heading', { name: 'Questo account non è invitato' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Il tuo diario' })).toBeVisible();
+  await expect(page.getByText('Ancora nessuna pastata registrata')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Nuova pastata' })).toBeVisible();
+  await expect(page.locator('body')).not.toContainText(/non è invitat|solo su invito/i);
 });
 
 test('diario: membro crea, carica una foto, modifica ed elimina una pastata', async ({ page }) => {
@@ -65,17 +70,18 @@ test('hall of fame: vuota senza dati, niente numeri inventati', async ({ page })
 test('pannello: un membro non ha accesso', async ({ page }) => {
   await fresh(page, '/admin');
   await loginAs(page, 'membro@example.com', 'member');
-  await expect(page.getByText('Il pannello è della proprietaria')).toBeVisible();
+  await expect(page.getByText('Il pannello è di chi gestisce il ricettario')).toBeVisible();
+  await expect(page.getByRole('tab')).toHaveCount(0);
 });
 
-// M07: il collaboratore non modifica più il catalogo (anche le RLS lo impediscono): propone, la proprietaria decide.
+// Il collaboratore non modifica il catalogo (lo impedisce anche il server): propone, chi gestisce il ricettario decide.
 test('pannello: il collaboratore non modifica il catalogo, propone una ricetta', async ({ page }) => {
   await fresh(page, '/admin');
   await loginAs(page, 'collab@example.com', 'collaborator', 'Collab');
-  await expect(page.getByText('Il pannello è della proprietaria')).toBeVisible();
+  await expect(page.getByText('Il pannello è di chi gestisce il ricettario')).toBeVisible();
   await expect(page.getByRole('tab', { name: 'Ricette' })).toHaveCount(0);
   await page.goto('/admin/ricette/nuova');
-  await expect(page.getByText('Il catalogo lo modifica la proprietaria')).toBeVisible();
+  await expect(page.getByText('Il catalogo lo modifica chi gestisce il ricettario')).toBeVisible();
 
   await page.goto('/profilo');
   await page.getByLabel('Nome della ricetta').fill('Pasta vista su un reel');
@@ -112,6 +118,7 @@ test('pannello: il proprietario archivia una ricetta, invita, esporta', async ({
   await expect(page.locator('.card__title', { hasText: title })).toHaveCount(0);
 
   await page.goto('/admin?tab=accessi');
+  await expect(page.getByRole('tab', { name: 'Ruoli nel ricettario' })).toHaveAttribute('aria-selected', 'true');
   await page.getByLabel('Email da invitare').fill('nuovo@example.com');
   await page.getByRole('button', { name: 'Invita', exact: true }).click();
   await expect(page.getByText('nuovo@example.com')).toBeVisible();
@@ -119,7 +126,12 @@ test('pannello: il proprietario archivia una ricetta, invita, esporta', async ({
   await page.goto('/admin?tab=dati');
   const dl = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Scarica backup' }).click();
-  expect((await dl).suggestedFilename()).toMatch(/^pastata-backup-\d{4}-\d{2}-\d{2}\.json$/);
+  const file = await dl;
+  expect(file.suggestedFilename()).toMatch(/^pastata-backup-\d{4}-\d{2}-\d{2}\.json$/);
+  // Il backup del pannello è solo del ricettario: niente diari, raccolte, amicizie o foto di nessuno.
+  const backup = JSON.parse(readFileSync((await file.path())!, 'utf8')) as Record<string, unknown>;
+  expect(Object.keys(backup)).toEqual(expect.arrayContaining(['recipeRows', 'settings', 'members']));
+  for (const k of ['diary', 'entries', 'collections', 'friends', 'friendships', 'photos', 'notifications']) expect(backup).not.toHaveProperty(k);
 });
 
 test('pannello: nuova ricetta guidata dal link della fonte', async ({ page }) => {
@@ -151,7 +163,7 @@ test('pannello: nuova ricetta guidata dal link della fonte', async ({ page }) =>
   await expect(page.getByText('Tutto a posto.')).toBeVisible();
   await page.getByRole('button', { name: 'Salva ricetta' }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Spaghetti di collaudo' })).toBeVisible();
-  await expect(page.getByText('Ricetta aggiunta dal proprietario.')).toBeVisible();
+  await expect(page.getByText('Ricetta aggiunta da chi gestisce il ricettario.')).toBeVisible();
 });
 
 test('pannello: un backup della demo non si importa nella versione vera', async ({ page }) => {

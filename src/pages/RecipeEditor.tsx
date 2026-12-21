@@ -23,7 +23,7 @@ import { classifyAvailability } from '@/domain/availability';
 import { dietFlags } from '@/domain/ingredients';
 import { nextNumber } from '@/domain/reconcile';
 import { canonicalUrl, shortHash, slugify } from '@/domain/text';
-import { MembersOnly } from '@/components/Gate';
+import { SignedInOnly } from '@/components/Gate';
 import { ChipToggle } from '@/components/Filters';
 import { IllustrationFields, IngredientRows, RatingChoice, StepRows } from '@/components/RecipeFields';
 import { RecipeVisual } from '@/components/RecipeVisual';
@@ -87,7 +87,7 @@ function blank(number: number): Recipe {
       verification: 'owner',
       contentBasis: 'owner',
       verifiedAt: today(),
-      evidence: 'Aggiunta dal proprietario dal pannello.',
+      evidence: 'Aggiunta dal pannello da chi gestisce il ricettario.',
     },
     visual: { kind: 'illustration', sauce: 'rosso', hero: ['tomato'] },
     editorial: { adapted: '', estimated: false },
@@ -101,9 +101,9 @@ export default function RecipeEditor() {
   usePageTitle(id ? 'Modifica ricetta' : 'Nuova ricetta', { noindex: true });
   return (
     <div className="page wrap page--narrow">
-      <MembersOnly what="la modifica delle ricette">
+      <SignedInOnly what="la modifica delle ricette">
         <Gatekeeper id={id} />
-      </MembersOnly>
+      </SignedInOnly>
     </div>
   );
 }
@@ -114,9 +114,9 @@ function Gatekeeper({ id }: { id?: string }) {
   const [params] = useSearchParams();
   if (!can('editRecipes'))
     return (
-      <EmptyState title="Il catalogo lo modifica la proprietaria" pose="scimmia">
+      <EmptyState title="Il catalogo lo modifica chi gestisce il ricettario" pose="scimmia">
         <p>
-          Hai una ricetta da suggerire? <Link to="/profilo#proponi">Proponila dal profilo</Link>: arriva nel pannello della proprietaria.
+          Hai una ricetta da suggerire? <Link to="/profilo#proponi">Proponila dal profilo</Link>: arriva nel pannello di chi gestisce il ricettario.
         </p>
       </EmptyState>
     );

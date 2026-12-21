@@ -26,7 +26,7 @@ export default function DemoPage() {
   const [confirmReset, setConfirmReset] = useState(false);
   const [busy, setBusy] = useState(false);
   const demo = backend?.demo;
-  const current = status === 'member' ? demo?.current() : null;
+  const current = status === 'user' ? demo?.current() : null;
 
   useEffect(() => {
     void demo?.usage().then(setUsage).catch(() => setUsage(null));
@@ -90,6 +90,7 @@ export default function DemoPage() {
         <h1 className="t-h1">Prova PASTATA?! senza account</h1>
         <div className="prose t-muted">
           <p>Qui non c'è il login con Google: si entra con una persona di prova. Ruoli e nomi valgono solo in questa demo.</p>
+          <p>Ogni persona ha il suo diario e le sue raccolte. Per provare amicizie e ricordi condivisi, entra con una persona, invita un'altra e poi cambia persona.</p>
           <p>
             Diario, foto e modifiche alle ricette restano <strong>in questo browser, su questo dispositivo</strong>. Non passano da nessun server e non finiscono mai nella versione
             vera. Il browser può cancellarli (per esempio se svuoti i dati di navigazione): non è un archivio permanente.
@@ -113,7 +114,8 @@ export default function DemoPage() {
               )}
               <div className="persona__text">
                 <p className="persona__name">
-                  {p.name} <span className="pill pill--quiet">{ROLE_LABELS[p.role]}</span>
+                  {p.name} <span className="pill pill--quiet">{p.role ? ROLE_LABELS[p.role] : 'Account personale'}</span>{' '}
+                  <span className="t-small t-muted">@{p.username}</span>
                 </p>
                 <p className="t-small t-muted">{p.blurb}</p>
               </div>
@@ -144,7 +146,7 @@ export default function DemoPage() {
         <div className="demo-actions">
           <div className="callout">
             <h3 className="t-h3">Scarica una copia</h3>
-            <p className="t-small t-muted">Un file con diario, foto, ricette modificate e impostazioni. Persone e ruoli di prova non sono inclusi.</p>
+            <p className="t-small t-muted">Un file con i diari delle persone di prova, foto, ricette modificate e impostazioni. Persone e ruoli di prova non sono inclusi.</p>
             <button type="button" className="btn btn--outline" disabled={busy} onClick={() => void doExport()}>
               <Download size={18} aria-hidden="true" /> Scarica
             </button>

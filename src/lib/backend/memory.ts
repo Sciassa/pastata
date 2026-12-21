@@ -1,37 +1,44 @@
 /**
  * Backend in memoria — SOLO per i test end-to-end (build `--mode e2e`).
  * vite.config.ts impedisce di attivarlo in un build di produzione.
- * Riproduce le regole di accesso principali delle policy RLS per poter testare l'interfaccia.
+ * Più persone sullo stesso «database» (localStorage): il login simulato cambia utente, le regole sono quelle del
+ * server (account personali, diario privato, amici, ricordi condivisi: `social-local.ts`).
  */
 import type { RecipeRow } from '@/domain/reconcile';
 import type { ModelOutput } from '@/domain/rewrite/types';
+import { isAvatar, normalizeUsername, type Avatar } from '@/domain/social';
+import { keepOnDevice } from '@/state/privacy';
 import { createLocalSeppia, seedSeppia, type LocalWork } from './seppia-local';
-import { BackendError, PRIVATE_SETTINGS, type Backend, type CatalogDecision, type DiaryEntry, type Invite, type Proposal, type Member, type Role, type SessionUser, type SettingKey } from './types';
+import * as social from './social-local';
+import { BackendError, PRIVATE_SETTINGS, type Backend, type CatalogDecision, type Invite, type Proposal, type Member, type Role, type SessionUser, type SettingKey, type StorageInfo } from './types';
 
-interface Db {
+interface Db extends social.SocialStore {
   user: SessionUser | null;
   members: Member[];
   invites: Invite[];
   recipes: RecipeRow[];
   settings: Record<string, unknown>;
-  collections: Array<{ userId: string; recipeId: string; kind: 'favorite' | 'to_try' | 'cooked' }>;
-  diary: DiaryEntry[];
   blobs: Record<string, string>;
   proposals?: Proposal[];
   decisions?: CatalogDecision[];
-  /** M10: il quaderno di Seppia e chi è Seppia (nei test lo dichiara il login simulato). */
+  /** M10: il quaderno di Seppia e chi è Seppia (nei test lo dichiara il login simulato, oppure il riscatto del regalo). */
   seppia?: LocalWork[];
   seppiaId?: string | null;
   /** Risposta di modello preparata da un test, per provare l'anteprima della riscrittura. */
   testModel?: ModelOutput | null;
+  /** Regalo simulato: un codice preparato dal test, chi l'ha creato, chi l'ha riscattato. */
+  gift?: { code: string; createdBy: string; createdAt: string; redeemedBy: string | null; redeemedAt: string | null } | null;
 }
+
+/** Spazio foto simulato per account (il server vero decide il suo). */
+const PHOTO_LIMIT_BYTES = 50 * 1024 * 1024;
 
 const KEY = 'pastata:e2e-db';
 function load(): Db {
-  let db: Db = { user: null, members: [], invites: [], recipes: [], settings: {}, collections: [], diary: [], blobs: {} };
+  let db: Db = { ...social.emptySocial(), user: null, members: [], invites: [], recipes: [], settings: {}, blobs: {} };
   try {
     const raw = localStorage.getItem(KEY);
-    if (raw) db = JSON.parse(raw) as Db;
+    if (raw) db = { ...db, ...(JSON.parse(raw) as Db) };
   } catch {
     /* ignora */
   }
@@ -40,26 +47,59 @@ function load(): Db {
   return db;
 }
 
+export interface E2ELoginOptions {
+  /** Questo account ha riscattato il regalo. */
+  seppia?: boolean;
+  /** false: account appena creato, senza username (deve passare da «Come ti chiamiamo in cucina?»). */
+  onboard?: boolean;
+  username?: string;
+  avatar?: Avatar;
+}
+
 export function createMemoryBackend(): Backend {
+  // Il finto «server» sta in localStorage: la pulizia dei dati personali all'uscita non deve cancellarlo.
+  keepOnDevice(new RegExp(`^${KEY}$`));
   let db = load();
   const listeners = new Set<(u: SessionUser | null) => void>();
   const save = () => localStorage.setItem(KEY, JSON.stringify(db));
+  const uid = () => db.user?.id ?? null;
   const role = (): Role | null => db.members.find((m) => m.userId === db.user?.id)?.role ?? null;
   const need = (ok: boolean) => {
     if (!ok) throw new BackendError('Non hai i permessi per questa operazione.', 'forbidden');
   };
-  const isMember = () => role() !== null;
-  const isEditor = () => role() === 'collaborator' || role() === 'owner';
+  const signedIn = () => {
+    if (!db.user) throw new BackendError('Accesso richiesto.', 'auth');
+  };
+  const hasRole = () => role() !== null;
   const isOwner = () => role() === 'owner';
   const now = () => new Date().toISOString();
+  const isSeppia = () => Boolean(db.user) && db.seppiaId === db.user!.id;
+  const dropBlobs = (paths: string[]) => paths.forEach((p) => delete db.blobs[p]);
+  /** Legge lo stato più recente (un'altra scheda o un altro «dispositivo» di prova può averlo cambiato), applica e salva. */
+  const tx = <T>(f: () => T): T => {
+    db = load();
+    const out = f();
+    save();
+    return out;
+  };
+  const read = <T>(f: () => T): T => {
+    db = load();
+    return f();
+  };
 
   // Controlli per i test: login simulato con ruolo dichiarato.
   (window as unknown as { __pastataE2E: unknown }).__pastataE2E = {
-    /** `seppia: true` = questo account ha riscattato il regalo (vale finché un altro login non lo dichiara a sua volta). */
-    login(email: string, r: Role | null, name = 'Test', opts: { seppia?: boolean } = {}) {
+    /**
+     * Cambia utente. Al primo accesso crea l'account, con il profilo già completo (username ricavato dall'email)
+     * salvo `onboard: false`. `role`: ruolo nel ricettario (null = nessuno, come la maggior parte delle persone).
+     */
+    login(email: string, r: Role | null, name = 'Test', opts: E2ELoginOptions = {}) {
       db = load();
       db.user = { id: 'u-' + email, email, name };
+      const fresh = !db.users.some((u) => u.id === db.user!.id);
+      const account = social.ensureUser(db, db.user, { avatar: isAvatar(opts.avatar) ? opts.avatar : undefined });
       if (opts.seppia) db.seppiaId = db.user.id;
+      if (fresh && opts.onboard !== false) account.username = opts.username ? normalizeUsername(opts.username) : social.freeUsername(db, email.split('@')[0]!);
       if (r && !db.members.some((m) => m.userId === db.user!.id)) {
         db.members.push({ userId: db.user.id, email, displayName: name, role: r, createdAt: now() });
       }
@@ -82,9 +122,18 @@ export function createMemoryBackend(): Backend {
       db.testModel = out;
       save();
     },
+    /** Regalo di prova creato dall'utente corrente: il codice dato vale una volta; il suo ricordo n. 1 ne fa parte. */
+    seedGift(code: string) {
+      db = load();
+      if (!db.user) throw new Error('seedGift: serve un utente');
+      db.gift = { code: code.toUpperCase().replace(/[^A-Z0-9]/g, ''), createdBy: db.user.id, createdAt: now(), redeemedBy: null, redeemedAt: null };
+      for (const e of db.entries) if (e.ownerId === db.user.id && e.number === 1) e.gift = true;
+      save();
+    },
+    /** Lo stato grezzo, per i controlli dei test (chi vede che cosa). */
+    dump: () => structuredClone(load()),
   };
 
-  const isSeppia = () => Boolean(db.user) && db.seppiaId === db.user!.id;
   const seppia = createLocalSeppia({
     allowed: () => {
       db = load();
@@ -103,6 +152,18 @@ export function createMemoryBackend(): Backend {
     testModel: () => load().testModel ?? null,
   });
 
+  const storageInfo = (): StorageInfo => {
+    const mine = social.photoUsage(db, uid());
+    const info: StorageInfo = { level: mine.usedBytes > PHOTO_LIMIT_BYTES * 0.85 ? 'warning' : 'ok', mine: { ...mine, limitBytes: PHOTO_LIMIT_BYTES } };
+    if (isOwner()) {
+      // Chi gestisce il ricettario vede i totali: solo numeri.
+      const all = db.entries.flatMap((e) => e.photos);
+      const used = all.reduce((n, p) => n + (p.bytes ?? 0), 0);
+      Object.assign(info, { usedBytes: used, activeBytes: used, quotaBytes: 900_000_000, limitBytes: 900_000_000, freeBytes: 900_000_000 - used, count: all.length, averageBytes: all.length ? used / all.length : 0, pending: 0, pendingBytes: 0, toDelete: 0, toDeleteBytes: 0 });
+    }
+    return info;
+  };
+
   return {
     kind: 'memory',
     async getUser() {
@@ -117,192 +178,271 @@ export function createMemoryBackend(): Backend {
       throw new BackendError('Login Google non disponibile nei test: usa __pastataE2E.login().', 'not_configured');
     },
     async signOut() {
-      db.user = null;
-      save();
+      tx(() => {
+        db.user = null;
+      });
       listeners.forEach((l) => l(null));
     },
+    async signOutEverywhere() {
+      tx(() => {
+        db.user = null;
+      });
+      listeners.forEach((l) => l(null));
+    },
+    async deleteAccount() {
+      tx(() => {
+        signedIn();
+        const id = db.user!.id;
+        if (isOwner() && db.members.filter((m) => m.role === 'owner').length < 2) {
+          throw new BackendError('Gestisci tu il ricettario: prima passa la gestione a un’altra persona dal pannello.', 'invalid');
+        }
+        dropBlobs(social.deleteAccount(db, id));
+        db.members = db.members.filter((m) => m.userId !== id);
+        for (const p of db.proposals ?? []) if (p.createdBy === id) p.createdBy = null;
+        if (db.seppiaId === id) db.seppiaId = null;
+        db.user = null;
+      });
+      listeners.forEach((l) => l(null));
+    },
+    exportMyData: async () => read(() => ({ ...social.exportMyData(db, uid()), proposals: (db.proposals ?? []).filter((p) => p.createdBy === uid()) })),
+    async storage() {
+      return read(() => {
+        signedIn();
+        return storageInfo();
+      });
+    },
     async claimInvite() {
-      if (!db.user) throw new BackendError('Accesso richiesto', 'auth');
-      const existing = role();
-      if (existing) return existing;
-      const inv = db.invites.find((i) => i.email === db.user!.email.toLowerCase() && !i.acceptedAt);
-      if (!inv) return null;
-      inv.acceptedAt = now();
-      db.members.push({ userId: db.user.id, email: db.user.email, displayName: db.user.name ?? null, role: inv.role, createdAt: now() });
-      save();
-      return inv.role;
+      return tx(() => {
+        signedIn();
+        const existing = role();
+        if (existing) return existing;
+        const inv = db.invites.find((i) => i.email === db.user!.email.toLowerCase() && !i.acceptedAt);
+        if (!inv) return null;
+        inv.acceptedAt = now();
+        db.members.push({ userId: db.user!.id, email: db.user!.email, displayName: db.user!.name ?? null, role: inv.role, createdAt: now() });
+        return inv.role;
+      });
     },
     async myRole() {
-      return role();
+      return read(role);
     },
     async isSeppia() {
-      db = load();
-      return isSeppia();
+      return read(isSeppia);
     },
     seppia,
+
+    profile: async () => read(() => social.profileOf(db, uid())),
+    updateProfile: async (patch) => tx(() => social.updateProfile(db, uid(), patch, { gift: isSeppia() })),
+    getState: async (key) => read(() => social.getState(db, uid(), key)),
+    putState: async (key, value) => tx(() => social.putState(db, uid(), key, value)),
+
+    friends: async () => read(() => social.friendsOverview(db, uid())),
+    findPerson: async (username) => read(() => social.findPerson(db, uid(), username)),
+    requestFriend: async (username) => tx(() => social.requestFriend(db, uid(), username)),
+    answerFriend: async (username, accept) => tx(() => social.answerFriend(db, uid(), username, accept)),
+    cancelFriendRequest: async (username) => tx(() => social.cancelFriendRequest(db, uid(), username)),
+    removeFriend: async (username) => tx(() => social.removeFriend(db, uid(), username)),
+    blockPerson: async (username) => tx(() => dropBlobs(social.blockPerson(db, uid(), username))),
+    unblockPerson: async (username) => tx(() => social.unblockPerson(db, uid(), username)),
+
+    listNotifications: async () => read(() => social.listNotifications(db, uid())),
+    markNotificationsRead: async (ids) => tx(() => social.markNotificationsRead(db, uid(), ids)),
+    unreadCount: async () => read(() => social.unreadCount(db, uid())),
+
     async listRecipeRows() {
       db = load();
       return db.recipes;
     },
     async upsertRecipe(row) {
-      need(isOwner()); // M07: catalogo solo dell'owner (come le RLS)
+      need(isOwner()); // M07: catalogo solo dell'owner (come sul server)
       // Come il server: le ricette di Seppia non passano dall'editor del ricettario.
       if (db.recipes.some((r) => r.id === row.id && r.author === 'seppia') || (row.data as { personal?: unknown } | null)?.personal) {
         throw new BackendError('Questa è una ricetta di Seppia: si modifica solo dalla sua sezione.', 'forbidden');
       }
-      db.recipes = db.recipes.filter((r) => r.id !== row.id).concat({ ...row, updated_at: now() });
-      save();
+      tx(() => {
+        db.recipes = db.recipes.filter((r) => r.id !== row.id).concat({ ...row, updated_at: now() });
+      });
     },
     async getSettings() {
-      return isMember() ? db.settings : Object.fromEntries(Object.entries(db.settings).filter(([k]) => !PRIVATE_SETTINGS.includes(k as SettingKey)));
+      // Dedica e storia sono del regalo: le legge solo chi ha un ruolo nel ricettario.
+      return read(() => (hasRole() ? db.settings : Object.fromEntries(Object.entries(db.settings).filter(([k]) => !PRIVATE_SETTINGS.includes(k as SettingKey)))));
     },
     async setSetting(key, value) {
-      need(isOwner());
-      db.settings[key] = value;
-      save();
+      tx(() => {
+        need(isOwner());
+        db.settings[key] = value;
+      });
     },
-    async listCollections() {
-      need(isMember());
-      return db.collections.filter((c) => c.userId === db.user!.id).map(({ recipeId, kind }) => ({ recipeId, kind }));
-    },
-    async setCollection(recipeId, kind, on) {
-      need(isMember());
-      const uid = db.user!.id;
-      db.collections = db.collections.filter((c) => !(c.userId === uid && c.recipeId === recipeId && c.kind === kind));
-      if (on) db.collections.push({ userId: uid, recipeId, kind });
-      save();
-    },
-    async listDiary() {
-      need(isMember());
-      return structuredClone(db.diary).sort((a, b) => b.number - a.number);
-    },
-    async nextDiaryNumber() {
-      return db.diary.reduce((m, e) => Math.max(m, e.number), 0) + 1;
-    },
-    async saveDiaryEntry(e) {
-      need(isMember());
-      if (e.id) {
-        const cur = db.diary.find((d) => d.id === e.id);
-        if (!cur) throw new BackendError('Voce non trovata', 'invalid');
-        need(cur.createdBy === db.user!.id || isEditor());
-        Object.assign(cur, e, { updatedAt: now() });
-        save();
-        return structuredClone(cur);
-      }
-      if (db.diary.some((d) => d.number === e.number)) throw new BackendError('Numero già usato', 'invalid');
-      const entry: DiaryEntry = { ...e, id: crypto.randomUUID(), createdBy: db.user!.id, createdAt: now(), updatedAt: now(), ratings: [], photos: [] };
-      db.diary.push(entry);
-      save();
-      return structuredClone(entry);
-    },
-    async deleteDiaryEntry(id) {
-      const cur = db.diary.find((d) => d.id === id);
-      need(Boolean(cur) && (isEditor() || cur!.createdBy === db.user?.id));
-      db.diary = db.diary.filter((d) => d.id !== id);
-      save();
-    },
-    async setRatings(entryId, ratings) {
-      need(isMember());
-      const cur = db.diary.find((d) => d.id === entryId)!;
-      cur.ratings = ratings;
-      save();
-    },
+    listCollections: async () => read(() => social.listCollections(db, uid())),
+    setCollection: async (recipeId, kind, on) => tx(() => social.setCollection(db, uid(), recipeId, kind, on)),
+
+    listDiary: async () => read(() => social.listDiary(db, uid())),
+    nextDiaryNumber: async () => read(() => social.nextDiaryNumber(db, uid())),
+    saveDiaryEntry: async (e) => tx(() => social.saveDiaryEntry(db, uid(), e)),
+    deleteDiaryEntry: async (id) => tx(() => dropBlobs(social.deleteDiaryEntry(db, uid(), id))),
+    setRatings: async (entryId, ratings) => tx(() => social.setRatings(db, uid(), entryId, ratings)),
+    setMemoryPeople: async (entryId, usernames) =>
+      tx(() => {
+        const res = social.setMemoryPeople(db, uid(), entryId, usernames);
+        dropBlobs(res.removed);
+        return res.entry;
+      }),
+    listMemoryInvites: async () => read(() => social.listMemoryInvites(db, uid())),
+    answerMemoryInvite: async (entryId, accept) => tx(() => social.answerMemoryInvite(db, uid(), entryId, accept)),
+    leaveMemory: async (entryId) => tx(() => dropBlobs(social.leaveMemory(db, uid(), entryId))),
     async uploadPhoto(entryId, file, meta, onProgress) {
-      need(isMember());
       const dataUrl = await new Promise<string>((res) => {
         const fr = new FileReader();
         fr.onload = () => res(fr.result as string);
         fr.readAsDataURL(file);
       });
       onProgress?.(1);
-      const id = crypto.randomUUID();
-      const path = `entries/${entryId}/${id}.${meta.ext}`;
-      db.blobs[path] = dataUrl;
-      const photo = { id, entryId, path, width: meta.width, height: meta.height, bytes: file.size, caption: null, createdBy: db.user!.id, createdAt: now() };
-      db.diary.find((d) => d.id === entryId)!.photos.push(photo);
-      save();
-      return structuredClone(photo);
+      return tx(() => {
+        if (social.photoUsage(db, uid()).usedBytes + file.size > PHOTO_LIMIT_BYTES) throw new BackendError('Hai finito il tuo spazio per le foto: elimina qualche foto e riprova.', 'quota');
+        const photo = social.addPhoto(db, uid(), entryId, { id: crypto.randomUUID(), ext: meta.ext, width: meta.width, height: meta.height, bytes: file.size });
+        db.blobs[photo.path] = dataUrl;
+        return photo;
+      });
     },
-    async deletePhoto(photo) {
-      need(isEditor() || photo.createdBy === db.user?.id);
-      const e = db.diary.find((d) => d.id === photo.entryId);
-      if (e) e.photos = e.photos.filter((p) => p.id !== photo.id);
-      delete db.blobs[photo.path];
-      save();
-    },
+    deletePhoto: async (photo) => tx(() => dropBlobs(social.deletePhoto(db, uid(), photo.id))),
     async photoUrl(path) {
-      need(isMember());
-      return db.blobs[path] ?? '';
+      return read(() => {
+        need(social.canSeePhoto(db, uid(), path));
+        return db.blobs[path] ?? '';
+      });
     },
+
     async listMembers() {
-      need(isMember());
-      return db.members;
+      // Solo chi gestisce il ricettario, e solo chi ha un ruolo: non è l'elenco degli account.
+      return read(() => {
+        need(isOwner());
+        return db.members;
+      });
     },
     async setMemberRole(userId, r) {
-      need(isOwner());
-      const m = db.members.find((x) => x.userId === userId)!;
-      if (m.role === 'owner' && r !== 'owner' && db.members.filter((x) => x.role === 'owner').length < 2) {
-        throw new BackendError('Serve almeno un owner: nomina prima un altro owner.', 'invalid');
-      }
-      m.role = r;
-      save();
+      tx(() => {
+        need(isOwner());
+        const m = db.members.find((x) => x.userId === userId)!;
+        if (m.role === 'owner' && r !== 'owner' && db.members.filter((x) => x.role === 'owner').length < 2) {
+          throw new BackendError('Serve almeno un owner: nomina prima un altro owner.', 'invalid');
+        }
+        m.role = r;
+      });
     },
     async removeMember(userId) {
-      need(isOwner());
-      const m = db.members.find((x) => x.userId === userId);
-      if (m?.role === 'owner' && db.members.filter((x) => x.role === 'owner').length < 2) {
-        throw new BackendError('Serve almeno un owner: nomina prima un altro owner.', 'invalid');
-      }
-      db.members = db.members.filter((x) => x.userId !== userId);
-      save();
-    },
-    async updateMyName(name) {
-      const m = db.members.find((x) => x.userId === db.user?.id);
-      if (m) m.displayName = name;
-      save();
+      tx(() => {
+        need(isOwner());
+        const m = db.members.find((x) => x.userId === userId);
+        if (m?.role === 'owner' && db.members.filter((x) => x.role === 'owner').length < 2) {
+          throw new BackendError('Serve almeno un owner: nomina prima un altro owner.', 'invalid');
+        }
+        // Si toglie il ruolo, non l'account: diario, amici e raccolte di quella persona restano suoi.
+        db.members = db.members.filter((x) => x.userId !== userId);
+      });
     },
     async listInvites() {
-      need(isOwner());
-      return db.invites;
+      return read(() => {
+        need(isOwner());
+        return db.invites;
+      });
     },
     async createInvite(email, r) {
-      need(isOwner());
-      db.invites = db.invites.filter((i) => i.email !== email.toLowerCase()).concat({ email: email.toLowerCase(), role: r, createdAt: now(), acceptedAt: null });
-      save();
+      tx(() => {
+        need(isOwner());
+        db.invites = db.invites.filter((i) => i.email !== email.toLowerCase()).concat({ email: email.toLowerCase(), role: r, createdAt: now(), acceptedAt: null });
+      });
     },
     async deleteInvite(email) {
-      need(isOwner());
-      db.invites = db.invites.filter((i) => i.email !== email);
-      save();
+      tx(() => {
+        need(isOwner());
+        db.invites = db.invites.filter((i) => i.email !== email);
+      });
     },
     async listProposals() {
-      need(isMember());
-      return (db.proposals ?? []).filter((p) => isOwner() || p.createdBy === db.user?.id);
+      return read(() => {
+        signedIn();
+        return (db.proposals ?? []).filter((p) => isOwner() || p.createdBy === db.user?.id);
+      });
     },
     async submitProposal(p) {
-      need(isMember());
-      db.proposals = [{ id: `p-${Date.now()}`, createdAt: now(), createdBy: db.user!.id, title: p.title, sourceUrl: p.sourceUrl, note: p.note, status: 'pending', ownerNote: null }, ...(db.proposals ?? [])];
-      save();
+      tx(() => {
+        signedIn();
+        db.proposals = [{ id: `p-${Date.now()}`, createdAt: now(), createdBy: db.user!.id, title: p.title, sourceUrl: p.sourceUrl, note: p.note, status: 'pending', ownerNote: null }, ...(db.proposals ?? [])];
+      });
     },
     async reviewProposal(id, status, ownerNote) {
-      need(isOwner());
-      const p = (db.proposals ?? []).find((x) => x.id === id);
-      if (p) Object.assign(p, { status, ownerNote });
-      save();
+      tx(() => {
+        need(isOwner());
+        const p = (db.proposals ?? []).find((x) => x.id === id);
+        if (p) Object.assign(p, { status, ownerNote });
+      });
     },
     async deleteProposal(id) {
-      const p = (db.proposals ?? []).find((x) => x.id === id);
-      need(Boolean(p) && (isOwner() || (p!.createdBy === db.user?.id && p!.status === 'pending')));
-      db.proposals = (db.proposals ?? []).filter((x) => x.id !== id);
-      save();
+      tx(() => {
+        const p = (db.proposals ?? []).find((x) => x.id === id);
+        need(Boolean(p) && (isOwner() || (p!.createdBy === db.user?.id && p!.status === 'pending')));
+        db.proposals = (db.proposals ?? []).filter((x) => x.id !== id);
+      });
     },
     async listCatalogDecisions() {
-      return db.decisions ?? [];
+      return read(() => db.decisions ?? []);
     },
     async decideCandidate(candidateId, hash, decision, note) {
-      need(isOwner());
-      db.decisions = (db.decisions ?? []).filter((d) => !(d.candidateId === candidateId && d.hash === hash)).concat({ candidateId, hash, decision, decidedAt: now(), note });
-      save();
+      tx(() => {
+        need(isOwner());
+        db.decisions = (db.decisions ?? []).filter((d) => !(d.candidateId === candidateId && d.hash === hash)).concat({ candidateId, hash, decision, decidedAt: now(), note });
+      });
+    },
+
+    // Regalo simulato, con le stesse conseguenze di quello vero: gestione del ricettario, ricordo condiviso, amicizia.
+    gift: {
+      status: async () =>
+        read(() => {
+          const g = db.gift;
+          return {
+            configured: true,
+            available: Boolean(g && !g.redeemedBy),
+            redeemed: Boolean(g?.redeemedBy),
+            mine: Boolean(g?.redeemedBy && g.redeemedBy === uid()),
+            memory: Boolean(g && db.entries.some((e) => e.ownerId === g.createdBy && e.gift)),
+          };
+        }),
+      redeem: async (code) =>
+        tx(() => {
+          signedIn();
+          const g = db.gift;
+          const me = db.user!;
+          if (g?.redeemedBy === me.id) return { ok: true, already: true };
+          if (!g || g.redeemedBy || g.code !== code.toUpperCase().replace(/[^A-Z0-9]/g, '')) throw new BackendError('Questo codice non è valido.', 'invalid', { attemptsLeft: 4 });
+          // Chi gestiva il ricettario resta come collaboratore; chi riscatta lo gestisce da ora.
+          for (const m of db.members) if (m.role === 'owner') m.role = 'collaborator';
+          const mine = db.members.find((m) => m.userId === me.id);
+          if (mine) mine.role = 'owner';
+          else db.members.push({ userId: me.id, email: me.email, displayName: me.name ?? null, role: 'owner', createdAt: now() });
+          db.seppiaId = me.id;
+          social.shareGift(db, g.createdBy, me.id);
+          g.redeemedBy = me.id;
+          g.redeemedAt = now();
+          return { ok: true, already: false };
+        }),
+      adminState: async () =>
+        read(() => {
+          need(isOwner());
+          const g = db.gift;
+          return { configured: true, state: !g ? 'none' : g.redeemedBy ? 'redeemed' : 'active', createdAt: g?.createdAt ?? null, expiresAt: null, redeemedAt: g?.redeemedAt ?? null, redeemedBy: null };
+        }),
+      create: async () =>
+        tx(() => {
+          need(isOwner());
+          const code = `TEST-${Array.from(crypto.getRandomValues(new Uint8Array(20)), (b) => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b % 32]).join('').replace(/(.{5})(?=.)/g, '$1-')}`;
+          db.gift = { code: code.replace(/[^A-Z0-9]/g, ''), createdBy: db.user!.id, createdAt: now(), redeemedBy: null, redeemedAt: null };
+          return { code, expiresAt: null };
+        }),
+      revoke: async () =>
+        tx(() => {
+          need(isOwner());
+          db.gift = null;
+        }),
     },
   };
 }

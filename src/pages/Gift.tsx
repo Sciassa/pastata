@@ -3,6 +3,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router';
 import { useCatalog } from '@/state/catalog';
 import { useAuth } from '@/state/auth';
 import { useDiary } from '@/state/diary';
+import { firstPastata } from '@/domain/diary';
 import { readDedication, readProfile } from '@/domain/settings';
 import { Wordmark, Mascot, BigNumber } from '@/components/Brand';
 import { SignInButton } from '@/components/Gate';
@@ -13,14 +14,17 @@ import { BackendError, type GiftStatus } from '@/lib/backend';
 
 /**
  * Pagina di apertura del regalo. Chi conosce solo questo indirizzo non vede nulla di privato: la dedica personalizzata
- * la leggono solo i membri (lo decide il server), agli altri appare il testo predefinito.
+ * la legge solo chi ha un ruolo nel ricettario (lo decide il server), agli altri appare il testo predefinito.
  * Nella versione vera, finché c'è un codice regalo non usato, qui si "scarta": accesso con Google, codice della
- * cartolina, e il ricettario diventa di chi lo riscatta. Il codice non è mai nella pagina né nell'indirizzo.
+ * cartolina, e la gestione del ricettario passa a chi lo riscatta, insieme al ricordo della Pastata #001 (condiviso)
+ * e all'amicizia con chi lo ha regalato. Nient'altro passa. Aprire la pagina non consuma nulla: si riscatta solo
+ * scrivendo il codice. Il codice non è mai nella pagina né nell'indirizzo.
  */
 export default function Gift() {
   usePageTitle('Regalo', { noindex: true });
   const { recipes, settings, ready, reload } = useCatalog();
   const { status, backend, refreshRole } = useAuth();
+  const { reload: reloadDiary } = useDiary();
   const navigate = useNavigate();
   const [taps, setTaps] = useState(0);
   const [gift, setGift] = useState<GiftStatus | null>(null);
@@ -43,7 +47,9 @@ export default function Gift() {
     // Ruolo nuovo e contenuti riservati (la dedica vera) arrivano subito, senza ricaricare la pagina.
     await refreshRole();
     reload();
-  }, [refreshRole, reload]);
+    // Con il regalo arriva un ricordo condiviso: il diario si rilegge.
+    void reloadDiary();
+  }, [refreshRole, reload, reloadDiary]);
   const toUnwrap = Boolean(gift?.available && !gift.mine) && !justOpened;
   // Finché il server non ha detto se il regalo è da scartare, lo spazio dei pulsanti resta riservato: niente salti.
   const giftPending = Boolean(backend?.gift) && gift === null && !giftFailed;
@@ -79,12 +85,18 @@ export default function Gift() {
         {giftPending ? (
           <div className="gift__actions gift__actions--live" aria-busy="true" />
         ) : toUnwrap ? (
-          <Unwrap onRedeemed={onRedeemed} onPeek={open} />
+          <Unwrap onRedeemed={onRedeemed} onPeek={open} memory={gift?.memory === true} />
         ) : (
           <div className={`gift__actions${backend?.gift ? ' gift__actions--live' : ''}`}>
             {(justOpened || gift?.mine) && (
               <p className="gift__yours" role="status">
                 {justOpened ? 'Scartato. Questo ricettario adesso è tuo.' : 'Questo ricettario è tuo.'}
+              </p>
+            )}
+            {justOpened && (
+              <p className="t-small t-muted gift__after">
+                {gift?.memory ? 'Nel tuo diario trovi la Pastata #001, condivisa con chi te l’ha regalata: siete già amici in cucina. ' : 'Tu e chi te l’ha regalato siete già amici in cucina. '}
+                Il resto del suo diario resta suo, e il tuo è tutto da scrivere.
               </p>
             )}
             <button type="button" className="btn btn--primary btn--xl gift__open" onClick={open}>
@@ -113,8 +125,10 @@ export default function Gift() {
 
 function FirstPastata({ status }: { status: ReturnType<typeof useAuth>['status'] }) {
   const { entries } = useDiary();
-  if (status === 'member') {
-    const first = entries.find((e) => e.number === 1);
+  const { role, seppia } = useAuth();
+  if (status === 'user') {
+    // Solo chi ha fatto o ricevuto il regalo ha questa pastata nel diario; il n. 1 di chiunque altro è un'altra storia.
+    const first = firstPastata(entries, { seppia, hasRole: role !== null });
     return first ? (
       <Link to={`/diario/${first.id}`} className="gift__first">
         <BigNumber text="#001" size="sm" /> <span>La prima pastata</span>
@@ -124,7 +138,7 @@ function FirstPastata({ status }: { status: ReturnType<typeof useAuth>['status']
   if (status === 'guest')
     return (
       <div className="gift__first gift__first--locked">
-        <p className="t-small t-muted">La foto della Pastata #001 è nel diario privato.</p>
+        <p className="t-small t-muted">La foto della Pastata #001 sta nel diario privato di chi c'era.</p>
         <SignInButton next="/regalo" className="btn btn--outline" />
       </div>
     );
@@ -140,10 +154,17 @@ function formatCode(raw: string): string {
   return (test ? 'TEST-' : '') + groups.join('-');
 }
 
-function Unwrap({ onRedeemed, onPeek }: { onRedeemed: () => Promise<void>; onPeek: () => void }) {
+function Unwrap({ onRedeemed, onPeek, memory }: { onRedeemed: () => Promise<void>; onPeek: () => void; memory: boolean }) {
+  /** Che cosa passa di mano con il regalo: detto prima, con parole semplici. */
+  const what = (
+    <p className="t-small t-muted">
+      Con il regalo ricevi la gestione del ricettario{memory ? ', il ricordo della Pastata #001 condiviso con chi te lo regala,' : ''} e diventate amici in cucina. Nient'altro di suo passa a te: il suo diario resta suo, il tuo
+      sarà solo tuo.
+    </p>
+  );
   const { status, user, backend, signOut } = useAuth();
   const [params] = useSearchParams();
-  const signedIn = status === 'member' || status === 'outsider';
+  const signedIn = status === 'user';
   const [open, setOpen] = useState(params.get('scarta') === '1');
   const [code, setCode] = useState('');
   const [busy, setBusy] = useState(false);
@@ -192,7 +213,8 @@ function Unwrap({ onRedeemed, onPeek }: { onRedeemed: () => Promise<void>; onPee
         <p>
           <strong>Primo passo: entra con Google.</strong>
         </p>
-        <p className="t-small t-muted">Il ricettario si lega al tuo account e diventa tuo. Poi ti chiedo il codice che trovi sulla cartolina.</p>
+        <p className="t-small t-muted">Il ricettario si lega al tuo account e diventa tuo. Poi ti chiedo il codice che trovi sulla cartolina. Se hai già un account, usa quello.</p>
+        {what}
         {status === 'unconfigured' || status === 'offline' ? (
           <p className="t-small" role="alert">
             In questo momento l’accesso non è disponibile. Riprova tra poco.
@@ -231,6 +253,7 @@ function Unwrap({ onRedeemed, onPeek }: { onRedeemed: () => Promise<void>; onPee
           Cambia account
         </button>
       </p>
+      {what}
       {error && (
         <p className="gift__error t-small" role="alert">
           {error}

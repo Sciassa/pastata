@@ -1,6 +1,10 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { useCatalog } from '@/state/catalog';
+import { useAuth } from '@/state/auth';
+import { cleanHave, pantryStore } from '@/state/pantry';
+import { useStore } from '@/state/storage';
+import { pullPersonalState } from '@/state/sync';
 import { matchPantry, ingredientVocabulary, BASE_PANTRY } from '@/domain/pantry';
 import { RecipeVisual } from '@/components/RecipeVisual';
 import { RecipeMark } from '@/components/Brand';
@@ -15,14 +19,20 @@ export default function Pantry() {
   usePageTitle('Cosa abbiamo in casa?');
   const { recipes, ready } = useCatalog();
   const [params, setParams] = useSearchParams();
-  const have = params.getAll('ing').map((s) => s.toLowerCase().slice(0, 40)).slice(0, 12);
-  const assumeBase = params.get('base') !== '0';
-  const setHave = (next: string[]) => {
-    const p = new URLSearchParams();
-    next.forEach((n) => p.append('ing', n));
-    if (!assumeBase) p.set('base', '0');
-    setParams(p, { replace: true });
-  };
+  const { status } = useAuth();
+  const { have, assumeBase } = useStore(pantryStore);
+  // Un link con ?ing=… (dalla home, o condiviso) dice che cosa c'è in casa: lo si adotta e l'indirizzo torna pulito.
+  // Da lì in poi l'elenco sta sul dispositivo e, per chi ha fatto l'accesso, segue l'account.
+  useEffect(() => {
+    if (!params.has('ing') && !params.has('base')) return;
+    pantryStore.set((p) => ({ have: params.has('ing') ? cleanHave(params.getAll('ing')) : p.have, assumeBase: params.has('base') ? params.get('base') !== '0' : p.assumeBase }));
+    setParams({}, { replace: true });
+  }, [params, setParams]);
+  // «In casa» si legge dal server solo quando si apre questa pagina, una volta per sessione.
+  useEffect(() => {
+    if (status === 'user') void pullPersonalState('pantry');
+  }, [status]);
+  const setHave = (next: string[]) => pantryStore.set((p) => ({ ...p, have: cleanHave(next) }));
   const vocabulary = useMemo(() => ingredientVocabulary(recipes), [recipes]);
   const results = useMemo(() => matchPantry(recipes, have, { assumeBase, limit: 24 }), [recipes, have, assumeBase]);
   const full = results.filter((m) => m.missingEssential.length === 0 && m.missing.length === 0);
@@ -50,12 +60,7 @@ export default function Pantry() {
           <input
             type="checkbox"
             checked={assumeBase}
-            onChange={(e) => {
-              const p = new URLSearchParams(params);
-              if (e.target.checked) p.delete('base');
-              else p.set('base', '0');
-              setParams(p, { replace: true });
-            }}
+            onChange={(e) => pantryStore.set((p) => ({ ...p, assumeBase: e.target.checked }))}
           />
           <span className="switch__track" aria-hidden="true" />
           <span>

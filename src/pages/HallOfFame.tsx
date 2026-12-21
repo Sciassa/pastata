@@ -2,7 +2,7 @@ import { Link } from 'react-router';
 import { useCatalog } from '@/state/catalog';
 import { useDiary, averageScore, formatDiaryDate } from '@/state/diary';
 import { CATEGORY_LABELS, type Category } from '@/domain/constants';
-import { MembersOnly } from '@/components/Gate';
+import { SignedInOnly } from '@/components/Gate';
 import { BigNumber, pad3 } from '@/components/Brand';
 import { EmptyState, Loading } from '@/components/States';
 import { usePageTitle } from '@/lib/usePageTitle';
@@ -14,11 +14,11 @@ export default function HallOfFame() {
     <div className="page wrap hof">
       <header className="page-head">
         <h1 className="t-h1">Hall of Fame</h1>
-        <p className="t-muted">Calcolata solo dalle pastate scritte nel diario.</p>
+        <p className="t-muted">Calcolata solo dalle pastate del tuo diario: le tue e quelle che altri hanno condiviso con te.</p>
       </header>
-      <MembersOnly what="la Hall of Fame">
+      <SignedInOnly what="la Hall of Fame">
         <Board />
-      </MembersOnly>
+      </SignedInOnly>
     </div>
   );
 }
@@ -40,7 +40,7 @@ function Board() {
           </Link>
         }
       >
-        <p>Le classifiche nascono dalle pastate registrate, con i vostri voti. Nessun numero inventato.</p>
+        <p>Le classifiche nascono dalle pastate del tuo diario, con i voti di chi c'era. Nessun numero inventato.</p>
       </EmptyState>
     );
 
@@ -61,7 +61,8 @@ function Board() {
     .slice(0, 5);
 
   const redo = entries.filter((e) => e.wouldRedo === 'si');
-  const latest = [...entries].sort((a, b) => b.number - a.number).slice(0, 3);
+  // Il diario è già in ordine di data: i numeri sono per persona e tra ricordi miei e condivisi non si confrontano.
+  const latest = entries.slice(0, 3);
 
   const cats = new Map<Category, number>();
   for (const e of entries) {

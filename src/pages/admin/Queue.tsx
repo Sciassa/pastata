@@ -189,7 +189,7 @@ const STATUS_LABEL: Record<Proposal['status'], string> = {
   rejected: 'Non accolta',
 };
 
-/** Proposte dei membri: l'owner le legge e decide; per accoglierne una, la aggiunge con "Nuova ricetta". */
+/** Proposte di chi ha un account: chi gestisce il ricettario le legge e decide; per accoglierne una, la aggiunge con "Nuova ricetta". */
 export function ProposalsTab() {
   const { backend } = useAuth();
   const toast = useToast();
