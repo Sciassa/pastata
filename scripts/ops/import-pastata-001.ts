@@ -74,7 +74,12 @@ main(async () => {
     console.log(`Questa foto è già nell'archivio (Pastata #${String(same.number).padStart(3, '0')}): niente da fare.`);
     return;
   }
-  const entry = d1(t, 'SELECT e.id AS id, (SELECT count(*) FROM diary_photos p WHERE p.entry_id = e.id) AS photos FROM diary_entries e WHERE e.number = 1')[0];
+  if (d1(t, "SELECT count(*) AS n FROM sqlite_master WHERE type = 'table' AND name = 'memory_participants'")[0]?.n !== 1)
+    throw new Fail(`Il database ${t.label} non è ancora aggiornato agli account personali: pubblica prima la versione nuova (npm run deploy:${t.name === 'production' ? 'production' : 'preview'}).`);
+  // La Pastata #001 è un ricordo di chi prepara il regalo (il proprietario di adesso), il numero 1 del SUO diario.
+  // `gift_share`: chi riscatterà il regalo la riceverà condivisa. Nessun altro ricordo passa di mano.
+  const entry = d1(t, `SELECT e.id AS id, (SELECT count(*) FROM diary_photos p WHERE p.entry_id = e.id) AS photos FROM diary_entries e WHERE e.owner_id = ${q(owner)} AND e.seq = 1`)[0];
+  if (entry) d1(t, `UPDATE diary_entries SET gift_share = 1 WHERE id = ${q(String(entry.id))} AND gift_share = 0`);
   if (entry && Number(entry.photos) > 0) {
     console.log('La Pastata #001 ha già una foto: niente da fare. (Per sostituirla, toglila prima dall’app.)');
     return;
@@ -89,10 +94,13 @@ main(async () => {
     entryId = randomUUID();
     d1(
       t,
-      `INSERT INTO diary_entries (id, number, date_precision, participants, created_by, created_at, updated_at)
-       VALUES (${q(entryId)}, 1, 'unknown', '[]', ${q(owner)}, ${q(now)}, ${q(now)})`,
+      // `number` è il numero tecnico, unico in tutta la tabella: il primo libero.
+      `INSERT INTO diary_entries (id, number, seq, owner_id, gift_share, date_precision, participants, created_by, created_at, updated_at)
+       VALUES (${q(entryId)}, (SELECT CASE WHEN NOT EXISTS (SELECT 1 FROM diary_entries WHERE number = 1) THEN 1
+         ELSE (SELECT min(d.number) + 1 FROM diary_entries d WHERE NOT EXISTS (SELECT 1 FROM diary_entries x WHERE x.number = d.number + 1)) END),
+         1, ${q(owner)}, 1, 'unknown', '[]', ${q(owner)}, ${q(now)}, ${q(now)})`,
     );
-    console.log('Creata la voce Pastata #001 (senza ricetta, data o voti: si completano dall’app).');
+    console.log('Creato il ricordo Pastata #001 nel tuo diario (senza ricetta, data o voti: si completano dall’app). Fa parte del regalo: chi lo riscatta lo riceverà condiviso.');
   }
 
   const id = randomUUID();
@@ -119,5 +127,5 @@ main(async () => {
   const back = await kvGet(t, key);
   if (back && createHash('sha256').update(back).digest('hex') === sha) console.log('Riletta dall’archivio: identica a quella preparata.');
   else console.log('Caricata. La rilettura di controllo non ha ancora risposto (può volerci un minuto): apri il diario per verificarla.');
-  console.log('Fatto: la foto è nell’archivio privato ed è collegata alla Pastata #001.');
+  console.log('Fatto: la foto è nell’archivio privato ed è collegata alla Pastata #001 del tuo diario. La vedi solo tu, finché il regalo non viene scartato.');
 });

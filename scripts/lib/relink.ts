@@ -23,7 +23,11 @@ const lit = (s: string): string => `'${s.replace(/'/g, "''")}'`;
 export const candidatesSql = (email: string): string => `SELECT u.id, u.google_sub, u.email, u.created_at, u.last_login_at, m.role,
   (SELECT count(*) FROM collections c WHERE c.user_id = u.id) + (SELECT count(*) FROM diary_entries d WHERE d.created_by = u.id)
   + (SELECT count(*) FROM diary_photos p WHERE p.created_by = u.id) + (SELECT count(*) FROM diary_ratings r WHERE r.created_by = u.id)
-  + (SELECT count(*) FROM recipe_proposals rp WHERE rp.created_by = u.id) AS data
+  + (SELECT count(*) FROM recipe_proposals rp WHERE rp.created_by = u.id)
+  + (SELECT count(*) FROM diary_entries d2 WHERE d2.owner_id = u.id AND d2.created_by IS NOT u.id)
+  + (SELECT count(*) FROM friendships f WHERE f.user_a = u.id OR f.user_b = u.id)
+  + (SELECT count(*) FROM memory_participants mp WHERE mp.user_id = u.id)
+  + (SELECT count(*) FROM user_state us WHERE us.user_id = u.id) AS data
   FROM users u LEFT JOIN members m ON m.user_id = u.id WHERE u.email = ${lit(email.trim().toLowerCase())} ORDER BY u.created_at`;
 
 export type RelinkPlan = { ok: true; old: Candidate; fresh: Candidate } | { ok: false; reason: string };

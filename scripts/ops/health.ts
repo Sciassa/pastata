@@ -26,7 +26,7 @@ export async function healthCheck(base: string, expectCatalog?: string): Promise
   out.push({ what: 'Funzionamento offline (service worker)', ok: sw?.status === 200 });
 
   const health = await get('/api/health');
-  let body: { ok?: boolean; environment?: string; database?: string; photos?: string; login?: string; gift?: string; catalog?: { version?: string; active?: number | null; staticActive?: number } } = {};
+  let body: { ok?: boolean; environment?: string; database?: string; photos?: string; login?: string; gift?: string; accounts?: string; catalog?: { version?: string; active?: number | null; staticActive?: number } } = {};
   try {
     body = health ? ((await health.json()) as typeof body) : {};
   } catch {
@@ -43,5 +43,12 @@ export async function healthCheck(base: string, expectCatalog?: string): Promise
   out.push({ what: 'I dati privati chiedono l’accesso', ok: diary?.status === 401 && diary.headers.get('cache-control') === 'no-store', note: diary ? `HTTP ${diary.status}` : undefined });
   const photo = await get('/api/photos/00000000-0000-4000-8000-000000000000');
   out.push({ what: 'Le foto non sono pubbliche', ok: photo?.status === 401, note: photo ? `HTTP ${photo.status}` : undefined });
+  // Account personali: il database conosce le tabelle nuove, e amici, avvisi ed esportazione chiedono l'accesso.
+  out.push({ what: 'Account personali attivi (database aggiornato)', ok: body.accounts === 'aperti', note: body.accounts ?? 'versione precedente: pubblica di nuovo per aggiornare' });
+  const personal = await Promise.all(['/api/friends', '/api/notifications', '/api/me/export', '/api/diary/invites', '/api/people/pastata'].map(get));
+  out.push({ what: 'Amici, avvisi ed esportazione chiedono l’accesso', ok: personal.every((r) => r?.status === 401), note: personal.map((r) => r?.status ?? '—').join(' ') });
+  // Aprire la pagina del regalo o chiederne lo stato non consuma nulla: il riscatto è solo un POST di chi ha fatto l'accesso.
+  const redeem = await get('/api/gift/redeem');
+  out.push({ what: 'Il regalo non si consuma aprendo un link', ok: redeem !== null && redeem.status >= 400, note: redeem ? `HTTP ${redeem.status}` : undefined });
   return out;
 }
