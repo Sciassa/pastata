@@ -4,9 +4,10 @@
  * Cloudflare è sostituito da letture e scritture dirette, il resto è identico.
  */
 import { afterAll, describe, expect, it } from 'vitest';
-import { createHarness, splitSql, type Browser, type Harness } from './harness';
-import { bootstrapOwner } from './harness';
-import { MUST_BE_EMPTY, SEED_EXAMPLE, TABLES, countSql, hasNotebook, restoreSql, sha256, type Manifest, type Row, type Table } from '../../scripts/lib/backup';
+import { readdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { befriend, bootstrapOwner, createHarness, enter, fakeWebp, setUsername, shareMemory, splitSql, type Browser, type Harness } from './harness';
+import { MUST_BE_EMPTY, SEED_EXAMPLE, SOCIAL_MIGRATION, SOCIAL_TABLES, TABLES, beforeSocial, countSql, hasNotebook, restoreSql, sha256, type Manifest, type Row, type Table } from '../../scripts/lib/backup';
 import { EXAMPLE_DATE, EXAMPLE_DRAFT, EXAMPLE_ID } from '../../src/domain/personal-example';
 import { PersonalDraftSchema, type PersonalDraft } from '../../src/domain/personal';
 import { reconcile, type RecipeRow } from '../../src/domain/reconcile';
@@ -42,7 +43,7 @@ async function gift(h: Harness) {
 /** Quello che fa `backup:export`: tutte le tabelle previste, riga per riga, più il manifest. */
 async function exportAll(h: Harness, tables: readonly Table[] = TABLES): Promise<{ data: Partial<Record<Table, Row[]>>; manifest: Manifest }> {
   const data: Partial<Record<Table, Row[]>> = {};
-  const manifest: Manifest = { kind: 'pastata-backup', version: 2, exportedAt: new Date().toISOString(), environment: 'test', migrations: [], tables: {}, photos: [], missingPhotos: [] };
+  const manifest: Manifest = { kind: 'pastata-backup', version: 2, exportedAt: new Date().toISOString(), environment: 'test', migrations: ALL_MIGRATIONS, tables: {}, photos: [], missingPhotos: [] };
   for (const t of tables) {
     const res = await h.env.DB.prepare(`SELECT * FROM ${t} ORDER BY rowid`).all<Row>();
     data[t] = res.results;
@@ -50,6 +51,7 @@ async function exportAll(h: Harness, tables: readonly Table[] = TABLES): Promise
   }
   return { data: JSON.parse(JSON.stringify(data)) as Partial<Record<Table, Row[]>>, manifest };
 }
+const ALL_MIGRATIONS = readdirSync(join(import.meta.dirname, '..', 'migrations')).filter((f) => f.endsWith('.sql')).sort();
 const counts = async (h: Harness, tables: readonly Table[], ignoreSeed: boolean) => (await h.env.DB.prepare(countSql(tables, ignoreSeed)).first<Record<string, number>>())!;
 /** Quello che fa `backup:restore`: controllo «database vuoto», scrittura, riconteggio. */
 async function restoreInto(h: Harness, backup: Awaited<ReturnType<typeof exportAll>>) {
@@ -186,5 +188,93 @@ describe('backup e ripristino del quaderno di Seppia', () => {
     await seppia.login('prova-seppia');
     expect((await seppia.json<{ seppia: boolean }>('/api/me')).body.seppia).toBe(true);
     expect((await seppia.json<View>(`/api/seppia/recipes/${EXAMPLE_ID}`)).status).toBe(200);
+  });
+
+  it('account personali: dopo il ripristino ognuno ritrova le sue cose, e solo le sue', async () => {
+    expect(SOCIAL_TABLES.every((t) => TABLES.includes(t))).toBe(true);
+    for (const t of ['notifications', 'rate_counters', 'sessions', 'gift_attempts']) expect(TABLES).not.toContain(t as Table);
+    const a = await fresh();
+    const pietro = await bootstrapOwner(a);
+    await setUsername(pietro, 'sciassa');
+    const giorgio = await enter(a, 'prova-giorgio', 'giorgio');
+    const amica = await enter(a, 'prova-amica', 'amica');
+    const estraneo = await enter(a, 'prova-estraneo', 'estraneo');
+    await befriend(pietro, 'sciassa', giorgio, 'giorgio');
+    await befriend(pietro, 'sciassa', amica, 'amica');
+    const mk = async (b: Browser, number: number, customTitle: string) => (await b.json<{ id: string }>('/api/diary', { method: 'POST', json: { number, customTitle, datePrecision: 'unknown', participants: [] } })).body.id;
+    const shared = await mk(pietro, 1, 'Condiviso con Giorgio');
+    await mk(pietro, 2, 'Privato di Pietro');
+    await mk(giorgio, 1, 'Privato di Giorgio');
+    await shareMemory(pietro, shared, ['giorgio', 'amica'], [giorgio]);
+    await giorgio.json(`/api/diary/${shared}/photos`, { method: 'POST', body: fakeWebp(800, 600, 1200, 4), headers: { 'content-type': 'image/webp' } });
+    await giorgio.json('/api/me/state/shopping', { method: 'PUT', json: { value: ['robiola'] } });
+    await pietro.json('/api/blocks/estraneo', { method: 'PUT' });
+    void estraneo;
+    const titles = async (b: Browser) => (await b.json<Array<{ customTitle: string; mine: boolean }>>('/api/diary')).body.map((e) => `${e.customTitle}${e.mine ? '' : ' (condiviso)'}`).sort();
+    const before = { pietro: await titles(pietro), giorgio: await titles(giorgio), amica: await titles(amica) };
+    expect(before).toEqual({ pietro: ['Condiviso con Giorgio', 'Privato di Pietro'], giorgio: ['Condiviso con Giorgio (condiviso)', 'Privato di Giorgio'], amica: [] });
+
+    const backup = await exportAll(a);
+    expect(beforeSocial(backup.manifest)).toBe(false);
+    // Nel database ripristinato le foto ci sono solo se i byte sono nel backup: qui si provano le righe.
+    backup.manifest.photos = (backup.data.diary_photos ?? []).map((r) => ({ id: String(r.id), key: String(r.storage_key), file: 'x', mime: 'image/webp', bytes: Number(r.bytes), sha256: String(r.sha256) }));
+    const b = await fresh();
+    await restoreInto(b, backup);
+
+    const again = async (account: string) => {
+      const br = b.browser();
+      await br.login(account);
+      return br;
+    };
+    const [p2, g2, a2, e2] = [await again('prova-pietro'), await again('prova-giorgio'), await again('prova-amica'), await again('prova-estraneo')];
+    expect({ pietro: await titles(p2), giorgio: await titles(g2), amica: await titles(a2) }).toEqual(before);
+    expect(await titles(e2)).toEqual([]);
+    // Username, amicizie, inviti in sospeso, blocchi e liste tornano com'erano.
+    expect((await g2.json<{ profile: { username: string } }>('/api/me')).body.profile.username).toBe('giorgio');
+    expect((await p2.json<{ friends: Array<{ username: string }>; blocked: Array<{ username: string }> }>('/api/friends')).body).toMatchObject({ friends: [{ username: 'amica' }, { username: 'giorgio' }], blocked: [{ username: 'estraneo' }] });
+    expect((await a2.json<unknown[]>('/api/diary/invites')).body).toHaveLength(1);
+    expect((await g2.json<{ value: unknown }>('/api/me/state/shopping')).body.value).toEqual(['robiola']);
+    expect((await e2.json('/api/people/sciassa')).status).toBe(404);
+    // Lo spazio foto torna attribuito a chi le aveva caricate.
+    expect((await g2.json<{ mine: { usedBytes: number } }>('/api/storage')).body.mine.usedBytes).toBe(1200);
+    expect((await p2.json<{ mine: { usedBytes: number } }>('/api/storage')).body.mine.usedBytes).toBe(0);
+  });
+
+  it('backup fatto PRIMA degli account personali: ogni voce torna a chi l’aveva scritta, quelle senza autore non le vede nessuno', async () => {
+    const a = await fresh();
+    const pietro = await bootstrapOwner(a);
+    const amica = a.browser();
+    await amica.login('prova-amica');
+    const mk = async (b: Browser, number: number, customTitle: string) => (await b.json<{ id: string }>('/api/diary', { method: 'POST', json: { number, customTitle, datePrecision: 'unknown', participants: [] } })).body.id;
+    await mk(pietro, 1, 'Pastata #001');
+    await mk(pietro, 2, 'Seconda di Pietro');
+    const orphan = await mk(amica, 1, 'Di un account poi cancellato');
+    const full = await exportAll(a, TABLES.filter((t) => !SOCIAL_TABLES.includes(t)));
+    // Com'era un backup di allora: nessuna tabella nuova, nessuna colonna nuova, numeri unici in tutta la tabella.
+    const old = { data: full.data, manifest: { ...full.manifest, migrations: ALL_MIGRATIONS.filter((m) => m < SOCIAL_MIGRATION) } };
+    const strip = (rows: Row[] | undefined, cols: string[]) => (rows ?? []).map((r) => Object.fromEntries(Object.entries(r).filter(([k]) => !cols.includes(k))) as Row);
+    old.data.users = strip(old.data.users, ['username', 'display_name', 'avatar']);
+    old.data.diary_entries = strip(old.data.diary_entries, ['owner_id', 'seq', 'servings', 'gift_share']).map((r) => (r.id === orphan ? { ...r, number: 3, created_by: null } : r));
+    expect(beforeSocial(old.manifest)).toBe(true);
+    expect(JSON.stringify(old.data.diary_entries)).not.toContain('owner_id');
+
+    const b = await fresh();
+    await restoreInto(b, old);
+    const p2 = b.browser();
+    await p2.login('prova-pietro');
+    const mine = (await p2.json<Array<{ customTitle: string; number: number; mine: boolean }>>('/api/diary')).body;
+    expect(mine.map((e) => [e.number, e.customTitle, e.mine]).sort()).toEqual([[1, 'Pastata #001', true], [2, 'Seconda di Pietro', true]]);
+    expect((await p2.json<{ role: string; profile: { displayName: string; username: string | null } }>('/api/me')).body).toMatchObject({ role: 'owner', profile: { displayName: 'Pietro (prova)', username: null } });
+    // La voce senza autore è nel database, ma non la vede nessuno finché non viene assegnata a mano.
+    const a2 = b.browser();
+    await a2.login('prova-amica');
+    expect((await a2.json('/api/diary')).body).toEqual([]);
+    expect((await p2.json(`/api/diary/${orphan}`, { method: 'DELETE' })).status).toBe(404);
+    expect((await b.env.DB.prepare('SELECT count(*) AS n FROM diary_entries WHERE owner_id IS NULL').first<{ n: number }>())!.n).toBe(1);
+    // Assegnazione esplicita (docs/AGGIORNAMENTO_PASTATA_SOCIAL.md): da quel momento è di quella persona, e solo sua.
+    const amicaId = (await a2.json<{ user: { id: string } }>('/api/me')).body.user.id;
+    await b.env.DB.prepare('UPDATE diary_entries SET owner_id = ?1, seq = (SELECT coalesce(max(seq), 0) + 1 FROM diary_entries WHERE owner_id = ?1) WHERE id = ?2 AND owner_id IS NULL').bind(amicaId, orphan).run();
+    expect((await a2.json<Array<{ number: number; mine: boolean }>>('/api/diary')).body).toMatchObject([{ number: 1, mine: true }]);
+    expect((await p2.json<unknown[]>('/api/diary')).body).toHaveLength(2);
   });
 });

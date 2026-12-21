@@ -52,14 +52,28 @@ describe('accesso con Google (provider di prova)', () => {
     expect(await me(b)).toMatchObject({ user: { email: 'estraneo@example.test' }, role: null });
   });
 
-  it('chi entra senza invito è autenticato ma non ha alcun accesso privato', async () => {
+  it('chi entra senza invito ha il suo spazio personale, vuoto, e nessun potere sul ricettario', async () => {
+    const owner = await bootstrapOwner(h);
+    await owner.json('/api/diary', { method: 'POST', json: { number: 1, customTitle: 'Privata di Pietro', participants: [], datePrecision: 'unknown' } });
+    await owner.json('/api/collections', { method: 'PUT', json: { recipeId: 'una-ricetta', kind: 'favorite', on: true } });
+    await owner.json('/api/settings/dedication', { method: 'PUT', json: { value: { text: 'dedica riservata' } } });
     const b = h.browser();
     await b.login('prova-estraneo');
-    for (const path of ['/api/diary', '/api/collections', '/api/members', '/api/proposals', '/api/storage']) {
-      expect((await b.fetch(path)).status, path).toBe(403);
+    // Le sue cose: ci sono, e sono vuote. Niente di ciò che appartiene ad altri.
+    for (const path of ['/api/diary', '/api/collections', '/api/proposals', '/api/notifications']) {
+      const res = await b.json(path);
+      expect(res.status, path).toBe(200);
+      expect(res.body, path).toEqual([]);
     }
-    expect((await b.fetch('/api/invites')).status).toBe(403);
-    expect((await b.fetch('/api/admin/gift')).status).toBe(403);
+    expect((await b.json('/api/storage')).body).toEqual({ level: 'ok', mine: { usedBytes: 0, count: 0, limitBytes: 40_000_000 } });
+    // Dedica e storia del regalo non sono per chi si è solo registrato.
+    expect(JSON.stringify((await b.json('/api/settings')).body)).not.toContain('dedica riservata');
+    // Il ricettario lo gestisce chi ha un ruolo.
+    for (const path of ['/api/members', '/api/invites', '/api/admin/gift', '/api/admin/audit']) expect((await b.fetch(path)).status, path).toBe(403);
+    expect((await b.json('/api/catalog/recipes/nuova-ricetta', { method: 'PUT', json: { status: 'archived', origin: 'custom', data: null } })).status).toBe(403);
+    // (questo file usa un solo database per tutte le prove: si rimette com'era)
+    await owner.json('/api/collections', { method: 'PUT', json: { recipeId: 'una-ricetta', kind: 'favorite', on: false } });
+    await h.env.DB.batch([h.env.DB.prepare('DELETE FROM diary_entries'), h.env.DB.prepare(`DELETE FROM site_settings WHERE key = 'dedication'`)]);
   });
 
   it('il primo che entra NON diventa proprietario', async () => {
@@ -268,8 +282,12 @@ describe('inviti e ruoli', () => {
     expect(res.status).toBe(403);
     const members = (await owner.json<Array<{ userId: string; email: string }>>('/api/members')).body;
     const id = members.find((m) => m.email === 'amica@example.test')!.userId;
+    // Togliere il ruolo toglie solo il ruolo, e subito: l'account personale e il suo diario restano della persona.
     await owner.json(`/api/members/${id}`, { method: 'DELETE' });
-    expect((await amica.fetch('/api/diary')).status).toBe(401);
+    expect((await me(amica)).role).toBeNull();
+    expect((await amica.fetch('/api/diary')).status).toBe(200);
+    await owner.json('/api/settings/dedication', { method: 'PUT', json: { value: { text: 'dedica riservata' } } });
+    expect(JSON.stringify((await amica.json('/api/settings')).body)).not.toContain('dedica riservata');
   });
 
   it('l’ultimo proprietario non si può retrocedere, rimuovere o cancellare', async () => {
@@ -332,7 +350,9 @@ describe('credenziali Google sostituite: identità delle persone', () => {
     await lost.login({ sub: 'sub-completamente-nuovo', email: 'seppia@example.test', name: 'Seppia (prova)' });
     // stessa email, ma l'email non è l'identità: nessun ruolo ereditato in automatico
     expect(await me(lost)).toMatchObject({ role: null });
-    expect((await lost.json('/api/diary')).status).toBe(403);
+    // …e nessun dato: il diario del profilo nuovo è vuoto, quello di prima resta al profilo di prima.
+    expect((await lost.json('/api/diary')).body).toEqual([]);
+    expect((await lost.json('/api/collections')).body).toEqual([]);
     expect((await data(hh))!.users).toBe(before!.users + 1);
 
     const plan = planRelink(await candidates(hh));

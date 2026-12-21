@@ -164,6 +164,37 @@ export async function joinAs(h: Harness, owner: Browser, account: string, role: 
   return b;
 }
 
+/** Entra con Google senza alcun invito (come chiunque) e sceglie il proprio username. */
+export async function enter(h: Harness, account: string, username: string): Promise<Browser> {
+  const b = h.browser();
+  await b.login(account);
+  await setUsername(b, username);
+  return b;
+}
+
+export async function setUsername(b: Browser, username: string): Promise<void> {
+  const res = await b.json('/api/me/profile', { method: 'PATCH', json: { username } });
+  if (res.status !== 200) throw new Error(`username «${username}» rifiutato: ${res.status} ${JSON.stringify(res.body)}`);
+}
+
+/** `a` chiede l'amicizia a `b`, che accetta. */
+export async function befriend(a: Browser, aName: string, b: Browser, bName: string): Promise<void> {
+  const req = await a.json('/api/friends/requests', { method: 'POST', json: { username: bName } });
+  if (req.status !== 200) throw new Error(`richiesta a ${bName}: ${req.status}`);
+  const ok = await b.json(`/api/friends/requests/${aName}`, { method: 'POST' });
+  if (ok.status !== 200) throw new Error(`accettazione di ${aName}: ${ok.status}`);
+}
+
+/** Chi ha scritto il ricordo invita gli amici indicati (elenco completo); quelli passati come browser accettano. */
+export async function shareMemory(owner: Browser, entryId: string, usernames: string[], accepting: Browser[] = []): Promise<void> {
+  const res = await owner.json(`/api/diary/${entryId}/people`, { method: 'PUT', json: { usernames } });
+  if (res.status !== 200) throw new Error(`invito: ${res.status} ${JSON.stringify(res.body)}`);
+  for (const b of accepting) {
+    const ok = await b.json(`/api/diary/${entryId}/invite`, { method: 'POST' });
+    if (ok.status !== 200) throw new Error(`accettazione dell'invito: ${ok.status}`);
+  }
+}
+
 /** WebP minimo valido (VP8 lossy, 1 KB circa) con dimensioni a scelta: basta per i controlli del server. */
 export function fakeWebp(width = 1600, height = 1200, size = 2000, seed = 1): Uint8Array {
   const b = new Uint8Array(size);

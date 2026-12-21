@@ -1,5 +1,5 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
-import { bootstrapOwner, createHarness, joinAs, type Browser, type Harness } from './harness';
+import { bootstrapOwner, createHarness, fakeWebp, joinAs, setUsername, type Browser, type Harness } from './harness';
 import { GIFT_ALPHABET, formatGiftCode, generateGiftCode, giftHmac, normalizeGiftCode } from '../lib/gift';
 
 let h: Harness;
@@ -21,6 +21,13 @@ const seppia = async () => {
   const b = h.browser();
   await b.login('prova-seppia');
   return b;
+};
+
+/** La Pastata #001 nel diario di Pietro, segnata come parte del regalo: lo fa `npm run import:pastata-001`, non l'app. */
+const giftMemory = async (): Promise<string> => {
+  const e = (await pietro.json<{ id: string }>('/api/diary', { method: 'POST', json: { number: 1, customTitle: 'Crema di peperoni, speck croccante e robiola', datePrecision: 'unknown', participants: [] } })).body;
+  await h.env.DB.prepare('UPDATE diary_entries SET gift_share = 1 WHERE id = ?1').bind(e.id).run();
+  return e.id;
 };
 
 describe('forma del codice', () => {
@@ -67,9 +74,9 @@ describe('creazione del codice', () => {
   });
   it('lo stato pubblico dice solo se c’è un regalo da scartare', async () => {
     const anon = h.browser();
-    expect((await anon.json('/api/gift/status')).body).toEqual({ configured: true, available: false, redeemed: false, mine: false });
+    expect((await anon.json('/api/gift/status')).body).toEqual({ configured: true, available: false, redeemed: false, mine: false, memory: false });
     await newCode();
-    expect((await anon.json('/api/gift/status')).body).toEqual({ configured: true, available: true, redeemed: false, mine: false });
+    expect((await anon.json('/api/gift/status')).body).toEqual({ configured: true, available: true, redeemed: false, mine: false, memory: false });
   });
   it('rigenerare annulla il codice precedente', async () => {
     const first = await newCode();
@@ -86,12 +93,21 @@ describe('riscatto', () => {
     expect((await redeem(h.browser(), code)).status).toBe(401);
   });
 
-  it('codice giusto: Seppia diventa proprietario, Pietro collaboratore, i dati restano', async () => {
-    const entry = (await pietro.json<{ id: string }>('/api/diary', { method: 'POST', json: { number: 1, customTitle: 'Crema di peperoni, speck croccante e robiola', datePrecision: 'unknown', participants: [] } })).body;
+  it('codice giusto: Seppia diventa proprietario del ricettario, Pietro collaboratore; il diario di Pietro NON passa di mano', async () => {
+    // Il diario di Pietro: la Pastata #001 (parte del regalo) e un ricordo soltanto suo, con una foto.
+    await setUsername(pietro, 'sciassa');
+    const gift = await giftMemory();
+    const own = (await pietro.json<{ id: string }>('/api/diary', { method: 'POST', json: { number: 2, customTitle: 'Solo di Pietro', notes: 'non fa parte del regalo', datePrecision: 'unknown', participants: [] } })).body;
+    const photo = (await pietro.json<{ photo: { id: string } }>(`/api/diary/${own.id}/photos`, { method: 'POST', body: fakeWebp(800, 600, 1200, 3), headers: { 'content-type': 'image/webp' } })).body.photo;
+    await pietro.json('/api/collections', { method: 'PUT', json: { recipeId: 'preferita-di-pietro', kind: 'favorite', on: true } });
+    await pietro.json('/api/me/state/shopping', { method: 'PUT', json: { value: ['spesa di Pietro'] } });
     await pietro.json('/api/settings/dedication', { method: 'PUT', json: { value: { text: 'dedica di prova' } } });
     const code = await newCode();
+    expect((await h.browser().json('/api/gift/status')).body).toMatchObject({ available: true, memory: true });
     const s = await seppia();
     expect(await role(s)).toBeNull();
+    // Prima del riscatto Seppia è una persona qualsiasi: non vede nulla di Pietro.
+    expect((await s.json('/api/diary')).body).toEqual([]);
     const res = await redeem(s, code.toLowerCase().replace(/-/g, ' '));
     expect(res.status).toBe(200);
     expect(res.body).toMatchObject({ ok: true, role: 'owner', already: false });
@@ -105,12 +121,87 @@ describe('riscatto', () => {
     expect(members.map((m) => m.role).sort()).toEqual(['collaborator', 'owner']);
     const pid = members.find((m) => m.role === 'collaborator')!.userId;
     expect((await s.json(`/api/members/${pid}`, { method: 'PATCH', json: { role: 'member' } })).status).toBe(200);
-    // I dati della preparazione sono ancora lì.
-    const diary = (await s.json<Array<{ id: string; number: number }>>('/api/diary')).body;
-    expect(diary.map((d) => d.id)).toEqual([entry.id]);
+    // Del diario di Pietro, Seppia riceve soltanto la Pastata #001, come ricordo condiviso (resta di Pietro).
+    const diary = (await s.json<Array<{ id: string; number: number; mine: boolean; owner: { displayName: string } | null; people: Array<{ status: string }> }>>('/api/diary')).body;
+    expect(diary.map((d) => d.id)).toEqual([gift]);
+    expect(diary[0]).toMatchObject({ number: 1, mine: false, people: [{ status: 'accepted' }] });
+    // Il ricordo privato di Pietro, la sua foto, i suoi preferiti e la sua lista restano soltanto suoi.
+    expect((await s.fetch(`/api/photos/${photo.id}`)).status).toBe(404);
+    expect((await s.json(`/api/diary/${own.id}`, { method: 'DELETE' })).status).toBe(404);
+    expect((await s.json('/api/collections')).body).toEqual([]);
+    expect((await s.json<{ value: unknown }>('/api/me/state/shopping')).body.value).toBeNull();
+    const exported = JSON.stringify((await s.json('/api/me/export')).body);
+    expect(exported).not.toContain('Solo di Pietro');
+    expect(exported).not.toContain('spesa di Pietro');
+    expect(exported).not.toContain('pietro@example.test');
+    expect((await pietro.json<Array<{ id: string }>>('/api/diary')).body.map((d) => d.id).sort()).toEqual([gift, own.id].sort());
+    // I due diventano amici (serve per invitarsi alle prossime pastate) e Pietro riceve un avviso.
+    expect((await s.json<{ friends: Array<{ username: string }> }>('/api/friends')).body.friends.map((f) => f.username)).toEqual(['sciassa']);
+    expect((await pietro.json<Array<{ kind: string }>>('/api/notifications')).body.map((n) => n.kind)).toEqual(['friend_accepted']);
+    expect((await h.env.DB.prepare(`SELECT count(*) AS n FROM friendships WHERE status = 'accepted'`).first<{ n: number }>())!.n).toBe(1);
+    // La dedica e la storia del regalo sono di chi ha un ruolo nel ricettario.
     expect((await s.json<{ dedication: unknown }>('/api/settings')).body.dedication).toEqual({ text: 'dedica di prova' });
     expect((await s.json<{ state: string; redeemedAt: string | null }>('/api/admin/gift')).body).toMatchObject({ state: 'redeemed' });
     expect((await s.json('/api/gift/status')).body).toMatchObject({ available: false, redeemed: true, mine: true });
+  });
+
+  it('il ricordo del regalo si comporta come ogni ricordo condiviso: Seppia può uscirne, Pietro può toglierla, un altro account non lo riceve', async () => {
+    const gift = await giftMemory();
+    const code = await newCode();
+    // Un ricordo segnato «regalo» da un account che non ha creato il codice non viene condiviso con nessuno.
+    const other = h.browser();
+    await other.login('prova-estraneo');
+    const fake = (await other.json<{ id: string }>('/api/diary', { method: 'POST', json: { number: 1, customTitle: 'Finto regalo', datePrecision: 'unknown', participants: [] } })).body;
+    await h.env.DB.prepare('UPDATE diary_entries SET gift_share = 1 WHERE id = ?1').bind(fake.id).run();
+    const s = await seppia();
+    await redeem(s, code);
+    expect((await s.json<Array<{ id: string }>>('/api/diary')).body.map((d) => d.id)).toEqual([gift]);
+    // Riscattare due volte non duplica niente.
+    await redeem(s, code);
+    expect((await h.env.DB.prepare('SELECT count(*) AS n FROM memory_participants').first<{ n: number }>())!.n).toBe(1);
+    expect((await h.env.DB.prepare('SELECT count(*) AS n FROM friendships').first<{ n: number }>())!.n).toBe(1);
+    // Chi non ha riscattato non riceve niente, nemmeno provando il codice ormai usato.
+    expect((await redeem(other, code)).status).toBe(409);
+    expect((await other.json<Array<{ id: string }>>('/api/diary')).body.map((d) => d.id)).toEqual([fake.id]);
+    // Seppia esce: il ricordo torna soltanto di Pietro.
+    expect((await s.json(`/api/diary/${gift}/people/me`, { method: 'DELETE' })).status).toBe(200);
+    expect((await s.json('/api/diary')).body).toEqual([]);
+    expect((await pietro.json<Array<{ id: string }>>('/api/diary')).body.map((d) => d.id)).toEqual([gift]);
+  });
+
+  it('chi ha già un account e un suo diario riscatta senza perdere nulla; chi non l’ha mai avuto lo ottiene entrando', async () => {
+    await giftMemory();
+    const code = await newCode();
+    const s = await seppia();
+    await s.json('/api/me/profile', { method: 'PATCH', json: { username: 'sep.prova' } });
+    const mine = (await s.json<{ id: string }>('/api/diary', { method: 'POST', json: { number: 1, customTitle: 'La mia prima', datePrecision: 'unknown', participants: [] } })).body;
+    await s.json('/api/collections', { method: 'PUT', json: { recipeId: 'preferita-di-seppia', kind: 'favorite', on: true } });
+    expect((await redeem(s, code)).status).toBe(200);
+    const after = (await s.json<Array<{ id: string; mine: boolean }>>('/api/diary')).body;
+    expect(after).toHaveLength(2);
+    expect(after.find((d) => d.id === mine.id)!.mine).toBe(true);
+    expect((await s.json<Array<{ recipeId: string }>>('/api/collections')).body.map((c) => c.recipeId)).toEqual(['preferita-di-seppia']);
+    expect((await s.json<{ profile: { username: string } }>('/api/me')).body.profile.username).toBe('sep.prova');
+    // E il ricordo di Seppia non è diventato visibile a Pietro.
+    expect((await pietro.json<Array<{ id: string }>>('/api/diary')).body.map((d) => d.id)).not.toContain(mine.id);
+  });
+
+  it('aprire la pagina, chiedere lo stato o seguire un link non consuma il regalo', async () => {
+    const code = await newCode();
+    const s = await seppia();
+    for (const path of ['/api/gift/status', '/api/gift/redeem', `/api/gift/redeem?code=${code}`, `/regalo?code=${code}`, '/regalo']) {
+      await h.browser().fetch(path);
+      await s.fetch(path);
+      await s.fetch(path, { method: 'HEAD' });
+    }
+    expect((await h.env.DB.prepare('SELECT count(*) AS n FROM gift_codes WHERE redeemed_at IS NOT NULL').first<{ n: number }>())!.n).toBe(0);
+    expect(await role(s)).toBeNull();
+    expect((await h.browser().json('/api/gift/status')).body).toMatchObject({ available: true, redeemed: false });
+    // Un POST da un altro sito (senza Origin giusto o senza intestazione) non riscatta.
+    expect((await s.fetch('/api/gift/redeem', { method: 'POST', json: { code }, origin: 'https://altro.example' })).status).toBe(403);
+    expect((await s.fetch('/api/gift/redeem', { method: 'POST', json: { code }, csrf: false })).status).toBe(403);
+    expect(await role(s)).toBeNull();
+    expect((await redeem(s, code)).status).toBe(200);
   });
 
   it('il codice vale una volta sola e non crea un secondo proprietario', async () => {
