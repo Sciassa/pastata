@@ -78,8 +78,19 @@ main(async () => {
     throw new Fail(`Il database ${t.label} non è ancora aggiornato agli account personali: pubblica prima la versione nuova (npm run deploy:${t.name === 'production' ? 'production' : 'preview'}).`);
   // La Pastata #001 è un ricordo di chi prepara il regalo (il proprietario di adesso), il numero 1 del SUO diario.
   // `gift_share`: chi riscatterà il regalo la riceverà condivisa. Nessun altro ricordo passa di mano.
-  const entry = d1(t, `SELECT e.id AS id, (SELECT count(*) FROM diary_photos p WHERE p.entry_id = e.id) AS photos FROM diary_entries e WHERE e.owner_id = ${q(owner)} AND e.seq = 1`)[0];
-  if (entry) d1(t, `UPDATE diary_entries SET gift_share = 1 WHERE id = ${q(String(entry.id))} AND gift_share = 0`);
+  const entry = d1(
+    t,
+    `SELECT e.id AS id, e.gift_share AS gift, e.custom_title AS title, (SELECT count(*) FROM diary_photos p WHERE p.entry_id = e.id) AS photos
+     FROM diary_entries e WHERE e.owner_id = ${q(owner)} AND e.seq = 1`,
+  )[0];
+  if (entry && Number(entry.gift) !== 1) {
+    // Il numero 1 del diario esiste già (scritto dal sito, o importato prima degli account personali): diventa il ricordo del regalo
+    // solo dopo averlo detto chiaramente, perché chi scarta il regalo lo vedrà.
+    const what = `La Pastata #001 del tuo diario esiste già${entry.title ? ` («${String(entry.title)}»)` : ''}: la segno come parte del regalo. Chi lo scarta la riceverà condivisa.`;
+    if (t.name === 'production') await confirm(args, what, 'regalo');
+    else console.log(what);
+    d1(t, `UPDATE diary_entries SET gift_share = 1 WHERE id = ${q(String(entry.id))} AND gift_share = 0`);
+  }
   if (entry && Number(entry.photos) > 0) {
     console.log('La Pastata #001 ha già una foto: niente da fare. (Per sostituirla, toglila prima dall’app.)');
     return;

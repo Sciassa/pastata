@@ -196,16 +196,22 @@ diventare proprietario da solo: serve questo comando, cioè l'accesso al tuo acc
 ### A8. Prova generale con due account (20 minuti) — importante
 
 Ti servono due account Google: il tuo e uno qualsiasi altro (un secondo account tuo va benissimo) che farà «Seppia».
+Da quando ci sono gli **account personali** chiunque può entrare con Google, e ognuno ha il suo diario privato: la
+prova completa di riservatezza, amicizie e ricordi condivisi è in `docs/AGGIORNAMENTO_PASTATA_SOCIAL.md`, parte 2.
+Qui sotto c'è la parte che riguarda il regalo.
 
-1. Con il tuo account: **Diario → Nuova pastata**, crea una voce e carica una foto dal telefono o dal PC.
+1. Con il tuo account: **Diario → Nuova pastata**, crea una voce e carica una foto dal telefono o dal PC. Se vuoi
+   provare anche la Pastata #001: `npm run import:pastata-001 -- private\pastata-001.jpg --preview`.
 2. **Pannello → Regalo → Crea il codice regalo**. Compare un codice che inizia con `TEST-` (i codici di prova non
    valgono mai sul sito vero). Copialo.
 3. Apri una finestra **in incognito** e vai su `https://pastata-prova.<sub>.workers.dev/regalo`.
 4. **Scarta il regalo → Accedi con Google** con il secondo account → scrivi prima un codice sbagliato (deve dare
    errore), poi quello giusto.
-5. Deve comparire **«Scartato. Questo ricettario adesso è tuo.»** Il secondo account ora vede il Pannello e il diario
-   con la tua foto.
-6. Torna nella prima finestra e ricarica: il tuo account è diventato **collaboratore** (vede il diario, non il Pannello).
+5. Deve comparire **«Scartato. Questo ricettario adesso è tuo.»** Il secondo account ora vede il Pannello. Nel suo
+   diario c'è **solo** la Pastata #001 (se l'hai caricata), come ricordo condiviso: la pastata del punto 1 **non**
+   deve esserci.
+6. Torna nella prima finestra e ricarica: il tuo account è diventato **collaboratore** (niente Pannello). Il tuo
+   diario è intatto ed è rimasto tuo.
 7. Prova anche dal **telefono**: apri l'indirizzo di prova, accedi, e dal menu del browser scegli **Installa app**.
 8. **Le ricette di Seppia.** Con il **tuo** account apri *Le ricette di Seppia* (dalla home o dal catalogo): vedi la
    ricetta di esempio e **non** vedi «Scrivi una ricetta» (giusto: non sei Seppia). Con il **secondo** account (quello
@@ -401,9 +407,14 @@ Se va bene:
 npm run import:pastata-001 -- private\pastata-001.jpg --production
 ```
 
-Crea la voce **Pastata #001** nel diario, senza data, voti o ricetta (non si inventa nulla: si completano dal sito),
-e ci collega la foto. Si può rilanciare: non crea doppioni. In alternativa puoi fare tutto dal sito:
-**Diario → Nuova pastata** e carichi la foto da lì.
+Crea la voce **Pastata #001** nel **tuo** diario, senza data, voti o ricetta (non si inventa nulla: si completano dal
+sito), ci collega la foto e la segna come parte del regalo: quando Seppia lo scarta diventa un ricordo condiviso tra
+voi due. Fino ad allora la vedi solo tu. Si può rilanciare: non crea doppioni.
+
+Se nel tuo diario esiste già una pastata numero 1 (per esempio scritta dal sito), il comando usa quella: te lo dice,
+e sul sito vero chiede conferma prima di segnarla come parte del regalo. Nel **Pannello → Regalo** leggi sempre quale
+ricordo verrà condiviso. Un ricordo creato solo dal sito, senza questo comando, **non** viene condiviso da solo con
+il regalo: dopo che Seppia l'ha scartato puoi comunque invitarlo tu, dal ricordo.
 
 ### C3. Backup prima della consegna
 
@@ -463,7 +474,8 @@ Ti chiede il codice e salva i file in `private\stampa\` (cartella privata). Il c
 
 - [ ] `npm run health:check -- --production` → «Tutto a posto.»
 - [ ] Sei entrato sul sito vero con Google dal telefono
-- [ ] La Pastata #001 si vede nel diario, con la foto
+- [ ] La Pastata #001 si vede nel tuo diario, con la foto
+- [ ] Con un secondo account Google il sito ti fa entrare e il diario è **vuoto** (non vede la tua #001)
 - [ ] La dedica è quella giusta
 - [ ] Sul sito vero, *Le ricette di Seppia* mostra solo la ricetta di esempio e a te non offre «Scrivi una ricetta»
 - [ ] `npm run gift:status -- --production` dice **ATTIVO, in attesa di essere usato**
@@ -479,14 +491,17 @@ Ti chiede il codice e salva i file in `private\stampa\` (cartella privata). Il c
 
 1. Apri `https://www.pastata.it`: il sito si apre.
 2. Apri `https://www.pastata.it/api/health`: deve contenere `"ok":true`.
-3. Entra con Google e controlla che la Pastata #001 sia nel diario.
+3. Entra con Google e controlla che la Pastata #001 sia nel **tuo** diario (finché il regalo non è scartato la vedi
+   solo tu).
 
 **La consegna.** Seppia inquadra il QR → pagina del regalo → **Scarta il regalo** → **Accedi con Google** con il
 suo account → scrive il codice → **«Scartato. Questo ricettario adesso è tuo.»** → la pagina gli spiega come metterla
 sulla schermata Home (sul Nothing Phone: menu ⋮ di Chrome → **Installa app**).
 
-Da quel momento **Seppia è il proprietario**, tu diventi **collaboratore**: vedi il diario e puoi aggiungere pastate,
-ma il Pannello è suo. Può cambiare il tuo ruolo o toglierti da **Pannello → Accessi**.
+Da quel momento **il ricettario è di Seppia**, tu diventi **collaboratore**: il Pannello è suo. Può cambiare il tuo
+ruolo o togliertelo da **Pannello → Accessi** (perdi il ruolo, non il tuo account). Ognuno tiene il proprio diario:
+nel suo trova la **Pastata #001**, che gli hai condiviso con il regalo; il resto del tuo diario resta tuo. Siete già
+amici nell'app: per le prossime pastate basta invitarsi dal ricordo.
 
 Da quel momento, inoltre, **solo quell'account** può scrivere in *Le ricette di Seppia*: non tu, non altri
 proprietari che Seppia dovesse nominare. La ricetta di esempio diventa sua: può modificarla o eliminarla.

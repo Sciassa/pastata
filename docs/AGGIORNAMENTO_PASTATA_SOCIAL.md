@@ -314,7 +314,7 @@ npm.cmd run owner:bootstrap -- --production --email LA-TUA-EMAIL
 ```
 
 Poi apri `https://www.pastata.it`, **Accedi con Google**, scegli nome e username. Nel Profilo deve comparire il
-Pannello. Nessuno diventa proprietario solo entrando: serve questo comando.
+Pannello. (Se eri già entrato prima di lanciare il comando: **Esci** e rientra.) Nessuno diventa proprietario solo entrando: serve questo comando.
 
 ### 3.7 Salva la configurazione
 

@@ -50,16 +50,43 @@ Documento di lavoro: serve a riprendere dopo un'interruzione. Aggiornato a ogni 
 
 ## Tappe
 
-| Tappa | Stato |
+| Tappa | Stato | Commit |
+|---|---|---|
+| M00 Audit e baseline | fatto | — |
+| Contratto API (`src/lib/backend/types.ts`, `cloudflare.ts`, `src/domain/social.ts`) | fatto | `a2f090d` |
+| M01 Migrazione 0005 | fatto | `2e24fde` |
+| M02–M08 Server (profili, diario, amici, ricordi, notifiche, regalo, quote) | fatto, 241 prove su 241 | `1177f35`, `b9d0a51` |
+| Strumenti (backup, ripristino, salute, Pastata #001) | fatto | `0fd3738` |
+| Documenti operativi | prima stesura | `188cd5c` |
+| Interfaccia (account, profilo, diario, amici, notifiche) | in corso (agente, ramo a parte) | — |
+| M09 Ridisegno desktop | in corso (agente, ramo a parte) | — |
+| Revisione indipendente di sicurezza | in corso | — |
+| M10–M12 Integrazione, prove nel browser, QA visiva, PR | da fare | — |
+
+## File principali
+
+- Database: `worker/migrations/0005_social.sql`
+- Server: `worker/routes/{auth,diary,social,people,gift,admin,catalog}.ts`, `worker/lib/{authz,people,rate,photos,session,validate}.ts`
+- Prove: `worker/test/social.test.ts` (nuovo), `diary`, `photos`, `gift`, `auth`, `backup`
+- Strumenti: `scripts/lib/{backup,relink,migrations}.ts`, `scripts/ops/{backup,health,import-pastata-001}.ts`
+- Guide: `docs/AGGIORNAMENTO_PASTATA_SOCIAL.md`, `docs/SOCIAL_COSTS_AND_LIMITS.md`
+
+## Prove eseguite
+
+| Che cosa | Esito |
 |---|---|
-| M00 Audit e baseline | fatto |
-| Contratto API (`src/lib/backend/types.ts`, `cloudflare.ts`, `src/domain/social.ts`) | fatto |
-| M01 Migrazione 0005 | in corso |
-| M02–M08 Server (profili, diario, amici, ricordi, notifiche, regalo, quote) | in corso |
-| Interfaccia (account, profilo, diario, amici, notifiche) | in corso |
-| M09 Ridisegno desktop | in corso |
-| M10–M12 Privacy, prove, documenti, PR | da fare |
+| Server (Worker + D1 + KV emulati), suite completa | 241 superate su 241 (prima erano 192) |
+| Regole delle migrazioni | 5 su 5 |
+| Sito, browser, build | dopo l'integrazione dell'interfaccia |
+
+## Problemi aperti
+
+- Tetto di 9.999 ricordi in tutto il sito (numero tecnico): documentato in `SOCIAL_COSTS_AND_LIMITS.md` §4.
+- Tornare a una versione precedente alla 0005 dopo l'apertura delle registrazioni esporrebbe i ricordi a chi ha un
+  ruolo: documentato in `DISASTER_RECOVERY.md` §3.
 
 ## Prossimo passo concreto
 
-Migrazione `worker/migrations/0005_social.sql`, poi le rotte del Worker e i loro test.
+Unire i rami dei due agenti (interfaccia, desktop) nel ramo di lavoro, verificare che pagine e server parlino la
+stessa lingua, poi: typecheck, lint, prove del sito, prove nel browser (live, demo, stack vero), build,
+`deploy:check`, QA visiva, correzioni dalla revisione di sicurezza, pull request.
