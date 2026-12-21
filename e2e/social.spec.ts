@@ -492,6 +492,7 @@ test('pagina del regalo: aprirla non consuma nulla; riscattando arrivano gestion
   await as(page, 'A');
   const first = await newMemory(page, 'La prima pastata di prova');
   const second = await newMemory(page, 'Un ricordo solo di Pietro');
+  await page.waitForFunction(() => '__pastataE2E' in window);
   await page.evaluate(() => (window as unknown as { __pastataE2E: { seedGift: (c: string) => void } }).__pastataE2E.seedGift('TEST-AAAAA-BBBBB-CCCCC-DDDDD'));
   // Seppia non si è ancora presentata: il regalo si scarta prima del benvenuto.
   await loginAs(page, 'dono@example.com', null, 'Persona Del Regalo', { onboard: false });

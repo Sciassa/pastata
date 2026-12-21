@@ -23,6 +23,8 @@ export async function loginAs(page: Page, email: string, role: 'member' | 'colla
 }
 
 export async function logout(page: Page) {
+  // Subito dopo un cambio di pagina il backend di prova può non essere ancora caricato: si aspetta, come in loginAs.
+  await page.waitForFunction(() => '__pastataE2E' in window);
   await page.evaluate(() => (window as unknown as { __pastataE2E: E2E }).__pastataE2E.logout());
 }
 

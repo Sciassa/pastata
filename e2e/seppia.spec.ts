@@ -20,8 +20,11 @@ const GOOD = {
 const INVENTED = { ...GOOD, steps: [...GOOD.steps.slice(0, 2), { text: 'Alla fine aggiungi il prezzemolo e una grattugiata di pecorino.', minutes: null, timerMin: null, technique: null }] };
 
 type Hooks = { login: (e: string, r: string | null, n: string, o?: { seppia?: boolean }) => void; logout: () => void; setTestModel: (o: unknown) => void };
-const hooks = (page: Page, fn: (h: Hooks, arg: unknown) => void, arg?: unknown) =>
-  page.evaluate(([f, a]) => new Function('h', 'a', `return (${f})(h, a)`)((window as unknown as { __pastataE2E: Hooks }).__pastataE2E, a), [fn.toString(), arg] as const);
+const hooks = async (page: Page, fn: (h: Hooks, arg: unknown) => void, arg?: unknown) => {
+  // Subito dopo un cambio di pagina il backend di prova può non essere ancora caricato: si aspetta.
+  await page.waitForFunction(() => '__pastataE2E' in window);
+  return page.evaluate(([f, a]) => new Function('h', 'a', `return (${f})(h, a)`)((window as unknown as { __pastataE2E: Hooks }).__pastataE2E, a), [fn.toString(), arg] as const);
+};
 
 async function loginSeppia(page: Page) {
   await page.waitForFunction(() => '__pastataE2E' in window);
