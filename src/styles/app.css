@@ -1143,10 +1143,12 @@
   }
 }
 /* Grandi schermi: «La pastata di oggi» a sinistra, «Entro venti minuti» a destra come elenco a due colonne. */
-@media (min-width: 1680px) {
+@media (min-width: 1500px) {
   .home-feature {
     display: grid;
-    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    /* La colonna di destra è larga quanto il riquadro «Le ricette di Seppia» qui sopra (1.15fr + 1fr, spazio s-4):
+       le due righe condividono lo stesso filo verticale. */
+    grid-template-columns: minmax(0, 1fr) calc((100% - var(--s-4)) / 2.15);
     gap: 0 var(--s-7);
     align-items: stretch;
   }
@@ -1189,7 +1191,7 @@
     font-size: var(--t-body);
   }
 }
-@media (min-width: 1680px) {
+@media (min-width: 1500px) {
   .home-feature__quick .quick-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0 var(--s-5);
@@ -1747,6 +1749,18 @@ textarea.input {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
   align-items: end;
 }
+/* Campi affiancati: etichetta, controllo e nota stanno sulle stesse tre righe, così un campo con la nota sotto
+   non spinge più in basso i controlli dei vicini. Senza subgrid resta l'allineamento in basso di prima. */
+@supports (grid-template-rows: subgrid) {
+  .field-grid > .field {
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    align-self: stretch;
+  }
+  .field-grid > .field > label {
+    align-self: end;
+  }
+}
 .form__actions {
   display: flex;
   justify-content: space-between;
@@ -2239,6 +2253,9 @@ textarea.input {
       grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
       gap: clamp(var(--s-7), 4.5vw, 88px);
     }
+    .step__text {
+      max-width: 66ch;
+    }
     .step {
       grid-template-columns: calc(56px + var(--grow) * 4) 1fr;
       padding-block: calc(var(--s-4) + var(--grow) * 2);
@@ -2373,7 +2390,7 @@ textarea.input {
   font-size: calc(1.0625rem + var(--grow));
   line-height: 1.55;
   text-wrap: pretty;
-  max-width: 66ch;
+  max-width: 62ch;
 }
 .pairings {
   display: grid;
@@ -2526,9 +2543,6 @@ textarea.input {
   .cook__progress {
     margin-inline: calc(var(--s-2) + var(--margin)) 0;
   }
-  .cook__nav {
-    padding-inline: max(var(--margin), calc((100% - var(--cook-w)) / 2 + var(--margin)));
-  }
 }
 .cook__stage {
   flex: 1;
@@ -2593,6 +2607,11 @@ textarea.input {
 }
 .cook__nav .btn {
   min-height: 60px;
+}
+@media (min-width: 900px) {
+  .cook__nav {
+    padding-inline: max(var(--margin), calc((100% - var(--cook-w)) / 2 + var(--margin)));
+  }
 }
 .checklist {
   list-style: none;
@@ -2927,7 +2946,8 @@ textarea.input {
   grid-template-columns: repeat(3, 1fr);
   gap: var(--s-2);
 }
-/* Sotto 360 px tre pulsanti in riga uscivano dallo schermo: «Condividi» sopra, gli altri due sotto. */
+/* Sotto 360 px (o con lo zoom della pagina) tre pulsanti in riga uscivano dallo schermo:
+   «Condividi» sopra, gli altri due sotto. */
 @media (max-width: 359px) {
   .share-row {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -4771,9 +4791,10 @@ a.timeline__what:hover {
 }
 
 /* ---------- testi lunghi (guida, privacy) ---------- */
+/* Stessa misura di prima (46rem, che segue il corpo scelto da chi legge); cresce solo con il passo fluido. */
 .guide {
-  --wrap: var(--maxw-read);
-  max-width: var(--maxw-read);
+  --wrap: calc(46rem + var(--grow) * 40);
+  max-width: var(--wrap);
 }
 
 /* ---------- regalo ---------- */
