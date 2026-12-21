@@ -1143,7 +1143,7 @@
   }
 }
 /* Grandi schermi: «La pastata di oggi» a sinistra, «Entro venti minuti» a destra come elenco a due colonne. */
-@media (min-width: 1500px) {
+@media (min-width: 1440px) {
   .home-feature {
     display: grid;
     /* La colonna di destra è larga quanto il riquadro «Le ricette di Seppia» qui sopra (1.15fr + 1fr, spazio s-4):
@@ -1191,7 +1191,7 @@
     font-size: var(--t-body);
   }
 }
-@media (min-width: 1500px) {
+@media (min-width: 1440px) {
   .home-feature__quick .quick-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0 var(--s-5);
@@ -4168,6 +4168,11 @@ a.timeline__what:hover {
     min-height: var(--tap);
   }
 }
+/* La scheda è un elemento di griglia: senza questo, la riga dei tre filtri la allargava oltre lo schermo
+   del telefono (38 px a 390). Ora la riga scorre al suo interno. */
+.queue {
+  min-width: 0;
+}
 .queue-list {
   display: grid;
   gap: var(--s-3);
@@ -4852,6 +4857,12 @@ a.timeline__what:hover {
   }
   .admin-sections > section {
     max-width: calc(720px + var(--grow) * 40);
+  }
+}
+/* Invito: l'indirizzo ha bisogno di più spazio del ruolo e del pulsante. */
+@media (min-width: 600px) {
+  .admin .field-grid:has(> input[type='email']) {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto;
   }
 }
 @media (min-width: 900px) and (hover: hover) {
