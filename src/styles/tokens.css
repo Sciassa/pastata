@@ -28,15 +28,20 @@
   /* Niente più monospace: i dati usano la sans con cifre tabellari. */
   --f-mono: var(--f-sans);
 
-  --t-display: clamp(2.25rem, 8vw, 3.75rem);
-  --t-h1: clamp(1.75rem, 5.2vw, 2.5rem);
-  --t-h2: clamp(1.3rem, 3vw, 1.625rem);
-  --t-h3: 1.125rem;
-  --t-body: 1.0625rem;
-  --t-small: 0.875rem;
-  --t-data: 0.8125rem;
-  --t-kicker: 0.75rem;
-  --t-cook: clamp(1.5rem, 5.5vw, 2.25rem);
+  /* Passo fluido: 0 fino a 1440 px di larghezza, poi cresce fino a +3 px a 2560 px e lì si ferma. Si SOMMA alle
+     dimensioni in rem (che restano la base e seguono le preferenze di chi legge): sui grandi schermi testo e titoli
+     crescono in modo misurato, senza zoom globale. Sotto 1440 px non cambia nulla. */
+  --grow: clamp(0px, (100vw - 1440px) * 0.00268, 3px);
+
+  --t-display: calc(clamp(2.25rem, 8vw, 3.75rem) + var(--grow) * 8);
+  --t-h1: calc(clamp(1.75rem, 5.2vw, 2.5rem) + var(--grow) * 5);
+  --t-h2: calc(clamp(1.3rem, 3vw, 1.625rem) + var(--grow) * 3);
+  --t-h3: calc(1.125rem + var(--grow) * 1.3);
+  --t-body: calc(1.0625rem + var(--grow));
+  --t-small: calc(0.875rem + var(--grow) * 0.8);
+  --t-data: calc(0.8125rem + var(--grow) * 0.7);
+  --t-kicker: calc(0.75rem + var(--grow) * 0.6);
+  --t-cook: calc(clamp(1.5rem, 5.5vw, 2.25rem) + var(--grow) * 4);
 
   --s-1: 4px;
   --s-2: 8px;
@@ -54,13 +59,23 @@
   --r-lg: 20px;
   --r-pill: 999px;
 
+  /* Contenitori. Tre larghezze, tutte comprensive dei margini laterali (--margin):
+     --maxw-read  testi lunghi e form (misura di lettura; cresce appena con il corpo del testo);
+     --maxw       pagine normali (scheda ricetta, estrazione, pannello…);
+     --maxw-wide  pagine ampie (home, catalogo, raccolte) e intestazione del sito.
+     Fino a 1320 px coincidono con il vecchio 1240/760; oltre, crescono con lo schermo e poi si fermano: su ultrawide
+     lo spazio in più diventa margine, non righe più lunghe. Fino a 1920 px pagine normali e ampie hanno la stessa
+     larghezza (così i contenuti restano allineati all'intestazione); si separano solo sugli schermi più grandi.
+     Si usano con .wrap (vedi app.css). */
   --margin: 16px;
-  /* Contenitori: pagine normali, pagine ampie (home, catalogo, diario), testi da leggere. */
-  --maxw: 1240px;
-  --maxw-wide: 1640px;
-  --maxw-read: 760px;
+  --maxw: clamp(1240px, 94vw, 1800px);
+  --maxw-wide: clamp(1240px, 94vw, 2240px);
+  --maxw-read: calc(760px + var(--grow) * 40);
   --radius-sheet: 20px;
-  --tap: 44px;
+  /* Bersaglio minimo al tocco: 44 px, mai meno; sui grandi schermi cresce con il testo. */
+  --tap: calc(44px + var(--grow) * 2);
+  /* Altezza dell'intestazione (serve anche agli elementi che restano agganciati sotto di lei). */
+  --topbar-h: calc(64px + var(--grow) * 4);
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
@@ -78,7 +93,8 @@
   :root { --margin: 24px; }
 }
 @media (min-width: 900px) {
-  :root { --margin: 32px; --t-body: 1rem; }
+  /* Margine fluido: 32 px fino a 1280, poi 2,5vw fino a 64 px (2560). */
+  :root { --margin: clamp(32px, 2.5vw, 64px); --t-body: calc(1rem + var(--grow)); }
 }
 
 :root[data-theme='dark'] {
