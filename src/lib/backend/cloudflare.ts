@@ -4,6 +4,7 @@
  * - Ogni permesso è deciso dal server; qui si traducono solo le risposte.
  */
 import type { RecipeRow } from '@/domain/reconcile';
+import { normalizeUsername } from '@/domain/social';
 import { noteRowsEtag, readRowsCache } from '@/lib/rows-cache';
 import {
   BackendError,
@@ -18,7 +19,13 @@ import {
   type Invite,
   type Member,
   type AiStatus,
+  type AppNotification,
+  type FriendsOverview,
+  type MemoryInvite,
+  type PersonCard,
+  type Profile,
   type Proposal,
+  type Relation,
   type RewriteReply,
   type Role,
   type SeppiaApi,
@@ -35,6 +42,8 @@ interface Me {
   role: Role | null;
   /** È chi ha riscattato il regalo (lo dice il server). */
   seppia?: boolean;
+  profile?: Profile | null;
+  unread?: number;
 }
 
 interface ApiError {
@@ -133,6 +142,7 @@ export function createApiBackend(): Backend {
     return body;
   }
 
+  const person = (username: string) => encodeURIComponent(normalizeUsername(username));
   const sp = (id: string, tail = '') => `/api/seppia/recipes/${encodeURIComponent(id)}${tail}`;
   const seppia: SeppiaApi = {
     list: () => request<SeppiaListItem[]>('/api/seppia/recipes'),
@@ -195,6 +205,62 @@ export function createApiBackend(): Backend {
     },
     seppia,
 
+    async profile() {
+      return (await loadMe()).profile ?? null;
+    },
+    async updateProfile(patch) {
+      const profile = await request<Profile>('/api/me/profile', { method: 'PATCH', json: patch });
+      me = null;
+      return profile;
+    },
+    exportMyData: () => request<Record<string, unknown>>('/api/me/export'),
+    async getState(key) {
+      const res = await request<{ value: unknown; updatedAt: string | null }>(`/api/me/state/${key}`);
+      return res.updatedAt ? { value: res.value, updatedAt: res.updatedAt } : null;
+    },
+    async putState(key, value) {
+      await request(`/api/me/state/${key}`, { method: 'PUT', json: { value } });
+    },
+
+    friends: () => request<FriendsOverview>('/api/friends'),
+    async findPerson(username) {
+      try {
+        return await request<PersonCard>(`/api/people/${person(username)}`);
+      } catch (e) {
+        // «Non trovato» non è un errore da mostrare: è la risposta alla ricerca.
+        if (e instanceof BackendError && e.detail.code === 'not_found') return null;
+        throw e;
+      }
+    },
+    async requestFriend(username) {
+      return (await request<{ relation: Relation }>('/api/friends/requests', { method: 'POST', json: { username } })).relation;
+    },
+    async answerFriend(username, accept) {
+      await request(`/api/friends/requests/${person(username)}`, { method: accept ? 'POST' : 'DELETE' });
+    },
+    async cancelFriendRequest(username) {
+      await request(`/api/friends/requests/${person(username)}`, { method: 'DELETE' });
+    },
+    async removeFriend(username) {
+      await request(`/api/friends/${person(username)}`, { method: 'DELETE' });
+    },
+    async blockPerson(username) {
+      await request(`/api/blocks/${person(username)}`, { method: 'PUT' });
+    },
+    async unblockPerson(username) {
+      await request(`/api/blocks/${person(username)}`, { method: 'DELETE' });
+    },
+
+    listNotifications: () => request<AppNotification[]>('/api/notifications'),
+    async markNotificationsRead(ids) {
+      await request('/api/notifications/read', { method: 'POST', json: ids ? { ids } : {} });
+      me = null;
+    },
+    async unreadCount() {
+      me = null;
+      return (await loadMe()).unread ?? 0;
+    },
+
     listRecipeRows,
     async upsertRecipe(row) {
       await request(`/api/catalog/recipes/${encodeURIComponent(row.id)}`, { method: 'PUT', json: { status: row.status, origin: row.origin, data: row.data ?? null } });
@@ -222,7 +288,15 @@ export function createApiBackend(): Backend {
       await request(`/api/diary/${id}`, { method: 'DELETE' });
     },
     async setRatings(entryId, ratings) {
-      await request(`/api/diary/${entryId}/ratings`, { method: 'PUT', json: { ratings } });
+      await request(`/api/diary/${entryId}/ratings`, { method: 'PUT', json: { ratings: ratings.map((r) => ({ participant: r.participant, score: r.score })) } });
+    },
+    setMemoryPeople: (entryId, usernames) => request<DiaryEntry>(`/api/diary/${entryId}/people`, { method: 'PUT', json: { usernames } }),
+    listMemoryInvites: () => request<MemoryInvite[]>('/api/diary/invites'),
+    async answerMemoryInvite(entryId, accept) {
+      await request(`/api/diary/${entryId}/invite`, { method: accept ? 'POST' : 'DELETE' });
+    },
+    async leaveMemory(entryId) {
+      await request(`/api/diary/${entryId}/people/me`, { method: 'DELETE' });
     },
 
     async uploadPhoto(entryId, file, meta, onProgress) {
@@ -283,9 +357,6 @@ export function createApiBackend(): Backend {
     },
     async removeMember(userId) {
       await request(`/api/members/${userId}`, { method: 'DELETE' });
-    },
-    async updateMyName(name) {
-      await request('/api/me', { method: 'PATCH', json: { displayName: name.slice(0, 60) } });
     },
     listInvites: () => request<Invite[]>('/api/invites'),
     async createInvite(email, role) {

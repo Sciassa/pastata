@@ -2,6 +2,7 @@ import type { PersonalDraft } from '@/domain/personal';
 import type { RecipeRow } from '@/domain/reconcile';
 import type { RewriteResult } from '@/domain/rewrite/types';
 import type { Recipe } from '@/domain/schema';
+import type { Avatar, StateKey } from '@/domain/social';
 
 export type Role = 'member' | 'collaborator' | 'owner';
 export type CollectionKind = 'favorite' | 'to_try' | 'cooked';
@@ -16,6 +17,65 @@ export interface SessionUser {
 export interface DiaryRating {
   participant: string;
   score: number;
+  /** Il voto l'ho messo io (in un ricordo condiviso ognuno cambia solo i propri). */
+  mine?: boolean;
+}
+
+/* ---------- Account personale, amici, ricordi condivisi ---------- */
+
+/** Il mio profilo. `username` è null finché non si risponde a «Come ti chiamiamo in cucina?». */
+export interface Profile {
+  username: string | null;
+  displayName: string;
+  avatar: Avatar;
+  joinedAt: string;
+}
+
+/** Ciò che gli altri vedono di una persona: mai l'email, mai identificativi tecnici. */
+export interface Person {
+  username: string;
+  displayName: string;
+  avatar: Avatar;
+}
+
+/** Il mio rapporto con una persona. `sent`: le ho chiesto l'amicizia. `received`: me l'ha chiesta lei. `blocked`: l'ho bloccata io. */
+export type Relation = 'self' | 'none' | 'friends' | 'sent' | 'received' | 'blocked';
+export interface PersonCard extends Person {
+  relation: Relation;
+}
+export interface FriendsOverview {
+  friends: Person[];
+  received: Person[];
+  sent: Person[];
+  blocked: Person[];
+}
+
+/** Un amico collegato a un ricordo. Chi ha scritto il ricordo vede tutti gli stati; gli altri solo chi ha accettato. */
+export interface MemoryPerson extends Person {
+  status: 'invited' | 'accepted' | 'declined';
+}
+
+/** Invito a un ricordo, prima di accettarlo: solo il minimo per capire di che cosa si tratta. Niente note, niente foto. */
+export interface MemoryInvite {
+  entryId: string;
+  from: Person;
+  number: number;
+  recipeId: string | null;
+  customTitle: string | null;
+  cookedOn: string | null;
+  datePrecision: 'day' | 'month' | 'year' | 'unknown';
+  invitedAt: string;
+}
+
+export type NotificationKind = 'friend_request' | 'friend_accepted' | 'memory_invite' | 'memory_accepted' | 'memory_photo';
+export interface AppNotification {
+  id: string;
+  kind: NotificationKind;
+  at: string;
+  read: boolean;
+  from: Person | null;
+  /** Il ricordo a cui si riferisce, se c'è (e se è ancora accessibile). */
+  entryId: string | null;
 }
 
 export interface DiaryPhoto {
@@ -26,29 +86,46 @@ export interface DiaryPhoto {
   height: number | null;
   bytes: number | null;
   caption: string | null;
-  createdBy: string | null;
+  /** L'ho caricata io. La elimina chi l'ha caricata o chi ha scritto il ricordo. */
+  mine: boolean;
+  /** Username di chi l'ha caricata (null se quell'account non c'è più). */
+  by: string | null;
   createdAt: string;
 }
 
+/**
+ * Un ricordo del diario. Ogni ricordo ha un solo proprietario (`owner`), nasce privato e lo vede solo lui.
+ * Gli amici invitati che accettano lo vedono nel proprio diario; nessun altro, nemmeno chi gestisce il ricettario.
+ */
 export interface DiaryEntry {
   id: string;
+  /** Numero della pastata nel diario di chi l'ha scritta (ognuno ha la sua numerazione). */
   number: number;
   recipeId: string | null;
   customTitle: string | null;
   cookedOn: string | null;
   datePrecision: 'day' | 'month' | 'year' | 'unknown';
+  /** Nomi scritti a mano di chi c'era (anche persone senza account). Gli amici collegati sono in `people`. */
   participants: string[];
+  /** In quanti eravamo a tavola. */
+  servings: number | null;
   notes: string | null;
   changes: string | null;
   wouldRedo: 'si' | 'no' | 'forse' | null;
-  createdBy: string | null;
   createdAt: string;
   updatedAt: string;
   ratings: DiaryRating[];
   photos: DiaryPhoto[];
+  /** Chi ha scritto il ricordo. */
+  owner: Person | null;
+  /** L'ho scritto io: posso modificarlo, eliminarlo, invitare e togliere persone. */
+  mine: boolean;
+  people: MemoryPerson[];
+  /** Solo per chi l'ha scritto: questo ricordo fa parte del regalo e chi lo riscatta lo riceve condiviso. */
+  gift?: boolean;
 }
 
-export type DiaryEntryInput = Omit<DiaryEntry, 'id' | 'createdBy' | 'createdAt' | 'updatedAt' | 'ratings' | 'photos'> & {
+export type DiaryEntryInput = Pick<DiaryEntry, 'number' | 'recipeId' | 'customTitle' | 'cookedOn' | 'datePrecision' | 'participants' | 'servings' | 'notes' | 'changes' | 'wouldRedo'> & {
   id?: string;
 };
 
@@ -67,7 +144,7 @@ export interface Invite {
   acceptedAt: string | null;
 }
 
-/** Proposta di ricetta di un membro (M07): staging, decide solo l'owner. */
+/** Proposta di ricetta: chiunque abbia un account propone, decide solo chi gestisce il ricettario. */
 export interface Proposal {
   id: string;
   createdAt: string;
@@ -90,7 +167,7 @@ export interface CatalogDecision {
 }
 
 export type SettingKey = 'dedication' | 'categories' | 'featured' | 'profile' | 'story';
-/** Impostazioni leggibili solo dai membri (lo decide il server). */
+/** Impostazioni leggibili solo da chi ha un ruolo nel ricettario (dedica e storia sono del regalo): lo decide il server. */
 export const PRIVATE_SETTINGS: readonly SettingKey[] = ['dedication', 'story'];
 
 export class BackendError extends Error {
@@ -104,9 +181,14 @@ export class BackendError extends Error {
   }
 }
 
-/** Spazio delle foto private. Il proprietario riceve i numeri, gli altri membri solo il livello. */
+/**
+ * Spazio delle foto private. Ognuno riceve il livello generale e i propri numeri (`mine`);
+ * chi gestisce il ricettario riceve anche i totali (solo numeri: mai le foto o i ricordi degli altri).
+ */
 export interface StorageInfo {
   level: 'ok' | 'notice' | 'warning' | 'blocked';
+  /** Lo spazio di questo account: quanto usa e quanto può usare. */
+  mine?: { usedBytes: number; limitBytes: number; count: number };
   usedBytes?: number;
   limitBytes?: number;
   quotaBytes?: number;
@@ -130,6 +212,8 @@ export interface GiftStatus {
   redeemed: boolean;
   /** Il regalo è stato scartato da questo account. */
   mine: boolean;
+  /** Con il regalo arriva anche un ricordo condiviso (la Pastata #001). */
+  memory?: boolean;
 }
 export interface GiftAdminState {
   configured: boolean;
@@ -233,8 +317,10 @@ export interface Backend {
   /** Solo versione vera: false se l'accesso non è ancora configurato sul server. */
   configured?(): Promise<boolean>;
   signOutEverywhere?(): Promise<void>;
-  /** Cancella il proprio account (profilo, ruolo, sessioni, raccolte). */
+  /** Cancella il proprio account e tutto ciò che è suo: profilo, diario, foto, raccolte, amicizie, sessioni. */
   deleteAccount?(): Promise<void>;
+  /** Tutti i miei dati in un solo oggetto (le foto sono elencate: si scaricano una a una con `photoUrl`). */
+  exportMyData(): Promise<Record<string, unknown>>;
   storage?(): Promise<StorageInfo>;
   /** Ultimo livello di spazio noto (dopo un caricamento), senza chiamate. */
   storageLevelHint?(): StorageInfo['level'];
@@ -259,6 +345,33 @@ export interface Backend {
   isSeppia(): Promise<boolean>;
   readonly seppia: SeppiaApi;
 
+  /** Il mio profilo (null se non ho fatto l'accesso). */
+  profile(): Promise<Profile | null>;
+  /** Cambia nome, username o avatar. Username occupato → BackendError 'conflict'; non valido → 'invalid'. */
+  updateProfile(patch: Partial<Pick<Profile, 'username' | 'displayName' | 'avatar'>>): Promise<Profile>;
+  /** Stato personale sincronizzato con l'account (lista della spesa, «in casa»). null: mai salvato. */
+  getState(key: StateKey): Promise<{ value: unknown; updatedAt: string } | null>;
+  putState(key: StateKey, value: unknown): Promise<void>;
+
+  /** Amici. Ogni persona si indica con lo username: gli identificativi interni non escono mai dal server. */
+  friends(): Promise<FriendsOverview>;
+  /** Cerca una persona con lo username esatto. null: non esiste (o non vuole farsi trovare da me). */
+  findPerson(username: string): Promise<PersonCard | null>;
+  /** Chiede l'amicizia. Se l'altra persona l'aveva già chiesta a me, diventiamo amici subito. */
+  requestFriend(username: string): Promise<Relation>;
+  answerFriend(username: string, accept: boolean): Promise<void>;
+  cancelFriendRequest(username: string): Promise<void>;
+  removeFriend(username: string): Promise<void>;
+  /** Bloccare toglie amicizia, richieste e ricordi condivisi tra noi due, e impedisce di ricrearli. */
+  blockPerson(username: string): Promise<void>;
+  unblockPerson(username: string): Promise<void>;
+
+  /** Notifiche interne (nessun servizio esterno, nessuna push). */
+  listNotifications(): Promise<AppNotification[]>;
+  /** Senza elenco: tutte. */
+  markNotificationsRead(ids?: string[]): Promise<void>;
+  unreadCount(): Promise<number>;
+
   listRecipeRows(): Promise<RecipeRow[]>;
   upsertRecipe(row: Pick<RecipeRow, 'id' | 'status' | 'origin' | 'data'>): Promise<void>;
 
@@ -268,8 +381,15 @@ export interface Backend {
   listCollections(): Promise<Array<{ recipeId: string; kind: CollectionKind }>>;
   setCollection(recipeId: string, kind: CollectionKind, on: boolean): Promise<void>;
 
+  /** I miei ricordi e quelli condivisi con me che ho accettato. Mai quelli di altri. */
   listDiary(): Promise<DiaryEntry[]>;
   nextDiaryNumber(): Promise<number>;
+  /** Solo chi ha scritto il ricordo: l'elenco completo degli amici collegati (invita i nuovi, toglie chi manca). */
+  setMemoryPeople(entryId: string, usernames: string[]): Promise<DiaryEntry>;
+  listMemoryInvites(): Promise<MemoryInvite[]>;
+  answerMemoryInvite(entryId: string, accept: boolean): Promise<void>;
+  /** Esco da un ricordo condiviso con me: sparisce dal mio diario insieme alle foto e ai voti che ci avevo messo io. */
+  leaveMemory(entryId: string): Promise<void>;
   saveDiaryEntry(e: DiaryEntryInput): Promise<DiaryEntry>;
   deleteDiaryEntry(id: string): Promise<void>;
   setRatings(entryId: string, ratings: DiaryRating[]): Promise<void>;
@@ -277,15 +397,15 @@ export interface Backend {
   deletePhoto(photo: DiaryPhoto): Promise<void>;
   photoUrl(path: string, expiresSec?: number): Promise<string>;
 
+  /** Chi ha un ruolo nel ricettario (solo per chi lo gestisce). Non è l'elenco degli account. */
   listMembers(): Promise<Member[]>;
   setMemberRole(userId: string, role: Role): Promise<void>;
   removeMember(userId: string): Promise<void>;
-  updateMyName(name: string): Promise<void>;
   listInvites(): Promise<Invite[]>;
   createInvite(email: string, role: Role): Promise<void>;
   deleteInvite(email: string): Promise<void>;
 
-  /** M07: proposte (i membri propongono, l'owner decide) e decisioni sulle candidate del catalogo. */
+  /** Proposte (chi ha un account propone, chi gestisce il ricettario decide) e decisioni sulle candidate del catalogo. */
   listProposals(): Promise<Proposal[]>;
   submitProposal(p: ProposalInput): Promise<void>;
   reviewProposal(id: string, status: Proposal['status'], ownerNote: string | null): Promise<void>;

@@ -55,7 +55,10 @@
   --r-pill: 999px;
 
   --margin: 16px;
+  /* Contenitori: pagine normali, pagine ampie (home, catalogo, diario), testi da leggere. */
   --maxw: 1240px;
+  --maxw-wide: 1640px;
+  --maxw-read: 760px;
   --radius-sheet: 20px;
   --tap: 44px;
 
