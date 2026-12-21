@@ -1,7 +1,7 @@
 # PASTATA?! — il codice regalo e il passaggio di proprietà
 
-Come Seppia riceve PASTATA?! senza che Pietro debba conoscere la sua email. Stato: 17.12.2026.
-Provato in locale (test dell'API e prove nel browser con due account finti); non ancora con account Google veri.
+Come Seppia riceve PASTATA?! senza che Pietro debba conoscere la sua email. Stato: 21.12.2026 (account personali).
+Provato in locale (test dell'API e prove nel browser con account finti); non ancora con account Google veri.
 
 ## 1. Cosa c'è sulla cartolina
 
@@ -12,9 +12,11 @@ Provato in locale (test dell'API e prove nel browser con due account finti); non
 ## 2. Cosa fa Seppia (2 minuti)
 
 1. Inquadra il QR. Si apre la pagina del regalo.
-2. Tocca **Accedi con Google** e sceglie il suo account.
+2. Tocca **Accedi con Google** e sceglie il suo account. Non serve un invito: chiunque può avere un account, il
+   regalo è un'altra cosa. Se un account ce l'ha già, usa quello: il suo diario resta com'è.
 3. Scrive il codice della cartolina. Minuscole, spazi e trattini non contano.
-4. Tocca **Scarta il regalo**. Da quel momento è il proprietario di PASTATA?!: diario, pannello, catalogo.
+4. Tocca **Scarta il regalo**. Da quel momento il **ricettario** è suo (pannello, catalogo, le ricette di Seppia) e
+   nel suo diario compare la **Pastata #001**, condivisa da Pietro. Del diario di Pietro non riceve altro.
 5. Il sito propone di mettere PASTATA?! sulla schermata Home del telefono.
 
 Se chiude la pagina dopo l'accesso e prima del codice non succede nulla: riapre `/regalo` e continua.
@@ -34,7 +36,13 @@ Garanzie, ognuna con un test in `worker/test/gift.test.ts`:
 - chi ha creato il codice non può usarlo (così Pietro non lo consuma per sbaglio);
 - un codice di prova (inizia con `TEST-`) non vale in produzione;
 - c'è sempre almeno un proprietario, anche se qualcosa fallisse a metà;
-- diario, foto e ricette restano dove sono: cambia solo chi comanda.
+- passa di mano solo il ricettario: diario, foto, preferiti e liste di Pietro restano di Pietro, e privati;
+- con il regalo arriva soltanto il ricordo che Pietro ha segnato come parte del regalo (la Pastata #001, con
+  `npm run import:pastata-001`), come ricordo condiviso: resta di Pietro, Seppia lo vede, può aggiungere foto e il
+  suo voto, e può uscirne. Un ricordo segnato da un altro account non viene condiviso;
+- i due diventano amici nell'app (serve per invitarsi alle prossime pastate; non mostra nulla a nessuno);
+- aprire la pagina, seguire un link o chiedere lo stato non consuma il regalo: serve un invio esplicito, dopo
+  l'accesso, dalla pagina del sito.
 
 ## 4. Messaggi che Seppia può vedere
 
@@ -72,8 +80,10 @@ Non esiste un comando che mostri il codice: non è salvato da nessuna parte.
 
 ## 7. Dopo il regalo
 
-- Seppia è proprietario. Pietro è collaboratore: vede il diario e può correggere le pastate, non tocca catalogo,
-  accessi e impostazioni. Seppia può cambiarlo o rimuoverlo da Pannello → Accessi.
+- Seppia gestisce il ricettario. Pietro è collaboratore: legge dedica e storia, non tocca catalogo, accessi e
+  impostazioni. Seppia può cambiargli ruolo o toglierglielo da Pannello → Accessi: perde il ruolo, non l'account né
+  il suo diario. Nessuno dei due legge il diario dell'altro, a parte i ricordi condivisi.
+- Lo username `seppia` è riservato: può sceglierlo solo chi ha scartato il regalo.
 - **Chi riscatta il codice è «Seppia» per il sito** (M10): solo quell'account può scrivere nella sezione *Le ricette
   di Seppia* e usare la riscrittura. Non dipende dal ruolo: Pietro non può, e nemmeno un altro proprietario che
   Seppia dovesse nominare. Per questo il codice **vero** non va mai provato: chi lo usa diventa Seppia, e un regalo

@@ -1,6 +1,7 @@
 # PASTATA?! — cosa fare se qualcosa si rompe
 
-Procedure di recupero. Stato: 17.12.2026.
+Procedure di recupero. Stato: 21.12.2026 (aggiornate per gli account personali).
+Su Windows scrivi `npm.cmd` e `npx.cmd` al posto di `npm` e `npx` se PowerShell rifiuta di eseguire gli script.
 I comandi `npm run …` sono stati provati in locale. I comandi `npx wrangler …` che agiscono su Cloudflare
 (`rollback`, `time-travel`) esistono in questa versione di wrangler ma **non sono stati provati su un account vero**.
 
@@ -63,6 +64,27 @@ Oggi tutte le migrazioni sono «solo aggiunte» (lo verifica un test): la versio
 database aggiornato, quindi il ritorno automatico è disponibile. Una migrazione futura che toglie o rinomina
 qualcosa va dichiarata `-- compat: breaking` nella prima riga del file: da quel momento il ritorno automatico si
 disattiva per quella pubblicazione.
+
+### Fin dove si può tornare indietro, ora che ci sono gli account personali
+
+La migrazione `0005_social.sql` ha solo aggiunto tabelle e colonne, quindi la versione precedente del programma
+**funziona** ancora con il database aggiornato. Ma quella versione aveva un diario unico, visibile a tutti i membri
+invitati: se la rimetti online **dopo** che altre persone hanno scritto i loro ricordi, chi ha un ruolo nel
+ricettario li vedrebbe. Quindi:
+
+| Situazione | Tornare a una versione precedente agli account personali |
+|---|---|
+| Primo aggiornamento, nessun altro si è ancora registrato | **Sicuro.** È ciò che fa da solo il ritorno automatico |
+| Dopo, quando ci sono ricordi di altre persone | **Non farlo.** Torna alla versione subito prima (etichetta `schema=0005` o successiva), oppure correggi e ripubblica |
+
+Come riconoscerle: `npx wrangler versions list --env production` mostra per ogni versione l'etichetta
+`pastata <commit> catalogo=… schema=…`. Le versioni con `schema=0004` o meno sono quelle da **non** rimettere online
+una volta aperte le registrazioni. Il ritorno automatico di `npm run deploy:*` torna sempre e solo alla versione
+immediatamente precedente: dopo la prima pubblicazione con gli account personali, quella è già una versione sicura.
+
+Se per errore fosse tornata online una versione vecchia: ripubblica subito quella giusta (`npm run
+deploy:production` da `main` aggiornato). Nessun dato viene perso o modificato dal passaggio; resta da considerare
+che, in quell'intervallo, chi aveva un ruolo nel ricettario poteva leggere i ricordi altrui.
 
 ### Tornare indietro a mano (metodo consigliato)
 
@@ -168,8 +190,21 @@ pubblicazione normale, che aggiorna il database.
 Dopo un ripristino tutti devono rifare l'accesso (le sessioni non sono nel backup), e un codice regalo non ancora
 usato non vale più (il segreto `GIFT_PEPPER` è nuovo): se ne crea un altro dal pannello.
 
-**Senza backup**: restano le ricette e le impostazioni che Seppia ha scaricato dal pannello («Scarica backup»,
-«Scarica le foto»). Il pannello reimporta ricette e impostazioni; diario e foto si reinseriscono a mano.
+Con gli account personali il backup contiene **i dati di tutte le persone** (diari, foto, amicizie, inviti, blocchi,
+liste): tornano ognuno al suo account, con le stesse regole di riservatezza di prima (c'è un test:
+`worker/test/backup.test.ts`). Non contiene gli avvisi né i contatori giornalieri, che si ricreano da soli. Per questo
+il backup si fa solo da riga di comando, con le credenziali Cloudflare, e va custodito come un documento privato:
+dal sito e dal Pannello non esiste alcun modo di scaricare i dati degli altri.
+
+Un backup fatto **prima** degli account personali si ripristina anche su un database aggiornato: ogni pastata torna
+a chi l'aveva scritta, con il numero che aveva. Le voci senza autore restano senza proprietario (invisibili) finché
+non vengono assegnate a mano: `docs/AGGIORNAMENTO_PASTATA_SOCIAL.md`, «Voci del diario senza proprietario».
+Se il database di destinazione non è ancora aggiornato (manca lo schema degli account personali), il comando si
+ferma e chiede prima una pubblicazione normale.
+
+**Senza backup**: restano le ricette e le impostazioni che Seppia ha scaricato dal pannello («Scarica backup») e ciò
+che ogni persona ha scaricato dal proprio profilo («Scarica i miei dati»). Il pannello reimporta ricette e
+impostazioni; diari e foto, che sono personali, li reinserisce ciascuno a mano.
 
 ## 6. Problemi con l'accesso Google
 
