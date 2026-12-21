@@ -15,6 +15,34 @@ export function migrationCompat(sql: string): Compat {
   return m?.[1] === 'additive' ? 'additive' : 'breaking';
 }
 
+/** Le colonne a cui un UPDATE assegna un valore: ciò che sta a sinistra di ogni «=» della clausola SET, fuori dalle parentesi. */
+export function updateTargets(setClause: string): string[] {
+  const out: string[] = [];
+  let depth = 0;
+  let start = 0;
+  let quote = false;
+  const push = (end: number) => {
+    const name = /^\s*(\w+)\s*=/.exec(setClause.slice(start, end))?.[1];
+    out.push(name ? name.toLowerCase() : '?');
+  };
+  for (let i = 0; i < setClause.length; i++) {
+    const ch = setClause[i]!;
+    if (ch === "'") quote = !quote;
+    if (quote) continue;
+    if (ch === '(') depth++;
+    else if (ch === ')') depth--;
+    else if (depth === 0 && ch === ',') {
+      push(i);
+      start = i + 1;
+    } else if (depth === 0 && /^\s+WHERE\b/i.test(setClause.slice(i, i + 7))) {
+      push(i);
+      return out;
+    }
+  }
+  push(setClause.length);
+  return out;
+}
+
 /** Istruzioni che una migrazione «additive» non può contenere. Restituisce i problemi trovati (vuoto = a posto). */
 export function additiveProblems(sql: string): string[] {
   const code = sql
@@ -27,9 +55,15 @@ export function additiveProblems(sql: string): string[] {
   if (has(/\bDROP\s+COLUMN\b/i)) out.push('DROP COLUMN');
   if (has(/\bRENAME\s+(TO|COLUMN)\b/i)) out.push('RENAME');
   if (has(/\bDROP\s+INDEX\b/i)) out.push('DROP INDEX');
-  // Fuori dai trigger non si riscrivono né si cancellano dati esistenti.
+  // Fuori dai trigger non si riscrivono né si cancellano dati esistenti. Unica eccezione: riempire le colonne
+  // aggiunte in questo stesso file (la versione precedente non le conosce, quindi per lei non cambia nulla).
   const outsideTriggers = code.replace(/CREATE\s+TRIGGER[\s\S]*?\bEND;/gi, '');
-  if (/^\s*(DELETE\s+FROM|UPDATE\s+\w+\s+SET)\b/im.test(outsideTriggers)) out.push('DELETE/UPDATE sui dati');
+  if (/^\s*DELETE\s+FROM\b/im.test(outsideTriggers)) out.push('DELETE sui dati');
+  const added = new Set([...code.matchAll(/ALTER\s+TABLE\s+(\w+)\s+ADD\s+COLUMN\s+(\w+)/gi)].map((m) => `${m[1]!.toLowerCase()}.${m[2]!.toLowerCase()}`));
+  for (const m of outsideTriggers.matchAll(/^\s*UPDATE\s+(\w+)\s+SET\b([^;]*);/gim)) {
+    const targets = updateTargets(m[2]!);
+    if (!targets.length || targets.some((c) => !added.has(`${m[1]!.toLowerCase()}.${c}`))) out.push(`UPDATE su dati esistenti: ${m[1]}`);
+  }
   // Una colonna nuova obbligatoria senza valore predefinito farebbe fallire gli INSERT della versione precedente.
   for (const m of code.matchAll(/ADD\s+COLUMN\s+([^;]+);/gi)) if (/\bNOT\s+NULL\b/i.test(m[1]!) && !/\bDEFAULT\b/i.test(m[1]!)) out.push(`ADD COLUMN NOT NULL senza DEFAULT: ${m[1]!.trim().split(/\s+/)[0]}`);
   // Un trigger tolto deve essere ricreato nello stesso file (si sostituisce, non si elimina).

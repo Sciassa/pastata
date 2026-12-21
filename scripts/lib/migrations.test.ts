@@ -36,7 +36,14 @@ describe('migrazioni: compatibilità con la versione già online', () => {
     expect(additiveProblems('ALTER TABLE a DROP COLUMN b;')).toEqual(['DROP COLUMN']);
     expect(additiveProblems('ALTER TABLE a ADD COLUMN b TEXT NOT NULL;')).toEqual(['ADD COLUMN NOT NULL senza DEFAULT: b']);
     expect(additiveProblems('ALTER TABLE a ADD COLUMN b INTEGER NOT NULL DEFAULT 0;')).toEqual([]);
-    expect(additiveProblems('UPDATE recipes SET status = 1;')).toEqual(['DELETE/UPDATE sui dati']);
+    expect(additiveProblems('UPDATE recipes SET status = 1;')).toEqual(['UPDATE su dati esistenti: recipes']);
+    expect(additiveProblems('DELETE FROM recipes;')).toEqual(['DELETE sui dati']);
+    // Riempire una colonna appena aggiunta nello stesso file non tocca nulla che la versione precedente conosca…
+    expect(additiveProblems("ALTER TABLE a ADD COLUMN b TEXT;\nUPDATE a SET b = coalesce((SELECT x FROM c WHERE c.id = a.id), lower(a.d), ',') WHERE b IS NULL;")).toEqual([]);
+    expect(additiveProblems('ALTER TABLE a ADD COLUMN b TEXT;\nALTER TABLE a ADD COLUMN c INTEGER;\nUPDATE a\n   SET b = d, c = e\n WHERE d IS NOT NULL;')).toEqual([]);
+    // …ma basta una colonna che esisteva già, o la tabella sbagliata, per non essere più «solo aggiunte».
+    expect(additiveProblems('ALTER TABLE a ADD COLUMN b TEXT;\nUPDATE a SET b = d, d = NULL;')).toEqual(['UPDATE su dati esistenti: a']);
+    expect(additiveProblems('ALTER TABLE a ADD COLUMN b TEXT;\nUPDATE z SET b = 1;')).toEqual(['UPDATE su dati esistenti: z']);
     expect(additiveProblems('DROP TRIGGER t;')).toEqual(['DROP TRIGGER t senza ricrearlo']);
     expect(additiveProblems('DROP TRIGGER t;\nCREATE TRIGGER t AFTER DELETE ON a BEGIN DELETE FROM b WHERE id = OLD.id; END;')).toEqual([]);
     expect(additiveProblems('-- DROP TABLE solo in un commento\nCREATE TABLE x (id INTEGER);')).toEqual([]);
