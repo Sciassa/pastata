@@ -2,7 +2,7 @@
 
 Revisione indipendente del server (`worker/`), fatta il 21.12.2026 da un revisore che non aveva scritto il codice, con il mandato di **attaccarlo**: leggere o cambiare i dati di un altro account, salire di ruolo, aggirare blocchi e limiti, consumare le quote gratuite.
 
-Ogni difetto è stato prima dimostrato con una prova automatica che falliva, poi corretto. Le prove restano in `worker/test/hardening.test.ts` (26 prove), perché il difetto non torni.
+Ogni difetto è stato prima dimostrato con una prova automatica che falliva, poi corretto. Le prove restano in `worker/test/hardening.test.ts` (25 prove), perché il difetto non torni.
 
 ## Verdetto
 

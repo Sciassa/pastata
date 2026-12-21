@@ -212,3 +212,10 @@ risultati (1920 e 3440).
 a 390, 1440, 1920 e 3440 px, più spesa con ricetta, storia, in casa ed editor di Seppia a 1920 e, solo in `dopo/`,
 la home a 768, 1366 e 2560. Sono ridotti (dal 100% a 390 px al 40% a 3440 px) e a tavolozza limitata: servono a
 giudicare la composizione, non il dettaglio. La home è catturata a pagina intera, le altre al primo schermo.
+
+## Pagine degli account personali (aggiunta dopo l'integrazione)
+
+Le pagine di profilo, diario, ricordo, amici, notifiche e benvenuto sono nate su un altro ramo e non erano in questa
+QA. Dopo l'unione sono state aperte con questo layout a 15 larghezze (320–3840 px): 255 controlli automatici, 0
+problemi; una correzione (l'invito nel diario su schermo largo). Dettagli in `docs/SOCIAL_TEST_REPORT.md` §3,
+screenshot in `docs/qa/social/`.

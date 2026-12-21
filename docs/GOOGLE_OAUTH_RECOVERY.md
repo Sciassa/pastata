@@ -138,8 +138,10 @@ npm run account:relink -- --production --email tua-email@gmail.com --dry-run
 
 ## 6. Se una persona non viene più riconosciuta
 
-Succede solo se il suo `sub` è cambiato (§5). Sul sito le è stato creato un profilo nuovo e vuoto; ruolo, preferiti
-e contenuti restano sul profilo di prima. Diario e foto sono condivisi fra i membri: **non sono mai a rischio**.
+Succede solo se il suo `sub` è cambiato (§5). Sul sito le è stato creato un account nuovo e vuoto; ruolo, diario,
+foto, preferiti, amici e ricordi condivisi restano sull'account di prima. **Niente è perso**: è tutto nel database,
+ma con gli account personali ognuno vede solo il proprio, quindi finché non si ricollega la persona vede un diario
+vuoto. Si ricollega con il comando qui sotto.
 
 Per ogni persona, dopo che ha fatto **un** ingresso con le credenziali nuove:
 
@@ -160,7 +162,7 @@ Serve l'accesso all'account Cloudflare. Casi che il comando rifiuta:
 
 | Caso | Cosa fare |
 |---|---|
-| La persona ha cambiato anche email | Il proprietario la invita di nuovo dal Pannello con l'email nuova. Ritrova diario e foto (sono condivisi); i suoi preferiti personali restano sul profilo vecchio |
+| La persona ha cambiato anche email | Il comando non può riconoscerla da solo e si ferma. Il suo diario, le foto e i preferiti restano sull'account vecchio, al sicuro ma non raggiungibili dal nuovo: prima di entrare con l'account nuovo conviene **scaricare i propri dati** dal vecchio (Profilo → Scarica i miei dati, Scarica le foto). Il ruolo nel ricettario glielo ridà chi lo gestisce, dal Pannello, con l'email nuova |
 | Il proprietario non entra più e non c'è un secondo proprietario | Prima `account:relink` con la sua email. Se non basta: `npm run owner:bootstrap -- --production --email … --force` (vedi `DISASTER_RECOVERY.md` §2) |
 
 ### Le ricette di Seppia (M10)

@@ -9,6 +9,11 @@ Nessuna prova è stata fatta su Cloudflare, Google o un dominio veri: l'elenco �
 > o della «prenotazione del catalogo» descrive ciò che è stato verificato in M09; lo stato attuale è in
 > `docs/M10_ARCHITECTURE.md`. Il rischio residuo sul deploy fatto fuori dal nostro script (§6) è stato aggiornato.
 
+> **Aggiornamento account personali (21.12.2026).** Da questa versione ognuno ha il suo account: diario, foto,
+> raccolte e amici sono di ciascuno, e il ruolo nel ricettario non li apre a nessuno. Dove questo documento parla di
+> «membri che leggono il diario» descrive il modello precedente. La revisione di sicurezza del nuovo modello, con i
+> difetti trovati e corretti, è in `docs/SOCIAL_SECURITY_REVIEW.md`.
+
 ## 1. Come è stato fatto
 
 1. Controlli scritti insieme al codice: 120 test dell'API (`npm run test:worker`), ogni rotta provata con ogni ruolo.

@@ -17,7 +17,8 @@ Documento di lavoro: serve a riprendere dopo un'interruzione. Aggiornato a ogni 
 3. **Diario.** Si riusano `diary_entries`, `diary_ratings`, `diary_photos` (migrazioni solo additive: gli strumenti di
    backup, ripristino, importazione e controllo dello spazio continuano a funzionare). Colonne nuove: `owner_id`
    (proprietario, `ON DELETE CASCADE`), `seq` (numero della pastata per proprietario), `servings`, `gift_share`.
-   `number` resta come numero tecnico globale (1–9999, unico): lo assegna il server (primo libero). Limite noto: 9.999
+   `number` resta come numero tecnico globale (1–9999, unico): lo assegna il server (il successivo al più alto; i buchi
+   si riusano solo arrivati a 9999). Limite noto: 9.999
    ricordi in tutto, eredità dello schema 0001; si toglie solo con una migrazione non additiva, da fare con calma.
    Voci esistenti: `owner_id = created_by`. Voci senza autore: restano nel database, invisibili, da assegnare a mano.
 4. **Ricordi condivisi.** `memory_participants (entry_id, user_id, status invited|accepted|declined)`: un solo ricordo,
@@ -26,6 +27,9 @@ Documento di lavoro: serve a riprendere dopo un'interruzione. Aggiornato a ogni 
 5. **Amicizie.** `friendships (user_a < user_b, status pending|accepted, requested_by)`: una riga per coppia, quindi
    niente doppioni; due richieste incrociate diventano amicizia. `user_blocks (blocker_id, blocked_id)`.
    L'amicizia non apre nulla: serve solo a potersi invitare ai ricordi.
+   `blocked_identities (blocker_id, sub_hash)`: se chi è stato bloccato elimina l'account e si reiscrive con lo stesso
+   account Google, il blocco e i contatori anti-abuso lo ritrovano (impronta HMAC del `sub`, mai il `sub` in chiaro;
+   `worker/lib/identity.ts`).
 6. **Notifiche.** Tabella `notifications`; il contatore dei non letti viaggia con `/api/me` (nessun polling).
 7. **Limiti anti-abuso.** `rate_counters (scope, kind, day, n)`: richieste di amicizia, ricerche, inviti, ricordi e foto
    al giorno. Spazio foto: quota per account + soglia globale (KV gratuito: 1 GB per tutto l'account Cloudflare).
@@ -55,38 +59,46 @@ Documento di lavoro: serve a riprendere dopo un'interruzione. Aggiornato a ogni 
 | M00 Audit e baseline | fatto | — |
 | Contratto API (`src/lib/backend/types.ts`, `cloudflare.ts`, `src/domain/social.ts`) | fatto | `a2f090d` |
 | M01 Migrazione 0005 | fatto | `2e24fde` |
-| M02–M08 Server (profili, diario, amici, ricordi, notifiche, regalo, quote) | fatto, 241 prove su 241 | `1177f35`, `b9d0a51` |
-| Strumenti (backup, ripristino, salute, Pastata #001) | fatto | `0fd3738` |
-| Documenti operativi | prima stesura | `188cd5c` |
-| Interfaccia (account, profilo, diario, amici, notifiche) | in corso (agente, ramo a parte) | — |
-| M09 Ridisegno desktop | in corso (agente, ramo a parte) | — |
-| Revisione indipendente di sicurezza | in corso | — |
-| M10–M12 Integrazione, prove nel browser, QA visiva, PR | da fare | — |
+| M02–M08 Server (profili, diario, amici, ricordi, notifiche, regalo, quote) | fatto | `1177f35`, `b9d0a51` |
+| Strumenti (backup, ripristino, salute, Pastata #001) | fatto | `0fd3738`, `211df6f` |
+| Aggiornamento di un database già in uso (prova dedicata) | fatto | `3866d9a` |
+| Revisione indipendente di sicurezza: 8 difetti medi o bassi, 6 corretti e 2 attenuati | fatto | `016ab63`, `396d9d2` |
+| Interfaccia (account, profilo, diario, amici, notifiche, isolamento sul dispositivo) | fatto, unita | `9ba8ed0` |
+| M09 Ridisegno desktop (contenitori, home, catalogo, ricetta, pagine di servizio) | fatto, unito | `5eab70b` |
+| Storia completa nel browser sullo stack vero in locale | fatto | `a172baa` |
+| QA visiva delle pagine nuove con il layout desktop (15 larghezze) | fatto | `f14258e` |
+| M12 Documenti, pull request | fatto | vedi la pull request |
+| P2 (commenti, reazioni, statistiche tra amici) | **non fatto**, per scelta: prima la stabilità | — |
+
+Già dentro, anche se erano elencate come P2: foto aggiunte dai partecipanti e voto individuale di ogni partecipante.
 
 ## File principali
 
 - Database: `worker/migrations/0005_social.sql`
-- Server: `worker/routes/{auth,diary,social,people,gift,admin,catalog}.ts`, `worker/lib/{authz,people,rate,photos,session,validate}.ts`
-- Prove: `worker/test/social.test.ts` (nuovo), `diary`, `photos`, `gift`, `auth`, `backup`
+- Server: `worker/routes/{auth,diary,social,people,gift,admin,catalog}.ts`,
+  `worker/lib/{authz,people,rate,identity,photos,session,validate}.ts`
+- Sito: `src/state/{auth,privacy,sync}.ts`, `src/pages/{Welcome,Profile,Friends,Notifications,Diary,DiaryEntry,DiaryEditor,Admin,Privacy}.tsx`,
+  `src/styles/{tokens,base,app,social}.css`
+- Prove: `worker/test/{social,hardening,upgrade}.test.ts` (nuove), `diary`, `photos`, `gift`, `auth`, `backup`;
+  `e2e/social.spec.ts`; `e2e-worker/regalo.spec.ts`
 - Strumenti: `scripts/lib/{backup,relink,migrations}.ts`, `scripts/ops/{backup,health,import-pastata-001}.ts`
-- Guide: `docs/AGGIORNAMENTO_PASTATA_SOCIAL.md`, `docs/SOCIAL_COSTS_AND_LIMITS.md`
+- Guide: `docs/AGGIORNAMENTO_PASTATA_SOCIAL.md`, `docs/SOCIAL_COSTS_AND_LIMITS.md`, `docs/SOCIAL_SECURITY_REVIEW.md`,
+  `docs/SOCIAL_TEST_REPORT.md`, `docs/DESIGN_QA_DESKTOP.md`
 
 ## Prove eseguite
 
-| Che cosa | Esito |
-|---|---|
-| Server (Worker + D1 + KV emulati), suite completa | 241 superate su 241 (prima erano 192) |
-| Regole delle migrazioni | 5 su 5 |
-| Sito, browser, build | dopo l'integrazione dell'interfaccia |
+Numeri e dettagli in `docs/SOCIAL_TEST_REPORT.md`. Tutte in locale: nessuna su Cloudflare o Google veri.
 
 ## Problemi aperti
 
-- Tetto di 9.999 ricordi in tutto il sito (numero tecnico): documentato in `SOCIAL_COSTS_AND_LIMITS.md` §4.
+- Niente di tutto questo è stato provato sul sito di prova vero: lo fa Pietro seguendo `AGGIORNAMENTO_PASTATA_SOCIAL.md`.
+- Tetto di 9.999 ricordi in tutto il sito (numero tecnico): `SOCIAL_COSTS_AND_LIMITS.md` §4.
 - Tornare a una versione precedente alla 0005 dopo l'apertura delle registrazioni esporrebbe i ricordi a chi ha un
-  ruolo: documentato in `DISASTER_RECOVERY.md` §3.
+  ruolo: `DISASTER_RECOVERY.md` §3.
+- Rischi residui di sicurezza (otto, nessuno grave): `SOCIAL_SECURITY_REVIEW.md`.
+- Limiti noti dell'interfaccia: `SOCIAL_TEST_REPORT.md` §6.
 
 ## Prossimo passo concreto
 
-Unire i rami dei due agenti (interfaccia, desktop) nel ramo di lavoro, verificare che pagine e server parlino la
-stessa lingua, poi: typecheck, lint, prove del sito, prove nel browser (live, demo, stack vero), build,
-`deploy:check`, QA visiva, correzioni dalla revisione di sicurezza, pull request.
+Revisione della pull request da parte di Pietro, poi aggiornamento del sito di prova con
+`docs/AGGIORNAMENTO_PASTATA_SOCIAL.md` (parte 1 e 2). Il sito vero solo dopo che la prova è andata bene.
