@@ -81,7 +81,7 @@ Non esiste un comando che mostri il codice: non è salvato da nessuna parte.
 ## 7. Dopo il regalo
 
 - Seppia gestisce il ricettario. Pietro è collaboratore: legge dedica e storia, non tocca catalogo, accessi e
-  impostazioni. Seppia può cambiargli ruolo o toglierglielo da Pannello → Accessi: perde il ruolo, non l'account né
+  impostazioni. Seppia può cambiargli ruolo o toglierglielo da Pannello → Ruoli nel ricettario: perde il ruolo, non l'account né
   il suo diario. Nessuno dei due legge il diario dell'altro, a parte i ricordi condivisi.
 - Lo username `seppia` è riservato: può sceglierlo solo chi ha scartato il regalo.
 - **Chi riscatta il codice è «Seppia» per il sito** (M10): solo quell'account può scrivere nella sezione *Le ricette

@@ -182,14 +182,14 @@ con il tuo: ritrovi i tuoi.
 
 ### 4. Amicizia
 
-Con il secondo account: **Amici → Cerca** → scrivi il **tuo** username esatto → **Chiedi l'amicizia**.
-Con il tuo: compare un pallino sulle **notifiche**; **Amici → Richieste ricevute → Accetta**.
+Con il secondo account: **Profilo → Amici** → nel campo **Username esatto** scrivi il **tuo** username → **Cerca** → **Chiedi l'amicizia**.
+Con il tuo: compare un pallino sulle **notifiche**; **Amici → «Ti hanno chiesto l'amicizia» → Accetta**.
 Controlla che, da amici, il secondo account **continui a non vedere** il tuo diario.
 
 ### 5. Ricordo condiviso
 
 Con il tuo account: **Diario → Nuova pastata**, scrivi due righe e carica una foto. Apri il ricordo →
-**Condividi** → scegli l'amico. Con il secondo account: arriva l'invito, con solo titolo e data; **Accetta**. Ora il
+**Invita amici** → tocca il nome dell'amico → **Salva**. Con il secondo account: arriva l'invito, con solo titolo e data; **Accetta**. Ora il
 ricordo è anche nel suo diario, con la tua foto. Aggiunga una foto anche lui.
 
 ### 6. Revoca

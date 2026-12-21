@@ -69,7 +69,7 @@ main(async () => {
   if (typeof owner !== 'string')
     throw new Fail(`Nessun proprietario in questo ambiente: esegui prima \`npm run owner:bootstrap\` e accedi all'app una volta.`);
 
-  const same = d1(t, `SELECT e.number AS number FROM diary_photos p JOIN diary_entries e ON e.id = p.entry_id WHERE p.sha256 = ${q(sha)} LIMIT 1`)[0];
+  const same = d1(t, `SELECT coalesce(e.seq, e.number) AS number FROM diary_photos p JOIN diary_entries e ON e.id = p.entry_id WHERE p.sha256 = ${q(sha)} LIMIT 1`)[0];
   if (same) {
     console.log(`Questa foto è già nell'archivio (Pastata #${String(same.number).padStart(3, '0')}): niente da fare.`);
     return;

@@ -1,7 +1,16 @@
 # PASTATA?! passa a Seppia
 
 Guida per il proprietario. Non serve saper programmare: si fa quasi tutto dal **pannello dell'app**.
-Stato: 19.12.2026, dopo M10 (il sito gira su Cloudflare; c'è la sezione «Le ricette di Seppia»).
+Stato: 21.12.2026, dopo gli account personali (il sito gira su Cloudflare; c'è la sezione «Le ricette di Seppia»;
+ognuno ha il suo account, il suo diario e i suoi amici).
+
+**Due cose diverse, da non confondere:**
+
+- **Il ricettario** (le ricette, i testi del sito, le candidate, i ruoli) è di chi lo gestisce: da quando scarta il
+  regalo, Seppia.
+- **Il diario, le foto, i preferiti, la lista della spesa, gli amici** sono di ciascuno. Gestire il ricettario **non**
+  fa vedere quelli degli altri: né a Seppia, né a Pietro, né a nessun altro. Si condivide solo un ricordo alla volta,
+  invitando un amico che accetta.
 
 **Come Seppia diventa proprietario:** con la cartolina. Inquadra il QR, entra con Google, scrive il codice
 (`GIFT_REDEMPTION.md`). Pietro non deve conoscere la sua email e nessuno condivide password.
@@ -56,7 +65,7 @@ non passerebbero a quello nuovo.
 
 ---
 
-## 1. Cosa fa Seppia dall'app (pannello proprietario)
+## 1. Cosa fa Seppia dall'app (pannello del ricettario)
 
 Si apre da **Profilo → Pannello** dopo aver fatto l'accesso con Google.
 
@@ -67,19 +76,21 @@ Si apre da **Profilo → Pannello** dopo aver fatto l'accesso con Google.
 | Correggere una ricetta | apri la ricetta → **Modifica** |
 | Nascondere una ricetta senza perderla | Pannello → Ricette → **Archivia** (si può ripristinare) |
 | Eliminare una ricetta | Pannello → Ricette → **Elimina**. Resta eliminata anche quando il catalogo si aggiorna |
-| Registrare una pastata, con foto e voti | **Diario → Nuova pastata** |
-| Completare Pastata #001 (ricetta, data, voti) | Diario → #001 → **Modifica**. Si scrive solo quello che si ricorda davvero: ogni campo può restare vuoto |
+| Registrare una pastata, con foto e voti | **Diario → Nuova pastata**. È nel tuo diario: la vedi solo tu, finché non inviti qualcuno |
+| Condividere una pastata con chi c'era | apri il ricordo → **Invita amici** (prima ci si aggiunge da **Profilo → Amici**, con lo username esatto). Chi accetta vede quel ricordo e può aggiungere le sue foto e il suo voto; **Persone** per togliere qualcuno |
+| Vedere la Pastata #001 | È nel diario di Pietro, condivisa con te dal momento in cui scarti il regalo: la trovi nel tuo **Diario**, con la foto. Puoi aggiungere le tue foto e il tuo voto; il testo lo completa chi l'ha scritta, e solo con quello che si ricorda davvero |
 | Cambiare la dedica, il nome nel sito, la ricetta in evidenza, i nomi delle categorie | Pannello → **Contenuti** |
 | Approvare o scartare le ricette nuove trovate dal sistema | Pannello → **Candidate**. Ogni candidata mostra fonte, autore e controlli. *Approva* vale solo per quella versione: se la scheda cambia, va riapprovata |
 | Leggere le ricette proposte da Pietro o dagli amici | Pannello → **Proposte**. *Aggiungi a mano* apre l'editor con il link già compilato; *Scarta* la chiude |
-| Invitare Pietro o un amico | Pannello → **Accessi → Invita**: email Google e ruolo. *Membro* vede, scrive nel diario e propone ricette; *Collaboratore* può anche correggere le pastate del diario. Solo la proprietaria modifica il catalogo |
-| Togliere l'accesso a qualcuno | Pannello → Accessi → **Rimuovi**. L'effetto è immediato |
-| Fare una copia di sicurezza | Pannello → **Dati e backup → Scarica backup** (ricette, impostazioni, diario, raccolte, accessi, proposte e decisioni) e **Scarica le foto** (archivio ZIP con elenco e impronte). Conviene farlo ogni tanto e tenere i file in un posto privato |
+| Dare a qualcuno un ruolo nel ricettario | Pannello → **Ruoli nel ricettario → Invita**: email Google e ruolo. Per usare il sito **non serve alcun invito**: chiunque entra con Google ha il suo account. Il ruolo serve solo a dare una mano con le ricette; non apre il diario di nessuno. Il catalogo lo modifica solo chi gestisce il ricettario |
+| Togliere un ruolo a qualcuno | Pannello → Ruoli nel ricettario → **Rimuovi**. L'effetto è immediato; la persona tiene il suo account e il suo diario |
+| Fare una copia di sicurezza del ricettario | Pannello → **Dati e backup → Scarica backup** (ricette, impostazioni, ruoli, proposte e decisioni: **niente diari, foto o amicizie**, di nessuno). Conviene farlo ogni tanto e tenere il file in un posto privato |
+| Fare una copia dei **tuoi** ricordi e delle **tue** foto | **Profilo → Scarica i miei dati** e **Scarica le foto**. Ognuno scarica solo i propri |
 | Rimettere ricette e impostazioni da un backup | Pannello → Dati e backup → **Ripristina**. Non tocca il diario né le ricette di Seppia: per quelle serve il ripristino completo (`DISASTER_RECOVERY.md` §5) |
-| Vedere quanto spazio occupano le foto | Pannello → **Dati e backup → Foto del diario**. Il sito avvisa al 70% e all'85% e ferma i nuovi caricamenti a 900 MB; non cancella mai nulla da solo |
+| Vedere quanto spazio occupano le foto | **Profilo** per le tue (40 MB a testa); Pannello → **Dati e backup** per il totale del sito, senza vedere le foto di nessuno. Il sito avvisa al 70% e all'85% e ferma i nuovi caricamenti a 900 MB; non cancella mai nulla da solo |
 | Uscire da tutti i telefoni, cancellare il proprio account | **Profilo** |
 
-I ruoli sono controllati dal server a ogni richiesta, non dall'interfaccia: un invitato non può darsi più permessi da solo, e non si può rimuovere l'ultimo proprietario.
+I ruoli sono controllati dal server a ogni richiesta, non dall'interfaccia: nessuno può darsi più permessi da solo, e il ricettario non può restare senza qualcuno che lo gestisce.
 
 Ogni 90 giorni il sito chiede di rifare «Accedi con Google»: è normale.
 

@@ -412,8 +412,8 @@ sito), ci collega la foto e la segna come parte del regalo: quando Seppia lo sca
 voi due. Fino ad allora la vedi solo tu. Si può rilanciare: non crea doppioni.
 
 Se nel tuo diario esiste già una pastata numero 1 (per esempio scritta dal sito), il comando usa quella: te lo dice,
-e sul sito vero chiede conferma prima di segnarla come parte del regalo. Nel **Pannello → Regalo** leggi sempre quale
-ricordo verrà condiviso. Un ricordo creato solo dal sito, senza questo comando, **non** viene condiviso da solo con
+e sul sito vero chiede conferma prima di segnarla come parte del regalo. Il ricordo che verrà condiviso lo riconosci nel
+tuo **Diario**: aprendolo c'è scritto «Fa parte del regalo: chi lo scarta lo riceve condiviso». Un ricordo creato solo dal sito, senza questo comando, **non** viene condiviso da solo con
 il regalo: dopo che Seppia l'ha scartato puoi comunque invitarlo tu, dal ricordo.
 
 ### C3. Backup prima della consegna
@@ -499,7 +499,7 @@ suo account → scrive il codice → **«Scartato. Questo ricettario adesso è t
 sulla schermata Home (sul Nothing Phone: menu ⋮ di Chrome → **Installa app**).
 
 Da quel momento **il ricettario è di Seppia**, tu diventi **collaboratore**: il Pannello è suo. Può cambiare il tuo
-ruolo o togliertelo da **Pannello → Accessi** (perdi il ruolo, non il tuo account). Ognuno tiene il proprio diario:
+ruolo o togliertelo da **Pannello → Ruoli nel ricettario** (perdi il ruolo, non il tuo account). Ognuno tiene il proprio diario:
 nel suo trova la **Pastata #001**, che gli hai condiviso con il regalo; il resto del tuo diario resta tuo. Siete già
 amici nell'app: per le prossime pastate basta invitarsi dal ricordo.
 
@@ -525,7 +525,7 @@ proprietari che Seppia dovesse nominare. La ricetta di esempio diventa sua: può
 | Ogni quanto | Cosa | Chi |
 |---|---|---|
 | **Una volta l'anno** | Rinnovare `pastata.it` su OVH (circa 11 €). Se scade, il sito su `www.pastata.it` smette di rispondere | Chi ha l'account OVH |
-| Quando capita | Un backup: `npm run backup:export` dal PC, oppure **Pannello → Dati e backup → Scarica backup** e **Scarica le foto** dal sito | Seppia o tu |
+| Quando capita | Un backup: `npm run backup:export` dal PC, oppure, dal sito, **Pannello → Dati e backup → Scarica backup** (solo il ricettario) e **Profilo → Scarica i miei dati** (i propri ricordi e le proprie foto) | Seppia o tu |
 | Solo se arriva un'email | Google cancella le credenziali di accesso se per **6 mesi** nessuno entra sul sito con Google (restare collegati non conta: serve un nuovo accesso). Avvisa per email 30 giorni prima, all'indirizzo di contatto del progetto Google. **Basta che una persona esca e rientri con Google.** Se venissero cancellate, per 30 giorni si ripristinano con un clic; dopo se ne creano di nuove. I dati non si perdono. Procedura: `docs/GOOGLE_OAUTH_RECOVERY.md` | Chi ha l'account Google |
 | Solo se arriva un'email | Cloudflare o OVH segnalano problemi all'account | Chi ha l'account |
 
