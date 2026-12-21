@@ -54,10 +54,16 @@ export interface Browser {
   login(account: string | FakeAccount, next?: string): Promise<Response>;
 }
 
-export async function createHarness(vars: Partial<Env> = {}): Promise<Harness> {
+export interface HarnessOptions {
+  /** Dati da scrivere PRIMA di una certa migrazione (nome del file): serve a provare l'aggiornamento di un database già in uso. */
+  before?: Record<string, (db: D1Database, photos: KVNamespace) => Promise<void>>;
+}
+
+export async function createHarness(vars: Partial<Env> = {}, opts: HarnessOptions = {}): Promise<Harness> {
   const mf = await getPlatformProxy<{ DB: D1Database; PHOTOS: KVNamespace }>({ configPath: join(import.meta.dirname, 'wrangler.test.jsonc'), persist: false });
   const bindings = mf.env;
   for (const file of readdirSync(MIGRATIONS).filter((f) => f.endsWith('.sql')).sort()) {
+    await opts.before?.[file]?.(bindings.DB, bindings.PHOTOS);
     for (const stmt of splitSql(readFileSync(join(MIGRATIONS, file), 'utf8'))) await bindings.DB.prepare(stmt).run();
   }
   // Ogni banco ha il suo provider finto con il suo indirizzo: più banchi possono convivere nello stesso file di test.
