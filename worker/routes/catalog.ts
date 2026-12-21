@@ -5,7 +5,7 @@ import { API_HEADERS, HttpError, RECIPE_ID_RE, json, nowIso, readJson } from '..
 import type { Ctx, Route } from '../lib/router';
 import { currentUser } from '../lib/session';
 import { CollectionBody, DecisionBody, PRIVATE_SETTINGS, RecipeBody, SettingKey, parse } from '../lib/validate';
-import { requireMember } from '../lib/authz';
+import { requireUser } from '../lib/authz';
 
 /**
  * Pubblico: sono le stesse ricette che il sito mostra a chiunque, comprese quelle pubblicate da Seppia (`author`).
@@ -63,7 +63,7 @@ const getSettings = async (c: Ctx) => {
   const u = await currentUser(c.env, c.req);
   const res = await c.env.DB.prepare('SELECT key, value FROM site_settings').all<{ key: string; value: string }>();
   const out: Record<string, unknown> = {};
-  // Dedica e storia sono private: le leggono solo i membri.
+  // Dedica e storia sono del regalo: le legge solo chi ha un ruolo nel ricettario (chi lo ha ricevuto e chi lo ha fatto).
   for (const r of res.results) if (u?.role || !PRIVATE_SETTINGS.has(r.key)) out[r.key] = JSON.parse(r.value) as unknown;
   return json(out);
 };
@@ -84,14 +84,15 @@ const putSetting = async (c: Ctx) => {
   return json({ ok: true });
 };
 
+/** Raccolte personali: ogni account ha le sue, e vede solo le sue. */
 const listCollections = async (c: Ctx) => {
-  const u = await requireMember(c.env, c.req);
+  const u = await requireUser(c.env, c.req);
   const res = await c.env.DB.prepare('SELECT recipe_id, kind FROM collections WHERE user_id = ?1').bind(u.id).all<{ recipe_id: string; kind: string }>();
   return json(res.results.map((r) => ({ recipeId: r.recipe_id, kind: r.kind })));
 };
 
 const putCollection = async (c: Ctx) => {
-  const u = await requireMember(c.env, c.req);
+  const u = await requireUser(c.env, c.req);
   const b = parse(CollectionBody, await readJson(c.req));
   if (b.on) {
     await c.env.DB.prepare('INSERT INTO collections (user_id, recipe_id, kind, created_at) VALUES (?1, ?2, ?3, ?4) ON CONFLICT DO NOTHING').bind(u.id, b.recipeId, b.kind, nowIso()).run();

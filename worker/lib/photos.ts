@@ -20,6 +20,23 @@ export function limitBytes(env: Env): number {
   return isProduction(env) ? Math.min(n, 950_000_000) : n;
 }
 
+/**
+ * Spazio di ogni account: con le iscrizioni aperte una sola persona non deve poter riempire l'archivio di tutti.
+ * 40 MB sono circa 200 foto compresse. Configurabile (PHOTO_USER_LIMIT_BYTES), mai oltre la soglia generale.
+ */
+export const DEFAULT_USER_LIMIT_BYTES = 40_000_000;
+export function userLimitBytes(env: Env): number {
+  const n = Number(env.PHOTO_USER_LIMIT_BYTES ?? '');
+  return Math.min(Number.isFinite(n) && n > 0 ? n : DEFAULT_USER_LIMIT_BYTES, limitBytes(env));
+}
+/** Byte che un account occupa o ha prenotato: le foto che ha caricato lui, in qualunque ricordo. */
+export const USER_BYTES_SQL = (user: string) => `(SELECT coalesce(sum(bytes), 0) FROM diary_photos WHERE created_by = ${user})`;
+
+export async function userPhotoUsage(env: Env, userId: string): Promise<{ usedBytes: number; count: number }> {
+  const row = await env.DB.prepare('SELECT coalesce(sum(bytes), 0) AS used, count(*) AS n FROM diary_photos WHERE created_by = ?1').bind(userId).first<{ used: number; n: number }>();
+  return { usedBytes: row?.used ?? 0, count: row?.n ?? 0 };
+}
+
 export type StorageLevel = 'ok' | 'notice' | 'warning' | 'blocked';
 
 /**

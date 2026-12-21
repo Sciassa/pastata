@@ -25,15 +25,21 @@ const status = async (c: Ctx) => {
   const row = await c.env.DB.prepare(
     `SELECT (SELECT count(*) FROM gift_codes WHERE redeemed_at IS NOT NULL) AS redeemed,
             (SELECT count(*) FROM gift_codes WHERE redeemed_at IS NULL AND revoked_at IS NULL AND (expires_at IS NULL OR expires_at > ?1)) AS available,
-            (SELECT count(*) FROM gift_codes WHERE redeemed_by = ?2) AS mine`,
+            (SELECT count(*) FROM gift_codes WHERE redeemed_by = ?2) AS mine,
+            (SELECT count(*) FROM diary_entries e WHERE e.gift_share = 1 AND e.owner_id IN (SELECT created_by FROM gift_codes)) AS memory`,
   )
     .bind(now, u?.id ?? '')
-    .first<{ redeemed: number; available: number; mine: number }>();
-  return json({ configured: configured(c.env), available: Boolean(row?.available), redeemed: Boolean(row?.redeemed), mine: Boolean(row?.mine) });
+    .first<{ redeemed: number; available: number; mine: number; memory: number }>();
+  return json({ configured: configured(c.env), available: Boolean(row?.available), redeemed: Boolean(row?.redeemed), mine: Boolean(row?.mine), memory: Boolean(row?.memory) });
 };
 
 /**
- * Riscatto del regalo. Chi lo riscatta diventa proprietario; chi lo era diventa collaboratore.
+ * Riscatto del regalo. Non serve essere stati invitati né avere già un account: basta l'accesso con Google.
+ * Chi lo riscatta diventa proprietario del RICETTARIO; chi lo era diventa collaboratore. Passa di mano solo quello:
+ * diario, foto, raccolte e liste di chi ha fatto il regalo restano suoi e privati.
+ * Con il regalo arrivano due cose in più, dichiarate nella pagina prima di confermare: i ricordi che chi ha creato il
+ * codice ha segnato come parte del regalo (la Pastata #001) diventano condivisi con chi lo riscatta, e i due diventano
+ * amici. Nessun altro ricordo viene condiviso.
  * Tutto in un'unica transazione: il codice viene consumato con un UPDATE condizionale, e i ruoli cambiano solo se
  * quell'UPDATE ha preso il codice per questa persona. Due richieste simultanee: ne passa una sola.
  */
@@ -103,6 +109,27 @@ const redeem = async (c: Ctx) => {
     c.env.DB.prepare(`UPDATE members SET role = 'collaborator' WHERE role = 'owner' AND user_id <> ?2 AND ${mine}`).bind(row.id, u.id, at),
     // Anche gli inviti da proprietario non ancora accettati: altrimenti chi li riceve diventerebbe un secondo proprietario.
     c.env.DB.prepare(`UPDATE invites SET role = 'collaborator' WHERE role = 'owner' AND accepted_at IS NULL AND ${mine}`).bind(row.id, u.id, at),
+    // I ricordi segnati come parte del regalo da chi ha creato il codice: condivisi, già accettati (riscattare è accettare).
+    c.env.DB.prepare(
+      `INSERT INTO memory_participants (entry_id, user_id, status, invited_at, responded_at)
+       SELECT e.id, ?2, 'accepted', ?3, ?3 FROM diary_entries e
+        WHERE e.gift_share = 1 AND e.owner_id = (SELECT created_by FROM gift_codes WHERE id = ?1) AND e.owner_id <> ?2 AND ${mine}
+       ON CONFLICT (entry_id, user_id) DO UPDATE SET status = 'accepted', responded_at = excluded.responded_at`,
+    ).bind(row.id, u.id, at),
+    // Chi ha fatto il regalo e chi lo riceve diventano amici (serve per invitarsi ai prossimi ricordi; non mostra nulla).
+    c.env.DB.prepare(
+      `INSERT INTO friendships (user_a, user_b, status, requested_by, created_at, responded_at)
+       SELECT min(g.created_by, ?2), max(g.created_by, ?2), 'accepted', g.created_by, ?3, ?3 FROM gift_codes g
+        WHERE g.id = ?1 AND g.created_by IS NOT NULL AND g.created_by <> ?2 AND g.redeemed_by = ?2 AND g.redeemed_at = ?3
+          AND NOT EXISTS (SELECT 1 FROM user_blocks WHERE (blocker_id = g.created_by AND blocked_id = ?2) OR (blocker_id = ?2 AND blocked_id = g.created_by))
+       ON CONFLICT (user_a, user_b) DO UPDATE SET status = 'accepted', responded_at = excluded.responded_at`,
+    ).bind(row.id, u.id, at),
+    c.env.DB.prepare(
+      `INSERT OR REPLACE INTO notifications (user_id, kind, actor_id, entry_id, created_at)
+       SELECT g.created_by, 'friend_accepted', ?2, NULL, ?3 FROM gift_codes g
+        WHERE g.id = ?1 AND g.created_by IS NOT NULL AND g.created_by <> ?2 AND g.redeemed_by = ?2 AND g.redeemed_at = ?3
+          AND EXISTS (SELECT 1 FROM friendships f WHERE f.user_a = min(g.created_by, ?2) AND f.user_b = max(g.created_by, ?2) AND f.status = 'accepted')`,
+    ).bind(row.id, u.id, at),
     c.env.DB.prepare(`INSERT INTO audit_log (at, actor, action, detail) SELECT ?3, ?2, 'gift.redeemed', 'proprietà trasferita' WHERE ${mine}`).bind(row.id, u.id, at),
     c.env.DB.prepare(`INSERT INTO gift_attempts (user_id, at, ok) SELECT ?2, ?3, 1 WHERE ${mine}`).bind(row.id, u.id, at),
   ]);
@@ -119,13 +146,11 @@ const redeem = async (c: Ctx) => {
 const adminGet = async (c: Ctx) => {
   await requireOwner(c.env, c.req);
   const res = await c.env.DB.prepare(
-    `SELECT g.created_at, g.expires_at, g.revoked_at, g.redeemed_at, m.display_name, u.name
-       FROM gift_codes g LEFT JOIN users u ON u.id = g.redeemed_by LEFT JOIN members m ON m.user_id = g.redeemed_by
-      ORDER BY g.created_at DESC LIMIT 1`,
-  ).first<{ created_at: string; expires_at: string | null; revoked_at: string | null; redeemed_at: string | null; display_name: string | null; name: string | null }>();
+    `SELECT g.created_at, g.expires_at, g.revoked_at, g.redeemed_at FROM gift_codes g ORDER BY g.created_at DESC LIMIT 1`,
+  ).first<{ created_at: string; expires_at: string | null; revoked_at: string | null; redeemed_at: string | null }>();
   const redeemed = await c.env.DB.prepare(
-    `SELECT g.redeemed_at, coalesce(m.display_name, u.name) AS who FROM gift_codes g LEFT JOIN users u ON u.id = g.redeemed_by
-       LEFT JOIN members m ON m.user_id = g.redeemed_by WHERE g.redeemed_at IS NOT NULL`,
+    `SELECT g.redeemed_at, coalesce(u.display_name, u.name) AS who FROM gift_codes g LEFT JOIN users u ON u.id = g.redeemed_by
+      WHERE g.redeemed_at IS NOT NULL`,
   ).first<{ redeemed_at: string; who: string | null }>();
   const now = nowIso();
   let state: 'none' | 'active' | 'expired' | 'revoked' | 'redeemed' = 'none';
