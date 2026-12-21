@@ -27,11 +27,17 @@ I passi operativi sono in `OPERAZIONI_PIETRO.md`; qui c'è solo cosa deve risult
 
 ## B. Da verificare su servizi veri — *Pietro, nella prova generale (A8 della guida)*
 
-- [ ] **Accesso con Google vero** con due account: uno invitato, uno no. Il non invitato vede «non sei invitato».
-- [ ] **Diario**: creare una pastata, caricare una foto dal telefono, vederla dall'altro account dopo un minuto.
+- [ ] **Accesso con Google vero** con due account: entrano entrambi, senza invito, e scelgono nome e username.
+- [ ] **Diario privato**: creare una pastata con una foto dal telefono; dall'altro account **non** si deve vedere.
+- [ ] **Stesso dispositivo**: uscire e rientrare con l'altro account → nessun dato del primo (diario, preferiti,
+      lista della spesa, foto).
+- [ ] **Amicizia e ricordo condiviso**: richiesta per username, accettazione, invito a un ricordo, accettazione; poi
+      togliere l'invitato e controllare che il ricordo e le sue foto gli spariscano
+      (`docs/AGGIORNAMENTO_PASTATA_SOCIAL.md`, parte 2).
 - [ ] **Foto privata**: copiare l'indirizzo di una foto e aprirlo in una finestra anonima → non si deve vedere.
 - [ ] **Regalo di prova**: creare un codice `TEST-…`, riscattarlo con il secondo account, controllare che i ruoli
-      si scambino e che il codice non valga una seconda volta.
+      si scambino, che il codice non valga una seconda volta e che chi lo riscatta veda **solo** la Pastata #001,
+      non il resto del diario di chi regala.
 - [ ] **Uscita**: «Esci» e «Esci da tutti i dispositivi» fanno davvero uscire.
 - [ ] **Le ricette di Seppia, prima del regalo di prova**: con l'account di Pietro (proprietario) la pagina mostra
       solo la ricetta di esempio e **non** c'è «Scrivi una ricetta».

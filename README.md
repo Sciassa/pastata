@@ -1,7 +1,7 @@
 # PASTATA?!
 
-Un ricettario personale di pasta per due, installabile come app, con un diario privato delle pastate cucinate
-davvero. È un regalo di Pietro per Seppia.
+Un ricettario di pasta installabile come app, con un diario privato delle pastate cucinate davvero, da tenere per sé
+o da condividere, un ricordo alla volta, con gli amici che c'erano. È nato come regalo di Pietro per Seppia.
 
 - **Demo pubblica** (dati di prova, tutto nel browser): https://sciassa.github.io/pastata/
 - **Versione vera**: `https://www.pastata.it` (in preparazione; stato in `docs/M09_RELEASE_STATUS.md` e `docs/M10_PROGRESS.md`)
@@ -13,13 +13,18 @@ Questo repository è **pubblico**: non contiene foto personali, dati personali, 
 - 213 ricette di pasta verificate sulla fonte, con costo, velocità e complessità da 1 a 5, reperibilità degli
   ingredienti, abbinamenti, porzioni da 1 a 8 persone.
 - Ricerca, filtri, estrazione casuale, lista della spesa, modalità cucina. Il catalogo funziona anche offline.
-- Diario privato con foto e voti, Hall of Fame, preferiti e raccolte: solo per chi è invitato.
+- **Account personali**: chiunque entra con Google e ha il suo diario con foto e voti, la sua Hall of Fame, i suoi
+  preferiti, le sue raccolte e la sua lista della spesa. Tutto privato: nemmeno chi gestisce il ricettario lo legge.
+- **Amici e ricordi condivisi**: ci si trova per username; l'amicizia da sola non mostra nulla. Si condivide un
+  singolo ricordo invitando chi c'era, e l'invito si può sempre ritirare.
+- Avvisi dentro l'app (richieste di amicizia, inviti), esportazione ed eliminazione dei propri dati.
 - **Le ricette di Seppia**: una sezione pubblica con le ricette scritte da chi ha ricevuto il regalo. Solo quell'account
   le scrive; racconta il procedimento con parole sue e il sito propone di riscriverlo nello stile del ricettario
   (Workers AI, sempre con la sua approvazione; senza AI c'è una sistemazione automatica dichiarata).
 - Il catalogo non ha un numero massimo di ricette.
 - Pannello del proprietario: ricette, contenuti, accessi, candidate, backup.
-- Pagina regalo: un QR e un codice monouso trasferiscono la proprietà a chi lo riceve.
+- Pagina regalo: un QR e un codice monouso passano il ricettario a chi lo riceve, insieme a un solo ricordo
+  condiviso (la Pastata #001). Il diario di chi regala resta suo.
 
 ## Com'è fatto
 
