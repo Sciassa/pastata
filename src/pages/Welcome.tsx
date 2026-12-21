@@ -15,7 +15,7 @@ import { suggestUsername } from '@/domain/social';
  */
 export default function Welcome() {
   usePageTitle('Benvenuto', { noindex: true });
-  const { status, user, profile, updateProfile, signOut } = useAuth();
+  const { status, user, profile, seppia, updateProfile, signOut } = useAuth();
   const [params] = useSearchParams();
   const navigate = useNavigate();
   const toast = useToast();
@@ -43,7 +43,7 @@ export default function Welcome() {
         </div>
         <div className="welcome__card">
           <ProfileForm
-            initial={{ displayName: name, username: suggestUsername(name), avatar: profile.avatar }}
+            initial={{ displayName: name, username: seppia ? 'seppia' : suggestUsername(name), avatar: seppia ? 'seppia' : profile.avatar }}
             submitLabel="Entra in cucina"
             onSubmit={async (draft) => {
               await updateProfile(draft);

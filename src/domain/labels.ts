@@ -56,5 +56,5 @@ export const BASIS_LABEL = {
   page: 'Ricetta letta sulla fonte',
   snippet: 'Ingredienti e passaggi verificati negli estratti della fonte',
   title: 'Ricostruzione editoriale: della fonte abbiamo potuto verificare solo il titolo',
-  owner: 'Ricetta aggiunta dal proprietario',
+  owner: 'Ricetta aggiunta da chi gestisce il ricettario',
 } as const;

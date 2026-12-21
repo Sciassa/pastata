@@ -109,6 +109,7 @@ function Entry() {
           </p>
         )}
         {e.mine && e.people.length === 0 && <p className="memory__private t-small t-muted">Privato: lo vedi solo tu.</p>}
+        {e.mine && e.gift && <p className="pill">Fa parte del regalo: chi lo scarta lo riceve condiviso</p>}
         {recipe && (
           <p>
             <Link to={`/ricette/${recipe.slug}`}>Apri la ricetta n. {recipe.number}</Link>

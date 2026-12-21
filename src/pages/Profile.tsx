@@ -252,7 +252,7 @@ function Identity() {
                 <Bell size={16} aria-hidden="true" /> Notifiche{unread > 0 ? ` (${unread})` : ''}
               </Link>
             )}
-            {role && role !== 'member' && (
+            {role === 'owner' && (
               <Link to="/admin" className="btn btn--ghost">
                 Pannello del ricettario
               </Link>

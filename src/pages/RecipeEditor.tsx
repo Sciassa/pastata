@@ -87,7 +87,7 @@ function blank(number: number): Recipe {
       verification: 'owner',
       contentBasis: 'owner',
       verifiedAt: today(),
-      evidence: 'Aggiunta dal proprietario dal pannello.',
+      evidence: 'Aggiunta dal pannello da chi gestisce il ricettario.',
     },
     visual: { kind: 'illustration', sauce: 'rosso', hero: ['tomato'] },
     editorial: { adapted: '', estimated: false },
@@ -114,9 +114,9 @@ function Gatekeeper({ id }: { id?: string }) {
   const [params] = useSearchParams();
   if (!can('editRecipes'))
     return (
-      <EmptyState title="Il catalogo lo modifica la proprietaria" pose="scimmia">
+      <EmptyState title="Il catalogo lo modifica chi gestisce il ricettario" pose="scimmia">
         <p>
-          Hai una ricetta da suggerire? <Link to="/profilo#proponi">Proponila dal profilo</Link>: arriva nel pannello della proprietaria.
+          Hai una ricetta da suggerire? <Link to="/profilo#proponi">Proponila dal profilo</Link>: arriva nel pannello di chi gestisce il ricettario.
         </p>
       </EmptyState>
     );
