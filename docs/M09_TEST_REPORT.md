@@ -1,5 +1,10 @@
 # PASTATA?! — rapporto dei test (M09)
 
+> **Documento storico (nota del 22.12.2026).** Non esistono più: Pastata #001 speciale e la sua importazione, pagina «La
+> nostra storia», dedica, cartolina e materiali di stampa, scheda «Regalo» del pannello, codice scritto a mano,
+> `GIFT_PEPPER`. La gestione passa con un QR che cambia solo i ruoli (`GIFT_REDEMPTION.md`); il ritorno a versioni
+> anteriori allo schema `0005` è bloccato (`DISASTER_RECOVERY.md` §3).
+
 Ultimo giro completo: 17.12.2026 (sera), dopo la revisione M09.1, sul commit `45b8991`. Eseguito in un ambiente
 Linux di sviluppo; i comandi senza account sono provati anche su Windows in GitHub Actions (§7).
 

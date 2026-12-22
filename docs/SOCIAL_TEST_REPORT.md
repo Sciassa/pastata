@@ -6,7 +6,24 @@ Data: 21–22.12.2026 · Ramo: `feature/pastata-social-personal-accounts` · Bas
 Google finto, browser Chromium. **Nessuna** è stata fatta sul sito di prova vero, su Google vero o su un telefono
 vero: quelle le fa Pietro con `docs/AGGIORNAMENTO_PASTATA_SOCIAL.md` (elenco al §5).
 
-## 1. Risultati
+## 0. Revisione finale del 22.12.2026 — DA COMPLETARE
+
+> **DA COMPLETARE** con i risultati veri della suite dopo la revisione (trasferimento con QR, contenuti personali tolti,
+> ritorno indietro bloccato). Finché questa sezione non è compilata, i numeri del §1 valgono solo per il commit `4c43874`.
+
+Rispetto al §2: il trasferimento passa **solo i ruoli** (via la Pastata #001 condivisa e l'amicizia automatica) e lo
+script di importazione della #001 non esiste più, quindi le due righe corrispondenti non sono più valide.
+
+| Che cosa | Esito |
+|---|---|
+| Tipi, lint | DA COMPLETARE |
+| Unità (sito e script), server | DA COMPLETARE |
+| Browser: sito, demo, stack vero in locale | DA COMPLETARE |
+| Build, build demo, prova di deploy | DA COMPLETARE |
+| QR letto da PNG e SVG | DA COMPLETARE |
+| CI (Linux e Windows) | DA COMPLETARE |
+
+## 1. Risultati (commit `4c43874`)
 
 | Che cosa | Comando | Esito |
 |---|---|---|
@@ -93,10 +110,10 @@ sito di prova vero darà numeri diversi (rete e server veri): questa misura non 
 | Che cosa | Perché | Chi lo fa |
 |---|---|---|
 | Migrazione 0005 sul database di prova vero | Vietato toccare le risorse Cloudflare remote | Pietro, `AGGIORNAMENTO_PASTATA_SOCIAL.md` parte 1 |
-| Accesso Google vero con un secondo account | Servono credenziali reali | Pietro, parte 2 |
-| Amicizia e ricordo condiviso tra due account veri | Come sopra | Pietro, parte 2 (anche dopo la consegna) |
+| Accesso Google vero con un secondo account | Servono credenziali reali | Pietro, passo 3 della guida |
+| Amicizia e ricordo condiviso tra due account veri | Come sopra | Pietro, passo 3 della guida (anche dopo la consegna) |
 | Foto vere dal Nothing Phone (peso, rotazione, HEIC) | Serve il telefono | Pietro |
-| Riscatto del codice regalo vero | Non va mai consumato in prova | nessuno: lo fa Seppia |
+| Conferma del QR vero | Non va mai consumato in prova | nessuno: lo fa Seppia |
 | Dominio `www.pastata.it`, HTTPS, redirect dalla radice | Il sito vero non esiste ancora | Pietro, parte 3 |
 | Workers AI vero (riscrittura delle ricette di Seppia) | Già così in M10: serve l'account | Pietro |
 | Limiti gratuiti di Cloudflare sotto carico reale | Non simulabili in locale; stime in `SOCIAL_COSTS_AND_LIMITS.md` | — |

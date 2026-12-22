@@ -1,46 +1,54 @@
-# Aggiornare PASTATA?! agli account personali — guida per Pietro
+# PASTATA?! — da dove sei adesso alla consegna, in 10 passi
 
-Questa guida parte da dove sei **adesso**: il sito di prova è online, l'accesso con Google funziona, sei il
-proprietario della prova, il dominio `pastata.it` è su Cloudflare. Il sito vero non esiste ancora.
+La guida unica per Pietro, 22 dicembre 2026. Windows, PowerShell, cartella `C:\Users\Pietro\pastata`.
 
-Cosa cambia con questo aggiornamento, in tre righe:
+**Già fatto, da non rifare:** `pastata.it` acquistato e **Active** su Cloudflare, nameserver, posta (MX e SPF),
+certificato Universal SSL, record `AAAA @ 100::` con nuvola arancione, regola «da root a www» salvata come **bozza**,
+progetto Google di prova, progetto Google **PASTATA Produzione** con il suo client e l'indirizzo di ritorno
+`https://www.pastata.it/api/auth/callback`, sito di prova online, il tuo account proprietario in prova.
 
-- **chiunque** può entrare con Google e avere il suo diario, le sue foto, i suoi preferiti: privati;
-- ci si può aggiungere come **amici** (per username) e **condividere un singolo ricordo** con chi c'era;
-- il regalo resta com'è, ma Seppia riceve **solo** la Pastata #001, non il tuo diario.
+| # | Passo | Quando si può fare | Tempo indicativo |
+|---|---|---|---|
+| 0 | Scaricare la versione nuova | subito | 5 min |
+| 1 | Backup della prova | subito | 3 min |
+| 2 | Aggiornare la prova | subito | 5 min |
+| 3 | Collaudo | dopo il 2 | 20 min |
+| 4 | Pubblicare il sito vero | dopo il 3 | 5 min |
+| 5 | Collegare il dominio | **solo dopo il 4** | 5 min + attesa certificato (5–15) |
+| 6 | Credenziali Google | **solo dopo il 4** | 5 min |
+| 7 | Diventare proprietario | **solo dopo il 6** | 5 min |
+| 8 | Creare il QR | **solo dopo il 7** | 2 min |
+| 9 | Controllare il QR senza usarlo | **solo dopo l'8** | 3 min |
+| 10 | Backup finale | **solo dopo il 7** | 3 min |
 
-Dove trovi scritto `<prova>` metti l'indirizzo del tuo sito di prova, quello che usi già
-(`https://pastata-prova.….workers.dev`). Non è scritto qui perché il repository è pubblico.
+In tutto circa **un'ora e un quarto**. I passi 0–3 non toccano il sito vero: conviene farli appena possibile.
 
-> **PowerShell.** Tutti i comandi sono scritti con `npm.cmd` e `npx.cmd`: su Windows evitano l'errore
-> «l'esecuzione di script è disabilitata». Si lanciano dalla cartella `C:\Users\Pietro\pastata`.
+> **Come leggere i comandi.** Uno alla volta, nell'ordine. Il `--` isolato va scritto. Dove c'è `<prova>` metti
+> l'indirizzo del tuo sito di prova (`https://pastata-prova.….workers.dev`), senza barra finale: non è scritto qui
+> perché il repository è pubblico. Ogni comando dice prima su quale ambiente lavora.
 
-> **Se sei di corsa (22 dicembre).** Il minimo indispensabile è: parte 1 (10 min), parte 2 punti 1–3 (15 min),
-> parte 3 (40 min), parte 4 (15 min). Le prove di amicizie e ricordi condivisi (parte 2, punti 4–6) si possono fare
-> anche dopo la consegna: non toccano il regalo. E se qualcosa va storto c'è il **piano B** in fondo: consegnare
-> con la versione di prima, che è completa e già collaudata.
+> **Una regola sola se qualcosa va male.** Non usare `wrangler rollback`. La versione che c'è ora in prova è
+> precedente agli account personali: rimetterla online sul database aggiornato mostrerebbe i diari di tutti a chi ha un
+> ruolo nel ricettario. Si corregge e si ripubblica. Vedi [Se qualcosa va male](#se-qualcosa-va-male).
 
 ---
 
-## Parte 0 — Prima di cominciare (2 minuti)
+## 0. Scaricare la versione nuova
 
 ```powershell
 cd C:\Users\Pietro\pastata
+```
+
+```powershell
 git status
 ```
 
-**Cosa aspettarti:** `On branch main` e, tra i file modificati, soltanto `wrangler.jsonc` (contiene gli
-identificativi del tuo database e del tuo archivio foto: è giusto che sia modificato, e **non va perso**).
+Deve comparire modificato soltanto `wrangler.jsonc`: contiene gli identificativi del tuo database e non va perso.
+Se vedi altri file modificati, fermati e mandami l'elenco.
 
-**Se vedi altri file modificati** che non ricordi di aver toccato, fermati e scrivimi l'elenco.
-
----
-
-## Parte 1 — Aggiornare il sito di PROVA (10 minuti)
-
-### 1.1 Scarica la versione nuova
-
-Finché la pull request non è unita, la versione nuova sta nel suo ramo. Per provarla **prima** di unirla (consigliato):
+```powershell
+git stash
+```
 
 ```powershell
 git fetch origin
@@ -50,39 +58,16 @@ git fetch origin
 git checkout feature/pastata-social-personal-accounts
 ```
 
-**Cosa aspettarti:** `Switched to a new branch 'feature/pastata-social-personal-accounts'` e una riga
-`M wrangler.jsonc`: vuol dire che la tua configurazione è stata conservata.
-
-Se invece hai **già unito** la pull request su GitHub:
-
 ```powershell
-git checkout main
+git pull
 ```
 
 ```powershell
-git pull origin main
+git stash pop
 ```
 
-**Errore possibile:** `Your local changes to the following files would be overwritten`. Non dovrebbe succedere
-(questo aggiornamento non tocca `wrangler.jsonc`). Se succede: `git stash`, ripeti il comando, poi `git stash pop`.
-
-### 1.2 Controlla di essere sulla versione giusta
-
-```powershell
-git log -1 --oneline
-```
-
-Deve comparire l'ultimo commit indicato nella pull request (lo trovi in fondo alla sua pagina su GitHub).
-
-```powershell
-findstr /C:"DA_CONFIGURARE" wrangler.jsonc
-```
-
-**Cosa aspettarti:** al massimo le due righe dell'ambiente vero (`pastata`), che non hai ancora creato. Se compare
-anche una riga con `pastata-prova`, la tua configurazione di prova si è persa: `git stash pop` oppure rilancia
-`npm.cmd run cloudflare:setup -- --preview` (ritrova database e archivio esistenti, non ne crea di nuovi).
-
-### 1.3 Aggiorna i programmi del progetto
+`git stash` mette da parte la tua configurazione, `git stash pop` la rimette. Se `stash pop` segnala un **CONFLICT**,
+fermati e scrivimi.
 
 ```powershell
 npm.cmd install
@@ -92,11 +77,16 @@ npm.cmd install
 npm.cmd run setup:check
 ```
 
-**Cosa aspettarti:** tutte le righe con ✔ (tranne, eventualmente, l'ambiente vero non ancora configurato).
+```powershell
+findstr /C:"DA_CONFIGURARE" wrangler.jsonc
+```
 
-### 1.4 Backup PRIMA di aggiornare il database
+Devono comparire solo le righe del sito vero, che non esiste ancora. Se ne compare una della prova, la configurazione
+non è tornata al suo posto: `npm.cmd run cloudflare:setup -- --preview` ritrova database e foto esistenti.
 
-Il backup funziona anche se il database è ancora quello di prima: è fatto apposta.
+---
+
+## 1. Backup
 
 ```powershell
 npm.cmd run backup:export -- private\backup-prima-social --preview
@@ -106,119 +96,81 @@ npm.cmd run backup:export -- private\backup-prima-social --preview
 npm.cmd run backup:verify -- private\backup-prima-social
 ```
 
-**Cosa aspettarti:** l'elenco delle tabelle con il numero di righe, una riga
-`(database non ancora aggiornato agli account personali: … va bene così)` e alla fine
-`Integro: ogni file corrisponde all'impronta del manifest.`
+Alla fine deve dire **«Integro: ogni file corrisponde all'impronta del manifest.»** Se non lo dice, non proseguire.
+La riga «database non ancora aggiornato agli account personali» è normale. La cartella di destinazione deve essere
+nuova o vuota.
 
-La cartella `private\` non finisce mai su GitHub. **Non proseguire se la verifica non dice «Integro».**
+---
 
-### 1.5 Prova di pubblicazione, senza pubblicare
+## 2. Aggiornare la prova
 
 ```powershell
 npm.cmd run deploy:check
 ```
 
-Compila il sito e dice che cosa farebbe. Tra le migrazioni da applicare alla prova deve comparire
-`0005_social.sql` (solo aggiunte). Per l'ambiente vero dirà che non è configurato: è normale.
-
-### 1.6 Pubblica sulla prova
+Compila tutto e fa una prova a vuoto: non pubblica e non tocca il database.
 
 ```powershell
 npm.cmd run deploy:preview
 ```
 
-Fa tutto da solo, in quest'ordine: compila, applica la migrazione `0005_social.sql` al database di prova, pubblica,
-controlla. **Non ricrea** database, archivio foto o segreti: restano quelli che hai.
-
-**Cosa aspettarti alla fine:** `✔ Pubblicato: <prova>` e l'elenco dei controlli, tutti con ✔.
-
-**Se dice «Sono TORNATO alla versione precedente»:** online c'è di nuovo la versione di prima, funzionante. Il
-database ha le tabelle nuove ma la versione di prima non le usa: nessun danno. Mandami le righe con ✖.
-
-### 1.7 Controllo dall'esterno
+Compila, aggiorna il database (solo aggiunte), pubblica e controlla. Database, foto e credenziali restano quelli che
+hai. Vedrai **«Attenzione: se qualcosa va storto NON tornerò indietro da solo»**: è previsto, solo per questo primo
+aggiornamento.
 
 ```powershell
 npm.cmd run health:check -- <prova>
 ```
 
-**Cosa aspettarti:** 16 righe con ✔ (erano 13) e «Tutto a posto.». Le tre nuove:
-
-- `Account personali attivi (database aggiornato)`
-- `Amici, avvisi ed esportazione chiedono l'accesso`
-- `Il regalo non si consuma aprendo un link`
+Deve dare 15 righe con ✔ e «Tutto a posto.»
 
 ---
 
-## Parte 2 — Collaudo sulla prova (15–40 minuti)
+## 3. Collaudo
 
-Servono **due account Google** (il tuo e un secondo qualsiasi); per le prove complete, un terzo. Usa una finestra
-normale per il tuo e una **in incognito** per ogni altro account.
+Due account Google: il tuo nella finestra normale, un secondo in una finestra **in incognito**.
 
-### 1. Il tuo account è rimasto tuo
+**Indispensabile (10 minuti)**
 
-Apri `<prova>`. Se eri già entrato, lo sei ancora. La prima volta ti chiede **come ti chiamiamo in cucina** e uno
-**username** (serve agli amici per trovarti). Poi controlla:
+1. **Il tuo account.** Apri `<prova>`: scegli nome e username se te li chiede. Nel **Profilo** c'è il Pannello, nel
+   **Diario** ci sono i ricordi che avevi scritto.
+2. **Un account nuovo.** In incognito, **Accedi con Google** con il secondo account. Entra senza invito, il Diario è
+   **vuoto**, non c'è il Pannello.
+3. **Stesso computer, due persone.** Nella finestra normale esci e rientra con il secondo account: diario, preferiti,
+   lista della spesa e foto non devono essere i tuoi. Poi torna al tuo account.
 
-- nel **Profilo** c'è ancora il pulsante del **Pannello** (sei ancora proprietario);
-- nel **Diario** ci sono le pastate che avevi scritto tu.
+> Se una sola cosa tua compare all'altro account, **fermati** e dimmi in quale pagina. È il difetto che blocca tutto.
 
-### 2. Un account nuovo entra senza invito, e non vede niente di tuo
-
-In incognito: `<prova>` → **Accedi con Google** con il secondo account. **Non** deve più comparire «account non
-invitato». Scegli uno username.
-
-- Il suo **Diario** è **vuoto** (anche se nel tuo ci sono pastate e foto).
-- Nel suo **Profilo** **non** c'è il Pannello.
-- Aggiungi un preferito e una voce alla lista della spesa: nella tua finestra **non** devono comparire.
-
-### 3. Stesso computer, due persone
-
-Nella finestra normale: **Profilo → Esci**. Poi **Accedi con Google** scegliendo il **secondo** account.
-Diario, preferiti, lista della spesa e foto devono essere **quelli del secondo account**, mai i tuoi. Esci e rientra
-con il tuo: ritrovi i tuoi.
-
-> Se anche una sola cosa tua compare all'altro account, **non andare avanti**: scrivimi che cosa hai visto e in quale
-> pagina. È l'unico difetto che blocca la consegna.
-
-### 4. Amicizia
-
-Con il secondo account: **Profilo → Amici** → nel campo **Username esatto** scrivi il **tuo** username → **Cerca** → **Chiedi l'amicizia**.
-Con il tuo: compare un pallino sulle **notifiche**; **Amici → «Ti hanno chiesto l'amicizia» → Accetta**.
-Controlla che, da amici, il secondo account **continui a non vedere** il tuo diario.
-
-### 5. Ricordo condiviso
-
-Con il tuo account: **Diario → Nuova pastata**, scrivi due righe e carica una foto. Apri il ricordo →
-**Invita amici** → tocca il nome dell'amico → **Salva**. Con il secondo account: arriva l'invito, con solo titolo e data; **Accetta**. Ora il
-ricordo è anche nel suo diario, con la tua foto. Aggiunga una foto anche lui.
-
-### 6. Revoca
-
-Con il tuo account togli l'amico dal ricordo. Nel suo diario il ricordo **sparisce**, e sparisce la foto che aveva
-aggiunto. Se aveva tenuto aperta la pagina della foto, ricaricandola non la vede più.
-
-### 7. Il regalo (con un codice di prova)
-
-Prima guarda se sulla prova un regalo è già stato scartato in passato:
+**Il QR di prova (5 minuti)**
 
 ```powershell
 npm.cmd run gift:status -- --preview
 ```
 
-- **«Nessun codice»** oppure **«ATTIVO»** o **«annullato»**: puoi fare la prova qui sotto.
-- **«USATO»**: sulla prova il regalo è già stato scartato una volta (vale una volta sola nella vita di un
-  ambiente). Il percorso l'hai già collaudato allora; salta al punto successivo.
+Se dice **USATO**, in prova il trasferimento è già avvenuto e non si ripete: salta ai punti facoltativi. Altrimenti:
 
-La prova:
+```powershell
+npm.cmd run gift:qr -- --preview --url <prova>
+```
 
-1. (facoltativo) carica la foto della #001 sulla prova: `npm.cmd run import:pastata-001 -- private\pastata-001.jpg --preview`
-2. Con il tuo account: **Pannello → Regalo → Crea il codice regalo** (inizia con `TEST-`).
-3. In incognito, con un account che **non** sia il tuo: `<prova>/regalo` → accedi → codice sbagliato (errore) →
-   codice giusto.
-4. Risultato atteso: quell'account diventa proprietario del ricettario, vede **solo** la Pastata #001 come ricordo
-   condiviso (se l'hai caricata) e **nessun'altra** tua pastata; tu diventi collaboratore, e il tuo diario è intatto.
+```powershell
+npm.cmd run gift:check -- --preview --url <prova>
+```
 
-Dopo il collaudo, togli le foto di prova (prova e vero dividono lo stesso gigabyte):
+4. Inquadra `private\pastata-qr-prova.png` con il telefono ed entra con il **secondo** account. Leggi la pagina e tocca
+   **Conferma**.
+5. Il secondo account ha il Pannello, tu sei diventato collaboratore. Controlla che **non** siate diventati amici, che
+   non sia partito nessun avviso e che il suo Diario sia ancora vuoto.
+6. Inquadra di nuovo lo stesso QR: «Questo QR è già stato usato.»
+
+**Facoltativo, anche dopo la consegna**
+
+- Amicizia: **Profilo → Amici**, username esatto, **Chiedi l'amicizia**; l'altro accetta. Il diario resta chiuso.
+- Ricordo condiviso: **Diario → Nuova pastata** con una foto, **Invita amici**; l'altro accetta e lo vede. Togli
+  l'invitato: il ricordo sparisce dal suo diario.
+- *Le ricette di Seppia* con il secondo account, e la riscrittura con l'AI: `docs/M10_AI_REWRITE.md` §9.
+
+Finito il collaudo, togli le foto di prova (prova e sito vero dividono lo stesso gigabyte):
 
 ```powershell
 npm.cmd run storage:clean-preview -- --dry-run
@@ -230,29 +182,46 @@ npm.cmd run storage:clean-preview
 
 ---
 
-## Parte 3 — L'ambiente VERO (40 minuti)
+## 4. Pubblicare il sito vero
 
-Da fare **solo** dopo che la parte 2 (almeno i punti 1–3) è andata bene, e dopo aver unito la pull request su `main`
-(`git checkout main`, poi `git pull origin main`).
+Prima unisci la pull request su GitHub, poi:
 
-### 3.1 Database, archivio foto, primo deploy
+```powershell
+git stash
+```
+
+```powershell
+git checkout main
+```
+
+```powershell
+git pull origin main
+```
+
+```powershell
+git stash pop
+```
+
+```powershell
+npm.cmd install
+```
 
 ```powershell
 npm.cmd run cloudflare:setup -- --production
 ```
 
-Crea il database `pastata` e l'archivio `pastata-foto` e scrive i loro identificativi in `wrangler.jsonc`.
-Ti chiede di scrivere una parola di conferma.
+Crea il database e l'archivio foto del sito vero e scrive i loro identificativi in `wrangler.jsonc`.
 
 ```powershell
 npm.cmd run deploy:production
 ```
 
-**Cosa aspettarti:** `✔ Pubblicato: https://pastata.….workers.dev` e l'avviso che mancano ancora i segreti. È normale.
+Chiede di scrivere `pubblica`. Alla fine deve comparire **«✔ Pubblicato»** con un indirizzo `workers.dev` e l'avviso che
+mancano le credenziali: le metti al passo 6.
 
-### 3.2 Collega `www.pastata.it`
+---
 
-Controlla su <https://dash.cloudflare.com/> che `pastata.it` sia **Active**. Poi:
+## 5. Collegare il dominio — solo dopo il passo 4
 
 ```powershell
 npm.cmd run cloudflare:domain -- --production --domain www.pastata.it
@@ -262,134 +231,101 @@ npm.cmd run cloudflare:domain -- --production --domain www.pastata.it
 npm.cmd run deploy:production
 ```
 
-Cloudflare crea da solo il record `www` e il certificato (qualche minuto). I record **MX** e **SPF** della posta OVH
-non vengono toccati: il comando aggiunge soltanto `www`.
+Il primo comando scrive il dominio nella configurazione, il secondo lo rende effettivo. Cloudflare crea da solo il
+record `www` e il certificato. La posta OVH non viene toccata.
 
-**Se il certificato tarda** (il browser dice «connessione non sicura»): aspetta 10–15 minuti. Se dopo mezz'ora non
-va, usa il piano B del dominio in `docs/OPERAZIONI_PIETRO.md` §B8 (si consegna con l'indirizzo `workers.dev`).
+**Se il secondo comando finisce con «alcuni controlli non passano»**, quasi sempre è il certificato che non è ancora
+pronto: non è un guasto. Non rilanciare e non tornare indietro: vai avanti con il passo 6 e ricontrolla dopo 5–15 minuti.
 
-### 3.3 `pastata.it` senza www → `www.pastata.it`
+Poi, su <https://dash.cloudflare.com/> → `pastata.it`:
 
-Cloudflare → `pastata.it`:
+1. **Rules → Redirect Rules** → apri la regola in bozza «da root a www» → **Deploy**.
+2. **SSL/TLS → Edge Certificates** → **Always Use HTTPS** acceso.
 
-1. **DNS → Records → Add record**: tipo **AAAA**, nome `@`, indirizzo `100::`, **Proxied** → **Save**.
-   (Se esiste già un record `A` o `AAAA` con nome `@` lasciato da OVH, modificalo invece di aggiungerne un altro.
-   Non toccare i record **MX** e **TXT**: sono la posta.)
-2. **Rules → Redirect Rules → Create rule** → modello **Redirect from root to WWW** → **Deploy**.
-3. **SSL/TLS → Edge Certificates** → **Always Use HTTPS**: attivo.
+---
 
-### 3.4 Google: il client del sito vero
+## 6. Credenziali Google — solo dopo il passo 4
 
-<https://console.cloud.google.com/> → progetto **PASTATA** → **Google Auth Platform → Clients → Create client**:
+Su <https://console.cloud.google.com/>, progetto **PASTATA Produzione** → **Google Auth Platform**:
 
-- **Application type**: Web application · **Name**: `PASTATA`
-- **Authorized redirect URIs** → `https://www.pastata.it/api/auth/callback`
-- **Create**, e lascia aperta la finestra con Client ID e Client secret.
-
-Il client della prova **non si tocca**: il suo indirizzo di ritorno resta quello di adesso.
-
-Controlla anche **Audience → Publishing status**: deve essere **In production** (altrimenti entrano solo gli account
-che hai elencato come tester, e Seppia non riuscirebbe).
-
-### 3.5 I segreti del sito vero
+- **Audience → Publishing status** deve essere **In production**. In «Testing» entrerebbero solo gli account elencati.
+- **Clients** → il tuo client: qui trovi Client ID e Client secret. Se il secret non è più visibile, creane uno nuovo
+  nello stesso client con **Add secret**.
 
 ```powershell
 npm.cmd run cloudflare:secrets -- --production
 ```
 
-Genera da solo i due segreti casuali del sito vero (diversi da quelli della prova, com'è giusto) e ti chiede di
-incollare Client ID e Client secret. Non vengono mostrati né scritti su file.
+Ti chiede Client ID e Client secret (il secret non si vede mentre lo incolli) e genera da solo il segreto delle
+sessioni. Niente viene scritto su file.
 
 ```powershell
 npm.cmd run health:check -- --production
 ```
 
-**Cosa aspettarti:** 16 ✔ su `https://www.pastata.it`. Apri anche `http://pastata.it`: deve portarti a
-`https://www.pastata.it`.
+Deve dare 15 ✔ e «Tutto a posto.» su `https://www.pastata.it`. Se il sito non risponde ancora, aspetta qualche minuto e
+rilancia questo comando. Apri anche `http://pastata.it`: deve portarti a `https://www.pastata.it`.
 
-### 3.6 Diventa il primo proprietario
+---
+
+## 7. Diventare proprietario — solo dopo il passo 6
 
 ```powershell
 npm.cmd run owner:bootstrap -- --production --email LA-TUA-EMAIL
 ```
 
-Poi apri `https://www.pastata.it`, **Accedi con Google**, scegli nome e username. Nel Profilo deve comparire il
-Pannello. (Se eri già entrato prima di lanciare il comando: **Esci** e rientra.) Nessuno diventa proprietario solo entrando: serve questo comando.
+Chiede di scrivere `proprietario`. Poi apri `https://www.pastata.it`, **Accedi con Google** con quell'account e scegli
+nome e username. Nel **Profilo** deve comparire il Pannello. Se eri già entrato: **Esci** e rientra.
 
-### 3.7 Salva la configurazione
+Salva la configurazione (sono identificativi, non segreti):
 
 ```powershell
 git add wrangler.jsonc
 ```
 
 ```powershell
-git commit -m "Configurazione Cloudflare: prova, sito vero e dominio"
+git commit -m "Configurazione Cloudflare: sito vero e dominio"
 ```
 
 ```powershell
 git push
 ```
 
-Se `git push` su `main` viene rifiutato: `git checkout -b config-cloudflare`, `git push -u origin config-cloudflare`
-e uniscilo da GitHub.
+Se il push su `main` viene rifiutato: `git checkout -b config-cloudflare`, `git push -u origin config-cloudflare`, e
+unisci da GitHub. Si può fare anche dopo la consegna.
 
 ---
 
-## Parte 4 — Preparare il regalo (15 minuti)
-
-Tutto sul sito vero, con il tuo account.
-
-### 4.1 La foto della Pastata #001
+## 8. Creare il QR — solo dopo il passo 7
 
 ```powershell
-npm.cmd run import:pastata-001 -- private\pastata-001.jpg --dry-run
+npm.cmd run gift:qr -- --production
 ```
 
-Apri `private\pastata-001.preview.webp` e guarda com'è venuta. Poi:
+Crea `private\pastata-qr.png` e `private\pastata-qr.svg`. Il codice non viene mostrato: è solo nell'immagine.
+
+**È una chiave.** Chi inquadra e conferma prende la gestione del ricettario. Non mandarlo in chat, non caricarlo su
+siti, non metterlo su GitHub. Se lo perdi o lo vede qualcuno, rilancia il comando: il vecchio smette di valere.
+
+---
+
+## 9. Controllare il QR senza usarlo — solo dopo il passo 8
 
 ```powershell
-npm.cmd run import:pastata-001 -- private\pastata-001.jpg --production
+npm.cmd run gift:check -- --production
 ```
-
-Crea il ricordo **Pastata #001 nel tuo diario** (è tuo, privato) con la foto, e lo segna come «parte del regalo».
-Finché Seppia non scarta il regalo lo vedi solo tu. Non inventa data, voti o ricetta: si completano dal sito.
-
-### 4.2 La dedica
-
-Sul sito: **Pannello → Contenuti**. Controlla dedica e pagina della storia.
-
-### 4.3 Il codice regalo vero
-
-**Pannello → Regalo → Crea il codice regalo.** Compare **una volta sola**: scrivilo subito su un foglio.
-**Non provarlo** (vale una volta sola; il tuo account comunque non può usarlo).
 
 ```powershell
 npm.cmd run gift:status -- --production
 ```
 
-Deve dire **ATTIVO, in attesa di essere usato**.
+Il primo rilegge i file e controlla indirizzo e validità; il secondo deve dire **«ATTIVO, in attesa di essere usato»**.
+Puoi anche inquadrarlo con il telefono e guardare la pagina: aprirla non lo consuma. **Non premere Conferma.** Se lo
+stampi, inquadra la stampa.
 
-### 4.4 La cartolina con il QR
+---
 
-```powershell
-npm.cmd run print:postcard -- --url https://www.pastata.it/regalo
-```
-
-(La prima volta, prima di questo: `npx.cmd playwright install chromium`.) I PDF sono in `print\`.
-
-### 4.5 Verifica il QR senza consumare il regalo
-
-Inquadra il QR con il telefono: deve aprire `https://www.pastata.it/regalo`. **Puoi aprire la pagina quante volte
-vuoi**: aprirla non consuma niente. Il regalo si consuma solo quando qualcuno, dopo essere entrato con Google,
-scrive il codice e conferma. Quindi: guarda la pagina, **non scrivere il codice**.
-
-```powershell
-npm.cmd run gift:status -- --production
-```
-
-Deve dire ancora **ATTIVO**.
-
-### 4.6 Backup finale
+## 10. Backup finale — solo dopo il passo 7
 
 ```powershell
 npm.cmd run backup:export -- private\backup-prima-consegna --production
@@ -399,64 +335,39 @@ npm.cmd run backup:export -- private\backup-prima-consegna --production
 npm.cmd run backup:verify -- private\backup-prima-consegna
 ```
 
-Copia la cartella su una chiavetta. Contiene dati e foto personali: non caricarla online.
-
-### 4.7 Che cosa succede quando Seppia scarta il regalo
-
-1. Inquadra il QR, entra con Google (non serve che tu conosca la sua email), sceglie nome e username.
-2. Scrive il codice. Da quel momento: il **ricettario è suo** (Pannello, ricette di Seppia), tu diventi collaboratore.
-3. Nel suo diario trova la **Pastata #001**, condivisa da te. Siete amici nell'app, così potete invitarvi alle
-   prossime.
-4. Del tuo diario non riceve altro. Lo username `seppia` è riservato a lui: può sceglierlo dopo aver scartato.
+Copia la cartella su una chiavetta. Contiene dati personali: non caricarla online.
 
 ---
 
-## Tornare indietro
+## La consegna
 
-### Se la pubblicazione va male
+Seppia inquadra il QR, entra con Google, legge a che cosa serve, tocca **Conferma**. Da quel momento gestisce il
+ricettario e può scrivere *Le ricette di Seppia*; tu diventi collaboratore. Ognuno ha il proprio diario, che parte
+vuoto, e non siete amici nell'app finché uno non lo chiede e l'altro accetta. Messaggi e casi particolari:
+`GIFT_REDEMPTION.md`. Guida da lasciargli: `OWNER_HANDOVER.md`.
 
-Il comando di pubblicazione controlla il sito e, se qualcosa non funziona, **torna da solo alla versione
-precedente**. Non tocca mai i dati.
+---
 
-### Tornare indietro a mano (sito di prova o vero)
+## Se qualcosa va male
 
-```powershell
-npx.cmd wrangler versions list --env preview
-```
+| Che cosa vedi | Che cosa fare |
+|---|---|
+| «NON ho pubblicato» | Online è rimasto tutto com'era. Leggi la riga sotto, correggi, rilancia |
+| «Pubblicato, ma alcuni controlli non passano» **in prova** | La versione nuova è online. Rilancia `health:check` dopo un minuto; se una ✖ resta, mandamela. Si corregge e si rilancia `deploy:preview` |
+| Lo stesso messaggio **subito dopo il passo 5** | Certificato in arrivo: aspetta e rilancia `npm.cmd run health:check -- --production` |
+| Il messaggio suggerisce `wrangler rollback` | Non farlo dalla prova di oggi, né subito dopo il passo 5 |
+| `redirect_uri_mismatch` all'accesso | Nel client di Google l'indirizzo deve essere identico a `https://www.pastata.it/api/auth/callback`, senza barra finale |
+| Google dice che l'app non è disponibile per l'account | **Audience** non è **In production** |
+| «Il dominio non è ancora collegato» creando il QR | Manca il passo 5 |
+| `www.pastata.it` non risponde dopo mezz'ora | Cloudflare → Workers & Pages → `pastata` → **Settings → Domains & Routes**: guarda lo stato di `www.pastata.it`. Il QR vero si crea solo con il dominio funzionante |
 
-```powershell
-npx.cmd wrangler rollback ID-DELLA-VERSIONE-PRECEDENTE --env preview
-```
+**Perché il ritorno automatico è bloccato proprio oggi.** Le versioni precedenti agli account personali (schema prima
+di `0005`) mostravano un diario comune. Dal prossimo aggiornamento in poi, quando la versione online li conosce già, un
+controllo che smette di passare riporta da solo online la versione precedente. Il database non viene mai riportato
+indietro. Dettagli: `DISASTER_RECOVERY.md` §3.
 
-(`--env production` per il sito vero.) Ogni versione ha un'etichetta del tipo `pastata 1a2b3c4 catalogo=… schema=0005`:
-quelle con `schema=0005` conoscono gli account personali. Riporta online il programma di prima. **Il database non torna indietro**, e
-non serve: la migrazione ha solo aggiunto tabelle e colonne, che la versione di prima ignora.
-
-> **Attenzione, una regola sola.** Tornare alla versione **precedente agli account personali** è sicuro **solo
-> finché non si sono registrate altre persone**. Quella versione mostrava un unico diario a tutti i membri invitati:
-> se nel frattempo altre persone hanno scritto i loro ricordi, chi ha un ruolo nel ricettario li vedrebbe.
-> Quindi: sulla prova, oggi, nessun problema. Sul sito vero, dopo la consegna, **non tornare mai a una versione
-> precedente a questa**; se serve, si torna alla versione subito prima (che conosce già gli account personali) o si
-> corregge in avanti. `docs/DISASTER_RECOVERY.md` §3 spiega come.
-
-### Ripristinare i dati da un backup
-
-Solo se il database fosse danneggiato: `docs/DISASTER_RECOVERY.md` §4. Un backup fatto **prima** di questo
-aggiornamento si ripristina anche dopo: ogni pastata torna a chi l'aveva scritta.
-
-### Piano B per la consegna: la versione di prima
-
-Se la parte 2 mostra un problema serio e non c'è tempo di correggerlo, il regalo si consegna con la versione
-precedente, completa e già collaudata (un solo diario, accesso su invito):
-
-```powershell
-git checkout main
-```
-
-(senza unire la pull request), poi le parti 3 e 4 di questa guida funzionano allo stesso modo, con una differenza:
-al posto di «sceglie nome e username» Seppia entra e basta, e dopo il regalo vede il diario comune. Gli account
-personali si attivano in un secondo momento unendo la pull request e ripubblicando: la migrazione assegna ogni
-pastata già scritta a chi l'ha scritta.
+**Ripristinare i dati** serve solo se il database fosse danneggiato: `DISASTER_RECOVERY.md` §5. Anche il backup del
+passo 1 si ripristina sulla versione nuova: ogni ricordo torna a chi l'aveva scritto.
 
 ---
 
@@ -464,33 +375,29 @@ pastata già scritta a chi l'ha scritta.
 
 ### Voci del diario senza proprietario
 
-Se prima dell'aggiornamento qualcuno aveva scritto una pastata e poi cancellato il proprio account, quella voce non
-ha più un autore. Resta nel database ma **non la vede nessuno** (meglio invisibile che assegnata alla persona
-sbagliata). Per sapere se ce ne sono:
+Se prima dell'aggiornamento qualcuno aveva scritto un ricordo e poi cancellato il proprio account, quella voce resta
+nel database ma **non la vede nessuno**. Per sapere se ce ne sono:
 
 ```powershell
 npx.cmd wrangler d1 execute DB --env preview --remote --command "SELECT id, number, custom_title FROM diary_entries WHERE owner_id IS NULL"
 ```
 
-Per assegnarne una a una persona servono l'identificativo della voce (dalla riga sopra) e l'email della persona:
+Per assegnarne una servono l'identificativo della voce e l'email della persona:
 
 ```powershell
 npx.cmd wrangler d1 execute DB --env preview --remote --command "UPDATE diary_entries SET owner_id = (SELECT id FROM users WHERE email = 'EMAIL'), seq = (SELECT coalesce(max(seq), 0) + 1 FROM diary_entries WHERE owner_id = (SELECT id FROM users WHERE email = 'EMAIL')) WHERE id = 'ID-DELLA-VOCE' AND owner_id IS NULL"
 ```
 
-È un'operazione manuale apposta: chi riceve un ricordo deve deciderlo una persona, non un automatismo.
+È manuale apposta: a chi appartiene un ricordo lo decide una persona.
 
 ### Lo spazio per le foto
 
-Ogni account ha **40 MB** (circa 130 foto compresse). Quando li finisce gli viene chiesto di eliminare qualche foto;
-gli altri non ne risentono. Il totale del sito si ferma a 900 MB: oltre, si sospendono **solo i nuovi caricamenti**,
-il resto continua a funzionare. Numeri e stime: `docs/SOCIAL_COSTS_AND_LIMITS.md`.
+Ogni account ha **40 MB** (circa 130 foto compresse); il sito si ferma a 900 MB, sospendendo solo i nuovi caricamenti.
+Per cambiare lo spazio per account: `PHOTO_USER_LIMIT_BYTES` (in byte) nella sezione `vars` di `wrangler.jsonc`, poi si
+ripubblica. Stime: `SOCIAL_COSTS_AND_LIMITS.md`.
 
-Per cambiare lo spazio per account senza toccare il codice: Cloudflare → Workers → `pastata` → **Settings →
-Variables** → `PHOTO_USER_LIMIT_BYTES` (in byte), oppure nella sezione `vars` di `wrangler.jsonc`.
+### Che cosa non si può fare, ed è voluto
 
-### Che cosa NON puoi fare (ed è voluto)
-
-Dal sito e dal Pannello non puoi leggere i diari, le foto o gli amici degli altri account: nemmeno da proprietario.
-Chi ha le chiavi dell'account Cloudflare (tu) può tecnicamente leggere il database con gli strumenti di Cloudflare:
-è scritto con onestà nella pagina Privacy del sito. Non c'è cifratura «end-to-end».
+Dal sito e dal Pannello nessuno legge diari, foto o amici degli altri account, nemmeno il proprietario. Chi ha le chiavi
+dell'account Cloudflare può tecnicamente leggere il database con gli strumenti di Cloudflare: è scritto nella pagina
+Privacy. Non c'è cifratura «end-to-end».

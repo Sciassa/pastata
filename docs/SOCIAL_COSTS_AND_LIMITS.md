@@ -37,7 +37,7 @@ serve registrare un metodo di pagamento, e per regola di progetto non si attiva 
 | Richieste di amicizia a raffica | 30 al giorno, 50 in attesa, 500 amici |
 | Inviti e ricordi a raffica | 60 invii di inviti e 30 ricordi nuovi al giorno; 600 ricordi per account e 12 persone per ricordo |
 | Preferiti e raccolte | 600 modifiche al giorno e 3.000 righe per account |
-| Codici regalo provati a caso | 5 errori ogni quarto d'ora per account, 20 al giorno per account, 200 al giorno in tutto il sito; chi ha il codice giusto passa sempre |
+| Codici del QR provati a caso | 5 errori ogni quarto d'ora per account, 20 al giorno per account, 200 al giorno in tutto il sito; chi ha il codice giusto passa sempre |
 | Proposte di ricette | 20 al giorno e 30 in attesa per account; 300 in attesa in tutto |
 | Lista della spesa sincronizzata | 32 KB per lista; 600 salvataggi al giorno per account |
 | Notifiche | nessun controllo periodico: il numero dei non letti arriva insieme a `/api/me`, cioè quando si apre o si riprende l'app |

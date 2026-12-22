@@ -1,5 +1,10 @@
 # QA visiva del restyle "Sporty editorial" — 16.12.2026
 
+> **Documento storico (nota del 22.12.2026).** Non esistono più: Pastata #001 speciale e la sua importazione, pagina «La
+> nostra storia», dedica, cartolina e materiali di stampa, scheda «Regalo» del pannello, codice scritto a mano,
+> `GIFT_PEPPER`. La gestione passa con un QR che cambia solo i ruoli (`GIFT_REDEMPTION.md`); il ritorno a versioni
+> anteriori allo schema `0005` è bloccato (`DISASTER_RECOVERY.md` §3).
+
 ## Metodo
 
 - Build **demo** vera (`npm run build:demo`, servita sotto `/pastata/`), persona di prova Seppia, una pastata di prova

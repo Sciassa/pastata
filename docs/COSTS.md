@@ -14,7 +14,7 @@ Budget complessivo del regalo: **massimo 20 €**, dominio e materiale fisico co
 | Repository e automatismi (GitHub, repository pubblico) | 0 € | |
 | Font, illustrazioni, logo, mascotte | 0 € | Font con licenza SIL OFL, il resto originale |
 | **Dominio `pastata.it` (OVHcloud)** | **circa 3,65 € il primo anno** | 2,99 € + IVA; rinnovo 8,99 € + IVA (circa 11 €) ogni anno. Listino del 17.12.2026 |
-| Stampa di cartolina, fascetta, certificato | eventuale | PDF pronti in `print/`, stampabili anche a casa |
+| Stampa del QR | 0 € a casa | `private/pastata-qr.png` o `.svg` (`GIFT_REDEMPTION.md`) |
 | Pacco di pasta | a parte | Nel budget dei 20 € |
 
 Nessuna API di intelligenza artificiale, nessun servizio a consumo, nessuna funzione che richieda un abbonamento.

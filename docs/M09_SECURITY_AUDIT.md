@@ -1,5 +1,10 @@
 # PASTATA?! — audit di sicurezza (M09)
 
+> **Documento storico (nota del 22.12.2026).** Non esistono più: Pastata #001 speciale e la sua importazione, pagina «La
+> nostra storia», dedica, cartolina e materiali di stampa, scheda «Regalo» del pannello, codice scritto a mano,
+> `GIFT_PEPPER`. La gestione passa con un QR che cambia solo i ruoli (`GIFT_REDEMPTION.md`); il ritorno a versioni
+> anteriori allo schema `0005` è bloccato (`DISASTER_RECOVERY.md` §3).
+
 Stato: 17.12.2026. Riguarda il nuovo backend su Cloudflare (`worker/`), il sito, gli script e i workflow.
 Tutte le prove sono state fatte **in locale** (emulatore ufficiale di Cloudflare e provider Google finto).
 Nessuna prova è stata fatta su Cloudflare, Google o un dominio veri: l'elenco è in fondo.

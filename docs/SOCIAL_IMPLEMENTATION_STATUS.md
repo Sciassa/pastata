@@ -1,10 +1,10 @@
 # PASTATA?! — account personali, amici, ricordi condivisi: stato dei lavori
 
-Documento di lavoro: serve a riprendere dopo un'interruzione. Aggiornato a ogni tappa.
+Documento di lavoro: serve a riprendere dopo un'interruzione. Aggiornato a ogni tappa (ultima: 22.12.2026).
 
 - **Branch:** `feature/pastata-social-personal-accounts`
 - **Commit di partenza:** `b6cbf18` (`main`, con M09 + M10 unite dalla PR 4)
-- **Versione di riserva sempre pubblicabile:** `main` a `b6cbf18` (ricettario, regalo, ricette di Seppia; diario solo su invito)
+- **Nessuna versione di riserva precedente:** oltre la migrazione `0005` si corregge solo in avanti (`DISASTER_RECOVERY.md` §3)
 
 ## Decisioni di architettura
 
@@ -33,9 +33,9 @@ Documento di lavoro: serve a riprendere dopo un'interruzione. Aggiornato a ogni 
 6. **Notifiche.** Tabella `notifications`; il contatore dei non letti viaggia con `/api/me` (nessun polling).
 7. **Limiti anti-abuso.** `rate_counters (scope, kind, day, n)`: richieste di amicizia, ricerche, inviti, ricordi e foto
    al giorno. Spazio foto: quota per account + soglia globale (KV gratuito: 1 GB per tutto l'account Cloudflare).
-8. **Regalo.** Invariato (codice monouso, chi riscatta gestisce il ricettario, chi lo gestiva diventa collaboratore).
-   In più, nello stesso passaggio atomico: chi riscatta riceve condivisi i ricordi di chi ha creato il codice segnati
-   `gift_share = 1` (la Pastata #001) e i due diventano amici. Nient'altro passa di mano.
+8. **Trasferimento della gestione** (rivisto il 22.12.2026). Un QR monouso cambia **solo i ruoli**: chi conferma gestisce il
+   ricettario, chi lo gestiva diventa collaboratore. Nessuna amicizia, avviso o ricordo automatico. La colonna
+   `gift_share` della 0005 resta nel database, inutilizzata.
 9. **Stato personale.** `user_state (user_id, key shopping|pantry, value)`: lista della spesa e «in casa» seguono
    l'account. All'uscita i dati personali sul dispositivo si cancellano.
 
@@ -60,7 +60,7 @@ Documento di lavoro: serve a riprendere dopo un'interruzione. Aggiornato a ogni 
 | Contratto API (`src/lib/backend/types.ts`, `cloudflare.ts`, `src/domain/social.ts`) | fatto | `a2f090d` |
 | M01 Migrazione 0005 | fatto | `2e24fde` |
 | M02–M08 Server (profili, diario, amici, ricordi, notifiche, regalo, quote) | fatto | `1177f35`, `b9d0a51` |
-| Strumenti (backup, ripristino, salute, Pastata #001) | fatto | `0fd3738`, `211df6f` |
+| Strumenti (backup, ripristino, salute) | fatto | `0fd3738`, `211df6f` |
 | Aggiornamento di un database già in uso (prova dedicata) | fatto | `3866d9a` |
 | Revisione indipendente di sicurezza: 8 difetti medi o bassi, 6 corretti e 2 attenuati | fatto | `016ab63`, `396d9d2` |
 | Interfaccia (account, profilo, diario, amici, notifiche, isolamento sul dispositivo) | fatto, unita | `9ba8ed0` |
@@ -68,6 +68,7 @@ Documento di lavoro: serve a riprendere dopo un'interruzione. Aggiornato a ogni 
 | Storia completa nel browser sullo stack vero in locale | fatto | `a172baa` |
 | QA visiva delle pagine nuove con il layout desktop (15 larghezze) | fatto | `f14258e` |
 | M12 Documenti, pull request | fatto | vedi la pull request |
+| Revisione finale: via Pastata #001 speciale, Storia, dediche; trasferimento con QR; ritorno indietro bloccato prima di 0005; testi essenziali | vedi la pull request | — |
 | P2 (commenti, reazioni, statistiche tra amici) | **non fatto**, per scelta: prima la stabilità | — |
 
 Già dentro, anche se erano elencate come P2: foto aggiunte dai partecipanti e voto individuale di ogni partecipante.
@@ -81,7 +82,7 @@ Già dentro, anche se erano elencate come P2: foto aggiunte dai partecipanti e v
   `src/styles/{tokens,base,app,social}.css`
 - Prove: `worker/test/{social,hardening,upgrade}.test.ts` (nuove), `diary`, `photos`, `gift`, `auth`, `backup`;
   `e2e/social.spec.ts`; `e2e-worker/regalo.spec.ts`
-- Strumenti: `scripts/lib/{backup,relink,migrations}.ts`, `scripts/ops/{backup,health,import-pastata-001}.ts`
+- Strumenti: `scripts/lib/{backup,relink,migrations}.ts`, `scripts/ops/{backup,health,gift}.ts`, `scripts/lib/gift-qr.ts`
 - Guide: `docs/AGGIORNAMENTO_PASTATA_SOCIAL.md`, `docs/SOCIAL_COSTS_AND_LIMITS.md`, `docs/SOCIAL_SECURITY_REVIEW.md`,
   `docs/SOCIAL_TEST_REPORT.md`, `docs/DESIGN_QA_DESKTOP.md`
 
@@ -93,12 +94,12 @@ Numeri e dettagli in `docs/SOCIAL_TEST_REPORT.md`. Tutte in locale: nessuna su C
 
 - Niente di tutto questo è stato provato sul sito di prova vero: lo fa Pietro seguendo `AGGIORNAMENTO_PASTATA_SOCIAL.md`.
 - Tetto di 9.999 ricordi in tutto il sito (numero tecnico): `SOCIAL_COSTS_AND_LIMITS.md` §4.
-- Tornare a una versione precedente alla 0005 dopo l'apertura delle registrazioni esporrebbe i ricordi a chi ha un
-  ruolo: `DISASTER_RECOVERY.md` §3.
+- Tornare a una versione precedente alla 0005 esporrebbe i ricordi a chi ha un ruolo: lo script lo impedisce, a mano
+  non va fatto (`DISASTER_RECOVERY.md` §3).
 - Rischi residui di sicurezza (otto, nessuno grave): `SOCIAL_SECURITY_REVIEW.md`.
 - Limiti noti dell'interfaccia: `SOCIAL_TEST_REPORT.md` §6.
 
 ## Prossimo passo concreto
 
 Revisione della pull request da parte di Pietro, poi aggiornamento del sito di prova con
-`docs/AGGIORNAMENTO_PASTATA_SOCIAL.md` (parte 1 e 2). Il sito vero solo dopo che la prova è andata bene.
+`docs/AGGIORNAMENTO_PASTATA_SOCIAL.md` (passi 0–3). Il sito vero solo dopo che la prova è andata bene.

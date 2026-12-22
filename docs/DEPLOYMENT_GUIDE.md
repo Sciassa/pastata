@@ -1,11 +1,11 @@
 # PASTATA?! — guida al deploy (riferimento tecnico)
 
-Stato: 19.12.2026, dopo M10. PASTATA?! gira su **Cloudflare** (Workers + D1 + KV, e Workers AI per la riscrittura
+Stato: 22.12.2026. PASTATA?! gira su **Cloudflare** (Workers + D1 + KV, e Workers AI per la riscrittura
 delle ricette di Seppia), con accesso **Google**.
 Supabase non serve più; le vecchie istruzioni sono nella cronologia di git e lo schema in `legacy/supabase/`.
 
-- Vuoi **fare** il rilascio, passo passo, da Windows? → `OPERAZIONI_PIETRO.md`. Questa pagina è il riferimento.
-- Elenco corto dei passi → `RILASCIO_PASSO_PASSO.md`. Controlli prima del via → `LIVE_RELEASE_CHECKLIST.md`.
+- Vuoi **fare** il rilascio, passo passo, da Windows? → `AGGIORNAMENTO_PASTATA_SOCIAL.md`. Questa pagina è il riferimento.
+- PC nuovo e tabella dei comandi → `OPERAZIONI_PIETRO.md`. Controlli prima del via → `LIVE_RELEASE_CHECKLIST.md`.
 - Come è fatto il sistema → `M09_ARCHITECTURE.md`. Costi e limiti → `M09_COSTS_AND_LIMITS.md`.
 - Le ricette di Seppia e la riscrittura con l'AI → `M10_ARCHITECTURE.md`, `M10_AI_REWRITE.md`, `M10_COSTS.md`.
 - La demo su GitHub Pages è separata da tutto questo: `DEMO_GUIDE.md`.
@@ -52,7 +52,7 @@ o «Seppia (prova)» senza Google. Serve per le prove e per `npm run test:e2e:wo
 | Opzione dei comandi | `--preview` | `--production` (chiede una conferma scritta) |
 | Worker | `pastata-prova` | `pastata` |
 | Indirizzo iniziale | `https://pastata-prova.<sub>.workers.dev` | `https://pastata.<sub>.workers.dev`, poi `https://www.pastata.it` |
-| Codici regalo | iniziano con `TEST-` | veri |
+| QR del trasferimento | prefisso `TEST`, file `pastata-qr-prova` | file `pastata-qr`, solo con il dominio collegato |
 
 I due ambienti hanno database, foto e segreti separati. Tutto ciò che si prova in «prova» non tocca il vero.
 
@@ -66,7 +66,7 @@ Nell'ordine (esempio per la prova; per il vero si sostituisce `--preview` con `-
 | 2 | `npm run cloudflare:setup -- --preview` | Crea il database D1 e l'archivio KV se non esistono, e scrive i loro identificativi in `wrangler.jsonc`. Rilanciarlo non crea doppioni |
 | 3 | `npm run deploy:preview` | Build, controlli della build, migrazioni D1, pubblicazione, controllo di salute |
 | 4 | Credenziali Google (§4) | |
-| 5 | `npm run cloudflare:secrets -- --preview` | Genera `SESSION_SECRET` e `GIFT_PEPPER` se mancano; chiede Client ID e Client secret di Google senza mostrarli |
+| 5 | `npm run cloudflare:secrets -- --preview` | Genera `SESSION_SECRET` se manca; chiede Client ID e Client secret di Google senza mostrarli |
 | 6 | `npm run health:check -- https://pastata-prova.<sub>.workers.dev` | Controlla da fuori sito, API, intestazioni e configurazione. Con `--production` al posto dell'indirizzo funziona dopo aver collegato il dominio |
 | 7 | `npm run owner:bootstrap -- --preview --email TUA-EMAIL@gmail.com` | Registra l'invito da proprietario. Poi si entra nel sito con quell'account |
 
@@ -74,7 +74,7 @@ Dopo il passo 2 sul vero, `wrangler.jsonc` va salvato su GitHub: contiene identi
 
 ## 4. Google: credenziali di accesso
 
-Google Cloud Console → **Google Auth Platform** (dettaglio delle schermate in `OPERAZIONI_PIETRO.md` A6):
+Google Cloud Console → **Google Auth Platform** (schermate in `OPERAZIONI_PIETRO.md` §2):
 
 - Tipo di pubblico: **External**; stato: **In production** (in «Testing» gli accessi scadono dopo 7 giorni).
 - Dati richiesti: solo `openid`, `email`, `profile`. Con questi non serve la verifica dell'app da parte di Google.
@@ -125,7 +125,8 @@ Cosa fa, in ordine (`scripts/ops/deploy-flow.ts`):
 5. pubblica il Worker, con un'etichetta che dice codice, catalogo e ultima migrazione;
 6. controlla dall'esterno, compreso che online ci sia proprio la versione nuova;
 7. se un controllo che prima passava non passa più, **torna da solo alla versione precedente** quando è sicuro
-   (i casi sono in `DISASTER_RECOVERY.md` §3). Il database non viene mai riportato indietro.
+   (i casi sono in `DISASTER_RECOVERY.md` §3). Mai a una versione con schema anteriore a `0005` o sconosciuto: quelle
+   mostravano un diario comune. In quel caso lo dice prima di pubblicare e, se serve, si corregge in avanti. Il database non viene mai riportato indietro.
 
 `npm run deploy:production -- --no-rollback` pubblica senza tornare indietro da solo (per indagare).
 Non usare `npx wrangler deploy` direttamente: salta il controllo degli identificativi e tutti gli altri controlli.
@@ -147,19 +148,18 @@ L'integrazione «Workers Builds» di Cloudflare non va attivata: ci sarebbero du
 Per gli automatismi del catalogo serve una sola variabile (non segreta): `PASTATA_API_URL` =
 `https://www.pastata.it`. Senza, il mensile non trova approvazioni e non pubblica nulla.
 
-## 7. Pastata #001
+## 7. Il QR che trasferisce la gestione
 
 ```bash
-npm run import:pastata-001 -- private/pastata-001.jpg --production --dry-run
+npm run gift:qr -- --production
 ```
 
 ```bash
-npm run import:pastata-001 -- private/pastata-001.jpg --production
+npm run gift:check -- --production
 ```
 
-La foto viene ridimensionata, compressa in WebP, ripulita dai metadati e caricata nell'archivio privato. La voce
-#001 nasce con i soli dati certi (crema di peperoni, speck croccante, robiola): data, voti e procedimento restano
-vuoti, li completa chi li ricorda. Serve che esista già un proprietario. Rilanciarlo non crea doppioni.
+Solo dopo aver collegato il dominio e dopo il primo accesso del proprietario. I file finiscono in `private/`; nel
+database resta solo l'impronta del codice. Regole, messaggi, revoca: `GIFT_REDEMPTION.md`.
 
 ## 8. Backup e ripristino
 
@@ -203,5 +203,6 @@ fuori dal repository. Ripristino: `DISASTER_RECOVERY.md` §5.
 - Non mettere una carta di credito su Cloudflare e non attivare Workers Paid o R2: è ciò che rende possibili gli addebiti
   (vale anche per Workers AI: sul piano gratuito oltre la quota si ferma, non fattura).
 - Non salvare segreti in `wrangler.jsonc`, in GitHub o in file del progetto.
-- Non cambiare `GIFT_PEPPER` finché esiste un codice regalo non usato.
+- Non usare `wrangler rollback` verso versioni con schema anteriore a `0005`.
+- Non mettere il QR nel repository, in una chat o in un servizio online.
 - Non pubblicare a mano la cartella della demo su Cloudflare: `deploy:preview` e `deploy:production` ricompilano sempre la versione vera prima di pubblicare, e conviene usare solo quelli.

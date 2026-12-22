@@ -1,5 +1,8 @@
 # Account personali, amici, ricordi condivisi — revisione di sicurezza
 
+> **Aggiornamento del 22.12.2026.** Il codice regalo scritto a mano è diventato un QR da 160 bit che passa solo i ruoli
+> (`GIFT_REDEMPTION.md`). Amicizia e ricordo automatici, `GIFT_PEPPER` e l'importazione della Pastata #001 non esistono più.
+
 Revisione indipendente del server (`worker/`), fatta il 21.12.2026 da un revisore che non aveva scritto il codice, con il mandato di **attaccarlo**: leggere o cambiare i dati di un altro account, salire di ruolo, aggirare blocchi e limiti, consumare le quote gratuite.
 
 Ogni difetto è stato prima dimostrato con una prova automatica che falliva, poi corretto. Le prove restano in `worker/test/hardening.test.ts` (25 prove), perché il difetto non torni.

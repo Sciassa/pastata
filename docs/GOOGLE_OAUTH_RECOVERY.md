@@ -69,7 +69,7 @@ npm run cloudflare:secrets -- --production --force
 ```
 
 Lo script chiede *Client ID* (lo stesso di prima, è visibile nella pagina del client) e il nuovo *Client secret*.
-Non tocca gli altri due segreti del sito: gli accessi aperti restano validi e il codice regalo resta utilizzabile.
+Non tocca l'altro segreto del sito (`SESSION_SECRET`): gli accessi aperti restano validi e un QR non usato resta valido.
 
 ## 4. Credenziali nuove (dopo i 30 giorni, o se il ripristino non riesce)
 
@@ -89,7 +89,7 @@ npm run cloudflare:secrets -- --production --force
 6. Aspetta da 5 minuti a qualche ora (i tempi sono di Google), poi fai la verifica del §5 **prima di avvisare gli altri**.
 
 Se anche il progetto Google non fosse più accessibile (per esempio l'account Google che lo possiede è perso), si
-rifà da capo come in `OPERAZIONI_PIETRO.md` A6 con un altro account, poi si prosegue dal punto 5 qui sopra.
+rifà da capo come in `OPERAZIONI_PIETRO.md` §2 con un altro account, poi si prosegue dal punto 5 qui sopra.
 
 ## 5. Le persone restano le stesse? Verifica obbligatoria
 
@@ -123,7 +123,7 @@ npm run account:relink -- --production --email tua-email@gmail.com --dry-run
 
 «C'è un solo profilo con questa email: non c'è nulla da ricollegare» significa che è tutto a posto.
 
-> **Consiglio per la prova generale (facoltativo, 5 minuti):** questa deduzione si può verificare subito
+> **Consiglio per il collaudo (facoltativo, 5 minuti):** questa deduzione si può verificare subito
 > nell'ambiente di PROVA, prima della consegna. Crea in Google un secondo client `PASTATA prova 2` con lo stesso
 > indirizzo di ritorno di prova, caricalo con `npm run cloudflare:secrets -- --preview --force`, rientra: se sei
 > ancora proprietario, l'identità sopravvive al cambio di credenziali anche con Google vero.
@@ -167,7 +167,7 @@ Serve l'accesso all'account Cloudflare. Casi che il comando rifiuta:
 
 ### Le ricette di Seppia (M10)
 
-Nella sezione «Le ricette di Seppia» scrive solo il profilo che ha riscattato il regalo. Con `account:relink` il
+Nella sezione «Le ricette di Seppia» scrive solo il profilo che ha confermato il QR. Con `account:relink` il
 profilo resta lo stesso: **Seppia resta Seppia** e ritrova bozze, racconti e ricette pubblicate (provato:
 `worker/test/seppia.test.ts`, «recupero dell'account Google»).
 
@@ -195,7 +195,7 @@ provato da chi ha scritto il codice. Fai prima un backup.
 
 - Il database e le foto: non vengono toccati.
 - Gli accessi aperti: chi è dentro resta dentro.
-- `SESSION_SECRET` e `GIFT_PEPPER`: `cloudflare:secrets --force` sostituisce solo le due credenziali Google.
+- `SESSION_SECRET`: `cloudflare:secrets --force` sostituisce solo le due credenziali Google.
 - Il dominio, Cloudflare, il codice del sito.
 
 ## 8. Passkey: si potrebbe fare a meno di Google? (solo valutazione, non realizzato)

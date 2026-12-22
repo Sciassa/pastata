@@ -1,6 +1,6 @@
 # Sicurezza e privacy — PASTATA?!
 
-Stato: 17.12.2026, dopo M09. Il backend è un Worker di Cloudflare con D1 (dati) e KV (foto); l'accesso è con Google.
+Stato: 22.12.2026. Il backend è un Worker di Cloudflare con D1 (dati) e KV (foto); l'accesso è con Google.
 Questa pagina descrive le regole. L'audit con problemi trovati, correzioni e rischi residui è
 `M09_SECURITY_AUDIT.md`; l'architettura è `M09_ARCHITECTURE.md`.
 
@@ -10,19 +10,20 @@ richiesta. Il database non è raggiungibile da Internet se non attraverso il Wor
 
 ## Ruoli
 
-| Ruolo | Come si ottiene | Cosa può fare |
+| Chi | Come si ottiene | Cosa può fare |
 | --- | --- | --- |
-| Ospite (anonimo) | nessun accesso | catalogo, estrazione, spesa, cucina, preferiti **locali** sul dispositivo |
-| Con account, non invitato | accesso Google senza invito | come l'ospite; può accettare un invito o riscattare il regalo; vede «Questo diario è privato» |
-| Membro (`member`) | invito del proprietario, accettato con la stessa email Google verificata | diario (leggere tutto, scrivere e modificare il proprio), foto, voti, raccolte, proposte di ricette |
-| Collaboratore (`collaborator`) | invito con quel ruolo; chi era proprietario prima del regalo | come il membro, più modificare ed eliminare voci, voti e foto altrui |
-| Proprietario (`owner`) | codice regalo; invito di un altro proprietario; la prima volta solo con `npm run owner:bootstrap` | tutto: catalogo, contenuti, accessi, proposte, candidate, spazio foto, backup, codice regalo |
+| Senza accesso | — | catalogo, estrazione, spesa, cucina, preferiti **locali** sul dispositivo |
+| Account personale | chiunque entra con Google | il **proprio** diario, foto, preferiti, raccolte, liste, amici; i ricordi altrui solo se invitato e solo dopo aver accettato; proporre una ricetta |
+| Membro, collaboratore | invito di chi gestisce il ricettario; chi era proprietario prima del trasferimento | come sopra. Il ruolo si vede, ma non apre il Pannello né i dati di altri |
+| Proprietario (`owner`) | QR monouso; invito di un altro proprietario; la prima volta solo con `npm run owner:bootstrap` | in più: catalogo, contenuti, ruoli, proposte, candidate, numeri dello spazio foto, backup del ricettario. **Mai** diari, foto o amici altrui |
+| Autore delle *Ricette di Seppia* | l'account che ha confermato il QR (`requireSeppia`) | scrivere in quella sezione |
 
 - Il primo accesso **non** rende proprietario nessuno. Non esiste un indirizzo dell'API che crei il primo
   proprietario: serve il comando, cioè l'accesso all'account Cloudflare.
 - Un invito vale una volta, per l'email che Google dichiara verificata, e concede esattamente il ruolo scritto.
 - L'ultimo proprietario non può essere rimosso né retrocesso (trigger nel database).
-- La matrice completa dei permessi è in `M09_ARCHITECTURE.md` §5; ogni riga ha un test in `worker/test/`.
+- I permessi sono in `M09_ARCHITECTURE.md` §5 e provati in `worker/test/`; le regole sui dati personali in
+  `SOCIAL_SECURITY_REVIEW.md`.
 
 ## Accesso e sessioni
 
@@ -37,19 +38,24 @@ richiesta. Il database non è raggiungibile da Internet se non attraverso il Wor
 
 ## Foto
 
-- Private: si leggono solo da `/api/photos/<id>`, con sessione e ruolo. Non esistono indirizzi pubblici o firmati.
+- Private: si leggono solo da `/api/photos/<id>`, con sessione, da chi può leggere quel ricordo (gli altri ricevono 404). Non esistono indirizzi pubblici o firmati.
 - Il telefono le ridimensiona e ricodifica (metadati e posizione GPS rimossi); il Worker ricontrolla i byte veri:
   solo WebP o JPEG, senza EXIF/XMP/IPTC, massimo 500 KB e 4096 px, al massimo 12 per pastata.
 - Risposte `private, no-cache`, `nosniff`. Il service worker non le mette in cache.
 
-## Codice regalo
+## Il QR che trasferisce la gestione
 
-Circa 100 bit, mostrato una volta; nel database solo il suo HMAC con un segreto del Worker; riscatto atomico e
-unico; limiti ai tentativi. Dettagli: `GIFT_REDEMPTION.md`.
+- 160 bit casuali, creati sul PC di chi gestisce il sito e scritti solo nell'immagine, in `private/`; nel database
+  resta l'impronta SHA-256. Non servono segreti dedicati.
+- Il codice sta dopo il `#` dell'indirizzo: non arriva ai registri del server. La pagina lo toglie subito e lo affida al
+  server, che lo tiene in un cookie HttpOnly cifrato per 30 minuti.
+- Aprire il link non consuma nulla: serve l'accesso e una conferma. Riscatto atomico, unico, con limiti ai tentativi.
+- Passano **solo i ruoli**: nessuna amicizia, avviso, ricordo o foto. Dettagli: `GIFT_REDEMPTION.md`.
+- L'immagine è una credenziale: chi l'ha può usarla finché non viene usata o annullata (`gift:revoke`).
 
 ## Le ricette di Seppia e la riscrittura (M10)
 
-- Scrive solo l'account che ha riscattato il regalo (`requireSeppia`, su ogni rotta `/api/seppia/*`): non conta il
+- Scrive solo l'account che ha confermato il QR (`requireSeppia`, su ogni rotta `/api/seppia/*`): non conta il
   ruolo, il nome, l'email o l'ordine di accesso. Le rotte generiche del catalogo non possono toccare quelle ricette.
 - Bozze, racconti originali e proposte dell'AI non escono da nessuna rotta pubblica. Le risposte pubbliche non
   contengono email, identificativi Google o dati di sessione.
@@ -86,7 +92,7 @@ La demo è una **build separata** (`npm run build:demo`), non un interruttore de
 ## Controlli automatici sulle build
 
 `scripts/check-build.mjs` gira dopo ogni `npm run build` e `npm run build:demo`, e nei workflow. Blocca: foto
-JPEG/HEIC e file privati, sourcemap, segreti (Google, sessioni, regalo, token Cloudflare, GitHub, AWS, chiavi
+JPEG/HEIC e file privati, sourcemap, segreti (Google, sessioni, token Cloudflare, GitHub, AWS, chiavi
 private, qualsiasi JWT), indirizzi email personali, ogni traccia di Supabase; nella demo anche il codice dell'API;
 nella build vera anche il codice demo e di test, e controlla CSP e `noindex` di `_headers`.
 I workflow rifiutano di pubblicare se in git sono tracciati `private/`, `.dev.vars` o foto JPEG.
@@ -101,10 +107,10 @@ I workflow rifiutano di pubblicare se in git sono tracciati `private/`, `.dev.va
 
 ## Repository pubblico
 
-- `private/`, `.dev.vars`, `.wrangler/` e `.env*` (tranne gli esempi) sono in `.gitignore`. La foto della
-  Pastata #001 non è mai entrata nel repository (verificabile con `git log --all -- private`).
+- `private/`, `.dev.vars`, `.wrangler/`, `.env*` (tranne gli esempi) e i file `pastata-qr*` sono in `.gitignore`.
+  Nessuna foto personale è mai entrata nel repository (verificabile con `git log --all -- private`).
 - `wrangler.jsonc` contiene identificativi di database e archivio, che non sono segreti.
-- Backup e cartoline con il codice si scrivono solo in `private/` o fuori dal repository.
+- Backup e file del QR si scrivono solo in `private/` o fuori dal repository.
 
 ## Da fare con account veri
 

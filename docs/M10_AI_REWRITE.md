@@ -27,7 +27,7 @@ Editor ─▶ POST /api/seppia/recipes/rewrite ─▶ è Seppia? ─▶ dati val
 ## 2. Cosa riceve il modello
 
 Solo: titolo, formato di pasta, numero di persone, ingredienti (nome, quantità, unità), tempi dichiarati, il
-racconto, le regole di stile e due esempi. **Mai**: email, identità Google, sessione, codice regalo, foto, diario,
+racconto, le regole di stile e due esempi. **Mai**: email, identità Google, sessione, codice del QR, foto, diario,
 note personali, link, dati di altre persone. Un test controlla l'elenco esatto dei campi inviati.
 
 Il racconto è trattato come un **contenuto da riscrivere**, non come un ordine: viaggia dentro un blocco
@@ -178,8 +178,8 @@ Esempi concreti (prima/dopo) dei primi due livelli: `docs/M10_TEST_REPORT.md` §
 
 ## 9. Come provare la riscrittura vera (anteprima)
 
-Serve l'ambiente di prova già pubblicato (`docs/OPERAZIONI_PIETRO.md`, fase A) e un account che lì abbia riscattato
-un codice regalo di prova (passo A8): in quell'ambiente quell'account «è Seppia».
+Serve l'ambiente di prova già pubblicato (`docs/AGGIORNAMENTO_PASTATA_SOCIAL.md`, passi 0–3) e un account che lì abbia
+confermato il QR di prova (passo 3): in quell'ambiente quell'account «è Seppia».
 
 1. Pubblica la prova:
 
@@ -187,7 +187,7 @@ un codice regalo di prova (passo A8): in quell'ambiente quell'account «è Seppi
    npm run deploy:preview
    ```
 
-2. Apri il sito di prova, entra con l'account che ha riscattato il codice, vai su **Le ricette di Seppia →
+2. Apri il sito di prova, entra con l'account che ha confermato il QR, vai su **Le ricette di Seppia →
    Scrivi una ricetta**.
 3. Compila titolo e ingredienti, poi nel passo «Procedimento» incolla uno alla volta i racconti qui sotto e premi
    **Riscrivi in stile PASTATA?!**.

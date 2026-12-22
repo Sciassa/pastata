@@ -28,7 +28,7 @@ giorno) e quelli sulle singole ricette (lunghezza dei campi, numero di ingredien
 
 ## 2. Chi è Seppia, per il server
 
-**È Seppia l'account che ha riscattato il codice regalo.** Il server lo legge da `gift_codes.redeemed_by`
+**È Seppia l'account che ha confermato il QR del trasferimento** (`GIFT_REDEMPTION.md`; qui sotto «riscatto»). Il server lo legge da `gift_codes.redeemed_by`
 (`worker/lib/authz.ts`: `seppiaUserId`, `isSeppia`, `requireSeppia`). Non conta il ruolo, non conta il nome, non
 conta l'email, non conta chi è entrato per primo.
 

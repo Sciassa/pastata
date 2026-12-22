@@ -1,19 +1,20 @@
 # PASTATA?! passa a Seppia
 
 Guida per il proprietario. Non serve saper programmare: si fa quasi tutto dal **pannello dell'app**.
-Stato: 21.12.2026, dopo gli account personali (il sito gira su Cloudflare; c'è la sezione «Le ricette di Seppia»;
+Stato: 22.12.2026, dopo gli account personali (il sito gira su Cloudflare; c'è la sezione «Le ricette di Seppia»;
 ognuno ha il suo account, il suo diario e i suoi amici).
 
 **Due cose diverse, da non confondere:**
 
-- **Il ricettario** (le ricette, i testi del sito, le candidate, i ruoli) è di chi lo gestisce: da quando scarta il
-  regalo, Seppia.
+- **Il ricettario** (le ricette, i testi del sito, le candidate, i ruoli) è di chi lo gestisce: dopo il
+  trasferimento, Seppia.
 - **Il diario, le foto, i preferiti, la lista della spesa, gli amici** sono di ciascuno. Gestire il ricettario **non**
   fa vedere quelli degli altri: né a Seppia, né a Pietro, né a nessun altro. Si condivide solo un ricordo alla volta,
   invitando un amico che accetta.
 
-**Come Seppia diventa proprietario:** con la cartolina. Inquadra il QR, entra con Google, scrive il codice
-(`GIFT_REDEMPTION.md`). Pietro non deve conoscere la sua email e nessuno condivide password.
+**Come Seppia diventa proprietario:** inquadra il QR preparato da Pietro, entra con Google, tocca **Conferma**
+(`GIFT_REDEMPTION.md`). Passa solo la gestione del ricettario: niente amicizie automatiche, niente ricordi, diario vuoto.
+Pietro non deve conoscere la sua email.
 
 Nessuno deve mai condividere le proprie password. Ogni passaggio si fa **invitando l'account dell'altro**, e alla fine Pietro viene rimosso, se Seppia lo vuole.
 
@@ -22,8 +23,8 @@ Nessuno deve mai condividere le proprie password. Ogni passaggio si fa **invitan
 ## 0. Le tue ricette (per Seppia, senza parole tecniche)
 
 Dentro PASTATA?! c'è una sezione che è solo tua: **Le ricette di Seppia**. La trovi nella home e in cima al
-catalogo. Tutti la possono leggere; **scrivere ci puoi solo tu**, con l'account Google con cui hai scartato il
-regalo. Nemmeno Pietro può.
+catalogo. Tutti la possono leggere; **scrivere ci puoi solo tu**, con l'account Google con cui hai confermato il
+QR. Nemmeno Pietro può.
 
 **Scrivere una ricetta**
 
@@ -58,8 +59,8 @@ regalo. Nemmeno Pietro può.
 - Il ricettario non ha un numero massimo di ricette.
 - Per una copia di sicurezza anche delle tue bozze: *Pannello → Dati e backup → Scarica backup*.
 
-**Se cambi account Google o lo perdi**: le ricette pubblicate restano sul sito, ma solo l'account che ha scartato il
-regalo può scriverne di nuove. Se succede, avvisa Pietro: c'è una procedura per ricollegare il tuo profilo senza
+**Se cambi account Google o lo perdi**: le ricette pubblicate restano sul sito, ma solo l'account che ha confermato il
+QR può scriverne di nuove. Se succede, avvisa Pietro: c'è una procedura per ricollegare il tuo profilo senza
 perdere nulla (`GOOGLE_OAUTH_RECOVERY.md`). Non cancellare il tuo account dal sito «per rifarlo»: i poteri di Seppia
 non passerebbero a quello nuovo.
 
@@ -78,8 +79,7 @@ Si apre da **Profilo → Pannello** dopo aver fatto l'accesso con Google.
 | Eliminare una ricetta | Pannello → Ricette → **Elimina**. Resta eliminata anche quando il catalogo si aggiorna |
 | Registrare una pastata, con foto e voti | **Diario → Nuova pastata**. È nel tuo diario: la vedi solo tu, finché non inviti qualcuno |
 | Condividere una pastata con chi c'era | apri il ricordo → **Invita amici** (prima ci si aggiunge da **Profilo → Amici**, con lo username esatto). Chi accetta vede quel ricordo e può aggiungere le sue foto e il suo voto; **Persone** per togliere qualcuno |
-| Vedere la Pastata #001 | È nel diario di Pietro, condivisa con te dal momento in cui scarti il regalo: la trovi nel tuo **Diario**, con la foto. Puoi aggiungere le tue foto e il tuo voto; il testo lo completa chi l'ha scritta, e solo con quello che si ricorda davvero |
-| Cambiare la dedica, il nome nel sito, la ricetta in evidenza, i nomi delle categorie | Pannello → **Contenuti** |
+| Cambiare la ricetta in evidenza e i nomi delle categorie | Pannello → **Contenuti** |
 | Approvare o scartare le ricette nuove trovate dal sistema | Pannello → **Candidate**. Ogni candidata mostra fonte, autore e controlli. *Approva* vale solo per quella versione: se la scheda cambia, va riapprovata |
 | Leggere le ricette proposte da Pietro o dagli amici | Pannello → **Proposte**. *Aggiungi a mano* apre l'editor con il link già compilato; *Scarta* la chiude |
 | Dare a qualcuno un ruolo nel ricettario | Pannello → **Ruoli nel ricettario → Invita**: email Google e ruolo. Per usare il sito **non serve alcun invito**: chiunque entra con Google ha il suo account. Il ruolo serve solo a dare una mano con le ricette; non apre il diario di nessuno. Il catalogo lo modifica solo chi gestisce il ricettario |
@@ -116,14 +116,14 @@ GitHub spegne i lavori pianificati dopo 60 giorni senza attività nel repository
 
 ## 2. Chi possiede cosa, e come si passa
 
-Il regalo trasferisce il **ricettario**: dal momento in cui scarta il codice, Seppia è proprietario nell'app e
+Il QR trasferisce il **ricettario**: da quando conferma, Seppia è proprietario nell'app e
 Pietro diventa collaboratore. Gli **account tecnici** restano di Pietro finché non decidete diversamente.
 Non c'è fretta e non è obbligatorio: il sito funziona allo stesso modo.
 
-| Cosa | Di chi è dopo il regalo | Come si passa a Seppia | Verificato? |
+| Cosa | Di chi è dopo il trasferimento | Come si passa a Seppia | Verificato? |
 | --- | --- | --- | --- |
-| **Ruolo nell'app** | Seppia (proprietario) | Fatto con il codice regalo. Per togliere o cambiare Pietro: Pannello → Accessi | Provato in locale |
-| **Le ricette di Seppia** | Solo dell'account che ha scartato il regalo | Non si passa a un altro account dall'app: è legato al riscatto. Dopo un trasloco con backup resta dello stesso account Google | Provato in locale |
+| **Ruolo nell'app** | Seppia (proprietario) | Fatto con il QR. Per togliere o cambiare Pietro: Pannello → Ruoli nel ricettario | Provato in locale |
+| **Le ricette di Seppia** | Solo dell'account che ha confermato il QR | Non si passa a un altro account dall'app: è legato al riscatto. Dopo un trasloco con backup resta dello stesso account Google | Provato in locale |
 | **Codice (GitHub)** | Pietro | Repository → *Settings → General → Transfer ownership* → nome utente GitHub di Seppia, che accetta via email. In alternativa Seppia ne fa un *fork* | Procedura standard di GitHub, non provata |
 | **Sito, dati e foto (Cloudflare)** | Pietro | Strada semplice: Pietro invita Seppia nel proprio account Cloudflare (*Manage Account → Members*) come amministratore; l'account resta lo stesso. Strada pulita: Seppia crea il **suo** account e si trasloca con il backup (sotto) | Non provato. Non ho trovato una procedura ufficiale per spostare un Worker con D1 e KV da un account all'altro |
 | **Dominio (OVHcloud)** | Chi lo ha comprato | Cambio di intestatario dall'area cliente OVHcloud. La zona DNS su Cloudflare si sposta con la [guida Cloudflare](https://developers.cloudflare.com/fundamentals/manage-domains/move-domain/) | Non provato: rileggere le pagine dei fornitori prima di farlo |
@@ -148,11 +148,11 @@ account non c'è nulla da configurare.
 
 ## 3. Pulizia finale (se Seppia lo desidera)
 
-- [ ] Pietro rimosso o lasciato collaboratore nell'app (Pannello → Accessi).
+- [ ] Pietro rimosso o lasciato collaboratore nell'app (Pannello → Ruoli nel ricettario).
 - [ ] Pietro rimosso dall'account Cloudflare e dal progetto Google Cloud, se sono stati passati.
 - [ ] **Rotazione dei segreti** dopo un passaggio di account: nuovo *client secret* su Google Cloud e
-      `npm run cloudflare:secrets -- --production --force`. `SESSION_SECRET` e `GIFT_PEPPER` non serve cambiarli.
-- [ ] Pietro cancella dal proprio computer la foto in `private/` e i backup locali, se Seppia lo preferisce.
+      `npm run cloudflare:secrets -- --production --force`. `SESSION_SECRET` non serve cambiarlo.
+- [ ] Pietro cancella dal proprio computer i backup e i file del QR in `private/`, se Seppia lo preferisce.
 
 ## 4. Manutenzione minima
 
@@ -172,10 +172,10 @@ account non c'è nulla da configurare.
 
 ## 5. Cosa non è (ancora) verificato
 
-- L'accesso con Google e il riscatto del regalo sono stati provati in locale con account finti, **non con account
-  veri**: la prova generale è in `OPERAZIONI_PIETRO.md` (A8).
+- L'accesso con Google e il trasferimento con il QR sono stati provati in locale con account finti, **non con account
+  veri**: il collaudo è in `AGGIORNAMENTO_PASTATA_SOCIAL.md`, passo 3.
 - I due automatismi del catalogo sono stati provati in locale contro l'API locale, non su GitHub con il sito vero.
 - La riscrittura delle ricette è stata provata solo con un modello simulato: la qualità del modello vero si vede
-  nella prova generale (`M10_AI_REWRITE.md` §9).
+  nel collaudo (`M10_AI_REWRITE.md` §9).
 - I passaggi degli account tecnici non sono stati provati. Le condizioni dei fornitori cambiano: prima di farli
   conviene rileggere le loro pagine.
