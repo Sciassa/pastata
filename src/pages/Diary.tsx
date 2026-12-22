@@ -124,29 +124,38 @@ function DiaryList() {
   return (
     <>
       <Invites onAccepted={onAccepted} />
-      <div className="row-actions diary__actions">
-        <Link to="/diario/nuova" className="btn btn--primary">
-          <Plus size={18} aria-hidden="true" /> Nuovo ricordo
-        </Link>
-        {entries.length > 0 && (
+      {entries.length > 0 && (
+        <div className="row-actions diary__actions">
+          <Link to="/diario/nuova" className="btn btn--primary">
+            <Plus size={18} aria-hidden="true" /> Nuovo ricordo
+          </Link>
           <Link to="/hall-of-fame" className="btn btn--ghost">
             Hall of Fame
           </Link>
-        )}
-        <Link to="/amici" className="btn btn--ghost">
-          <Users size={18} aria-hidden="true" /> Amici
-        </Link>
-        {entries.length > 0 && (
+          <Link to="/amici" className="btn btn--ghost">
+            <Users size={18} aria-hidden="true" /> Amici
+          </Link>
           <p className="diary__count t-small t-muted">
             {mine === 1 ? '1 ricordo' : `${mine} ricordi`}
             {entries.length > mine ? ` · ${entries.length - mine} ${entries.length - mine === 1 ? 'condiviso' : 'condivisi'} con te` : ''}
           </p>
-        )}
-      </div>
+        </div>
+      )}
       {entries.length === 0 ? (
-        <EmptyState title="Nessun ricordo" pose="diario">
-          <p>Quando ne cucini una, segnala qui: foto, chi c'era, voti, cosa hai cambiato. Resta tua: la condividi solo se inviti qualcuno.</p>
-        </EmptyState>
+        <EmptyState
+          title="Nessun ricordo"
+          pose="diario"
+          action={
+            <div className="row-actions">
+              <Link to="/diario/nuova" className="btn btn--primary">
+                <Plus size={18} aria-hidden="true" /> Nuovo ricordo
+              </Link>
+              <Link to="/amici" className="btn btn--ghost">
+                <Users size={18} aria-hidden="true" /> Amici
+              </Link>
+            </div>
+          }
+        />
       ) : (
         <ul className="archive album" role="list">
           {entries.map((e) => (

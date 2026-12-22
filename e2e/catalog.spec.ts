@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { fresh, noHorizontalOverflow, SLUG } from './helpers';
+import { fresh, loginAs, noHorizontalOverflow, SLUG } from './helpers';
 
 test('homepage: wordmark, mascotte, link alle ricette, ricetta del giorno', async ({ page }) => {
   await fresh(page);
@@ -126,9 +126,83 @@ test('il vecchio indirizzo della pagina Storia porta alla home, e nessun collega
 
 test('nessun testo del regalo o della prima pastata nelle pagine pubbliche', async ({ page }) => {
   await fresh(page);
-  for (const p of ['/', '/ricette', '/ricette/rigatoni-con-crema-di-peperoni-robiola-e-speck-vmp4', '/le-ricette-di-seppia', '/diario', '/amici', '/profilo', '/hall-of-fame', '/guida', '/privacy', '/regalo']) {
+  for (const p of ['/', '/ricette', '/ricette/rigatoni-con-crema-di-peperoni-robiola-e-speck-vmp4', '/le-ricette-di-seppia', '/diario', '/amici', '/profilo', '/hall-of-fame', '/guida', '/privacy', '/crediti', '/regalo']) {
     await page.goto(p);
     await expect(page.locator('#main h1, #main h2').first()).toBeVisible();
     await expect(page.locator('body'), p).not.toContainText(/#001|dove tutto è iniziato|la nostra storia|prima pastata|buon natale|cartolina|dedica|il ricettario di seppia|quaderno|edizione 001|22\.12\.2026|scarta il regalo|a tavola|in cucina\?/i);
   }
+});
+
+const RETIRED = ['Ricettario originale', 'Solo spesa semplice', 'Niente sperimentali'];
+
+test('filtri tolti: non ci sono più in catalogo ed estrazione, e quelli salvati non nascondono ricette', async ({ page, isMobile }) => {
+  await fresh(page, '/ricette');
+  const count = page.locator('.results-count');
+  await expect(count).toHaveText(/^\d+ ricette$/);
+  const all = (await count.textContent())!;
+  if (isMobile) await page.getByRole('button', { name: /Filtri/ }).click();
+  const scope = isMobile ? page.getByRole('dialog') : page.locator('.catalog__side');
+  await expect(scope.getByRole('group', { name: 'Provenienza' }).getByRole('button')).toHaveText(['Le ricette di Seppia']);
+  await expect(scope.getByRole('group', { name: 'Spesa' })).toHaveCount(0);
+  for (const name of RETIRED) await expect(page.getByRole('button', { name })).toHaveCount(0);
+  for (const g of ['Tempo totale massimo', 'Preferenze', 'Tipo', 'Le tue raccolte']) await expect(scope.getByRole('group', { name: g })).toBeVisible();
+
+  // un vecchio indirizzo mostra tutto, perde i parametri tolti e tiene quelli validi
+  await page.goto('/ricette?spesa=A&da=originale');
+  await expect(count).toHaveText(all);
+  await expect(page).toHaveURL(/\/ricette$/);
+  await page.goto('/ricette?spesa=B&minuti=20');
+  await expect(page).toHaveURL(/\/ricette\?minuti=20$/);
+
+  // filtri del catalogo salvati nella scheda da una versione precedente
+  await page.evaluate(() => sessionStorage.setItem('pastata:catalog-filters', 'spesa=A&da=originale'));
+  await page.goto('/ricette');
+  await expect(count).toHaveText(all);
+  await expect(page.locator('.active-chips')).toHaveCount(0);
+
+  // filtri dell'estrazione salvati sul dispositivo: quelli tolti si ignorano, gli altri restano
+  const total = all.match(/\d+/)![0];
+  const save = (f: object) => page.evaluate((v) => localStorage.setItem('pastata:draw-filters', JSON.stringify(v)), f);
+  const old = { q: '', ingredients: [], costMax: null, speedMin: null, complexityMax: null, timeMax: null, availMax: 'A', from: 'originale', categories: [], diets: [], collection: null, sort: 'numero' };
+  await save(old);
+  await page.goto('/estrai');
+  await expect(page.getByRole('radio', { name: /Tutte/ })).toHaveAttribute('aria-checked', 'true');
+  await page.getByRole('radio', { name: /Con filtri/ }).click();
+  await expect(page.locator('.draw__note')).toContainText(`${total} ricette incluse.`);
+  for (const name of RETIRED) await expect(page.getByRole('button', { name })).toHaveCount(0);
+  await expect(page.locator('.draw__filters').getByRole('button', { name: 'Azzera' })).toHaveCount(0);
+  await save({ ...old, timeMax: 20 });
+  await page.goto('/estrai');
+  await expect(page.getByRole('radio', { name: /Con filtri/ })).toHaveAttribute('aria-checked', 'true');
+  await expect(page.locator('.draw__filters').getByRole('button', { name: '20 min' })).toHaveAttribute('aria-pressed', 'true');
+  await page.getByRole('button', { name: 'Le ricette di Seppia' }).click();
+  await expect(page.getByRole('button', { name: 'Le ricette di Seppia' })).toHaveAttribute('aria-pressed', 'true');
+  expect(await page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('pastata:draw-filters')!)))).not.toContain('availMax');
+});
+
+test('profilo: nessuno stato tecnico; le attribuzioni stanno nella pagina Crediti', async ({ page }) => {
+  await fresh(page, '/profilo');
+  for (const signedIn of [false, true]) {
+    if (signedIn) await loginAs(page, 'anna@example.com', null, 'Anna');
+    await expect(page.getByRole('heading', { name: 'Aspetto' })).toBeVisible();
+    for (const t of [/Stato del servizio/, /Database/, /anche offline$/, /Archivo/, /Open Font/, /non risponde/]) await expect(page.locator('main').getByText(t)).toHaveCount(0);
+    await expect(page.locator('main').getByRole('link', { name: signedIn ? 'Informativa' : 'Privacy' })).toBeVisible();
+  }
+  await page.goto('/');
+  await page.getByRole('navigation', { name: 'Altre pagine' }).getByRole('link', { name: 'Crediti' }).click();
+  await expect(page.getByRole('heading', { name: 'Crediti', level: 1 })).toBeVisible();
+  await expect(page.locator('main')).toContainText('SIL Open Font License');
+});
+
+test('diario vuoto: illustrazione, titolo e azione, senza spiegazioni ripetute', async ({ page }) => {
+  await fresh(page, '/diario');
+  await loginAs(page, 'anna@example.com', null, 'Anna');
+  const empty = page.locator('.state');
+  await expect(empty.getByRole('heading', { name: 'Nessun ricordo' })).toBeVisible();
+  await expect(empty.locator('.state__mascot')).toBeVisible();
+  await expect(empty.locator('p')).toHaveCount(0);
+  await expect(page.getByText('Visibile solo a te e a chi inviti.')).toHaveCount(1);
+  await expect(page.getByRole('link', { name: 'Nuovo ricordo' })).toHaveCount(1);
+  await empty.getByRole('link', { name: 'Nuovo ricordo' }).click();
+  await expect(page).toHaveURL(/\/diario\/nuova$/);
 });

@@ -36,7 +36,7 @@ const PERSONAL = [
 ];
 
 /** Pagine che non si interrompono per creare il profilo: prima si conferma il QR, poi si passa dal profilo. */
-const NO_ONBOARDING = ['/regalo', '/auth/callback', '/privacy', '/benvenuto', '/demo'];
+const NO_ONBOARDING = ['/regalo', '/auth/callback', '/privacy', '/crediti', '/benvenuto', '/demo'];
 
 function useOnline() {
   const [online, setOnline] = useState(() => (typeof navigator === 'undefined' ? true : navigator.onLine));

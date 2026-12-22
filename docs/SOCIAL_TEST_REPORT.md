@@ -16,15 +16,20 @@ solo QR, contenuti personali tolti, testi riscritti, ritorno indietro bloccato p
 | Tipi, lint, catalogo | nessun errore; 228 ricette valide (213 attive) |
 | Sito e script (unità) | **220 su 220** |
 | Server: Worker + D1 + KV emulati | **275 su 275** (di cui 26 sul QR) |
-| Browser, sito con backend di prova | **103 superate, 1 saltata di proposito** |
+| Browser, sito con backend di prova | **109 superate, 1 saltata di proposito** |
 | Browser, demo | **22 su 22** |
-| Browser, stack vero in locale | **22 su 22** |
+| Browser, stack vero in locale | **23 su 23** |
 | Build, build demo, `deploy:check` (prova e produzione) | ok; nulla è stato pubblicato |
 | QR | creato con `gift:qr`, riletto da PNG e SVG, verificato con `gift:check` senza usarlo, poi usato: tutto sul database locale con un codice `TEST` |
 | QA visiva | 22 pagine × 8 formati (320×568 → 3440×1440, compresi 390×844, 412×915, 768×1024, 1440×900, 1920×1080): 176 controlli, 0 problemi. Prima/dopo in `docs/qa/revisione-finale/` |
 
 La CI (Linux e Windows) ripete tipi, lint, unità, server, build e prove della demo. Le prove del sito e dello stack
 vero girano in locale.
+
+Ritocchi dopo il collaudo della prova (solo interfaccia, schermate `ritocchi-*.webp`): tolti i filtri «Ricettario
+originale», «Solo spesa semplice» e «Niente sperimentali», lo «Stato del servizio» dal profilo e la spiegazione nel
+diario vuoto; le attribuzioni stanno in `/crediti`. I filtri tolti si ignorano anche se arrivano da un vecchio indirizzo
+o dalle preferenze salvate sul dispositivo. Un avviso nel profilo compare solo se il server non risponde.
 
 Difetti trovati dalle prove e corretti durante la revisione:
 

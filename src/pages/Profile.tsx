@@ -108,6 +108,7 @@ export default function Profile() {
     <div className="page wrap profile">
       <h1 className="sr-only">Profilo</h1>
       {signedIn && profile ? <Identity /> : <GuestIntro />}
+      {(signedIn || status !== 'offline') && <ServiceNotice />}
       <div className="profile-cols">
         <div className="profile-col">
           <Collections />
@@ -116,24 +117,12 @@ export default function Profile() {
         <div className="profile-col">
           {status === 'user' && <FriendsPreview />}
           {status === 'user' && <PhotoSpace />}
-          {signedIn ? <PrivacyAndAccount /> : <LocalData />}
+          {!signedIn && <LocalData />}
+          <Appearance />
         </div>
         <div className="profile-col">
-          <Appearance />
           <Install />
-          <Status />
-          <section className="band" aria-labelledby="h-about">
-            <h2 id="h-about" className="t-h3">
-              Informazioni
-            </h2>
-            <p className="t-small t-muted">
-              Ogni ricetta rimanda alla sua fonte. Testi, illustrazioni, marchio e mascotte sono originali. Le stelle sono valutazioni editoriali, non recensioni. Carattere: Archivo (SIL Open Font License).
-            </p>
-            <p className="t-small row-actions">
-              
-              <Link to="/privacy">Privacy</Link>
-            </p>
-          </section>
+          {signedIn && <PrivacyAndAccount />}
         </div>
       </div>
     </div>
@@ -638,46 +627,16 @@ function Install() {
   );
 }
 
-function Status() {
-  const { sync, recipes } = useCatalog();
+/** Si vede solo quando il server non risponde davvero: con tutto a posto non c'è niente da dire. */
+function ServiceNotice() {
+  const { sync } = useCatalog();
   const { status } = useAuth();
+  // Per chi non è entrato lo dice già l'intestazione della pagina.
+  if (status === 'unconfigured' || status === 'loading' || (sync !== 'unavailable' && status !== 'offline')) return null;
   return (
-    <section className="band" id="stato" aria-labelledby="h-status">
-      <h2 id="h-status" className="t-h3">
-        Stato del servizio
-      </h2>
-      <dl className="status-list t-small">
-        <div>
-          <dt>Ricettario</dt>
-          <dd>{recipes.length} ricette disponibili, anche offline</dd>
-        </div>
-        <div>
-          <dt>Database</dt>
-          <dd>
-            {status === 'unconfigured'
-              ? 'non configurato'
-              : sync === 'synced'
-                ? 'raggiungibile'
-                : sync === 'syncing'
-                  ? 'collegamento…'
-                  : sync === 'unavailable'
-                    ? 'non risponde'
-                    : 'in attesa'}
-          </dd>
-        </div>
-        <div>
-          <dt>Accesso</dt>
-          <dd>{status === 'user' ? 'attivo' : status === 'unconfigured' ? 'non configurato' : status === 'offline' ? 'non verificabile' : 'non effettuato'}</dd>
-        </div>
-      </dl>
-      {sync === 'unavailable' && status !== 'unconfigured' && (
-        <div className="callout">
-          <p className="t-small">
-            Il server non risponde. Può dipendere dalla connessione o dal limite giornaliero del servizio, che si azzera a mezzanotte (UTC). Le ricette restano consultabili e i tuoi dati sono al sicuro.
-          </p>
-        </div>
-      )}
-    </section>
+    <div className="callout profile-notice" role="status">
+      <p className="t-small">Il server non risponde. Le ricette restano consultabili; diario, foto e amici tornano disponibili appena il collegamento riprende.</p>
+    </div>
   );
 }
 
@@ -692,7 +651,7 @@ function LocalData() {
       <h2 id="h-local" className="t-h3">
         Dati su questo dispositivo
       </h2>
-      <p className="t-small t-muted">Raccolte, lista della spesa e dispensa sono salvate solo su questo dispositivo.</p>
+      <p className="t-small t-muted">Raccolte, lista della spesa e dispensa sono salvate solo su questo dispositivo. <Link to="/privacy">Privacy</Link></p>
       <div className="row-actions">
         <button type="button" className="btn btn--ghost" onClick={exportLocal}>
           <Download size={18} aria-hidden="true" /> Esporta

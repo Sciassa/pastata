@@ -47,6 +47,7 @@ const routes: RouteObject[] = [
       { path: 'amici', lazy: lazy(() => import('./pages/Friends')) },
       { path: 'notifiche', lazy: lazy(() => import('./pages/Notifications')) },
       { path: 'privacy', lazy: lazy(() => import('./pages/Privacy')) },
+      { path: 'crediti', lazy: lazy(() => import('./pages/Credits')) },
       { path: 'auth/callback', lazy: lazy(() => import('./pages/AuthCallback')) },
       // Solo nel build demo: nel build live la route non esiste e la pagina non entra nel bundle.
       ...(__DEMO__ ? [{ path: 'demo', lazy: lazy(() => import('./pages/Demo')) }] : []),

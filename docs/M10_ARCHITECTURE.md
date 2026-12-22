@@ -128,7 +128,7 @@ Non contiene email, identificativi Google, sessioni, bozze, racconti originali, 
 - **Badge «Ricetta di Seppia»** (`SeppiaBadge` in `src/components/Brand.tsx`): piccola mascotte disegnata, niente
   emoji né immagini esterne. Compare su card, scheda, estrazione, preferiti, diario, Hall of Fame. Nelle card
   strette diventa «di Seppia» per non coprire nulla.
-- **Filtro «Provenienza»** nel catalogo: Tutte / Ricettario originale / Le ricette di Seppia, con conteggi veri.
+- **Filtro «Le ricette di Seppia»** (gruppo Provenienza) in catalogo ed estrazione: si accende e si spegne, di base si vedono tutte.
 - **Editor** (`src/pages/SeppiaEditor.tsx`): sei passi (La ricetta, Ingredienti, Procedimento, Tempi e voti, Da
   bere e disegno, Anteprima). I campi sono gli stessi dell'editor del pannello (`src/components/RecipeFields.tsx`):
   una sola logica, due schermate.

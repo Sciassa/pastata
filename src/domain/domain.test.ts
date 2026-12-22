@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { makeRecipe } from '@/test/fixtures';
 import { scaleIngredients, formatQuantity, formatNumber, scalingNotes, servingsFromParam } from './scaling';
 import { speedFromMinutes, ratingLabel } from './ratings';
-import { applyFilters, EMPTY_FILTERS, filtersToParams, paramsToFilters, searchScore } from './filters';
+import { activeFilterCount, applyFilters, currentFilters, EMPTY_FILTERS, filtersToParams, hasRetiredParams, paramsToFilters, searchScore, type Filters } from './filters';
 import { drawRecipe, seeded } from './draw';
 import { aggregate, shoppingText } from './shopping';
 import { matchPantry } from './pantry';
@@ -333,12 +333,21 @@ describe('reperibilità', () => {
     expect(classifyAvailability([ing('panko', true)]).level).toBe('A');
     expect(classifyAvailability([ing('kefalotyri o pecorino grattugiato')]).level).toBe('A');
   });
-  it('filtro e URL', () => {
+  it('i filtri tolti (spesa, ricettario originale) non nascondono più ricette: né dagli indirizzi, né dai filtri salvati', () => {
     const plain = makeRecipe();
     const exotic = makeRecipe({ availability: { level: 'C', adaptedLevel: 'A', special: [] } });
-    const f = { ...EMPTY_FILTERS, availMax: 'B' as const };
-    expect(applyFilters([plain, exotic], f)).toEqual([plain]);
-    expect(paramsToFilters(filtersToParams(f), { categories: [], diets: [] }).availMax).toBe('B');
+    const old = new URLSearchParams('spesa=A&da=originale&minuti=120');
+    expect(hasRetiredParams(old)).toBe(true);
+    const f = paramsToFilters(old, { categories: [], diets: [] });
+    expect(f).toEqual({ ...EMPTY_FILTERS, timeMax: 120 });
+    expect(filtersToParams(f).toString()).toBe('minuti=120');
+    expect(hasRetiredParams(new URLSearchParams('da=seppia&minuti=20'))).toBe(false);
+    const saved = currentFilters({ ...EMPTY_FILTERS, timeMax: 120, availMax: 'A', from: 'originale' } as unknown as Filters);
+    expect(saved).toEqual({ ...EMPTY_FILTERS, timeMax: 120 });
+    expect(activeFilterCount(saved)).toBe(1);
+    expect(applyFilters([plain, exotic], saved)).toHaveLength(2);
+    // Salvati da una versione che non aveva ancora tutti i campi, oppure ancora validi
+    expect(currentFilters({ ingredients: ['limone'], categories: [], from: 'seppia' } as unknown as Filters)).toEqual({ ...EMPTY_FILTERS, ingredients: ['limone'], from: 'seppia' });
   });
 });
 

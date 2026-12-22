@@ -97,6 +97,22 @@ test('ospite: il sito pubblico si apre, il diario chiede l’accesso, l’API no
   expect(health).toMatchObject({ ok: true, environment: 'local', accounts: 'aperti' });
 });
 
+test('profilo: l’avviso «server non risponde» compare solo quando il server non risponde davvero', async ({ page }) => {
+  await page.goto('/profilo');
+  await expect(page.getByRole('heading', { name: 'Accedi al tuo profilo' })).toBeVisible();
+  await page.waitForLoadState('networkidle');
+  await expect(page.getByText(/Il server non risponde/)).toHaveCount(0);
+  await page.route('**/api/catalog/rows', (r) => r.abort());
+  await page.goto('/profilo');
+  await expect(page.locator('.profile-notice')).toContainText('Il server non risponde. Le ricette restano consultabili');
+  await page.unroute('**/api/catalog/rows');
+  // server del tutto irraggiungibile: un solo messaggio, quello in testa alla pagina
+  await page.route('**/api/**', (r) => r.abort());
+  await page.goto('/profilo');
+  await expect(page.getByRole('heading', { name: 'Il server non risponde' })).toBeVisible();
+  await expect(page.locator('.profile-notice')).toHaveCount(0);
+});
+
 test('accesso annullato: si torna al sito senza sessione', async ({ page }) => {
   await page.goto('/diario');
   await page.getByRole('button', { name: 'Accedi con Google' }).first().click();

@@ -45,7 +45,7 @@ export function SignedInOnly({ children, what = 'il diario' }: { children: React
   if (status === 'user') return <>{children}</>;
   if (status === 'unconfigured')
     return (
-      <EmptyState title="Accesso non ancora attivo" pose="seppia" action={<Link to="/profilo#stato" className="btn btn--ghost">Dettagli</Link>}>
+      <EmptyState title="Accesso non ancora attivo" pose="seppia" action={<Link to="/ricette" className="btn btn--ghost">Ricette</Link>}>
         <p>Le ricette sono già consultabili.</p>
       </EmptyState>
     );
@@ -60,9 +60,6 @@ export function SignedInOnly({ children, what = 'il diario' }: { children: React
         }
       >
         <p>Controlla la connessione. Le ricette restano consultabili.</p>
-        <p>
-          <Link to="/profilo#stato">Stato del servizio</Link>
-        </p>
       </ErrorState>
     );
   return (

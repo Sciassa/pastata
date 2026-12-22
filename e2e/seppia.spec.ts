@@ -74,8 +74,13 @@ test('sezione pubblica: chiunque legge la ricetta di esempio con il suo segno, n
   await expect(page).toHaveURL(/da=seppia/);
   if (isMobile) await page.getByRole('button', { name: /Mostra 1 ricetta/ }).click();
   await expect(page.locator('.results-count')).toHaveText('1 ricetta');
-  await page.goto('/ricette?da=originale');
-  await expect(page.locator('.results-count')).toHaveText(`${total - 1} ricette`);
+  // si spegne con lo stesso comando e tornano tutte
+  if (isMobile) await page.getByRole('button', { name: /Filtri/ }).click();
+  await expect(scope.getByRole('button', { name: 'Le ricette di Seppia' })).toHaveAttribute('aria-pressed', 'true');
+  await scope.getByRole('button', { name: 'Le ricette di Seppia' }).click();
+  if (isMobile) await page.getByRole('button', { name: /^Mostra / }).click();
+  await expect(page.locator('.results-count')).toHaveText(`${total} ricette`);
+  await expect(page).not.toHaveURL(/da=/);
 
   // l'editor non si apre: né da ospite, né da chi ha un ruolo ma non ha ricevuto il regalo
   await page.goto('/le-ricette-di-seppia/nuova');

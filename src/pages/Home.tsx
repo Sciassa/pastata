@@ -189,6 +189,7 @@ export default function HomePage() {
             <Link to="/guida">Guida alla pastata</Link>
             <Link to="/profilo">Profilo</Link>
             <Link to="/privacy">Privacy</Link>
+            <Link to="/crediti">Crediti</Link>
           </nav>
         </div>
       </footer>

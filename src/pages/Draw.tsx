@@ -4,7 +4,7 @@ import { Dices, RotateCcw, SlidersHorizontal } from 'lucide-react';
 import { useCatalog } from '@/state/catalog';
 import { useCollections } from '@/state/collections';
 import { createStore, useStore } from '@/state/storage';
-import { activeFilterCount, applyFilters, EMPTY_FILTERS, type Filters } from '@/domain/filters';
+import { activeFilterCount, applyFilters, currentFilters, EMPTY_FILTERS, type Filters } from '@/domain/filters';
 import { drawRecipe, reelSequence } from '@/domain/draw';
 import { ingredientVocabulary } from '@/domain/pantry';
 import type { Recipe } from '@/domain/schema';
@@ -30,7 +30,8 @@ export default function Draw() {
   const { recipes, ready } = useCatalog();
   const { sets } = useCollections();
   const recent = useStore(recentStore);
-  const f = useStore(drawFilters);
+  const saved = useStore(drawFilters);
+  const f = useMemo(() => currentFilters(saved), [saved]);
   const [useFilters, setUseFilters] = useState(() => activeFilterCount(f) > 0);
   const [phase, setPhase] = useState<Phase>('idle');
   const [display, setDisplay] = useState<number | null>(null);
@@ -85,7 +86,7 @@ export default function Draw() {
     });
   };
 
-  const set = (patch: Partial<Filters>) => drawFilters.set((cur) => ({ ...cur, ...patch }));
+  const set = (patch: Partial<Filters>) => drawFilters.set((cur) => ({ ...currentFilters(cur), ...patch }));
   const nFilters = activeFilterCount(f);
 
   return (

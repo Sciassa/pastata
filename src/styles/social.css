@@ -407,6 +407,9 @@
     text-decoration: underline;
   }
 }
+.profile-notice {
+  margin-top: var(--s-4);
+}
 .profile-cols {
   display: grid;
   gap: 0 var(--s-7);
