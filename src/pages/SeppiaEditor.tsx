@@ -50,27 +50,27 @@ function writeLocal(id: string, v: LocalCopy | null) {
 }
 
 const PAUSED_TEXT: Record<RewritePaused, string> = {
-  demo: 'Nella versione demo l’aiutante non c’è: questo è solo il riordino automatico (passaggi separati, maiuscole e punteggiatura). Nella versione vera riscrive davvero.',
-  off: 'Oggi il nostro aiutante è in pausa. Puoi continuare a scrivere la ricetta a mano o riprovare più tardi.',
-  limit: 'Per oggi l’aiutante ha finito le riscritture. Puoi continuare a scrivere la ricetta a mano o riprovare domani.',
-  quota: 'Per oggi l’aiutante ha finito le riscritture. Puoi continuare a scrivere la ricetta a mano o riprovare domani.',
-  busy: 'Oggi il nostro aiutante è in pausa. Puoi continuare a scrivere la ricetta a mano o riprovare più tardi.',
-  model: 'Oggi il nostro aiutante è in pausa. Puoi continuare a scrivere la ricetta a mano o riprovare più tardi.',
-  timeout: 'L’aiutante ci ha messo troppo. Puoi continuare a scrivere la ricetta a mano o riprovare.',
-  unreadable: 'L’aiutante ha risposto in modo confuso e non mi fido. Puoi continuare a scrivere la ricetta a mano o riprovare.',
-  error: 'Oggi il nostro aiutante è in pausa. Puoi continuare a scrivere la ricetta a mano o riprovare più tardi.',
+  demo: 'Nella demo la riscrittura non è disponibile: questo è solo un riordino automatico di passaggi, maiuscole e punteggiatura.',
+  off: 'Riscrittura non disponibile al momento. Puoi continuare a mano o riprovare più tardi.',
+  limit: 'Hai raggiunto il limite di riscritture per oggi. Puoi continuare a mano o riprovare domani.',
+  quota: 'Hai raggiunto il limite di riscritture per oggi. Puoi continuare a mano o riprovare domani.',
+  busy: 'Riscrittura non disponibile al momento. Puoi continuare a mano o riprovare più tardi.',
+  model: 'Riscrittura non disponibile al momento. Puoi continuare a mano o riprovare più tardi.',
+  timeout: 'La riscrittura ha richiesto troppo tempo. Puoi continuare a mano o riprovare.',
+  unreadable: 'La riscrittura non è affidabile. Puoi continuare a mano o riprovare.',
+  error: 'Riscrittura non disponibile al momento. Puoi continuare a mano o riprovare più tardi.',
 };
 
 export default function SeppiaEditor() {
   const { id } = useParams();
-  usePageTitle(id ? 'Modifica la ricetta' : 'Nuova ricetta di Seppia', { noindex: true });
+  usePageTitle(id ? 'Modifica la ricetta' : 'Nuova ricetta', { noindex: true });
   const { status, can, backend } = useAuth();
-  if (status === 'loading' || !backend) return <Loading label="Apro il quaderno" />;
+  if (status === 'loading' || !backend) return <Loading label="Caricamento" />;
   if (!can('seppia'))
     return (
       <div className="page wrap page--narrow">
         <EmptyState
-          title="Questa parte è solo di Seppia"
+          title="Accesso riservato"
           pose="seppia"
           action={
             status === 'guest' ? (
@@ -82,7 +82,7 @@ export default function SeppiaEditor() {
             )
           }
         >
-          <p>Le ricette di questa sezione le scrive e le modifica soltanto chi ha ricevuto il regalo. Tutti gli altri le leggono e le cucinano.</p>
+          <p>Solo Seppia può aggiungere e modificare queste ricette.</p>
         </EmptyState>
       </div>
     );
@@ -114,11 +114,11 @@ function Starter({ backend }: { backend: Backend }) {
   if (to) return <Navigate to={`/le-ricette-di-seppia/${to}/modifica`} replace />;
   if (failed)
     return (
-      <ErrorState title="Non sono riuscito ad aprire una pagina nuova" action={<Link to="/le-ricette-di-seppia" className="btn btn--ink">Torna alle tue ricette</Link>}>
+      <ErrorState title="Ricetta non creata" action={<Link to="/le-ricette-di-seppia" className="btn btn--ink">Torna alle tue ricette</Link>}>
         <p>Controlla la connessione e riprova.</p>
       </ErrorState>
     );
-  return <Loading label="Preparo una pagina bianca" />;
+  return <Loading label="Caricamento" />;
 }
 
 function Loader({ id, backend }: { id: string; backend: Backend }) {
@@ -131,17 +131,17 @@ function Loader({ id, backend }: { id: string; backend: Backend }) {
   useEffect(load, [load]);
   if (error === 'missing')
     return (
-      <EmptyState title="Questa ricetta non c’è più" action={<Link to="/le-ricette-di-seppia" className="btn btn--ink">Le tue ricette</Link>}>
-        <p>Forse l’hai eliminata da un altro dispositivo.</p>
+      <EmptyState title="Ricetta non trovata" action={<Link to="/le-ricette-di-seppia" className="btn btn--ink">Le tue ricette</Link>}>
+        <p>Potrebbe essere stata eliminata da un altro dispositivo.</p>
       </EmptyState>
     );
   if (error)
     return (
-      <ErrorState title="Il quaderno non si apre" action={<button type="button" className="btn btn--ink" onClick={load}>Riprova</button>}>
-        <p>Sei offline, oppure il server non risponde.</p>
+      <ErrorState title="Ricetta non caricata" action={<button type="button" className="btn btn--ink" onClick={load}>Riprova</button>}>
+        <p>Controlla la connessione.</p>
       </ErrorState>
     );
-  if (!work) return <Loading label="Apro la ricetta" />;
+  if (!work) return <Loading label="Caricamento" />;
   return <Editor initial={work} backend={backend} />;
 }
 
@@ -260,7 +260,7 @@ function Editor({ initial, backend }: { initial: SeppiaWork; backend: Backend })
         setSaveState('saved');
       }
     } catch {
-      toast.show('Non riesco a leggere l’ultima versione: controlla la connessione.', { tone: 'error' });
+      toast.show('Ultima versione non caricata: controlla la connessione.', { tone: 'error' });
     } finally {
       setBusy(false);
     }
@@ -275,7 +275,7 @@ function Editor({ initial, backend }: { initial: SeppiaWork; backend: Backend })
     setBusy(true);
     try {
       if (!(await flush())) {
-        if (!blocked.current) toast.show('Prima devo salvare le ultime modifiche: controlla la connessione.', { tone: 'error' });
+        if (!blocked.current) toast.show('Modifiche non ancora salvate: controlla la connessione.', { tone: 'error' });
         return;
       }
       await what();
@@ -295,7 +295,7 @@ function Editor({ initial, backend }: { initial: SeppiaWork; backend: Backend })
       rev.current = w.rev;
       writeLocal(id, null);
       await reload();
-      toast.show(w.state === 'archived' ? 'Modifiche salvate: la ricetta resta archiviata.' : 'Pubblicata: ora la vedono tutti.');
+      toast.show(w.state === 'archived' ? 'Modifiche salvate. La ricetta resta archiviata.' : 'Ricetta pubblicata.');
       navigate(w.state === 'archived' ? '/le-ricette-di-seppia' : `/ricette/${w.published?.slug ?? id}`);
     }, 'Pubblicazione non riuscita: controlla la connessione e riprova.');
 
@@ -308,7 +308,7 @@ function Editor({ initial, backend }: { initial: SeppiaWork; backend: Backend })
       setDraftState(w.draft);
       setTextState(w.originalText);
       writeLocal(id, null);
-      toast.show('Modifiche annullate: resta la versione pubblicata.');
+      toast.show('Modifiche annullate.');
     }, 'Operazione non riuscita: riprova.');
 
   const setStatus = (status: 'active' | 'archived') =>
@@ -317,7 +317,7 @@ function Editor({ initial, backend }: { initial: SeppiaWork; backend: Backend })
       rev.current = w.rev;
       setMeta((m) => ({ ...w, rewrite: m.rewrite }));
       await reload();
-      toast.show(status === 'archived' ? 'Archiviata: non compare più nel ricettario, ma resta nel tuo quaderno.' : 'Ripristinata: è di nuovo nel ricettario.');
+      toast.show(status === 'archived' ? 'Ricetta archiviata.' : 'Ricetta ripristinata.');
     }, 'Operazione non riuscita: riprova.');
 
   const remove = () =>
@@ -342,7 +342,7 @@ function Editor({ initial, backend }: { initial: SeppiaWork; backend: Backend })
         <p className="seppia-editor__status t-small" aria-live="polite">
           <SaveBadge state={saveState} onRetry={() => void flush()} />
           <span className="t-faint">
-            {meta.state === 'draft' ? 'Bozza privata: la vedi solo tu.' : meta.state === 'archived' ? 'Archiviata: non è nel ricettario.' : 'Pubblicata. Le modifiche restano private finché non le pubblichi.'}
+            {meta.state === 'draft' ? 'Bozza visibile solo a te.' : meta.state === 'archived' ? 'Archiviata, non visibile nel ricettario.' : 'Pubblicata. Le modifiche sono visibili solo a te finché non le pubblichi.'}
           </span>
         </p>
       </header>
@@ -350,14 +350,14 @@ function Editor({ initial, backend }: { initial: SeppiaWork; backend: Backend })
       {saveState === 'conflict' && (
         <div className="callout callout--warn" role="alert">
           <p>
-            <strong>Questa ricetta è cambiata da un altro dispositivo.</strong> Per non sovrascrivere nulla mi sono fermato: scegli quale versione tenere.
+            <strong>Questa ricetta è cambiata da un altro dispositivo.</strong> Scegli quale versione tenere.
           </p>
           <div className="row-actions">
             <button type="button" className="btn btn--ink" disabled={busy} onClick={() => void resolve(false)}>
               Carica l’ultima versione
             </button>
             <button type="button" className="btn btn--ghost" disabled={busy} onClick={() => void resolve(true)}>
-              Tieni quella che vedo qui
+              Mantieni questa versione
             </button>
           </div>
         </div>
@@ -377,16 +377,16 @@ function Editor({ initial, backend }: { initial: SeppiaWork; backend: Backend })
         {step === 0 && (
           <>
             <div className="field">
-              <label htmlFor="s-title">Come si chiama</label>
+              <label htmlFor="s-title">Titolo</label>
               <input id="s-title" className="input" value={draft.title} onChange={(e) => setDraft({ title: e.target.value })} maxLength={120} placeholder="es. Mezze maniche della domenica sera" />
             </div>
             <div className="field">
-              <label htmlFor="s-desc">In due righe</label>
-              <textarea id="s-desc" className="input" rows={2} value={draft.description} onChange={(e) => setDraft({ description: e.target.value })} maxLength={400} placeholder="Cosa la rende buona, a chi piace, quando la fai." />
+              <label htmlFor="s-desc">Descrizione breve</label>
+              <textarea id="s-desc" className="input" rows={2} value={draft.description} onChange={(e) => setDraft({ description: e.target.value })} maxLength={400} placeholder="Ingredienti principali e caratteristiche del piatto." />
             </div>
             <div className="field">
-              <label htmlFor="s-story">La sua storia <span className="t-small t-faint">facoltativa</span></label>
-              <textarea id="s-story" className="input" rows={3} value={draft.story} onChange={(e) => setDraft({ story: e.target.value })} maxLength={1200} placeholder="Com’è nata, chi c’era, cosa è andato storto la prima volta." />
+              <label htmlFor="s-story">Note personali <span className="t-small t-faint">facoltative</span></label>
+              <textarea id="s-story" className="input" rows={3} value={draft.story} onChange={(e) => setDraft({ story: e.target.value })} maxLength={1200} placeholder="Origine o contesto della ricetta." />
             </div>
             <div className="field-grid">
               <div className="field">
@@ -410,9 +410,9 @@ function Editor({ initial, backend }: { initial: SeppiaWork; backend: Backend })
                 </select>
               </div>
               <div className="field">
-                <label htmlFor="s-serv">Per quante persone</label>
+                <label htmlFor="s-serv">Persone</label>
                 <input id="s-serv" className="input" type="number" inputMode="numeric" min={1} max={24} value={draft.servings} onChange={(e) => setDraft({ servings: Math.max(1, Math.min(24, Math.round(Number(e.target.value)) || 2)) })} />
-                <p className="t-small t-faint">Le dosi che scrivi valgono per queste persone; chi cucina poi le cambia da 1 a 8.</p>
+                <p className="t-small t-faint">Le dosi si riferiscono a questo numero di persone.</p>
               </div>
               <div className="field">
                 <label htmlFor="s-cui">Cucina</label>
@@ -426,18 +426,18 @@ function Editor({ initial, backend }: { initial: SeppiaWork; backend: Backend })
               </div>
               <div className="field">
                 <label htmlFor="s-region">Regione o ispirazione <span className="t-small t-faint">facoltativa</span></label>
-                <input id="s-region" className="input" value={draft.region} onChange={(e) => setDraft({ region: e.target.value })} maxLength={60} placeholder="es. Sicilia, cucina di nonna" />
+                <input id="s-region" className="input" value={draft.region} onChange={(e) => setDraft({ region: e.target.value })} maxLength={60} placeholder="es. Sicilia" />
               </div>
             </div>
             <TagInput id="s-tags" label="Parole chiave" values={draft.tags} onChange={(tags) => setDraft({ tags })} suggestions={['veloce', 'svuotafrigo', 'domenica', 'estiva', 'invernale', 'piccante', 'per ospiti', 'comfort']} placeholder="es. svuotafrigo, estiva…" />
             <div className="field">
               <label htmlFor="s-notes">Note <span className="t-small t-faint">facoltative</span></label>
-              <textarea id="s-notes" className="input" rows={2} value={draft.notes} onChange={(e) => setDraft({ notes: e.target.value })} maxLength={1200} placeholder="Consigli, avvertenze, cosa cambieresti." />
+              <textarea id="s-notes" className="input" rows={2} value={draft.notes} onChange={(e) => setDraft({ notes: e.target.value })} maxLength={1200} placeholder="Consigli e avvertenze." />
             </div>
             <div className="field">
-              <label htmlFor="s-link">Link da cui è partita l’idea <span className="t-small t-faint">facoltativo</span></label>
+              <label htmlFor="s-link">Link di ispirazione <span className="t-small t-faint">facoltativo</span></label>
               <input id="s-link" className="input" type="url" inputMode="url" value={draft.link} onChange={(e) => setDraft({ link: e.target.value.trim() })} maxLength={500} placeholder="https://…" />
-              <p className="t-small t-faint">Non serve: una ricetta tua non ha bisogno di una fonte.</p>
+              <p className="t-small t-faint">Solo se la ricetta si ispira a un’altra.</p>
             </div>
           </>
         )}
@@ -458,8 +458,8 @@ function Editor({ initial, backend }: { initial: SeppiaWork; backend: Backend })
                   <label className="mini-check">
                     <input type="checkbox" checked={g.optional} onChange={(e) => patch({ optional: e.target.checked })} /> facoltativo
                   </label>
-                  <select aria-label="Come cambia con le persone" className="input input--scale" value={g.scale ?? ''} onChange={(e) => patch({ scale: (e.target.value || undefined) as DraftIngredient['scale'] })}>
-                    <option value="">cambia in automatico</option>
+                  <select aria-label="Ricalcolo delle dosi" className="input input--scale" value={g.scale ?? ''} onChange={(e) => patch({ scale: (e.target.value || undefined) as DraftIngredient['scale'] })}>
+                    <option value="">automatico</option>
                     <option value="proportional">in proporzione</option>
                     <option value="byPiece">a pezzi interi</option>
                     <option value="toTaste">a piacere</option>
@@ -486,10 +486,10 @@ function Editor({ initial, backend }: { initial: SeppiaWork; backend: Backend })
               onApply={(steps) => setDraft({ steps })}
             />
             <h2 className="t-h3 seppia-editor__h">I passaggi</h2>
-            {draft.steps.length === 0 && <p className="t-small t-muted">Ancora nessun passaggio: raccontala qui sopra e fattela riscrivere, oppure aggiungili a mano.</p>}
+            {draft.steps.length === 0 && <p className="t-small t-muted">Nessun passaggio. Usa la riscrittura o aggiungili a mano.</p>}
             <StepRows<DraftStepInput> rows={draft.steps} onChange={(steps) => setDraft({ steps })} blank={() => ({ text: '', minutes: null, timerMin: null, technique: null })} max={24} />
             <p className="t-small t-faint">
-              Nei passaggi evita le dosi in cifre («200 g di…»): chi cucina per più o meno persone le vedrebbe sbagliate. Scrivi «metà del guanciale», «il resto», «tutta la panna».
+              Evita le dosi in cifre: non seguono il numero di persone. Scrivi per esempio «metà del guanciale» o «il resto».
             </p>
             <div className="field">
               <label htmlFor="s-var">Varianti <span className="t-small t-faint">una per riga, facoltative</span></label>
@@ -518,25 +518,25 @@ function Editor({ initial, backend }: { initial: SeppiaWork; backend: Backend })
               </div>
             </div>
             <AutoValue
-              label="Tempo in tutto"
+              label="Tempo totale"
               auto={v.total.suggested !== null ? `${v.total.suggested} min` : 'scrivi preparazione e cottura'}
               manual={v.total.manual}
               onMode={(m) => setDraft({ manual: toggle(draft.manual, 'total', m), times: { ...draft.times, total: m ? (draft.times.total ?? v.total.suggested) : null } })}
-              hint="Calcolato: preparazione più cottura. Cambialo se fai le due cose insieme."
+              hint="Preparazione più cottura. Modificalo se si sovrappongono."
             >
-              <input aria-label="Tempo in tutto, in minuti" className="input input--short" type="number" inputMode="numeric" min={1} max={600} value={draft.times.total ?? ''} onChange={(e) => setDraft({ times: { ...draft.times, total: e.target.value ? Number(e.target.value) : null } })} />
+              <input aria-label="Tempo totale, in minuti" className="input input--short" type="number" inputMode="numeric" min={1} max={600} value={draft.times.total ?? ''} onChange={(e) => setDraft({ times: { ...draft.times, total: e.target.value ? Number(e.target.value) : null } })} />
             </AutoValue>
             <AutoValue
               label="Velocità"
-              auto={v.speed.suggested ? `${v.speed.suggested} su 5 · ${RATING_LABELS.speed[v.speed.suggested]}` : 'dipende dal tempo in tutto'}
+              auto={v.speed.suggested ? `${v.speed.suggested} su 5 · ${RATING_LABELS.speed[v.speed.suggested]}` : 'dipende dal tempo totale'}
               manual={v.speed.manual}
               onMode={(m) => setDraft({ manual: toggle(draft.manual, 'speed', m), ratings: { ...draft.ratings, speed: m ? (draft.ratings.speed ?? v.speed.suggested) : null } })}
-              hint="Calcolata dal tempo in tutto, come per le altre ricette."
+              hint="Calcolata dal tempo totale."
             >
               <RatingChoice kind="speed" legend="Velocità scelta da te" value={draft.ratings.speed} onChange={(n) => setDraft({ ratings: { ...draft.ratings, speed: n } })} />
             </AutoValue>
-            <RatingChoice kind="cost" legend="Quanto costa" value={draft.ratings.cost} onChange={(n) => setDraft({ ratings: { ...draft.ratings, cost: n } })} />
-            <RatingChoice kind="complexity" legend="Quanto è difficile" value={draft.ratings.complexity} onChange={(n) => setDraft({ ratings: { ...draft.ratings, complexity: n } })} />
+            <RatingChoice kind="cost" legend="Costo" value={draft.ratings.cost} onChange={(n) => setDraft({ ratings: { ...draft.ratings, cost: n } })} />
+            <RatingChoice kind="complexity" legend="Difficoltà" value={draft.ratings.complexity} onChange={(n) => setDraft({ ratings: { ...draft.ratings, complexity: n } })} />
             <label className="mini-check">
               <input type="checkbox" checked={draft.spicy} onChange={(e) => setDraft({ spicy: e.target.checked })} /> È piccante
             </label>
@@ -545,13 +545,13 @@ function Editor({ initial, backend }: { initial: SeppiaWork; backend: Backend })
               auto={v.allergens.suggested.length ? ALLERGENS.filter((a) => v.allergens.suggested.some((h) => h.allergen === a)).map((a) => ALLERGEN_LABEL[a]).join(', ') : names.length ? 'nessuno dei principali' : 'dipendono dagli ingredienti'}
               manual={v.allergens.manual}
               onMode={(m) => setDraft({ manual: toggle(draft.manual, 'allergens', m), allergens: m ? v.allergens.value : [] })}
-              hint="Ricavati dagli ingredienti che hai scritto. È un’indicazione, non una garanzia."
+              hint="Ricavati dagli ingredienti. Indicazione non garantita."
             >
               <ChipToggle legend="Allergeni scelti da te" options={ALLERGENS} labels={ALLERGEN_LABEL as Record<(typeof ALLERGENS)[number], string>} selected={draft.allergens} onChange={(allergens) => setDraft({ allergens })} />
             </AutoValue>
             {v.diets.length > 0 && (
               <p className="t-small t-muted">
-                Dagli ingredienti risulta: {v.diets.filter((d) => d !== 'piccante').map((d) => ({ vegetariana: 'vegetariana', vegana: 'vegana', 'senza-carne': 'senza carne', 'senza-lattosio': 'senza latticini', piccante: '' })[d]).join(', ') || 'nessuna preferenza particolare'}. Queste etichette non si scelgono a mano: seguono gli ingredienti.
+                Dagli ingredienti risulta: {v.diets.filter((d) => d !== 'piccante').map((d) => ({ vegetariana: 'vegetariana', vegana: 'vegana', 'senza-carne': 'senza carne', 'senza-lattosio': 'senza latticini', piccante: '' })[d]).join(', ') || 'nessuna preferenza particolare'}.
               </p>
             )}
           </>
@@ -573,16 +573,16 @@ function Editor({ initial, backend }: { initial: SeppiaWork; backend: Backend })
                 <input aria-label={`${l}: perché`} className="input" placeholder="Perché ci sta bene" value={draft.pairing[k].why} maxLength={320} onChange={(e) => setDraft({ pairing: { ...draft.pairing, [k]: { ...draft.pairing[k], why: e.target.value } } })} />
               </fieldset>
             ))}
-            <h2 className="t-h3 seppia-editor__h">Il disegno</h2>
+            <h2 className="t-h3 seppia-editor__h">Illustrazione</h2>
             <div className="seppia-visual">
               <div className="seppia-visual__preview">
                 <RecipeVisual recipe={{ id, title, pasta: { shape: draft.shape, alternatives: [] }, visual: { kind: 'illustration', sauce: draft.visual.sauce, hero: draft.visual.hero.length ? draft.visual.hero : suggested.hero.length ? suggested.hero : ['garlic'] } }} eager />
               </div>
               <div>
-                <p className="t-small t-muted">Ogni ricetta ha un’illustrazione del piatto: scegli il colore del condimento e gli ingredienti da disegnare. Niente foto.</p>
+                <p className="t-small t-muted">Scegli il colore del condimento e gli ingredienti da disegnare.</p>
                 {names.length > 0 && suggested.hero.length > 0 && (
                   <p className="t-small">
-                    Dagli ingredienti proporrei: <strong>{suggested.hero.map((h) => HERO_LABEL[h]).join(', ')}</strong>, condimento {SAUCE_LABEL[suggested.sauce]}.{' '}
+                    Proposta dagli ingredienti: <strong>{suggested.hero.map((h) => HERO_LABEL[h]).join(', ')}</strong>, condimento {SAUCE_LABEL[suggested.sauce]}.{' '}
                     <button type="button" className="link-btn" onClick={() => setDraft({ visual: suggested })}>
                       Usa la proposta
                     </button>
@@ -602,25 +602,25 @@ function Editor({ initial, backend }: { initial: SeppiaWork; backend: Backend })
               <>
                 <h2 className="t-h2">{title}</h2>
                 <div className="callout callout--warn" role="alert">
-                  <p>Per pubblicarla manca ancora qualcosa:</p>
+                  <p>Per pubblicare completa:</p>
                   <ul className="bullets t-small">
                     {built.issues.map((x) => (
                       <li key={x.message}>
                         {x.message}{' '}
                         <button type="button" className="link-btn" onClick={() => setStep(WHERE_STEP[x.where])}>
-                          Sistemala
+                          Correggi
                         </button>
                       </li>
                     ))}
                     {built.issues.length === 0 && <li>Completa tempi, costo e difficoltà.</li>}
                   </ul>
                 </div>
-                <p className="t-small t-muted">Intanto è salvata come bozza: puoi chiudere e riprenderla quando vuoi, anche da un altro dispositivo.</p>
+                <p className="t-small t-muted">La bozza è salvata.</p>
               </>
             )}
             {built.warnings.length > 0 && (
               <div className="callout">
-                <p>Da ricontrollare (non blocca):</p>
+                <p>Da ricontrollare:</p>
                 <ul className="bullets t-small">
                   {built.warnings.map((w) => (
                     <li key={w}>{w}</li>
@@ -662,7 +662,7 @@ function Editor({ initial, backend }: { initial: SeppiaWork; backend: Backend })
           </button>
         ) : (
           <button type="button" className="btn btn--primary" onClick={() => void publish()} disabled={!built.recipe || busy || saveState === 'conflict' || (isPublished && !meta.pending && saveState === 'saved')}>
-            {busy ? 'Un attimo…' : isPublished ? 'Pubblica le modifiche' : 'Pubblica la ricetta'}
+            {busy ? 'Attendi…' : isPublished ? 'Pubblica le modifiche' : 'Pubblica la ricetta'}
           </button>
         )}
       </div>
@@ -675,7 +675,7 @@ function Editor({ initial, backend }: { initial: SeppiaWork; backend: Backend })
         footer={
           <>
             <button type="button" className="btn btn--ghost" onClick={() => setConfirmDelete(false)}>
-              No, tienila
+              Annulla
             </button>
             <button
               type="button"
@@ -686,15 +686,15 @@ function Editor({ initial, backend }: { initial: SeppiaWork; backend: Backend })
                 void remove();
               }}
             >
-              Sì, elimina
+              Elimina
             </button>
           </>
         }
       >
         <p>
-          «{title}» sparisce dal ricettario e dal tuo quaderno, insieme al racconto originale. <strong>Non si può annullare.</strong>
+          «{title}» verrà eliminata, insieme al testo originale. <strong>Non si può annullare.</strong>
         </p>
-        <p className="t-small t-muted">Se vuoi solo toglierla di mezzo per un po’, archiviala: resta nel quaderno e la ripristini quando vuoi. Le pastate del diario che la citano restano dove sono.</p>
+        <p className="t-small t-muted">Per nasconderla senza eliminarla, archiviala. I ricordi del diario collegati non vengono modificati.</p>
       </Sheet>
     </div>
   );
@@ -718,10 +718,10 @@ function SaveBadge({ state, onRetry }: { state: SaveState; onRetry: () => void }
         </button>
       </span>
     );
-  if (state === 'conflict') return <span className="save-badge save-badge--warn">In attesa della tua scelta</span>;
+  if (state === 'conflict') return <span className="save-badge save-badge--warn">In attesa di una scelta</span>;
   return (
     <span className="save-badge">
-      <Loader2 size={14} aria-hidden="true" className="spin" /> Salvo…
+      <Loader2 size={14} aria-hidden="true" className="spin" /> Salvataggio…
     </span>
   );
 }
@@ -736,13 +736,13 @@ function AutoValue({ label, auto, manual, onMode, hint, children }: { label: str
           Calcolato
         </button>
         <button type="button" role="radio" aria-checked={manual} className={`seg ${manual ? 'is-on' : ''}`} onClick={() => !manual && onMode(true)}>
-          Lo decido io
+          Imposta a mano
         </button>
       </div>
       {manual ? (
         <>
           {children}
-          <p className="t-small t-faint">Scelto da te: non lo ricalcolo. Il calcolo darebbe: {auto}.</p>
+          <p className="t-small t-faint">Impostato a mano. Valore calcolato: {auto}.</p>
         </>
       ) : (
         <p className="auto-value__auto">
@@ -785,7 +785,7 @@ function Preview({ recipe: r }: { recipe: NonNullable<ReturnType<typeof buildPer
           </li>
         ))}
       </ol>
-      <p className="callout">Così la vedranno tutti. Pubblicandola compare subito nel ricettario, con il segno «Ricetta di Seppia».</p>
+      <p className="callout">Anteprima della ricetta pubblicata.</p>
     </div>
   );
 }
@@ -795,7 +795,7 @@ function Preview({ recipe: r }: { recipe: NonNullable<ReturnType<typeof buildPer
 type Proposal = Pick<RewriteReply, 'result' | 'paused'> & { forText: string };
 
 /**
- * «Racconta come la prepari» e «Riscrivi in stile PASTATA?!».
+ * «Descrivi la preparazione» e «Riscrivi in stile PASTATA?!».
  * Il racconto non viene mai toccato; la proposta è sempre un'anteprima, e i passaggi cambiano solo se lo decide Seppia.
  */
 function RewritePanel({
@@ -834,7 +834,7 @@ function RewritePanel({
     setState('loading');
     setProblem(null);
     try {
-      if (!(await flush())) throw new BackendError('Prima devo salvare le ultime modifiche: controlla la connessione.', 'unavailable');
+      if (!(await flush())) throw new BackendError('Modifiche non ancora salvate: controlla la connessione.', 'unavailable');
       const reply = await api.rewrite(id, trimmed, retry);
       // «Continua a mano» premuto nel frattempo: la risposta arrivata tardi non si mostra da sola.
       if (mine !== ticket.current) return;
@@ -845,7 +845,7 @@ function RewritePanel({
       setProblem(
         e instanceof BackendError && (e.code === 'invalid' || e.code === 'rate_limited' || e.code === 'conflict' || e.code === 'unavailable')
           ? e.message
-          : 'La riscrittura non è partita. Il tuo racconto è al sicuro: riprova tra poco o continua a mano.',
+          : 'Riscrittura non riuscita. Il testo è salvato: riprova o continua a mano.',
       );
     } finally {
       if (mine === ticket.current) setState('idle');
@@ -858,7 +858,7 @@ function RewritePanel({
     onApply(proposal.result.steps.map((s) => ({ text: s.text, minutes: s.minutes, timerMin: s.timerMin, technique: s.technique })));
     setProposal(null);
     setConfirm(false);
-    toast.show('Passaggi aggiornati. Il racconto originale resta qui sopra.');
+    toast.show('Passaggi aggiornati.');
   };
   const use = () => (written ? setConfirm(true) : apply());
 
@@ -874,9 +874,9 @@ function RewritePanel({
     <section className="rewrite" aria-labelledby="h-rewrite">
       <div className="field">
         <label htmlFor="s-text" id="h-rewrite" className="rewrite__label">
-          Racconta come la prepari
+          Descrivi la preparazione
         </label>
-        <p className="t-small t-muted">Scrivi pure come ti viene. Al resto pensiamo noi.</p>
+        <p className="t-small t-muted">Scrivi liberamente: il testo può essere riscritto in passaggi ordinati.</p>
         <textarea
           id="s-text"
           className="input rewrite__text"
@@ -887,7 +887,7 @@ function RewritePanel({
           placeholder="es. metto l’acqua, intanto taglio lo speck a listarelle e lo faccio diventare croccante in padella senza olio…"
         />
         <p className="t-small t-faint rewrite__count">
-          {text.length} / {MAX_ORIGINAL_TEXT} · il racconto resta privato e non viene mai cancellato
+          {text.length} / {MAX_ORIGINAL_TEXT} · visibile solo a te
         </p>
       </div>
 
@@ -895,8 +895,8 @@ function RewritePanel({
         <div className="rewrite__loading" role="status">
           <Mascot name="chef" size={84} animated />
           <div>
-            <p className="rewrite__loading-title">Metto in bella copia…</p>
-            <p className="t-small t-muted">Di solito bastano pochi secondi. Non aggiungo niente che tu non abbia scritto.</p>
+            <p className="rewrite__loading-title">Riscrittura in corso…</p>
+            <p className="t-small t-muted">Bastano pochi secondi.</p>
             <button
               type="button"
               className="link-btn"
@@ -921,15 +921,15 @@ function RewritePanel({
               onClick={() => {
                 onApply(before);
                 setBefore(null);
-                toast.show('Rimessi i passaggi di prima.');
+                toast.show('Passaggi precedenti ripristinati.');
               }}
             >
-              <RotateCcw size={16} aria-hidden="true" /> Rimetti i passaggi di prima
+              <RotateCcw size={16} aria-hidden="true" /> Ripristina i passaggi precedenti
             </button>
           )}
         </div>
       )}
-      {trimmed.length > 0 && trimmed.length < MIN_TEXT && <p className="t-small t-faint">Racconta almeno un paio di passaggi.</p>}
+      {trimmed.length > 0 && trimmed.length < MIN_TEXT && <p className="t-small t-faint">Descrivi almeno due passaggi.</p>}
       {problem && (
         <p className="callout callout--warn" role="alert">
           {problem}
@@ -941,16 +941,16 @@ function RewritePanel({
           <header className="rewrite__head">
             <h3 className="t-h3">{res.engine === 'ai' ? 'La proposta' : 'Riordino automatico'}</h3>
             <button type="button" className="link-btn" aria-pressed={compare} onClick={() => setCompare((c) => !c)}>
-              {compare ? 'Nascondi il tuo racconto' : 'Confronta con il tuo racconto'}
+              {compare ? 'Nascondi il testo originale' : 'Confronta con il testo originale'}
             </button>
           </header>
           {proposal.paused && <p className="callout rewrite__paused">{PAUSED_TEXT[proposal.paused]}</p>}
           {res.engine === 'fallback' && !proposal.paused && <p className="callout rewrite__paused">Questo è solo il riordino automatico: passaggi separati, maiuscole e punteggiatura. Non è una riscrittura.</p>}
-          {stale && <p className="callout callout--warn">Hai cambiato il racconto dopo questa proposta: riguarda la versione di prima. Premi «Riprova» per aggiornarla.</p>}
+          {stale && <p className="callout callout--warn">Il testo è cambiato dopo questa proposta. Premi «Riprova» per aggiornarla.</p>}
           {blocking.length > 0 && (
             <div className="callout callout--warn" role="alert">
               <p>
-                <strong>Qualcosa non torna con quello che hai scritto</strong>, quindi non la applico da sola. Puoi riprovare, oppure portarla nei passaggi e correggerla a mano.
+                <strong>La proposta non corrisponde al testo originale</strong>. Puoi riprovare o modificarla a mano.
               </p>
             </div>
           )}
@@ -966,7 +966,7 @@ function RewritePanel({
           <div className={`rewrite__compare ${compare ? 'is-on' : ''}`}>
             {compare && (
               <div className="rewrite__original">
-                <p className="t-data t-faint">Il tuo racconto</p>
+                <p className="t-data t-faint">Testo originale</p>
                 <p className="rewrite__original-text">{proposal.forText}</p>
               </div>
             )}
@@ -992,13 +992,13 @@ function RewritePanel({
           </div>
           {res.missingInformation.length > 0 && (
             <div className="rewrite__missing">
-              <p className="t-data t-faint">Forse manca</p>
+              <p className="t-data t-faint">Informazioni mancanti</p>
               <ul className="bullets t-small">
                 {res.missingInformation.map((m) => (
                   <li key={m}>{m}</li>
                 ))}
               </ul>
-              <p className="t-small t-faint">Non l’ho aggiunto io: se serve, scrivilo tu nel racconto o nei passaggi.</p>
+              <p className="t-small t-faint">Se servono, aggiungile al testo o ai passaggi.</p>
             </div>
           )}
           {notes.length > 0 && (
@@ -1024,28 +1024,28 @@ function RewritePanel({
               Torna all’originale
             </button>
           </div>
-          <p className="t-small t-faint">Rileggila sempre prima di pubblicare: i controlli aiutano, ma l’ultima parola è la tua.</p>
+          <p className="t-small t-faint">Rileggi il risultato prima di pubblicare.</p>
         </div>
       )}
 
       <Sheet
         open={confirm}
         onClose={() => setConfirm(false)}
-        title="Sostituire i passaggi che hai già scritto?"
+        title="Sostituire i passaggi?"
         size="sm"
         footer={
           <>
             <button type="button" className="btn btn--ghost" onClick={() => setConfirm(false)}>
-              No, lasciali
+              Annulla
             </button>
             <button type="button" className="btn btn--ink" onClick={apply}>
-              Sì, sostituisci
+              Sostituisci
             </button>
           </>
         }
       >
-        <p>Nei passaggi c’è già del testo, magari corretto a mano. Se continui lo sostituisco con questa proposta.</p>
-        <p className="t-small t-muted">Puoi sempre tornare indietro con «Rimetti i passaggi di prima».</p>
+        <p>I passaggi attuali verranno sostituiti con questa proposta.</p>
+        <p className="t-small t-muted">Potrai tornare indietro con «Ripristina i passaggi precedenti».</p>
       </Sheet>
     </section>
   );

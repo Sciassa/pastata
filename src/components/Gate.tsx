@@ -41,12 +41,12 @@ export function SignInButton({ next, className = 'btn btn--ink' }: { next?: stri
  */
 export function SignedInOnly({ children, what = 'il diario' }: { children: ReactNode; what?: string }) {
   const { status, refreshRole } = useAuth();
-  if (status === 'loading') return <Loading label="Controllo l'accesso" />;
+  if (status === 'loading') return <Loading label="Caricamento" />;
   if (status === 'user') return <>{children}</>;
   if (status === 'unconfigured')
     return (
-      <EmptyState title="Gli account non sono ancora attivi" pose="seppia" action={<Link to="/profilo#stato" className="btn btn--ghost">Dettagli</Link>}>
-        <p>Il ricettario funziona già. Per {what} serve completare la configurazione dell'accesso: è un passaggio descritto nella guida di pubblicazione.</p>
+      <EmptyState title="Accesso non ancora attivo" pose="seppia" action={<Link to="/profilo#stato" className="btn btn--ghost">Dettagli</Link>}>
+        <p>Le ricette sono già consultabili.</p>
       </EmptyState>
     );
   if (status === 'offline')
@@ -59,16 +59,15 @@ export function SignedInOnly({ children, what = 'il diario' }: { children: React
           </button>
         }
       >
-        <p>Sei offline, oppure il servizio ha raggiunto per oggi il suo limite gratuito. Le ricette restano consultabili.</p>
+        <p>Controlla la connessione. Le ricette restano consultabili.</p>
         <p>
           <Link to="/profilo#stato">Stato del servizio</Link>
         </p>
       </ErrorState>
     );
   return (
-    <EmptyState title={`Per ${what} serve l'accesso`} pose="seppia" action={<SignInButton />}>
-      <p>Accedi con Google per creare il tuo diario, salvare le tue pastate e condividere i ricordi con gli amici.</p>
-      <p className="t-small">Il ricettario resta aperto a tutti; quello che scrivi tu lo vedi solo tu, finché non inviti qualcuno.</p>
+    <EmptyState title={'Accesso richiesto'} pose="seppia" action={<SignInButton />}>
+      <p>Accedi per usare {what}.</p>
     </EmptyState>
   );
 }

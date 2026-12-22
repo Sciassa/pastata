@@ -123,7 +123,7 @@ export default function Shopping() {
             </Link>
           }
         >
-          <p>Dalla pagina di una ricetta tocca “Spesa”: gli ingredienti arrivano qui, già sommati e divisi per reparto.</p>
+          <p>Aggiungi gli ingredienti con il pulsante “Spesa” di una ricetta.</p>
         </EmptyState>
       ) : (
         <>
@@ -148,7 +148,7 @@ export default function Shopping() {
                           <Plus size={14} aria-hidden="true" />
                         </button>
                       </div>
-                      <button type="button" className="icon-btn icon-btn--sm" aria-label={`Togli ${r.title} dalla lista`} onClick={() => removeSource(r.id)}>
+                      <button type="button" className="icon-btn icon-btn--sm" aria-label={`Rimuovi ${r.title} dalla lista`} onClick={() => removeSource(r.id)}>
                         <X size={16} aria-hidden="true" />
                       </button>
                     </li>
@@ -205,7 +205,7 @@ export default function Shopping() {
             )}
             {s.removed.length > 0 && (
               <button type="button" className="link-btn" onClick={() => shoppingStore.set((st) => ({ ...st, removed: [] }))}>
-                Ripristina tolti ({s.removed.length})
+                Ripristina rimossi ({s.removed.length})
               </button>
             )}
             <button type="button" className="link-btn link-btn--danger" onClick={() => setConfirmClear(true)}>
@@ -218,7 +218,7 @@ export default function Shopping() {
       <Confirm
         open={confirmClear}
         title="Svuotare la lista?"
-        body={<p>Tolgo ricette, spunte e aggiunte a mano.</p>}
+        body={<p>Verranno rimossi tutti gli elementi, compresi quelli aggiunti a mano.</p>}
         confirmLabel="Svuota"
         danger
         onClose={() => setConfirmClear(false)}

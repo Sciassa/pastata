@@ -18,7 +18,7 @@
     },
     "cuisine": "italiana",
     "category": "cremose",
-    "tags": ["pastata-001", "cremosa", "croccante"],
+    "tags": ["cremosa", "croccante"],
     "pasta_shape": "rigatoni",
     "pasta_alternatives": ["mezze-maniche", "spaghetti", "penne"],
     "servings": 2,

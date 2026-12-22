@@ -14,7 +14,7 @@ export default function HallOfFame() {
     <div className="page wrap hof">
       <header className="page-head">
         <h1 className="t-h1">Hall of Fame</h1>
-        <p className="t-muted">Calcolata solo dalle pastate del tuo diario: le tue e quelle che altri hanno condiviso con te.</p>
+        <p className="t-muted">Classifiche basate sul tuo diario e sui ricordi condivisi con te.</p>
       </header>
       <SignedInOnly what="la Hall of Fame">
         <Board />
@@ -32,15 +32,15 @@ function Board() {
   if (entries.length === 0)
     return (
       <EmptyState
-        title="Ancora niente da premiare"
+        title="Nessuna classifica"
         pose="riuscita"
         action={
           <Link to="/diario/nuova" className="btn btn--ink">
-            Registra una pastata
+            Nuovo ricordo
           </Link>
         }
       >
-        <p>Le classifiche nascono dalle pastate del tuo diario, con i voti di chi c'era. Nessun numero inventato.</p>
+        <p>Aggiungi un ricordo con i voti per vederla.</p>
       </EmptyState>
     );
 
@@ -82,7 +82,7 @@ function Board() {
       <section className="hof__stat">
         <BigNumber text={pad3(entries.length)} size="lg" />
         <p className="t-small t-muted">
-          {entries.length === 1 ? 'pastata registrata' : 'pastate registrate'}
+          {entries.length === 1 ? 'ricordo' : 'ricordi'}
         </p>
       </section>
       {allScores.length > 0 && (
@@ -108,7 +108,7 @@ function Board() {
             ))}
           </ol>
         ) : (
-          <p className="t-muted t-small">Servono dei voti: si danno modificando una pastata del diario.</p>
+          <p className="t-muted t-small">Nessun voto.</p>
         )}
       </section>
 
@@ -125,7 +125,7 @@ function Board() {
             ))}
           </ul>
         ) : (
-          <p className="t-muted t-small">Nessuna segnata come “da rifare”, per ora.</p>
+          <p className="t-muted t-small">Nessuna ricetta da rifare.</p>
         )}
       </section>
 

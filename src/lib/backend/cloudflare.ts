@@ -14,7 +14,6 @@ import {
   type DiaryEntry,
   type DiaryEntryInput,
   type DiaryPhoto,
-  type GiftAdminState,
   type GiftStatus,
   type Invite,
   type Member,
@@ -79,7 +78,7 @@ export function createApiBackend(): Backend {
   function toError(status: number, body: ApiError | null): BackendError {
     const e = body?.error;
     // 429 senza corpo dell'app: è il limite giornaliero gratuito del servizio (si azzera a mezzanotte UTC).
-    if (!e?.code) return new BackendError(status === 429 ? 'Per oggi il servizio ha raggiunto il limite di richieste. Riprova domani.' : OFFLINE, 'unavailable');
+    if (!e?.code) return new BackendError(status === 429 ? 'Limite giornaliero di richieste raggiunto. Riprova domani.' : OFFLINE, 'unavailable');
     return new BackendError(e.message ?? 'Operazione non riuscita.', CODES[e.code] ?? 'unknown', e);
   }
 
@@ -96,7 +95,7 @@ export function createApiBackend(): Backend {
     }
     const isJson = (res.headers.get('content-type') ?? '').includes('application/json');
     // Se /api risponde con una pagina, il server dell'app non c'è (anteprima statica, sviluppo senza Worker).
-    if (!isJson) throw res.ok ? new BackendError('L’area privata non è attiva su questa installazione.', 'not_configured') : toError(res.status, null);
+    if (!isJson) throw res.ok ? new BackendError('L’accesso non è ancora attivo.', 'not_configured') : toError(res.status, null);
     const body = (await res.json().catch(() => null)) as T & ApiError;
     if (!res.ok) {
       const err = toError(res.status, body);
@@ -135,7 +134,7 @@ export function createApiBackend(): Backend {
       return cached.rows;
     }
     const isJson = (res.headers.get('content-type') ?? '').includes('application/json');
-    if (!isJson) throw res.ok ? new BackendError('L’area privata non è attiva su questa installazione.', 'not_configured') : toError(res.status, null);
+    if (!isJson) throw res.ok ? new BackendError('L’accesso non è ancora attivo.', 'not_configured') : toError(res.status, null);
     const body = (await res.json().catch(() => null)) as RecipeRow[] & ApiError;
     if (!res.ok || !Array.isArray(body)) throw toError(res.status, body);
     noteRowsEtag(res.headers.get('etag'));
@@ -383,15 +382,12 @@ export function createApiBackend(): Backend {
 
     gift: {
       status: () => request<GiftStatus>('/api/gift/status'),
-      async redeem(code) {
-        const res = await request<{ ok: boolean; already: boolean }>('/api/gift/redeem', { method: 'POST', json: { code } });
-        me = null;
-        return res;
+      async hold(code) {
+        await request('/api/gift/hold', { method: 'POST', json: { code } });
       },
-      adminState: () => request<GiftAdminState>('/api/admin/gift'),
-      create: (expiresInDays) => request<{ code: string; expiresAt: string | null }>('/api/admin/gift', { method: 'POST', json: { expiresInDays } }),
-      async revoke() {
-        await request('/api/admin/gift', { method: 'DELETE' });
+      async redeem() {
+        await request('/api/gift/redeem', { method: 'POST' });
+        me = null;
       },
     },
   };

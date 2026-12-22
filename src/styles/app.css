@@ -728,10 +728,6 @@
   overflow-x: clip;
   padding-top: var(--s-3);
 }
-.hero + .home-duo {
-  position: relative;
-  z-index: 1;
-}
 .hero__inner {
   display: grid;
   gap: 0;
@@ -881,9 +877,6 @@
   .hero__cta svg {
     flex: none;
   }
-  .hero + .home-duo > .home-block:first-child {
-    padding-top: 0;
-  }
 }
 /* Da 1500 px i due pulsanti stanno affiancati e occupano tutta la colonna del testo. */
 @media (min-width: 1500px) {
@@ -900,125 +893,9 @@
   gap: var(--s-4);
   padding-top: calc(var(--s-6) + var(--grow) * 6);
 }
-/* I due inviti sotto la hero (la prima pastata, il quaderno di Seppia): affiancati da 1200 px. */
-@media (min-width: 1200px) {
-  .home-duo {
-    display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-    gap: var(--s-4);
-  }
-  .hero + .home-duo > .home-block {
-    padding-top: 0;
-  }
-}
-.story-banner {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr) auto;
-  align-items: center;
-  gap: var(--s-4);
-  background: var(--c-surface);
-  border: 1px solid var(--c-line);
-  border-radius: var(--r-lg);
-  box-shadow: var(--c-card-shadow);
-  overflow: hidden;
-  text-decoration: none;
-  padding-right: var(--s-4);
-  min-height: 132px;
-  transition: transform var(--dur-press) var(--ease-out);
-}
-.story-banner:active {
-  transform: scale(0.985);
-}
-.story-banner__art {
-  position: relative;
-  align-self: stretch;
-  overflow: hidden;
-  min-height: 132px;
-}
-.story-banner__art img {
-  /* Il piatto lascia libera la fascia in basso dell'etichetta "Illustrazione". */
-  position: absolute;
-  top: 8px;
-  left: 3%;
-  width: 79%;
-  height: calc(100% - 38px);
-  object-fit: contain;
-  object-position: 50% 50%;
-  z-index: 1;
-}
-.story-banner__swoosh {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-.story-banner__tag {
-  position: absolute;
-  left: 8px;
-  bottom: 8px;
-  font-size: 10px;
-  font-weight: 750;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  background: rgb(255 255 255 / 0.92);
-  color: #161616;
-  padding: 2px 6px;
-  border-radius: 4px;
-  z-index: 2;
-}
-@media (max-width: 359px) {
-  .story-banner__tag {
-    left: 6px;
-    bottom: 6px;
-    font-size: 9px;
-    letter-spacing: 0.03em;
-    padding: 2px 4px;
-  }
-}
-.story-banner__text {
-  display: grid;
-  gap: var(--s-2);
-}
-.story-banner__text .kicker {
-  white-space: nowrap;
-  letter-spacing: 0.12em;
-}
-.story-banner__title {
-  font-size: clamp(1.375rem, 5.4vw, 2.25rem);
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.01em;
-  text-wrap: balance;
-}
-.story-banner__arrow {
+.seppia-banner__arrow {
   color: var(--c-ink);
   transition: transform var(--dur-ui) var(--ease-out);
-}
-@media (hover: hover) {
-  .story-banner:hover .story-banner__arrow {
-    transform: translateX(4px);
-    color: var(--c-red-text);
-  }
-}
-@media (min-width: 900px) {
-  .story-banner {
-    min-height: 200px;
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto;
-    padding-right: var(--s-7);
-  }
-}
-@media (min-width: 1200px) {
-  .story-banner {
-    min-height: clamp(200px, 13vw, 290px);
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
-    padding-right: var(--s-6);
-  }
-  .story-banner__art {
-    min-height: 0;
-  }
-  .story-banner__title {
-    font-size: calc(2.25rem + var(--grow) * 4);
-  }
 }
 .cat-tiles {
   display: grid;
@@ -1293,6 +1170,26 @@
   .pantry-cta > .btn {
     grid-column: 2;
     align-self: start;
+  }
+}
+/* Le ricette di Seppia e la dispensa: uno sotto l'altro, da 1200 px affiancati e alti uguali. */
+@media (min-width: 1200px) {
+  .home-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-6);
+  }
+  .home-pair > .home-block > * {
+    height: 100%;
+  }
+  .home-pair .pantry-cta {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    gap: var(--s-4);
+    padding: var(--s-6);
+  }
+  .home-pair .pantry-cta > * {
+    grid-area: auto;
   }
 }
 .index-list {
@@ -3517,202 +3414,36 @@ textarea.input {
   vertical-align: -3px;
 }
 
-/* ---------- regalo ---------- */
-.gift {
-  position: relative;
-  min-height: 100dvh;
+/* ---------- conferma della gestione (dal QR) ---------- */
+.transfer {
   display: grid;
   place-items: center;
-  overflow: hidden;
-  background: var(--c-bg);
-  padding: calc(var(--safe-t) + var(--s-6)) var(--margin) calc(var(--safe-b) + var(--s-6));
+  min-height: 100dvh;
+  padding: var(--s-6) var(--s-4);
 }
-.gift__swoosh {
-  position: absolute;
-  right: -10%;
-  bottom: -6%;
-  width: 120%;
-  height: 70%;
-  pointer-events: none;
-}
-.gift__inner {
-  position: relative;
-  width: 100%;
-  max-width: 560px;
+.transfer__inner {
   display: grid;
   gap: var(--s-5);
-  justify-items: start;
+  width: min(100%, 26rem);
 }
-.gift__inner > * {
-  animation: rise 700ms var(--ease-out) both;
+.transfer__inner > p {
+  text-wrap: pretty;
 }
-.gift__inner > :nth-child(2) {
-  /* Il nome resta visibile dal primo fotogramma: si assesta soltanto. Il resto entra in dissolvenza. */
-  animation-name: settle-y;
-  animation-delay: 0ms;
+.transfer__inner > .link-btn {
+  justify-self: center;
 }
-.gift__inner > :nth-child(3) {
-  animation-delay: 360ms;
-}
-.gift__inner > :nth-child(n + 4) {
-  animation-delay: 600ms;
-}
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-}
-@keyframes settle-y {
-  from {
-    transform: translateY(10px);
-  }
-}
-.gift__mark {
-  display: grid;
-  gap: var(--s-2);
-  margin: 0;
-}
-.gift__wordmark {
-  width: min(100%, 520px);
-  height: auto;
-  color: var(--c-red);
-}
-.gift__owner {
-  font-weight: 800;
-  font-style: italic;
-  font-size: clamp(2rem, 9vw, 3.25rem);
-  line-height: 1;
-  letter-spacing: -0.01em;
-}
-.gift__dedication {
-  font-size: clamp(1.25rem, 4.5vw, 1.5rem);
-  line-height: 1.35;
-  font-weight: 500;
-  display: grid;
-  gap: 0.1em;
-  padding: var(--s-4) var(--s-5);
-  background: var(--c-surface);
-  border-radius: var(--r-lg);
-  border: 1px solid var(--c-line);
-  box-shadow: var(--c-card-shadow);
-  justify-self: stretch;
-}
-.gift__xmas {
-  margin-top: 0.6em;
-  font-weight: 800;
-  font-style: italic;
-  color: var(--c-red-text);
-}
-.gift__sign {
-  font-size: var(--t-small);
-  margin-top: var(--s-2);
-}
-.gift__open {
-  width: 100%;
-}
-/* M09: scartare il regalo. Stesso pannello chiaro della "prima pastata", niente elementi nuovi di design. */
-.gift__actions {
-  justify-self: stretch;
-  display: grid;
-  gap: var(--s-3);
-  justify-items: start;
-}
-/* Versione vera: lo stato del regalo arriva dal server; l'altezza riservata evita che la pagina salti. */
-.gift__actions--live {
-  min-height: 7.25rem;
-  align-content: start;
-}
-.gift__yours {
-  font-weight: 800;
-  font-style: italic;
-  color: var(--c-red-text);
-}
-.gift__unwrap {
-  justify-self: stretch;
-  display: grid;
-  gap: var(--s-3);
-  justify-items: start;
-  padding: var(--s-4);
-  background: var(--c-surface);
-  border: 1px solid var(--c-line);
-  border-radius: var(--r-lg);
-  box-shadow: var(--c-card-shadow);
-}
-.gift__unwrap > .btn,
-.gift__unwrap > .input {
-  width: 100%;
-}
-.gift__code,
-.gift-code {
-  font-variant-numeric: tabular-nums;
-  font-weight: 750;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-.gift__code {
-  /* 23 caratteri su una riga anche a 320 px; mai sotto 16 px (iOS ingrandirebbe la pagina al tocco) */
-  font-size: clamp(1rem, 4.1vw, 1.25rem);
-  letter-spacing: clamp(0px, 0.35vw, 0.06em);
-  padding-inline: var(--s-2);
-  text-align: center;
-  min-height: 56px;
-}
-.gift__code::placeholder {
-  letter-spacing: 0.04em;
-  font-weight: 500;
-}
-.gift__error {
-  color: var(--c-red-text);
-  font-weight: 650;
-}
-.gift__install {
-  box-shadow: none;
-}
-.gift-code {
-  font-size: clamp(0.95rem, 3.9vw, 1.5rem);
-  letter-spacing: clamp(0px, 0.35vw, 0.06em);
-  overflow-wrap: anywhere;
-  user-select: all;
-}
-.gift__first {
-  display: inline-flex;
+.transfer__account {
+  display: flex;
   align-items: center;
   gap: var(--s-3);
-  min-height: var(--tap);
-  font-weight: 700;
-}
-.gift__first--locked {
-  display: grid;
-  gap: var(--s-2);
-  justify-items: start;
   padding: var(--s-3) var(--s-4);
-  background: rgb(255 255 255 / 0.9);
+  border: 1px solid var(--c-line);
   border-radius: var(--r-md);
 }
-.gift__duo {
-  justify-self: stretch;
-  display: flex;
-  justify-content: space-between;
-  align-items: end;
-}
-.gift__mascot {
-  border: 0;
-  background: none;
-  padding: 0;
-  border-radius: var(--r-md);
-}
-.gift__egg {
-  justify-self: center;
-  font-weight: 750;
-  color: #fff;
-  background: var(--c-red);
-  padding: 0 var(--s-2);
-  border-radius: var(--r-xs);
-  min-height: 1.3em;
-}
-.gift__egg:empty {
-  background: none;
+.transfer__account > span:last-child {
+  display: grid;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 /* ---------- 404 / errori di rotta ---------- */
@@ -3755,204 +3486,6 @@ textarea.input {
   color: var(--c-red-text);
 }
 
-/* ---------- La nostra storia ---------- */
-.story {
-  overflow-x: clip;
-}
-.story-hero {
-  display: grid;
-  gap: var(--s-4);
-  padding-top: var(--s-4);
-}
-.story-hero__title {
-  font-size: clamp(1.25rem, 4.6vw, 1.625rem);
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
-  margin: var(--s-2) 0 0;
-}
-.story-hero__headline {
-  font-size: clamp(2.5rem, 11vw, 4.5rem);
-  font-style: italic;
-  font-weight: 900;
-  line-height: 0.95;
-  letter-spacing: -0.02em;
-  text-wrap: balance;
-  margin: var(--s-2) 0 0;
-  max-width: 12ch;
-}
-.story-hero__art {
-  margin-inline: calc(var(--margin) * -1);
-}
-.story-hero__mascots {
-  width: 100%;
-  height: auto;
-}
-.story-text {
-  display: grid;
-  gap: var(--s-3);
-  max-width: 40rem;
-  margin-top: var(--s-5);
-  font-size: 1.125rem;
-  line-height: 1.5;
-  color: var(--c-ink-2);
-}
-.story-text p {
-  margin: 0;
-}
-.story-text__lead {
-  font-size: clamp(1.25rem, 4.6vw, 1.5rem);
-  line-height: 1.35;
-  font-weight: 600;
-  color: var(--c-ink);
-}
-.story-closing {
-  margin-top: var(--s-7);
-}
-.story-closing p {
-  margin: 0;
-  font-size: clamp(2rem, 8vw, 3.5rem);
-  font-style: italic;
-  font-weight: 900;
-  line-height: 1;
-  letter-spacing: -0.02em;
-  color: var(--c-red-text);
-  text-wrap: balance;
-  max-width: 16ch;
-}
-.trio {
-  list-style: none;
-  margin: var(--s-2) 0 var(--s-3);
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--s-2);
-  width: 100%;
-}
-.trio__item {
-  display: grid;
-  justify-items: center;
-  gap: var(--s-1);
-  text-align: center;
-  padding: var(--s-2) var(--s-1);
-  background: var(--c-red-soft);
-  border-radius: var(--r-md);
-}
-.trio__art {
-  width: 56px;
-  height: 56px;
-}
-.trio__name {
-  font-weight: 800;
-  font-size: 0.9375rem;
-  line-height: 1.15;
-}
-.story-block {
-  margin-top: var(--s-7);
-}
-.first {
-  display: grid;
-  gap: var(--s-4);
-  background: var(--c-surface);
-  border: 1px solid var(--c-line);
-  border-radius: var(--r-lg);
-  padding: var(--s-3);
-  box-shadow: var(--c-card-shadow);
-}
-.first__media {
-  position: relative;
-  margin: 0;
-  border-radius: var(--r-md);
-  overflow: hidden;
-  aspect-ratio: 4 / 3;
-  background: var(--c-well);
-}
-.first__media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-.first__media .first__art {
-  object-fit: contain;
-  padding: var(--s-3);
-}
-.first__tag {
-  position: absolute;
-  left: var(--s-2);
-  bottom: var(--s-2);
-  background: rgb(255 255 255 / 0.92);
-  color: var(--c-ink);
-  border-radius: var(--r-pill);
-  padding: 4px 10px;
-  font-size: var(--t-kicker);
-  font-weight: 650;
-}
-.first__tag--real {
-  background: var(--c-red);
-  color: #fff;
-}
-.first__body {
-  display: grid;
-  align-content: center;
-  gap: var(--s-2);
-  justify-items: start;
-  padding: 0 var(--s-2) var(--s-2);
-}
-.first__body h2 {
-  margin: 0;
-}
-.timeline {
-  list-style: none;
-  margin: var(--s-3) 0 var(--s-4);
-  padding: 0;
-  border-left: 3px solid var(--c-red);
-}
-.timeline__item {
-  position: relative;
-  display: grid;
-  grid-template-columns: 7.5rem 1fr;
-  gap: var(--s-2);
-  padding: var(--s-2) 0 var(--s-2) var(--s-3);
-  align-items: baseline;
-}
-.timeline__item::before {
-  content: '';
-  position: absolute;
-  left: -9px;
-  top: calc(var(--s-2) + 0.35em);
-  width: 15px;
-  height: 15px;
-  border-radius: 50%;
-  background: var(--c-bg);
-  border: 3px solid var(--c-red);
-}
-.timeline__item--gift::before {
-  background: var(--c-red);
-}
-.timeline__item--next::before {
-  border-style: dashed;
-  border-color: var(--c-ink-3);
-}
-.timeline__when {
-  font-style: italic;
-  font-weight: 800;
-  color: var(--c-red-text);
-  font-variant-numeric: tabular-nums;
-}
-.timeline__what {
-  color: var(--c-ink);
-}
-a.timeline__what {
-  text-decoration: none;
-  display: inline-flex;
-  gap: 6px;
-  align-items: center;
-  min-height: 44px;
-}
-a.timeline__what:hover {
-  color: var(--c-red-text);
-}
 .entry__fresh {
   display: grid;
   justify-items: center;
@@ -3971,29 +3504,6 @@ a.timeline__what:hover {
   font-weight: 900;
   font-size: 1.5rem;
   color: var(--c-red-text);
-}
-@media (max-width: 420px) {
-  .timeline__item {
-    grid-template-columns: 1fr;
-    gap: 2px;
-  }
-}
-@media (min-width: 900px) {
-  .story-hero {
-    grid-template-columns: 1.1fr 1fr;
-    align-items: center;
-    padding-top: var(--s-6);
-  }
-  /* La seppia della scena è tagliata a sinistra (come nella reference): su desktop la scena sta a sinistra e arriva
-     al bordo dello schermo, così il taglio coincide con il bordo invece di vedersi a metà pagina. */
-  .story-hero__art {
-    order: -1;
-    margin-inline: calc(-1 * (var(--margin) + max(0px, (100vw - var(--wrap, var(--maxw))) / 2))) 0;
-  }
-  .first {
-    grid-template-columns: 1.1fr 1fr;
-    padding: var(--s-4);
-  }
 }
 
 /* ---------- Demo ---------- */
@@ -4332,7 +3842,7 @@ a.timeline__what:hover {
   text-wrap: balance;
 }
 @media (hover: hover) {
-  .seppia-banner:hover .story-banner__arrow {
+  .seppia-banner:hover .seppia-banner__arrow {
     transform: translateX(4px);
     color: var(--c-red-text);
   }
@@ -4738,89 +4248,11 @@ a.timeline__what:hover {
   }
 }
 
-/* ---------- la nostra storia ---------- */
-@media (min-width: 900px) {
-  .story-hero {
-    gap: clamp(var(--s-5), 4vw, var(--s-8));
-  }
-  .story-hero__headline {
-    font-size: calc(clamp(2.5rem, 5.2vw, 4.5rem) + var(--grow) * 8);
-  }
-  .story-hero__title {
-    font-size: calc(1.625rem + var(--grow) * 2);
-  }
-  /* Il racconto: l'attacco a sinistra, il resto a destra. Due colonne corte invece di una riga lunga. */
-  .story-text {
-    max-width: var(--wrap, var(--maxw));
-    grid-template-columns: 1.1fr 1fr; /* le stesse colonne della testata: il testo di destra parte sotto il titolo */
-    gap: var(--s-3) clamp(var(--s-5), 4vw, var(--s-8));
-    font-size: calc(1.125rem + var(--grow));
-    margin-top: var(--s-7);
-  }
-  .story-text > p {
-    grid-column: 2;
-    max-width: 60ch;
-  }
-  .story-text > .story-text__lead {
-    grid-column: 1;
-    grid-row: 1 / span 6;
-    max-width: 24ch;
-    font-size: calc(1.5rem + var(--grow) * 3);
-    text-wrap: balance;
-  }
-  .story-closing p {
-    font-size: calc(3.5rem + var(--grow) * 8);
-  }
-  .trio__art {
-    width: calc(56px + var(--grow) * 6);
-    height: calc(56px + var(--grow) * 6);
-  }
-  .timeline {
-    max-width: 62ch;
-  }
-  .timeline__item {
-    grid-template-columns: calc(7.5rem + var(--grow) * 10) 1fr;
-  }
-}
-/* Oltre i 2400 px il contenitore non arriva più vicino al bordo dello schermo: la scena non lo rincorre (diventerebbe
-   enorme) e resta nel contenitore, in un riquadro come quello dell'estrazione. */
-@media (min-width: 2400px) {
-  .story-hero__art {
-    margin-inline: 0;
-    overflow: hidden;
-    border-radius: var(--r-lg);
-    background: var(--c-surface);
-    border: 1px solid var(--c-line);
-    box-shadow: var(--c-card-shadow);
-  }
-}
-
 /* ---------- testi lunghi (guida, privacy) ---------- */
 /* Stessa misura di prima (46rem, che segue il corpo scelto da chi legge); cresce solo con il passo fluido. */
 .guide {
   --wrap: calc(46rem + var(--grow) * 40);
   max-width: var(--wrap);
-}
-
-/* ---------- regalo ---------- */
-@media (min-width: 900px) {
-  .gift__inner {
-    max-width: clamp(560px, 36vw, 760px);
-    gap: clamp(var(--s-5), 2vw, var(--s-6));
-  }
-  .gift__wordmark {
-    width: 100%;
-  }
-  .gift__owner {
-    font-size: calc(3.25rem + var(--grow) * 8);
-  }
-  .gift__dedication {
-    font-size: calc(1.5rem + var(--grow) * 3);
-    padding: clamp(var(--s-4), 2vw, var(--s-6)) clamp(var(--s-5), 2.4vw, var(--s-7));
-  }
-  .gift__duo .mascot {
-    width: clamp(112px, 8vw, 168px);
-  }
 }
 
 /* ---------- le ricette di Seppia ---------- */

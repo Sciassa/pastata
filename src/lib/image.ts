@@ -94,9 +94,9 @@ export async function prepareImage(file: File): Promise<PreparedImage> {
     if (fallback) return done(fallback.blob, width, height, fallback.ext);
   }
   if ('close' in src) src.close();
-  throw new ImageError('Non sono riuscito a comprimere la foto sotto i 500 KB. Prova con un’altra foto.');
+  throw new ImageError('Foto troppo pesante anche dopo la riduzione. Provane un’altra.');
 }
 
 export function formatBytes(n: number): string {
-  return n < 1024 * 1024 ? `${Math.round(n / 1024)} KB` : `${(n / 1024 / 1024).toFixed(1)} MB`;
+  return n < 1024 * 1024 ? `${Math.round(n / 1024)} KB` : `${(n / 1024 / 1024).toFixed(1).replace('.', ',')} MB`;
 }

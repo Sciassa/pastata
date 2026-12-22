@@ -119,7 +119,7 @@ const now = () => new Date().toISOString();
 const uuid = () => crypto.randomUUID();
 const invalid = (m: string) => new BackendError(m, 'invalid');
 const forbidden = (m = 'Non hai i permessi per questa operazione.') => new BackendError(m, 'forbidden');
-const notFound = () => new BackendError('Nessuno con questo username.', 'invalid', { code: 'not_found' });
+const notFound = () => new BackendError('Nessun account con questo username.', 'invalid', { code: 'not_found' });
 const goneMemory = () => new BackendError('Questo ricordo non c’è più, oppure non è condiviso con te.', 'invalid', { code: 'not_found' });
 
 /* ---------- persone ---------- */
@@ -137,7 +137,7 @@ function me(s: SocialStore, uid: string | null | undefined): LocalUser {
 /** Amici e ricordi condivisi chiedono un profilo completo: senza username nessuno può trovarti né invitarti. */
 function onboarded(s: SocialStore, uid: string | null | undefined): LocalUser {
   const u = me(s, uid);
-  if (!u.username) throw forbidden('Prima scegli come ti chiamiamo in cucina.');
+  if (!u.username) throw forbidden('Prima crea il tuo profilo.');
   return u;
 }
 const toPerson = (u: LocalUser | undefined): Person | null => (u?.username ? { username: u.username, displayName: u.displayName, avatar: u.avatar } : null);
@@ -185,8 +185,8 @@ export function updateProfile(s: SocialStore, uid: string | null, patch: Partial
     const name = normalizeUsername(String(patch.username ?? ''));
     const problem = usernameProblem(name);
     if (problem) throw invalid(USERNAME_HELP[problem]);
-    if (GIFT_USERNAMES.has(name) && !opts.gift) throw new BackendError('Questo username è già preso.', 'conflict');
-    if (s.users.some((x) => x.username === name && x.id !== u.id)) throw new BackendError('Questo username è già preso.', 'conflict');
+    if (GIFT_USERNAMES.has(name) && !opts.gift) throw new BackendError('Username non disponibile.', 'conflict');
+    if (s.users.some((x) => x.username === name && x.id !== u.id)) throw new BackendError('Username non disponibile.', 'conflict');
     u.username = name;
   }
   return profileOf(s, u.id)!;
@@ -268,7 +268,7 @@ function target(s: SocialStore, u: LocalUser, raw: string): LocalUser {
 export function requestFriend(s: SocialStore, uid: string | null, raw: string): Relation {
   const u = onboarded(s, uid);
   const other = target(s, u, raw);
-  if (blocks(s, u.id, other.id)) throw forbidden('Hai bloccato questa persona: sbloccala, se vuoi chiederle l’amicizia.');
+  if (blocks(s, u.id, other.id)) throw forbidden('Hai bloccato questa persona: sbloccala per chiederle l’amicizia.');
   const f = friendship(s, u.id, other.id);
   if (f?.status === 'accepted') return 'friends';
   if (f && f.requestedBy === u.id) return 'sent';
@@ -407,7 +407,6 @@ function toEntry(s: SocialStore, e: LocalEntry, uid: string): DiaryEntry {
     owner: toPerson(byId(s, e.ownerId)),
     mine,
     people,
-    ...(mine && e.gift ? { gift: true } : {}),
   });
 }
 
@@ -427,9 +426,9 @@ export function nextDiaryNumber(s: SocialStore, uid: string | null): number {
 
 const text = (v: unknown, max: number): string | null => (typeof v === 'string' && v.trim() ? v.trim().slice(0, max) : null);
 function cleanInput(e: DiaryEntryInput) {
-  if (!Number.isInteger(e.number) || e.number < 1 || e.number > 9999) throw invalid('Il numero della pastata deve essere tra 1 e 9999.');
+  if (!Number.isInteger(e.number) || e.number < 1 || e.number > 9999) throw invalid('Il numero deve essere tra 1 e 9999.');
   const servings = e.servings ?? null;
-  if (servings !== null && (!Number.isInteger(servings) || servings < SERVINGS_RANGE[0] || servings > SERVINGS_RANGE[1])) throw invalid(`«In quanti eravate» va da ${SERVINGS_RANGE[0]} a ${SERVINGS_RANGE[1]}.`);
+  if (servings !== null && (!Number.isInteger(servings) || servings < SERVINGS_RANGE[0] || servings > SERVINGS_RANGE[1])) throw invalid(`Il numero di persone va da ${SERVINGS_RANGE[0]} a ${SERVINGS_RANGE[1]}.`);
   const precision = (['day', 'month', 'year', 'unknown'] as const).includes(e.datePrecision) ? e.datePrecision : 'unknown';
   const cookedOn = typeof e.cookedOn === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(e.cookedOn) && precision !== 'unknown' ? e.cookedOn : null;
   const participants = [...new Set((Array.isArray(e.participants) ? e.participants : []).map((p) => String(p).trim().slice(0, 40)).filter(Boolean))].slice(0, MAX_PARTICIPANTS);
@@ -450,7 +449,7 @@ function cleanInput(e: DiaryEntryInput) {
 export function saveDiaryEntry(s: SocialStore, uid: string | null, input: DiaryEntryInput): DiaryEntry {
   const u = me(s, uid);
   const data = cleanInput(input);
-  if (s.entries.some((x) => x.ownerId === u.id && x.number === data.number && x.id !== input.id)) throw invalid('Hai già una pastata con questo numero.');
+  if (s.entries.some((x) => x.ownerId === u.id && x.number === data.number && x.id !== input.id)) throw invalid('Hai già un ricordo con questo numero.');
   if (input.id) {
     const { e } = owned(s, u.id, input.id);
     Object.assign(e, data, { updatedAt: now() });
@@ -674,30 +673,6 @@ export function deleteAccount(s: SocialStore, uid: string | null): string[] {
   return gone;
 }
 
-/* ---------- regalo ---------- */
-
-/**
- * Ciò che il regalo porta con sé, oltre alla gestione del ricettario: i ricordi segnati come parte del regalo
- * diventano condivisi con chi lo riscatta (già accettati) e i due diventano amici. Nient'altro passa di mano.
- */
-export function shareGift(s: SocialStore, giverId: string, receiverId: string): number {
-  if (giverId === receiverId || !byId(s, giverId) || !byId(s, receiverId) || blockedEither(s, giverId, receiverId)) return 0;
-  let n = 0;
-  for (const e of s.entries) {
-    if (e.ownerId !== giverId || !e.gift) continue;
-    const cur = e.people.find((p) => p.userId === receiverId);
-    if (cur) cur.status = 'accepted';
-    else e.people.push({ userId: receiverId, status: 'accepted', invitedAt: now() });
-    n++;
-  }
-  const f = friendship(s, giverId, receiverId);
-  if (f) f.status = 'accepted';
-  else {
-    const [a, b] = pair(giverId, receiverId);
-    s.friendships.push({ a, b, status: 'accepted', requestedBy: giverId, at: now() });
-  }
-  return n;
-}
 
 /* ---------- dati letti da un file o da una versione precedente ---------- */
 

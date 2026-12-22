@@ -15,7 +15,7 @@ import { usePageTitle } from '@/lib/usePageTitle';
 import type { DiaryEntry, MemoryInvite } from '@/lib/backend';
 
 export function entryTitle(e: Pick<DiaryEntry, 'customTitle' | 'recipeId'>, byId: Map<string, { title: string }>): string {
-  return e.customTitle ?? (e.recipeId ? byId.get(e.recipeId)?.title : undefined) ?? 'Ricetta da scrivere';
+  return e.customTitle ?? (e.recipeId ? byId.get(e.recipeId)?.title : undefined) ?? 'Senza ricetta';
 }
 
 export default function Diary() {
@@ -24,8 +24,8 @@ export default function Diary() {
     <div className="page wrap wrap--album diary">
       <header className="page-head page-head--row">
         <div>
-          <h1 className="t-h1">Il tuo diario</h1>
-          <p className="t-muted">Le pastate cucinate davvero. Lo vedi solo tu, finché non inviti qualcuno a un ricordo.</p>
+          <h1 className="t-h1">Diario</h1>
+          <p className="t-muted">Visibile solo a te e a chi inviti.</p>
         </div>
       </header>
       <SignedInOnly>
@@ -63,7 +63,7 @@ function Invites({ onAccepted }: { onAccepted: () => void }) {
     try {
       await backend.answerMemoryInvite(inv.entryId, accept);
       setInvites((l) => l.filter((x) => x.entryId !== inv.entryId));
-      toast.show(accept ? 'Ricordo aggiunto al tuo diario.' : 'Invito rifiutato.');
+      toast.show(accept ? 'Ricordo aggiunto al diario.' : 'Invito rifiutato.');
       if (accept) onAccepted();
       void refreshUnread();
     } catch (e) {
@@ -76,7 +76,7 @@ function Invites({ onAccepted }: { onAccepted: () => void }) {
   return (
     <section id="inviti" className="invites" aria-labelledby="h-invites">
       <h2 id="h-invites" className="kicker kicker--red">
-        {invites.length === 1 ? 'Un invito per te' : `${invites.length} inviti per te`}
+        {invites.length === 1 ? '1 invito' : `${invites.length} inviti`}
       </h2>
       <ul className="invites__list" role="list">
         {invites.map((inv) => (
@@ -87,7 +87,7 @@ function Invites({ onAccepted }: { onAccepted: () => void }) {
                 <strong>{inv.from.displayName}</strong> <span className="t-muted">@{inv.from.username}</span>
               </p>
               <p className="invite__what">
-                ti invita al ricordo <span className="invite__title">«{entryTitle(inv, byId)}»</span>
+                ti ha invitato al ricordo <span className="invite__title">«{entryTitle(inv, byId)}»</span>
               </p>
               <p className="t-small t-muted">
                 Pastata #{pad3(inv.number)} del suo diario · {formatDiaryDate(inv)}
@@ -104,7 +104,7 @@ function Invites({ onAccepted }: { onAccepted: () => void }) {
           </li>
         ))}
       </ul>
-      <p className="t-small t-muted">Se accetti, il ricordo compare nel tuo diario: lo leggi, puoi aggiungere foto e il tuo voto, e uscirne quando vuoi.</p>
+      <p className="t-small t-muted">Accettando, il ricordo compare nel tuo diario e puoi aggiungere foto e voto.</p>
     </section>
   );
 }
@@ -113,7 +113,7 @@ function DiaryList() {
   const { status, entries, error, reload } = useDiary();
   const { byId } = useCatalog();
   const onAccepted = useCallback(() => void reload(), [reload]);
-  if (status === 'loading' || status === 'idle') return <Loading label="Apro il diario" />;
+  if (status === 'loading' || status === 'idle') return <Loading label="Caricamento" />;
   if (status === 'error')
     return (
       <ErrorState title="Il diario non si è caricato" action={<button type="button" className="btn btn--ink" onClick={() => void reload()}>Riprova</button>}>
@@ -126,7 +126,7 @@ function DiaryList() {
       <Invites onAccepted={onAccepted} />
       <div className="row-actions diary__actions">
         <Link to="/diario/nuova" className="btn btn--primary">
-          <Plus size={18} aria-hidden="true" /> Nuova pastata
+          <Plus size={18} aria-hidden="true" /> Nuovo ricordo
         </Link>
         {entries.length > 0 && (
           <Link to="/hall-of-fame" className="btn btn--ghost">
@@ -138,13 +138,13 @@ function DiaryList() {
         </Link>
         {entries.length > 0 && (
           <p className="diary__count t-small t-muted">
-            {mine === 1 ? '1 pastata tua' : `${mine} pastate tue`}
-            {entries.length > mine ? ` · ${entries.length - mine} ${entries.length - mine === 1 ? 'condivisa' : 'condivise'} con te` : ''}
+            {mine === 1 ? '1 ricordo' : `${mine} ricordi`}
+            {entries.length > mine ? ` · ${entries.length - mine} ${entries.length - mine === 1 ? 'condiviso' : 'condivisi'} con te` : ''}
           </p>
         )}
       </div>
       {entries.length === 0 ? (
-        <EmptyState title="Ancora nessuna pastata registrata" pose="diario">
+        <EmptyState title="Nessun ricordo" pose="diario">
           <p>Quando ne cucini una, segnala qui: foto, chi c'era, voti, cosa hai cambiato. Resta tua: la condividi solo se inviti qualcuno.</p>
         </EmptyState>
       ) : (
@@ -187,7 +187,7 @@ function AlbumCard({ e, title }: { e: DiaryEntry; title: string }) {
           {(shared.length > 0 || !e.mine) && (
             <span className="album__people">
               <AvatarStack people={e.mine ? shared : [...(e.owner ? [e.owner] : []), ...shared]} size={26} />
-              <span className="t-small t-muted">{e.mine ? (shared.length === 1 ? `con ${shared[0]!.displayName}` : `con ${shared.length} persone`) : 'condivisa con te'}</span>
+              <span className="t-small t-muted">{e.mine ? (shared.length === 1 ? `con ${shared[0]!.displayName}` : `con ${shared.length} persone`) : 'condiviso con te'}</span>
             </span>
           )}
         </span>

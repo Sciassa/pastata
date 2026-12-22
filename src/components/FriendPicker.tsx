@@ -34,13 +34,13 @@ export function useFriends(enabled = true): Person[] | null {
  * (con il suo stato) anche se nel frattempo l'amicizia è finita, così lo si può togliere.
  */
 export function FriendPicker({ friends, linked = [], selected, onChange }: { friends: Person[] | null; linked?: MemoryPerson[]; selected: string[]; onChange: (usernames: string[]) => void }) {
-  if (friends === null) return <p className="t-small t-muted">Cerco i tuoi amici…</p>;
+  if (friends === null) return <p className="t-small t-muted">Caricamento…</p>;
   const all: Person[] = [...friends];
   for (const p of linked) if (!all.some((f) => f.username === p.username)) all.push(p);
   if (all.length === 0)
     return (
       <p className="friend-picker__empty t-small">
-        Non hai ancora amici su PASTATA?!. <Link to="/amici">Trovali dalla pagina Amici</Link>: basta il loro username. Poi potrai invitarli ai tuoi ricordi.
+        Nessun amico. <Link to="/amici">Aggiungi amico</Link>
       </p>
     );
   const toggle = (u: string) => onChange(selected.includes(u) ? selected.filter((x) => x !== u) : [...selected, u]);

@@ -79,7 +79,7 @@ export default function Catalog() {
       <header className="page-head wrap">
         <h1 className="t-h1">Ricette</h1>
         <p className="t-muted">
-          <span className="t-data">{ready ? recipes.length : '—'}</span> pastate da cucinare.
+          <span className="t-data">{ready ? recipes.length : '—'}</span> ricette
         </p>
         <Link to="/le-ricette-di-seppia" className="seppia-link">
           <Mascot name="seppia-testa" size={26} />
@@ -156,7 +156,7 @@ export default function Catalog() {
             <SkeletonCards n={6} />
           ) : results.length === 0 && f.collection === 'favorite' && activeFilterCount({ ...f, collection: null }) === 0 && !f.q ? (
             <EmptyState
-              title="Ancora nessuna preferita"
+              title="Nessuna preferita"
               pose="preferiti"
               action={
                 <button type="button" className="btn btn--ink" onClick={reset}>
@@ -164,11 +164,11 @@ export default function Catalog() {
                 </button>
               }
             >
-              <p>Tocca il cuore su una ricetta e la ritrovi qui.</p>
+              <p>Tocca il cuore su una ricetta per salvarla qui.</p>
             </EmptyState>
           ) : results.length === 0 ? (
             <EmptyState
-              title="Nessuna pastata con questi filtri"
+              title="Nessuna ricetta con questi filtri"
               pose="affamata"
               action={
                 <div className="row-actions">
@@ -181,7 +181,7 @@ export default function Catalog() {
                 </div>
               }
             >
-              <p>Togli un filtro alla volta: di solito il colpevole è il tempo massimo o un ingrediente.</p>
+              <p>Prova ad aumentare il tempo massimo o a togliere un ingrediente.</p>
             </EmptyState>
           ) : (
             <div className="grid-cards">

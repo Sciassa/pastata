@@ -53,7 +53,7 @@ function Propose() {
       setUrl('');
       setNote('');
       setMine(await backend.listProposals());
-      toast.show('Proposta inviata a chi gestisce il ricettario.');
+      toast.show('Proposta inviata.');
     } catch {
       toast.show('Proposta non inviata: controlla connessione e link.', { tone: 'error' });
     } finally {
@@ -65,7 +65,7 @@ function Propose() {
       <h2 id="h-prop" className="t-h3">
         Proponi una ricetta
       </h2>
-      <p className="t-small t-muted">Hai visto una pasta da provare? Proponila: chi gestisce il ricettario decide se entra.</p>
+      <p className="t-small t-muted">Ogni proposta viene valutata prima di entrare nel ricettario.</p>
       <div className="field">
         <label htmlFor="p-title">Nome della ricetta</label>
         <input id="p-title" className="input" value={title} maxLength={120} onChange={(e) => setTitle(e.target.value)} />
@@ -76,7 +76,7 @@ function Propose() {
         {!urlOk && <p className="field__error t-small">Il link deve iniziare con https://</p>}
       </div>
       <div className="field">
-        <label htmlFor="p-note">Perché (facoltativo)</label>
+        <label htmlFor="p-note">Note (facoltative)</label>
         <textarea id="p-note" className="input" rows={2} value={note} maxLength={1000} onChange={(e) => setNote(e.target.value)} />
       </div>
       <button type="button" className="btn btn--ink" disabled={busy || title.trim().length < 3 || !urlOk} onClick={() => void submit()}>
@@ -124,13 +124,13 @@ export default function Profile() {
           <Status />
           <section className="band" aria-labelledby="h-about">
             <h2 id="h-about" className="t-h3">
-              Su questo ricettario
+              Informazioni
             </h2>
             <p className="t-small t-muted">
-              Ogni ricetta rimanda alla sua fonte originale; testi riscritti, illustrazioni originali dei piatti (disegni, non foto). Le stelle sono valutazioni editoriali, non recensioni. Carattere: Archivo (SIL Open Font License). Mascotte e marchio originali.
+              Ogni ricetta rimanda alla sua fonte. Testi, illustrazioni, marchio e mascotte sono originali. Le stelle sono valutazioni editoriali, non recensioni. Carattere: Archivo (SIL Open Font License).
             </p>
             <p className="t-small row-actions">
-              <Link to="/regalo">Pagina del regalo</Link>
+              
               <Link to="/privacy">Privacy</Link>
             </p>
           </section>
@@ -146,16 +146,16 @@ function GuestIntro() {
     <section className="profile-hero profile-hero--guest" aria-labelledby="h-account">
       <Mascot name="seppia" size={132} className="profile-hero__mascot" />
       <div className="profile-hero__text">
-        <p className="kicker kicker--red">Profilo</p>
+        
         <h2 id="h-account" className="profile-hero__name">
-          {status === 'offline' ? 'Il server non risponde' : 'Il tuo posto in cucina'}
+          {status === 'offline' ? 'Il server non risponde' : 'Accedi al tuo profilo'}
         </h2>
-        {status === 'loading' && <p className="t-muted">Controllo…</p>}
-        {status === 'unconfigured' && <p className="t-muted">L'accesso non è ancora attivo su questa installazione: ricette, estrazione e spesa funzionano senza account.</p>}
-        {status === 'offline' && <p className="t-muted">Non riesco a verificare l'accesso in questo momento. Le ricette restano consultabili.</p>}
+        {status === 'loading' && <p className="t-muted">Caricamento…</p>}
+        {status === 'unconfigured' && <p className="t-muted">L'accesso non è ancora attivo. Ricette, estrazione e spesa funzionano anche senza account.</p>}
+        {status === 'offline' && <p className="t-muted">Non è possibile verificare l'accesso. Le ricette restano consultabili.</p>}
         {status === 'guest' && (
           <>
-            <p className="t-muted">Accedi con Google per creare il tuo diario, salvare le tue pastate e condividere i ricordi con gli amici. Senza account il ricettario funziona lo stesso: preferiti e spesa restano su questo dispositivo.</p>
+            <p className="t-muted">L'account serve per il diario, gli amici e la sincronizzazione. Senza accesso, preferiti e spesa restano su questo dispositivo.</p>
             <SignInButton next="/profilo" className="btn btn--primary btn--lg" />
           </>
         )}
@@ -183,7 +183,7 @@ export function CopyButton({ text, label, done = 'Copiato', className = 'btn btn
             setOk(true);
             setTimeout(() => setOk(false), 1800);
           })
-          .catch(() => toast.show('Copia non riuscita: seleziona il testo e copialo a mano.', { tone: 'error' }));
+          .catch(() => toast.show('Copia non riuscita.', { tone: 'error' }));
       }}
     >
       {ok ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />} <span aria-live="polite">{ok ? done : label}</span>
@@ -229,13 +229,13 @@ function Identity() {
             </p>
           )}
           <p className="t-small t-muted">
-            {joined ? `In cucina da ${joined}` : 'In cucina'}
-            {role ? ` · ${ROLE_LABELS[role]} del ricettario` : ''}
+            {joined ? `Account creato a ${joined}` : 'Account personale'}
+            {role ? ` · Ruolo: ${ROLE_LABELS[role]}` : ''}
           </p>
           <p className="t-small t-muted profile-hero__email">
-            {user.email} <span className="t-faint">· la vedi solo tu</span>
+            {user.email} <span className="t-faint">· visibile solo a te</span>
           </p>
-          {status === 'offline' && <p className="t-small">Il server non risponde: quello che vedi potrebbe non essere aggiornato.</p>}
+          {status === 'offline' && <p className="t-small">Il server non risponde: i dati potrebbero non essere aggiornati.</p>}
           {__DEMO__ && (
             <p className="t-small t-muted">
               Persona di prova della demo. <Link to="/demo">Cambia persona o gestisci i dati</Link>
@@ -275,7 +275,7 @@ function Identity() {
       )}
       {mine.length === 0 && ready && status === 'user' && (
         <p className="profile-hero__nudge t-small">
-          Il diario è ancora vuoto. <Link to="/diario/nuova">Registra la tua prima pastata</Link>
+          Il diario è vuoto. <Link to="/diario/nuova">Nuovo ricordo</Link>
         </p>
       )}
       {editing && profile.username && (
@@ -294,7 +294,7 @@ function Identity() {
               </button>
             }
           />
-          <p className="t-small t-muted">Se cambi username, i vecchi link al tuo profilo non funzionano più: gli amici restano amici.</p>
+          <p className="t-small t-muted">Cambiando username, i vecchi link al tuo profilo smettono di funzionare. Le amicizie restano.</p>
         </Sheet>
       )}
     </section>
@@ -347,7 +347,7 @@ function FriendsPreview() {
         <Users size={18} aria-hidden="true" /> Amici
       </h2>
       {f === null ? (
-        <p className="t-small t-muted">Un momento…</p>
+        <p className="t-small t-muted">Caricamento…</p>
       ) : (
         <>
           {f.received.length > 0 && (
@@ -356,7 +356,7 @@ function FriendsPreview() {
             </p>
           )}
           {f.friends.length === 0 ? (
-            <p className="t-small t-muted">Ancora nessuno. Gli amici servono solo a invitarsi ai ricordi: non vedono il tuo diario.</p>
+            <p className="t-small t-muted">Nessun amico.</p>
           ) : (
             <ul className="people-list people-list--compact" role="list">
               {f.friends.slice(0, 4).map((p) => (
@@ -371,7 +371,7 @@ function FriendsPreview() {
       )}
       <div className="row-actions">
         <Link to="/amici" className="btn btn--ink">
-          {f && f.friends.length > 0 ? 'Tutti gli amici' : 'Trova un amico'} <ArrowRight size={16} aria-hidden="true" />
+          {f && f.friends.length > 0 ? 'Tutti gli amici' : 'Aggiungi amico'} <ArrowRight size={16} aria-hidden="true" />
         </Link>
         {profile?.username && <CopyButton text={appUrl(`/amici?u=${profile.username}`)} label="Copia il mio link" done="Link copiato" />}
       </div>
@@ -404,12 +404,12 @@ function PhotoSpace() {
         <Images size={18} aria-hidden="true" /> Le tue foto
       </h2>
       <p className="t-small">
-        {mine.count === 0 ? 'Ancora nessuna foto caricata.' : `${mine.count} foto, ${mb(mine.usedBytes)} su ${mb(mine.limitBytes)}.`}
+        {mine.count === 0 ? 'Nessuna foto caricata.' : `${mine.count} foto, ${mb(mine.usedBytes)} su ${mb(mine.limitBytes)}.`}
       </p>
       <div className="meter" role="img" aria-label={`Spazio usato: ${pct}%`}>
         <span className={`meter__fill ${pct >= 85 ? 'is-high' : ''}`} style={{ width: `${Math.max(pct, mine.count ? 2 : 0)}%` }} />
       </div>
-      <p className="t-small t-muted">Ogni foto viene ridotta prima di partire, quindi di spazio ce n'è parecchio. Lo liberi eliminando le foto che non ti servono.</p>
+      <p className="t-small t-muted">Per liberare spazio, elimina le foto che non ti servono.</p>
     </section>
   );
 }
@@ -429,7 +429,7 @@ function PrivacyAndAccount() {
     setBusy('dati');
     try {
       downloadJson(`pastata-i-miei-dati-${dayStamp()}.json`, await backend.exportMyData());
-      toast.show('Dati scaricati. Tienili in un posto tuo.');
+      toast.show('Dati scaricati.');
     } catch {
       toast.show('Esportazione non riuscita: controlla la connessione.', { tone: 'error' });
     } finally {
@@ -441,9 +441,9 @@ function PrivacyAndAccount() {
     setBusy('Preparo…');
     try {
       const n = await downloadMyPhotos(backend, setBusy);
-      toast.show(n ? `Scaricate ${n} foto. Conserva l’archivio in un posto privato.` : 'Non ci sono foto da scaricare.');
+      toast.show(n ? `Scaricate ${n} foto. Conserva l’archivio in un posto privato.` : 'Nessuna foto da scaricare.');
     } catch {
-      toast.show('Scaricamento interrotto: controlla la connessione e riprova.', { tone: 'error' });
+      toast.show('Download interrotto: controlla la connessione e riprova.', { tone: 'error' });
     } finally {
       setBusy(null);
     }
@@ -455,7 +455,7 @@ function PrivacyAndAccount() {
         Privacy e account
       </h2>
       <p className="t-small t-muted">
-        Il diario e le foto li vedi solo tu e le persone che inviti a un singolo ricordo. <Link to="/privacy">Come funziona</Link>
+        Diario e foto sono visibili solo a te e a chi inviti nei singoli ricordi. <Link to="/privacy">Informativa</Link>
       </p>
       {online && (
         <div className="profile-actions">
@@ -470,7 +470,7 @@ function PrivacyAndAccount() {
         </div>
       )}
       <div className="profile-actions">
-        <button type="button" className="btn btn--ink" onClick={() => void signOut().then(() => toast.show('Sei uscito. Su questo dispositivo non resta niente di tuo.'), () => toast.show('Uscita non riuscita: controlla la connessione.', { tone: 'error' }))}>
+        <button type="button" className="btn btn--ink" onClick={() => void signOut().then(() => toast.show('Uscita effettuata. I tuoi dati sono stati rimossi da questo dispositivo.'), () => toast.show('Uscita non riuscita: controlla la connessione.', { tone: 'error' }))}>
           <LogOut size={18} aria-hidden="true" /> Esci
         </button>
       </div>
@@ -481,7 +481,7 @@ function PrivacyAndAccount() {
             className="link-btn"
             onClick={() =>
               void signOutEverywhere().then(
-                () => toast.show('Sei uscito da tutti i dispositivi.'),
+                () => toast.show('Uscita effettuata da tutti i dispositivi.'),
                 () => toast.show('Non riuscito: controlla la connessione.', { tone: 'error' }),
               )
             }
@@ -535,7 +535,7 @@ function Collections() {
       <h2 id="h-col" className="t-h3">
         Raccolte
       </h2>
-      <p className="t-small t-muted">{synced ? 'Seguono il tuo account, su ogni dispositivo.' : 'Salvate solo su questo dispositivo.'}</p>
+      <p className="t-small t-muted">{synced ? 'Sincronizzate con il tuo account.' : 'Salvate solo su questo dispositivo.'}</p>
       <div className="collections">
         {lists.map(([k, l]) => (
           <div key={k}>
@@ -566,7 +566,7 @@ function Collections() {
         <div className="callout">
           <p className="t-small">Su questo dispositivo ci sono {localPending} ricette salvate prima dell'accesso.</p>
           <button type="button" className="btn btn--ink" onClick={() => void migrateLocal()}>
-            Portale nel mio account
+            Aggiungi al mio account
           </button>
         </div>
       )}
@@ -577,7 +577,7 @@ function Collections() {
 function Appearance() {
   const pref = useStore(themeStore);
   const opts: Array<[ThemePref, string, React.ReactNode]> = [
-    ['system', 'Come il telefono', <Monitor key="m" size={16} aria-hidden="true" />],
+    ['system', 'Automatico', <Monitor key="m" size={16} aria-hidden="true" />],
     ['light', 'Chiaro', <Sun key="s" size={16} aria-hidden="true" />],
     ['dark', 'Scuro', <Moon key="d" size={16} aria-hidden="true" />],
   ];
@@ -612,10 +612,10 @@ function Install() {
   return (
     <section className="band" aria-labelledby="h-install">
       <h2 id="h-install" className="t-h3">
-        <Smartphone size={18} aria-hidden="true" /> Sulla schermata Home
+        <Smartphone size={18} aria-hidden="true" /> Installa l'app
       </h2>
       {state === 'installed' ? (
-        <p className="t-muted">Stai già usando l'app installata.</p>
+        <p className="t-muted">L'app è già installata.</p>
       ) : state === 'available' ? (
         <button type="button" className="btn btn--ink" onClick={() => void install()}>
           Installa PASTATA?!
@@ -630,10 +630,10 @@ function Install() {
         <ol className="steps-plain t-small">
           <li>Apri il menu del browser (i tre puntini).</li>
           <li>Scegli “Installa app” o “Aggiungi a schermata Home”.</li>
-          <li>Conferma: PASTATA?! si apre a schermo intero, come un'app.</li>
+          <li>Conferma.</li>
         </ol>
       )}
-      <p className="t-small t-faint">Una volta aperto, il ricettario resta consultabile anche senza rete. Diario, foto, amici e sincronizzazione richiedono la connessione.</p>
+      <p className="t-small t-faint">Le ricette restano consultabili anche offline. Diario, foto e amici richiedono la connessione.</p>
     </section>
   );
 }
@@ -673,7 +673,7 @@ function Status() {
       {sync === 'unavailable' && status !== 'unconfigured' && (
         <div className="callout">
           <p className="t-small">
-            Il server non risponde: può essere la connessione, oppure il limite giornaliero del servizio gratuito, che si azzera da solo a mezzanotte (ora UTC). Non c'è niente da riattivare a mano: le ricette restano consultabili e i dati sono al loro posto.
+            Il server non risponde. Può dipendere dalla connessione o dal limite giornaliero del servizio, che si azzera a mezzanotte (UTC). Le ricette restano consultabili e i tuoi dati sono al sicuro.
           </p>
         </div>
       )}
@@ -692,7 +692,7 @@ function LocalData() {
       <h2 id="h-local" className="t-h3">
         Dati su questo dispositivo
       </h2>
-      <p className="t-small t-muted">Senza account, raccolte, lista della spesa e «in casa» stanno solo qui. Nessun tracciamento, nessuna statistica.</p>
+      <p className="t-small t-muted">Raccolte, lista della spesa e dispensa sono salvate solo su questo dispositivo.</p>
       <div className="row-actions">
         <button type="button" className="btn btn--ghost" onClick={exportLocal}>
           <Download size={18} aria-hidden="true" /> Esporta
@@ -704,7 +704,7 @@ function LocalData() {
       <Confirm
         open={confirm}
         title="Cancellare i dati locali?"
-        body={<p>Tolgo raccolte, lista della spesa e «in casa» da questo dispositivo.</p>}
+        body={<p>Raccolte, lista della spesa e dispensa verranno rimosse da questo dispositivo.</p>}
         confirmLabel="Cancella"
         danger
         onClose={() => setConfirm(false)}

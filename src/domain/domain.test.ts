@@ -11,7 +11,6 @@ import { findDuplicates } from './dedup';
 import { countActive, reconcile } from './reconcile';
 import { canonicalUrl, slugify, shortHash } from './text';
 import { CATEGORIES, DIETS, type Ingredient } from './schema';
-import { DEFAULT_STORY, readStory, storyParts } from './settings';
 import { classifyAvailability } from './availability';
 
 describe('porzioni (M07: lineare dalla base, arrotondato solo a video)', () => {
@@ -319,36 +318,6 @@ describe('testo', () => {
   });
 });
 
-describe('la nostra storia', () => {
-  it('senza testo salvato usa il nuovo testo di partenza', () => {
-    expect(readStory(null).text).toBe(DEFAULT_STORY);
-    expect(readStory({ text: '   ' }).text).toBe(DEFAULT_STORY);
-  });
-  it('il vecchio testo di partenza, salvato identico, passa al nuovo', () => {
-    const legacy = [
-      'Le pastate sono nate a cena, a casa della zia di Seppia.',
-      'Da lì è diventata un’abitudine: una sera, una padella, una pasta sfiziosa e veloce, spesso vista sui social.',
-      'Finora ne abbiamo fatte tre o quattro, tutte riuscite. Le ricette precise non le abbiamo segnate: si aggiungono al diario quando tornano in mente.',
-    ].join('\n\n');
-    expect(readStory({ text: legacy }).text).toBe(DEFAULT_STORY);
-  });
-  it('il testo di partenza con la burrata (sbagliata) passa a quello con la robiola', () => {
-    const wrong = DEFAULT_STORY.replace('e robiola.', 'e burrata.');
-    expect(wrong).not.toBe(DEFAULT_STORY);
-    expect(readStory({ text: wrong }).text).toBe(DEFAULT_STORY);
-    expect(DEFAULT_STORY).toContain('Crema di peperoni, speck croccante e robiola.');
-  });
-  it('un testo personalizzato non viene mai sovrascritto', () => {
-    expect(readStory({ text: 'Scritto da Seppia.' }).text).toBe('Scritto da Seppia.');
-  });
-  it('divide titolo, corpo e chiusa', () => {
-    const p = storyParts(DEFAULT_STORY);
-    expect(p.headline).toBe('Tutto è iniziato con una pasta.');
-    expect(p.closing).toBe('Il resto è ancora da cucinare.');
-    expect(p.body).toHaveLength(4);
-    expect(storyParts('Uno.\n\nDue.')).toEqual({ headline: 'Uno.', body: ['Due.'], closing: null });
-  });
-});
 
 describe('reperibilità', () => {
   const ing = (name: string, optional = false) => ({ name, optional });

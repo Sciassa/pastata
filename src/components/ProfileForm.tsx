@@ -13,7 +13,7 @@ export type ProfileDraft = Pick<Profile, 'displayName' | 'avatar'> & { username:
 export function ProfileForm({
   initial,
   submitLabel,
-  busyLabel = 'Salvo…',
+  busyLabel = 'Salvataggio…',
   onSubmit,
   secondary,
 }: {
@@ -35,7 +35,7 @@ export function ProfileForm({
   const clean = normalizeUsername(username);
   const problem = usernameProblem(clean);
   const nameOk = displayName.trim().length > 0;
-  const userError = taken === clean ? 'Questo username è già preso: provane un altro.' : touched && problem ? USERNAME_HELP[problem] : null;
+  const userError = taken === clean ? 'Username non disponibile.' : touched && problem ? USERNAME_HELP[problem] : null;
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -57,10 +57,10 @@ export function ProfileForm({
   return (
     <form className="profile-form form" onSubmit={(e) => void submit(e)} noValidate>
       <div className="field">
-        <label htmlFor={`${uid}-name`}>Il tuo nome</label>
+        <label htmlFor={`${uid}-name`}>Nome</label>
         <input id={`${uid}-name`} className="input" value={displayName} maxLength={DISPLAY_NAME_MAX} autoComplete="nickname" onChange={(e) => setDisplayName(e.target.value)} aria-invalid={touched && !nameOk} />
-        <p className="t-small t-muted">È quello che vedono gli amici nei ricordi condivisi.</p>
-        {touched && !nameOk && <p className="field__error">Scrivi come vuoi farti chiamare.</p>}
+        <p className="t-small t-muted">Visibile agli amici.</p>
+        {touched && !nameOk && <p className="field__error">Inserisci un nome.</p>}
       </div>
 
       <div className="field">
@@ -89,7 +89,7 @@ export function ProfileForm({
           />
         </div>
         <p id={`${uid}-user-help`} className="t-small t-muted">
-          Serve agli amici per trovarti: lettere minuscole, cifre, punto e trattino basso.
+          Gli amici ti trovano con questo. Lettere minuscole, cifre, punto e trattino basso.
         </p>
         {userError && (
           <p className="field__error" role="alert">
@@ -99,8 +99,8 @@ export function ProfileForm({
       </div>
 
       <fieldset className="field">
-        <legend>Il tuo avatar</legend>
-        <div className="avatar-picker" role="radiogroup" aria-label="Il tuo avatar">
+        <legend>Avatar</legend>
+        <div className="avatar-picker" role="radiogroup" aria-label="Avatar">
           {AVATARS.map((a) => (
             <button key={a} type="button" role="radio" aria-checked={avatar === a} aria-label={avatarLabel(a)} className={`avatar-option ${avatar === a ? 'is-on' : ''}`} onClick={() => setAvatar(a)}>
               <Avatar name={a} size={56} />

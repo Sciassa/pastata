@@ -64,7 +64,7 @@ export default function CookMode() {
   const { bySlug, ready } = useCatalog();
   const recipe = bySlug.get(slug);
   usePageTitle(recipe ? `Cucina: ${recipe.title}` : undefined);
-  if (!ready) return <Loading label="Preparo la cucina" />;
+  if (!ready) return <Loading label="Caricamento" />;
   if (!recipe)
     return (
       <div className="page wrap">
@@ -208,11 +208,11 @@ function Cook({ recipe: r }: { recipe: Recipe }) {
       <main className="cook__stage" id="main">
         {step === 0 && (
           <section aria-labelledby="cook-h">
-            <p className="cook__kicker t-data t-faint">Prima di accendere il fuoco</p>
+            <p className="cook__kicker t-data t-faint">Prima di iniziare</p>
             <h1 id="cook-h" ref={headingRef} tabIndex={-1} className="cook__heading">
-              Prepara tutto sul piano
+              Ingredienti
             </h1>
-            <p className="t-muted">Per {servings} {servings === 1 ? 'persona' : 'persone'}. Spunta man mano.</p>
+            <p className="t-muted">Per {servings} {servings === 1 ? 'persona' : 'persone'}.</p>
             <ul className="checklist">
               {ings.map((i, k) => {
                 const on = state.checked.includes(k);
@@ -262,7 +262,7 @@ function Cook({ recipe: r }: { recipe: Recipe }) {
           <section aria-labelledby="cook-h" className="cook__end">
             <Mascot name="riuscita" size={260} animated className="cook__end-mascot" />
             <h1 id="cook-h" ref={headingRef} tabIndex={-1} className="cook__heading">
-              In tavola.
+              Ricetta completata.
             </h1>
             <div className="row-actions">
               {!has('cooked', r.id) && (
@@ -272,7 +272,7 @@ function Cook({ recipe: r }: { recipe: Recipe }) {
               )}
               {can('diary') && (
                 <Link to={`/diario/nuova?ricetta=${r.id}`} className="btn btn--primary" onClick={() => (leaving.current = true)}>
-                  Scrivila nel diario
+                  Aggiungi al diario
                 </Link>
               )}
               <button type="button" className="btn btn--ghost" onClick={exit}>
@@ -285,9 +285,9 @@ function Cook({ recipe: r }: { recipe: Recipe }) {
 
       <p className="cook__wake t-small t-faint" role="status">
         {wake === 'active'
-          ? 'Lo schermo resta acceso finché sei qui.'
+          ? 'Lo schermo resta acceso.'
           : wake === 'unsupported' || wake === 'denied'
-            ? 'Questo browser non può tenere lo schermo acceso: toccalo ogni tanto. I timer restano giusti anche se si spegne, ma suonano solo a schermo acceso.'
+            ? 'Questo browser non può tenere lo schermo acceso. I timer suonano solo a schermo acceso.'
             : ''}
       </p>
 
@@ -296,14 +296,14 @@ function Cook({ recipe: r }: { recipe: Recipe }) {
           <ArrowLeft size={20} aria-hidden="true" /> Indietro
         </button>
         <button type="button" className="btn btn--primary btn--lg" onClick={() => go(1)} disabled={step === total - 1}>
-          {step === 0 ? 'Si parte' : step === total - 2 ? 'Finito' : 'Avanti'} <ArrowRight size={20} aria-hidden="true" />
+          {step === 0 ? 'Inizia' : step === total - 2 ? 'Fine' : 'Avanti'} <ArrowRight size={20} aria-hidden="true" />
         </button>
       </nav>
 
       <Confirm
         open={blocker.state === 'blocked'}
-        title="Uscire dalla cucina?"
-        body={<p>{running ? 'C’è un timer in corso: uscendo si ferma.' : 'Perdi il punto in cui eri arrivato.'}</p>}
+        title="Uscire dalla modalità cucina?"
+        body={<p>{running ? 'Il timer in corso si fermerà.' : 'Perderai il punto in cui sei arrivato.'}</p>}
         confirmLabel="Esci"
         danger
         onConfirm={exit}
@@ -312,7 +312,7 @@ function Cook({ recipe: r }: { recipe: Recipe }) {
 
       <Confirm
         open={ringing !== null}
-        title="Tempo!"
+        title="Tempo scaduto"
         body={<p>{ringing} è finito.</p>}
         confirmLabel="Ok"
         onConfirm={() => setRinging(null)}

@@ -17,7 +17,7 @@ import { usePageTitle } from '@/lib/usePageTitle';
 import { useProgressive } from '@/lib/useProgressive';
 
 const SORTS: Array<[SortKey | 'recenti', string]> = [
-  ['recenti', 'Ultime scritte'],
+  ['recenti', 'Più recenti'],
   ['tempo', 'Più rapide'],
   ['costo', 'Più economiche'],
   ['complessita', 'Più semplici'],
@@ -26,7 +26,7 @@ const SORTS: Array<[SortKey | 'recenti', string]> = [
 
 const STATE_LABEL = { draft: 'Bozza', published: 'Pubblicata', archived: 'Archiviata' } as const;
 
-/** Le ricette di Seppia: pagina pubblica. Chi ha ricevuto il regalo vede in più il suo quaderno e il pulsante per scrivere. */
+/** Le ricette di Seppia: pagina pubblica. Seppia vede in più le bozze e il pulsante per aggiungere una ricetta. */
 export default function SeppiaRecipes() {
   usePageTitle('Le ricette di Seppia');
   const { recipes, ready } = useCatalog();
@@ -57,19 +57,19 @@ export default function SeppiaRecipes() {
         <Mascot name="seppia" size={132} animated priority className="seppia-head__mascot" alt="La seppia, mascotte di Seppia" />
         <div className="seppia-head__text">
           <h1 className="t-h1">Le ricette di Seppia</h1>
-          <p className="seppia-head__sub">Le sue invenzioni, i suoi esperimenti, le sue pastate.</p>
+          
           <p className="t-muted t-small">
             {ready ? (
               <>
-                <span className="t-data">{all.length}</span> {all.length === 1 ? 'ricetta' : 'ricette'} · <Link to="/ricette">tutto il ricettario</Link>
+                <span className="t-data">{all.length}</span> {all.length === 1 ? 'ricetta' : 'ricette'} 
               </>
             ) : (
-              'Apro il quaderno…'
+              'Caricamento…'
             )}
           </p>
           {mine && (
             <Link to="/le-ricette-di-seppia/nuova" className="btn btn--primary seppia-head__new">
-              <PenLine size={18} strokeWidth={1.9} aria-hidden="true" /> Scrivi una ricetta
+              <PenLine size={18} strokeWidth={1.9} aria-hidden="true" /> Aggiungi ricetta
             </Link>
           )}
         </div>
@@ -119,12 +119,12 @@ export default function SeppiaRecipes() {
           <SkeletonCards n={3} />
         ) : all.length === 0 ? (
           <EmptyState
-            title={mine ? 'Il quaderno è ancora bianco' : 'Ancora nessuna ricetta'}
+            title="Nessuna ricetta pubblicata"
             pose="chef"
             action={
               mine ? (
                 <Link to="/le-ricette-di-seppia/nuova" className="btn btn--ink">
-                  Scrivi la prima
+                  Aggiungi ricetta
                 </Link>
               ) : (
                 <Link to="/ricette" className="btn btn--ink">
@@ -132,9 +132,7 @@ export default function SeppiaRecipes() {
                 </Link>
               )
             }
-          >
-            <p>{mine ? 'Racconta una pastata con parole tue: a metterla in bella copia ci pensiamo insieme.' : 'Quando Seppia pubblica una sua pastata, la trovi qui.'}</p>
-          </EmptyState>
+          />
         ) : results.length === 0 ? (
           <EmptyState
             title="Nessuna ricetta con questi filtri"
@@ -198,9 +196,9 @@ function Notebook() {
 
   if (failed)
     return (
-      <section className="wrap seppia-notebook" aria-label="Il tuo quaderno">
+      <section className="wrap seppia-notebook" aria-label="Bozze e modifiche">
         <p className="callout callout--warn">
-          Il quaderno non si è aperto: controlla la connessione.{' '}
+          Bozze non caricate: controlla la connessione.{' '}
           <button type="button" className="link-btn" onClick={load}>
             Riprova
           </button>
@@ -213,9 +211,9 @@ function Notebook() {
   return (
     <section className="wrap seppia-notebook" aria-labelledby="h-notebook">
       <h2 id="h-notebook" className="kicker">
-        Il tuo quaderno
+        Bozze e modifiche
       </h2>
-      <p className="t-small t-muted">Lo vedi solo tu: bozze, modifiche non ancora pubblicate e ricette messe da parte.</p>
+      <p className="t-small t-muted">Visibili solo a te.</p>
       <ul className="seppia-notebook__list" role="list">
         {open.map((i) => (
           <li key={i.id}>

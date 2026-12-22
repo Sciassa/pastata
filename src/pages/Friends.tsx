@@ -21,9 +21,8 @@ export default function FriendsPage() {
   return (
     <div className="page wrap friends">
       <header className="page-head">
-        <p className="kicker kicker--red">Amici</p>
-        <h1 className="t-h1">Chi inviti a tavola</h1>
-        <p className="t-muted friends__lead">L'amicizia non mostra niente a nessuno: né il diario, né le foto, né le raccolte. Serve solo per potervi invitare ai singoli ricordi.</p>
+        <h1 className="t-h1">Amici</h1>
+        <p className="t-muted friends__lead">Gli amici vedono solo i ricordi che condividi con loro.</p>
       </header>
       <SignedInOnly what="gli amici">
         <Friends />
@@ -97,15 +96,15 @@ function Friends() {
       const done: Record<Action, string> = {
         request: 'Richiesta inviata.',
         cancel: 'Richiesta annullata.',
-        accept: `Ora tu e ${person.displayName} siete amici.`,
+        accept: `Tu e ${person.displayName} siete amici.`,
         decline: 'Richiesta rifiutata.',
-        remove: 'Amicizia tolta.',
-        block: `${person.displayName} è tra le persone bloccate.`,
-        unblock: 'Sbloccata.',
+        remove: 'Amicizia rimossa.',
+        block: `${person.displayName}: persona bloccata.`,
+        unblock: 'Persona sbloccata.',
       };
       let msg = done[what];
       if (what === 'request') {
-        if ((await backend.requestFriend(person.username)) === 'friends') msg = `Ti aveva già scritto: ora tu e ${person.displayName} siete amici.`;
+        if ((await backend.requestFriend(person.username)) === 'friends') msg = `Tu e ${person.displayName} siete amici.`;
       } else if (what === 'cancel') await backend.cancelFriendRequest(person.username);
       else if (what === 'accept' || what === 'decline') await backend.answerFriend(person.username, what === 'accept');
       else if (what === 'remove') await backend.removeFriend(person.username);
@@ -125,7 +124,7 @@ function Friends() {
   };
 
   if (failed && !overview) return <ErrorState title="Gli amici non si sono caricati" action={<button type="button" className="btn btn--ink" onClick={() => void load()}>Riprova</button>} />;
-  if (!overview) return <Loading label="Cerco i tuoi amici" />;
+  if (!overview) return <Loading label="Caricamento" />;
   const myLink = profile?.username ? appUrl(`/amici?u=${profile.username}`) : null;
   const share = async () => {
     if (!myLink) return;
@@ -142,7 +141,7 @@ function Friends() {
       {overview.received.length > 0 && (
         <section className="friends__block friends__block--hot" aria-labelledby="h-received">
           <h2 id="h-received" className="kicker kicker--red">
-            Ti hanno chiesto l'amicizia
+            Richieste ricevute
           </h2>
           <ul className="people-list" role="list">
             {overview.received.map((p) => (
@@ -171,9 +170,9 @@ function Friends() {
               <Mascot name="scimmia" size={96} />
               <div>
                 <p>
-                  <strong>{empty ? 'Qui non c’è ancora nessuno.' : 'Ancora nessun amico confermato.'}</strong>
+                  <strong>{empty ? 'Nessun amico.' : 'Nessun amico.'}</strong>
                 </p>
-                <p className="t-small t-muted">Cerca una persona con il suo username, oppure mandale il tuo link: quando accetta, potete invitarvi ai ricordi delle pastate fatte insieme.</p>
+                <p className="t-small t-muted">Cerca uno username o condividi il tuo link.</p>
               </div>
             </div>
           ) : (
@@ -181,7 +180,7 @@ function Friends() {
               {overview.friends.map((p) => (
                 <li key={p.username}>
                   <PersonLine person={p}>
-                    <button type="button" className="icon-btn" aria-label={`Togli ${p.displayName} dagli amici`} disabled={busy === p.username} onClick={() => setConfirm({ person: p, what: 'remove' })}>
+                    <button type="button" className="icon-btn" aria-label={`Rimuovi ${p.displayName} dagli amici`} disabled={busy === p.username} onClick={() => setConfirm({ person: p, what: 'remove' })}>
                       <UserMinus size={18} aria-hidden="true" />
                     </button>
                     <button type="button" className="icon-btn" aria-label={`Blocca ${p.displayName}`} disabled={busy === p.username} onClick={() => setConfirm({ person: p, what: 'block' })}>
@@ -229,7 +228,7 @@ function Friends() {
                 </li>
               ))}
             </ul>
-            <p className="t-small t-muted">Chi è bloccato non può trovarti, chiederti l'amicizia né invitarti. Non riceve nessun avviso.</p>
+            <p className="t-small t-muted">Chi è bloccato non può trovarti, chiederti l'amicizia o invitarti. Non riceve avvisi.</p>
           </section>
         )}
       </div>
@@ -253,13 +252,13 @@ function Friends() {
                 </button>
               )}
             </div>
-            <p className="t-small t-muted">Chi apre il link trova la tua scheda e può chiederti l'amicizia. Decidi tu se accettare.</p>
+            <p className="t-small t-muted">Chi apre il link può inviarti una richiesta di amicizia.</p>
           </section>
         )}
 
         <section className="friend-search" aria-labelledby="h-search">
           <h2 id="h-search" className="kicker">
-            Trova una persona
+            Aggiungi amico
           </h2>
           <form
             className="friend-search__form"
@@ -295,12 +294,12 @@ function Friends() {
               <Search size={18} aria-hidden="true" /> Cerca
             </button>
           </form>
-          <p className="t-small t-muted">Si cerca solo con lo username preciso: non esiste un elenco delle persone iscritte.</p>
+          <p className="t-small t-muted">La ricerca funziona solo con lo username esatto.</p>
           <div aria-live="polite">
-            {searching && <p className="t-small t-muted">Cerco…</p>}
+            {searching && <p className="t-small t-muted">Ricerca in corso…</p>}
             {!searching && card === null && (
               <p className="friend-search__none">
-                Nessuno con questo username<span className="t-muted">: @{searched}</span>
+                Nessun account con questo username.<span className="t-muted">: @{searched}</span>
               </p>
             )}
             {!searching && card && (
@@ -320,8 +319,8 @@ function Friends() {
         title={`Bloccare ${confirm?.person.displayName ?? ''}?`}
         body={
           <>
-            <p>Tra voi due spariscono l'amicizia, le richieste in sospeso e i ricordi condivisi: i tuoi non li vede più, e i suoi escono dal tuo diario (con le foto e i voti che vi eravate lasciati).</p>
-            <p className="t-small t-muted">Non potrà più trovarti né invitarti. Non riceve nessun avviso, e puoi sbloccare quando vuoi: i ricordi condivisi però non tornano da soli.</p>
+            <p>Vengono rimossi l'amicizia, le richieste in sospeso e i ricordi condivisi tra voi, con le foto e i voti che vi eravate aggiunti a vicenda.</p>
+            <p className="t-small t-muted">Non potrà più trovarti o invitarti e non riceverà avvisi. Sbloccando la persona, i ricordi condivisi non tornano.</p>
           </>
         }
         confirmLabel="Blocca"
@@ -335,14 +334,14 @@ function Friends() {
       />
       <Confirm
         open={confirm?.what === 'remove'}
-        title={`Togliere ${confirm?.person.displayName ?? ''} dagli amici?`}
+        title={`Rimuovere ${confirm?.person.displayName ?? ''} dagli amici?`}
         body={
           <>
-            <p>Non potrete più invitarvi a nuovi ricordi, e gli inviti ancora in attesa vengono annullati.</p>
-            <p className="t-small t-muted">I ricordi che avete già in comune restano dove sono: per toglierli si esce dal ricordo, o chi l'ha scritto toglie la persona.</p>
+            <p>Non potrete più invitarvi a nuovi ricordi. Gli inviti in attesa vengono annullati.</p>
+            <p className="t-small t-muted">I ricordi già condivisi restano visibili a entrambi finché non li modificate.</p>
           </>
         }
-        confirmLabel="Togli amicizia"
+        confirmLabel="Rimuovi"
         danger
         onClose={() => setConfirm(null)}
         onConfirm={() => {
@@ -366,14 +365,14 @@ function CardActions({ card, busy, act, ask }: { card: PersonCard; busy: boolean
     case 'self':
       return (
         <p className="t-small t-muted">
-          Sei tu. <Link to="/profilo">Vai al profilo</Link>
+          Questo è il tuo profilo. <Link to="/profilo">Vai al profilo</Link>
         </p>
       );
     case 'none':
       return (
         <div className="person-card__actions">
           <button type="button" className="btn btn--primary" disabled={busy} onClick={() => void act(card, 'request')}>
-            <UserPlus size={18} aria-hidden="true" /> Chiedi l'amicizia
+            <UserPlus size={18} aria-hidden="true" /> Aggiungi amico
           </button>
           {block}
         </div>
@@ -408,7 +407,7 @@ function CardActions({ card, busy, act, ask }: { card: PersonCard; busy: boolean
         <div className="person-card__actions">
           <p className="pill">Siete amici</p>
           <button type="button" className="btn btn--ghost" disabled={busy} onClick={() => ask({ person: card, what: 'remove' })}>
-            <UserMinus size={16} aria-hidden="true" /> Togli dagli amici
+            <UserMinus size={16} aria-hidden="true" /> Rimuovi dagli amici
           </button>
           {block}
         </div>
@@ -416,7 +415,7 @@ function CardActions({ card, busy, act, ask }: { card: PersonCard; busy: boolean
     case 'blocked':
       return (
         <div className="person-card__actions">
-          <p className="pill pill--quiet">Bloccata da te</p>
+          <p className="pill pill--quiet">Persona bloccata</p>
           <button type="button" className="btn btn--ghost" disabled={busy} onClick={() => void act(card, 'unblock')}>
             Sblocca
           </button>

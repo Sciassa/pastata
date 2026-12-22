@@ -15,11 +15,11 @@ type Permission = 'diary' | 'propose' | 'editRecipes' | 'deleteRecipes' | 'manag
 interface AuthValue {
   status: AuthStatus;
   user: SessionUser | null;
-  /** Ruolo nel ricettario: serve solo per pannello, catalogo, impostazioni, dedica e storia. Mai per i dati personali. */
+  /** Ruolo nel ricettario: serve solo per pannello, catalogo e impostazioni. Mai per i dati personali. */
   role: Role | null;
-  /** Il mio profilo; `username` è null finché non rispondo a «Come ti chiamiamo in cucina?». */
+  /** Il mio profilo; `username` è null finché non rispondo a «Crea il tuo profilo». */
   profile: Profile | null;
-  /** È la persona che ha ricevuto il regalo: l'unica che scrive «Le ricette di Seppia». Lo dice il server, non il ruolo. */
+  /** È la persona che ha confermato il QR: l'unica che scrive «Le ricette di Seppia». Lo dice il server, non il ruolo. */
   seppia: boolean;
   backend: Backend | null;
   signIn: (next?: string) => Promise<void>;
@@ -210,7 +210,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       refreshRole,
       updateProfile,
       can: (what) => {
-        // Le ricette di Seppia: vale solo l'identità di chi ha riscattato il regalo, qualunque ruolo abbia.
+        // Le ricette di Seppia: vale solo l'identità di chi ha confermato il QR, qualunque ruolo abbia.
         if (what === 'seppia') return seppia;
         // Diario e proposte sono di chiunque abbia un account.
         if (what === 'diary' || what === 'propose') return status === 'user';
@@ -231,7 +231,7 @@ export function useAuth() {
 
 /** Ruoli nel ricettario, senza genere: dicono che cosa si fa, non chi si è. */
 export const ROLE_LABELS: Record<Role, string> = {
-  member: 'Di casa',
+  member: 'Base',
   collaborator: 'Collaborazione',
   owner: 'Gestione',
 };

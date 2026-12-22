@@ -78,14 +78,14 @@ export function QueueTab() {
     }
   };
 
-  if (error) return <ErrorState title="Coda non disponibile">Riprova tra poco: la coda si carica dal sito, le decisioni dal database.</ErrorState>;
+  if (error) return <ErrorState title="Coda non disponibile">Riprova tra poco.</ErrorState>;
   if (!queue || !decisions) return <Loading />;
   const items = show === 'approvabili' ? queue.items.filter((i) => i.approvable) : queue.items;
 
   return (
     <section className="queue">
       <p className="t-small t-muted">
-        Le approvazioni entrano nel catalogo con la pubblicazione mensile, solo se i dati non sono cambiati nel frattempo.
+        Le ricette approvate entrano nel catalogo con la pubblicazione mensile, se i dati non sono cambiati.
       </p>
       <div className="seg-row" role="radiogroup" aria-label="Cosa mostrare">
         {(
@@ -104,7 +104,7 @@ export function QueueTab() {
       {show === 'novita' ? (
         found.length === 0 ? (
           <EmptyState title="Nessuna novità" pose="scimmia">
-            <p>Ogni lunedì il sito controlla i feed delle fonti scelte e mette qui i nuovi titoli di pasta.</p>
+            <p>I nuovi titoli vengono raccolti ogni lunedì.</p>
           </EmptyState>
         ) : (
           <ul className="admin-list">
@@ -124,7 +124,7 @@ export function QueueTab() {
           </ul>
         )
       ) : items.length === 0 ? (
-        <EmptyState title="Niente in attesa" pose="scimmia">
+        <EmptyState title="Nessuna candidata" pose="scimmia">
           <p>Nessuna candidata verificata da approvare.</p>
         </EmptyState>
       ) : (
@@ -158,7 +158,7 @@ export function QueueTab() {
                 {it.audit?.reason && <p className="t-small t-faint">Perché non è ancora in catalogo: {it.audit.reason.replace(/^riserva:\s*/i, '')}</p>}
                 <div className="queue-card__actions">
                   {current && <span className="t-small">{current === 'approve' ? 'Approvata, in attesa di pubblicazione.' : 'Rifiutata.'}</span>}
-                  {stale && <span className="t-small basis-warn">I dati sono cambiati dopo la tua decisione: va ripresa.</span>}
+                  {stale && <span className="t-small basis-warn">I dati sono cambiati dopo la decisione: serve una nuova verifica.</span>}
                   {it.approvable && (
                     <>
                       <button type="button" className="btn btn--primary btn--sm" disabled={current === 'approve'} onClick={() => void decide(it, 'approve')}>
@@ -218,7 +218,7 @@ export function ProposalsTab() {
   if (list.length === 0)
     return (
       <EmptyState title="Nessuna proposta" pose="scimmia">
-        <p>Chi ha accesso al ricettario può proporre una ricetta dal proprio profilo.</p>
+        <p>Le proposte degli utenti compaiono qui.</p>
       </EmptyState>
     );
   return (

@@ -11,7 +11,7 @@ const ZIP_PART_BYTES = 150_000_000;
  * Restituisce quante foto ha scaricato.
  */
 export async function downloadMyPhotos(backend: Backend, onProgress: (text: string) => void, opts: { mineOnly?: boolean } = {}): Promise<number> {
-  onProgress('Preparo l’elenco…');
+  onProgress('Preparazione…');
   const diary = await backend.listDiary();
   const photos: Array<{ entry: DiaryEntry; photo: DiaryPhoto }> = diary.flatMap((e) => e.photos.filter((p) => !opts.mineOnly || p.mine).map((p) => ({ entry: e, photo: p })));
   if (!photos.length) return 0;
@@ -31,7 +31,7 @@ export async function downloadMyPhotos(backend: Backend, onProgress: (text: stri
   };
   let i = 0;
   for (const { entry, photo } of photos) {
-    onProgress(`Scarico ${++i} di ${photos.length}…`);
+    onProgress(`Download ${++i} di ${photos.length}…`);
     const res = await fetch(await backend.photoUrl(photo.path), { credentials: 'same-origin', cache: 'no-store' });
     if (!res.ok) throw new Error('foto');
     const bytes = new Uint8Array(await res.arrayBuffer());

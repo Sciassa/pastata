@@ -6,6 +6,7 @@ import './styles/tokens.css';
 import './styles/base.css';
 import './styles/app.css';
 import './styles/social.css';
+import './lib/gift-link';
 import { router } from './router';
 import { AuthProvider } from './state/auth';
 import { CatalogProvider } from './state/catalog';

@@ -22,7 +22,7 @@ const NAV = [
 
 /** Pagine secondarie: nel menu su mobile, nella barra su desktop (le prime) o nel menu. */
 const MORE = [
-  { to: '/la-nostra-storia', label: 'La nostra storia' },
+  { to: '/le-ricette-di-seppia', label: 'Le ricette di Seppia' },
   { to: '/in-casa', label: 'Cosa abbiamo in casa?' },
   { to: '/guida', label: 'Guida alla pastata' },
   { to: '/ricette?raccolta=favorite', label: 'Preferite' },
@@ -35,7 +35,7 @@ const PERSONAL = [
   { to: '/notifiche', label: 'Notifiche' },
 ];
 
-/** Pagine che non si interrompono per chiedere «come ti chiamiamo»: prima si scarta il regalo, poi ci si presenta. */
+/** Pagine che non si interrompono per creare il profilo: prima si conferma il QR, poi si passa dal profilo. */
 const NO_ONBOARDING = ['/regalo', '/auth/callback', '/privacy', '/benvenuto', '/demo'];
 
 function useOnline() {
@@ -97,7 +97,7 @@ function HeaderSearch() {
       <input
         type="search"
         className="topsearch__input"
-        placeholder="Pastata o ingrediente"
+        placeholder="Ricetta o ingrediente"
         aria-label="Cerca nelle ricette"
         value={q}
         onChange={(e) => setQ(e.target.value)}
@@ -115,7 +115,7 @@ export function AppShell() {
   const unread = useUnread();
   const [menu, setMenu] = useState(false);
   const immersive = pathname.endsWith('/cucina') || pathname === '/regalo' || pathname === '/benvenuto';
-  // Chi ha fatto l'accesso ma non ha ancora un nome in cucina passa prima da lì, da qualunque pagina arrivi.
+  // Chi ha fatto l'accesso ma non ha ancora un profilo passa prima da lì, da qualunque pagina arrivi.
   const mustIntroduce = status === 'user' && profile !== null && profile.username === null && !NO_ONBOARDING.includes(pathname);
 
   useEffect(() => {
@@ -142,9 +142,6 @@ export function AppShell() {
                   {n.label}
                 </NavLink>
               ))}
-              <NavLink to="/la-nostra-storia" className={({ isActive }) => `topnav__link ${isActive ? 'is-active' : ''}`}>
-                Storia
-              </NavLink>
             </nav>
             <div className="topbar__end">
               {!online && (
@@ -166,8 +163,8 @@ export function AppShell() {
           </div>
           {online && sync === 'unavailable' && (
             <p className="banner" role="status">
-              Il server delle pastate non risponde: ricette, estrazione e spesa funzionano, diario e sincronizzazione no.{' '}
-              <Link to="/profilo#stato">Cosa fare</Link>
+              Il server non risponde. Ricette, estrazione e spesa funzionano; diario e sincronizzazione no.{' '}
+              <Link to="/profilo#stato">Dettagli</Link>
             </p>
           )}
         </header>

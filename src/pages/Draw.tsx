@@ -92,7 +92,7 @@ export default function Draw() {
     <div className="page draw wrap">
       <header className="page-head">
         <h1 className="t-h1">Estrai una pastata</h1>
-        <p className="t-muted">Quando non si sa cosa fare: decide il numero.</p>
+        <p className="t-muted">Una ricetta a caso, con o senza filtri.</p>
       </header>
 
       <div className="draw__layout">
@@ -101,7 +101,7 @@ export default function Draw() {
             <Swoosh className="stage__swoosh" />
             <Mascot name="estrai" size={170} className="stage__seppia" />
             <div className="stage__num">
-              <span className="stage__label">{phase === 'done' ? 'Esce il numero' : phase === 'rolling' ? 'Si gira…' : 'Il sacchetto è pronto'}</span>
+              <span className="stage__label">{phase === 'done' ? 'Estrazione in corso' : phase === 'rolling' ? 'Estrazione…' : 'Pronto'}</span>
               <BigNumber text={display ? numberText(display) : '???'} className="stage__digits" size="xl" />
             </div>
             <Mascot name="seppia" size={140} className="stage__scimmia" />
@@ -110,7 +110,7 @@ export default function Draw() {
             {phase === 'rolling' ? 'Estrazione in corso' : result ? (result.personal ? `Estratta una ricetta di Seppia: ${result.title}` : `Estratta la numero ${result.number}: ${result.title}`) : ''}
           </p>
 
-          <div className="draw__mode" role="radiogroup" aria-label="Da dove estrarre">
+          <div className="draw__mode" role="radiogroup" aria-label="Ricette da includere">
             <button type="button" role="radio" aria-checked={!useFilters} className={`seg ${!useFilters ? 'is-on' : ''}`} onClick={() => setUseFilters(false)}>
               Tutte <span className="t-data">{recipes.length}</span>
             </button>
@@ -131,14 +131,14 @@ export default function Draw() {
             )}
           </button>
           <p className="t-small t-faint draw__note">
-            {useFilters ? `${pool.length} ricette nel sacchetto.` : 'Tutto il ricettario nel sacchetto.'} Le ultime uscite non ritornano subito.
+            {useFilters ? `${pool.length} ricette incluse.` : 'Tutte le ricette sono incluse.'} Le ultime estratte sono escluse.
           </p>
         </section>
 
         <section className="draw__result" aria-label="Risultato">
           {empty ? (
             <EmptyState title="Nessuna ricetta con questi filtri" pose="affamata">
-              <p>Non estraggo a caso fuori dai filtri: allargane uno e riprova.</p>
+              <p>Modifica un filtro e riprova.</p>
             </EmptyState>
           ) : result ? (
             <article className="draw-card">
@@ -168,7 +168,7 @@ export default function Draw() {
             </article>
           ) : (
             <div className="draw__placeholder t-muted">
-              <p>La pastata estratta appare qui, con la sua scheda.</p>
+              <p>La ricetta estratta appare qui.</p>
             </div>
           )}
         </section>

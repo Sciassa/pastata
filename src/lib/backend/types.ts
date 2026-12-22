@@ -121,8 +121,6 @@ export interface DiaryEntry {
   /** L'ho scritto io: posso modificarlo, eliminarlo, invitare e togliere persone. */
   mine: boolean;
   people: MemoryPerson[];
-  /** Solo per chi l'ha scritto: questo ricordo fa parte del regalo e chi lo riscatta lo riceve condiviso. */
-  gift?: boolean;
 }
 
 export type DiaryEntryInput = Pick<DiaryEntry, 'number' | 'recipeId' | 'customTitle' | 'cookedOn' | 'datePrecision' | 'participants' | 'servings' | 'notes' | 'changes' | 'wouldRedo'> & {
@@ -166,9 +164,8 @@ export interface CatalogDecision {
   note: string | null;
 }
 
-export type SettingKey = 'dedication' | 'categories' | 'featured' | 'profile' | 'story';
-/** Impostazioni leggibili solo da chi ha un ruolo nel ricettario (dedica e storia sono del regalo): lo decide il server. */
-export const PRIVATE_SETTINGS: readonly SettingKey[] = ['dedication', 'story'];
+export const SETTING_KEYS = ['categories', 'featured'] as const;
+export type SettingKey = (typeof SETTING_KEYS)[number];
 
 export class BackendError extends Error {
   constructor(
@@ -206,22 +203,13 @@ export interface StorageInfo {
 }
 
 export interface GiftStatus {
-  configured: boolean;
-  /** C'è un codice valido non ancora usato. */
+  /** C'è un QR valido non ancora usato. */
   available: boolean;
   redeemed: boolean;
-  /** Il regalo è stato scartato da questo account. */
+  /** Lo ha confermato questo account. */
   mine: boolean;
-  /** Con il regalo arriva anche un ricordo condiviso (la Pastata #001). */
-  memory?: boolean;
-}
-export interface GiftAdminState {
-  configured: boolean;
-  state: 'none' | 'active' | 'expired' | 'revoked' | 'redeemed';
-  createdAt: string | null;
-  expiresAt: string | null;
-  redeemedAt: string | null;
-  redeemedBy: string | null;
+  /** Il server sta custodendo il codice letto da questo browser: manca solo la conferma. */
+  pending: boolean;
 }
 
 /* ---------- Le ricette di Seppia (M10) ---------- */
@@ -325,13 +313,13 @@ export interface Backend {
   /** Ultimo livello di spazio noto (dopo un caricamento), senza chiamate. */
   storageLevelHint?(): StorageInfo['level'];
   cleanupStorage?(): Promise<StorageInfo>;
-  /** Solo versione vera: regalo con codice monouso. */
+  /** Solo versione vera: il passaggio della gestione con il QR monouso (docs/GIFT_REDEMPTION.md). */
   readonly gift?: {
     status(): Promise<GiftStatus>;
-    redeem(code: string): Promise<{ ok: boolean; already: boolean }>;
-    adminState(): Promise<GiftAdminState>;
-    create(expiresInDays: number | null): Promise<{ code: string; expiresAt: string | null }>;
-    revoke(): Promise<void>;
+    /** Affida al server il codice letto dal QR, che lo tiene (cifrato, a tempo) finché non si conferma. */
+    hold(code: string): Promise<void>;
+    /** Conferma con l'account di adesso: l'unica azione che consuma il codice. */
+    redeem(): Promise<void>;
   };
   /** Solo nel build demo: persone di prova, esportazione, importazione, azzeramento. */
   readonly demo?: import('./demo').DemoControls;

@@ -10,7 +10,7 @@ import { isAvatar, normalizeUsername, type Avatar } from '@/domain/social';
 import { keepOnDevice } from '@/state/privacy';
 import { createLocalSeppia, seedSeppia, type LocalWork } from './seppia-local';
 import * as social from './social-local';
-import { BackendError, PRIVATE_SETTINGS, type Backend, type CatalogDecision, type Invite, type Proposal, type Member, type Role, type SessionUser, type SettingKey, type StorageInfo } from './types';
+import { BackendError, type Backend, type CatalogDecision, type Invite, type Proposal, type Member, type Role, type SessionUser, type StorageInfo } from './types';
 
 interface Db extends social.SocialStore {
   user: SessionUser | null;
@@ -26,8 +26,9 @@ interface Db extends social.SocialStore {
   seppiaId?: string | null;
   /** Risposta di modello preparata da un test, per provare l'anteprima della riscrittura. */
   testModel?: ModelOutput | null;
-  /** Regalo simulato: un codice preparato dal test, chi l'ha creato, chi l'ha riscattato. */
-  gift?: { code: string; createdBy: string; createdAt: string; redeemedBy: string | null; redeemedAt: string | null } | null;
+  /** QR simulato: il codice preparato dal test, chi l'ha creato, chi ha confermato, e il codice custodito dal «server». */
+  gift?: { code: string; createdBy: string; redeemedBy: string | null } | null;
+  giftHeld?: string | null;
 }
 
 /** Spazio foto simulato per account (il server vero decide il suo). */
@@ -70,7 +71,6 @@ export function createMemoryBackend(): Backend {
   const signedIn = () => {
     if (!db.user) throw new BackendError('Accesso richiesto.', 'auth');
   };
-  const hasRole = () => role() !== null;
   const isOwner = () => role() === 'owner';
   const now = () => new Date().toISOString();
   const isSeppia = () => Boolean(db.user) && db.seppiaId === db.user!.id;
@@ -122,12 +122,11 @@ export function createMemoryBackend(): Backend {
       db.testModel = out;
       save();
     },
-    /** Regalo di prova creato dall'utente corrente: il codice dato vale una volta; il suo ricordo n. 1 ne fa parte. */
+    /** QR di prova creato dall'utente corrente: il codice dato vale una volta. */
     seedGift(code: string) {
       db = load();
       if (!db.user) throw new Error('seedGift: serve un utente');
-      db.gift = { code: code.toUpperCase().replace(/[^A-Z0-9]/g, ''), createdBy: db.user.id, createdAt: now(), redeemedBy: null, redeemedAt: null };
-      for (const e of db.entries) if (e.ownerId === db.user.id && e.number === 1) e.gift = true;
+      db.gift = { code, createdBy: db.user.id, redeemedBy: null };
       save();
     },
     /** Lo stato grezzo, per i controlli dei test (chi vede che cosa). */
@@ -264,8 +263,7 @@ export function createMemoryBackend(): Backend {
       });
     },
     async getSettings() {
-      // Dedica e storia sono del regalo: le legge solo chi ha un ruolo nel ricettario.
-      return read(() => (hasRole() ? db.settings : Object.fromEntries(Object.entries(db.settings).filter(([k]) => !PRIVATE_SETTINGS.includes(k as SettingKey)))));
+      return read(() => db.settings);
     },
     async setSetting(key, value) {
       tx(() => {
@@ -394,54 +392,36 @@ export function createMemoryBackend(): Backend {
       });
     },
 
-    // Regalo simulato, con le stesse conseguenze di quello vero: gestione del ricettario, ricordo condiviso, amicizia.
+    // Stesse regole del server: il codice si custodisce, si conferma con un account, e passa solo la gestione.
     gift: {
       status: async () =>
         read(() => {
           const g = db.gift;
-          return {
-            configured: true,
-            available: Boolean(g && !g.redeemedBy),
-            redeemed: Boolean(g?.redeemedBy),
-            mine: Boolean(g?.redeemedBy && g.redeemedBy === uid()),
-            memory: Boolean(g && db.entries.some((e) => e.ownerId === g.createdBy && e.gift)),
-          };
+          return { available: Boolean(g && !g.redeemedBy), redeemed: Boolean(g?.redeemedBy), mine: Boolean(g?.redeemedBy && g.redeemedBy === uid()), pending: Boolean(db.giftHeld) };
         }),
-      redeem: async (code) =>
+      hold: async (code) =>
+        tx(() => {
+          db.giftHeld = code;
+        }),
+      redeem: async () =>
         tx(() => {
           signedIn();
           const g = db.gift;
           const me = db.user!;
-          if (g?.redeemedBy === me.id) return { ok: true, already: true };
-          if (!g || g.redeemedBy || g.code !== code.toUpperCase().replace(/[^A-Z0-9]/g, '')) throw new BackendError('Questo codice non è valido.', 'invalid', { attemptsLeft: 4 });
-          // Chi gestiva il ricettario resta come collaboratore; chi riscatta lo gestisce da ora.
+          const held = db.giftHeld;
+          if (g?.redeemedBy === me.id) return;
+          if (!held) throw new BackendError('La richiesta è scaduta. Inquadra di nuovo il QR.', 'invalid', { reason: 'missing' });
+          if (!g || g.code !== held) throw new BackendError('QR non valido.', 'invalid', { reason: 'wrong' });
+          if (g.redeemedBy) throw new BackendError('Questo QR è già stato usato.', 'conflict', { reason: 'used' });
+          if (g.createdBy === me.id || db.members.some((m) => m.userId === me.id && m.role === 'owner'))
+            throw new BackendError('Questo account gestisce già il ricettario. Usane un altro.', 'conflict', { reason: 'creator' });
           for (const m of db.members) if (m.role === 'owner') m.role = 'collaborator';
           const mine = db.members.find((m) => m.userId === me.id);
           if (mine) mine.role = 'owner';
           else db.members.push({ userId: me.id, email: me.email, displayName: me.name ?? null, role: 'owner', createdAt: now() });
           db.seppiaId = me.id;
-          social.shareGift(db, g.createdBy, me.id);
           g.redeemedBy = me.id;
-          g.redeemedAt = now();
-          return { ok: true, already: false };
-        }),
-      adminState: async () =>
-        read(() => {
-          need(isOwner());
-          const g = db.gift;
-          return { configured: true, state: !g ? 'none' : g.redeemedBy ? 'redeemed' : 'active', createdAt: g?.createdAt ?? null, expiresAt: null, redeemedAt: g?.redeemedAt ?? null, redeemedBy: null };
-        }),
-      create: async () =>
-        tx(() => {
-          need(isOwner());
-          const code = `TEST-${Array.from(crypto.getRandomValues(new Uint8Array(20)), (b) => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b % 32]).join('').replace(/(.{5})(?=.)/g, '$1-')}`;
-          db.gift = { code: code.replace(/[^A-Z0-9]/g, ''), createdBy: db.user!.id, createdAt: now(), redeemedBy: null, redeemedAt: null };
-          return { code, expiresAt: null };
-        }),
-      revoke: async () =>
-        tx(() => {
-          need(isOwner());
-          db.gift = null;
+          db.giftHeld = null;
         }),
     },
   };

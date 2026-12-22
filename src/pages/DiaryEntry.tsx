@@ -49,18 +49,18 @@ function Entry() {
   const [sharing, setSharing] = useState(false);
   const [delPhoto, setDelPhoto] = useState<DiaryPhoto | null>(null);
   const location = useLocation();
-  // Il "Pastata registrata." si vede solo all'arrivo dal salvataggio: lo stato si toglie subito dalla cronologia,
+  // Il "Ricordo salvato." si vede solo all'arrivo dal salvataggio: lo stato si toglie subito dalla cronologia,
   // così un refresh o il tasto indietro non lo ripropongono.
   const [fresh] = useState(() => (location.state as { fresh?: boolean } | null)?.fresh === true);
   useEffect(() => {
     if ((location.state as { fresh?: boolean } | null)?.fresh) navigate(location.pathname, { replace: true, state: null });
   }, [location.state, location.pathname, navigate]);
-  if (status !== 'ready') return <Loading label="Apro la pastata" />;
+  if (status !== 'ready') return <Loading label="Caricamento" />;
   const e = entries.find((x) => x.id === id);
   if (!e)
     return (
-      <EmptyState title="Pastata non trovata" action={<Link to="/diario" className="btn btn--ink">Diario</Link>}>
-        <p>Forse è stata eliminata, oppure non è (più) condivisa con te.</p>
+      <EmptyState title="Ricordo non trovato" action={<Link to="/diario" className="btn btn--ink">Diario</Link>}>
+        <p>Potrebbe essere stato eliminato o non essere più condiviso con te.</p>
       </EmptyState>
     );
   const recipe = e.recipeId ? byId.get(e.recipeId) : undefined;
@@ -88,7 +88,7 @@ function Entry() {
       {fresh && (
         <div className="entry__fresh" role="status">
           <Mascot name="riuscita" size={240} animated />
-          <p className="entry__fresh-text">Pastata registrata.</p>
+          <p className="entry__fresh-text">Ricordo salvato.</p>
         </div>
       )}
       <header className="entry__head memory__head">
@@ -98,7 +98,7 @@ function Entry() {
         <h1 className="t-h1">{title}</h1>
         <p className="t-muted">
           {formatDiaryDate(e)}
-          {e.servings ? ` · ${e.servings === 1 ? 'in solitaria' : `eravamo in ${e.servings}`}` : ''}
+          {e.servings ? ` · ${e.servings === 1 ? '1 persona' : `${e.servings} persone`}` : ''}
         </p>
         {!e.mine && e.owner && (
           <p className="memory__owner">
@@ -108,14 +108,13 @@ function Entry() {
             </span>
           </p>
         )}
-        {e.mine && e.people.length === 0 && <p className="memory__private t-small t-muted">Privato: lo vedi solo tu.</p>}
-        {e.mine && e.gift && <p className="pill">Fa parte del regalo: chi lo scarta lo riceve condiviso</p>}
+        {e.mine && e.people.length === 0 && <p className="memory__private t-small t-muted">Visibile solo a te.</p>}
         {recipe && (
           <p>
             <Link to={`/ricette/${recipe.slug}`}>Apri la ricetta n. {recipe.number}</Link>
           </p>
         )}
-        {!e.recipeId && !e.customTitle && e.mine && <p className="t-small t-faint">Ricetta non ancora indicata: si può aggiungere modificando la voce.</p>}
+        {!e.recipeId && !e.customTitle && e.mine && <p className="t-small t-faint">Ricetta non indicata.</p>}
       </header>
 
       <div className="memory__grid">
@@ -142,7 +141,7 @@ function Entry() {
           ) : (
             <div className="memory__nophoto">
               <BigNumber text={`#${pad3(e.number)}`} size="lg" />
-              <p className="t-small">Ancora nessuna foto di questa pastata.</p>
+              <p className="t-small">Nessuna foto.</p>
             </div>
           )}
           {!e.mine && <AddPhotos entry={e} onAdded={(photo) => upsertLocal({ ...e, photos: [...e.photos, photo] })} />}
@@ -213,7 +212,7 @@ function Entry() {
                 <Pencil size={16} aria-hidden="true" /> Modifica
               </Link>
               <button type="button" className="btn btn--ghost" onClick={() => setSharing(true)}>
-                <UserPlus size={16} aria-hidden="true" /> {e.people.length ? 'Persone' : 'Invita amici'}
+                <UserPlus size={16} aria-hidden="true" /> {e.people.length ? 'Persone' : 'Condividi'}
               </button>
               <button type="button" className="btn btn--ghost btn--danger-text" onClick={() => setConfirm(true)}>
                 <Trash2 size={16} aria-hidden="true" /> Elimina
@@ -233,11 +232,11 @@ function Entry() {
 
       <Confirm
         open={confirm}
-        title={`Eliminare la pastata #${pad3(e.number)}?`}
+        title={`Eliminare il ricordo #${pad3(e.number)}?`}
         body={
           <>
-            <p>Cancello il ricordo, i voti e le foto dallo spazio privato. Non si torna indietro.</p>
-            {e.people.length > 0 && <p className="t-small t-muted">Sparisce anche dal diario delle persone con cui l'hai condiviso, con le foto che avevano aggiunto.</p>}
+            <p>Il ricordo, i voti e le foto verranno eliminati definitivamente.</p>
+            {e.people.length > 0 && <p className="t-small t-muted">Verrà rimosso anche dal diario delle persone con cui l'hai condiviso, con le foto che avevano aggiunto.</p>}
           </>
         }
         confirmLabel="Elimina"
@@ -247,7 +246,7 @@ function Entry() {
           try {
             await backend!.deleteDiaryEntry(e.id);
             removeLocal(e.id);
-            toast.show('Pastata eliminata.');
+            toast.show('Ricordo eliminato.');
             navigate('/diario', { replace: true });
           } catch {
             toast.show('Eliminazione non riuscita.', { tone: 'error' });
@@ -260,8 +259,8 @@ function Entry() {
         title="Uscire da questo ricordo?"
         body={
           <>
-            <p>Sparisce dal tuo diario, insieme alle foto e al voto che ci hai messo tu.</p>
-            <p className="t-small t-muted">Per {e.owner?.displayName ?? 'chi l’ha scritto'} il ricordo resta. Per rientrare servirà un nuovo invito.</p>
+            <p>Verrà rimosso dal tuo diario, insieme alle foto e al voto che hai aggiunto.</p>
+            <p className="t-small t-muted">Per {e.owner?.displayName ?? 'chi l’ha scritto'} il ricordo resta. Per rientrare serve un nuovo invito.</p>
           </>
         }
         confirmLabel="Esci dal ricordo"
@@ -282,7 +281,7 @@ function Entry() {
       <Confirm
         open={delPhoto !== null}
         title="Eliminare questa foto?"
-        body={<p>La foto viene cancellata dallo spazio privato{e.people.length > 0 || !e.mine ? ', per tutte le persone del ricordo' : ''}.</p>}
+        body={<p>La foto verrà eliminata definitivamente{e.people.length > 0 || !e.mine ? ', per tutte le persone del ricordo' : ''}.</p>}
         confirmLabel="Elimina"
         danger
         onClose={() => setDelPhoto(null)}
@@ -320,7 +319,7 @@ function ShareSheet({ entry, onClose, onSaved }: { entry: DiaryEntry; onClose: (
       // Voti e foto di chi è stato tolto spariscono con lui: vale ciò che dice il server.
       onSaved(saved);
       const added = selected.filter((u) => !before.includes(u)).length;
-      toast.show(added ? (added === 1 ? 'Invito mandato.' : `${added} inviti mandati.`) : 'Persone aggiornate.');
+      toast.show(added ? (added === 1 ? 'Invito inviato.' : `${added} inviti inviati.`) : 'Persone aggiornate.');
       onClose();
     } catch (e) {
       toast.show(e instanceof BackendError && e.message && e.code !== 'unavailable' ? e.message : 'Non salvato: controlla la connessione.', { tone: 'error' });
@@ -332,24 +331,24 @@ function ShareSheet({ entry, onClose, onSaved }: { entry: DiaryEntry; onClose: (
     <Sheet
       open
       onClose={onClose}
-      title="Con chi condividi questo ricordo"
+      title="Condividi il ricordo"
       footer={
         <>
           <button type="button" className="btn btn--ghost" onClick={onClose}>
             Annulla
           </button>
           <button type="button" className="btn btn--primary" disabled={busy || friends === null || sameSet(before, selected)} onClick={() => void save()}>
-            {busy ? 'Salvo…' : 'Salva'}
+            {busy ? 'Salvataggio…' : 'Salva'}
           </button>
         </>
       }
     >
       <div className="share-sheet">
-        <p className="t-small t-muted">Chi inviti riceve una notifica. Se accetta, legge tutto il ricordo e può aggiungere foto e il suo voto. Nessun altro lo vede.</p>
+        <p className="t-small t-muted">Chi accetta l'invito vede l'intero ricordo e può aggiungere foto e voto.</p>
         <FriendPicker friends={friends} linked={entry.people} selected={selected} onChange={setSelected} />
         {removed.length > 0 && (
           <p className="callout callout--warn t-small" role="status">
-            {removed.length === 1 ? `@${removed[0]} non vedrà più questo ricordo` : `${removed.length} persone non vedranno più questo ricordo`}: spariscono anche le foto e i voti che avevano aggiunto.
+            {removed.length === 1 ? `@${removed[0]} non vedrà più il ricordo` : `${removed.length} persone non vedranno più il ricordo`}. Verranno rimossi anche foto e voti aggiunti.
           </p>
         )}
       </div>
@@ -373,7 +372,7 @@ function MyVote({ entry, onSaved }: { entry: DiaryEntry; onSaved: (r: DiaryRatin
     try {
       await backend.setRatings(entry.id, next);
       onSaved(next.sort((a, b) => a.participant.localeCompare(b.participant, 'it')));
-      toast.show(score ? 'Voto salvato.' : 'Voto tolto.');
+      toast.show(score ? 'Voto salvato.' : 'Voto rimosso.');
     } catch {
       toast.show('Voto non salvato: controlla la connessione.', { tone: 'error' });
     } finally {
@@ -391,7 +390,7 @@ function MyVote({ entry, onSaved }: { entry: DiaryEntry; onSaved: (r: DiaryRatin
           </option>
         ))}
       </select>
-      <span className="t-small t-muted">da 1 a 10: lo vedono le persone del ricordo</span>
+      <span className="t-small t-muted">da 1 a 10, visibile a chi partecipa al ricordo</span>
     </div>
   );
 }
@@ -427,7 +426,7 @@ function AddPhotos({ entry, onAdded }: { entry: DiaryEntry; onAdded: (p: DiaryPh
   return (
     <div className="memory__add">
       <button type="button" className="btn btn--ink" disabled={progress !== null} onClick={() => ref.current?.click()}>
-        <ImagePlus size={18} aria-hidden="true" /> {progress ?? 'Aggiungi le tue foto'}
+        <ImagePlus size={18} aria-hidden="true" /> {progress ?? 'Aggiungi foto'}
       </button>
       <input
         ref={ref}

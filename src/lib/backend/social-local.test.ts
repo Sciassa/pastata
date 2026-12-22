@@ -318,22 +318,6 @@ describe('dati personali', () => {
   });
 });
 
-describe('regalo', () => {
-  it('chi riscatta riceve condiviso solo il ricordo del regalo, e l’amicizia; nient’altro', () => {
-    const s = world();
-    const first = social.saveDiaryEntry(s, U.A, entry({ customTitle: 'La #001' }));
-    social.saveDiaryEntry(s, U.A, entry({ number: 2, customTitle: 'Solo di A' }));
-    s.entries.find((e) => e.id === first.id)!.gift = true;
-    expect(social.shareGift(s, U.A, U.B)).toBe(1);
-    expect(titles(s, U.B)).toEqual(['La #001']);
-    expect(social.listDiary(s, U.B)[0]!.mine).toBe(false);
-    // Che il ricordo faccia parte del regalo lo sa solo chi l'ha scritto.
-    expect(social.listDiary(s, U.B)[0]!.gift).toBeUndefined();
-    expect(social.friendsOverview(s, U.B).friends.map((p) => p.username)).toEqual(['persona.a']);
-    expect(social.listDiary(s, U.A).find((e) => e.id === first.id)?.gift).toBe(true);
-  });
-});
-
 describe('dati di una versione precedente', () => {
   it('il vecchio diario comune diventa di chi aveva scritto ogni voce, o di chi viene indicato', () => {
     const old = [

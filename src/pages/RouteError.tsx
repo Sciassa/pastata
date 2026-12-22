@@ -7,24 +7,24 @@ export function RouteError() {
   return (
     <main className="page page--narrow" id="main">
       <ErrorState
-        title={chunk ? 'Questa pagina non è ancora salvata sul dispositivo' : 'Qualcosa si è rotto in questa pagina'}
+        title={chunk ? 'Pagina non disponibile offline' : 'Si è verificato un errore'}
         action={
           <div className="row-actions">
             <button type="button" className="btn btn--ink" onClick={() => window.location.reload()}>
               Ricarica
             </button>
             <Link className="btn btn--ghost" to="/">
-              Torna all'inizio
+              Vai alla home
             </Link>
           </div>
         }
       >
         <p>
           {chunk
-            ? 'Serve una connessione per scaricarla la prima volta. Se sei online, ricarica: probabilmente è uscita una nuova versione.'
+            ? 'Controlla la connessione e ricarica.'
             : isRouteErrorResponse(err)
               ? `Errore ${err.status}.`
-              : 'Ricarica la pagina. Se il problema resta, i tuoi dati sono comunque al sicuro.'}
+              : 'Ricarica la pagina. I tuoi dati non sono stati modificati.'}
         </p>
       </ErrorState>
     </main>

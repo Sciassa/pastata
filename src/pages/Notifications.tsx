@@ -16,7 +16,7 @@ const TEXT: Record<NotificationKind, (name: string | null) => string> = {
   friend_accepted: (n) => (n ? `${n} ha accettato la tua amicizia` : 'Una richiesta di amicizia è stata accettata'),
   memory_invite: (n) => (n ? `${n} ti ha invitato a un ricordo` : 'Hai ricevuto un invito a un ricordo'),
   memory_accepted: (n) => (n ? `${n} ha accettato il tuo invito a un ricordo` : 'Un invito a un ricordo è stato accettato'),
-  memory_photo: (n) => (n ? `${n} ha aggiunto una foto a un ricordo` : 'C’è una foto nuova in un ricordo'),
+  memory_photo: (n) => (n ? `${n} ha aggiunto una foto a un ricordo` : 'Nuova foto in un ricordo'),
 };
 export function notificationTarget(n: Pick<AppNotification, 'kind' | 'entryId'>): string {
   if (n.kind === 'friend_request' || n.kind === 'friend_accepted') return '/amici';
@@ -89,8 +89,7 @@ function List() {
     <>
       <header className="page-head page-head--row notifications__head">
         <div>
-          <p className="kicker kicker--red">Notifiche</p>
-          <h1 className="t-h1">Che cosa è successo</h1>
+          <h1 className="t-h1">Notifiche</h1>
         </div>
         {unread.length > 0 && (
           <button type="button" className="btn btn--ghost" onClick={() => void markAll()}>
@@ -101,10 +100,10 @@ function List() {
       {failed && !items ? (
         <ErrorState title="Le notifiche non si sono caricate" action={<button type="button" className="btn btn--ink" onClick={() => void load()}>Riprova</button>} />
       ) : !items ? (
-        <Loading label="Guardo se c'è posta" />
+        <Loading label="Caricamento" />
       ) : items.length === 0 ? (
-        <EmptyState title="Tutto tace in cucina" pose="seppia" action={<Link to="/amici" className="btn btn--ink">Vai agli amici</Link>}>
-          <p>Qui arrivano le richieste di amicizia, gli inviti ai ricordi e le foto nuove nelle pastate condivise. Niente email, niente notifiche sul telefono: le trovi quando apri PASTATA?!.</p>
+        <EmptyState title="Nessuna notifica" pose="seppia" action={<Link to="/amici" className="btn btn--ink">Vai agli amici</Link>}>
+          <p>Qui trovi richieste di amicizia, inviti e nuove foto nei ricordi condivisi.</p>
         </EmptyState>
       ) : (
         <div className="notifications__grid">
@@ -129,8 +128,7 @@ function List() {
           ))}
         </ul>
         <aside className="notifications__aside">
-          <p className="kicker">Come funzionano</p>
-          <p className="t-small t-muted">Arrivano qui le richieste di amicizia, gli inviti ai ricordi e le foto nuove nelle pastate condivise. Niente email e niente avvisi sul telefono: le trovi quando apri PASTATA?!.</p>
+          <p className="t-small t-muted">Le notifiche sono visibili solo nell'app: nessuna email e nessun avviso sul telefono.</p>
           <div className="row-actions">
             <Link to="/amici" className="btn btn--ghost">
               Amici

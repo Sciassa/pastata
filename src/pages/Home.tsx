@@ -2,7 +2,6 @@ import { useMemo, type CSSProperties } from 'react';
 import { Link } from 'react-router';
 import { ArrowRight, BookOpen, Dices } from 'lucide-react';
 import { useCatalog } from '@/state/catalog';
-import { readProfile } from '@/domain/settings';
 import { CATEGORY_LABELS, type Category } from '@/domain/constants';
 import type { Recipe } from '@/domain/schema';
 import { RecipeVisual } from '@/components/RecipeVisual';
@@ -10,12 +9,10 @@ import { Mascot, RecipeMark, Wordmark } from '@/components/Brand';
 import { RatingRow } from '@/components/Rating';
 import { Minutes } from '@/components/RecipeCard';
 import { CategoryIcon } from '@/components/CategoryIcon';
-import { Swoosh } from '@/components/Swoosh';
 import { SkeletonCards, ErrorState } from '@/components/States';
 import { PASTA_LABEL } from '@/domain/labels';
 import { usePageTitle } from '@/lib/usePageTitle';
 import { seeded } from '@/domain/draw';
-import primaPastataUrl from '@/assets/mascots/prima-pastata.svg';
 
 /** Ricetta consigliata: scelta dal proprietario, altrimenti una al giorno (stabile per tutta la giornata). */
 function useFeatured(recipes: Recipe[], featuredId: unknown): Recipe | undefined {
@@ -30,17 +27,9 @@ function useFeatured(recipes: Recipe[], featuredId: unknown): Recipe | undefined
   }, [recipes, featuredId]);
 }
 
-/**
- * Illustrazione del banner #001: un piatto di pasta generico, senza condimenti.
- * La ricetta della prima pastata non è nota, quindi l'illustrazione non ne suggerisce una.
- */
-/** Illustrazione della prima pastata (crema di peperoni, speck croccante, robiola): disegno, non la foto vera. */
-const STORY_ART = primaPastataUrl;
-
 export default function HomePage() {
   usePageTitle();
   const { recipes, ready, error, settings } = useCatalog();
-  const owner = readProfile(settings.profile).ownerName;
   const featured = useFeatured(recipes, (settings.featured as { id?: string } | undefined)?.id);
 
   const quick = useMemo(() => recipes.filter((r) => r.times.total <= 20).sort((a, b) => a.times.total - b.times.total).slice(0, 8), [recipes]);
@@ -58,11 +47,10 @@ export default function HomePage() {
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero__inner wrap">
           <div className="hero__text">
-            <p className="kicker">Il ricettario di {owner}</p>
             <h1 id="hero-title" className="hero__title">
               <Wordmark height={96} className="hero__wordmark" />
             </h1>
-            <p className="hero__sub">Ricette di pasta, veloci, sfiziose e da rifare insieme.</p>
+            <p className="hero__sub">Ricette di pasta per ogni occasione.</p>
             <div className="hero__ctas">
               <Link to="/estrai" className="btn btn--primary btn--xl btn--block hero__cta">
                 <Dices size={26} strokeWidth={1.8} aria-hidden="true" />
@@ -80,38 +68,6 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-
-      {/* Su desktop i due inviti stanno affiancati (vedi .home-duo): sul telefono restano uno sotto l'altro. */}
-      <div className="wrap home-duo">
-        <section className="home-block" aria-label="La prima pastata">
-          <Link to="/la-nostra-storia" className="story-banner" aria-label="Pastata #001 — Dove tutto è iniziato">
-            <span className="story-banner__art">
-              <img src={STORY_ART} alt="" width={320} height={200} loading="lazy" decoding="async" />
-              <Swoosh variant="banner" className="story-banner__swoosh" />
-              <span className="story-banner__tag">Illustrazione</span>
-            </span>
-            <span className="story-banner__text">
-              <span className="kicker kicker--red">Pastata #001 —</span>
-              <span className="story-banner__title">Dove tutto è iniziato</span>
-            </span>
-            <ArrowRight size={26} strokeWidth={2} aria-hidden="true" className="story-banner__arrow" />
-          </Link>
-        </section>
-
-        <section className="home-block" aria-label="Le ricette di Seppia">
-          <Link to="/le-ricette-di-seppia" className="seppia-banner">
-            <Mascot name="seppia" size={92} className="seppia-banner__mascot" />
-            <span className="seppia-banner__text">
-              <span className="kicker kicker--red">Il suo quaderno —</span>
-              <span className="seppia-banner__title">Le ricette di Seppia</span>
-              <span className="t-small t-muted">
-                {nSeppia === 0 ? 'Le sue invenzioni, i suoi esperimenti, le sue pastate.' : nSeppia === 1 ? '1 ricetta, e il quaderno è appena iniziato.' : `${nSeppia} ricette, tutte sue.`}
-              </span>
-            </span>
-            <ArrowRight size={26} strokeWidth={2} aria-hidden="true" className="story-banner__arrow" />
-          </Link>
-        </section>
-      </div>
 
       <section className="wrap home-block" aria-labelledby="cat-title">
         <header className="block-head">
@@ -189,38 +145,50 @@ export default function HomePage() {
         </section>
       </div>
 
-      <section className="wrap home-block" aria-labelledby="pantry-title">
-        <div className="pantry-cta">
-          <div>
-            <h2 id="pantry-title" className="t-h2">Cosa abbiamo in casa?</h2>
-            <p className="t-muted prose">Scrivi cosa c'è in frigo e in dispensa: escono le pastate che si possono fare, e cosa manca.</p>
-          </div>
-          <div className="chip-row">
-            {['limone', 'tonno', 'ceci', 'zucchine', 'uova', 'pomodorini'].map((i) => (
-              <Link key={i} to={`/in-casa?ing=${encodeURIComponent(i)}`} className="chip">
-                {i}
-              </Link>
-            ))}
-          </div>
-          <Link to="/in-casa" className="btn btn--outline">
-            Apri la dispensa
+      {/* Da 1200 px affiancati, sul telefono uno sotto l'altro. */}
+      <div className="wrap home-pair">
+        <section className="home-block" aria-label="Le ricette di Seppia">
+          <Link to="/le-ricette-di-seppia" className="seppia-banner">
+            <Mascot name="seppia" size={92} className="seppia-banner__mascot" />
+            <span className="seppia-banner__text">
+              <span className="seppia-banner__title">Le ricette di Seppia</span>
+              {nSeppia > 0 && <span className="t-small t-muted">{nSeppia === 1 ? '1 ricetta' : `${nSeppia} ricette`}</span>}
+            </span>
+            <ArrowRight size={26} strokeWidth={2} aria-hidden="true" className="seppia-banner__arrow" />
           </Link>
-        </div>
-      </section>
+        </section>
+
+        <section className="home-block" aria-labelledby="pantry-title">
+          <div className="pantry-cta">
+            <div>
+              <h2 id="pantry-title" className="t-h2">Cosa abbiamo in casa?</h2>
+              <p className="t-muted prose">Trova le ricette partendo dagli ingredienti che hai.</p>
+            </div>
+            <div className="chip-row">
+              {['limone', 'tonno', 'ceci', 'zucchine', 'uova', 'pomodorini'].map((i) => (
+                <Link key={i} to={`/in-casa?ing=${encodeURIComponent(i)}`} className="chip">
+                  {i}
+                </Link>
+              ))}
+            </div>
+            <Link to="/in-casa" className="btn btn--outline">
+              Apri la dispensa
+            </Link>
+          </div>
+        </section>
+      </div>
 
       <footer className="site-footer wrap">
         <Mascot name="scimmia" size={48} />
         <div>
-          <p className="t-small t-faint">
-            Edizione 001 · 22.12.2026. Le ricette del ricettario riportano la loro fonte; testi riscritti, illustrazioni originali.
-          </p>
+          <p className="t-small t-faint">Ogni ricetta riporta la sua fonte. Testi riscritti, illustrazioni originali.</p>
           <nav className="site-footer__links t-small" aria-label="Altre pagine">
             <Link to="/le-ricette-di-seppia">Le ricette di Seppia</Link>
-            <Link to="/la-nostra-storia">La nostra storia</Link>
             <Link to="/hall-of-fame">Hall of Fame</Link>
             <Link to="/in-casa">Cosa abbiamo in casa</Link>
             <Link to="/guida">Guida alla pastata</Link>
-            <Link to="/profilo">Profilo e app</Link>
+            <Link to="/profilo">Profilo</Link>
+            <Link to="/privacy">Privacy</Link>
           </nav>
         </div>
       </footer>

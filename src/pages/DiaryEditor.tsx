@@ -30,7 +30,7 @@ interface QueuedPhoto {
 
 export default function DiaryEditor() {
   const { id } = useParams();
-  usePageTitle(id ? 'Modifica pastata' : 'Nuova pastata', { noindex: true });
+  usePageTitle(id ? 'Modifica ricordo' : 'Nuovo ricordo', { noindex: true });
   return (
     <div className="page wrap memory-editor">
       <SignedInOnly>
@@ -44,12 +44,12 @@ function Editor({ id }: { id?: string }) {
   const { status, entries } = useDiary();
   if (status !== 'ready') return <Loading />;
   const existing = id ? entries.find((e) => e.id === id) : undefined;
-  if (id && !existing) return <EmptyState title="Pastata non trovata" action={<Link to="/diario" className="btn btn--ink">Diario</Link>} />;
+  if (id && !existing) return <EmptyState title="Ricordo non trovato" action={<Link to="/diario" className="btn btn--ink">Diario</Link>} />;
   // Un ricordo lo modifica solo chi l'ha scritto: chi partecipa aggiunge foto e voto dalla pagina del ricordo.
   if (existing && !existing.mine)
     return (
-      <EmptyState title="Questo ricordo non è tuo" pose="diario" action={<Link to={`/diario/${existing.id}`} className="btn btn--ink">Torna al ricordo</Link>}>
-        <p>Lo ha scritto {existing.owner?.displayName ?? 'un’altra persona'}: tu puoi aggiungere le tue foto e il tuo voto dalla sua pagina.</p>
+      <EmptyState title="Non puoi modificare questo ricordo" pose="diario" action={<Link to={`/diario/${existing.id}`} className="btn btn--ink">Torna al ricordo</Link>}>
+        <p>Lo ha scritto {existing.owner?.displayName ?? 'un’altra persona'}. Puoi aggiungere foto e voto dalla sua pagina.</p>
       </EmptyState>
     );
   return <Form existing={existing} key={existing?.id ?? 'new'} />;
@@ -163,7 +163,7 @@ function Form({ existing }: { existing?: DiaryEntry }) {
     } catch (e) {
       const msg =
         e instanceof BackendError && e.code === 'quota'
-          ? e.message || 'Spazio per le foto esaurito: elimina qualche foto dal tuo diario e riprova.'
+          ? e.message || 'Spazio per le foto esaurito: elimina qualche foto e riprova.'
           : e instanceof BackendError && e.code === 'invalid' && e.message
             ? e.message
             : 'Caricamento non riuscito. Riprova.';
@@ -216,7 +216,7 @@ function Form({ existing }: { existing?: DiaryEntry }) {
           current = withPeople;
           upsertLocal(current);
         } catch (e) {
-          toast.show(e instanceof BackendError && e.message && e.code !== 'unavailable' ? `Pastata salvata, ma gli inviti no: ${e.message}` : 'Pastata salvata, ma gli inviti non sono partiti: riprova.', { tone: 'error' });
+          toast.show(e instanceof BackendError && e.message && e.code !== 'unavailable' ? `Ricordo salvato, inviti non inviati: ${e.message}` : 'Ricordo salvato, inviti non inviati: riprova.', { tone: 'error' });
           return;
         }
       }
@@ -224,10 +224,10 @@ function Form({ existing }: { existing?: DiaryEntry }) {
       let ok = true;
       for (const q of queue.filter((x) => x.state === 'ready' || x.state === 'error')) if (q.prepared) ok = (await uploadOne(saved.id, q)) && ok;
       if (ok) {
-        toast.show(`${existing ? 'Modifiche salvate.' : `Pastata #${pad3(number)} salvata.`}${invited ? (invited === 1 ? ' Invito mandato.' : ` ${invited} inviti mandati.`) : ''}`);
+        toast.show(`${existing ? 'Modifiche salvate.' : 'Ricordo salvato.'}${invited ? (invited === 1 ? ' Invito inviato.' : ` ${invited} inviti inviati.`) : ''}`);
         navigate(`/diario/${saved.id}`, { replace: true, state: existing ? undefined : { fresh: true } });
       } else {
-        toast.show('Voce salvata, ma alcune foto non sono state caricate: riprova da qui.', { tone: 'error' });
+        toast.show('Ricordo salvato, ma alcune foto non sono state caricate: riprova da qui.', { tone: 'error' });
       }
     } catch (e) {
       toast.show(
@@ -244,8 +244,8 @@ function Form({ existing }: { existing?: DiaryEntry }) {
   return (
     <form className="form diary-form" onSubmit={(e) => void save(e)}>
       <header className="page-head">
-        <h1 className="t-h1">{existing ? `Pastata #${pad3(existing.number)}` : 'Nuova pastata'}</h1>
-        <p className="t-muted">Scrivi solo quello che ricordi: tutto tranne il numero è facoltativo. Il ricordo nasce privato.</p>
+        <h1 className="t-h1">{existing ? `Pastata #${pad3(existing.number)}` : 'Nuovo ricordo'}</h1>
+        <p className="t-muted">Solo il numero è obbligatorio. Il ricordo è visibile solo a te finché non lo condividi.</p>
       </header>
 
       {/* Due colonne su schermo largo: a sinistra che cosa, quando e con chi; a destra il racconto e le foto. */}
@@ -254,17 +254,17 @@ function Form({ existing }: { existing?: DiaryEntry }) {
       <div className="field field--inline">
         <label htmlFor="d-num">Numero</label>
         <input id="d-num" className="input input--short t-data" type="number" min={1} max={9999} value={number || ''} onChange={(e) => setNumber(Number(e.target.value))} required aria-invalid={usedNumber} />
-        {usedNumber && <p className="field__error">Già usato da un'altra tua pastata.</p>}
+        {usedNumber && <p className="field__error">Numero già usato.</p>}
       </div>
 
       <fieldset className="field">
-        <legend>Che cosa hai cucinato</legend>
+        <legend>Ricetta</legend>
         <div className="seg-row" role="radiogroup">
           {(
             [
               ['recipe', 'Dal ricettario'],
               ['custom', 'Altra ricetta'],
-              ['none', 'Non ricordo'],
+              ['none', 'Non indicata'],
             ] as const
           ).map(([k, l]) => (
             <button key={k} type="button" role="radio" aria-checked={mode === k} className={`seg ${mode === k ? 'is-on' : ''}`} onClick={() => setMode(k)}>
@@ -304,7 +304,7 @@ function Form({ existing }: { existing?: DiaryEntry }) {
             <label htmlFor="d-title" className="sr-only">
               Nome della ricetta
             </label>
-            <input id="d-title" className="input" value={customTitle} onChange={(e) => setCustomTitle(e.target.value)} maxLength={120} placeholder="Come la chiami tu" />
+            <input id="d-title" className="input" value={customTitle} onChange={(e) => setCustomTitle(e.target.value)} maxLength={120} placeholder="Nome del piatto" />
           </>
         )}
       </fieldset>
@@ -350,15 +350,15 @@ function Form({ existing }: { existing?: DiaryEntry }) {
       </fieldset>
 
       <fieldset className="field memory-with">
-        <legend>Con chi hai fatto questa pastata?</legend>
-        <p className="t-small t-muted">Scegli gli amici che c'erano: ricevono un invito e, se accettano, ritrovano il ricordo nel loro diario. Nessun altro lo vede.</p>
+        <legend>Condividi con</legend>
+        <p className="t-small t-muted">Gli amici scelti ricevono un invito. Se accettano, vedono il ricordo nel loro diario.</p>
         <FriendPicker friends={friends} linked={existing?.people} selected={people} onChange={setPeople} />
         <div className="memory-with__more">
           <div className="field">
-            <TagInput id="d-people" label="Chi c'era senza account" values={participants} onChange={(p) => setParticipants(p.slice(0, 12))} suggestions={[]} placeholder="Nome e invio" lowercase={false} />
+            <TagInput id="d-people" label="Altri partecipanti" values={participants} onChange={(p) => setParticipants(p.slice(0, 12))} suggestions={[]} placeholder="Nome e invio" lowercase={false} />
           </div>
           <div className="field">
-            <label htmlFor="d-servings">In quanti eravate</label>
+            <label htmlFor="d-servings">Numero di persone</label>
             <input id="d-servings" className="input input--short t-data" type="number" inputMode="numeric" min={SERVINGS_MIN} max={SERVINGS_MAX} value={servings} onChange={(e) => setServings(e.target.value)} aria-invalid={!servingsOk} placeholder="—" />
             {!servingsOk && <p className="field__error">Da {SERVINGS_MIN} a {SERVINGS_MAX}.</p>}
           </div>
@@ -388,7 +388,7 @@ function Form({ existing }: { existing?: DiaryEntry }) {
             </li>
           ))}
         </ul>
-        {people.length > 0 && <p className="t-small t-faint">Gli amici che inviti mettono il loro voto da soli, dopo aver accettato.</p>}
+        {people.length > 0 && <p className="t-small t-faint">Gli amici invitati aggiungono il proprio voto dopo aver accettato.</p>}
       </fieldset>
 
       </div>
@@ -444,7 +444,7 @@ function Form({ existing }: { existing?: DiaryEntry }) {
         </div>
         <input ref={fileRef} type="file" accept={ACCEPTED.join(',')} multiple hidden onChange={(e) => { void addFiles(e.target.files); e.target.value = ''; }} />
         <input ref={camRef} type="file" accept="image/*" capture="environment" hidden onChange={(e) => { void addFiles(e.target.files); e.target.value = ''; }} />
-        <p className="t-small t-faint">Le foto vengono ridotte e ripulite dai metadati (posizione GPS compresa) prima di partire. Le vedi solo tu e le persone che inviti a questo ricordo.</p>
+        <p className="t-small t-faint">Prima del caricamento le foto vengono ridotte e private dei metadati, posizione compresa. Le vedi solo tu e chi inviti.</p>
         {queue.length > 0 && (
           <ul className="upload-list">
             {queue.map((q) => (
@@ -452,7 +452,7 @@ function Form({ existing }: { existing?: DiaryEntry }) {
                 {q.prepared ? <img src={q.prepared.previewUrl} alt="" width={64} height={64} className="upload__preview" /> : <span className="upload__preview sk" />}
                 <span className="upload__info">
                   <span className="t-small">
-                    {q.state === 'preparing' && 'Preparo…'}
+                    {q.state === 'preparing' && 'Preparazione…'}
                     {q.state === 'ready' && `Pronta · ${formatBytes(q.prepared!.blob.size)}`}
                     {q.state === 'uploading' && `Carico… ${Math.round(q.progress * 100)}%`}
                     {q.state === 'done' && 'Caricata'}
@@ -470,7 +470,7 @@ function Form({ existing }: { existing?: DiaryEntry }) {
                   </button>
                 )}
                 {q.state !== 'uploading' && q.state !== 'done' && (
-                  <button type="button" className="icon-btn icon-btn--sm" aria-label="Togli foto" onClick={() => setQueue((l) => l.filter((x) => x.key !== q.key))}>
+                  <button type="button" className="icon-btn icon-btn--sm" aria-label="Rimuovi foto" onClick={() => setQueue((l) => l.filter((x) => x.key !== q.key))}>
                     <X size={16} aria-hidden="true" />
                   </button>
                 )}
@@ -488,7 +488,7 @@ function Form({ existing }: { existing?: DiaryEntry }) {
           Annulla
         </Link>
         <button type="submit" className="btn btn--primary" disabled={saving || !number || !servingsOk || queue.some((q) => q.state === 'preparing')}>
-          {saving ? 'Salvo…' : 'Salva'}
+          {saving ? 'Salvataggio…' : 'Salva'}
         </button>
       </div>
     </form>

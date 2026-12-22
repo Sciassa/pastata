@@ -100,9 +100,9 @@ export function CollectionsProvider({ children }: { children: ReactNode }) {
       for (const k of kinds) for (const id of local[k]) if (!remote![k].includes(id)) await backend.setCollection(id, k, true);
       setRemote((r) => (r ? { favorite: [...new Set([...r.favorite, ...local.favorite])], to_try: [...new Set([...r.to_try, ...local.to_try])], cooked: [...new Set([...r.cooked, ...local.cooked])] } : r));
       localCollections.clear();
-      toast.show('Raccolte di questo dispositivo sincronizzate.');
+      toast.show('Raccolte sincronizzate.');
     } catch {
-      toast.show('Sincronizzazione non riuscita: i dati locali restano qui.', { tone: 'error' });
+      toast.show('Sincronizzazione non riuscita. I dati locali sono al sicuro.', { tone: 'error' });
     }
   }, [synced, backend, local, remote, toast, setRemote]);
 

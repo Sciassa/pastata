@@ -12,7 +12,7 @@ import type { RecipeRow } from '@/domain/reconcile';
 import type { Avatar } from '@/domain/social';
 import { cleanWorks, createLocalSeppia, seedSeppia, type LocalWork } from './seppia-local';
 import * as social from './social-local';
-import { BackendError, PRIVATE_SETTINGS, type Backend, type Invite, type Member, type Role, type SessionUser, type SettingKey, type Proposal, type CatalogDecision } from './types';
+import { BackendError, SETTING_KEYS, type Backend, type Invite, type Member, type Role, type SessionUser, type SettingKey, type Proposal, type CatalogDecision } from './types';
 
 // La CSP vieta eval: Zod non prova nemmeno a compilare i validatori con new Function.
 z.config({ jitless: true });
@@ -186,7 +186,6 @@ const ExportSchema = z.object({
   }),
   photos: z.array(z.object({ path: z.string().regex(PHOTO_PATH), dataUrl: z.string() })).max(5000),
 });
-const SETTING_KEYS: readonly SettingKey[] = ['dedication', 'categories', 'featured', 'profile', 'story'];
 
 export interface DemoControls {
   readonly personas: readonly DemoPersona[];
@@ -458,7 +457,7 @@ export function createDemoBackend(): Backend & { demo: DemoControls } {
       const s = await load();
       const all = structuredClone(s.settings);
       // Dedica e storia sono del regalo: le legge solo chi ha un ruolo nel ricettario.
-      return role(s) ? all : Object.fromEntries(Object.entries(all).filter(([k]) => !PRIVATE_SETTINGS.includes(k as SettingKey)));
+      return all;
     },
     async setSetting(key, value) {
       need((await access()).owner);

@@ -30,7 +30,7 @@ export default function AuthCallback() {
         const user = await b.getUser();
         if (!alive) return;
         if (!user) {
-          setError('La sessione non è stata creata. Il link potrebbe essere scaduto: riprova ad accedere.');
+          setError('Sessione non creata. Riprova.');
           return;
         }
         navigate(next, { replace: true });
@@ -51,5 +51,5 @@ export default function AuthCallback() {
         </ErrorState>
       </div>
     );
-  return <Loading label="Completo l'accesso" />;
+  return <Loading label="Accesso in corso" />;
 }

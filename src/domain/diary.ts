@@ -31,16 +31,3 @@ export function averageScore(e: { ratings: Array<{ score: number }> }): number |
 
 export const SERVINGS_MIN = 1;
 export const SERVINGS_MAX = 24;
-
-/**
- * La Pastata #001, quella del regalo: per chi l'ha regalata è il ricordo segnato come parte del regalo (o il suo n. 1),
- * per chi ha riscattato il regalo è il n. 1 che le è stato condiviso. Per tutti gli altri non esiste:
- * il n. 1 del loro diario è una pastata loro, non «dove tutto è iniziato».
- */
-export function firstPastata<T extends { number: number; mine: boolean; gift?: boolean }>(entries: T[], who: { seppia: boolean; hasRole: boolean }): T | undefined {
-  return (
-    entries.find((e) => e.gift) ??
-    (who.seppia ? entries.find((e) => !e.mine && e.number === 1) : undefined) ??
-    (who.hasRole ? entries.find((e) => e.mine && e.number === 1) : undefined)
-  );
-}

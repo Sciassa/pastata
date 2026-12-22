@@ -1,6 +1,6 @@
 /**
  * La ricetta di esempio della sezione «Le ricette di Seppia» (M10).
- * L'ha preparata Pietro perché la sezione non sia vuota al primo accesso: non è un'invenzione di Seppia, e la scheda
+ * Esiste perché la sezione non sia vuota al primo accesso: non è un'invenzione di Seppia, e la scheda
  * lo dice. Dopo il riscatto del regalo Seppia può modificarla, archiviarla o eliminarla; una volta eliminata non torna.
  * Nel database vero la inserisce una sola volta la migrazione 0004 (worker/migrations): un test verifica che quel
  * testo sia esattamente questo.
@@ -16,8 +16,8 @@ export const EXAMPLE_DATE = '2026-12-19T00:00:00.000Z';
 
 export const EXAMPLE_DRAFT: PersonalDraft = PersonalDraftSchema.parse({
   title: 'Spaghetti aglio, olio e peperoncino',
-  description: 'Una ricetta di esempio per iniziare il tuo ricettario: il classico di mezzanotte, pronto nel tempo di cottura della pasta.',
-  notes: 'Questa ricetta l’ha preparata Pietro come esempio. Puoi modificarla, farla tua oppure eliminarla: la sezione è tua.',
+  description: 'Il classico di mezzanotte, pronto nel tempo di cottura della pasta.',
+  notes: '',
   shape: 'spaghetti',
   category: 'salvacena',
   cuisine: 'italiana',
