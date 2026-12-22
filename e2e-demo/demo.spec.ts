@@ -78,7 +78,7 @@ test('demo: accesso esplicito con persona di prova, niente Google', async ({ pag
   await page.locator('main').getByRole('link', { name: 'Entra nella versione demo' }).click();
   await page.getByRole('button', { name: 'Prova come Seppia' }).click();
   await expect(page).toHaveURL(/#\/diario$/);
-  await expect(page.getByRole('heading', { name: 'Il tuo diario' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Diario', level: 1 })).toBeVisible();
   await expect(page.getByRole('note')).toContainText('Sei Seppia');
 });
 
@@ -95,12 +95,12 @@ test('demo: diario con foto sintetica, persiste dopo il refresh, modifica ed eli
   await page.getByRole('button', { name: 'Salva' }).click();
   await expect(page).toHaveURL(/#\/diario\/[^/]+$/);
   await expect(page.getByRole('heading', { name: 'Pasta di prova demo' })).toBeVisible();
-  await expect(page.getByRole('status').filter({ hasText: 'Pastata registrata.' })).toBeVisible();
+  await expect(page.getByRole('status').filter({ hasText: 'Ricordo salvato.' })).toBeVisible();
   await expect(page.locator('.entry__photo img')).toHaveCount(1);
 
   await page.reload();
   await expect(page.getByRole('heading', { name: 'Pasta di prova demo' })).toBeVisible();
-  await expect(page.getByText('Pastata registrata.')).toHaveCount(0);
+  await expect(page.getByText('Ricordo salvato.')).toHaveCount(0);
   const img = page.locator('.entry__photo img');
   await expect(img).toHaveAttribute('src', /^blob:/);
   await expect.poll(() => img.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0);
@@ -115,9 +115,9 @@ test('demo: diario con foto sintetica, persiste dopo il refresh, modifica ed eli
 
   await page.getByRole('button', { name: 'Elimina', exact: true }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'Elimina' }).click();
-  await expect(page.getByText('Ancora nessuna pastata registrata')).toBeVisible();
+  await expect(page.getByText('Nessun ricordo')).toBeVisible();
   await page.reload();
-  await expect(page.getByText('Ancora nessuna pastata registrata')).toBeVisible();
+  await expect(page.getByText('Nessun ricordo')).toBeVisible();
   expect(outside).toEqual([]);
 });
 
@@ -155,12 +155,12 @@ test('demo: ogni persona ha il suo diario; amici e ricordi condivisi funzionano 
   // L'ospite ha un account qualsiasi: diario vuoto, nessun amico; trova Seppia solo con lo username esatto.
   await enterAs(page, 'Ospite');
   await go(page, '/diario');
-  await expect(page.getByText('Ancora nessuna pastata registrata')).toBeVisible();
+  await expect(page.getByText('Nessun ricordo')).toBeVisible();
   await go(page, '/amici');
-  await expect(page.getByText('Qui non c’è ancora nessuno.')).toBeVisible();
+  await expect(page.getByText('Nessun amico.')).toBeVisible();
   await page.getByLabel('Username esatto').fill('seppia');
   await page.getByRole('button', { name: 'Cerca' }).click();
-  await page.locator('.person-card').getByRole('button', { name: "Chiedi l'amicizia" }).click();
+  await page.locator('.person-card').getByRole('button', { name: 'Aggiungi amico' }).click();
   await expect(page.locator('.person-card')).toContainText('Richiesta inviata');
   await enterAs(page, 'Seppia');
   await go(page, '/notifiche');
@@ -189,7 +189,7 @@ test('demo: modifica e archiviazione di una ricetta restano dopo il refresh', as
   await expect(page.getByText(/^Archiviata/)).toBeVisible();
   await go(page, '/ricette');
   await page.reload();
-  await page.getByPlaceholder('Ricetta o ingrediente').fill('Ricetta ritoccata');
+  await page.locator('#main').getByPlaceholder('Ricetta o ingrediente').fill('Ricetta ritoccata');
   await expect(page.locator('.card__title', { hasText: 'Ricetta ritoccata' })).toHaveCount(0);
   await expect(page.locator('.results-count')).toContainText('0 ricette');
 });
@@ -230,23 +230,23 @@ test('demo: esportazione, azzeramento con conferma, importazione controllata', a
   await page.getByRole('button', { name: 'Annulla' }).click();
   await page.getByRole('button', { name: 'Azzera' }).click();
   const resetDone = page.waitForEvent('load');
-  await page.getByRole('button', { name: 'Sì, cancella tutto' }).click();
+  await page.getByRole('button', { name: 'Cancella tutto' }).click();
   await resetDone;
   await expect(page.getByRole('button', { name: 'Prova come Seppia' })).toBeVisible();
   await enterAs(page, 'Seppia');
   await go(page, '/diario');
-  await expect(page.getByText('Ancora nessuna pastata registrata')).toBeVisible();
+  await expect(page.getByText('Nessun ricordo')).toBeVisible();
 
   // file sbagliato: rifiutato, niente cambia
   await go(page, '/demo');
   await page.locator('input[type=file]').setInputFiles({ name: 'altro.json', mimeType: 'application/json', buffer: Buffer.from('{"format":"altro"}') });
-  await page.getByRole('button', { name: 'Sì, sostituisci' }).click();
+  await page.getByRole('button', { name: 'Sostituisci' }).click();
   await expect(page.getByText(/non è un'esportazione della demo/)).toBeVisible();
 
   // importazione del file vero
   await page.locator('input[type=file]').setInputFiles(path);
   const reloaded = page.waitForEvent('load');
-  await page.getByRole('button', { name: 'Sì, sostituisci' }).click();
+  await page.getByRole('button', { name: 'Sostituisci' }).click();
   await reloaded;
   await go(page, '/diario');
   await expect(page.getByText('Da esportare')).toBeVisible();
@@ -267,7 +267,7 @@ test('demo: offline dopo la prima visita', async ({ page, context, browserName }
 
 test('demo: nessun overflow orizzontale nelle pagine principali', async ({ page }) => {
   await start(page);
-  for (const p of ['/', '/ricette', `/ricette/${SLUG}`, '/estrai', '/diario', '/demo', '/la-nostra-storia', '/profilo', '/le-ricette-di-seppia', '/ricette/spaghetti-aglio-olio-e-peperoncino-esempio']) {
+  for (const p of ['/', '/ricette', `/ricette/${SLUG}`, '/estrai', '/diario', '/demo', '/profilo', '/le-ricette-di-seppia', '/ricette/spaghetti-aglio-olio-e-peperoncino-esempio']) {
     await go(page, p);
     await page.waitForLoadState('networkidle');
     const ov = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
@@ -281,19 +281,19 @@ test('demo: le ricette di Seppia. Esempio per tutti; Seppia scrive, riordina sen
   await expect(page.getByRole('heading', { level: 1, name: 'Le ricette di Seppia' })).toBeVisible();
   await expect(page.locator('.card')).toHaveCount(1);
   await expect(page.locator('.card .seppia-badge')).toBeVisible();
-  await expect(page.getByRole('link', { name: /Scrivi una ricetta/ })).toHaveCount(0);
+  await expect(page.getByRole('link', { name: /Aggiungi ricetta/ })).toHaveCount(0);
 
   // Pietro (collaboratore) non può scrivere nella sezione
   await enterAs(page, 'Pietro');
   await go(page, '/le-ricette-di-seppia/nuova');
-  await expect(page.getByRole('heading', { name: 'Questa parte è solo di Seppia' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Accesso riservato' })).toBeVisible();
 
   // Seppia sì
   await enterAs(page, 'Seppia');
   await go(page, '/le-ricette-di-seppia');
-  await page.getByRole('link', { name: /Scrivi una ricetta/ }).click();
-  await page.getByLabel('Come si chiama').fill('Pennette della demo');
-  await page.getByLabel('In due righe').fill('Una prova fatta nella demo, salvata solo in questo browser.');
+  await page.getByRole('link', { name: /Aggiungi ricetta/ }).click();
+  await page.getByLabel('Titolo').fill('Pennette della demo');
+  await page.getByLabel('Descrizione breve').fill('Una prova fatta nella demo, salvata solo in questo browser.');
   await page.getByLabel('Formato di pasta').selectOption('penne');
   await page.getByRole('button', { name: 'Avanti' }).click();
   for (const [i, name, qty, unit, group] of [
@@ -309,20 +309,20 @@ test('demo: le ricette di Seppia. Esempio per tutti; Seppia scrive, riordina sen
     await row.getByLabel('Gruppo').selectOption(group);
   }
   await page.getByRole('button', { name: 'Avanti' }).click();
-  await page.getByRole('textbox', { name: 'Racconta come la prepari' }).fill('scaldo la passata in padella per 10 minuti. intanto cuocio le pennette, le scolo e le metto nel sugo. alla fine il basilico');
+  await page.getByRole('textbox', { name: 'Descrivi la preparazione' }).fill('scaldo la passata in padella per 10 minuti. intanto cuocio le pennette, le scolo e le metto nel sugo. alla fine il basilico');
   await page.getByRole('button', { name: /Riscrivi in stile PASTATA/ }).click();
   const proposal = page.getByLabel('Proposta di riscrittura');
   // nella demo non c'è nessun modello: lo dice, e non lo fa passare per una riscrittura
   await expect(proposal.getByRole('heading', { name: 'Riordino automatico' })).toBeVisible();
-  await expect(proposal).toContainText('Nella versione demo l’aiutante non c’è');
+  await expect(proposal).toContainText('Nella demo la riscrittura non è disponibile');
   await expect(proposal.getByRole('heading', { name: 'La proposta' })).toHaveCount(0);
   await proposal.getByRole('button', { name: 'Usa questa versione' }).click();
   await expect(page.getByLabel('Passaggio 1', { exact: true })).toHaveValue(/passata/);
   await page.getByRole('button', { name: 'Avanti' }).click();
   await page.getByLabel('Preparazione (min)').fill('2');
   await page.getByLabel('Cottura (min)').fill('12');
-  await page.getByRole('group', { name: 'Quanto costa' }).getByRole('radio', { name: /^1/ }).click();
-  await page.getByRole('group', { name: 'Quanto è difficile' }).getByRole('radio', { name: /^1/ }).click();
+  await page.getByRole('group', { name: 'Costo' }).getByRole('radio', { name: /^1/ }).click();
+  await page.getByRole('group', { name: 'Difficoltà' }).getByRole('radio', { name: /^1/ }).click();
   await page.getByRole('button', { name: 'Avanti' }).click();
   await page.getByRole('button', { name: 'Usa la proposta' }).click();
   await page.getByRole('button', { name: 'Avanti' }).click();
@@ -338,6 +338,6 @@ test('demo: le ricette di Seppia. Esempio per tutti; Seppia scrive, riordina sen
   await page.getByRole('button', { name: 'Esci dalla persona di prova' }).click();
   await go(page, '/le-ricette-di-seppia');
   await expect(page.locator('.card')).toHaveCount(2);
-  await expect(page.getByRole('link', { name: /Scrivi una ricetta/ })).toHaveCount(0);
+  await expect(page.getByRole('link', { name: /Aggiungi ricetta/ })).toHaveCount(0);
   expect(outside).toEqual([]); // nessuna richiesta fuori dal sito: la demo non parla con nessun servizio
 });

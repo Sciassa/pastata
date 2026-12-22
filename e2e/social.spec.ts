@@ -23,7 +23,7 @@ async function askFriend(page: Page, username: string) {
   await page.goto('/amici');
   await page.getByLabel('Username esatto').fill(username);
   await page.getByRole('button', { name: 'Cerca' }).click();
-  await page.locator('.person-card').getByRole('button', { name: "Chiedi l'amicizia" }).click();
+  await page.locator('.person-card').getByRole('button', { name: 'Aggiungi amico' }).click();
   await expect(page.locator('.person-card')).toContainText('Richiesta inviata');
 }
 
@@ -35,20 +35,20 @@ async function befriend(page: Page, a: keyof typeof PEOPLE, b: keyof typeof PEOP
   await as(page, b);
   await page.goto('/amici');
   await page.getByRole('button', { name: 'Accetta' }).first().click();
-  await expect(page.getByText(new RegExp(`Ora tu e ${PEOPLE[a].name} siete amici`))).toBeVisible();
+  await expect(page.getByText(new RegExp(`Tu e ${PEOPLE[a].name} siete amici`))).toBeVisible();
 }
 
-const notFound = (page: Page) => expect(page.getByRole('heading', { name: 'Pastata non trovata' })).toBeVisible();
+const notFound = (page: Page) => expect(page.getByRole('heading', { name: 'Ricordo non trovato' })).toBeVisible();
 
 test('registrazione senza invito: benvenuto, nome, username, avatar', async ({ page }) => {
   await fresh(page, '/diario');
   await loginAs(page, PEOPLE.D.email, null, PEOPLE.D.name, { onboard: false });
   // Da qualsiasi pagina si passa prima dal benvenuto, e poi si torna dove si voleva andare.
   await expect(page).toHaveURL(/\/benvenuto\?next=%2Fdiario$/);
-  await expect(page.getByRole('heading', { name: 'Come ti chiamiamo in cucina?' })).toBeVisible();
-  await expect(page.getByLabel('Il tuo nome')).toHaveValue(PEOPLE.D.name);
+  await expect(page.getByRole('heading', { name: 'Crea il tuo profilo' })).toBeVisible();
+  await expect(page.getByLabel('Nome', { exact: true })).toHaveValue(PEOPLE.D.name);
   await expect(page.getByLabel('Username')).toHaveValue('dario.estraneo');
-  // Il regalo e la privacy non vengono interrotti dal benvenuto.
+  // La conferma del QR e la privacy non vengono interrotte dal benvenuto.
   await page.goto('/privacy');
   await expect(page.getByRole('heading', { level: 1, name: 'Privacy' })).toBeVisible();
   await page.goto('/regalo');
@@ -59,13 +59,13 @@ test('registrazione senza invito: benvenuto, nome, username, avatar', async ({ p
   await page.getByLabel('Username').fill('Dario_E');
   await expect(page.getByLabel('Username')).toHaveValue('dario_e');
   await page.getByRole('radio', { name: 'La scimmietta', exact: true }).click();
-  await page.getByRole('button', { name: 'Entra in cucina' }).click();
+  await page.getByRole('button', { name: 'Continua' }).click();
   await expect(page).toHaveURL(/\/profilo$/);
   await expect(page.locator('.profile-hero__name')).toHaveText(PEOPLE.D.name);
   await expect(page.locator('.profile-hero__handle')).toContainText('@dario_e');
   // Nessun ruolo, nessun invito: il diario c'è lo stesso ed è vuoto.
   await page.goto('/diario');
-  await expect(page.getByText('Ancora nessuna pastata registrata')).toBeVisible();
+  await expect(page.getByText('Nessun ricordo')).toBeVisible();
   // Chi si è già presentato non rivede il benvenuto.
   await page.goto('/benvenuto');
   await expect(page).not.toHaveURL(/benvenuto/);
@@ -78,22 +78,22 @@ test('username: già preso, riservato, e quello del regalo', async ({ page }) =>
   await expect(page).toHaveURL(/\/benvenuto/);
   const user = page.getByLabel('Username');
   await user.fill('giorgio');
-  await page.getByRole('button', { name: 'Entra in cucina' }).click();
-  await expect(page.getByRole('alert')).toContainText('già preso');
+  await page.getByRole('button', { name: 'Continua' }).click();
+  await expect(page.getByRole('alert')).toContainText('non disponibile');
   await expect(page).toHaveURL(/\/benvenuto/);
   await user.fill('admin');
-  await page.getByRole('button', { name: 'Entra in cucina' }).click();
+  await page.getByRole('button', { name: 'Continua' }).click();
   await expect(page.getByRole('alert')).toContainText('non si può usare');
   await user.fill('a');
   await user.blur();
   await expect(page.getByRole('alert')).toContainText('Almeno 3 caratteri');
   // «seppia» è di chi riscatta il regalo: lo decide il backend.
   await user.fill('seppia');
-  await page.getByRole('button', { name: 'Entra in cucina' }).click();
+  await page.getByRole('button', { name: 'Continua' }).click();
   await expect(page.getByRole('alert')).toBeVisible();
   await expect(page).toHaveURL(/\/benvenuto/);
   await user.fill('nuova.persona');
-  await page.getByRole('button', { name: 'Entra in cucina' }).click();
+  await page.getByRole('button', { name: 'Continua' }).click();
   await expect(page).not.toHaveURL(/benvenuto/);
 });
 
@@ -101,24 +101,24 @@ test('un ricordo privato non lo vede nessun altro, nemmeno chi gestisce il ricet
   await fresh(page, '/diario');
   await as(page, 'C');
   const id = await newMemory(page, 'Carbonara segreta di Giorgio');
-  await expect(page.getByText('Privato: lo vedi solo tu.')).toBeVisible();
+  await expect(page.getByText('Visibile solo a te.')).toBeVisible();
 
   for (const who of ['B', 'A', 'D'] as const) {
     await as(page, who);
     await page.goto('/diario');
-    await expect(page.getByText('Ancora nessuna pastata registrata')).toBeVisible();
+    await expect(page.getByText('Nessun ricordo')).toBeVisible();
     await expect(page.locator('body')).not.toContainText('Carbonara segreta');
     await page.goto(`/diario/${id}`);
     await notFound(page);
     await page.goto(`/diario/${id}/modifica`);
     await notFound(page);
     await page.goto('/hall-of-fame');
-    await expect(page.getByText('Ancora niente da premiare')).toBeVisible();
+    await expect(page.getByText('Nessuna classifica')).toBeVisible();
   }
   // Il pannello di chi gestisce il ricettario non contiene diari: né a schermo, né nel backup, né nei dati esportati.
   await as(page, 'A');
   await page.goto('/admin?tab=accessi');
-  await expect(page.getByRole('heading', { name: 'Chi ha un ruolo nel ricettario' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Persone con un ruolo' })).toBeVisible();
   await expect(page.locator('body')).not.toContainText('giorgio');
   await page.goto('/admin?tab=dati');
   const dl = page.waitForEvent('download');
@@ -143,12 +143,12 @@ test('amicizia: richiesta, notifica, rifiuto, accettazione, rimozione, blocco', 
   await as(page, 'C');
   await as(page, 'A');
   await page.goto('/amici');
-  await expect(page.getByText("L'amicizia non mostra niente a nessuno")).toBeVisible();
+  await expect(page.getByText("Gli amici vedono solo i ricordi che condividi con loro.")).toBeVisible();
   await expect(page.locator('.my-handle__name')).toHaveText('@pietro');
   // Si cerca solo con lo username esatto.
   await page.getByLabel('Username esatto').fill('giorg');
   await page.getByRole('button', { name: 'Cerca' }).click();
-  await expect(page.getByText('Nessuno con questo username')).toBeVisible();
+  await expect(page.getByText('Nessun account con questo username')).toBeVisible();
   await askFriend(page, 'giorgio');
   await expect(page.getByRole('heading', { name: 'Richieste inviate' })).toBeVisible();
 
@@ -162,7 +162,7 @@ test('amicizia: richiesta, notifica, rifiuto, accettazione, rimozione, blocco', 
   await expect(page.locator('.unread-badge:visible')).toHaveCount(0);
   await page.getByRole('button', { name: 'Rifiuta' }).click();
   await expect(page.getByText('Richiesta rifiutata.')).toBeVisible();
-  await expect(page.getByText('Qui non c’è ancora nessuno.')).toBeVisible();
+  await expect(page.getByText('Nessun amico.')).toBeVisible();
 
   // Pietro non ha più la richiesta in sospeso; richiede, e stavolta Giorgio accetta dal link condivisibile.
   await as(page, 'A');
@@ -186,9 +186,9 @@ test('amicizia: richiesta, notifica, rifiuto, accettazione, rimozione, blocco', 
 
   // Rimozione: sparisce da entrambe le parti.
   await page.goto('/amici');
-  await page.getByRole('button', { name: 'Togli Giorgio Prova dagli amici' }).click();
-  await page.getByRole('dialog').getByRole('button', { name: 'Togli amicizia' }).click();
-  await expect(page.getByText('Amicizia tolta.')).toBeVisible();
+  await page.getByRole('button', { name: 'Rimuovi Giorgio Prova dagli amici' }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Rimuovi', exact: true }).click();
+  await expect(page.getByText('Amicizia rimossa.')).toBeVisible();
   await as(page, 'C');
   await page.goto('/amici');
   await expect(page.getByRole('heading', { name: /I tuoi amici · / })).toHaveCount(0);
@@ -202,14 +202,14 @@ test('amicizia: richiesta, notifica, rifiuto, accettazione, rimozione, blocco', 
   await expect(page.getByRole('heading', { name: 'Persone bloccate' })).toBeVisible();
   await as(page, 'A');
   await page.goto('/amici?u=giorgio');
-  await expect(page.getByText('Nessuno con questo username')).toBeVisible();
+  await expect(page.getByText('Nessun account con questo username')).toBeVisible();
   // Sbloccare rende di nuovo trovabili, ma l'amicizia non torna da sola.
   await as(page, 'C');
   await page.goto('/amici');
   await page.getByRole('button', { name: 'Sblocca' }).click();
   await as(page, 'A');
   await page.goto('/amici?u=giorgio');
-  await expect(page.locator('.person-card').getByRole('button', { name: "Chiedi l'amicizia" })).toBeVisible();
+  await expect(page.locator('.person-card').getByRole('button', { name: 'Aggiungi amico' })).toBeVisible();
 });
 
 test("l'amicizia non apre il diario", async ({ page }) => {
@@ -219,7 +219,7 @@ test("l'amicizia non apre il diario", async ({ page }) => {
   await befriend(page, 'A', 'C');
   await as(page, 'A');
   await page.goto('/diario');
-  await expect(page.getByText('Ancora nessuna pastata registrata')).toBeVisible();
+  await expect(page.getByText('Nessun ricordo')).toBeVisible();
   await expect(page.locator('#inviti')).toHaveCount(0);
   await page.goto(`/diario/${id}`);
   await notFound(page);
@@ -235,7 +235,7 @@ test('ricordo condiviso: invito, accettazione, visibilità ai soli partecipanti,
   await befriend(page, 'A', 'B');
   await as(page, 'A');
   const id = await newMemory(page, 'Pasta del collaudo', ['Giorgio Prova']);
-  await expect(page.getByText(/Pastata #001 salvata\. Invito mandato\./)).toBeVisible();
+  await expect(page.getByText(/Ricordo salvato\. Invito inviato\./)).toBeVisible();
   await expect(page.locator('.memory__person')).toContainText('invito in attesa');
 
   // Giorgio: l'invito è in evidenza, ma finché non accetta il ricordo non si apre.
@@ -263,12 +263,12 @@ test('ricordo condiviso: invito, accettazione, visibilità ai soli partecipanti,
   await expect(page.getByText('Un ricordo di Pietro Prova')).toBeVisible();
   await expect(page.getByRole('link', { name: 'Modifica' })).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Elimina', exact: true })).toHaveCount(0);
-  await expect(page.getByRole('button', { name: 'Aggiungi le tue foto' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Aggiungi foto' })).toBeVisible();
   await page.getByLabel('Il tuo voto').selectOption('9');
   await expect(page.locator('.scores')).toContainText('Giorgio Prova');
   await expect(page.locator('.scores')).toContainText('9/10');
   await page.goto(`/diario/${id}/modifica`);
-  await expect(page.getByText('Questo ricordo non è tuo')).toBeVisible();
+  await expect(page.getByText('Non puoi modificare questo ricordo')).toBeVisible();
 
   // Pietro vede il voto di Giorgio e lo stato dell'invito; il voto altrui non è modificabile dal suo modulo.
   await as(page, 'A');
@@ -293,7 +293,7 @@ test('ricordo condiviso: invito, accettazione, visibilità ai soli partecipanti,
   await expect(page.locator('.scores')).toHaveCount(0);
 
   // Nuovo invito a Giorgio (dalla scheda «Persone») e a Seppia: Giorgio rifiuta, Seppia accetta.
-  await page.getByRole('button', { name: /Persone|Invita amici/ }).click();
+  await page.getByRole('button', { name: /Persone|Condividi/ }).click();
   const sheet = page.getByRole('dialog');
   if ((await sheet.locator('.friend-chip', { hasText: 'Giorgio Prova' }).getAttribute('aria-pressed')) !== 'true') await sheet.locator('.friend-chip', { hasText: 'Giorgio Prova' }).click();
   await sheet.locator('.friend-chip', { hasText: 'Seppia Prova' }).click();
@@ -318,7 +318,7 @@ test('ricordo condiviso: invito, accettazione, visibilità ai soli partecipanti,
   await expect(page.locator('.memory__person', { hasText: 'Giorgio Prova' })).toContainText('ha rifiutato');
   await page.getByRole('button', { name: 'Persone' }).click();
   await page.getByRole('dialog').locator('.friend-chip', { hasText: 'Seppia Prova' }).click();
-  await expect(page.getByRole('dialog')).toContainText('non vedrà più questo ricordo');
+  await expect(page.getByRole('dialog')).toContainText('non vedrà più il ricordo');
   await page.getByRole('dialog').getByRole('button', { name: 'Salva' }).click();
   await expect(page.locator('.memory__person', { hasText: 'Seppia Prova' })).toHaveCount(0);
   await as(page, 'B');
@@ -341,7 +341,7 @@ test('preferiti e lista della spesa sono separati per account e seguono la perso
   // Uscendo dal profilo le ultime modifiche partono verso l'account (nessuna richiesta per tasto: salvataggio rimandato).
   await page.goto('/profilo');
   await page.getByRole('button', { name: 'Esci', exact: true }).click();
-  await expect(page.getByRole('heading', { name: 'Il tuo posto in cucina' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Accedi al tuo profilo' })).toBeVisible();
 
   await as(page, 'C');
   await page.goto('/spesa');
@@ -357,7 +357,7 @@ test('preferiti e lista della spesa sono separati per account e seguono la perso
   await page.goto('/profilo');
   await expect(page.locator('.profile-stat', { hasText: 'Preferite' }).locator('.profile-stat__n')).toHaveText('0');
   await page.getByRole('button', { name: 'Esci', exact: true }).click();
-  await expect(page.getByRole('heading', { name: 'Il tuo posto in cucina' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Accedi al tuo profilo' })).toBeVisible();
 
   // Pietro rientra (anche su un dispositivo «pulito»): ritrova le sue cose, e solo le sue.
   await as(page, 'A');
@@ -403,7 +403,7 @@ test('uscita e cambio account sullo stesso dispositivo: non resta niente di chi 
 
   // 1) Uscita esplicita dal profilo.
   await page.getByRole('button', { name: 'Esci', exact: true }).click();
-  await expect(page.getByRole('heading', { name: 'Il tuo posto in cucina' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Accedi al tuo profilo' })).toBeVisible();
   let left = await deviceResidue(page);
   expect(left.local).toEqual([]);
   expect(left.localDump).not.toMatch(/Pietro|limone|pietro@/);
@@ -413,11 +413,11 @@ test('uscita e cambio account sullo stesso dispositivo: non resta niente di chi 
   // Lo stato dell'app è vuoto, senza ricaricare la pagina.
   await expect(page.locator('body')).not.toContainText('Pietro');
   await page.getByRole('link', { name: 'Diario' }).first().click();
-  await expect(page.getByRole('heading', { name: "Per il diario serve l'accesso" })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Accesso richiesto' })).toBeVisible();
 
   // 2) Entra Giorgio sullo stesso dispositivo: trova solo il suo (cioè niente).
   await as(page, 'C');
-  await expect(page.getByText('Ancora nessuna pastata registrata')).toBeVisible();
+  await expect(page.getByText('Nessun ricordo')).toBeVisible();
   await page.goto('/spesa');
   await expect(page.getByText('La lista è vuota')).toBeVisible();
   await page.goto('/in-casa');
@@ -434,7 +434,7 @@ test('uscita e cambio account sullo stesso dispositivo: non resta niente di chi 
   await page.goto('/diario');
   await expect(page.locator('.album__item')).toHaveCount(1);
   await as(page, 'D');
-  await expect(page.getByText('Ancora nessuna pastata registrata')).toBeVisible();
+  await expect(page.getByText('Nessun ricordo')).toBeVisible();
   await expect(page.locator('body')).not.toContainText('Ricordo di Giorgio');
   left = await deviceResidue(page);
   expect(left.localDump).not.toMatch(/Giorgio|giorgio@/);
@@ -473,55 +473,18 @@ test('eliminazione dell’account: spariscono diario, amicizie e ricordi condivi
   await expect(dialog).toContainText('spariscono anche dal loro diario');
   await dialog.getByRole('button', { name: 'Elimina account' }).click();
   await expect(page.getByText('Account eliminato.')).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Il tuo posto in cucina' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Accedi al tuo profilo' })).toBeVisible();
   expect((await deviceResidue(page)).local).toEqual([]);
 
   // Per Pietro: il ricordo condiviso non c'è più, l'amicizia nemmeno, e lo username non esiste.
   await as(page, 'A');
   await page.goto('/diario');
-  await expect(page.getByText('Ancora nessuna pastata registrata')).toBeVisible();
+  await expect(page.getByText('Nessun ricordo')).toBeVisible();
   await page.goto(`/diario/${id}`);
   await notFound(page);
   await page.goto('/amici?u=giorgio');
-  await expect(page.getByText('Nessuno con questo username')).toBeVisible();
+  await expect(page.getByText('Nessun account con questo username')).toBeVisible();
   await expect(page.getByRole('heading', { name: /I tuoi amici · / })).toHaveCount(0);
-});
-
-test('pagina del regalo: aprirla non consuma nulla; riscattando arrivano gestione, ricordo #001 e amicizia, nient’altro', async ({ page }) => {
-  await fresh(page, '/');
-  await as(page, 'A');
-  const first = await newMemory(page, 'La prima pastata di prova');
-  const second = await newMemory(page, 'Un ricordo solo di Pietro');
-  await page.waitForFunction(() => '__pastataE2E' in window);
-  await page.evaluate(() => (window as unknown as { __pastataE2E: { seedGift: (c: string) => void } }).__pastataE2E.seedGift('TEST-AAAAA-BBBBB-CCCCC-DDDDD'));
-  // Seppia non si è ancora presentata: il regalo si scarta prima del benvenuto.
-  await loginAs(page, 'dono@example.com', null, 'Persona Del Regalo', { onboard: false });
-  await page.goto('/regalo');
-  await expect(page).toHaveURL(/\/regalo$/);
-  await page.reload();
-  await expect(page.getByRole('button', { name: 'Scarta il regalo' })).toBeVisible();
-  await page.getByRole('button', { name: 'Scarta il regalo' }).click();
-  await expect(page.getByText(/Con il regalo ricevi la gestione del ricettario, il ricordo della Pastata #001 condiviso/)).toBeVisible();
-  await page.getByLabel('Scrivi il codice della cartolina').fill('testaaaaabbbbbcccccddddd');
-  await page.getByRole('button', { name: 'Scarta', exact: true }).click();
-  await expect(page.getByText('Scartato. Questo ricettario adesso è tuo.')).toBeVisible();
-  // Poi ci si presenta: lo username «seppia» è suo.
-  await page.goto('/diario');
-  await expect(page).toHaveURL(/\/benvenuto/);
-  await expect(page.getByLabel('Username')).toHaveValue('seppia');
-  await page.getByRole('button', { name: 'Entra in cucina' }).click();
-  await expect(page).toHaveURL(/\/diario$/);
-  // Nel diario c'è solo il ricordo del regalo, condiviso; l'altro ricordo di Pietro resta suo.
-  await expect(page.locator('.album__item')).toHaveCount(1);
-  await expect(page.locator('.album__item')).toContainText('La prima pastata di prova');
-  await page.goto(`/diario/${first}`);
-  await expect(page.getByText('Un ricordo di Pietro Prova')).toBeVisible();
-  await page.goto(`/diario/${second}`);
-  await notFound(page);
-  await page.goto('/amici');
-  await expect(page.getByRole('heading', { name: /I tuoi amici · 1/ })).toBeVisible();
-  await page.goto('/admin');
-  await expect(page.getByRole('tab', { name: 'Ricette' })).toBeVisible();
 });
 
 test('pagine nuove: nessuno scorrimento orizzontale a 320, 390, 1440 e 2560 px', async ({ page }, info) => {
@@ -553,7 +516,7 @@ test('pagine nuove: nessuno scorrimento orizzontale a 320, 390, 1440 e 2560 px',
   for (const width of [320, 390, 1440, 2560]) {
     await page.setViewportSize({ width, height: width < 600 ? 780 : 1200 });
     await page.goto('/benvenuto');
-    await expect(page.getByRole('heading', { name: 'Come ti chiamiamo in cucina?' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Crea il tuo profilo' })).toBeVisible();
     await noHorizontalOverflow(page);
   }
   await logout(page);

@@ -4,7 +4,6 @@ import { fresh, noHorizontalOverflow, SLUG } from './helpers';
 test('homepage: wordmark, mascotte, link alle ricette, ricetta del giorno', async ({ page }) => {
   await fresh(page);
   await expect(page).toHaveTitle('PASTATA?!');
-  await expect(page.getByText('Il ricettario di Seppia')).toBeVisible();
   await expect(page.getByRole('img', { name: /La seppia e la scimmietta cucinano/ })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Tutte', exact: true }).first()).toBeVisible();
   await expect(page.getByText('La pastata di oggi')).toBeVisible();
@@ -20,7 +19,7 @@ test('catalogo: ricerca, filtri combinati, URL condivisibile, reset, risultati v
   await expect(page.locator('.seppia-link')).toBeVisible();
   const total = Number((await count.textContent())!.match(/\d+/)![0]);
 
-  await page.getByPlaceholder('Ricetta o ingrediente').fill('limone');
+  await page.locator('#main').getByPlaceholder('Ricetta o ingrediente').fill('limone');
   await expect(page).toHaveURL(/q=limone/);
   await expect.poll(async () => Number((await count.textContent())!.match(/\d+/)![0])).toBeLessThan(total);
   await expect(page.locator('.card').first()).toBeVisible();
@@ -35,11 +34,11 @@ test('catalogo: ricerca, filtri combinati, URL condivisibile, reset, risultati v
   // l'URL è condivisibile: riaprendolo i filtri tornano
   const url = page.url();
   await page.goto(url);
-  await expect(page.getByPlaceholder('Ricetta o ingrediente')).toHaveValue('limone');
+  await expect(page.locator('#main').getByPlaceholder('Ricetta o ingrediente')).toHaveValue('limone');
   await expect(page.getByRole('button', { name: 'Rimuovi filtro ≤ 20 min' })).toBeVisible();
 
   // nessun risultato → stato vuoto, poi azzera
-  await page.getByPlaceholder('Ricetta o ingrediente').fill('zzzzqqq');
+  await page.locator('#main').getByPlaceholder('Ricetta o ingrediente').fill('zzzzqqq');
   await expect(page.getByText('Nessuna pastata con questi filtri')).toBeVisible();
   await page.getByRole('button', { name: 'Azzera filtri' }).first().click();
   await expect(count).toHaveText(`${total} ricette`);
@@ -94,20 +93,20 @@ test('estrazione: casuale e con filtri impossibili', async ({ page }) => {
 
 test('modalità cucina: passaggi, timer, uscita protetta', async ({ page }) => {
   await fresh(page, `/ricette/${SLUG}/cucina`);
-  await expect(page.getByRole('heading', { name: 'Prepara tutto sul piano' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Ingredienti' })).toBeVisible();
   await page.locator('.check').first().click();
   await expect(page.locator('.check input').first()).toBeChecked();
-  await page.getByRole('button', { name: /Si parte/ }).click();
+  await page.getByRole('button', { name: /Inizia/ }).click();
   await expect(page.getByText(/Passaggio 1 di \d+/)).toBeVisible();
   const timerBtn = page.getByRole('button', { name: /Avvia timer/ });
   // avanza fino a un passaggio con timer, se c'è
-  for (let i = 0; i < 8 && !(await timerBtn.isVisible()); i++) await page.getByRole('button', { name: /Avanti|Finito/ }).click();
+  for (let i = 0; i < 8 && !(await timerBtn.isVisible()); i++) await page.getByRole('button', { name: /Avanti|Fine/ }).click();
   if (await timerBtn.isVisible()) {
     await timerBtn.click();
     await expect(page.locator('.timer__clock').first()).toHaveText(/\d\d:\d\d/);
   }
   await page.getByRole('button', { name: 'Esci dalla modalità cucina' }).click();
-  await expect(page.getByRole('dialog', { name: 'Uscire dalla cucina?' })).toBeVisible();
+  await expect(page.getByRole('dialog', { name: 'Uscire dalla modalità cucina?' })).toBeVisible();
   await page.getByRole('button', { name: 'Esci', exact: true }).click();
   await expect(page).toHaveURL(new RegExp(`/ricette/${SLUG}$`));
 });
@@ -118,29 +117,18 @@ test('cosa abbiamo in casa: ricette compatibili ordinate', async ({ page }) => {
   await expect(page.locator('.match').first()).toContainText(/ingredienti/);
 });
 
-test('storia: dal banner della home a /la-nostra-storia, senza foto privata per gli ospiti', async ({ page }) => {
-  await fresh(page);
-  await page.getByRole('link', { name: /Dove tutto è iniziato/ }).click();
-  await expect(page).toHaveURL(/\/la-nostra-storia$/);
-  await expect(page.getByRole('heading', { name: 'La nostra storia', level: 1 })).toBeVisible();
-  await expect(page.getByText('Tutto è iniziato con una pasta.')).toBeVisible();
-  await expect(page.getByText('Il resto è ancora da cucinare.')).toBeVisible();
-  for (const ing of ['Crema di peperoni', 'Speck croccante', 'Robiola']) {
-    await expect(page.locator('.trio').getByText(ing)).toBeVisible();
-  }
-  await expect(page.getByText('Illustrazione, non la foto vera')).toBeVisible();
-  await expect(page.getByText('22.12.2026')).toBeVisible();
-  await expect(page.locator('img[src*="pastata-001"], img[src$=".jpg"]')).toHaveCount(0);
-  await page.getByRole('link', { name: 'Vai al diario' }).click();
-  await expect(page).toHaveURL(/\/diario$/);
+test('il vecchio indirizzo della pagina Storia porta alla home, e nessun collegamento ci punta più', async ({ page }) => {
+  await fresh(page, '/la-nostra-storia');
+  await expect(page).toHaveURL(/:\d+\/$/);
+  await expect(page.getByRole('link', { name: 'Vai alle ricette' })).toBeVisible();
+  await expect(page.locator('a[href*="storia"]')).toHaveCount(0);
 });
 
-test('storia ↔ ricetta della #001 (crema di peperoni, robiola, speck)', async ({ page }) => {
+test('nessun testo del regalo o della prima pastata nelle pagine pubbliche', async ({ page }) => {
   await fresh(page);
-  await page.goto('/la-nostra-storia');
-  await page.getByRole('link', { name: /Rifarla: la nostra versione/ }).click();
-  await expect(page.getByRole('heading', { level: 1, name: /crema di peperoni, robiola e speck croccante/ })).toBeVisible();
-  await expect(page.getByText('Spesa semplice')).toBeVisible();
-  await page.getByRole('link', { name: /Ispirata alla Pastata #001/ }).click();
-  await expect(page).toHaveURL(/\/la-nostra-storia$/);
+  for (const p of ['/', '/ricette', '/ricette/rigatoni-con-crema-di-peperoni-robiola-e-speck-vmp4', '/le-ricette-di-seppia', '/diario', '/amici', '/profilo', '/hall-of-fame', '/guida', '/privacy', '/regalo']) {
+    await page.goto(p);
+    await expect(page.locator('#main h1, #main h2').first()).toBeVisible();
+    await expect(page.locator('body'), p).not.toContainText(/#001|dove tutto è iniziato|la nostra storia|prima pastata|buon natale|cartolina|dedica|il ricettario di seppia|quaderno|edizione 001|22\.12\.2026|scarta il regalo|a tavola|in cucina\?/i);
+  }
 });

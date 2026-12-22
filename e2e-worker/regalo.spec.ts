@@ -1,15 +1,14 @@
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, readFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { readFileSync, rmSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { expect, test, type Browser, type BrowserContext, type Page } from '@playwright/test';
-import sharp from 'sharp';
+import { decodeQr } from '../scripts/lib/gift-qr';
 
 /**
  * La storia vera, dall'inizio alla fine, sullo stack vero in locale (Worker + D1 + KV), con quattro persone:
- * Pietro (prepara il regalo), Seppia (lo scarta), Giorgio (un amico qualunque) e un estraneo.
- * Ognuno ha il suo account e il suo diario; si condivide solo un ricordo alla volta; il regalo passa il ricettario
- * e la Pastata #001, non il diario di Pietro. L'accesso passa dal provider finto (stesso protocollo di Google).
+ * Pietro (crea il QR), Seppia (lo conferma), Giorgio (un amico qualunque) e un estraneo.
+ * Ognuno ha il suo account e il suo diario; si condivide solo un ricordo alla volta; il QR passa la gestione
+ * del ricettario e nient'altro. L'accesso passa dal provider finto (stesso protocollo di Google).
  */
 test.describe.configure({ mode: 'serial' });
 
@@ -24,11 +23,11 @@ let pietro: BrowserContext;
 let seppia: BrowserContext;
 let giorgio: BrowserContext;
 let estraneo: BrowserContext;
+/** L'indirizzo letto dal QR di prova, e il codice che contiene. */
+let qrUrl = '';
 let code = '';
 /** Foto della pastata privata di Pietro. */
 let photoUrl = '';
-/** Foto della Pastata #001, il ricordo del regalo. */
-let giftPhotoUrl = '';
 let privateEntryId = '';
 
 async function signIn(page: Page, account: string) {
@@ -38,11 +37,11 @@ async function signIn(page: Page, account: string) {
 
 /** Il benvenuto dopo il primo accesso: nome e username. */
 async function welcome(page: Page, name: string, username: string) {
-  await expect(page.getByRole('heading', { name: 'Come ti chiamiamo in cucina?' })).toBeVisible();
-  await page.getByLabel('Il tuo nome').fill(name);
+  await expect(page.getByRole('heading', { name: 'Crea il tuo profilo' })).toBeVisible();
+  await page.getByLabel('Nome', { exact: true }).fill(name);
   await page.getByLabel('Username').fill(username);
-  await page.getByRole('button', { name: 'Entra in cucina' }).click();
-  await expect(page.getByRole('heading', { name: 'Come ti chiamiamo in cucina?' })).toHaveCount(0);
+  await page.getByRole('button', { name: 'Continua' }).click();
+  await expect(page.getByRole('heading', { name: 'Crea il tuo profilo' })).toHaveCount(0);
 }
 
 async function ctx(browser: Browser) {
@@ -81,7 +80,7 @@ test('ospite: il sito pubblico si apre, il diario chiede l’accesso, l’API no
   await page.goto('/');
   await expect(page.getByRole('link', { name: 'Vai alle ricette' })).toBeVisible();
   await page.goto('/diario');
-  await expect(page.getByRole('heading', { name: "Per il diario serve l'accesso" })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Accesso richiesto' })).toBeVisible();
   for (const path of [
     '/api/diary',
     '/api/diary/invites',
@@ -91,7 +90,6 @@ test('ospite: il sito pubblico si apre, il diario chiede l’accesso, l’API no
     '/api/people/sciassa',
     '/api/members',
     '/api/storage',
-    '/api/admin/gift',
     '/api/photos/00000000-0000-4000-8000-000000000000',
   ])
     expect((await request.get(path)).status(), path).toBe(401);
@@ -113,13 +111,13 @@ test('chiunque entra senza invito: sceglie nome e username e trova un diario vuo
   await signIn(page, 'prova-estraneo');
   await welcome(page, 'Uno Qualunque', 'qualunque');
   await expect(page).toHaveURL(/\/diario$/);
-  await expect(page.getByText('Ancora nessuna pastata registrata')).toBeVisible();
+  await expect(page.getByText('Nessun ricordo')).toBeVisible();
   expect(await diary(page)).toEqual([]);
   expect(await me(page)).toMatchObject({ role: null, seppia: false, profile: { username: 'qualunque', displayName: 'Uno Qualunque' } });
   // un account qualunque non gestisce il ricettario
-  for (const path of ['/api/members', '/api/admin/gift', '/api/invites', '/api/admin/audit']) expect((await page.request.get(path)).status(), path).toBe(403);
+  for (const path of ['/api/members', '/api/invites', '/api/admin/audit']) expect((await page.request.get(path)).status(), path).toBe(403);
   await page.goto('/admin');
-  await expect(page.getByText('Il pannello è di chi gestisce il ricettario')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Accesso riservato' })).toBeVisible();
   const session = (await estraneo.cookies()).find((k) => k.name.endsWith('pastata_session'));
   expect(session).toMatchObject({ httpOnly: true, sameSite: 'Lax' });
   // nessun token nel browser: né localStorage né sessionStorage contengono credenziali
@@ -133,7 +131,7 @@ test('Pietro: primo proprietario grazie all’invito del bootstrap, con il suo p
   await page.goto('/admin');
   await signIn(page, 'prova-pietro');
   await welcome(page, 'Pietro', 'sciassa');
-  await expect(page.getByRole('tab', { name: 'Regalo' })).toBeVisible();
+  await expect(page.getByRole('tab', { name: 'Ricette' })).toBeVisible();
   expect(await me(page)).toMatchObject({ role: 'owner', user: { email: 'pietro@example.test' }, profile: { username: 'sciassa' } });
   // lo username è di uno solo: l'estraneo non può prenderlo, nemmeno cambiando maiuscole
   const other = await estraneo.newPage();
@@ -143,39 +141,10 @@ test('Pietro: primo proprietario grazie all’invito del bootstrap, con il suo p
   await page.close();
 });
 
-test('Pietro: carica la Pastata #001 con il comando della guida; è nel suo diario e fa parte del regalo', async () => {
-  // Lo stesso comando che Pietro lancia dal PC (npm run import:pastata-001), qui verso il database locale della prova.
-  const dir = mkdtempSync(join(tmpdir(), 'pastata-e2e-'));
-  const jpg = join(dir, 'pastata-001.jpg');
-  const [w, h] = [1800, 1200];
-  const raw = Buffer.alloc(w * h * 3);
-  for (let i = 0; i < raw.length; i++) raw[i] = (i * 7 + (i >> 9) * 13) & 255;
-  await sharp(raw, { raw: { width: w, height: h, channels: 3 } }).jpeg({ quality: 90 }).withMetadata({ exif: { IFD0: { Copyright: 'prova' } } }).toFile(jpg);
-  const out = execFileSync(
-    process.execPath,
-    [resolve('node_modules/tsx/dist/cli.mjs'), resolve('scripts/ops/import-pastata-001.ts'), jpg, '--local', '--persist-to', resolve('.wrangler/e2e')],
-    { encoding: 'utf8', env: { ...process.env, WRANGLER_SEND_METRICS: 'false', CI: '1' } },
-  );
-  expect(out).toContain('metadati rimossi');
-  expect(out).toContain('Fa parte del regalo');
-
-  const page = await pietro.newPage();
-  await page.goto('/diario');
-  await page.getByRole('link', { name: /Pastata #001/ }).click();
-  const img = page.locator('.entry__photo img');
-  await expect(img).toHaveCount(1);
-  await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth)).toBeGreaterThan(0);
-  giftPhotoUrl = new URL((await img.getAttribute('src'))!, BASE).pathname;
-  const list = await diary(page);
-  expect(list).toHaveLength(1);
-  expect(list[0]).toMatchObject({ number: 1, mine: true, gift: true });
-  await page.close();
-});
-
 test('Pietro: registra dal sito una pastata privata con una foto, compressa e privata', async ({ request }) => {
   const page = await pietro.newPage();
   await page.goto('/diario');
-  await page.getByRole('link', { name: 'Nuova pastata' }).click();
+  await page.getByRole('link', { name: 'Nuovo ricordo' }).click();
   await page.getByRole('radio', { name: 'Altra ricetta' }).click();
   await page.getByLabel('Nome della ricetta').fill(PRIVATE_TITLE);
   await page.getByRole('radio', { name: 'Non so' }).click();
@@ -189,7 +158,7 @@ test('Pietro: registra dal sito una pastata privata con una foto, compressa e pr
   photoUrl = new URL((await img.getAttribute('src'))!, BASE).pathname;
   expect(photoUrl).toMatch(/^\/api\/photos\/[0-9a-f-]{36}$/);
   const mineEntry = (await diary(page)).find((e) => e.customTitle === PRIVATE_TITLE)!;
-  expect(mineEntry).toMatchObject({ number: 2, mine: true });
+  expect(mineEntry).toMatchObject({ number: 1, mine: true });
   privateEntryId = mineEntry.id;
 
   // la foto esiste solo per chi è dentro: lato server è WebP o JPEG, piccola, senza cache condivisa
@@ -212,9 +181,9 @@ test('Giorgio entra: il suo diario è vuoto, e di Pietro non vede nulla, nemmeno
   await page.goto('/diario');
   await signIn(page, 'prova-giorgio');
   await welcome(page, 'Giorgio', 'giorgio');
-  await expect(page.getByText('Ancora nessuna pastata registrata')).toBeVisible();
+  await expect(page.getByText('Nessun ricordo')).toBeVisible();
   expect(await diary(page)).toEqual([]);
-  for (const url of [photoUrl, giftPhotoUrl]) expect((await page.request.get(url)).status(), url).toBe(404);
+  expect((await page.request.get(photoUrl)).status()).toBe(404);
   expect((await page.request.put(`/api/diary/${privateEntryId}/ratings`, { data: { ratings: [{ participant: 'Giorgio', score: 1 }] }, headers: WRITE })).status()).toBe(404);
   expect((await page.request.delete(`/api/diary/${privateEntryId}`, { headers: WRITE })).status()).toBe(404);
   await page.goto(`/diario/${privateEntryId}`);
@@ -234,13 +203,13 @@ test('amicizia: Giorgio la chiede per username, Pietro riceve l’avviso e accet
   await g.goto('/amici');
   await g.getByLabel('Username esatto').fill('sciassa');
   await g.getByRole('button', { name: 'Cerca' }).click();
-  await g.getByRole('button', { name: "Chiedi l'amicizia" }).click();
+  await g.getByRole('button', { name: 'Aggiungi amico' }).click();
   await expect(g.getByText('Richiesta inviata').first()).toBeVisible();
 
   const p = await pietro.newPage();
   expect((await me(p)).unread).toBeGreaterThanOrEqual(1);
   await p.goto('/amici');
-  await expect(p.getByRole('heading', { name: "Ti hanno chiesto l'amicizia" })).toBeVisible();
+  await expect(p.getByRole('heading', { name: 'Richieste ricevute' })).toBeVisible();
   await p.getByRole('button', { name: 'Accetta' }).first().click();
   await expect.poll(async () => (await p.request.get('/api/friends').then((r) => r.json())).friends.map((f: { username: string }) => f.username)).toEqual(['giorgio']);
   await p.close();
@@ -255,10 +224,10 @@ test('amicizia: Giorgio la chiede per username, Pietro riceve l’avviso e accet
 test('ricordo condiviso: Pietro invita Giorgio; prima di accettare vede solo il titolo, dopo anche la foto', async () => {
   const p = await pietro.newPage();
   await p.goto(`/diario/${privateEntryId}`);
-  await p.getByRole('button', { name: 'Invita amici' }).click();
+  await p.getByRole('button', { name: 'Condividi' }).click();
   await p.getByRole('button', { name: /Giorgio/ }).click();
   await p.getByRole('button', { name: 'Salva', exact: true }).click();
-  await expect(p.getByText('Invito mandato.')).toBeVisible();
+  await expect(p.getByText('Invito inviato.')).toBeVisible();
   await p.close();
 
   const g = await giorgio.newPage();
@@ -269,7 +238,7 @@ test('ricordo condiviso: Pietro invita Giorgio; prima di accettare vede solo il 
   expect(invites).toContain(privateEntryId);
   expect(invites).not.toMatch(/example\.test|notes|photos/);
   await g.goto('/diario');
-  await expect(g.getByRole('heading', { name: 'Un invito per te' })).toBeVisible();
+  await expect(g.getByRole('heading', { name: '1 invito' })).toBeVisible();
   await expect(g.getByText(`«${PRIVATE_TITLE}»`)).toBeVisible();
   await g.getByRole('button', { name: 'Accetta' }).click();
   await g.goto(`/diario/${privateEntryId}`);
@@ -283,8 +252,6 @@ test('ricordo condiviso: Pietro invita Giorgio; prima di accettare vede solo il 
   // partecipa, ma non comanda: non modifica, non elimina, non invita altri
   expect((await g.request.delete(`/api/diary/${privateEntryId}`, { headers: WRITE })).status()).toBe(403);
   expect((await g.request.put(`/api/diary/${privateEntryId}/people`, { data: { usernames: ['qualunque'] }, headers: WRITE })).status()).toBe(403);
-  // il resto del diario di Pietro (la #001) resta fuori
-  expect((await g.request.get(giftPhotoUrl)).status()).toBe(404);
   await g.close();
 
   // un estraneo non ci arriva comunque
@@ -303,7 +270,7 @@ test('revoca: Pietro toglie Giorgio; il ricordo e la foto gli spariscono, anche 
   await p.goto(`/diario/${privateEntryId}`);
   await p.getByRole('button', { name: 'Persone' }).click();
   await p.getByRole('button', { name: /Giorgio/ }).click();
-  await expect(p.getByText(/non vedrà più questo ricordo/)).toBeVisible();
+  await expect(p.getByText(/non vedrà più il ricordo/)).toBeVisible();
   await p.getByRole('button', { name: 'Salva', exact: true }).click();
   await expect(p.getByText('Persone aggiornate.')).toBeVisible();
   await p.close();
@@ -315,7 +282,7 @@ test('revoca: Pietro toglie Giorgio; il ricordo e la foto gli spariscono, anche 
   await g.reload();
   await expect(g.getByRole('heading', { name: PRIVATE_TITLE })).toHaveCount(0);
   await g.goto('/diario');
-  await expect(g.getByText('Ancora nessuna pastata registrata')).toBeVisible();
+  await expect(g.getByText('Nessun ricordo')).toBeVisible();
   const cached = await g.evaluate(async () => {
     const urls: string[] = [];
     for (const n of await caches.keys()) for (const r of await (await caches.open(n)).keys()) urls.push(r.url);
@@ -325,18 +292,27 @@ test('revoca: Pietro toglie Giorgio; il ricordo e la foto gli spariscono, anche 
   await g.close();
 });
 
-test('Pietro: crea il codice regalo, che si vede una volta sola', async () => {
+test('Pietro: crea il QR con il comando della guida; l’immagine si rilegge e porta alla pagina giusta', async () => {
+  // Lo stesso comando che Pietro lancia dal PC (npm run gift:qr), qui verso il database locale della prova.
+  const gift = (...args: string[]) =>
+    execFileSync(process.execPath, [resolve('node_modules/tsx/dist/cli.mjs'), resolve('scripts/ops/gift.ts'), ...args, '--local', '--persist-to', resolve('.wrangler/e2e')], {
+      encoding: 'utf8',
+      env: { ...process.env, WRANGLER_SEND_METRICS: 'false', CI: '1' },
+    });
+  const made = gift('qr', '--url', BASE);
+  qrUrl = (await decodeQr(readFileSync(resolve('private/pastata-qr-locale.png')), 1000)) ?? '';
+  expect(qrUrl).toMatch(/^http:\/\/localhost:8788\/regalo#TEST[2-9A-HJ-NP-Z]{32}$/);
+  code = qrUrl.split('#')[1]!;
+  // il comando non scrive mai il codice; la verifica legge l'immagine e non consuma nulla
+  expect(made).not.toContain(code);
+  expect(gift('check', '--url', BASE)).not.toContain(code);
+  for (const f of ['png', 'svg']) rmSync(resolve(`private/pastata-qr-locale.${f}`));
+
+  // chi gestisce già il ricettario non può usarlo per sé
   const page = await pietro.newPage();
-  await page.goto('/admin?tab=regalo');
-  await page.getByRole('button', { name: 'Crea il codice regalo' }).click();
-  code = ((await page.getByTestId('gift-code').textContent()) ?? '').trim();
-  expect(code).toMatch(/^TEST-[2-9A-HJ-NP-Z]{5}(-[2-9A-HJ-NP-Z]{5}){3}$/);
-  await page.reload();
-  await expect(page.getByText(/C’è un codice valido/)).toBeVisible();
-  await expect(page.getByTestId('gift-code')).toHaveCount(0);
-  // chi ha creato il codice non può usarlo per sé
-  const r = await page.request.post('/api/gift/redeem', { data: { code }, headers: WRITE });
-  expect(r.status()).toBe(409);
+  expect((await page.request.post('/api/gift/hold', { data: { code }, headers: WRITE })).status()).toBe(200);
+  expect((await page.request.post('/api/gift/redeem', { headers: WRITE })).status()).toBe(409);
+  expect((await me(page)).role).toBe('owner');
   await page.close();
 });
 
@@ -349,74 +325,75 @@ test('prima del regalo: nella sezione di Seppia c’è solo l’esempio e nessun
   expect((await page.request.put(`/api/catalog/recipes/${EXAMPLE}`, { data: { status: 'deleted', origin: 'custom', data: null }, headers: WRITE })).status()).toBe(403);
   await page.goto('/le-ricette-di-seppia');
   await expect(page.locator('.card')).toHaveCount(1);
-  await expect(page.getByRole('link', { name: /Scrivi una ricetta/ })).toHaveCount(0);
+  await expect(page.getByRole('link', { name: /Aggiungi ricetta/ })).toHaveCount(0);
   await page.close();
   // chi non ha fatto l'accesso la legge
   const guest = await ctx(browser);
   const g = await guest.newPage();
   await g.goto(`/ricette/${EXAMPLE}`);
   await expect(g.locator('.seppia-origin')).toContainText('Una ricetta di esempio');
-  // aprire la pagina del regalo, o chiamarne l'indirizzo, non consuma nulla
-  await g.goto('/regalo');
-  await expect(g.getByText('Buon Natale.')).toBeVisible();
+  // aprire l'indirizzo del QR, come farebbe un'anteprima di link o uno scanner, non consuma nulla
+  expect((await g.request.get(qrUrl)).status()).toBe(200);
+  await g.goto(qrUrl);
+  await expect(g.getByRole('button', { name: 'Accedi con Google' })).toBeVisible();
   expect((await g.request.get('/api/gift/redeem')).status()).toBeGreaterThanOrEqual(400);
+  expect((await g.request.post('/api/gift/redeem', { headers: WRITE })).status()).toBe(401);
+  expect(await g.request.get('/api/gift/status').then((r) => r.json())).toMatchObject({ available: true, redeemed: false });
   await guest.close();
 });
 
-test('Seppia: apre il regalo, entra, sbaglia il codice, poi scarta: riceve il ricettario e solo la Pastata #001', async () => {
+test('Seppia: inquadra il QR, entra con Google, conferma: riceve la gestione del ricettario e nient’altro', async () => {
   const page = await seppia.newPage();
-  await page.goto('/regalo');
-  await expect(page.getByText('Buon Natale.')).toBeVisible();
-  // il codice non sta nella pagina né nell'indirizzo
+  const seen: string[] = [];
+  page.on('request', (r) => seen.push(r.url() + JSON.stringify(r.headers())));
+  await page.goto(qrUrl);
+  await expect(page.getByRole('heading', { name: 'Gestione del ricettario' })).toBeVisible();
+  // il codice non resta nell'indirizzo, nella pagina o nel browser, e non si scrive a mano
+  await expect(page).toHaveURL(/\/regalo$/);
   expect(await page.content()).not.toContain(code);
-  await page.getByRole('button', { name: 'Scarta il regalo' }).click();
-  await expect(page.getByText('Primo passo: entra con Google.')).toBeVisible();
+  await expect(page.locator('#main input')).toHaveCount(0);
+  expect(await page.evaluate(() => JSON.stringify({ ...localStorage }) + JSON.stringify({ ...sessionStorage }) + document.cookie + JSON.stringify(history.state))).not.toContain(code);
   await signIn(page, 'prova-seppia');
-  await expect(page).toHaveURL(/\/regalo\?scarta=1/);
-  const input = page.getByLabel('Scrivi il codice della cartolina');
-  await input.fill('test-22222-22222-22222-22222');
-  await page.getByRole('button', { name: 'Scarta', exact: true }).click();
-  await expect(page.getByRole('alert')).toBeVisible();
+  // il contesto è sopravvissuto all'accesso: manca solo la conferma, e finora non è successo nulla
+  await expect(page).toHaveURL(/\/regalo$/);
+  await expect(page.getByText('Con questo account potrai gestire le ricette di PASTATA?!')).toBeVisible();
+  await expect(page.getByText('seppia@example.test')).toBeVisible();
   expect((await me(page)).role).toBeNull();
-
-  await input.fill(code.toLowerCase().replaceAll('-', ' '));
-  await page.getByRole('button', { name: 'Scarta', exact: true }).click();
-  await expect(page.getByText('Scartato. Questo ricettario adesso è tuo.')).toBeVisible();
-  await expect(page.getByText('Mettila sulla schermata Home')).toBeVisible();
-  expect(page.url()).not.toContain(code);
-  expect(await me(page)).toMatchObject({ role: 'owner', seppia: true });
-
-  // si presenta: lo username «seppia» è riservato a chi ha scartato il regalo
-  await page.goto('/diario');
+  await page.getByRole('button', { name: 'Conferma' }).click();
+  // account nuovo: il profilo, poi la home
   await welcome(page, 'Seppia', 'seppia');
-  // nel diario c'è la Pastata #001 condivisa da Pietro, con la foto; la pastata privata di Pietro no
-  await expect(page.getByRole('link', { name: /Pastata #001/ })).toBeVisible();
-  await expect(page.getByText(PRIVATE_TITLE)).toHaveCount(0);
-  const list = await diary(page);
-  expect(list).toHaveLength(1);
-  expect(list[0]).toMatchObject({ mine: false, owner: { username: 'sciassa' } });
-  expect((await page.request.get(giftPhotoUrl)).status()).toBe(200);
+  await expect(page).toHaveURL(/:8788\/$/);
+  expect(await me(page)).toMatchObject({ role: 'owner', seppia: true, unread: 0 });
+  // nessun indirizzo o intestazione, verso nessuno, ha mai contenuto il codice
+  expect(seen.filter((u) => u.includes(code))).toEqual([]);
+  expect(seen.filter((u) => !/^(http:\/\/localhost:(8788|8791)|blob:|data:)/.test(u))).toEqual([]);
+
+  // niente amicizie, richieste, notifiche, ricordi, inviti, raccolte o foto di Pietro
+  expect(await diary(page)).toEqual([]);
+  expect(await page.request.get('/api/friends').then((r) => r.json())).toMatchObject({ friends: [], received: [], sent: [] });
+  for (const path of ['/api/notifications', '/api/diary/invites', '/api/collections']) expect(await page.request.get(path).then((r) => r.json()), path).toEqual([]);
   expect((await page.request.get(photoUrl)).status()).toBe(404);
-  expect((await page.request.get('/api/collections').then((r) => r.json()))).toEqual([]);
-  // i due sono amici nell'app; Giorgio, amico di Pietro, non lo è di Seppia
-  expect((await page.request.get('/api/friends').then((r) => r.json())).friends.map((f: { username: string }) => f.username)).toEqual(['sciassa']);
-  await page.goto('/admin?tab=regalo');
-  await expect(page.getByText(/Regalo scartato il/)).toBeVisible();
+  await page.goto('/diario');
+  await expect(page.getByText('Nessun ricordo')).toBeVisible();
+  await expect(page.getByText(PRIVATE_TITLE)).toHaveCount(0);
+  await page.goto('/admin');
+  await expect(page.getByRole('tab', { name: 'Ricette' })).toBeVisible();
+  await expect(page.getByRole('tab', { name: 'Regalo' })).toHaveCount(0);
   await page.close();
 });
 
 test('Pietro: ora è collaboratore; niente pannello, ma il suo diario è intatto e resta suo', async () => {
   const page = await pietro.newPage();
   expect((await me(page)).role).toBe('collaborator');
-  expect((await page.request.get('/api/admin/gift')).status()).toBe(403);
+  expect(await page.request.get('/api/friends').then((r) => r.json())).toMatchObject({ received: [], sent: [] });
+  expect(((await me(page)) as { unread: number }).unread).toBe(0);
   expect((await page.request.get('/api/members')).status()).toBe(403);
   const list = await diary(page);
-  expect(list.map((e) => e.number).sort()).toEqual([1, 2]);
+  expect(list.map((e) => e.number).sort()).toEqual([1]);
   expect(list.every((e) => e.mine)).toBe(true);
   expect((await page.request.get(photoUrl)).status()).toBe(200);
   await page.goto('/admin');
-  await expect(page.getByText('Il pannello è di chi gestisce il ricettario')).toBeVisible();
-  await expect(page.getByRole('tab', { name: 'Regalo' })).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'Accesso riservato' })).toBeVisible();
   await page.close();
 });
 
@@ -425,7 +402,7 @@ test('chi gestisce il ricettario non legge i diari degli altri: nemmeno dal pann
   // Seppia è proprietario: vede i ruoli, non i ricordi
   const members = await page.request.get('/api/members').then((r) => r.text());
   expect(members).not.toContain(PRIVATE_TITLE);
-  for (const path of ['/api/members', '/api/storage', '/api/admin/gift', '/api/proposals', '/api/me/export', '/api/notifications', '/api/friends', '/api/diary']) {
+  for (const path of ['/api/members', '/api/storage', '/api/proposals', '/api/me/export', '/api/notifications', '/api/friends', '/api/diary']) {
     const res = await page.request.get(path);
     expect(res.status(), path).toBe(200);
     const body = await res.text();
@@ -437,7 +414,7 @@ test('chi gestisce il ricettario non legge i diari degli altri: nemmeno dal pann
   expect((await page.request.delete(photoUrl, { headers: WRITE })).status()).toBe(404);
   // il pannello mostra lo spazio usato in tutto, non di chi sono le foto
   await page.goto('/admin?tab=dati');
-  await expect(page.getByRole('tab', { name: 'Regalo' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Spazio delle foto' })).toBeVisible();
   await expect(page.getByText(PRIVATE_TITLE)).toHaveCount(0);
   await page.close();
 });
@@ -446,9 +423,9 @@ test('Seppia: scrive una ricetta nella sua sezione e la pubblica; tutti la leggo
   const page = await seppia.newPage();
   expect((await me(page)).seppia).toBe(true);
   await page.goto('/le-ricette-di-seppia');
-  await page.getByRole('link', { name: /Scrivi una ricetta/ }).click();
-  await page.getByLabel('Come si chiama').fill('Fusilli del collaudo');
-  await page.getByLabel('In due righe').fill('Una prova sullo stack vero: pomodoro e basilico.');
+  await page.getByRole('link', { name: /Aggiungi ricetta/ }).click();
+  await page.getByLabel('Titolo').fill('Fusilli del collaudo');
+  await page.getByLabel('Descrizione breve').fill('Una prova sullo stack vero: pomodoro e basilico.');
   await page.getByLabel('Formato di pasta').selectOption('fusilli');
   await page.getByRole('button', { name: 'Avanti' }).click();
   for (const [i, name, qty, unit, group] of [
@@ -464,18 +441,18 @@ test('Seppia: scrive una ricetta nella sua sezione e la pubblica; tutti la leggo
     await row.getByLabel('Gruppo').selectOption(group);
   }
   await page.getByRole('button', { name: 'Avanti' }).click();
-  await page.getByRole('textbox', { name: 'Racconta come la prepari' }).fill('scaldo la passata in padella per 10 minuti. intanto cuocio i fusilli, li scolo e li metto nel sugo. alla fine il basilico');
+  await page.getByRole('textbox', { name: 'Descrivi la preparazione' }).fill('scaldo la passata in padella per 10 minuti. intanto cuocio i fusilli, li scolo e li metto nel sugo. alla fine il basilico');
   await page.getByRole('button', { name: /Riscrivi in stile PASTATA/ }).click();
   // In locale Workers AI non è collegato: il sito lo dice e propone il riordino, senza fingere una riscrittura.
   const proposal = page.getByLabel('Proposta di riscrittura');
   await expect(proposal.getByRole('heading', { name: 'Riordino automatico' })).toBeVisible();
-  await expect(proposal).toContainText('Oggi il nostro aiutante è in pausa');
+  await expect(proposal).toContainText('Riscrittura non disponibile al momento');
   await proposal.getByRole('button', { name: 'Usa questa versione' }).click();
   await page.getByRole('button', { name: 'Avanti' }).click();
   await page.getByLabel('Preparazione (min)').fill('2');
   await page.getByLabel('Cottura (min)').fill('12');
-  await page.getByRole('group', { name: 'Quanto costa' }).getByRole('radio', { name: /^1/ }).click();
-  await page.getByRole('group', { name: 'Quanto è difficile' }).getByRole('radio', { name: /^1/ }).click();
+  await page.getByRole('group', { name: 'Costo' }).getByRole('radio', { name: /^1/ }).click();
+  await page.getByRole('group', { name: 'Difficoltà' }).getByRole('radio', { name: /^1/ }).click();
   await page.getByRole('button', { name: 'Avanti' }).click();
   await page.getByRole('button', { name: 'Usa la proposta' }).click();
   await page.getByRole('button', { name: 'Avanti' }).click();
@@ -515,28 +492,20 @@ test('Seppia: scrive una ricetta nella sua sezione e la pubblica; tutti la leggo
   await p.close();
 });
 
-test('il codice non vale una seconda volta, per nessuno', async ({ browser }) => {
+test('il QR non vale una seconda volta, per nessuno', async ({ browser }) => {
   const c = await ctx(browser);
   const page = await c.newPage();
-  await page.goto('/regalo');
-  await signInFromGift(page, 'prova-amica');
-  // la pagina del regalo non propone più di scartare…
-  await page.goto('/regalo?scarta=1');
-  await expect(page.getByLabel('Scrivi il codice della cartolina')).toHaveCount(0);
-  // …e il server rifiuta comunque il codice già usato
-  const r = await page.request.post('/api/gift/redeem', { data: { code }, headers: WRITE });
-  expect(r.status()).toBeGreaterThanOrEqual(400);
+  await page.goto('/profilo');
+  await signIn(page, 'prova-amica');
+  await welcome(page, 'Amica', 'amica');
+  await page.goto(qrUrl);
+  await expect(page.getByRole('heading', { name: 'QR non valido' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Conferma' })).toHaveCount(0);
+  // …e il server rifiuta comunque
+  expect((await page.request.post('/api/gift/redeem', { headers: WRITE })).status()).toBe(409);
   expect(await me(page)).toMatchObject({ role: null, seppia: false });
-  expect(await diary(page)).toEqual([]);
   await c.close();
 });
-
-/** Entra passando dall'API (la pagina del regalo già scartato non propone l'accesso). */
-async function signInFromGift(page: Page, account: string) {
-  await page.goto('/api/auth/login?next=%2Fregalo');
-  await page.locator(`a[data-account="${account}"]`).click();
-  await expect(page).toHaveURL(/localhost:8788/);
-}
 
 test('Seppia: gestisce i ruoli e vede quanto spazio occupano le foto, non di chi sono', async () => {
   const page = await seppia.newPage();
@@ -544,8 +513,8 @@ test('Seppia: gestisce i ruoli e vede quanto spazio occupano le foto, non di chi
   await expect(page.getByText('Pietro').first()).toBeVisible();
   const storage = await page.request.get('/api/storage').then((r) => r.json());
   expect(storage).toMatchObject({ level: 'ok' });
-  // il totale del sito (due foto: la #001 e quella privata di Pietro), e le sue: nessuna
-  expect(storage.count).toBeGreaterThanOrEqual(2);
+  // il totale del sito (la foto privata di Pietro), e le sue: nessuna
+  expect(storage.count).toBeGreaterThanOrEqual(1);
   expect(storage.mine).toMatchObject({ count: 0, usedBytes: 0 });
   await page.close();
 });
@@ -577,7 +546,7 @@ test('stesso dispositivo: Pietro esce, entra Giorgio; di Pietro non resta niente
   await page.goto('/diario');
   await signIn(page, 'prova-giorgio');
   await expect(page).toHaveURL(/\/diario$/);
-  await expect(page.getByText('Ancora nessuna pastata registrata')).toBeVisible();
+  await expect(page.getByText('Nessun ricordo')).toBeVisible();
   await expect(page.getByText(PRIVATE_TITLE)).toHaveCount(0);
   expect(await me(page)).toMatchObject({ profile: { username: 'giorgio' }, role: null });
   expect(await diary(page)).toEqual([]);
@@ -608,7 +577,7 @@ test('stesso dispositivo: Pietro esce, entra Giorgio; di Pietro non resta niente
 });
 
 test('uscita: dopo «Esci» né il diario né la foto rispondono più, nemmeno dalla cache', async () => {
-  const page = await seppia.newPage();
+  const page = await pietro.newPage();
   await page.goto('/diario');
   await page.getByRole('link', { name: /Pastata #001/ }).click();
   const img = page.locator('.entry__photo img');
@@ -616,9 +585,9 @@ test('uscita: dopo «Esci» né il diario né la foto rispondono più, nemmeno d
   await page.goto('/profilo');
   await page.getByRole('button', { name: 'Esci', exact: true }).click();
   await expect.poll(async () => (await me(page)).user).toBeNull();
-  expect((await page.request.get(giftPhotoUrl)).status()).toBe(401);
+  expect((await page.request.get(photoUrl)).status()).toBe(401);
   expect((await page.request.get('/api/diary')).status()).toBe(401);
-  expect(await fetchInPage(page, giftPhotoUrl)).toBe(401);
+  expect(await fetchInPage(page, photoUrl)).toBe(401);
   const cached = await page.evaluate(async () => {
     const names = await caches.keys();
     const urls: string[] = [];
@@ -626,6 +595,10 @@ test('uscita: dopo «Esci» né il diario né la foto rispondono più, nemmeno d
     return urls.filter((u) => u.includes('/api/'));
   });
   expect(cached).toEqual([]);
+  // rientra: serve alle prove che seguono
+  await page.goto('/diario');
+  await signIn(page, 'prova-pietro');
+  await expect(page.getByText(PRIVATE_TITLE)).toBeVisible();
   await page.close();
 });
 
@@ -635,7 +608,7 @@ test('rientro dalla schermata Home (app installata): l’accesso riporta alla pa
   await page.goto('/diario');
   await signIn(page, 'prova-seppia');
   await expect(page).toHaveURL(/\/diario$/);
-  await expect(page.getByRole('link', { name: /Pastata #001/ })).toBeVisible();
+  await expect(page.getByText('Nessun ricordo')).toBeVisible();
   await c.close();
 });
 

@@ -7,7 +7,7 @@ import { fresh, loginAs } from './helpers';
 
 test('diario: ospite vede la richiesta di accesso, non i dati', async ({ page }) => {
   await fresh(page, '/diario');
-  await expect(page.getByRole('heading', { name: "Per il diario serve l'accesso" })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Accesso richiesto' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Accedi con Google' })).toBeVisible();
 });
 
@@ -15,21 +15,21 @@ test('diario: ospite vede la richiesta di accesso, non i dati', async ({ page })
 test('diario: chi accede senza alcun invito ha il suo diario personale', async ({ page }) => {
   await fresh(page, '/diario');
   await loginAs(page, 'estraneo@example.com', null);
-  await expect(page.getByRole('heading', { name: 'Il tuo diario' })).toBeVisible();
-  await expect(page.getByText('Ancora nessuna pastata registrata')).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Nuova pastata' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Diario', level: 1 })).toBeVisible();
+  await expect(page.getByText('Nessun ricordo')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Nuovo ricordo' })).toBeVisible();
   await expect(page.locator('body')).not.toContainText(/non è invitat|solo su invito/i);
 });
 
 test('diario: membro crea, carica una foto, modifica ed elimina una pastata', async ({ page }) => {
   await fresh(page, '/diario');
   await loginAs(page, 'membro@example.com', 'member', 'Membro');
-  await page.getByRole('link', { name: 'Nuova pastata' }).click();
+  await page.getByRole('link', { name: 'Nuovo ricordo' }).click();
   await page.getByRole('radio', { name: 'Altra ricetta' }).click();
   await page.getByLabel('Nome della ricetta').fill('Pasta di prova');
   await page.getByRole('radio', { name: 'Non so' }).click();
-  await page.getByLabel("Chi c'era").fill('Anna');
-  await page.getByLabel("Chi c'era").press('Enter');
+  await page.getByLabel('Altri partecipanti').fill('Anna');
+  await page.getByLabel('Altri partecipanti').press('Enter');
   await page.getByLabel('Anna', { exact: true }).selectOption('8');
   // foto generata al volo (nessuna foto personale nei test)
   const png = await page.evaluate(async () => {
@@ -58,19 +58,19 @@ test('diario: membro crea, carica una foto, modifica ed elimina una pastata', as
   await page.getByRole('button', { name: 'Elimina', exact: true }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'Elimina' }).click();
   await expect(page).toHaveURL(/\/diario$/);
-  await expect(page.getByText('Ancora nessuna pastata registrata')).toBeVisible();
+  await expect(page.getByText('Nessun ricordo')).toBeVisible();
 });
 
 test('hall of fame: vuota senza dati, niente numeri inventati', async ({ page }) => {
   await fresh(page, '/hall-of-fame');
   await loginAs(page, 'membro@example.com', 'member');
-  await expect(page.getByText('Ancora niente da premiare')).toBeVisible();
+  await expect(page.getByText('Nessuna classifica')).toBeVisible();
 });
 
 test('pannello: un membro non ha accesso', async ({ page }) => {
   await fresh(page, '/admin');
   await loginAs(page, 'membro@example.com', 'member');
-  await expect(page.getByText('Il pannello è di chi gestisce il ricettario')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Accesso riservato' })).toBeVisible();
   await expect(page.getByRole('tab')).toHaveCount(0);
 });
 
@@ -78,10 +78,10 @@ test('pannello: un membro non ha accesso', async ({ page }) => {
 test('pannello: il collaboratore non modifica il catalogo, propone una ricetta', async ({ page }) => {
   await fresh(page, '/admin');
   await loginAs(page, 'collab@example.com', 'collaborator', 'Collab');
-  await expect(page.getByText('Il pannello è di chi gestisce il ricettario')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Accesso riservato' })).toBeVisible();
   await expect(page.getByRole('tab', { name: 'Ricette' })).toHaveCount(0);
   await page.goto('/admin/ricette/nuova');
-  await expect(page.getByText('Il catalogo lo modifica chi gestisce il ricettario')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Accesso riservato' })).toBeVisible();
 
   await page.goto('/profilo');
   await page.getByLabel('Nome della ricetta').fill('Pasta vista su un reel');
@@ -101,7 +101,7 @@ test('pannello: il collaboratore non modifica il catalogo, propone una ricetta',
 test('pannello: la proprietaria vede la coda delle candidate con le novità dai siti', async ({ page }) => {
   await fresh(page, '/admin?tab=coda');
   await loginAs(page, 'owner@example.com', 'owner', 'Owner');
-  await expect(page.getByText(/Le approvazioni entrano nel catalogo con la pubblicazione mensile/)).toBeVisible();
+  await expect(page.getByText(/Le ricette approvate entrano nel catalogo con la pubblicazione mensile/)).toBeVisible();
   await expect(page.getByText(/massimo 215|c'è posto per/)).toHaveCount(0);
   await page.getByRole('radio', { name: 'Novità dai siti' }).click();
   await expect(page.getByRole('link', { name: 'Aggiungi a mano' }).first()).toBeVisible();
@@ -114,11 +114,11 @@ test('pannello: il proprietario archivia una ricetta, invita, esporta', async ({
   const title = (await first.locator('.admin-row__title').textContent())!;
   await first.getByRole('button', { name: /^Archivia/ }).click();
   await page.goto('/ricette');
-  await page.getByPlaceholder('Ricetta o ingrediente').fill(title);
+  await page.locator('#main').getByPlaceholder('Ricetta o ingrediente').fill(title);
   await expect(page.locator('.card__title', { hasText: title })).toHaveCount(0);
 
   await page.goto('/admin?tab=accessi');
-  await expect(page.getByRole('tab', { name: 'Ruoli nel ricettario' })).toHaveAttribute('aria-selected', 'true');
+  await expect(page.getByRole('tab', { name: 'Ruoli' })).toHaveAttribute('aria-selected', 'true');
   await page.getByLabel('Email da invitare').fill('nuovo@example.com');
   await page.getByRole('button', { name: 'Invita', exact: true }).click();
   await expect(page.getByText('nuovo@example.com')).toBeVisible();
@@ -160,7 +160,7 @@ test('pannello: nuova ricetta guidata dal link della fonte', async ({ page }) =>
     await page.getByLabel(`${k}: perché`).fill(w!);
   }
   await page.getByRole('button', { name: /Avanti/ }).click();
-  await expect(page.getByText('Tutto a posto.')).toBeVisible();
+  await expect(page.getByText('Per salvare completa:')).toHaveCount(0);
   await page.getByRole('button', { name: 'Salva ricetta' }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Spaghetti di collaudo' })).toBeVisible();
   await expect(page.getByText('Ricetta aggiunta da chi gestisce il ricettario.')).toBeVisible();
@@ -174,5 +174,5 @@ test('pannello: un backup della demo non si importa nella versione vera', async 
     mimeType: 'application/json',
     buffer: Buffer.from(JSON.stringify({ format: 'pastata-backup', origin: 'demo', recipeRows: [{ id: 'x', status: 'deleted', origin: 'catalog', data: null }] })),
   });
-  await expect(page.getByText('Questo è un backup della versione demo')).toBeVisible();
+  await expect(page.getByText('I backup della demo non si possono importare.')).toBeVisible();
 });
