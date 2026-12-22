@@ -52,9 +52,10 @@ function Entry() {
   // Il "Ricordo salvato." si vede solo all'arrivo dal salvataggio: lo stato si toglie subito dalla cronologia,
   // così un refresh o il tasto indietro non lo ripropongono.
   const [fresh] = useState(() => (location.state as { fresh?: boolean } | null)?.fresh === true);
+  // Senza passare dal router: una seconda navigazione qui annullerebbe quella di chi tocca subito un altro collegamento.
   useEffect(() => {
-    if ((location.state as { fresh?: boolean } | null)?.fresh) navigate(location.pathname, { replace: true, state: null });
-  }, [location.state, location.pathname, navigate]);
+    if (fresh) window.history.replaceState({ ...(window.history.state as object | null), usr: null }, '');
+  }, [fresh]);
   if (status !== 'ready') return <Loading label="Caricamento" />;
   const e = entries.find((x) => x.id === id);
   if (!e)

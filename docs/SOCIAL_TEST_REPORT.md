@@ -6,22 +6,35 @@ Data: 21–22.12.2026 · Ramo: `feature/pastata-social-personal-accounts` · Bas
 Google finto, browser Chromium. **Nessuna** è stata fatta sul sito di prova vero, su Google vero o su un telefono
 vero: quelle le fa Pietro con `docs/AGGIORNAMENTO_PASTATA_SOCIAL.md` (elenco al §5).
 
-## 0. Revisione finale del 22.12.2026 — DA COMPLETARE
+## 0. Revisione finale del 22.12.2026
 
-> **DA COMPLETARE** con i risultati veri della suite dopo la revisione (trasferimento con QR, contenuti personali tolti,
-> ritorno indietro bloccato). Finché questa sezione non è compilata, i numeri del §1 valgono solo per il commit `4c43874`.
-
-Rispetto al §2: il trasferimento passa **solo i ruoli** (via la Pastata #001 condivisa e l'amicizia automatica) e lo
-script di importazione della #001 non esiste più, quindi le due righe corrispondenti non sono più valide.
+I numeri del §1 valgono per il commit `4c43874`; questi per la versione dopo la revisione (gestione trasferita con il
+solo QR, contenuti personali tolti, testi riscritti, ritorno indietro bloccato prima dei diari personali).
 
 | Che cosa | Esito |
 |---|---|
-| Tipi, lint | DA COMPLETARE |
-| Unità (sito e script), server | DA COMPLETARE |
-| Browser: sito, demo, stack vero in locale | DA COMPLETARE |
-| Build, build demo, prova di deploy | DA COMPLETARE |
-| QR letto da PNG e SVG | DA COMPLETARE |
-| CI (Linux e Windows) | DA COMPLETARE |
+| Tipi, lint, catalogo | nessun errore; 228 ricette valide (213 attive) |
+| Sito e script (unità) | **220 su 220** |
+| Server: Worker + D1 + KV emulati | **275 su 275** (di cui 26 sul QR) |
+| Browser, sito con backend di prova | **103 superate, 1 saltata di proposito** |
+| Browser, demo | **22 su 22** |
+| Browser, stack vero in locale | **22 su 22** |
+| Build, build demo, `deploy:check` (prova e produzione) | ok; nulla è stato pubblicato |
+| QR | creato con `gift:qr`, riletto da PNG e SVG, verificato con `gift:check` senza usarlo, poi usato: tutto sul database locale con un codice `TEST` |
+| QA visiva | 22 pagine × 8 formati (320×568 → 3440×1440, compresi 390×844, 412×915, 768×1024, 1440×900, 1920×1080): 176 controlli, 0 problemi. Prima/dopo in `docs/qa/revisione-finale/` |
+
+La CI (Linux e Windows) ripete tipi, lint, unità, server, build e prove della demo. Le prove del sito e dello stack
+vero girano in locale.
+
+Difetti trovati dalle prove e corretti durante la revisione:
+
+- una migrazione per ripulire il testo della ricetta di esempio non sarebbe passata su D1 e avrebbe toccato dati
+  esistenti: **tolta**. Il testo si sostituisce in lettura (`src/domain/example-text.ts`), il database non cambia;
+- *Le ricette di Seppia* mostrava per un attimo «0 ricette» prima che il database rispondesse;
+- «Ricordo salvato» compariva due volte;
+- toccando un collegamento subito dopo aver salvato un ricordo, a volte la pagina non cambiava.
+
+**Non provato**: Cloudflare e Google veri, la lettura del QR con un telefono vero, la stampa.
 
 ## 1. Risultati (commit `4c43874`)
 
@@ -60,8 +73,7 @@ e suite intera pulita.
 | Revoca: dopo rimozione, uscita o blocco, vecchi indirizzi e foto rispondono 404 | `social.test.ts`, `hardening.test.ts` |
 | Agli altri non escono email né identificativi interni | `social.test.ts`, `hardening.test.ts` |
 | Stesso dispositivo: A esce, entra C, di A non resta niente (schermo, memoria del browser, server) | `e2e/social.spec.ts`, `regalo.spec.ts` |
-| Regalo: codice monouso; chi lo riscatta riceve la gestione, la Pastata #001 condivisa e l'amicizia, nient'altro | `gift.test.ts`, `regalo.spec.ts` |
-| La Pastata #001 si importa con lo script vero e resta di chi l'ha importata | `regalo.spec.ts` (lancia `import-pastata-001` contro lo stack) |
+| QR: codice monouso; chi conferma riceve solo la gestione. Nessuna amicizia, richiesta, notifica, ricordo, foto o raccolta; aprire l'indirizzo non consuma nulla | `gift.test.ts`, `e2e/qr.spec.ts`, `regalo.spec.ts` |
 | Database già in uso: l'aggiornamento conserva account, ruolo di Pietro, diario, foto | `upgrade.test.ts` |
 | Database nuovo: lo schema si installa da zero | ogni prova del server parte da zero |
 | Scaricare i propri dati, eliminare l'account (e ciò che resta agli altri) | `social.test.ts`, `hardening.test.ts`, `regalo.spec.ts` |
