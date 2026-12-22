@@ -12,10 +12,12 @@ export function PrivatePhoto({ photo, alt, className, sizes = '(min-width: 900px
   const [url, setUrl] = useState<string | null>(null);
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
+  const [loaded, setLoaded] = useState(false);
   useEffect(() => {
     let alive = true;
     setFailed(false);
     setAttempt(0);
+    setLoaded(false);
     backend
       ?.photoUrl(photo.path)
       .then((u) => alive && setUrl(u || null))
@@ -31,6 +33,8 @@ export function PrivatePhoto({ photo, alt, className, sizes = '(min-width: 900px
         <img
           src={attempt && !url.startsWith('data:') && !url.startsWith('blob:') ? `${url}${url.includes('?') ? '&' : '?'}r=${attempt}` : url}
           alt={alt}
+          className={loaded ? 'is-loaded' : undefined}
+          onLoad={() => setLoaded(true)}
           width={photo.width ?? undefined}
           height={photo.height ?? undefined}
           sizes={sizes}

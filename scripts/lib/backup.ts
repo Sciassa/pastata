@@ -9,8 +9,11 @@ import { isAbsolute, relative, resolve, sep } from 'node:path';
  * Tabelle esportate, nell'ordine in cui si possono reinserire (prima le tabelle a cui le altre puntano).
  * Restano fuori di proposito: `sessions` (accessi ancora validi), `gift_attempts` (tentativi, inutili altrove),
  * `photo_tombstones` (lavori di pulizia in sospeso), `ai_usage` (contatori giornalieri della riscrittura) e
- * `catalog_rev` (si ricalcola da solo). `seppia_recipes` è il quaderno di Seppia: bozze, racconti originali e i
- * segnaposto delle ricette eliminate, che impediscono a una ricetta tolta (esempio compreso) di tornare.
+ * `catalog_rev` (si ricalcola da solo), `notifications` (avvisi: passeggeri) e `rate_counters` (contatori del giorno).
+ * `seppia_recipes` è il quaderno di Seppia: bozze, racconti originali e i segnaposto delle ricette eliminate, che
+ * impediscono a una ricetta tolta (esempio compreso) di tornare.
+ * Il backup contiene i dati personali di TUTTI gli account (diari, foto, amicizie): è un'operazione di chi amministra
+ * l'infrastruttura, si fa da riga di comando con le credenziali Cloudflare e non esiste nell'app né nel pannello.
  */
 export const TABLES = [
   'users',
@@ -23,12 +26,23 @@ export const TABLES = [
   'diary_entries',
   'diary_ratings',
   'diary_photos',
+  'memory_participants',
+  'friendships',
+  'user_blocks',
+  'blocked_identities',
+  'user_state',
   'recipe_proposals',
   'catalog_decisions',
   'gift_codes',
   'audit_log',
 ] as const;
 export type Table = (typeof TABLES)[number];
+
+/**
+ * Tabelle nate con gli account personali (migrazione 0005). Un database non ancora aggiornato non le ha: il backup si
+ * fa lo stesso (è proprio quello da fare PRIMA di aggiornare) e per queste tabelle scrive un elenco vuoto.
+ */
+export const SOCIAL_TABLES: readonly Table[] = ['memory_participants', 'friendships', 'user_blocks', 'blocked_identities', 'user_state'];
 
 /** Se una di queste ha righe, il database non è vuoto e il ripristino si rifiuta di partire. */
 export const MUST_BE_EMPTY: Table[] = ['users', 'members', 'invites', 'recipes', 'seppia_recipes', 'diary_entries', 'diary_photos', 'collections', 'site_settings', 'gift_codes'];
@@ -43,6 +57,18 @@ const SEED_WHERE: Partial<Record<Table, string>> = {
   recipes: `id = '${SEED_EXAMPLE.id}' AND author = 'seppia' AND updated_at = '${SEED_EXAMPLE.at}'`,
   seppia_recipes: `id = '${SEED_EXAMPLE.id}' AND example = 1 AND rev = 1 AND draft IS NULL AND deleted_at IS NULL AND updated_at = '${SEED_EXAMPLE.at}'`,
 };
+
+/**
+ * Un backup fatto prima degli account personali (migrazione 0005) non sa di chi è ogni voce del diario: dopo averlo
+ * ripristinato si rifà ciò che fece la migrazione, cioè ogni voce diventa di chi l'ha scritta, con il numero che aveva.
+ * Senza questo passo le voci resterebbero senza proprietario e nessuno le vedrebbe.
+ */
+export const SOCIAL_MIGRATION = '0005_social.sql';
+export const beforeSocial = (m: Pick<Manifest, 'migrations'>): boolean => !m.migrations.includes(SOCIAL_MIGRATION);
+export const SOCIAL_BACKFILL_SQL = [
+  `UPDATE diary_entries SET owner_id = created_by, seq = number WHERE created_by IS NOT NULL AND owner_id IS NULL;`,
+  `UPDATE users SET display_name = nullif(substr(trim(coalesce((SELECT m.display_name FROM members m WHERE m.user_id = users.id), users.name, '')), 1, 40), '') WHERE display_name IS NULL;`,
+];
 
 /** Un backup fatto prima che esistesse il quaderno di Seppia non ne parla: l'esempio del database nuovo resta dov'è. */
 export const hasNotebook = (m: Pick<Manifest, 'tables'>): boolean => 'seppia_recipes' in m.tables;
@@ -155,6 +181,7 @@ export function restoreSql(data: Partial<Record<Table, Row[]>>, m: Manifest): st
     if (table === 'diary_photos') rows = rows.filter((r) => r.status === 'ready' && have.has(String(r.storage_key)));
     out.push(...insertSql(table, rows));
   }
+  if (beforeSocial(m)) out.push(...SOCIAL_BACKFILL_SQL);
   return out.join('\n') + '\n';
 }
 

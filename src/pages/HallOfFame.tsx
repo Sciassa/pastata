@@ -2,11 +2,12 @@ import { Link } from 'react-router';
 import { useCatalog } from '@/state/catalog';
 import { useDiary, averageScore, formatDiaryDate } from '@/state/diary';
 import { CATEGORY_LABELS, type Category } from '@/domain/constants';
-import { MembersOnly } from '@/components/Gate';
+import { SignedInOnly } from '@/components/Gate';
 import { BigNumber, pad3 } from '@/components/Brand';
 import { EmptyState, Loading } from '@/components/States';
 import { usePageTitle } from '@/lib/usePageTitle';
-import { entryTitle } from './Diary';
+import { entryTitle } from '@/domain/diary';
+import { counted } from '@/domain/text';
 
 export default function HallOfFame() {
   usePageTitle('Hall of Fame', { noindex: true });
@@ -14,11 +15,11 @@ export default function HallOfFame() {
     <div className="page wrap hof">
       <header className="page-head">
         <h1 className="t-h1">Hall of Fame</h1>
-        <p className="t-muted">Calcolata solo dalle pastate scritte nel diario.</p>
+        <p className="t-muted">Classifiche basate sul tuo diario e sui ricordi condivisi con te.</p>
       </header>
-      <MembersOnly what="la Hall of Fame">
+      <SignedInOnly what="la Hall of Fame">
         <Board />
-      </MembersOnly>
+      </SignedInOnly>
     </div>
   );
 }
@@ -26,21 +27,21 @@ export default function HallOfFame() {
 const fmt = (n: number) => n.toLocaleString('it-IT', { maximumFractionDigits: 1 });
 
 function Board() {
-  const { status, entries } = useDiary();
+  const { status, entries } = useDiary({ fresh: true });
   const { byId } = useCatalog();
   if (status !== 'ready') return <Loading />;
   if (entries.length === 0)
     return (
       <EmptyState
-        title="Ancora niente da premiare"
+        title="Nessuna classifica"
         pose="riuscita"
         action={
           <Link to="/diario/nuova" className="btn btn--ink">
-            Registra una pastata
+            Nuovo ricordo
           </Link>
         }
       >
-        <p>Le classifiche nascono dalle pastate registrate, con i vostri voti. Nessun numero inventato.</p>
+        <p>Aggiungi un ricordo con i voti per vederla.</p>
       </EmptyState>
     );
 
@@ -61,7 +62,8 @@ function Board() {
     .slice(0, 5);
 
   const redo = entries.filter((e) => e.wouldRedo === 'si');
-  const latest = [...entries].sort((a, b) => b.number - a.number).slice(0, 3);
+  // Il diario è già in ordine di data: i numeri sono per persona e tra ricordi miei e condivisi non si confrontano.
+  const latest = entries.slice(0, 3);
 
   const cats = new Map<Category, number>();
   for (const e of entries) {
@@ -81,16 +83,16 @@ function Board() {
       <section className="hof__stat">
         <BigNumber text={pad3(entries.length)} size="lg" />
         <p className="t-small t-muted">
-          {entries.length === 1 ? 'pastata registrata' : 'pastate registrate'}
+          {entries.length === 1 ? 'ricordo' : 'ricordi'}
         </p>
       </section>
       {allScores.length > 0 && (
         <section className="hof__stat">
           <BigNumber
-            text={fmt(allScores.reduce((a, b) => a + b, 0) / allScores.length).replace(',', '.')}
+            text={fmt(allScores.reduce((a, b) => a + b, 0) / allScores.length)}
             size="lg"
           />
-          <p className="t-small t-muted">voto medio su {allScores.length} voti</p>
+          <p className="t-small t-muted">voto medio su {counted(allScores.length, 'voto', 'voti')}</p>
         </section>
       )}
 
@@ -107,7 +109,7 @@ function Board() {
             ))}
           </ol>
         ) : (
-          <p className="t-muted t-small">Servono dei voti: si danno modificando una pastata del diario.</p>
+          <p className="t-muted t-small">Nessun voto.</p>
         )}
       </section>
 
@@ -124,7 +126,7 @@ function Board() {
             ))}
           </ul>
         ) : (
-          <p className="t-muted t-small">Nessuna segnata come “da rifare”, per ora.</p>
+          <p className="t-muted t-small">Nessuna ricetta da rifare.</p>
         )}
       </section>
 

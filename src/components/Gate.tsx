@@ -36,17 +36,17 @@ export function SignInButton({ next, className = 'btn btn--ink' }: { next?: stri
 }
 
 /**
- * Mostra i contenuti privati solo ai membri invitati. La protezione vera è sul server:
- * questo componente evita solo di mostrare schermate inutili.
+ * Mostra le pagine personali (diario, amici, notifiche) a chi ha fatto l'accesso: ogni account ha le sue.
+ * La protezione vera è sul server; questo componente evita solo di mostrare schermate inutili.
  */
-export function MembersOnly({ children, what = 'il diario' }: { children: ReactNode; what?: string }) {
-  const { status, user, signOut, refreshRole } = useAuth();
-  if (status === 'loading') return <Loading label="Controllo l'accesso" />;
-  if (status === 'member') return <>{children}</>;
+export function SignedInOnly({ children, what = 'il diario' }: { children: ReactNode; what?: string }) {
+  const { status, refreshRole } = useAuth();
+  if (status === 'loading') return <Loading label="Caricamento" />;
+  if (status === 'user') return <>{children}</>;
   if (status === 'unconfigured')
     return (
-      <EmptyState title="Area privata non ancora attiva" pose="seppia" action={<Link to="/profilo#stato" className="btn btn--ghost">Dettagli</Link>}>
-        <p>Il ricettario funziona già. Per {what} serve completare la configurazione dell'accesso: è un passaggio descritto nella guida di pubblicazione.</p>
+      <EmptyState title="Accesso non ancora attivo" pose="seppia" action={<Link to="/ricette" className="btn btn--ghost">Ricette</Link>}>
+        <p>Le ricette sono già consultabili.</p>
       </EmptyState>
     );
   if (status === 'offline')
@@ -59,31 +59,12 @@ export function MembersOnly({ children, what = 'il diario' }: { children: ReactN
           </button>
         }
       >
-        <p>Sei offline, oppure il servizio ha raggiunto per oggi il suo limite gratuito. Le ricette restano consultabili.</p>
-        <p>
-          <Link to="/profilo#stato">Stato del servizio</Link>
-        </p>
+        <p>Controlla la connessione. Le ricette restano consultabili.</p>
       </ErrorState>
     );
-  if (status === 'outsider')
-    return (
-      <EmptyState
-        title="Questo account non è invitato"
-        pose="seppia"
-        action={
-          <button type="button" className="btn btn--ghost" onClick={() => void signOut()}>
-            Esci
-          </button>
-        }
-      >
-        <p>
-          Hai fatto l'accesso come <strong>{user?.email}</strong>, ma {what} è riservato alle persone invitate dal proprietario.
-        </p>
-      </EmptyState>
-    );
   return (
-    <EmptyState title={`Per ${what} serve l'accesso`} pose="seppia" action={<SignInButton />}>
-      <p>Il ricettario è aperto a tutti; le pastate cucinate, le foto e i voti restano privati.</p>
+    <EmptyState title={'Accesso richiesto'} pose="seppia" action={<SignInButton />}>
+      <p>Accedi per usare {what}.</p>
     </EmptyState>
   );
 }

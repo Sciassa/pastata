@@ -4,7 +4,7 @@ import { ArrowRight, Search, SlidersHorizontal, X } from 'lucide-react';
 import { useCatalog } from '@/state/catalog';
 import { useCollections } from '@/state/collections';
 import { CATEGORIES, DIETS, CATEGORY_LABELS } from '@/domain/constants';
-import { activeFilterCount, applyFilters, EMPTY_FILTERS, filtersToParams, paramsToFilters, type Filters, type SortKey } from '@/domain/filters';
+import { activeFilterCount, applyFilters, EMPTY_FILTERS, filtersToParams, hasRetiredParams, paramsToFilters, type Filters, type SortKey } from '@/domain/filters';
 import { ingredientVocabulary } from '@/domain/pantry';
 import { DIET_LABEL } from '@/domain/labels';
 import { RecipeCard } from '@/components/RecipeCard';
@@ -14,6 +14,7 @@ import { Sheet } from '@/components/Sheet';
 import { EmptyState, SkeletonCards } from '@/components/States';
 import { usePageTitle } from '@/lib/usePageTitle';
 import { useProgressive } from '@/lib/useProgressive';
+import { plural } from '@/domain/text';
 
 const SAVED = 'pastata:catalog-filters';
 const SORTS: Array<[SortKey, string]> = [
@@ -32,12 +33,16 @@ export default function Catalog() {
   const [sheet, setSheet] = useState(false);
   const focusSearch = Boolean((useLocation().state as { focusSearch?: boolean } | null)?.focusSearch);
 
-  // Ripristina gli ultimi filtri se si arriva senza parametri (navigazione dal menu).
+  // Ripristina gli ultimi filtri se si arriva senza parametri (navigazione dal menu). I filtri che non esistono più
+  // si tolgono anche dall'indirizzo e dalla copia salvata.
   useEffect(() => {
-    if ([...params.keys()].length === 0) {
-      const saved = sessionStorage.getItem(SAVED);
-      if (saved) setParams(new URLSearchParams(saved), { replace: true });
-    }
+    const arrived = [...params.keys()].length > 0;
+    const from = arrived ? params : new URLSearchParams(sessionStorage.getItem(SAVED) ?? '');
+    const retired = hasRetiredParams(from);
+    if (arrived && !retired) return;
+    const next = retired ? filtersToParams(paramsToFilters(from, { categories: CATEGORIES, diets: DIETS })) : from;
+    if (retired && !arrived) sessionStorage.setItem(SAVED, next.toString());
+    if (arrived || next.size > 0) setParams(next, { replace: true });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -64,8 +69,7 @@ export default function Catalog() {
   const activeChips: Array<{ label: string; clear: () => void }> = [
     ...f.ingredients.map((i) => ({ label: i, clear: () => set({ ingredients: f.ingredients.filter((x) => x !== i) }) })),
     ...(f.timeMax ? [{ label: `≤ ${f.timeMax} min`, clear: () => set({ timeMax: null }) }] : []),
-    ...(f.availMax ? [{ label: f.availMax === 'A' ? 'Spesa semplice' : 'Niente sperimentali', clear: () => set({ availMax: null }) }] : []),
-    ...(f.from ? [{ label: f.from === 'seppia' ? 'Le ricette di Seppia' : 'Ricettario originale', clear: () => set({ from: null }) }] : []),
+    ...(f.from ? [{ label: 'Le ricette di Seppia', clear: () => set({ from: null }) }] : []),
     ...(f.costMax ? [{ label: `Costo ≤ ${f.costMax}`, clear: () => set({ costMax: null }) }] : []),
     ...(f.speedMin ? [{ label: `Velocità ≥ ${f.speedMin}`, clear: () => set({ speedMin: null }) }] : []),
     ...(f.complexityMax ? [{ label: `Complessità ≤ ${f.complexityMax}`, clear: () => set({ complexityMax: null }) }] : []),
@@ -79,7 +83,7 @@ export default function Catalog() {
       <header className="page-head wrap">
         <h1 className="t-h1">Ricette</h1>
         <p className="t-muted">
-          <span className="t-data">{ready ? recipes.length : '—'}</span> pastate da cucinare.
+          <span className="t-data">{ready ? recipes.length : '—'}</span> {plural(recipes.length, 'ricetta', 'ricette')}
         </p>
         <Link to="/le-ricette-di-seppia" className="seppia-link">
           <Mascot name="seppia-testa" size={26} />
@@ -156,7 +160,7 @@ export default function Catalog() {
             <SkeletonCards n={6} />
           ) : results.length === 0 && f.collection === 'favorite' && activeFilterCount({ ...f, collection: null }) === 0 && !f.q ? (
             <EmptyState
-              title="Ancora nessuna preferita"
+              title="Nessuna preferita"
               pose="preferiti"
               action={
                 <button type="button" className="btn btn--ink" onClick={reset}>
@@ -164,11 +168,11 @@ export default function Catalog() {
                 </button>
               }
             >
-              <p>Tocca il cuore su una ricetta e la ritrovi qui.</p>
+              <p>Tocca il cuore su una ricetta per salvarla qui.</p>
             </EmptyState>
           ) : results.length === 0 ? (
             <EmptyState
-              title="Nessuna pastata con questi filtri"
+              title="Nessuna ricetta con questi filtri"
               pose="affamata"
               action={
                 <div className="row-actions">
@@ -181,7 +185,7 @@ export default function Catalog() {
                 </div>
               }
             >
-              <p>Togli un filtro alla volta: di solito il colpevole è il tempo massimo o un ingrediente.</p>
+              <p>Prova ad aumentare il tempo massimo o a togliere un ingrediente.</p>
             </EmptyState>
           ) : (
             <div className="grid-cards">

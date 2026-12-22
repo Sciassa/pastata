@@ -207,7 +207,7 @@ Tetto: **20 € in tutto**, compresi dominio e materiale fisico.
 | Infrastruttura (Cloudflare, Google, GitHub) | 0 | 0 |
 
 - Costo reale del dominio nel primo anno: **3,65 €**. La pagina OVHcloud mostra i prezzi senza IVA. L'aliquota del 22% è un calcolo nostro.
-- Restano **16,35 €** per il materiale fisico (stampa di cartolina, fascetta e certificato).
+- Restano **16,35 €** per il materiale fisico (pacco di pasta, eventuale stampa del QR).
 - Il rinnovo cade dodici mesi dopo l'acquisto: **10,97 € all'anno**. Non rientra nel budget del regalo. Va deciso chi lo paga.
 - Se si volesse contare anche il primo rinnovo: 3,65 € + 10,97 € = 14,62 €. Resterebbero 5,38 € per il materiale.
 - Costo del solo dominio al listino di oggi: circa 47,50 € in 5 anni, circa 102,40 € in 10 anni.

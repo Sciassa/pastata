@@ -110,10 +110,6 @@ export interface Availability {
 const ORDER: Record<AvailabilityLevel, number> = { A: 0, B: 1, C: 2 };
 const max = (a: AvailabilityLevel, b: AvailabilityLevel) => (ORDER[b] > ORDER[a] ? b : a);
 
-export function availabilityAtMost(level: AvailabilityLevel, limit: AvailabilityLevel): boolean {
-  return ORDER[level] <= ORDER[limit];
-}
-
 /** Il nome offre già un'alternativa comune ("kefalotyri o pecorino") o è un misto ("erbe fresche (origano, aneto, basilico)"). */
 const COMMON_ALTERNATIVE =
   /\b(o|oppure)\s+(pecorino|ricotta salata|pangrattato|prezzemolo|casarecce|spinaci|erba cipollina)\b|^cipollotto o\b|\([^)]*,[^)]*,[^)]*\)/;

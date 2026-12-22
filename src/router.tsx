@@ -1,4 +1,4 @@
-import { createBrowserRouter, createHashRouter, type RouteObject } from 'react-router';
+import { createBrowserRouter, createHashRouter, redirect, type RouteObject } from 'react-router';
 import { AppShell } from './components/AppShell';
 import { RouteError } from './pages/RouteError';
 import HomePage from './pages/Home';
@@ -39,10 +39,15 @@ const routes: RouteObject[] = [
       { path: 'admin/ricette/nuova', lazy: lazy(() => import('./pages/RecipeEditor')) },
       { path: 'admin/ricette/:id', lazy: lazy(() => import('./pages/RecipeEditor')) },
       { path: 'guida', lazy: lazy(() => import('./pages/Guide')) },
-      { path: 'la-nostra-storia', lazy: lazy(() => import('./pages/Story')) },
+      // Pagina tolta: chi ha ancora il vecchio indirizzo arriva alla home.
+      { path: 'la-nostra-storia', loader: () => redirect('/') },
       { path: 'regalo', lazy: lazy(() => import('./pages/Gift')) },
       { path: 'profilo', lazy: lazy(() => import('./pages/Profile')) },
+      { path: 'benvenuto', lazy: lazy(() => import('./pages/Welcome')) },
+      { path: 'amici', lazy: lazy(() => import('./pages/Friends')) },
+      { path: 'notifiche', lazy: lazy(() => import('./pages/Notifications')) },
       { path: 'privacy', lazy: lazy(() => import('./pages/Privacy')) },
+      { path: 'crediti', lazy: lazy(() => import('./pages/Credits')) },
       { path: 'auth/callback', lazy: lazy(() => import('./pages/AuthCallback')) },
       // Solo nel build demo: nel build live la route non esiste e la pagina non entra nel bundle.
       ...(__DEMO__ ? [{ path: 'demo', lazy: lazy(() => import('./pages/Demo')) }] : []),

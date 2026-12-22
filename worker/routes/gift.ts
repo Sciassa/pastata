@@ -1,14 +1,15 @@
-import { audit, requireOwner, requireUser } from '../lib/authz';
-import { GIFT_LIMITS, formatGiftCode, generateGiftCode, giftHmac, normalizeGiftCode } from '../lib/gift';
-import { HttpError, json, nowIso, readJson } from '../lib/http';
+import { requireUser } from '../lib/authz';
+import { giftHash, readGiftCode } from '../../src/domain/gift-code';
+import { CONTEXT_TTL_SEC, GIFT_LIMITS, openGiftContext, sealGiftContext } from '../lib/gift';
+import { HttpError, cookie, errorResponse, json, nowIso, parseCookies, readJson } from '../lib/http';
+import { authConfigured } from '../lib/oidc';
+import { GLOBAL, hit } from '../lib/rate';
 import type { Ctx, Route } from '../lib/router';
-import { currentUser } from '../lib/session';
-import { GiftCreateBody, GiftRedeemBody, parse } from '../lib/validate';
-import type { Env } from '../env';
+import { currentUser, giftCookieName, isSecure } from '../lib/session';
+import { GiftHoldBody, parse } from '../lib/validate';
 
 interface GiftRow {
   id: string;
-  created_at: string;
   created_by: string | null;
   expires_at: string | null;
   revoked_at: string | null;
@@ -16,31 +17,56 @@ interface GiftRow {
   redeemed_by: string | null;
 }
 
-const configured = (env: Env) => Boolean(env.GIFT_PEPPER && env.GIFT_PEPPER.length >= 32);
+const pendingCode = (c: Ctx) => openGiftContext(c.env, parseCookies(c.req)[giftCookieName(c.req)]);
+const forget = (c: Ctx) => ({ 'Set-Cookie': cookie(giftCookieName(c.req), '', { maxAge: 0, secure: isSecure(c.req) }) });
 
-/** Pubblico: solo due sì/no, niente che aiuti a indovinare il codice. */
+/** Pubblico: solo sì/no. `pending`: questo browser ha un QR in attesa di conferma (non dice se è valido). */
 const status = async (c: Ctx) => {
   const u = await currentUser(c.env, c.req);
-  const now = nowIso();
   const row = await c.env.DB.prepare(
     `SELECT (SELECT count(*) FROM gift_codes WHERE redeemed_at IS NOT NULL) AS redeemed,
             (SELECT count(*) FROM gift_codes WHERE redeemed_at IS NULL AND revoked_at IS NULL AND (expires_at IS NULL OR expires_at > ?1)) AS available,
             (SELECT count(*) FROM gift_codes WHERE redeemed_by = ?2) AS mine`,
   )
-    .bind(now, u?.id ?? '')
+    .bind(nowIso(), u?.id ?? '')
     .first<{ redeemed: number; available: number; mine: number }>();
-  return json({ configured: configured(c.env), available: Boolean(row?.available), redeemed: Boolean(row?.redeemed), mine: Boolean(row?.mine) });
+  return json({ available: Boolean(row?.available), redeemed: Boolean(row?.redeemed), mine: Boolean(row?.mine), pending: (await pendingCode(c)) !== null });
 };
 
 /**
- * Riscatto del regalo. Chi lo riscatta diventa proprietario; chi lo era diventa collaboratore.
+ * La pagina aperta dal QR consegna il codice, che resta in un cookie HttpOnly cifrato finché non si conferma (30 minuti,
+ * accesso con Google compreso). Non consuma nulla, non tocca il database e non dice se il codice è giusto: altrimenti
+ * si potrebbero provare codici senza accesso e senza limiti.
+ */
+const hold = async (c: Ctx) => {
+  if (!authConfigured(c.env)) throw new HttpError('not_configured', 'L’accesso non è ancora configurato.');
+  const code = readGiftCode(c.env, parse(GiftHoldBody, await readJson(c.req)).code);
+  if (!code) throw new HttpError('invalid', 'QR non valido.', { reason: 'wrong' });
+  const value = await sealGiftContext(c.env, code);
+  return json({ ok: true }, { headers: { 'Set-Cookie': cookie(giftCookieName(c.req), value, { maxAge: CONTEXT_TTL_SEC, secure: isSecure(c.req) }) } });
+};
+
+/**
+ * Conferma: solo con l'accesso fatto e con una POST dal sito. Non serve essere stati invitati.
+ * Passa di mano soltanto il ruolo nel ricettario: chi conferma diventa proprietario, chi lo era diventa collaboratore.
+ * Nessun collegamento fra i due account: né amicizia, né richieste, né avvisi, né ricordi condivisi.
  * Tutto in un'unica transazione: il codice viene consumato con un UPDATE condizionale, e i ruoli cambiano solo se
  * quell'UPDATE ha preso il codice per questa persona. Due richieste simultanee: ne passa una sola.
  */
 const redeem = async (c: Ctx) => {
+  try {
+    return await transfer(c);
+  } catch (e) {
+    // Un codice che non può più servire non resta sul dispositivo. Chi l'ha creato può invece cambiare account e confermare.
+    if (e instanceof HttpError && ['wrong', 'used', 'revoked', 'expired'].includes(String(e.extra.reason))) return errorResponse(e, forget(c));
+    throw e;
+  }
+};
+
+const transfer = async (c: Ctx): Promise<Response> => {
   const u = await requireUser(c.env, c.req);
-  if (!configured(c.env)) throw new HttpError('not_configured', 'Il regalo non è ancora pronto.');
-  const { code: raw } = parse(GiftRedeemBody, await readJson(c.req));
+  const code = await pendingCode(c);
+  if (!code) throw new HttpError('invalid', 'La richiesta è scaduta. Inquadra di nuovo il QR.', { reason: 'missing' });
   const now = Date.now();
 
   const lim = await c.env.DB.prepare(
@@ -52,17 +78,19 @@ const redeem = async (c: Ctx) => {
     .first<{ mine: number; first: string | null; everyone: number }>();
   const tooMany = (mine: boolean) => {
     const until = mine && lim?.first ? Date.parse(lim.first) + GIFT_LIMITS.perUserWindowMs : now + GIFT_LIMITS.perUserWindowMs;
-    return new HttpError('rate_limited', 'Troppi tentativi. Aspetta un quarto d’ora e riprova con calma.', { retryAfterSec: Math.max(60, Math.ceil((until - now) / 1000)) });
+    return new HttpError('rate_limited', 'Troppi tentativi. Riprova tra un quarto d’ora.', { retryAfterSec: Math.max(60, Math.ceil((until - now) / 1000)) });
   };
-  // Il limite personale ferma chi ha sbagliato troppo, anche se poi scrive il codice giusto: riguarda solo lui.
+  // Il limite personale ferma chi ha sbagliato troppo, anche se poi ha il codice giusto: riguarda solo lui.
   if ((lim?.mine ?? 0) >= GIFT_LIMITS.perUser) throw tooMany(true);
 
   /**
    * Codice sbagliato: il tentativo viene registrato solo se i due limiti lo permettono, con una sola istruzione
    * (richieste simultanee non li superano). Il limite globale ferma soltanto i codici sbagliati: chi ha quello giusto
-   * passa sempre, così nessuno può impedire a chi riceve il regalo di scartarlo riempiendo il contatore.
+   * passa sempre, così nessuno può bloccare il trasferimento riempiendo il contatore.
    */
   const wrong = async (): Promise<never> => {
+    // Contatori giornalieri che non si azzerano cancellando l'account e rientrando (worker/lib/identity.ts).
+    if (!(await hit(c.env, u.id, 'gift_wrong')) || !(await hit(c.env, GLOBAL, 'gift_wrong_all'))) throw tooMany(false);
     const res = await c.env.DB.prepare(
       `INSERT INTO gift_attempts (user_id, at, ok)
        SELECT ?1, ?2, 0
@@ -72,20 +100,17 @@ const redeem = async (c: Ctx) => {
       .bind(u.id, new Date(now).toISOString(), new Date(now - GIFT_LIMITS.perUserWindowMs).toISOString(), new Date(now - GIFT_LIMITS.globalWindowMs).toISOString(), GIFT_LIMITS.perUser, GIFT_LIMITS.global)
       .run();
     if (!res.meta.changes) throw tooMany(false);
-    throw new HttpError('invalid', 'Il codice non è giusto. Controlla la cartolina e riprova.', { reason: 'wrong', attemptsLeft: Math.max(0, GIFT_LIMITS.perUser - (lim?.mine ?? 0) - 1) });
+    throw new HttpError('invalid', 'QR non valido.', { reason: 'wrong' });
   };
 
-  const code = normalizeGiftCode(c.env, raw);
-  if (!code) return wrong();
-  const hmac = await giftHmac(c.env, code);
-  const row = await c.env.DB.prepare('SELECT id, created_at, created_by, expires_at, revoked_at, redeemed_at, redeemed_by FROM gift_codes WHERE code_hmac = ?1').bind(hmac).first<GiftRow>();
+  const row = await c.env.DB.prepare('SELECT id, created_by, expires_at, revoked_at, redeemed_at, redeemed_by FROM gift_codes WHERE code_hmac = ?1').bind(await giftHash(c.env, code)).first<GiftRow>();
   if (!row) return wrong();
-  if (row.redeemed_by === u.id) return json({ ok: true, role: 'owner', already: true });
-  if (row.redeemed_at) throw new HttpError('conflict', 'Questo regalo è già stato scartato.', { reason: 'used' });
-  if (row.revoked_at) throw new HttpError('conflict', 'Questo codice non è più valido. Chiedi a chi ti ha fatto il regalo.', { reason: 'revoked' });
-  if (row.expires_at && row.expires_at <= new Date(now).toISOString()) throw new HttpError('conflict', 'Questo codice è scaduto. Chiedi a chi ti ha fatto il regalo.', { reason: 'expired' });
-  // Chi ha preparato il regalo non può consumarlo per sbaglio provando il codice vero.
-  if (row.created_by === u.id) throw new HttpError('conflict', 'Questo codice l’hai creato tu: è per chi riceve il regalo. Per provare usa l’ambiente di prova.', { reason: 'creator' });
+  if (row.redeemed_by === u.id) return json({ ok: true, already: true }, { headers: forget(c) });
+  if (row.redeemed_at) throw new HttpError('conflict', 'Questo QR è già stato usato.', { reason: 'used' });
+  if (row.revoked_at) throw new HttpError('conflict', 'Questo QR non è più valido.', { reason: 'revoked' });
+  if (row.expires_at && row.expires_at <= new Date(now).toISOString()) throw new HttpError('conflict', 'Questo QR è scaduto.', { reason: 'expired' });
+  // Chi ha creato il QR, o gestisce già il ricettario, non può consumarlo per sbaglio.
+  if (row.created_by === u.id || u.role === 'owner') throw new HttpError('conflict', 'Questo account gestisce già il ricettario.', { reason: 'creator' });
 
   const at = new Date(now).toISOString();
   const mine = 'EXISTS (SELECT 1 FROM gift_codes WHERE id = ?1 AND redeemed_by = ?2 AND redeemed_at = ?3)';
@@ -107,71 +132,16 @@ const redeem = async (c: Ctx) => {
     c.env.DB.prepare(`INSERT INTO gift_attempts (user_id, at, ok) SELECT ?2, ?3, 1 WHERE ${mine}`).bind(row.id, u.id, at),
   ]);
   if (!res[0]?.meta.changes) {
-    // Un'altra richiesta è arrivata prima: se era della stessa persona (doppio tocco) il regalo è comunque suo.
+    // Un'altra richiesta è arrivata prima: se era della stessa persona (doppio tocco) il trasferimento è comunque suo.
     const after = await c.env.DB.prepare('SELECT redeemed_by FROM gift_codes WHERE id = ?1').bind(row.id).first<{ redeemed_by: string | null }>();
-    if (after?.redeemed_by === u.id) return json({ ok: true, role: 'owner', already: true });
-    throw new HttpError('conflict', 'Questo regalo è già stato scartato.', { reason: 'used' });
+    if (after?.redeemed_by === u.id) return json({ ok: true, already: true }, { headers: forget(c) });
+    throw new HttpError('conflict', 'Questo QR è già stato usato.', { reason: 'used' });
   }
-  return json({ ok: true, role: 'owner', already: false });
-};
-
-/** Stato per il pannello del proprietario. Il codice non è recuperabile: nel database non c'è. */
-const adminGet = async (c: Ctx) => {
-  await requireOwner(c.env, c.req);
-  const res = await c.env.DB.prepare(
-    `SELECT g.created_at, g.expires_at, g.revoked_at, g.redeemed_at, m.display_name, u.name
-       FROM gift_codes g LEFT JOIN users u ON u.id = g.redeemed_by LEFT JOIN members m ON m.user_id = g.redeemed_by
-      ORDER BY g.created_at DESC LIMIT 1`,
-  ).first<{ created_at: string; expires_at: string | null; revoked_at: string | null; redeemed_at: string | null; display_name: string | null; name: string | null }>();
-  const redeemed = await c.env.DB.prepare(
-    `SELECT g.redeemed_at, coalesce(m.display_name, u.name) AS who FROM gift_codes g LEFT JOIN users u ON u.id = g.redeemed_by
-       LEFT JOIN members m ON m.user_id = g.redeemed_by WHERE g.redeemed_at IS NOT NULL`,
-  ).first<{ redeemed_at: string; who: string | null }>();
-  const now = nowIso();
-  let state: 'none' | 'active' | 'expired' | 'revoked' | 'redeemed' = 'none';
-  if (redeemed) state = 'redeemed';
-  else if (res) state = res.revoked_at ? 'revoked' : res.expires_at && res.expires_at <= now ? 'expired' : 'active';
-  return json({
-    configured: configured(c.env),
-    state,
-    createdAt: res?.created_at ?? null,
-    expiresAt: res?.expires_at ?? null,
-    redeemedAt: redeemed?.redeemed_at ?? null,
-    redeemedBy: redeemed?.who ?? null,
-  });
-};
-
-/** Crea un codice nuovo (annullando l'eventuale precedente non usato) e lo mostra una volta sola. */
-const adminCreate = async (c: Ctx) => {
-  const u = await requireOwner(c.env, c.req);
-  const b = parse(GiftCreateBody, await readJson(c.req));
-  const code = generateGiftCode(c.env);
-  const hmac = await giftHmac(c.env, code);
-  const now = nowIso();
-  const expires = b.expiresInDays ? new Date(Date.now() + b.expiresInDays * 86_400_000).toISOString() : null;
-  const res = await c.env.DB.batch([
-    c.env.DB.prepare('UPDATE gift_codes SET revoked_at = ?1 WHERE redeemed_at IS NULL AND revoked_at IS NULL').bind(now),
-    c.env.DB.prepare(
-      `INSERT INTO gift_codes (id, code_hmac, created_at, created_by, expires_at)
-       SELECT ?1, ?2, ?3, ?4, ?5 WHERE NOT EXISTS (SELECT 1 FROM gift_codes WHERE redeemed_at IS NOT NULL)`,
-    ).bind(crypto.randomUUID(), hmac, now, u.id, expires),
-  ]);
-  if (!res[1]?.meta.changes) throw new HttpError('conflict', 'Il regalo è già stato scartato: non si creano altri codici.');
-  await audit(c.env, u.id, 'gift.created', expires ? `scade ${expires.slice(0, 10)}` : 'senza scadenza');
-  return json({ code: formatGiftCode(code), expiresAt: expires }, { status: 201 });
-};
-
-const adminRevoke = async (c: Ctx) => {
-  const u = await requireOwner(c.env, c.req);
-  const res = await c.env.DB.prepare('UPDATE gift_codes SET revoked_at = ?1 WHERE redeemed_at IS NULL AND revoked_at IS NULL').bind(nowIso()).run();
-  if (res.meta.changes) await audit(c.env, u.id, 'gift.revoked');
-  return json({ ok: true, revoked: res.meta.changes ?? 0 });
+  return json({ ok: true, already: false }, { headers: forget(c) });
 };
 
 export const giftRoutes: Route[] = [
   ['GET', '/api/gift/status', status],
+  ['POST', '/api/gift/hold', hold],
   ['POST', '/api/gift/redeem', redeem],
-  ['GET', '/api/admin/gift', adminGet],
-  ['POST', '/api/admin/gift', adminCreate],
-  ['DELETE', '/api/admin/gift', adminRevoke],
 ];

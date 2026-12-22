@@ -11,10 +11,10 @@ fasce di colore che attraversano la pagina, numeri come maglie), packaging alime
 tratto spesso. Rosso e bianco dominano; il nero è per il testo; il giallo pasta è l'unico accento caldo.
 
 Principi:
-1. **Un gesto per pagina.** La fascia rossa ("swoosh") compare dove c'è la scena principale: hero, estrazione, regalo,
-   storia. Non diventa una decorazione ripetuta.
+1. **Un gesto per pagina.** La fascia rossa ("swoosh") compare dove c'è la scena principale: hero, estrazione.
+   Non diventa una decorazione ripetuta.
 2. **Le mascotte sono il marchio, non l'arredo.** Seppia e scimmietta stanno nell'header (testa), nella scena della home,
-   nell'estrazione, negli stati vuoti e nel regalo. Non in ogni card.
+   nell'estrazione, e negli stati vuoti. Non in ogni card.
 3. **Titoli italici, testo dritto.** L'italico 800 è la voce del marchio; i procedimenti restano in tondo, leggibili.
 4. **I piatti sono il colore.** Le card sono superfici bianche; il colore arriva dall'illustrazione del piatto.
 5. **In cucina vince la leggibilità.** Corpo grande, contrasto alto, tocchi ampi.
@@ -36,7 +36,7 @@ Scartato: il tema "Nothing" (dot-matrix, scatole nere dominanti, titoli enormi),
 | `--c-red-text` | `#D00610` | `#FF5A62` | **testo** rosso (kicker, numeri, link attivi) |
 | `--c-red-soft` | `#FDE9E9` | `#3A1416` | fondi di evidenza |
 | `--c-pasta` | `#F4C45B` | `#F4C45B` | accento caldo: banner demo, selezione, timer |
-| `--c-pasta-soft` | `#FDF3DC` | `#3A2F17` | dedica, fondi caldi |
+| `--c-pasta-soft` | `#FDF3DC` | `#3A2F17` | fondi caldi |
 
 Contrasti misurati (WCAG): ink su bg 16,8:1 · ink-2 su bg 9,2:1 · ink-3 su bg 5,3:1 · bianco su red 4,8:1 (testo bottoni
 ≥ 14 px bold) · red-text su bg 5,2:1 · ink su pasta 11,1:1 · red-text scuro su bg scuro 6,1:1.
@@ -115,19 +115,19 @@ larghezza 78, +2° di inclinazione, con le lettere posizionate come nel mockup. 
 
 | N. | Nome | Dove si usa |
 |---|---|---|
-| 01 | `cucinano`, `cucinano-hero` | hero della home (versione con fasce estese), cartolina, fascetta |
+| 01 | `cucinano`, `cucinano-hero` | hero della home (versione con fasce estese) |
 | 02 | `seppia` | header, logo, favicon, icona PWA, caricamento, accessi |
-| 03 | `scimmia` | ciò che viene da Pietro: dedica, footer; pannello |
+| 03 | `scimmia` | piccoli accenti nella home, avatar |
 | 04 | `estrai` | pagina Estrai (dado, non slot machine) |
 | 05 | `chef` | modalità cucina |
 | 06 | `affamata` | catalogo senza risultati, dispensa, estrazione senza candidati |
-| 07 | `ricordo` | La nostra storia |
+| 07 | `ricordo` | disponibile, oggi non usata |
 | 08 | `diario` | diario vuoto |
 | 09 | `spesa` | lista della spesa vuota |
 | 10 | `riuscita` | dopo il salvataggio di una pastata, fine della modalità cucina, Hall of Fame vuota |
 | 11 | `preferiti` | preferiti vuoti |
 | 12 | `vuoto` | stati vuoti generici, 404 |
-| — | `prima-pastata`, `ingrediente-{peperone,speck,robiola}` | banner #001 e storia (illustrazioni, non la foto) |
+| — | `prima-pastata`, `ingrediente-{peperone,speck,robiola}` | avatar del profilo |
 | — | `seppia-testa` | ritagli piccoli |
 
 **Regole d'uso.**
@@ -149,7 +149,7 @@ distinti, nessun riferimento esterno, < 90 KB ciascuno). Sono **illustrazioni**,
 
 Wordmark · Mascot · RecipeNumber ("N°047") · BigNumber · Swoosh (hero, banner) · Stelle con etichetta · RecipeVisual ·
 CategoryIcon (13 pittogrammi propri) · TechniqueGlyph · RecipeCard · FilterSheet · Chip · Stepper porzioni · Bottom nav ·
-Top bar · Sheet · Dialog · Toast · Skeleton · EmptyState · ErrorState · Timer · Timeline (storia) · Persona (demo) ·
+Top bar · Sheet · Dialog · Toast · Skeleton · EmptyState · ErrorState · Timer · Persona (demo) ·
 DemoBanner.
 
 ## 9. Stati

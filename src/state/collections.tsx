@@ -10,7 +10,7 @@ const EMPTY: LocalCollections = { favorite: [], to_try: [], cooked: [] };
 const isLocal = (v: unknown): v is LocalCollections =>
   typeof v === 'object' && v !== null && ['favorite', 'to_try', 'cooked'].every((k) => Array.isArray((v as Record<string, unknown>)[k]));
 
-/** Raccolte locali (ospiti e utenti non invitati): restano sul dispositivo. */
+/** Raccolte di chi non ha fatto l'accesso: restano su questo dispositivo. Con l'accesso valgono quelle dell'account. */
 export const localCollections = createStore<LocalCollections>('pastata:collections', EMPTY, isLocal);
 
 interface CollectionsValue {
@@ -25,31 +25,36 @@ interface CollectionsValue {
 const Ctx = createContext<CollectionsValue | null>(null);
 
 export function CollectionsProvider({ children }: { children: ReactNode }) {
-  const { status, backend } = useAuth();
+  const { status, backend, user } = useAuth();
   const toast = useToast();
   const local = useStore(localCollections);
-  const [remote, setRemote] = useState<LocalCollections | null>(null);
-  const synced = status === 'member' && remote !== null;
+  // Le raccolte dell'account, con l'account a cui appartengono: quelle di un altro non valgono nemmeno per un istante.
+  const [loaded, setLoaded] = useState<{ uid: string; lists: LocalCollections } | null>(null);
+  const uid = status === 'user' ? (user?.id ?? null) : null;
+  const remote = loaded && loaded.uid === uid ? loaded.lists : null;
+  const setRemote = useCallback((f: (r: LocalCollections | null) => LocalCollections | null) => setLoaded((cur) => (cur ? { uid: cur.uid, lists: f(cur.lists) ?? cur.lists } : cur)), []);
+  const synced = uid !== null && remote !== null;
 
   useEffect(() => {
-    if (status !== 'member' || !backend) {
-      setRemote(null);
+    if (!uid || !backend) {
+      setLoaded(null);
       return;
     }
     let alive = true;
+    setLoaded((cur) => (cur?.uid === uid ? cur : null));
     backend
       .listCollections()
       .then((rows) => {
         if (!alive) return;
         const next: LocalCollections = { favorite: [], to_try: [], cooked: [] };
         for (const r of rows) next[r.kind].push(r.recipeId);
-        setRemote(next);
+        setLoaded({ uid, lists: next });
       })
-      .catch(() => alive && setRemote(null));
+      .catch(() => alive && setLoaded(null));
     return () => {
       alive = false;
     };
-  }, [status, backend]);
+  }, [uid, backend]);
 
   const source = synced ? remote! : local;
   const sets = useMemo(
@@ -83,7 +88,7 @@ export function CollectionsProvider({ children }: { children: ReactNode }) {
         localCollections.set(apply);
       }
     },
-    [sets, synced, backend, toast, remote],
+    [sets, synced, backend, toast, remote, setRemote],
   );
 
   const localPending = synced ? local.favorite.length + local.to_try.length + local.cooked.length : 0;
@@ -95,11 +100,11 @@ export function CollectionsProvider({ children }: { children: ReactNode }) {
       for (const k of kinds) for (const id of local[k]) if (!remote![k].includes(id)) await backend.setCollection(id, k, true);
       setRemote((r) => (r ? { favorite: [...new Set([...r.favorite, ...local.favorite])], to_try: [...new Set([...r.to_try, ...local.to_try])], cooked: [...new Set([...r.cooked, ...local.cooked])] } : r));
       localCollections.clear();
-      toast.show('Raccolte di questo dispositivo sincronizzate.');
+      toast.show('Raccolte sincronizzate.');
     } catch {
-      toast.show('Sincronizzazione non riuscita: i dati locali restano qui.', { tone: 'error' });
+      toast.show('Sincronizzazione non riuscita. I dati locali sono al sicuro.', { tone: 'error' });
     }
-  }, [synced, backend, local, remote, toast]);
+  }, [synced, backend, local, remote, toast, setRemote]);
 
   const value = useMemo<CollectionsValue>(
     () => ({ sets, synced, has: (k, id) => sets[k].has(id), toggle, localPending, migrateLocal }),

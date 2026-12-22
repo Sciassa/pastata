@@ -8,8 +8,6 @@ GOOGLE_CLIENT_SECRET=
 
 # Firma del cookie temporaneo del login: stringa casuale di almeno 32 caratteri.
 SESSION_SECRET=
-# Chiave dei codici regalo: stringa casuale di almeno 32 caratteri, diversa in ogni ambiente.
-GIFT_PEPPER=
 
 # Solo sviluppo locale: provider di accesso finto (npm run dev:oidc). In produzione il Worker lo rifiuta.
 # OIDC_TEST_ISSUER=http://localhost:8790

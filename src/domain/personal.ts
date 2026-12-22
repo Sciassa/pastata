@@ -4,6 +4,7 @@
  * capo prima di pubblicare). Nessun valore viene inventato per far tornare lo schema: ciò che manca blocca la
  * pubblicazione e viene detto, ciò che è calcolato si distingue da ciò che Seppia ha scelto a mano.
  */
+import { neutralExample } from './example-text';
 import { z } from 'zod';
 import { ALLERGENS, CATEGORIES, CUISINES, HERO_GLYPHS, PASTA_SHAPES, SAUCES, TECHNIQUES, UNITS, type Diet } from './constants';
 import { MANUAL_FIELDS, RecipeSchema, type Recipe } from './schema';
@@ -261,7 +262,8 @@ export function buildPersonal(draft: PersonalDraft, meta: { id: string; number: 
 }
 
 /** Il contrario: da una ricetta personale pubblicata alla bozza per modificarla. */
-export function draftFromRecipe(r: Recipe): PersonalDraft {
+export function draftFromRecipe(published: Recipe): PersonalDraft {
+  const r = neutralExample(published);
   const manual = r.personal?.manual ?? [];
   return PersonalDraftSchema.parse({
     title: r.title,

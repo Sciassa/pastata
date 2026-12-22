@@ -1,7 +1,19 @@
 import { useSyncExternalStore } from 'react';
 
+/**
+ * Ogni store persistente si iscrive qui. Tutto ciò che non è dichiarato «non personale» (il tema) viene cancellato
+ * quando si esce dall'account o l'account cambia: chi aggiunge uno store nuovo non deve ricordarsi di farlo.
+ */
+const personalStores: Array<{ key: string; clear: () => void }> = [];
+const keptKeys = new Set<string>();
+export const personalStoreKeys = (): string[] => personalStores.map((s) => s.key);
+export const keptStoreKeys = (): ReadonlySet<string> => keptKeys;
+export function clearPersonalStores() {
+  for (const s of personalStores) s.clear();
+}
+
 /** Piccolo store persistente su localStorage, con notifica tra componenti e tra schede. */
-export function createStore<T>(key: string, initial: T, validate?: (v: unknown) => v is T) {
+export function createStore<T>(key: string, initial: T, validate?: (v: unknown) => v is T, opts: { personal?: boolean } = {}) {
   let value: T = initial;
   try {
     const raw = localStorage.getItem(key);
@@ -18,14 +30,16 @@ export function createStore<T>(key: string, initial: T, validate?: (v: unknown) 
     window.addEventListener('storage', (e) => {
       if (e.key !== key) return;
       try {
-        value = e.newValue ? (JSON.parse(e.newValue) as T) : initial;
+        const parsed = e.newValue ? (JSON.parse(e.newValue) as unknown) : initial;
+        value = !validate || validate(parsed) ? (parsed as T) : initial;
       } catch {
         value = initial;
       }
       emit();
     });
   }
-  return {
+  const store = {
+    key,
     get: () => value,
     set(next: T | ((prev: T) => T)) {
       value = typeof next === 'function' ? (next as (p: T) => T)(value) : next;
@@ -50,6 +64,9 @@ export function createStore<T>(key: string, initial: T, validate?: (v: unknown) 
       return () => subs.delete(fn);
     },
   };
+  if (opts.personal === false) keptKeys.add(key);
+  else personalStores.push(store);
+  return store;
 }
 
 export function useStore<T>(store: { get: () => T; subscribe: (f: () => void) => () => void }): T {

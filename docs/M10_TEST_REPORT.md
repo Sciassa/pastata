@@ -1,5 +1,10 @@
 # PASTATA?! — M10: rapporto delle prove
 
+> **Documento storico (nota del 22.12.2026).** Non esistono più: Pastata #001 speciale e la sua importazione, pagina «La
+> nostra storia», dedica, cartolina e materiali di stampa, scheda «Regalo» del pannello, codice scritto a mano,
+> `GIFT_PEPPER`. La gestione passa con un QR che cambia solo i ruoli (`GIFT_REDEMPTION.md`); il ritorno a versioni
+> anteriori allo schema `0005` è bloccato (`DISASTER_RECOVERY.md` §3).
+
 Data: 19.12.2026. Ramo `feature/m09-cloudflare-production`. Tutto ciò che segue è stato eseguito davvero, in locale
 (Linux) o nei controlli automatici di GitHub (Linux e Windows). **Niente è stato eseguito su Cloudflare, Google o
 Workers AI veri**: cosa manca è al §7.

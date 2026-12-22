@@ -1,5 +1,10 @@
 # M10 — stato dei lavori (Le ricette di Seppia)
 
+> **Documento storico (nota del 22.12.2026).** Non esistono più: Pastata #001 speciale e la sua importazione, pagina «La
+> nostra storia», dedica, cartolina e materiali di stampa, scheda «Regalo» del pannello, codice scritto a mano,
+> `GIFT_PEPPER`. La gestione passa con un QR che cambia solo i ruoli (`GIFT_REDEMPTION.md`); il ritorno a versioni
+> anteriori allo schema `0005` è bloccato (`DISASTER_RECOVERY.md` §3).
+
 Promemoria per riprendere il lavoro: cosa è fatto, cosa manca, dove guardare. Si aggiorna a ogni checkpoint.
 Ramo `feature/m09-cloudflare-production`, PR 4 (aperta, non unita). Nessuna pubblicazione su Cloudflare, nessun acquisto.
 

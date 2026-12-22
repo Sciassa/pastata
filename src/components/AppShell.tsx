@@ -1,9 +1,11 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router';
+import { Link, Navigate, NavLink, Outlet, useLocation, useNavigate } from 'react-router';
 import { BookOpen, Dices, House, Images, Menu, Search, ShoppingCart, UserRound, WifiOff } from 'lucide-react';
 import { Mascot, Wordmark } from './Brand';
 import { Sheet } from './Sheet';
 import { useAuth } from '@/state/auth';
+import { useUnread } from '@/state/notifications';
+import { Avatar } from './Avatar';
 import { useCatalog } from '@/state/catalog';
 import { UpdatePrompt } from './UpdatePrompt';
 import { DemoBanner } from './DemoBanner';
@@ -20,13 +22,21 @@ const NAV = [
 
 /** Pagine secondarie: nel menu su mobile, nella barra su desktop (le prime) o nel menu. */
 const MORE = [
-  { to: '/la-nostra-storia', label: 'La nostra storia' },
+  { to: '/le-ricette-di-seppia', label: 'Le ricette di Seppia' },
   { to: '/in-casa', label: 'Cosa abbiamo in casa?' },
   { to: '/guida', label: 'Guida alla pastata' },
   { to: '/ricette?raccolta=favorite', label: 'Preferite' },
   { to: '/hall-of-fame', label: 'Hall of Fame' },
   { to: '/profilo', label: 'Profilo e impostazioni' },
 ];
+/** Solo per chi ha fatto l'accesso: stanno nel menu e nel profilo, non nella navigazione principale. */
+const PERSONAL = [
+  { to: '/amici', label: 'Amici' },
+  { to: '/notifiche', label: 'Notifiche' },
+];
+
+/** Pagine che non si interrompono per creare il profilo: prima si conferma il QR, poi si passa dal profilo. */
+const NO_ONBOARDING = ['/regalo', '/auth/callback', '/privacy', '/crediti', '/benvenuto', '/demo'];
 
 function useOnline() {
   const [online, setOnline] = useState(() => (typeof navigator === 'undefined' ? true : navigator.onLine));
@@ -43,20 +53,25 @@ function useOnline() {
   return online;
 }
 
+/** Segno delle notifiche non lette: un numero piccolo, con il testo per chi usa uno screen reader. */
+function UnreadBadge({ n, className = '' }: { n: number; className?: string }) {
+  if (n <= 0) return null;
+  return (
+    <span className={`unread-badge ${className}`}>
+      <span aria-hidden="true">{n > 9 ? '9+' : n}</span>
+      <span className="sr-only">{n === 1 ? ', 1 notifica da leggere' : `, ${n} notifiche da leggere`}</span>
+    </span>
+  );
+}
+
 function AccountButton() {
-  const { status, user } = useAuth();
-  const initials = (user?.name ?? user?.email ?? '?')
-    .split(/[\s@.]+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((s) => s[0]!.toUpperCase())
-    .join('');
-  if (status === 'member' || status === 'outsider') {
+  const { status, profile } = useAuth();
+  const unread = useUnread();
+  if (status === 'user') {
     return (
-      <Link to="/profilo" className="account-btn" aria-label="Profilo e impostazioni">
-        <span className="account-btn__avatar" aria-hidden="true">
-          {initials}
-        </span>
+      <Link to={unread > 0 ? '/notifiche' : '/profilo'} className="account-btn" aria-label={unread > 0 ? 'Notifiche' : 'Profilo e impostazioni'}>
+        <Avatar name={profile?.avatar} size={36} />
+        <UnreadBadge n={unread} />
       </Link>
     );
   }
@@ -82,7 +97,7 @@ function HeaderSearch() {
       <input
         type="search"
         className="topsearch__input"
-        placeholder="Pastata o ingrediente"
+        placeholder="Ricetta o ingrediente"
         aria-label="Cerca nelle ricette"
         value={q}
         onChange={(e) => setQ(e.target.value)}
@@ -95,9 +110,13 @@ function HeaderSearch() {
 export function AppShell() {
   const online = useOnline();
   const { sync } = useCatalog();
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
+  const { status, user, profile } = useAuth();
+  const unread = useUnread();
   const [menu, setMenu] = useState(false);
-  const immersive = pathname.endsWith('/cucina') || pathname === '/regalo';
+  const immersive = pathname.endsWith('/cucina') || pathname === '/regalo' || pathname === '/benvenuto';
+  // Chi ha fatto l'accesso ma non ha ancora un profilo passa prima da lì, da qualunque pagina arrivi.
+  const mustIntroduce = status === 'user' && profile !== null && profile.username === null && !NO_ONBOARDING.includes(pathname);
 
   useEffect(() => {
     window.scrollTo({ top: 0 });
@@ -123,9 +142,6 @@ export function AppShell() {
                   {n.label}
                 </NavLink>
               ))}
-              <NavLink to="/la-nostra-storia" className={({ isActive }) => `topnav__link ${isActive ? 'is-active' : ''}`}>
-                Storia
-              </NavLink>
             </nav>
             <div className="topbar__end">
               {!online && (
@@ -141,19 +157,21 @@ export function AppShell() {
               <AccountButton />
               <button type="button" className="icon-btn topbar__menu" aria-label="Apri il menu" aria-haspopup="dialog" onClick={() => setMenu(true)}>
                 <Menu size={26} strokeWidth={1.9} aria-hidden="true" />
+                <UnreadBadge n={unread} className="unread-badge--menu" />
               </button>
             </div>
           </div>
           {online && sync === 'unavailable' && (
             <p className="banner" role="status">
-              Il server delle pastate non risponde: ricette, estrazione e spesa funzionano, diario e sincronizzazione no.{' '}
-              <Link to="/profilo#stato">Cosa fare</Link>
+              Il server non risponde. Ricette, estrazione e spesa funzionano; diario e sincronizzazione no.{' '}
+              <Link to="/profilo#stato">Dettagli</Link>
             </p>
           )}
         </header>
       )}
       <main id="main" className="main" tabIndex={-1}>
-        <Outlet />
+        {/* La chiave è l'account: quando cambia, ogni pagina riparte da zero e nulla di chi c'era prima resta a schermo. */}
+        {mustIntroduce ? <Navigate to={`/benvenuto?next=${encodeURIComponent(pathname + search)}`} replace /> : <Outlet key={user?.id ?? 'ospite'} />}
       </main>
       {!immersive && (
         <nav className="bottomnav" aria-label="Principale">
@@ -167,10 +185,11 @@ export function AppShell() {
       )}
       <Sheet open={menu} onClose={() => setMenu(false)} title="Menu" size="sm">
         <ul className="menu-list" role="list">
-          {[...NAV.slice(1), ...MORE].map((m) => (
+          {[...NAV.slice(1), ...MORE, ...(status === 'user' ? PERSONAL : [])].map((m) => (
             <li key={m.to}>
               <Link to={m.to} className="menu-list__item" onClick={() => setMenu(false)}>
                 {m.label}
+                {m.to === '/notifiche' && <UnreadBadge n={unread} className="unread-badge--inline" />}
               </Link>
             </li>
           ))}

@@ -2,10 +2,11 @@ import { RecipeSchema } from '../../src/domain/schema';
 import { audit, isOwner, requireOwner } from '../lib/authz';
 import { STATIC, countActive, writeRecipe } from '../lib/catalog';
 import { API_HEADERS, HttpError, RECIPE_ID_RE, json, nowIso, readJson } from '../lib/http';
+import { hitOrThrow } from '../lib/rate';
 import type { Ctx, Route } from '../lib/router';
 import { currentUser } from '../lib/session';
-import { CollectionBody, DecisionBody, PRIVATE_SETTINGS, RecipeBody, SettingKey, parse } from '../lib/validate';
-import { requireMember } from '../lib/authz';
+import { CollectionBody, DecisionBody, RecipeBody, SettingKey, parse } from '../lib/validate';
+import { requireUser } from '../lib/authz';
 
 /**
  * Pubblico: sono le stesse ricette che il sito mostra a chiunque, comprese quelle pubblicate da Seppia (`author`).
@@ -60,11 +61,9 @@ const putRecipe = async (c: Ctx) => {
 };
 
 const getSettings = async (c: Ctx) => {
-  const u = await currentUser(c.env, c.req);
   const res = await c.env.DB.prepare('SELECT key, value FROM site_settings').all<{ key: string; value: string }>();
   const out: Record<string, unknown> = {};
-  // Dedica e storia sono private: le leggono solo i membri.
-  for (const r of res.results) if (u?.role || !PRIVATE_SETTINGS.has(r.key)) out[r.key] = JSON.parse(r.value) as unknown;
+  for (const r of res.results) if (SettingKey.safeParse(r.key).success) out[r.key] = JSON.parse(r.value) as unknown;
   return json(out);
 };
 
@@ -84,17 +83,33 @@ const putSetting = async (c: Ctx) => {
   return json({ ok: true });
 };
 
+/** Raccolte personali: ogni account ha le sue, e vede solo le sue. */
 const listCollections = async (c: Ctx) => {
-  const u = await requireMember(c.env, c.req);
+  const u = await requireUser(c.env, c.req);
   const res = await c.env.DB.prepare('SELECT recipe_id, kind FROM collections WHERE user_id = ?1').bind(u.id).all<{ recipe_id: string; kind: string }>();
   return json(res.results.map((r) => ({ recipeId: r.recipe_id, kind: r.kind })));
 };
 
+/** Righe di raccolte (preferiti, da provare, cucinate) per account. */
+export const MAX_COLLECTION_ROWS = 3000;
+
 const putCollection = async (c: Ctx) => {
-  const u = await requireMember(c.env, c.req);
+  const u = await requireUser(c.env, c.req);
   const b = parse(CollectionBody, await readJson(c.req));
+  await hitOrThrow(c.env, u.id, 'collection_put', 'Limite giornaliero raggiunto. Riprova domani.');
   if (b.on) {
-    await c.env.DB.prepare('INSERT INTO collections (user_id, recipe_id, kind, created_at) VALUES (?1, ?2, ?3, ?4) ON CONFLICT DO NOTHING').bind(u.id, b.recipeId, b.kind, nowIso()).run();
+    // Un tetto per account: nessuno riempie il database di preferiti (il catalogo intero ci sta molte volte).
+    const res = await c.env.DB.prepare(
+      `INSERT INTO collections (user_id, recipe_id, kind, created_at)
+       SELECT ?1, ?2, ?3, ?4 WHERE (SELECT count(*) FROM collections WHERE user_id = ?1) < ?5 OR EXISTS (SELECT 1 FROM collections WHERE user_id = ?1 AND recipe_id = ?2 AND kind = ?3)
+       ON CONFLICT DO NOTHING`,
+    )
+      .bind(u.id, b.recipeId, b.kind, nowIso(), MAX_COLLECTION_ROWS)
+      .run();
+    if (!res.meta.changes) {
+      const there = await c.env.DB.prepare('SELECT 1 FROM collections WHERE user_id = ?1 AND recipe_id = ?2 AND kind = ?3').bind(u.id, b.recipeId, b.kind).first();
+      if (!there) throw new HttpError('quota', 'Raccolte piene: rimuovi qualche ricetta prima di aggiungerne altre.');
+    }
   } else {
     await c.env.DB.prepare('DELETE FROM collections WHERE user_id = ?1 AND recipe_id = ?2 AND kind = ?3').bind(u.id, b.recipeId, b.kind).run();
   }

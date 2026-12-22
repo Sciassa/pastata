@@ -14,14 +14,14 @@ Indirizzo, quando GitHub Pages è attivo: **https://sciassa.github.io/pastata/**
 2. Ricette, estrazione, lista della spesa e modalità cucina funzionano subito.
 3. Per diario e pannello tocca **Prova come Seppia** (nella striscia gialla, oppure in Diario → "Entra nella versione demo").
 4. Puoi scegliere tra tre persone di prova:
-   - **Seppia**, proprietario: fa tutto, anche accessi e backup;
-   - **Pietro**, collaboratore: modifica le ricette e scrive nel diario;
-   - **Ospite**, invitato: scrive nel diario, niente pannello.
+   - **Seppia**, proprietario: ha il Pannello (ricette, ruoli, backup);
+   - **Pietro**, collaboratore: ha il suo diario, niente pannello;
+   - **Ospite**, un account qualunque, con il suo diario.
    Sono persone finte: nomi e ruoli valgono solo nella demo.
 5. Per uscire o cambiare persona: striscia gialla → "Sei Seppia · cambia".
 6. **Le ricette di Seppia** (dalla home o dal catalogo): tutti vedono la ricetta di esempio. Come **Seppia** compare
    «Scrivi una ricetta»: puoi crearne una, pubblicarla, modificarla, archiviarla, eliminarla. Come Pietro o Ospite
-   no: è così anche nella versione vera, dove può scrivere solo chi ha ricevuto il regalo.
+   no: è così anche nella versione vera, dove può scrivere un solo account.
 7. Nell'editor, «Riscrivi in stile PASTATA?!» nella demo **non usa l'AI**: fa solo un riordino automatico (passaggi
    separati, maiuscole, punteggiatura) e lo dice. La riscrittura vera c'è solo sul sito vero.
 
@@ -47,6 +47,7 @@ Dalla pagina **Versione demo** (striscia gialla → link):
 - Niente AI: nessuna chiamata a servizi esterni, nessuna risposta «finta» spacciata per vera.
 - Niente sincronizzazione tra dispositivi.
 - Niente notifiche.
+- Niente trasferimento della gestione con il QR: `/regalo` rimanda alla home.
 - I dati della demo non si trasferiscono nella versione vera: i backup della demo vengono rifiutati.
 
 ## Per Pietro: pubblicarla la prima volta

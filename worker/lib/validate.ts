@@ -1,6 +1,7 @@
 /** Validazione degli input: tutto ciò che arriva dal browser passa da qui prima di toccare il database. */
 import { z } from 'zod';
 import { HttpError, RECIPE_ID_RE, UUID_RE } from './http';
+import { AVATARS, STATE_KEYS } from '../../src/domain/social';
 
 const text = (max: number) => z.string().trim().max(max);
 const nullableText = (max: number) =>
@@ -23,6 +24,7 @@ export const DiaryEntryBody = z.object({
     .transform((v) => v ?? null),
   datePrecision: z.enum(['day', 'month', 'year', 'unknown']).default('unknown'),
   participants: z.array(z.string().trim().min(1).max(40)).max(12).default([]),
+  servings: z.union([z.number().int().min(1).max(24), z.null()]).optional().transform((v) => v ?? null),
   notes: nullableText(4000),
   changes: nullableText(2000),
   wouldRedo: z.union([z.enum(['si', 'no', 'forse']), z.null()]).optional().transform((v) => v ?? null),
@@ -41,8 +43,8 @@ export const RecipeBody = z.object({
   data: z.union([z.record(z.string(), z.unknown()), z.null()]),
 });
 
-export const SettingKey = z.enum(['dedication', 'categories', 'featured', 'profile', 'story']);
-export const PRIVATE_SETTINGS = new Set(['dedication', 'story']);
+/** Le chiavi in uso. Altre righe di versioni precedenti (dedica, storia, profilo) restano nel database e non escono mai. */
+export const SettingKey = z.enum(['categories', 'featured']);
 
 export const CollectionBody = z.object({ recipeId: RecipeId, kind: z.enum(['favorite', 'to_try', 'cooked']), on: z.boolean() });
 
@@ -71,9 +73,18 @@ export const DecisionBody = z.object({
   note: nullableText(500),
 });
 
-export const NameBody = z.object({ displayName: z.string().trim().max(60) });
-export const GiftRedeemBody = z.object({ code: z.string().max(80) });
-export const GiftCreateBody = z.object({ expiresInDays: z.union([z.number().int().min(1).max(365), z.null()]).optional() });
+/** Profilo: ogni campo è facoltativo, si cambia solo ciò che arriva. Lo username viene normalizzato e controllato a parte. */
+export const ProfileBody = z.object({
+  displayName: z.string().trim().min(1).max(40).optional(),
+  username: z.string().trim().max(40).optional(),
+  avatar: z.enum(AVATARS).optional(),
+});
+export const UsernameBody = z.object({ username: z.string().trim().min(1).max(40) });
+export const PeopleBody = z.object({ usernames: z.array(z.string().trim().min(1).max(40)).max(12) });
+// D1 accetta al massimo 100 parametri per interrogazione: l'elenco degli avvisi (50) ci sta largo.
+export const NotificationsReadBody = z.object({ ids: z.array(z.string().regex(/^\d{1,15}$/)).max(50).optional() });
+export const StateKeySchema = z.enum(STATE_KEYS);
+export const GiftHoldBody = z.object({ code: z.string().max(80) });
 
 /** Applica lo schema e trasforma gli errori in un 400 leggibile (mai i dettagli interni di Zod per esteso). */
 export function parse<T>(schema: z.ZodType<T>, data: unknown): T {

@@ -1,5 +1,10 @@
 # PASTATA?! — audit della migrazione da Supabase a Cloudflare (M09)
 
+> **Documento storico (nota del 22.12.2026).** Non esistono più: Pastata #001 speciale e la sua importazione, pagina «La
+> nostra storia», dedica, cartolina e materiali di stampa, scheda «Regalo» del pannello, codice scritto a mano,
+> `GIFT_PEPPER`. La gestione passa con un QR che cambia solo i ruoli (`GIFT_REDEMPTION.md`); il ritorno a versioni
+> anteriori allo schema `0005` è bloccato (`DISASTER_RECOVERY.md` §3).
+
 Cosa dipendeva da Supabase, con cosa è stato sostituito, cosa è cambiato per chi usa il sito. Stato: 17.12.2026.
 
 > **Aggiornamento M10 (19.12.2026).** Il limite di 215 ricette valeva solo per la preparazione iniziale del regalo

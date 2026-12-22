@@ -1,7 +1,8 @@
+import { neutralExample } from '../../src/domain/example-text';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
-import { bootstrapOwner, createHarness, joinAs, type Browser, type Harness } from './harness';
+import { bootstrapOwner, createHarness, joinAs, type Browser, type Harness, newGift, redeemGift } from './harness';
 import { EXAMPLE_DATE, EXAMPLE_DRAFT, EXAMPLE_ID, EXAMPLE_NUMBER, exampleRecipe } from '../../src/domain/personal-example';
 import { PersonalDraftSchema, type PersonalDraft } from '../../src/domain/personal';
 import { RecipeSchema } from '../../src/domain/schema';
@@ -26,10 +27,10 @@ type Err = { error?: { code: string; message: string; issues?: Array<{ where: st
 
 /** Seppia è chi riscatta il codice regalo: entra con Google e scarta il regalo. */
 async function gift(account = 'prova-seppia'): Promise<Browser> {
-  const code = (await pietro.json<{ code: string }>('/api/admin/gift', { method: 'POST', json: {} })).body.code;
+  const code = await newGift(h, pietro);
   const b = h.browser();
   await b.login(account);
-  expect((await b.json('/api/gift/redeem', { method: 'POST', json: { code } })).status).toBe(200);
+  expect((await redeemGift(b, code)).status).toBe(200);
   return b;
 }
 const me = async (b: Browser) => (await b.json<{ role: string | null; seppia: boolean; user: { id: string } | null }>('/api/me')).body;
@@ -64,11 +65,16 @@ describe('la ricetta di esempio', () => {
     const row = await h.env.DB.prepare('SELECT status, origin, author, data, updated_at, updated_by FROM recipes WHERE id = ?1').bind(EXAMPLE_ID).first<{ status: string; origin: string; author: string; data: string; updated_at: string; updated_by: string | null }>();
     expect(row).toMatchObject({ status: 'active', origin: 'custom', author: 'seppia', updated_at: EXAMPLE_DATE, updated_by: null });
     const stored = RecipeSchema.parse({ ...(JSON.parse(row!.data) as object), id: EXAMPLE_ID });
-    expect(stored).toEqual(exampleRecipe());
+    // Nel database restano le frasi della migrazione, che non si riscrive; chi legge vede il testo neutro.
+    expect(row!.data).toContain('Pietro');
+    const shown = neutralExample(stored);
+    expect(shown).toEqual(exampleRecipe());
+    expect(JSON.stringify(shown)).not.toMatch(/Pietro|il tuo ricettario/);
+    expect(neutralExample({ ...stored, description: 'La mia', personal: { ...stored.personal!, notes: 'Le mie' } })).toMatchObject({ description: 'La mia', personal: { notes: 'Le mie' } });
     expect(stored.personal).toMatchObject({ by: 'seppia', example: true });
     expect(stored.source).toBeUndefined();
     expect(stored.audit).toBeUndefined();
-    expect(stored.description).toMatch(/ricetta di esempio/);
+    expect(shown.description).toBe('Il classico di mezzanotte, pronto nel tempo di cottura della pasta.');
     const work = await h.env.DB.prepare('SELECT number, example, rev, draft, original_text FROM seppia_recipes WHERE id = ?1').bind(EXAMPLE_ID).first();
     expect(work).toEqual({ number: EXAMPLE_NUMBER, example: 1, rev: 1, draft: null, original_text: '' });
   });

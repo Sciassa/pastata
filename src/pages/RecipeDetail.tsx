@@ -61,21 +61,21 @@ export default function RecipeDetail() {
   const recipe = bySlug.get(slug) ?? byId.get(slug);
   usePageTitle(recipe?.title ?? (ready ? 'Ricetta non trovata' : undefined));
 
-  if (!ready) return <Loading label="Apro la ricetta" />;
+  if (!ready) return <Loading label="Caricamento" />;
   // Link a una ricetta poi accorpata: si apre quella che la sostituisce, con il suo indirizzo.
   if (recipe && recipe.slug !== slug) return <Navigate to={`/ricette/${recipe.slug}`} replace />;
   if (!recipe)
     return (
       <div className="page wrap">
         <EmptyState
-          title="Questa ricetta non c'è"
+          title="Ricetta non trovata"
           action={
             <Link to="/ricette" className="btn btn--ink">
               Torna alle ricette
             </Link>
           }
         >
-          <p>Forse è stata archiviata o il link è sbagliato.</p>
+          <p>Potrebbe essere stata archiviata o il link è errato.</p>
         </EmptyState>
       </div>
     );
@@ -119,7 +119,7 @@ function Detail({ recipe: r, all }: { recipe: Recipe; all: Recipe[] }) {
       <header className="recipe-hero wrap">
         <div className="recipe-hero__visual">
           <RecipeVisual recipe={r} size={44} eager />
-          <span className="recipe-hero__caption t-small t-faint">Illustrazione PASTATA?!, non una foto del piatto</span>
+          <span className="recipe-hero__caption t-small t-faint">Illustrazione</span>
         </div>
         <div className="recipe-hero__body">
           <p className="recipe-hero__kicker">
@@ -129,13 +129,6 @@ function Detail({ recipe: r, all }: { recipe: Recipe; all: Recipe[] }) {
           <h1 className="t-h1 recipe-hero__title">{r.title}</h1>
           {archived && <p className="pill">Archiviata</p>}
           <p className="recipe-hero__desc">{r.description}</p>
-          {r.tags.includes('pastata-001') && (
-            <p className="t-small">
-              <Link to="/la-nostra-storia" className="link-more">
-                Ispirata alla Pastata #001 · la nostra storia
-              </Link>
-            </p>
-          )}
           <ul className="meta-list t-small" aria-label="In breve">
             <li>{PASTA_LABEL[r.pasta.shape]}</li>
             <li>{CUISINE_LABEL[r.cuisine] ?? r.cuisine}</li>
@@ -161,17 +154,17 @@ function Detail({ recipe: r, all }: { recipe: Recipe; all: Recipe[] }) {
             </div>
             {r.times.active != null && (
               <div>
-                <dt>Mani in pasta</dt>
+                <dt>Lavoro attivo</dt>
                 <dd className="t-data">{r.times.active} min</dd>
               </div>
             )}
             <div>
-              <dt>In tutto</dt>
+              <dt>Totale</dt>
               <dd className="t-data">{r.times.total} min</dd>
             </div>
           </dl>
           <p className="t-small t-faint times__note">
-            {r.personal && !r.personal.manual.includes('total') ? 'Il totale è preparazione più cottura.' : "Il totale tiene conto delle cose che si fanno in parallelo mentre l'acqua bolle."}
+            {r.personal && !r.personal.manual.includes('total') ? 'Il totale è preparazione più cottura.' : "Il totale considera i passaggi svolti in parallelo."}
           </p>
         </div>
       </header>
@@ -253,10 +246,10 @@ function Detail({ recipe: r, all }: { recipe: Recipe; all: Recipe[] }) {
           </label>
           <p className="t-small t-faint">
             {r.personal ? '' : r.audit?.servingsEstimated
-              ? `Quantità della fonte; le porzioni (${r.servings}) sono una nostra stima, perché la fonte non le dichiara. `
+              ? `Dosi della fonte. Porzioni (${r.servings}) stimate: la fonte non le indica. `
               : ''}
-            {servings === r.servings ? 'Sono le dosi originali della ricetta.' : `Ricalcolate dalle dosi originali (per ${r.servings}${r.audit?.servingsEstimated ? ', stimate' : ''}).`}{' '}
-            Sale, pepe e “q.b.” restano a occhio; tempi e temperature non cambiano.
+            {servings === r.servings ? 'Dosi originali.' : `Ricalcolate dalle dosi originali (per ${r.servings}${r.audit?.servingsEstimated ? ', stimate' : ''}).`}{' '}
+            Tempi e temperature non cambiano.
           </p>
           {notes.map((n) => (
             <p key={n} className="t-small t-muted">
@@ -292,7 +285,7 @@ function Detail({ recipe: r, all }: { recipe: Recipe; all: Recipe[] }) {
                   <li key={sp.name}>
                     <strong>{sp.name}</strong>
                     {sp.level === 'C' ? ' — negozio specializzato. ' : ' — supermercato ben fornito. '}
-                    {sp.alternative ? `In alternativa: ${sp.alternative}.` : 'Nessuna alternativa che regga.'}
+                    {sp.alternative ? `In alternativa: ${sp.alternative}.` : 'Nessuna alternativa valida.'}
                   </li>
                 ))}
               </ul>
@@ -355,7 +348,6 @@ function Detail({ recipe: r, all }: { recipe: Recipe; all: Recipe[] }) {
             </div>
           ))}
         </div>
-        <p className="t-small t-faint">Suggerimenti di stile, non di marca. Un bicchiere accompagna, non sostituisce l'acqua.</p>
       </section>
       )}
 
@@ -402,13 +394,9 @@ function Detail({ recipe: r, all }: { recipe: Recipe; all: Recipe[] }) {
             <Mascot name="seppia" size={64} />
             <div>
               <h2 id="h-seppia" className="t-h3">
-                {r.personal.example ? 'Una ricetta di esempio' : 'Ricetta originale di Seppia'}
+                {r.personal.example ? 'Ricetta di esempio' : 'Ricetta originale di Seppia'}
               </h2>
-              <p className="t-small t-muted">
-                {r.personal.example
-                  ? 'Sta nella sezione di Seppia per iniziare il suo ricettario: può modificarla, farla sua o toglierla.'
-                  : 'Scritta da Seppia, con le sue dosi e i suoi tempi. Non viene da una fonte esterna e non è passata dai controlli del ricettario.'}
-              </p>
+              {!r.personal.example && <p className="t-small t-muted">Scritta da Seppia. Non proviene da una fonte esterna.</p>}
             </div>
           </div>
           {r.personal.story && <p className="prose seppia-origin__story">{r.personal.story}</p>}
@@ -416,7 +404,7 @@ function Detail({ recipe: r, all }: { recipe: Recipe; all: Recipe[] }) {
           {r.personal.link && (
             <p>
               <a href={r.personal.link} target="_blank" rel="noopener noreferrer nofollow" className="link-ext">
-                Da dove è partita l’idea <ExternalLink size={14} aria-hidden="true" />
+                Fonte di ispirazione <ExternalLink size={14} aria-hidden="true" />
               </a>
             </p>
           )}

@@ -8,10 +8,11 @@ import { RecipeMark } from './Brand';
 import { Stars } from './Rating';
 import { ratingSentence } from '@/domain/ratings';
 import { useCollections } from '@/state/collections';
+import { counted } from '@/domain/text';
 
 export function Minutes({ m }: { m: number }) {
   return (
-    <span className="minutes t-data" aria-label={`${m} minuti in tutto`}>
+    <span className="minutes t-data" aria-label={`${counted(m, 'minuto', 'minuti')} in tutto`}>
       {m}′
     </span>
   );

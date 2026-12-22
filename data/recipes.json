@@ -1,6 +1,6 @@
 {
- "version": 923333082,
- "generatedAt": "2026-12-16",
+ "version": 1106018656,
+ "generatedAt": "2026-12-22",
  "recipes": [
   {
    "id": "mezze-maniche-ricotta-limone-ed-erbe-ju5g",
@@ -26747,10 +26747,9 @@
    "number": 109,
    "title": "Rigatoni con crema di peperoni, robiola e speck croccante",
    "originalTitle": "Spaghetti con crema di peperoni e robiola e speck croccante",
-   "description": "Una ricetta di catalogo con gli stessi ingredienti della prima pastata (non è la ricetta di quella sera): peperoni cotti in friggitrice ad aria con l'aglio e frullati con robiola e basilico, rigatoni mantecati nella crema e speck croccante sopra.",
+   "description": "Peperoni cotti in friggitrice ad aria con l'aglio e frullati con robiola e basilico, rigatoni mantecati nella crema e speck croccante sopra.",
    "category": "cremose",
    "tags": [
-    "pastata-001",
     "cremosa",
     "croccante"
    ],
@@ -26973,7 +26972,7 @@
     "status": "verified",
     "reviewedAt": "2026-12-16",
     "sourceServings": 2,
-    "hash": "0000b0uuv5"
+    "hash": "0000jgr97z"
    }
   },
   {

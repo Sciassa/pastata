@@ -2,6 +2,7 @@ import { RecipeSchema, type Recipe } from './schema';
 import { PERSONAL_NUMBER_BASE } from './constants';
 import { speedFromMinutes } from './ratings';
 import { classifyAvailability } from './availability';
+import { neutralExample } from './example-text';
 
 /** Riga della tabella `recipes` del database (override, tombstone o ricetta nuova). */
 export interface RecipeRow {
@@ -67,7 +68,7 @@ export function reconcile(staticRecipes: Recipe[], rows: RecipeRow[], opts: Reco
       // Unica eccezione: la velocità che Seppia ha scelto a mano per una sua ricetta resta quella.
       if (parsed.success && !!parsed.data.personal === bySeppia)
         rec = {
-          ...parsed.data,
+          ...neutralExample(parsed.data),
           ratings: { ...parsed.data.ratings, speed: parsed.data.personal?.manual.includes('speed') ? parsed.data.ratings.speed : speedFromMinutes(parsed.data.times.total) },
           availability: classifyAvailability(parsed.data.ingredients),
         };

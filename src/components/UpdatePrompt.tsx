@@ -34,7 +34,7 @@ export function UpdatePrompt() {
   if (offlineReady) {
     return (
       <div className="toast toast--update" role="status">
-        <span>Ricettario salvato: ora funziona anche offline.</span>
+        <span>Ricette disponibili anche offline.</span>
       </div>
     );
   }

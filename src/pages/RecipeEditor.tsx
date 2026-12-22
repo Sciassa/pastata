@@ -23,12 +23,13 @@ import { classifyAvailability } from '@/domain/availability';
 import { dietFlags } from '@/domain/ingredients';
 import { nextNumber } from '@/domain/reconcile';
 import { canonicalUrl, shortHash, slugify } from '@/domain/text';
-import { MembersOnly } from '@/components/Gate';
+import { SignedInOnly } from '@/components/Gate';
 import { ChipToggle } from '@/components/Filters';
 import { IllustrationFields, IngredientRows, RatingChoice, StepRows } from '@/components/RecipeFields';
 import { RecipeVisual } from '@/components/RecipeVisual';
 import { EmptyState } from '@/components/States';
 import { usePageTitle } from '@/lib/usePageTitle';
+import { counted } from '@/domain/text';
 
 const STEPS = ['Fonte', 'Base', 'Ingredienti', 'Procedimento', 'Valutazioni', 'Controllo'] as const;
 const lines = (s: string) => s.split('\n').map((x) => x.trim()).filter(Boolean);
@@ -87,7 +88,7 @@ function blank(number: number): Recipe {
       verification: 'owner',
       contentBasis: 'owner',
       verifiedAt: today(),
-      evidence: 'Aggiunta dal proprietario dal pannello.',
+      evidence: 'Aggiunta dal pannello da chi gestisce il ricettario.',
     },
     visual: { kind: 'illustration', sauce: 'rosso', hero: ['tomato'] },
     editorial: { adapted: '', estimated: false },
@@ -101,9 +102,9 @@ export default function RecipeEditor() {
   usePageTitle(id ? 'Modifica ricetta' : 'Nuova ricetta', { noindex: true });
   return (
     <div className="page wrap page--narrow">
-      <MembersOnly what="la modifica delle ricette">
+      <SignedInOnly what="la modifica delle ricette">
         <Gatekeeper id={id} />
-      </MembersOnly>
+      </SignedInOnly>
     </div>
   );
 }
@@ -114,9 +115,9 @@ function Gatekeeper({ id }: { id?: string }) {
   const [params] = useSearchParams();
   if (!can('editRecipes'))
     return (
-      <EmptyState title="Il catalogo lo modifica la proprietaria" pose="scimmia">
+      <EmptyState title="Accesso riservato" pose="scimmia">
         <p>
-          Hai una ricetta da suggerire? <Link to="/profilo#proponi">Proponila dal profilo</Link>: arriva nel pannello della proprietaria.
+          Puoi <Link to="/profilo#proponi">proporre una ricetta</Link> dal profilo.
         </p>
       </EmptyState>
     );
@@ -124,7 +125,7 @@ function Gatekeeper({ id }: { id?: string }) {
   if (found && !isEditorial(found))
     return (
       <EmptyState title="Questa è una ricetta di Seppia" pose="seppia" action={<Link to="/le-ricette-di-seppia" className="btn btn--ink">Le ricette di Seppia</Link>}>
-        <p>Le ricette personali si scrivono e si modificano dalla loro sezione, e può farlo solo Seppia.</p>
+        <p>Solo Seppia può modificarla, dalla sua sezione.</p>
       </EmptyState>
     );
   const existing = found;
@@ -228,7 +229,7 @@ function Wizard({ initial, isNew }: { initial: Recipe; isNew: boolean }) {
       <div className="form">
         {step === 0 && (
           <>
-            <p className="t-muted">Parti dal link della ricetta che vi ha ispirato. Riscrivi il procedimento con parole tue: niente copia-incolla dei testi altrui.</p>
+            <p className="t-muted">Riscrivi il procedimento con parole tue, senza copiare il testo della fonte.</p>
             <div className="field">
               <label htmlFor="e-url">Link alla fonte</label>
               <input id="e-url" className="input" type="url" inputMode="url" value={r.source.url} onChange={(e) => setSource({ url: e.target.value.trim() })} placeholder="https://…" disabled={!isNew} />
@@ -306,9 +307,9 @@ function Wizard({ initial, isNew }: { initial: Recipe; isNew: boolean }) {
                 <input id="e-cook" className="input" type="number" min={0} max={180} value={r.times.cook} onChange={(e) => set({ times: { ...r.times, cook: Number(e.target.value) || 0 } })} />
               </div>
               <div className="field">
-                <label htmlFor="e-tot">Totale reale (min)</label>
+                <label htmlFor="e-tot">Totale (min)</label>
                 <input id="e-tot" className="input" type="number" min={3} max={240} value={r.times.total} onChange={(e) => set({ times: { ...r.times, total: Number(e.target.value) || 3 } })} />
-                <p className="t-small t-faint">Tenendo conto di ciò che si fa in parallelo.</p>
+                <p className="t-small t-faint">Considera i passaggi svolti in parallelo.</p>
               </div>
             </div>
           </>
@@ -316,7 +317,7 @@ function Wizard({ initial, isNew }: { initial: Recipe; isNew: boolean }) {
 
         {step === 2 && (
           <>
-            <p className="t-small t-muted">Dosi per {r.servings} persone. Lascia vuota la quantità per “q.b.”.</p>
+            <p className="t-small t-muted">Dosi per {counted(r.servings, 'persona', 'persone')}. Lascia vuota la quantità per “q.b.”.</p>
             <IngredientRows<Ingredient>
               rows={r.ingredients}
               onChange={(ingredients) => set({ ingredients })}
@@ -401,11 +402,11 @@ function Wizard({ initial, isNew }: { initial: Recipe; isNew: boolean }) {
             </div>
             <h2 className="t-h2">{final.title || 'Senza titolo'}</h2>
             <p className="t-small t-muted">
-              N. {final.number} · {final.ingredients.length} ingredienti · {final.steps.length} passaggi · {final.times.total} min
+              N. {final.number} · {counted(final.ingredients.length, 'ingrediente', 'ingredienti')} · {counted(final.steps.length, 'passaggio', 'passaggi')} · {final.times.total} min
             </p>
             {issues.length ? (
               <div className="callout callout--warn" role="alert">
-                <p>Prima di salvare manca qualcosa:</p>
+                <p>Per salvare completa:</p>
                 <ul className="bullets t-small">
                   {issues.slice(0, 12).map((x) => (
                     <li key={x}>{x}</li>
@@ -413,7 +414,7 @@ function Wizard({ initial, isNew }: { initial: Recipe; isNew: boolean }) {
                 </ul>
               </div>
             ) : (
-              <p className="callout">Tutto a posto. Salvando, la ricetta compare subito nel catalogo per tutti.</p>
+              <p className="callout">La ricetta sarà subito visibile nel catalogo.</p>
             )}
           </div>
         )}
@@ -429,7 +430,7 @@ function Wizard({ initial, isNew }: { initial: Recipe; isNew: boolean }) {
           </button>
         ) : (
           <button type="button" className="btn btn--primary" onClick={() => void save()} disabled={!check.success || saving}>
-            {saving ? 'Salvo…' : 'Salva ricetta'}
+            {saving ? 'Salvataggio…' : 'Salva ricetta'}
           </button>
         )}
       </div>

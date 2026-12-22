@@ -1,5 +1,5 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
-import { bootstrapOwner, createHarness, fakeJpeg, fakeWebp, joinAs, type Browser, type Harness } from './harness';
+import { befriend, bootstrapOwner, createHarness, enter, fakeJpeg, fakeWebp, joinAs, setUsername, shareMemory, type Browser, type Harness } from './harness';
 import sharp from 'sharp';
 import { inspectImage } from '../lib/image';
 import { levelFor } from '../lib/photos';
@@ -12,6 +12,8 @@ const setup = async (vars = {}) => {
   h = await createHarness(vars);
   all.push(h);
   owner = await bootstrapOwner(h);
+  // (in «produzione» il provider di prova è vietato: lì non entra nessuno, e non c'è username da scegliere)
+  if ((await owner.json<{ user: unknown }>('/api/me')).body.user) await setUsername(owner, 'pietro');
   entry = (await owner.json<{ id: string }>('/api/diary', { method: 'POST', json: { number: 1, participants: [] } })).body.id;
 };
 beforeEach(() => setup());
@@ -110,15 +112,22 @@ describe('caricamento', () => {
     expect((await h.env.DB.prepare('SELECT count(*) AS n FROM diary_photos').first<{ n: number }>())!.n).toBe(0);
   });
 
-  it('senza accesso, o senza invito, non si carica e non si legge', async () => {
+  it('senza accesso, o senza essere nel ricordo, non si carica e non si legge', async () => {
     const up = await upload(owner, fakeWebp());
     const anon = h.browser();
     expect((await anon.fetch(`/api/photos/${up.body.photo!.id}`)).status).toBe(401);
     expect((await upload(anon, fakeWebp())).status).toBe(401);
+    // Un altro account, anche con un ruolo nel ricettario: per lui la foto e il ricordo non esistono.
     const outsider = h.browser();
     await outsider.login('prova-estraneo');
-    expect((await outsider.fetch(`/api/photos/${up.body.photo!.id}`)).status).toBe(403);
-    expect((await upload(outsider, fakeWebp())).status).toBe(403);
+    const collab = await joinAs(h, owner, 'prova-seppia', 'collaborator');
+    for (const other of [outsider, collab]) {
+      expect((await other.fetch(`/api/photos/${up.body.photo!.id}`)).status).toBe(404);
+      expect((await other.fetch(`/api/photos/${up.body.photo!.id}`, { headers: { 'if-none-match': `"${'0'.repeat(64)}"` } })).status).toBe(404);
+      expect((await upload(other, fakeWebp())).status).toBe(404);
+      expect((await other.json(`/api/photos/${up.body.photo!.id}`, { method: 'DELETE' })).status).toBe(404);
+    }
+    expect((await h.env.DB.prepare('SELECT count(*) AS n FROM diary_photos').first<{ n: number }>())!.n).toBe(1);
     // dopo l'uscita la copia in cache non si rivalida
     const etag = (await owner.fetch(`/api/photos/${up.body.photo!.id}`)).headers.get('etag')!;
     expect((await owner.fetch(`/api/photos/${up.body.photo!.id}`, { headers: { 'if-none-match': etag } })).status).toBe(304);
@@ -133,8 +142,15 @@ describe('caricamento', () => {
     expect((await upload(owner, bytes, id)).status).toBe(200);
     expect((await h.env.DB.prepare('SELECT count(*) AS n FROM diary_photos').first<{ n: number }>())!.n).toBe(1);
     expect((await upload(owner, fakeWebp(1600, 1200, 5000, 8), id)).status).toBe(409);
-    const amica = await joinAs(h, owner, 'prova-amica', 'member');
+    // Un'altra persona che partecipa al ricordo e riusa lo stesso identificativo: conflitto, la foto resta di chi l'ha caricata.
+    const amica = await enter(h, 'prova-amica', 'amica');
+    await befriend(owner, 'pietro', amica, 'amica');
+    await shareMemory(owner, entry, ['amica'], [amica]);
     expect((await upload(amica, bytes, id)).status).toBe(409);
+    // E chi non partecipa non scopre nemmeno che l'identificativo esiste.
+    const outsider = h.browser();
+    await outsider.login('prova-estraneo');
+    expect((await upload(outsider, bytes, id)).status).toBe(404);
   });
 
   it('voce inesistente', async () => {
@@ -209,11 +225,16 @@ describe('se KV non conferma o non ha ancora propagato', () => {
 });
 
 describe('eliminazione', () => {
-  it('chi ha caricato o un collaboratore; i byte spariscono da KV', async () => {
-    const amica = await joinAs(h, owner, 'prova-amica', 'member');
+  it('elimina chi ha caricato la foto o chi ha scritto il ricordo; i byte spariscono da KV', async () => {
+    const amica = await enter(h, 'prova-amica', 'amica');
+    await befriend(owner, 'pietro', amica, 'amica');
+    await shareMemory(owner, entry, ['amica'], [amica]);
     const mine = await upload(owner, fakeWebp(800, 600, 1000, 1));
     const hers = await upload(amica, fakeWebp(800, 600, 1000, 2));
     expect((await amica.json(`/api/photos/${mine.body.photo!.id}`, { method: 'DELETE' })).status).toBe(403);
+    // Un ruolo nel ricettario non basta: chi non è nel ricordo non elimina (e non vede) niente.
+    const collab = await joinAs(h, owner, 'prova-seppia', 'collaborator');
+    expect((await collab.json(`/api/photos/${hers.body.photo!.id}`, { method: 'DELETE' })).status).toBe(404);
     const key = (await h.env.DB.prepare('SELECT storage_key FROM diary_photos WHERE id = ?1').bind(hers.body.photo!.id).first<{ storage_key: string }>())!.storage_key;
     expect(await h.env.PHOTOS.get(key, 'arrayBuffer')).not.toBeNull();
     expect((await amica.json(`/api/photos/${hers.body.photo!.id}`, { method: 'DELETE' })).status).toBe(200);
@@ -257,13 +278,16 @@ describe('spazio', () => {
     expect(levelFor(900_000_000, limit)).toBe('blocked');
   });
 
-  it('il pannello vede i numeri; gli altri membri solo il livello', async () => {
+  it('il pannello vede i totali del sito; gli altri solo il livello e il proprio spazio', async () => {
     await upload(owner, fakeWebp(800, 600, 3000, 1));
     await upload(owner, fakeWebp(800, 600, 5000, 2));
-    const s = (await owner.json<Record<string, number | string>>('/api/storage')).body;
+    const s = (await owner.json<Record<string, unknown>>('/api/storage')).body;
     expect(s).toMatchObject({ usedBytes: 8000, activeBytes: 8000, count: 2, averageBytes: 4000, limitBytes: 900_000_000, quotaBytes: 1_000_000_000, level: 'ok', pending: 0, pendingBytes: 0, toDelete: 0, toDeleteBytes: 0 });
-    const amica = await joinAs(h, owner, 'prova-amica', 'member');
-    expect((await amica.json('/api/storage')).body).toEqual({ level: 'ok' });
+    expect(s.mine).toEqual({ usedBytes: 8000, count: 2, limitBytes: 40_000_000 });
+    // Nei totali ci sono solo numeri: nessun nome, nessun identificativo, nessun elenco per persona.
+    expect(JSON.stringify(s)).not.toMatch(/example\.test|pietro|[0-9a-f]{8}-[0-9a-f]{4}-/i);
+    for (const other of [await joinAs(h, owner, 'prova-amica', 'collaborator'), await enter(h, 'prova-estraneo', 'estraneo')])
+      expect((await other.json('/api/storage')).body).toEqual({ level: 'ok', mine: { usedBytes: 0, count: 0, limitBytes: 40_000_000 } });
   });
 
   it('M09.1 — foto attive, caricamenti in corso e foto eliminate ancora in KV sono voci distinte, e tutte contano', async () => {
@@ -282,7 +306,7 @@ describe('spazio', () => {
     const real = h.env.PHOTOS;
     h.env.PHOTOS = { put: real.put.bind(real), get: real.get.bind(real), delete: async () => Promise.reject(new Error('KV giù')) } as unknown as KVNamespace;
     expect((await owner.json(`/api/photos/${gone.body.photo!.id}`, { method: 'DELETE' })).status).toBe(200);
-    const s = (await owner.json<Record<string, number | string>>('/api/storage')).body;
+    const s = (await owner.json<Record<string, unknown>>('/api/storage')).body;
     expect(s).toMatchObject({ count: 1, activeBytes: 3000, averageBytes: 3000, pending: 1, pendingBytes: 4000, toDelete: 1, toDeleteBytes: 5000, usedBytes: 12000, freeBytes: 8000 });
     // la soglia conta anche ciò che è ancora in KV: 12.000 + 9.000 supera 20.000
     const blocked = await upload(owner, fakeWebp(800, 600, 9000, 3));

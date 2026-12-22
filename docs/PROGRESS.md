@@ -1,8 +1,24 @@
 # Stato del lavoro
 
-Aggiornato: 19.12.2026. `main` contiene le milestone 01–08 (pull request 1, 2 e 3) e pubblica la demo su GitHub Pages.
-Le milestone 09, 09.1 e 10 sono sul branch `feature/m09-cloudflare-production`, nella pull request 4 verso `main`, da
-rivedere prima del merge. La versione vera non è ancora online.
+Aggiornato: 22.12.2026. `main` contiene le milestone 01–10. Gli account personali e la revisione finale sono sul branch
+`feature/pastata-social-personal-accounts`, nella pull request 5 verso `main`. Il sito di prova gira ancora con la
+versione precedente; quello vero non è ancora online.
+
+## Revisione finale prima della pubblicazione (22.12.2026)
+
+- **Contenuti personali tolti**: Pastata #001 speciale, «La nostra storia» (il vecchio indirizzo porta alla home), dediche,
+  materiali di stampa, scheda «Regalo» del pannello. Ogni diario parte vuoto.
+- **Trasferimento della gestione con un QR monouso** (`gift:qr`, `gift:check`): cambia solo i ruoli, senza amicizie, avvisi
+  o ricordi automatici. `GIFT_PEPPER` non esiste più. `GIFT_REDEMPTION.md`.
+- **Ritorno indietro bloccato** verso versioni anteriori agli account personali. `DISASTER_RECOVERY.md` §3.
+- **Guida unica in 10 passi** per aggiornare la prova, pubblicare e creare il QR: `AGGIORNAMENTO_PASTATA_SOCIAL.md`.
+
+Prove: `SOCIAL_TEST_REPORT.md` §0. **Non verificato**: niente è stato eseguito su Cloudflare o Google veri, né su un
+telefono vero: lo fa Pietro nel collaudo (passo 3 della guida).
+
+## Account personali, amici, ricordi condivisi (21.12.2026)
+
+Stato: `SOCIAL_IMPLEMENTATION_STATUS.md`. Sicurezza: `SOCIAL_SECURITY_REVIEW.md`. Costi: `SOCIAL_COSTS_AND_LIMITS.md`.
 
 ## Milestone 10 — Le ricette di Seppia, editor personale, riscrittura (19.12.2026)
 

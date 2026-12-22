@@ -4,6 +4,7 @@
  * - Ogni permesso è deciso dal server; qui si traducono solo le risposte.
  */
 import type { RecipeRow } from '@/domain/reconcile';
+import { normalizeUsername } from '@/domain/social';
 import { noteRowsEtag, readRowsCache } from '@/lib/rows-cache';
 import {
   BackendError,
@@ -13,12 +14,17 @@ import {
   type DiaryEntry,
   type DiaryEntryInput,
   type DiaryPhoto,
-  type GiftAdminState,
   type GiftStatus,
   type Invite,
   type Member,
   type AiStatus,
+  type AppNotification,
+  type FriendsOverview,
+  type MemoryInvite,
+  type PersonCard,
+  type Profile,
   type Proposal,
+  type Relation,
   type RewriteReply,
   type Role,
   type SeppiaApi,
@@ -35,6 +41,8 @@ interface Me {
   role: Role | null;
   /** È chi ha riscattato il regalo (lo dice il server). */
   seppia?: boolean;
+  profile?: Profile | null;
+  unread?: number;
 }
 
 interface ApiError {
@@ -70,7 +78,7 @@ export function createApiBackend(): Backend {
   function toError(status: number, body: ApiError | null): BackendError {
     const e = body?.error;
     // 429 senza corpo dell'app: è il limite giornaliero gratuito del servizio (si azzera a mezzanotte UTC).
-    if (!e?.code) return new BackendError(status === 429 ? 'Per oggi il servizio ha raggiunto il limite di richieste. Riprova domani.' : OFFLINE, 'unavailable');
+    if (!e?.code) return new BackendError(status === 429 ? 'Limite giornaliero di richieste raggiunto. Riprova domani.' : OFFLINE, 'unavailable');
     return new BackendError(e.message ?? 'Operazione non riuscita.', CODES[e.code] ?? 'unknown', e);
   }
 
@@ -87,7 +95,7 @@ export function createApiBackend(): Backend {
     }
     const isJson = (res.headers.get('content-type') ?? '').includes('application/json');
     // Se /api risponde con una pagina, il server dell'app non c'è (anteprima statica, sviluppo senza Worker).
-    if (!isJson) throw res.ok ? new BackendError('L’area privata non è attiva su questa installazione.', 'not_configured') : toError(res.status, null);
+    if (!isJson) throw res.ok ? new BackendError('L’accesso non è ancora attivo.', 'not_configured') : toError(res.status, null);
     const body = (await res.json().catch(() => null)) as T & ApiError;
     if (!res.ok) {
       const err = toError(res.status, body);
@@ -126,13 +134,14 @@ export function createApiBackend(): Backend {
       return cached.rows;
     }
     const isJson = (res.headers.get('content-type') ?? '').includes('application/json');
-    if (!isJson) throw res.ok ? new BackendError('L’area privata non è attiva su questa installazione.', 'not_configured') : toError(res.status, null);
+    if (!isJson) throw res.ok ? new BackendError('L’accesso non è ancora attivo.', 'not_configured') : toError(res.status, null);
     const body = (await res.json().catch(() => null)) as RecipeRow[] & ApiError;
     if (!res.ok || !Array.isArray(body)) throw toError(res.status, body);
     noteRowsEtag(res.headers.get('etag'));
     return body;
   }
 
+  const person = (username: string) => encodeURIComponent(normalizeUsername(username));
   const sp = (id: string, tail = '') => `/api/seppia/recipes/${encodeURIComponent(id)}${tail}`;
   const seppia: SeppiaApi = {
     list: () => request<SeppiaListItem[]>('/api/seppia/recipes'),
@@ -195,6 +204,62 @@ export function createApiBackend(): Backend {
     },
     seppia,
 
+    async profile() {
+      return (await loadMe()).profile ?? null;
+    },
+    async updateProfile(patch) {
+      const profile = await request<Profile>('/api/me/profile', { method: 'PATCH', json: patch });
+      me = null;
+      return profile;
+    },
+    exportMyData: () => request<Record<string, unknown>>('/api/me/export'),
+    async getState(key) {
+      const res = await request<{ value: unknown; updatedAt: string | null }>(`/api/me/state/${key}`);
+      return res.updatedAt ? { value: res.value, updatedAt: res.updatedAt } : null;
+    },
+    async putState(key, value) {
+      await request(`/api/me/state/${key}`, { method: 'PUT', json: { value } });
+    },
+
+    friends: () => request<FriendsOverview>('/api/friends'),
+    async findPerson(username) {
+      try {
+        return await request<PersonCard>(`/api/people/${person(username)}`);
+      } catch (e) {
+        // «Non trovato» non è un errore da mostrare: è la risposta alla ricerca.
+        if (e instanceof BackendError && e.detail.code === 'not_found') return null;
+        throw e;
+      }
+    },
+    async requestFriend(username) {
+      return (await request<{ relation: Relation }>('/api/friends/requests', { method: 'POST', json: { username } })).relation;
+    },
+    async answerFriend(username, accept) {
+      await request(`/api/friends/requests/${person(username)}`, { method: accept ? 'POST' : 'DELETE' });
+    },
+    async cancelFriendRequest(username) {
+      await request(`/api/friends/requests/${person(username)}`, { method: 'DELETE' });
+    },
+    async removeFriend(username) {
+      await request(`/api/friends/${person(username)}`, { method: 'DELETE' });
+    },
+    async blockPerson(username) {
+      await request(`/api/blocks/${person(username)}`, { method: 'PUT' });
+    },
+    async unblockPerson(username) {
+      await request(`/api/blocks/${person(username)}`, { method: 'DELETE' });
+    },
+
+    listNotifications: () => request<AppNotification[]>('/api/notifications'),
+    async markNotificationsRead(ids) {
+      await request('/api/notifications/read', { method: 'POST', json: ids ? { ids } : {} });
+      me = null;
+    },
+    async unreadCount() {
+      me = null;
+      return (await loadMe()).unread ?? 0;
+    },
+
     listRecipeRows,
     async upsertRecipe(row) {
       await request(`/api/catalog/recipes/${encodeURIComponent(row.id)}`, { method: 'PUT', json: { status: row.status, origin: row.origin, data: row.data ?? null } });
@@ -222,7 +287,15 @@ export function createApiBackend(): Backend {
       await request(`/api/diary/${id}`, { method: 'DELETE' });
     },
     async setRatings(entryId, ratings) {
-      await request(`/api/diary/${entryId}/ratings`, { method: 'PUT', json: { ratings } });
+      await request(`/api/diary/${entryId}/ratings`, { method: 'PUT', json: { ratings: ratings.map((r) => ({ participant: r.participant, score: r.score })) } });
+    },
+    setMemoryPeople: (entryId, usernames) => request<DiaryEntry>(`/api/diary/${entryId}/people`, { method: 'PUT', json: { usernames } }),
+    listMemoryInvites: () => request<MemoryInvite[]>('/api/diary/invites'),
+    async answerMemoryInvite(entryId, accept) {
+      await request(`/api/diary/${entryId}/invite`, { method: accept ? 'POST' : 'DELETE' });
+    },
+    async leaveMemory(entryId) {
+      await request(`/api/diary/${entryId}/people/me`, { method: 'DELETE' });
     },
 
     async uploadPhoto(entryId, file, meta, onProgress) {
@@ -284,9 +357,6 @@ export function createApiBackend(): Backend {
     async removeMember(userId) {
       await request(`/api/members/${userId}`, { method: 'DELETE' });
     },
-    async updateMyName(name) {
-      await request('/api/me', { method: 'PATCH', json: { displayName: name.slice(0, 60) } });
-    },
     listInvites: () => request<Invite[]>('/api/invites'),
     async createInvite(email, role) {
       await request('/api/invites', { method: 'PUT', json: { email: email.trim().toLowerCase(), role } });
@@ -312,15 +382,12 @@ export function createApiBackend(): Backend {
 
     gift: {
       status: () => request<GiftStatus>('/api/gift/status'),
-      async redeem(code) {
-        const res = await request<{ ok: boolean; already: boolean }>('/api/gift/redeem', { method: 'POST', json: { code } });
-        me = null;
-        return res;
+      async hold(code) {
+        await request('/api/gift/hold', { method: 'POST', json: { code } });
       },
-      adminState: () => request<GiftAdminState>('/api/admin/gift'),
-      create: (expiresInDays) => request<{ code: string; expiresAt: string | null }>('/api/admin/gift', { method: 'POST', json: { expiresInDays } }),
-      async revoke() {
-        await request('/api/admin/gift', { method: 'DELETE' });
+      async redeem() {
+        await request('/api/gift/redeem', { method: 'POST' });
+        me = null;
       },
     },
   };

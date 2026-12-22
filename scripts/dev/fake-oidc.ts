@@ -20,6 +20,7 @@ export const DEFAULT_ACCOUNTS: FakeAccount[] = [
   { sub: 'prova-pietro', email: 'pietro@example.test', name: 'Pietro (prova)' },
   { sub: 'prova-seppia', email: 'seppia@example.test', name: 'Seppia (prova)' },
   { sub: 'prova-amica', email: 'amica@example.test', name: 'Amica (prova)' },
+  { sub: 'prova-giorgio', email: 'giorgio@example.test', name: 'Giorgio (prova)' },
   { sub: 'prova-estraneo', email: 'estraneo@example.test', name: 'Estraneo (prova)' },
   { sub: 'prova-non-verificata', email: 'nonverificata@example.test', name: 'Email non verificata', email_verified: false },
 ];

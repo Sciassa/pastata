@@ -84,6 +84,11 @@ export async function prepareImage(file: File): Promise<PreparedImage> {
       let blob = await toBlob(canvas, 'image/webp', q);
       let ext: 'webp' | 'jpg' = 'webp';
       if (!blob || blob.type !== 'image/webp') {
+        // Il JPEG non ha la trasparenza e il canvas la renderebbe nera: sotto l'immagine si mette il bianco.
+        ctx.globalCompositeOperation = 'destination-over';
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, width, height);
+        ctx.globalCompositeOperation = 'source-over';
         blob = await toBlob(canvas, 'image/jpeg', q);
         ext = 'jpg';
       }
@@ -94,9 +99,9 @@ export async function prepareImage(file: File): Promise<PreparedImage> {
     if (fallback) return done(fallback.blob, width, height, fallback.ext);
   }
   if ('close' in src) src.close();
-  throw new ImageError('Non sono riuscito a comprimere la foto sotto i 500 KB. Prova con un’altra foto.');
+  throw new ImageError('Foto troppo pesante anche dopo la riduzione. Provane un’altra.');
 }
 
 export function formatBytes(n: number): string {
-  return n < 1024 * 1024 ? `${Math.round(n / 1024)} KB` : `${(n / 1024 / 1024).toFixed(1)} MB`;
+  return n < 1024 * 1024 ? `${Math.round(n / 1024)} KB` : `${(n / 1024 / 1024).toFixed(1).replace('.', ',')} MB`;
 }

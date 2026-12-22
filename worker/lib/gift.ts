@@ -1,48 +1,7 @@
-/**
- * Codice regalo monouso.
- * - 20 caratteri da un alfabeto di 32 simboli senza ambiguità (niente 0/O, 1/I): 100 bit di entropia.
- * - Nel database c'è solo HMAC-SHA256(GIFT_PEPPER, ambiente + codice): chi leggesse D1 non risale al codice,
- *   e senza il segreto del Worker non può nemmeno provarne uno fuori linea.
- * - L'impronta include l'ambiente e ogni ambiente ha il suo segreto: un codice di prova non vale mai in produzione.
- *   In più i codici di prova iniziano con TEST e la produzione li rifiuta prima ancora di calcolare l'impronta.
- */
-import { type Env, isProduction } from '../env';
-import { hmacHex } from './crypto';
-import { HttpError } from './http';
-
-export const GIFT_ALPHABET = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
-const CODE_LEN = 20;
-const TEST_PREFIX = 'TEST';
-
-export function generateGiftCode(env: Env): string {
-  const bytes = crypto.getRandomValues(new Uint8Array(CODE_LEN));
-  // 256 è multiplo di 32: nessuna distorsione nel prendere 5 bit per byte.
-  const raw = [...bytes].map((b) => GIFT_ALPHABET[b & 31]).join('');
-  return (isProduction(env) ? '' : TEST_PREFIX) + raw;
-}
-
-/** XXXXX-XXXXX-XXXXX-XXXXX (con TEST- davanti fuori dalla produzione). */
-export function formatGiftCode(code: string): string {
-  const test = code.startsWith(TEST_PREFIX) && code.length === TEST_PREFIX.length + CODE_LEN;
-  const body = test ? code.slice(TEST_PREFIX.length) : code;
-  const groups = body.match(/.{1,5}/g) ?? [];
-  return (test ? `${TEST_PREFIX}-` : '') + groups.join('-');
-}
-
-/** Toglie spazi e trattini, mette in maiuscolo. Restituisce null se la forma non è quella di un codice. */
-export function normalizeGiftCode(env: Env, input: string): string | null {
-  const s = input.toUpperCase().replace(/[^A-Z0-9]/g, '');
-  const test = s.startsWith(TEST_PREFIX) && s.length === TEST_PREFIX.length + CODE_LEN;
-  if (test && isProduction(env)) return null;
-  const body = test ? s.slice(TEST_PREFIX.length) : s;
-  if (body.length !== CODE_LEN || [...body].some((c) => !GIFT_ALPHABET.includes(c))) return null;
-  return s;
-}
-
-export async function giftHmac(env: Env, code: string): Promise<string> {
-  if (!env.GIFT_PEPPER || env.GIFT_PEPPER.length < 32) throw new HttpError('not_configured', 'Il regalo non è ancora configurato.');
-  return hmacHex(env.GIFT_PEPPER, `pastata-gift:v1:${env.ENVIRONMENT}:${code}`);
-}
+/** Riscatto del codice QR (src/domain/gift-code.ts): limiti e contesto fra la scansione e la conferma. */
+import type { Env } from '../env';
+import { readGiftCode } from '../../src/domain/gift-code';
+import { b64url, fromB64url } from './crypto';
 
 export const GIFT_LIMITS = {
   /** Tentativi sbagliati per account in 15 minuti. */
@@ -52,3 +11,32 @@ export const GIFT_LIMITS = {
   global: 40,
   globalWindowMs: 60 * 60_000,
 };
+
+// ---------------------------------------------------------------------------
+// Tra la scansione e la conferma: un cookie HttpOnly cifrato, 30 minuti. Sopravvive all'accesso con Google.
+
+export const CONTEXT_TTL_SEC = 30 * 60;
+
+async function contextKey(env: Env): Promise<CryptoKey> {
+  const raw = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`pastata-gift-context:v1:${env.SESSION_SECRET}`));
+  return crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['encrypt', 'decrypt']);
+}
+
+export async function sealGiftContext(env: Env, code: string, now = Date.now()): Promise<string> {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const body = new TextEncoder().encode(JSON.stringify({ code, exp: now + CONTEXT_TTL_SEC * 1000 }));
+  return `${b64url(iv)}.${b64url(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await contextKey(env), body))}`;
+}
+
+/** Il codice in attesa di conferma, o null se manca, è scaduto o è stato manomesso. */
+export async function openGiftContext(env: Env, raw: string | undefined, now = Date.now()): Promise<string | null> {
+  const [iv, body] = raw?.split('.') ?? [];
+  if (!iv || !body) return null;
+  try {
+    const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: fromB64url(iv) }, await contextKey(env), fromB64url(body));
+    const s = JSON.parse(new TextDecoder().decode(plain)) as { code?: unknown; exp?: unknown };
+    return typeof s.code === 'string' && typeof s.exp === 'number' && s.exp > now ? readGiftCode(env, s.code) : null;
+  } catch {
+    return null;
+  }
+}

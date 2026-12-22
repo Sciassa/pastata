@@ -1,5 +1,5 @@
 /**
- * Attrezzi comuni dei comandi operativi (npm run cloudflare:*, db:*, backup:*, gift:*, import:*).
+ * Attrezzi comuni dei comandi operativi (npm run cloudflare:*, db:*, backup:*, gift:*).
  *
  * Tutto passa da wrangler (già installato con `npm install`): nessuna chiave amministrativa da copiare a mano,
  * l'accesso è quello di `npm run cloudflare:login`. Gli script girano uguali su Windows, macOS e Linux.

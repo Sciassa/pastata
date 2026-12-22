@@ -1,274 +1,149 @@
-import { useCallback, useEffect, useState } from 'react';
-import { Link, useNavigate, useSearchParams } from 'react-router';
+import { useCallback, useEffect, useState, type ReactNode } from 'react';
+import { Link, Navigate, useNavigate } from 'react-router';
 import { useCatalog } from '@/state/catalog';
 import { useAuth } from '@/state/auth';
-import { useDiary } from '@/state/diary';
-import { readDedication, readProfile } from '@/domain/settings';
-import { Wordmark, Mascot, BigNumber } from '@/components/Brand';
+import { useToast } from '@/state/toast';
+import { Wordmark } from '@/components/Brand';
+import { Avatar } from '@/components/Avatar';
 import { SignInButton } from '@/components/Gate';
-import { Swoosh } from '@/components/Swoosh';
+import { ErrorState, Loading } from '@/components/States';
+import { captureGiftCode, deliverGiftCode } from '@/lib/gift-link';
 import { usePageTitle } from '@/lib/usePageTitle';
-import { useInstall } from '@/lib/install';
 import { BackendError, type GiftStatus } from '@/lib/backend';
 
 /**
- * Pagina di apertura del regalo. Chi conosce solo questo indirizzo non vede nulla di privato: la dedica personalizzata
- * la leggono solo i membri (lo decide il server), agli altri appare il testo predefinito.
- * Nella versione vera, finché c'è un codice regalo non usato, qui si "scarta": accesso con Google, codice della
- * cartolina, e il ricettario diventa di chi lo riscatta. Il codice non è mai nella pagina né nell'indirizzo.
+ * La pagina aperta dal QR: chi conferma con il proprio account prende la gestione del ricettario. Aprirla non consuma
+ * nulla. Il codice non si vede e non si scrive: lo legge src/lib/gift-link.ts e lo custodisce il server fino alla conferma.
  */
 export default function Gift() {
-  usePageTitle('Regalo', { noindex: true });
-  const { recipes, settings, ready, reload } = useCatalog();
-  const { status, backend, refreshRole } = useAuth();
+  usePageTitle('Gestione del ricettario', { noindex: true });
+  const { reload } = useCatalog();
+  const { status, user, profile, backend, refreshRole, signIn } = useAuth();
   const navigate = useNavigate();
-  const [taps, setTaps] = useState(0);
+  const toast = useToast();
   const [gift, setGift] = useState<GiftStatus | null>(null);
-  const [giftFailed, setGiftFailed] = useState(false);
-  const [justOpened, setJustOpened] = useState(false);
-  useEffect(() => {
-    if (!backend?.gift || status === 'loading') return;
-    let alive = true;
-    backend.gift
-      .status()
-      .then((g) => alive && setGift(g))
-      .catch(() => alive && setGiftFailed(true));
-    return () => {
-      alive = false;
-    };
-  }, [backend, status]);
-  const onRedeemed = useCallback(async () => {
-    setJustOpened(true);
-    setGift((g) => (g ? { ...g, available: false, redeemed: true, mine: true } : g));
-    // Ruolo nuovo e contenuti riservati (la dedica vera) arrivano subito, senza ricaricare la pagina.
-    await refreshRole();
-    reload();
-  }, [refreshRole, reload]);
-  const toUnwrap = Boolean(gift?.available && !gift.mine) && !justOpened;
-  // Finché il server non ha detto se il regalo è da scartare, lo spazio dei pulsanti resta riservato: niente salti.
-  const giftPending = Boolean(backend?.gift) && gift === null && !giftFailed;
-  const owner = readProfile(settings.profile).ownerName;
-  const ded = readDedication(settings.dedication);
-  const n = ready ? recipes.length : null;
-  const text = ded.text.replace('{n}', n === null ? '…' : String(n));
-
-  const open = () => {
-    const go = () => navigate('/');
-    const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown };
-    if (doc.startViewTransition && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) doc.startViewTransition(go);
-    else go();
-  };
-
-  return (
-    <div className="gift">
-      <Swoosh className="gift__swoosh" />
-      <div className="gift__inner">
-        <p className="gift__edition kicker">Edizione 001 — 22.12.2026</p>
-        <h1 className="gift__mark">
-          <Wordmark height={64} className="gift__wordmark" />
-          <span className="gift__owner">DI {owner.toUpperCase()}.</span>
-        </h1>
-        <div className="gift__dedication">
-          {text.split('\n').map((l, i) => (
-            <p key={i}>{l}</p>
-          ))}
-          <p className="gift__xmas">Buon Natale.</p>
-          {ded.signature && <p className="gift__sign t-muted">— {ded.signature}</p>}
-        </div>
-
-        {giftPending ? (
-          <div className="gift__actions gift__actions--live" aria-busy="true" />
-        ) : toUnwrap ? (
-          <Unwrap onRedeemed={onRedeemed} onPeek={open} />
-        ) : (
-          <div className={`gift__actions${backend?.gift ? ' gift__actions--live' : ''}`}>
-            {(justOpened || gift?.mine) && (
-              <p className="gift__yours" role="status">
-                {justOpened ? 'Scartato. Questo ricettario adesso è tuo.' : 'Questo ricettario è tuo.'}
-              </p>
-            )}
-            <button type="button" className="btn btn--primary btn--xl gift__open" onClick={open}>
-              Apri il ricettario
-            </button>
-            {(justOpened || gift?.mine) && <InstallHint />}
-          </div>
-        )}
-
-        {/* Finché il regalo è da scartare c'è un solo invito ad accedere: quello del percorso «scarta». */}
-        {!toUnwrap && !giftPending && <FirstPastata status={status} />}
-
-        <div className="gift__duo">
-          <button type="button" className="gift__mascot" aria-label="La seppia" onClick={() => setTaps((t) => t + 1)}>
-            <Mascot name="seppia" size={120} className={taps % 2 ? 'gift__tap' : undefined} />
-          </button>
-          <Mascot name="scimmia" size={112} className="gift__monkey" />
-        </div>
-        <p className="gift__egg t-data" aria-live="polite">
-          {taps >= 3 ? 'Smash Bros: Seppia imbattuto, due ore di fila.' : ''}
-        </p>
-      </div>
-    </div>
-  );
-}
-
-function FirstPastata({ status }: { status: ReturnType<typeof useAuth>['status'] }) {
-  const { entries } = useDiary();
-  if (status === 'member') {
-    const first = entries.find((e) => e.number === 1);
-    return first ? (
-      <Link to={`/diario/${first.id}`} className="gift__first">
-        <BigNumber text="#001" size="sm" /> <span>La prima pastata</span>
-      </Link>
-    ) : null;
-  }
-  if (status === 'guest')
-    return (
-      <div className="gift__first gift__first--locked">
-        <p className="t-small t-muted">La foto della Pastata #001 è nel diario privato.</p>
-        <SignInButton next="/regalo" className="btn btn--outline" />
-      </div>
-    );
-  return null;
-}
-
-/** Raggruppa il codice mentre si scrive: maiuscole, gruppi di cinque. Spazi e trattini non contano per il server. */
-function formatCode(raw: string): string {
-  const s = raw.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 28);
-  const test = s.startsWith('TEST') && s.length > 4;
-  const body = test ? s.slice(4) : s;
-  const groups = body.match(/.{1,5}/g) ?? [];
-  return (test ? 'TEST-' : '') + groups.join('-');
-}
-
-function Unwrap({ onRedeemed, onPeek }: { onRedeemed: () => Promise<void>; onPeek: () => void }) {
-  const { status, user, backend, signOut } = useAuth();
-  const [params] = useSearchParams();
-  const signedIn = status === 'member' || status === 'outsider';
-  const [open, setOpen] = useState(params.get('scarta') === '1');
-  const [code, setCode] = useState('');
+  const [failed, setFailed] = useState(false);
+  const [error, setError] = useState<{ message: string; final: boolean } | null>(null);
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
 
-  const submit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!backend?.gift || busy) return;
+  const load = useCallback(async () => {
+    if (!backend?.gift) return;
+    setFailed(false);
+    try {
+      await deliverGiftCode(backend.gift.hold);
+      setGift(await backend.gift.status());
+    } catch (e) {
+      if (e instanceof BackendError && e.code === 'invalid') setError({ message: e.message, final: true });
+      else setFailed(true);
+    }
+  }, [backend]);
+
+  useEffect(() => {
+    if (status !== 'loading') void load();
+  }, [load, status]);
+
+  // Un secondo QR inquadrato con la pagina già aperta cambia solo ciò che segue «#».
+  useEffect(() => {
+    const again = () => {
+      if (!captureGiftCode()) return;
+      setGift(null);
+      setError(null);
+      void load();
+    };
+    window.addEventListener('hashchange', again);
+    return () => window.removeEventListener('hashchange', again);
+  }, [load]);
+
+  const confirm = async () => {
     setBusy(true);
     setError(null);
     try {
-      await backend.gift.redeem(code);
-      await onRedeemed();
-    } catch (err) {
-      if (err instanceof BackendError && err.code !== 'unavailable' && err.code !== 'unknown') {
-        const left = err.detail.attemptsLeft;
-        const wait = err.detail.retryAfterSec;
-        let msg = err.message;
-        if (typeof left === 'number' && left <= 2) msg += left === 0 ? ' Era l’ultimo tentativo per ora.' : ` Ti ${left === 1 ? 'resta 1 tentativo' : `restano ${left} tentativi`}.`;
-        if (err.code === 'rate_limited' && typeof wait === 'number') msg = `Troppi tentativi. Riprova tra ${Math.max(1, Math.ceil(wait / 60))} minuti.`;
-        if (err.code === 'auth') msg = 'L’accesso è scaduto: entra di nuovo con Google e riprova.';
-        setError(msg);
-      } else {
-        setError('Non riesco a contattare il server. Controlla la connessione e riprova: il codice non è stato usato.');
-      }
-    } finally {
+      await backend!.gift!.redeem();
+    } catch (e) {
+      const known = e instanceof BackendError && e.message;
+      setError({ message: known ? e.message : 'Operazione non riuscita. Controlla la connessione e riprova.', final: e instanceof BackendError && ['wrong', 'used', 'revoked', 'expired', 'missing'].includes(String(e.detail.reason)) });
       setBusy(false);
+      return;
     }
+    await refreshRole();
+    void reload();
+    toast.show('Ora puoi gestire il ricettario.');
+    navigate('/', { replace: true });
   };
 
-  if (!open)
+  if (backend && !backend.gift) return <Navigate to="/" replace />;
+  // Chi ha già confermato e inquadra di nuovo il QR non ha altro da fare qui. (Mentre si conferma ci pensa `confirm`.)
+  if (gift?.mine && !busy) return <Navigate to="/" replace />;
+
+  const home = (
+    <Link to="/" className="btn btn--outline btn--block">
+      Vai alla home
+    </Link>
+  );
+  if (failed || status === 'offline')
     return (
-      <div className="gift__actions gift__actions--live">
-        <button type="button" className="btn btn--primary btn--xl gift__open" onClick={() => setOpen(true)}>
-          Scarta il regalo
-        </button>
-        <button type="button" className="link-btn" onClick={onPeek}>
-          Prima do un’occhiata al ricettario
-        </button>
-      </div>
+      <Frame>
+        <ErrorState title="Il server non risponde" action={<button type="button" className="btn btn--ink" onClick={() => void refreshRole().then(load)}>Riprova</button>}>
+          <p>Controlla la connessione.</p>
+        </ErrorState>
+      </Frame>
     );
-  if (status === 'loading') return <p className="gift__unwrap t-small t-muted">Un momento…</p>;
-  if (!signedIn)
+  if (error?.final)
     return (
-      <div className="gift__unwrap">
-        <p>
-          <strong>Primo passo: entra con Google.</strong>
-        </p>
-        <p className="t-small t-muted">Il ricettario si lega al tuo account e diventa tuo. Poi ti chiedo il codice che trovi sulla cartolina.</p>
-        {status === 'unconfigured' || status === 'offline' ? (
-          <p className="t-small" role="alert">
-            In questo momento l’accesso non è disponibile. Riprova tra poco.
-          </p>
-        ) : (
-          <SignInButton next="/regalo?scarta=1" className="btn btn--ink btn--block" />
-        )}
-      </div>
+      <Frame>
+        <h1 className="t-h2">QR non valido</h1>
+        <p role="alert">{error.message}</p>
+        {home}
+      </Frame>
+    );
+  if (status === 'loading' || !gift) return <Loading />;
+  if (!gift.available || !gift.pending)
+    return (
+      <Frame>
+        <h1 className="t-h2">{gift.available ? 'Gestione del ricettario' : 'QR non valido'}</h1>
+        <p>{gift.available ? 'Per continuare, inquadra di nuovo il QR.' : 'Questo QR è già stato usato o non è più attivo.'}</p>
+        {home}
+      </Frame>
+    );
+  if (status !== 'user')
+    return (
+      <Frame>
+        <h1 className="t-h2">Gestione del ricettario</h1>
+        <p>Accedi con l’account con cui vuoi gestire le ricette di PASTATA?!</p>
+        <SignInButton next="/regalo" className="btn btn--ink btn--block" />
+      </Frame>
     );
   return (
-    <form className="gift__unwrap" onSubmit={(e) => void submit(e)} noValidate>
-      <label htmlFor="gift-code">
-        <strong>Scrivi il codice della cartolina</strong>
-      </label>
-      <input
-        id="gift-code"
-        className="input gift__code"
-        value={code}
-        onChange={(e) => {
-          setCode(formatCode(e.target.value));
-          setError(null);
-        }}
-        placeholder="XXXXX-XXXXX-XXXXX-XXXXX"
-        autoCapitalize="characters"
-        autoCorrect="off"
-        autoComplete="off"
-        spellCheck={false}
-        enterKeyHint="done"
-        aria-describedby="gift-code-help"
-        aria-invalid={error ? true : undefined}
-        required
-      />
-      <p id="gift-code-help" className="t-small t-muted">
-        Maiuscole o minuscole è uguale, i trattini si mettono da soli. Sei dentro come {user?.email}.{' '}
-        <button type="button" className="link-btn" onClick={() => void signOut()}>
-          Cambia account
-        </button>
-      </p>
+    <Frame>
+      <h1 className="t-h2">Gestione del ricettario</h1>
+      <p>Con questo account potrai gestire le ricette di PASTATA?!</p>
+      <div className="transfer__account">
+        <Avatar name={profile?.avatar} size={44} />
+        <span>
+          <strong>{profile?.displayName || user?.name}</strong>
+          <span className="t-small t-muted">{user?.email}</span>
+        </span>
+      </div>
       {error && (
-        <p className="gift__error t-small" role="alert">
-          {error}
+        <p className="field__error" role="alert">
+          {error.message}
         </p>
       )}
-      <button type="submit" className="btn btn--primary btn--xl gift__open" disabled={busy || code.replace(/[^A-Z0-9]/g, '').length < 20}>
-        {busy ? 'Un momento…' : 'Scarta'}
+      <button type="button" className="btn btn--primary btn--block" disabled={busy} onClick={() => void confirm()}>
+        Conferma
       </button>
-    </form>
+      <button type="button" className="link-btn" disabled={busy} onClick={() => void signIn('/regalo').catch(() => toast.show('Accesso non avviato. Controlla la connessione.', { tone: 'error' }))}>
+        Cambia account
+      </button>
+    </Frame>
   );
 }
 
-/** Dopo aver scartato: come mettere PASTATA?! sulla schermata Home. Nessuno store, è il browser a installarla. */
-function InstallHint() {
-  const { state, install, ios } = useInstall();
-  if (state === 'installed') return null;
-  return (
-    <div className="gift__unwrap gift__install">
-      <p>
-        <strong>Mettila sulla schermata Home</strong>
-      </p>
-      {state === 'available' ? (
-        <button type="button" className="btn btn--outline" onClick={() => void install()}>
-          Installa PASTATA?!
-        </button>
-      ) : ios ? (
-        <ol className="steps-plain t-small">
-          <li>Apri questa pagina in Safari.</li>
-          <li>Tocca Condividi (il quadrato con la freccia).</li>
-          <li>Scegli “Aggiungi alla schermata Home”.</li>
-        </ol>
-      ) : (
-        <ol className="steps-plain t-small">
-          <li>Apri il menu del browser (i tre puntini in alto).</li>
-          <li>Scegli “Installa app” o “Aggiungi a schermata Home”.</li>
-          <li>Conferma: si apre a schermo intero, come un’app.</li>
-        </ol>
-      )}
+const Frame = ({ children }: { children: ReactNode }) => (
+  <div className="transfer">
+    <div className="transfer__inner">
+      <Wordmark height={26} />
+      {children}
     </div>
-  );
-}
+  </div>
+);

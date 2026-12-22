@@ -16,7 +16,6 @@ main(async () => {
   add('Catalogo ricette (data/recipes.json)', existsSync(join(REPO, 'data', 'recipes.json')), 'il repository è incompleto: riscaricalo');
   add('Sito compilato (dist/)', existsSync(join(REPO, 'dist', 'index.html')) ? true : null, 'si crea da solo con npm run deploy:preview');
   add('Segreti locali (.dev.vars)', existsSync(join(REPO, '.dev.vars')) ? true : null, 'solo per provare sul computer: npm run setup:local');
-  add('Foto della Pastata #001 (private/pastata-001.jpg)', existsSync(join(REPO, 'private', 'pastata-001.jpg')) ? true : null, 'copiala in private/ quando vuoi importarla (git la ignora)');
 
   let logged = false;
   if (existsSync(join(REPO, 'node_modules', 'wrangler'))) {

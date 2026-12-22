@@ -4,6 +4,7 @@ import { fresh, noHorizontalOverflow, SLUG } from './helpers';
 test('PWA: manifest valido e service worker generato', async ({ request }) => {
   const m = await (await request.get('/manifest.webmanifest')).json();
   expect(m.name).toBe('PASTATA?!');
+  expect(m.description).toBe('Ricette di pasta per ogni occasione.');
   expect(m.display).toBe('standalone');
   const sizes = m.icons.map((i: { sizes: string; purpose: string }) => `${i.sizes}:${i.purpose}`);
   expect(sizes).toEqual(expect.arrayContaining(['192x192:any', '512x512:any', '512x512:maskable']));
@@ -46,18 +47,18 @@ test('tema scuro dal profilo', async ({ page }) => {
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
 });
 
-test('pagina regalo: noindex, dedica, apertura del ricettario', async ({ page }) => {
+test('conferma della gestione: noindex, e senza un QR non propone niente da confermare', async ({ page }) => {
   await fresh(page, '/regalo');
   await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', /noindex/);
-  await expect(page.getByText('DI SEPPIA.')).toBeVisible();
-  await expect(page.getByText(/\d+ paste da provare\./)).toBeVisible();
-  await page.getByRole('button', { name: 'Apri il ricettario' }).click();
+  await expect(page.getByRole('heading', { name: 'QR non valido' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Conferma' })).toHaveCount(0);
+  await page.getByRole('link', { name: 'Vai alla home' }).click();
   await expect(page).toHaveURL(/\/$/);
 });
 
 test('404 curata', async ({ page }) => {
   await page.goto('/non-esiste');
-  await expect(page.getByRole('heading', { name: 'Questa pagina non esiste' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Pagina non trovata' })).toBeVisible();
 });
 
 for (const [w, h] of [
@@ -83,6 +84,6 @@ for (const [w, h] of [
 
 test('build live: la pagina della demo non esiste e non c\'è banner demo', async ({ page }) => {
   await page.goto('/demo');
-  await expect(page.getByRole('heading', { name: 'Questa pagina non esiste' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Pagina non trovata' })).toBeVisible();
   await expect(page.getByText(/Modalità demo/i)).toHaveCount(0);
 });

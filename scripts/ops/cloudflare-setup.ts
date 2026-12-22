@@ -7,7 +7,7 @@
  *   Collega il Worker al dominio definitivo: indirizzo unico ammesso per l'API, niente più indirizzo workers.dev.
  *   Vale dal deploy successivo. `--domain none` torna all'indirizzo workers.dev.
  *   Con `--keep-workers-dev https://pastata.<nome>.workers.dev` restano validi entrambi gli indirizzi
- *   (serve solo se un QR già stampato punta all'indirizzo workers.dev).
+ *   (serve solo se qualcuno usa già l'indirizzo workers.dev).
  *
  * Entrambi si possono rilanciare: non creano doppioni e non cancellano nulla.
  */

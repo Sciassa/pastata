@@ -2,16 +2,15 @@ import { describe, expect, it } from 'vitest';
 import { makeRecipe } from '@/test/fixtures';
 import { scaleIngredients, formatQuantity, formatNumber, scalingNotes, servingsFromParam } from './scaling';
 import { speedFromMinutes, ratingLabel } from './ratings';
-import { applyFilters, EMPTY_FILTERS, filtersToParams, paramsToFilters, searchScore } from './filters';
+import { activeFilterCount, applyFilters, currentFilters, EMPTY_FILTERS, filtersToParams, hasRetiredParams, paramsToFilters, searchScore, type Filters } from './filters';
 import { drawRecipe, seeded } from './draw';
 import { aggregate, shoppingText } from './shopping';
 import { matchPantry } from './pantry';
 import { normalizeIngredient, dietFlags, shoppingCategory } from './ingredients';
 import { findDuplicates } from './dedup';
 import { countActive, reconcile } from './reconcile';
-import { canonicalUrl, slugify, shortHash } from './text';
+import { canonicalUrl, counted, plural, slugify, shortHash } from './text';
 import { CATEGORIES, DIETS, type Ingredient } from './schema';
-import { DEFAULT_STORY, readStory, storyParts } from './settings';
 import { classifyAvailability } from './availability';
 
 describe('porzioni (M07: lineare dalla base, arrotondato solo a video)', () => {
@@ -319,36 +318,6 @@ describe('testo', () => {
   });
 });
 
-describe('la nostra storia', () => {
-  it('senza testo salvato usa il nuovo testo di partenza', () => {
-    expect(readStory(null).text).toBe(DEFAULT_STORY);
-    expect(readStory({ text: '   ' }).text).toBe(DEFAULT_STORY);
-  });
-  it('il vecchio testo di partenza, salvato identico, passa al nuovo', () => {
-    const legacy = [
-      'Le pastate sono nate a cena, a casa della zia di Seppia.',
-      'Da lì è diventata un’abitudine: una sera, una padella, una pasta sfiziosa e veloce, spesso vista sui social.',
-      'Finora ne abbiamo fatte tre o quattro, tutte riuscite. Le ricette precise non le abbiamo segnate: si aggiungono al diario quando tornano in mente.',
-    ].join('\n\n');
-    expect(readStory({ text: legacy }).text).toBe(DEFAULT_STORY);
-  });
-  it('il testo di partenza con la burrata (sbagliata) passa a quello con la robiola', () => {
-    const wrong = DEFAULT_STORY.replace('e robiola.', 'e burrata.');
-    expect(wrong).not.toBe(DEFAULT_STORY);
-    expect(readStory({ text: wrong }).text).toBe(DEFAULT_STORY);
-    expect(DEFAULT_STORY).toContain('Crema di peperoni, speck croccante e robiola.');
-  });
-  it('un testo personalizzato non viene mai sovrascritto', () => {
-    expect(readStory({ text: 'Scritto da Seppia.' }).text).toBe('Scritto da Seppia.');
-  });
-  it('divide titolo, corpo e chiusa', () => {
-    const p = storyParts(DEFAULT_STORY);
-    expect(p.headline).toBe('Tutto è iniziato con una pasta.');
-    expect(p.closing).toBe('Il resto è ancora da cucinare.');
-    expect(p.body).toHaveLength(4);
-    expect(storyParts('Uno.\n\nDue.')).toEqual({ headline: 'Uno.', body: ['Due.'], closing: null });
-  });
-});
 
 describe('reperibilità', () => {
   const ing = (name: string, optional = false) => ({ name, optional });
@@ -364,12 +333,21 @@ describe('reperibilità', () => {
     expect(classifyAvailability([ing('panko', true)]).level).toBe('A');
     expect(classifyAvailability([ing('kefalotyri o pecorino grattugiato')]).level).toBe('A');
   });
-  it('filtro e URL', () => {
+  it('i filtri tolti (spesa, ricettario originale) non nascondono più ricette: né dagli indirizzi, né dai filtri salvati', () => {
     const plain = makeRecipe();
     const exotic = makeRecipe({ availability: { level: 'C', adaptedLevel: 'A', special: [] } });
-    const f = { ...EMPTY_FILTERS, availMax: 'B' as const };
-    expect(applyFilters([plain, exotic], f)).toEqual([plain]);
-    expect(paramsToFilters(filtersToParams(f), { categories: [], diets: [] }).availMax).toBe('B');
+    const old = new URLSearchParams('spesa=A&da=originale&minuti=120');
+    expect(hasRetiredParams(old)).toBe(true);
+    const f = paramsToFilters(old, { categories: [], diets: [] });
+    expect(f).toEqual({ ...EMPTY_FILTERS, timeMax: 120 });
+    expect(filtersToParams(f).toString()).toBe('minuti=120');
+    expect(hasRetiredParams(new URLSearchParams('da=seppia&minuti=20'))).toBe(false);
+    const saved = currentFilters({ ...EMPTY_FILTERS, timeMax: 120, availMax: 'A', from: 'originale' } as unknown as Filters);
+    expect(saved).toEqual({ ...EMPTY_FILTERS, timeMax: 120 });
+    expect(activeFilterCount(saved)).toBe(1);
+    expect(applyFilters([plain, exotic], saved)).toHaveLength(2);
+    // Salvati da una versione che non aveva ancora tutti i campi, oppure ancora validi
+    expect(currentFilters({ ingredients: ['limone'], categories: [], from: 'seppia' } as unknown as Filters)).toEqual({ ...EMPTY_FILTERS, ingredients: ['limone'], from: 'seppia' });
   });
 });
 
@@ -396,5 +374,12 @@ describe('conteggio delle ricette attive: uno solo per app e database', () => {
       { ...row('n1', 'custom', 'active'), data: { ...makeRecipe({ id: 'n1', slug: 'n1', number: 9 }) }, updated_at: '2026-12-16T11:00:00Z' },
     ];
     expect(reconcile(stat, rows).recipes.length).toBe(countActive(S, rows));
+  });
+});
+
+describe('concordanze dei contatori', () => {
+  it('uno al singolare; zero e gli altri al plurale', () => {
+    expect([0, 1, 2, 21].map((n) => counted(n, 'ricordo', 'ricordi'))).toEqual(['0 ricordi', '1 ricordo', '2 ricordi', '21 ricordi']);
+    expect(plural(1, 'preferita', 'preferite')).toBe('preferita');
   });
 });

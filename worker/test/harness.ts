@@ -10,6 +10,8 @@ import worker from '../index';
 import type { Env } from '../env';
 import { createFakeOidc, DEFAULT_ACCOUNTS, type FakeAccount, type FakeOidc } from '../../scripts/dev/fake-oidc';
 import { resetJwksCache } from '../lib/oidc';
+import { generateGiftCode } from '../../src/domain/gift-code';
+import { registerSql } from '../../scripts/lib/gift-qr';
 
 export const ORIGIN = 'https://prova.pastata.test';
 const providers = new Map<string, FakeOidc>();
@@ -54,10 +56,16 @@ export interface Browser {
   login(account: string | FakeAccount, next?: string): Promise<Response>;
 }
 
-export async function createHarness(vars: Partial<Env> = {}): Promise<Harness> {
+export interface HarnessOptions {
+  /** Dati da scrivere PRIMA di una certa migrazione (nome del file): serve a provare l'aggiornamento di un database già in uso. */
+  before?: Record<string, (db: D1Database, photos: KVNamespace) => Promise<void>>;
+}
+
+export async function createHarness(vars: Partial<Env> = {}, opts: HarnessOptions = {}): Promise<Harness> {
   const mf = await getPlatformProxy<{ DB: D1Database; PHOTOS: KVNamespace }>({ configPath: join(import.meta.dirname, 'wrangler.test.jsonc'), persist: false });
   const bindings = mf.env;
   for (const file of readdirSync(MIGRATIONS).filter((f) => f.endsWith('.sql')).sort()) {
+    await opts.before?.[file]?.(bindings.DB, bindings.PHOTOS);
     for (const stmt of splitSql(readFileSync(join(MIGRATIONS, file), 'utf8'))) await bindings.DB.prepare(stmt).run();
   }
   // Ogni banco ha il suo provider finto con il suo indirizzo: più banchi possono convivere nello stesso file di test.
@@ -82,7 +90,6 @@ export async function createHarness(vars: Partial<Env> = {}): Promise<Harness> {
     GOOGLE_CLIENT_ID: 'client-di-prova.apps.googleusercontent.com',
     GOOGLE_CLIENT_SECRET: 'segreto-di-prova',
     SESSION_SECRET: 'x'.repeat(48),
-    GIFT_PEPPER: 'p'.repeat(48),
     OIDC_TEST_ISSUER: issuer,
     ...vars,
   };
@@ -155,6 +162,27 @@ export async function bootstrapOwner(h: Harness, account = 'prova-pietro'): Prom
   return b;
 }
 
+/** Quello che fa `npm run gift:qr`: un codice nuovo, registrato a nome di chi gestisce il ricettario. Restituisce il codice. */
+export async function newGift(h: Harness, createdBy: Browser | null = null): Promise<string> {
+  const code = generateGiftCode(h.env);
+  const by = createdBy ? (await createdBy.json<{ user: { id: string } }>('/api/me')).body.user.id : null;
+  for (const sql of await registerSql({ env: h.env.ENVIRONMENT, code, createdBy: by, now: new Date().toISOString(), id: crypto.randomUUID() })) await h.env.DB.prepare(sql).run();
+  return code;
+}
+
+export interface RedeemResult {
+  ok?: boolean;
+  already?: boolean;
+  error?: { code: string; message: string; reason?: string; retryAfterSec?: number };
+}
+/** Quello che fa la pagina aperta dal QR: consegna il codice. */
+export const holdGift = (b: Browser, code: string) => b.json<RedeemResult>('/api/gift/hold', { method: 'POST', json: { code } });
+export const confirmGift = (b: Browser) => b.json<RedeemResult>('/api/gift/redeem', { method: 'POST' });
+export async function redeemGift(b: Browser, code: string) {
+  const held = await holdGift(b, code);
+  return held.status === 200 ? confirmGift(b) : held;
+}
+
 /** Invita un account con un ruolo e lo fa entrare. */
 export async function joinAs(h: Harness, owner: Browser, account: string, role: 'member' | 'collaborator' | 'owner' = 'member'): Promise<Browser> {
   const acc = DEFAULT_ACCOUNTS.find((a) => a.sub === account)!;
@@ -162,6 +190,37 @@ export async function joinAs(h: Harness, owner: Browser, account: string, role: 
   const b = h.browser();
   await b.login(account);
   return b;
+}
+
+/** Entra con Google senza alcun invito (come chiunque) e sceglie il proprio username. */
+export async function enter(h: Harness, account: string, username: string): Promise<Browser> {
+  const b = h.browser();
+  await b.login(account);
+  await setUsername(b, username);
+  return b;
+}
+
+export async function setUsername(b: Browser, username: string): Promise<void> {
+  const res = await b.json('/api/me/profile', { method: 'PATCH', json: { username } });
+  if (res.status !== 200) throw new Error(`username «${username}» rifiutato: ${res.status} ${JSON.stringify(res.body)}`);
+}
+
+/** `a` chiede l'amicizia a `b`, che accetta. */
+export async function befriend(a: Browser, aName: string, b: Browser, bName: string): Promise<void> {
+  const req = await a.json('/api/friends/requests', { method: 'POST', json: { username: bName } });
+  if (req.status !== 200) throw new Error(`richiesta a ${bName}: ${req.status}`);
+  const ok = await b.json(`/api/friends/requests/${aName}`, { method: 'POST' });
+  if (ok.status !== 200) throw new Error(`accettazione di ${aName}: ${ok.status}`);
+}
+
+/** Chi ha scritto il ricordo invita gli amici indicati (elenco completo); quelli passati come browser accettano. */
+export async function shareMemory(owner: Browser, entryId: string, usernames: string[], accepting: Browser[] = []): Promise<void> {
+  const res = await owner.json(`/api/diary/${entryId}/people`, { method: 'PUT', json: { usernames } });
+  if (res.status !== 200) throw new Error(`invito: ${res.status} ${JSON.stringify(res.body)}`);
+  for (const b of accepting) {
+    const ok = await b.json(`/api/diary/${entryId}/invite`, { method: 'POST' });
+    if (ok.status !== 200) throw new Error(`accettazione dell'invito: ${ok.status}`);
+  }
 }
 
 /** WebP minimo valido (VP8 lossy, 1 KB circa) con dimensioni a scelta: basta per i controlli del server. */

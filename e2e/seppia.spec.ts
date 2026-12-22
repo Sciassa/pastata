@@ -20,8 +20,11 @@ const GOOD = {
 const INVENTED = { ...GOOD, steps: [...GOOD.steps.slice(0, 2), { text: 'Alla fine aggiungi il prezzemolo e una grattugiata di pecorino.', minutes: null, timerMin: null, technique: null }] };
 
 type Hooks = { login: (e: string, r: string | null, n: string, o?: { seppia?: boolean }) => void; logout: () => void; setTestModel: (o: unknown) => void };
-const hooks = (page: Page, fn: (h: Hooks, arg: unknown) => void, arg?: unknown) =>
-  page.evaluate(([f, a]) => new Function('h', 'a', `return (${f})(h, a)`)((window as unknown as { __pastataE2E: Hooks }).__pastataE2E, a), [fn.toString(), arg] as const);
+const hooks = async (page: Page, fn: (h: Hooks, arg: unknown) => void, arg?: unknown) => {
+  // Subito dopo un cambio di pagina il backend di prova può non essere ancora caricato: si aspetta.
+  await page.waitForFunction(() => '__pastataE2E' in window);
+  return page.evaluate(([f, a]) => new Function('h', 'a', `return (${f})(h, a)`)((window as unknown as { __pastataE2E: Hooks }).__pastataE2E, a), [fn.toString(), arg] as const);
+};
 
 async function loginSeppia(page: Page) {
   await page.waitForFunction(() => '__pastataE2E' in window);
@@ -45,18 +48,17 @@ test('sezione pubblica: chiunque legge la ricetta di esempio con il suo segno, n
   await page.locator('.seppia-banner').click();
   await expect(page).toHaveURL(/\/le-ricette-di-seppia$/);
   await expect(page.getByRole('heading', { level: 1, name: 'Le ricette di Seppia' })).toBeVisible();
-  await expect(page.getByText('Le sue invenzioni, i suoi esperimenti, le sue pastate.')).toBeVisible();
   await expect(page.locator('.card')).toHaveCount(1);
   await expect(page.locator('.card .seppia-badge')).toContainText('di Seppia');
-  await expect(page.getByRole('link', { name: /Scrivi una ricetta/ })).toHaveCount(0);
-  await expect(page.getByText('Il tuo quaderno')).toHaveCount(0);
+  await expect(page.getByRole('link', { name: /Aggiungi ricetta/ })).toHaveCount(0);
+  await expect(page.locator('.seppia-notebook')).toHaveCount(0);
   await noHorizontalOverflow(page);
 
   // scheda: provenienza dichiarata, nessuna fonte esterna finta, nessun comando di modifica
   await page.locator('.card a').first().click();
   await expect(page).toHaveURL(new RegExp(`/ricette/${EXAMPLE}$`));
-  await expect(page.locator('.seppia-origin')).toContainText('Una ricetta di esempio');
-  await expect(page.locator('.seppia-origin')).toContainText('preparata Pietro come esempio');
+  await expect(page.locator('.seppia-origin')).toContainText('Ricetta di esempio');
+  await expect(page.locator('body')).not.toContainText('Pietro');
   await expect(page.getByText(/Fonte verificata|Leggi l’originale/)).toHaveCount(0);
   await expect(page.getByRole('link', { name: /Modifica/ })).toHaveCount(0);
   await expect(page.locator('body')).not.toContainText('€');
@@ -72,18 +74,23 @@ test('sezione pubblica: chiunque legge la ricetta di esempio con il suo segno, n
   await expect(page).toHaveURL(/da=seppia/);
   if (isMobile) await page.getByRole('button', { name: /Mostra 1 ricetta/ }).click();
   await expect(page.locator('.results-count')).toHaveText('1 ricetta');
-  await page.goto('/ricette?da=originale');
-  await expect(page.locator('.results-count')).toHaveText(`${total - 1} ricette`);
+  // si spegne con lo stesso comando e tornano tutte
+  if (isMobile) await page.getByRole('button', { name: /Filtri/ }).click();
+  await expect(scope.getByRole('button', { name: 'Le ricette di Seppia' })).toHaveAttribute('aria-pressed', 'true');
+  await scope.getByRole('button', { name: 'Le ricette di Seppia' }).click();
+  if (isMobile) await page.getByRole('button', { name: /^Mostra / }).click();
+  await expect(page.locator('.results-count')).toHaveText(`${total} ricette`);
+  await expect(page).not.toHaveURL(/da=/);
 
   // l'editor non si apre: né da ospite, né da chi ha un ruolo ma non ha ricevuto il regalo
   await page.goto('/le-ricette-di-seppia/nuova');
-  await expect(page.getByRole('heading', { name: 'Questa parte è solo di Seppia' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Accesso riservato' })).toBeVisible();
   await loginAs(page, 'pietro@test.local', 'owner', 'Pietro');
   await page.goto(`/le-ricette-di-seppia/${EXAMPLE}/modifica`);
-  await expect(page.getByRole('heading', { name: 'Questa parte è solo di Seppia' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Accesso riservato' })).toBeVisible();
   await page.goto('/le-ricette-di-seppia');
   await expect(page.locator('.card')).toHaveCount(1);
-  await expect(page.getByRole('link', { name: /Scrivi una ricetta/ })).toHaveCount(0);
+  await expect(page.getByRole('link', { name: /Aggiungi ricetta/ })).toHaveCount(0);
   // nel pannello la ricetta di Seppia compare, ma senza comandi per modificarla, archiviarla o eliminarla
   await page.goto('/admin');
   await page.getByRole('tab', { name: /Ricette/ }).click();
@@ -102,12 +109,12 @@ test('Seppia scrive una ricetta: bozza, ripresa, riscrittura, pubblicazione, mod
 
   // --- bozza: si scrive un pezzo, si esce, si riprende ---
   await page.goto('/le-ricette-di-seppia');
-  await page.getByRole('link', { name: /Scrivi una ricetta/ }).click();
+  await page.getByRole('link', { name: /Aggiungi ricetta/ }).click();
   await expect(page).toHaveURL(/\/le-ricette-di-seppia\/[\w-]+\/modifica$/);
   const editUrl = page.url();
-  await page.getByLabel('Come si chiama').fill('Rigatoni di mezzanotte');
-  await page.getByLabel('In due righe').fill('Aglio, olio e peperoncino, ma con i rigatoni: la pasta di quando si torna tardi.');
-  await page.getByLabel(/La sua storia/).fill('Nata una sera che gli spaghetti erano finiti.');
+  await page.getByLabel('Titolo').fill('Rigatoni di mezzanotte');
+  await page.getByLabel('Descrizione breve').fill('Aglio, olio e peperoncino, ma con i rigatoni: la pasta di quando si torna tardi.');
+  await page.getByLabel(/Note personali/).fill('Nata una sera che gli spaghetti erano finiti.');
   await page.getByLabel('Formato di pasta').selectOption('rigatoni');
   await saved(page);
   await noHorizontalOverflow(page);
@@ -119,7 +126,7 @@ test('Seppia scrive una ricetta: bozza, ripresa, riscrittura, pubblicazione, mod
   await expect(page.locator('.card')).toHaveCount(1); // la bozza non è pubblica
   await notebook.getByRole('link', { name: /Rigatoni di mezzanotte/ }).click();
   await expect(page).toHaveURL(editUrl);
-  await expect(page.getByLabel('Come si chiama')).toHaveValue('Rigatoni di mezzanotte');
+  await expect(page.getByLabel('Titolo')).toHaveValue('Rigatoni di mezzanotte');
 
   // --- ingredienti ---
   await next(page);
@@ -134,23 +141,23 @@ test('Seppia scrive una ricetta: bozza, ripresa, riscrittura, pubblicazione, mod
   await next(page);
   const go = page.getByRole('button', { name: /Riscrivi in stile PASTATA/ });
   await expect(go).toBeDisabled();
-  await page.getByRole('textbox', { name: 'Racconta come la prepari' }).fill(TEXT);
+  await page.getByRole('textbox', { name: 'Descrivi la preparazione' }).fill(TEXT);
   await go.click();
   const proposal = page.getByLabel('Proposta di riscrittura');
   await expect(proposal.getByRole('heading', { name: 'Riordino automatico' })).toBeVisible();
   await expect(proposal).toContainText('riordino automatico'); // non si spaccia per riscrittura
   await proposal.getByRole('button', { name: 'Usa questa versione' }).click();
   await expect(page.getByLabel('Passaggio 1', { exact: true })).toHaveValue(/aglio a fettine/i);
-  await expect(page.getByRole('textbox', { name: 'Racconta come la prepari' })).toHaveValue(TEXT); // il racconto non si tocca
+  await expect(page.getByRole('textbox', { name: 'Descrivi la preparazione' })).toHaveValue(TEXT); // il racconto non si tocca
 
   // una proposta che inventa un ingrediente non si può applicare così com'è
   await hooks(page, (h, out) => h.setTestModel(out), INVENTED);
   await go.click();
   await expect(proposal.getByRole('heading', { name: 'La proposta' })).toBeVisible();
-  await expect(proposal.getByText('Qualcosa non torna con quello che hai scritto')).toBeVisible();
+  await expect(proposal.getByText('La proposta non corrisponde al testo originale')).toBeVisible();
   await expect(proposal.locator('.rewrite__flag').first()).toContainText('pecorino');
   await expect(proposal.getByRole('button', { name: 'Usa questa versione' })).toBeDisabled();
-  await proposal.getByRole('button', { name: 'Confronta con il tuo racconto' }).click();
+  await proposal.getByRole('button', { name: 'Confronta con il testo originale' }).click();
   await expect(proposal.locator('.rewrite__original-text')).toHaveText(TEXT);
   await noHorizontalOverflow(page);
   await proposal.getByRole('button', { name: 'Torna all’originale' }).click();
@@ -162,11 +169,11 @@ test('Seppia scrive una ricetta: bozza, ripresa, riscrittura, pubblicazione, mod
   await expect(proposal.getByRole('heading', { name: 'La proposta' })).toBeVisible();
   await expect(proposal.locator('.rewrite__steps li')).toHaveCount(3);
   await proposal.getByRole('button', { name: 'Usa questa versione' }).click();
-  const confirm = page.getByRole('dialog', { name: 'Sostituire i passaggi che hai già scritto?' });
-  await confirm.getByRole('button', { name: 'Sì, sostituisci' }).click();
+  const confirm = page.getByRole('dialog', { name: 'Sostituire i passaggi?' });
+  await confirm.getByRole('button', { name: 'Sostituisci' }).click();
   await expect(page.getByLabel('Passaggio 1', { exact: true })).toHaveValue(GOOD.steps[0]!.text);
   await expect(page.getByLabel('Passaggio 3', { exact: true })).toHaveValue('Alla fine aggiungi il prezzemolo.');
-  await expect(page.getByRole('button', { name: 'Rimetti i passaggi di prima' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Ripristina i passaggi precedenti' })).toBeVisible();
   // correzione a mano di un passaggio
   await page.getByLabel('Passaggio 3', { exact: true }).fill('Alla fine aggiungi il prezzemolo tritato e servi subito.');
   await saved(page);
@@ -175,13 +182,13 @@ test('Seppia scrive una ricetta: bozza, ripresa, riscrittura, pubblicazione, mod
   await next(page);
   await page.getByLabel('Preparazione (min)').fill('5');
   await page.getByLabel('Cottura (min)').fill('13');
-  const total = page.getByRole('group', { name: 'Tempo in tutto' });
+  const total = page.getByRole('group', { name: 'Tempo totale' });
   await expect(total).toContainText('18 min');
-  await total.getByRole('radio', { name: 'Lo decido io' }).click();
-  await total.getByLabel('Tempo in tutto, in minuti').fill('15');
-  await expect(total).toContainText('Il calcolo darebbe: 18 min');
-  await page.getByRole('group', { name: 'Quanto costa' }).getByRole('radio', { name: /^1/ }).click();
-  await page.getByRole('group', { name: 'Quanto è difficile' }).getByRole('radio', { name: /^1/ }).click();
+  await total.getByRole('radio', { name: 'Imposta a mano' }).click();
+  await total.getByLabel('Tempo totale, in minuti').fill('15');
+  await expect(total).toContainText('Valore calcolato: 18 min');
+  await page.getByRole('group', { name: 'Costo' }).getByRole('radio', { name: /^1/ }).click();
+  await page.getByRole('group', { name: 'Difficoltà' }).getByRole('radio', { name: /^1/ }).click();
   await expect(page.getByRole('group', { name: 'Allergeni' })).toContainText('Glutine');
 
   // --- da bere e disegno ---
@@ -221,7 +228,7 @@ test('Seppia scrive una ricetta: bozza, ripresa, riscrittura, pubblicazione, mod
   await page.goto('/spesa');
   await expect(page.locator('.shop-item').filter({ hasText: 'rigatoni' })).toContainText('300 g');
   await page.goto(`/ricette/${slug}/cucina`);
-  await page.getByRole('button', { name: /Si parte/ }).click();
+  await page.getByRole('button', { name: /Inizia/ }).click();
   await expect(page.getByText('Passaggio 1 di 3')).toBeVisible();
   await expect(page.getByRole('button', { name: /Avvia timer/ })).toBeVisible();
   await noHorizontalOverflow(page);
@@ -233,8 +240,8 @@ test('Seppia scrive una ricetta: bozza, ripresa, riscrittura, pubblicazione, mod
   await page.goto('/le-ricette-di-seppia');
   await expect(page.locator('.card')).toHaveCount(2);
   await expect(page.locator('.card').first()).toContainText('Rigatoni di mezzanotte'); // le ultime scritte per prime
-  await expect(page.getByText('Il tuo quaderno')).toHaveCount(0);
-  await page.getByPlaceholder('Ricetta o ingrediente').fill('rigatoni');
+  await expect(page.locator('.seppia-notebook')).toHaveCount(0);
+  await page.locator('#main').getByPlaceholder('Ricetta o ingrediente').fill('rigatoni');
   await expect(page.locator('.card')).toHaveCount(1);
   await page.goto(`/ricette/${slug}`);
   await expect(page.getByRole('link', { name: /Modifica/ })).toHaveCount(0);
@@ -244,7 +251,7 @@ test('Seppia scrive una ricetta: bozza, ripresa, riscrittura, pubblicazione, mod
   await page.goto(`/ricette/${slug}`);
   await page.getByRole('link', { name: /Modifica/ }).click();
   await expect(page).toHaveURL(editUrl);
-  await page.getByLabel('Come si chiama').fill('Rigatoni di mezzanotte (versione due)');
+  await page.getByLabel('Titolo').fill('Rigatoni di mezzanotte (versione due)');
   await saved(page);
   await page.goto('/le-ricette-di-seppia');
   await expect(page.locator('.seppia-notebook .pill')).toHaveText('Modifiche da pubblicare');
@@ -260,7 +267,7 @@ test('Seppia scrive una ricetta: bozza, ripresa, riscrittura, pubblicazione, mod
   await page.goto(editUrl);
   await page.getByRole('button', { name: /^6/ }).click();
   await page.getByRole('button', { name: 'Archivia', exact: true }).click();
-  await expect(page.getByText('Archiviata: non è nel ricettario.')).toBeVisible();
+  await expect(page.getByText('Archiviata, non visibile nel ricettario.')).toBeVisible();
   await page.goto('/le-ricette-di-seppia');
   await expect(page.locator('.card')).toHaveCount(1);
   await expect(page.locator('.seppia-notebook .pill')).toHaveText('Archiviata');
@@ -276,11 +283,11 @@ test('Seppia scrive una ricetta: bozza, ripresa, riscrittura, pubblicazione, mod
   await page.getByRole('button', { name: 'Elimina la ricetta' }).click();
   const del = page.getByRole('dialog', { name: 'Eliminare questa ricetta?' });
   await expect(del).toContainText('Non si può annullare');
-  await del.getByRole('button', { name: 'Sì, elimina' }).click();
+  await del.getByRole('button', { name: 'Elimina', exact: true }).click();
   await expect(page).toHaveURL(/\/le-ricette-di-seppia$/);
   await expect(page.locator('.card')).toHaveCount(1);
   await page.goto(`/ricette/${slug}`);
-  await expect(page.getByText("Questa ricetta non c'è")).toBeVisible();
+  await expect(page.getByText("Ricetta non trovata")).toBeVisible();
 });
 
 test('la ricetta di esempio è di Seppia: la modifica, la elimina, e non torna da sola', async ({ page }) => {
@@ -288,45 +295,45 @@ test('la ricetta di esempio è di Seppia: la modifica, la elimina, e non torna d
   await loginSeppia(page);
   await page.goto(`/ricette/${EXAMPLE}`);
   await page.getByRole('link', { name: /Modifica/ }).click();
-  await expect(page.getByLabel('Come si chiama')).toHaveValue('Spaghetti aglio, olio e peperoncino');
+  await expect(page.getByLabel('Titolo')).toHaveValue('Spaghetti aglio, olio e peperoncino');
   // il racconto di una ricetta già scritta è vuoto: i passaggi ci sono già e si modificano a mano
   await page.getByRole('button', { name: /^3/ }).click();
   await expect(page.getByLabel('Passaggio 1', { exact: true })).toHaveValue(/Porta a bollore/);
   await page.getByRole('button', { name: /^6/ }).click();
   await page.getByRole('button', { name: 'Elimina la ricetta' }).click();
-  await page.getByRole('dialog', { name: 'Eliminare questa ricetta?' }).getByRole('button', { name: 'Sì, elimina' }).click();
-  await expect(page.getByRole('heading', { name: 'Il quaderno è ancora bianco' })).toBeVisible();
+  await page.getByRole('dialog', { name: 'Eliminare questa ricetta?' }).getByRole('button', { name: 'Elimina', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Nessuna ricetta pubblicata' })).toBeVisible();
   await page.reload();
-  await expect(page.getByRole('heading', { name: 'Il quaderno è ancora bianco' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Nessuna ricetta pubblicata' })).toBeVisible();
   await expect(page.locator('.card')).toHaveCount(0);
   await page.goto('/ricette');
   await expect(page.locator('.seppia-link')).toHaveCount(0);
   await page.goto(`/ricette/${EXAMPLE}`);
-  await expect(page.getByText("Questa ricetta non c'è")).toBeVisible();
+  await expect(page.getByText("Ricetta non trovata")).toBeVisible();
   // per chi non ha fatto l'accesso la sezione resta, con il suo stato vuoto curato
   await hooks(page, (h) => h.logout());
   await page.goto('/le-ricette-di-seppia');
-  await expect(page.getByRole('heading', { name: 'Ancora nessuna ricetta' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Nessuna ricetta pubblicata' })).toBeVisible();
 });
 
 test('due dispositivi: una modifica fatta altrove non viene sovrascritta in silenzio', async ({ page, context }) => {
   await fresh(page, '/le-ricette-di-seppia');
   await loginSeppia(page);
   await page.goto(`/le-ricette-di-seppia/${EXAMPLE}/modifica`);
-  await expect(page.getByLabel('Come si chiama')).toHaveValue(/Spaghetti/);
+  await expect(page.getByLabel('Titolo')).toHaveValue(/Spaghetti/);
   // «altro dispositivo»: una seconda scheda salva per prima
   const other = await context.newPage();
   await other.goto(`/le-ricette-di-seppia/${EXAMPLE}/modifica`);
-  await other.getByLabel('In due righe').fill('Cambiata dal telefono.');
+  await other.getByLabel('Descrizione breve').fill('Cambiata dal telefono.');
   await saved(other);
   await other.close();
   // la prima scheda, rimasta indietro, prova a salvare
-  await page.getByLabel('Come si chiama').fill('Spaghetti cambiati dal computer');
+  await page.getByLabel('Titolo').fill('Spaghetti cambiati dal computer');
   await expect(page.getByText('Questa ricetta è cambiata da un altro dispositivo.')).toBeVisible({ timeout: 10_000 });
-  await expect(page.locator('.save-badge')).toHaveText('In attesa della tua scelta');
+  await expect(page.locator('.save-badge')).toHaveText('In attesa di una scelta');
   await page.getByRole('button', { name: 'Carica l’ultima versione' }).click();
-  await expect(page.getByLabel('In due righe')).toHaveValue('Cambiata dal telefono.');
-  await expect(page.getByLabel('Come si chiama')).toHaveValue('Spaghetti aglio, olio e peperoncino');
+  await expect(page.getByLabel('Descrizione breve')).toHaveValue('Cambiata dal telefono.');
+  await expect(page.getByLabel('Titolo')).toHaveValue('Spaghetti aglio, olio e peperoncino');
   await saved(page);
 });
 
@@ -351,7 +358,7 @@ test('backup dal pannello: Seppia scarica anche il suo quaderno; «Ripristina» 
 
   // lo stesso file, reimportato: prima si fermava sulla ricetta di Seppia, che il server rifiuta da questa strada
   await page.locator('input[type=file]').setInputFiles(path);
-  await expect(page.getByText('Le ricette di Seppia non sono state toccate.')).toBeVisible();
+  await expect(page.getByText('Le ricette di Seppia non sono state modificate.')).toBeVisible();
   await page.goto(`/ricette/${EXAMPLE}`);
   await expect(page.getByRole('heading', { level: 1, name: /Spaghetti aglio, olio e peperoncino/ })).toBeVisible();
 });

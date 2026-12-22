@@ -4,7 +4,7 @@
  * qualità linguistica di un modello vero: quella si prova solo con Workers AI reale (docs/M10_AI_REWRITE.md).
  */
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
-import { bootstrapOwner, createHarness, type Browser, type Harness } from './harness';
+import { bootstrapOwner, createHarness, type Browser, type Harness, newGift, redeemGift } from './harness';
 import { EXAMPLE_DRAFT } from '../../src/domain/personal-example';
 import { PersonalDraftSchema } from '../../src/domain/personal';
 import { STYLE_VERSION, type ModelOutput, type RewriteResult } from '../../src/domain/rewrite';
@@ -58,10 +58,10 @@ async function setup(vars: Record<string, string> = {}, withAi = true) {
   h = await createHarness({ ...(withAi ? { AI: ai.binding } : {}), ...vars });
   all.push(h);
   const pietro = await bootstrapOwner(h);
-  const code = (await pietro.json<{ code: string }>('/api/admin/gift', { method: 'POST', json: {} })).body.code;
+  const code = await newGift(h, pietro);
   seppia = h.browser();
   await seppia.login('prova-seppia');
-  expect((await seppia.json('/api/gift/redeem', { method: 'POST', json: { code } })).status).toBe(200);
+  expect((await redeemGift(seppia, code)).status).toBe(200);
   const draft = PersonalDraftSchema.parse({ ...EXAMPLE_DRAFT, title: 'Spaghetti di mezzanotte', story: 'La facevamo dopo il calcetto.', notes: 'Nota privata che il modello non deve vedere.', link: 'https://esempio.test/idea', steps: [] });
   id = (await seppia.json<{ id: string }>('/api/seppia/recipes', { method: 'POST', json: { draft, originalText: TEXT } })).body.id;
 }

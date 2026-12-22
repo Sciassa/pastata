@@ -1,5 +1,10 @@
 # PASTATA?! — audit di sicurezza (M09)
 
+> **Documento storico (nota del 22.12.2026).** Non esistono più: Pastata #001 speciale e la sua importazione, pagina «La
+> nostra storia», dedica, cartolina e materiali di stampa, scheda «Regalo» del pannello, codice scritto a mano,
+> `GIFT_PEPPER`. La gestione passa con un QR che cambia solo i ruoli (`GIFT_REDEMPTION.md`); il ritorno a versioni
+> anteriori allo schema `0005` è bloccato (`DISASTER_RECOVERY.md` §3).
+
 Stato: 17.12.2026. Riguarda il nuovo backend su Cloudflare (`worker/`), il sito, gli script e i workflow.
 Tutte le prove sono state fatte **in locale** (emulatore ufficiale di Cloudflare e provider Google finto).
 Nessuna prova è stata fatta su Cloudflare, Google o un dominio veri: l'elenco è in fondo.
@@ -8,6 +13,11 @@ Nessuna prova è stata fatta su Cloudflare, Google o un dominio veri: l'elenco �
 > ed è stato tolto: il catalogo può crescere senza un numero massimo. Dove questo documento parla del «tetto di 215»
 > o della «prenotazione del catalogo» descrive ciò che è stato verificato in M09; lo stato attuale è in
 > `docs/M10_ARCHITECTURE.md`. Il rischio residuo sul deploy fatto fuori dal nostro script (§6) è stato aggiornato.
+
+> **Aggiornamento account personali (21.12.2026).** Da questa versione ognuno ha il suo account: diario, foto,
+> raccolte e amici sono di ciascuno, e il ruolo nel ricettario non li apre a nessuno. Dove questo documento parla di
+> «membri che leggono il diario» descrive il modello precedente. La revisione di sicurezza del nuovo modello, con i
+> difetti trovati e corretti, è in `docs/SOCIAL_SECURITY_REVIEW.md`.
 
 ## 1. Come è stato fatto
 

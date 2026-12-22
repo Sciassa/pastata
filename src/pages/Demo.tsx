@@ -9,6 +9,7 @@ import { safeNext } from '@/lib/env';
 import { Mascot } from '@/components/Brand';
 import { EmptyState } from '@/components/States';
 import type { DemoPersonaId } from '@/lib/backend/demo';
+import { counted } from '@/domain/text';
 
 const mb = (n: number) => (n / 1024 / 1024).toLocaleString('it-IT', { maximumFractionDigits: 1 });
 
@@ -26,7 +27,7 @@ export default function DemoPage() {
   const [confirmReset, setConfirmReset] = useState(false);
   const [busy, setBusy] = useState(false);
   const demo = backend?.demo;
-  const current = status === 'member' ? demo?.current() : null;
+  const current = status === 'user' ? demo?.current() : null;
 
   useEffect(() => {
     void demo?.usage().then(setUsage).catch(() => setUsage(null));
@@ -73,7 +74,7 @@ export default function DemoPage() {
       if (!pending) return;
       const r = await demo.importAll(pending);
       setPending(null);
-      toast.show(`Importate ${r.entries} pastate e ${r.photos} foto.`);
+      toast.show(`Importati ${counted(r.entries, 'ricordo', 'ricordi')} e ${r.photos} foto.`);
       window.location.reload();
     });
   const doReset = () =>
@@ -86,13 +87,12 @@ export default function DemoPage() {
   return (
     <article className="page wrap demo-page">
       <header className="page-head">
-        <p className="kicker kicker--red">Versione demo</p>
-        <h1 className="t-h1">Prova PASTATA?! senza account</h1>
+        <h1 className="t-h1">Versione demo</h1>
         <div className="prose t-muted">
-          <p>Qui non c'è il login con Google: si entra con una persona di prova. Ruoli e nomi valgono solo in questa demo.</p>
+          <p>L'accesso avviene con una persona di prova, senza Google.</p>
+          <p>Per provare amicizie e ricordi condivisi, invita un'altra persona e poi cambia account.</p>
           <p>
-            Diario, foto e modifiche alle ricette restano <strong>in questo browser, su questo dispositivo</strong>. Non passano da nessun server e non finiscono mai nella versione
-            vera. Il browser può cancellarli (per esempio se svuoti i dati di navigazione): non è un archivio permanente.
+            Diario, foto e modifiche sono salvati solo <strong>in questo browser, su questo dispositivo</strong>. Il browser può eliminarli: non è un archivio permanente.
           </p>
         </div>
       </header>
@@ -113,7 +113,8 @@ export default function DemoPage() {
               )}
               <div className="persona__text">
                 <p className="persona__name">
-                  {p.name} <span className="pill pill--quiet">{ROLE_LABELS[p.role]}</span>
+                  {p.name} <span className="pill pill--quiet">{p.role ? ROLE_LABELS[p.role] : 'Account personale'}</span>{' '}
+                  <span className="t-small t-muted">@{p.username}</span>
                 </p>
                 <p className="t-small t-muted">{p.blurb}</p>
               </div>
@@ -128,7 +129,7 @@ export default function DemoPage() {
           ))}
         </ul>
         {current && (
-          <button type="button" className="btn btn--ghost" onClick={() => void signOut().then(() => toast.show('Sei uscito dalla demo. I dati restano salvati.'))}>
+          <button type="button" className="btn btn--ghost" onClick={() => void signOut().then(() => toast.show('Uscita effettuata. I dati restano salvati.'))}>
             <LogOut size={18} aria-hidden="true" /> Esci dalla persona di prova
           </button>
         )}
@@ -144,7 +145,7 @@ export default function DemoPage() {
         <div className="demo-actions">
           <div className="callout">
             <h3 className="t-h3">Scarica una copia</h3>
-            <p className="t-small t-muted">Un file con diario, foto, ricette modificate e impostazioni. Persone e ruoli di prova non sono inclusi.</p>
+            <p className="t-small t-muted">Un file con i diari delle persone di prova, foto, ricette modificate e impostazioni. Persone e ruoli di prova non sono inclusi.</p>
             <button type="button" className="btn btn--outline" disabled={busy} onClick={() => void doExport()}>
               <Download size={18} aria-hidden="true" /> Scarica
             </button>
@@ -160,7 +161,7 @@ export default function DemoPage() {
                 </p>
                 <div className="row-actions">
                   <button type="button" className="btn btn--primary" disabled={busy} onClick={() => void doImport()}>
-                    Sì, sostituisci
+                    Sostituisci
                   </button>
                   <button type="button" className="btn btn--ghost" onClick={() => setPending(null)}>
                     Annulla
@@ -175,13 +176,13 @@ export default function DemoPage() {
           </div>
           <div className="callout">
             <h3 className="t-h3">Azzera la demo</h3>
-            <p className="t-small t-muted">Cancella da questo browser tutto ciò che la demo ha salvato: pastate, foto, modifiche, persona scelta.</p>
+            <p className="t-small t-muted">Elimina tutti i dati della demo da questo browser.</p>
             {confirmReset ? (
               <div className="confirm" role="alert">
-                <p className="t-small">Sicuro? Non si può annullare.</p>
+                <p className="t-small">L'operazione non si può annullare.</p>
                 <div className="row-actions">
                   <button type="button" className="btn btn--primary" disabled={busy} onClick={() => void doReset()}>
-                    Sì, cancella tutto
+                    Cancella tutto
                   </button>
                   <button type="button" className="btn btn--ghost" onClick={() => setConfirmReset(false)}>
                     Annulla

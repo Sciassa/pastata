@@ -213,17 +213,19 @@ describe('identificativi: restano protetti anche senza tetto', () => {
 });
 
 describe('impostazioni, raccolte, decisioni, proposte', () => {
-  it('dedica e storia sono private; categorie, profilo e in evidenza pubblici', async () => {
-    await owner.json('/api/settings/dedication', { method: 'PUT', json: { value: { text: 'privata' } } });
-    await owner.json('/api/settings/story', { method: 'PUT', json: { value: { text: 'storia' } } });
-    await owner.json('/api/settings/profile', { method: 'PUT', json: { value: { owner: 'Seppia' } } });
-    expect(Object.keys((await h.browser().json<Record<string, unknown>>('/api/settings')).body)).toEqual(['profile']);
+  it('categorie e in evidenza sono pubbliche; le righe di versioni precedenti (dedica, storia, profilo) restano ma non escono per nessuno', async () => {
+    const at = new Date().toISOString();
+    await h.env.DB.batch(
+      ['dedication', 'story', 'profile'].map((k) => h.env.DB.prepare(`INSERT INTO site_settings (key, value, updated_at) VALUES (?1, '{"text":"riservata"}', ?2)`).bind(k, at)),
+    );
+    await owner.json('/api/settings/featured', { method: 'PUT', json: { value: { id: null } } });
     const outsider = h.browser();
     await outsider.login('prova-estraneo');
-    expect(Object.keys((await outsider.json<Record<string, unknown>>('/api/settings')).body)).toEqual(['profile']);
     const amica = await joinAs(h, owner, 'prova-amica', 'member');
-    expect(Object.keys((await amica.json<Record<string, unknown>>('/api/settings')).body).sort()).toEqual(['dedication', 'profile', 'story']);
-    expect((await owner.json('/api/settings/catalog_limits', { method: 'PUT', json: { value: {} } })).status).toBe(400);
+    for (const b of [h.browser(), outsider, amica, owner]) expect(Object.keys((await b.json<Record<string, unknown>>('/api/settings')).body)).toEqual(['featured']);
+    for (const k of ['dedication', 'story', 'profile', 'catalog_limits']) expect((await owner.json(`/api/settings/${k}`, { method: 'PUT', json: { value: {} } })).status, k).toBe(400);
+    const kept = await h.env.DB.prepare(`SELECT count(*) AS n FROM site_settings WHERE key IN ('dedication', 'story', 'profile')`).first<{ n: number }>();
+    expect(kept!.n).toBe(3);
   });
 
   it('le raccolte sono personali', async () => {

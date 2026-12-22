@@ -34,23 +34,33 @@ import {
   type PhotoItem,
   type Row,
   type Table,
+  SOCIAL_TABLES,
 } from '../lib/backup';
 import { Fail, REPO, confirm, d1, d1All, d1File, kvGet, main, parseArgs, requireConfigured, requireSchema, storeFlags, wrangler, wranglerError, type Target } from './lib';
 
 const PAGE = 400;
 
 /** Backup e ripristino leggono anche il quaderno di Seppia: il database deve avere le migrazioni di questa versione. */
-function requireCurrentSchema(t: Target): void {
-  if (d1(t, "SELECT count(*) AS n FROM sqlite_master WHERE type = 'table' AND name = 'seppia_recipes'")[0]?.n !== 1)
+/** `social`: serve anche lo schema degli account personali (per ripristinare); senza, basta quello del quaderno di Seppia (per esportare). */
+function requireCurrentSchema(t: Target, social = false): void {
+  const need = social ? ['seppia_recipes', 'memory_participants'] : ['seppia_recipes'];
+  if (d1(t, `SELECT count(*) AS n FROM sqlite_master WHERE type = 'table' AND name IN (${need.map((n) => `'${n}'`).join(', ')})`)[0]?.n !== need.length)
     throw new Fail(`Il database ${t.label} è più vecchio di questa versione del sito: applica prima le migrazioni.\n  npm run ${t.remote ? `db:migrate:remote -- --${t.name}` : 'db:migrate:local'}`);
 }
 
 /** Prima pagina di tutte le tabelle in un solo comando; le tabelle più lunghe proseguono da sole. */
 function readTables(t: Target): Record<Table, Row[]> {
-  const first = d1All(t, TABLES.map((table) => `SELECT * FROM ${table} ORDER BY rowid LIMIT ${PAGE}`).join('; '));
-  if (first.length !== TABLES.length) throw new Fail('Risposta incompleta dal database: riprova.');
+  // Un database non ancora aggiornato agli account personali non ha le tabelle nuove: si esporta ciò che c'è.
+  const present = new Set(d1(t, "SELECT name FROM sqlite_master WHERE type = 'table'").map((r) => String(r.name)));
+  const absent = TABLES.filter((table) => !present.has(table));
+  if (absent.some((table) => !SOCIAL_TABLES.includes(table))) throw new Fail(`Nel database mancano tabelle attese (${absent.join(', ')}): non è un database di PASTATA?! aggiornato.`);
+  if (absent.length) console.log('  (database non ancora aggiornato agli account personali: è il backup della versione precedente, va bene così)');
+  const tables = TABLES.filter((table) => present.has(table));
+  const first = d1All(t, tables.map((table) => `SELECT * FROM ${table} ORDER BY rowid LIMIT ${PAGE}`).join('; '));
+  if (first.length !== tables.length) throw new Fail('Risposta incompleta dal database: riprova.');
   const out = {} as Record<Table, Row[]>;
-  TABLES.forEach((table, i) => {
+  for (const table of absent) out[table] = [];
+  tables.forEach((table, i) => {
     const rows = [...first[i]!];
     for (let offset = PAGE; rows.length === offset; offset += PAGE)
       rows.push(...d1(t, `SELECT * FROM ${table} ORDER BY rowid LIMIT ${PAGE} OFFSET ${offset}`));
@@ -231,7 +241,7 @@ async function restore(t: Target, dir: string, args: ReturnType<typeof parseArgs
     return;
   }
 
-  requireCurrentSchema(t);
+  requireCurrentSchema(t, true);
   // La ricetta di esempio che ogni database nuovo contiene non conta: è il ripristino a decidere che fine fa.
   const counts = d1(t, countSql(MUST_BE_EMPTY, true))[0] ?? {};
   const busy = MUST_BE_EMPTY.filter((n) => Number(counts[n]) > 0);

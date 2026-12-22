@@ -177,7 +177,7 @@ export function FilterFields({
   set: (patch: Partial<Filters>) => void;
   vocabulary: string[];
   showCollections: boolean;
-  /** Mostra la scelta della provenienza (non serve nella pagina che è già solo di Seppia). */
+  /** Mostra il filtro «Le ricette di Seppia» (non serve nella pagina che è già solo di Seppia). */
   showProvenance?: boolean;
 }) {
   return (
@@ -186,17 +186,9 @@ export function FilterFields({
         <fieldset className="chips-field">
           <legend className="scale__legend">Provenienza</legend>
           <div className="chip-row">
-            {(
-              [
-                [null, 'Tutte'],
-                ['originale', 'Ricettario originale'],
-                ['seppia', 'Le ricette di Seppia'],
-              ] as const
-            ).map(([k, l]) => (
-              <button key={l} type="button" className={`chip ${(f.from ?? null) === k ? 'is-on' : ''}`} aria-pressed={(f.from ?? null) === k} onClick={() => set({ from: k })}>
-                {l}
-              </button>
-            ))}
+            <button type="button" className={`chip ${f.from ? 'is-on' : ''}`} aria-pressed={f.from === 'seppia'} onClick={() => set({ from: f.from ? null : 'seppia' })}>
+              Le ricette di Seppia
+            </button>
           </div>
         </fieldset>
       )}
@@ -214,21 +206,6 @@ export function FilterFields({
           {TIMES.map((t) => (
             <button key={t} type="button" className={`chip ${f.timeMax === t ? 'is-on' : ''}`} aria-pressed={f.timeMax === t} onClick={() => set({ timeMax: f.timeMax === t ? null : t })}>
               {t} min
-            </button>
-          ))}
-        </div>
-      </fieldset>
-      <fieldset className="chips-field">
-        <legend className="scale__legend">Spesa</legend>
-        <div className="chip-row">
-          {(
-            [
-              ['A', 'Solo spesa semplice'],
-              ['B', 'Niente sperimentali'],
-            ] as const
-          ).map(([k, l]) => (
-            <button key={k} type="button" className={`chip ${f.availMax === k ? 'is-on' : ''}`} aria-pressed={f.availMax === k} onClick={() => set({ availMax: f.availMax === k ? null : k })}>
-              {l}
             </button>
           ))}
         </div>

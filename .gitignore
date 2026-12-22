@@ -37,7 +37,8 @@ supabase/.branches/
 dist-e2e
 dist-demo
 test-results/
-print/*.html
+# Il QR del trasferimento è una credenziale: mai nel repository, in nessuna cartella
+*pastata-qr*
 plates-preview.png
 
 # cache locale delle pagine fonte (testi integrali: mai nel repository)

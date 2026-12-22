@@ -101,7 +101,7 @@ concreta da supermercato, mostrata nella scheda sotto "Da cercare". Il livello *
 "almeno l'85% realizzabile con una spesa normale o una variante semplice". La presenza di un prodotto in un catalogo
 online non dimostra che sia in ogni punto vendita: le regole sono prudenti.
 
-Filtri: "Solo spesa semplice" (A) e "Niente sperimentali" (A e B), in catalogo e nell'estrazione.
+Il livello si legge nella scheda della ricetta; non c'è un filtro per la spesa in catalogo né nell'estrazione.
 
 ## Tempo totale reale
 
