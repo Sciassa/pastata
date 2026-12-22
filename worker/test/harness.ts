@@ -10,6 +10,8 @@ import worker from '../index';
 import type { Env } from '../env';
 import { createFakeOidc, DEFAULT_ACCOUNTS, type FakeAccount, type FakeOidc } from '../../scripts/dev/fake-oidc';
 import { resetJwksCache } from '../lib/oidc';
+import { generateGiftCode } from '../../src/domain/gift-code';
+import { registerSql } from '../../scripts/lib/gift-qr';
 
 export const ORIGIN = 'https://prova.pastata.test';
 const providers = new Map<string, FakeOidc>();
@@ -88,7 +90,6 @@ export async function createHarness(vars: Partial<Env> = {}, opts: HarnessOption
     GOOGLE_CLIENT_ID: 'client-di-prova.apps.googleusercontent.com',
     GOOGLE_CLIENT_SECRET: 'segreto-di-prova',
     SESSION_SECRET: 'x'.repeat(48),
-    GIFT_PEPPER: 'p'.repeat(48),
     OIDC_TEST_ISSUER: issuer,
     ...vars,
   };
@@ -159,6 +160,27 @@ export async function bootstrapOwner(h: Harness, account = 'prova-pietro'): Prom
   const b = h.browser();
   await b.login(account);
   return b;
+}
+
+/** Quello che fa `npm run gift:qr`: un codice nuovo, registrato a nome di chi gestisce il ricettario. Restituisce il codice. */
+export async function newGift(h: Harness, createdBy: Browser | null = null): Promise<string> {
+  const code = generateGiftCode(h.env);
+  const by = createdBy ? (await createdBy.json<{ user: { id: string } }>('/api/me')).body.user.id : null;
+  for (const sql of await registerSql({ env: h.env.ENVIRONMENT, code, createdBy: by, now: new Date().toISOString(), id: crypto.randomUUID() })) await h.env.DB.prepare(sql).run();
+  return code;
+}
+
+export interface RedeemResult {
+  ok?: boolean;
+  already?: boolean;
+  error?: { code: string; message: string; reason?: string; retryAfterSec?: number };
+}
+/** Quello che fa la pagina aperta dal QR: consegna il codice. */
+export const holdGift = (b: Browser, code: string) => b.json<RedeemResult>('/api/gift/hold', { method: 'POST', json: { code } });
+export const confirmGift = (b: Browser) => b.json<RedeemResult>('/api/gift/redeem', { method: 'POST' });
+export async function redeemGift(b: Browser, code: string) {
+  const held = await holdGift(b, code);
+  return held.status === 200 ? confirmGift(b) : held;
 }
 
 /** Invita un account con un ruolo e lo fa entrare. */

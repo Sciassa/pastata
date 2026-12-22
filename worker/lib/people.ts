@@ -37,7 +37,7 @@ export const pair = (a: string, b: string): [string, string] => (a < b ? [a, b] 
 export const blockedSql = (x: string, y: string) =>
   `EXISTS (SELECT 1 FROM user_blocks WHERE (blocker_id = ${x} AND blocked_id = ${y}) OR (blocker_id = ${y} AND blocked_id = ${x}))`;
 
-export const NOT_FOUND_PERSON = 'Nessuno con questo username.';
+export const NOT_FOUND_PERSON = 'Nessun account con questo username.';
 
 /** Cerca un account per username esatto (già scelto). Non dice nulla sui blocchi: lo decide chi chiama. */
 export async function userByUsername(env: Env, raw: string): Promise<PersonRow | null> {

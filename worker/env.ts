@@ -11,8 +11,6 @@ export interface Env {
   GOOGLE_CLIENT_SECRET?: string;
   /** Firma del cookie temporaneo del login (state, nonce, PKCE). */
   SESSION_SECRET?: string;
-  /** Chiave HMAC dei codici regalo: diversa per ogni ambiente. */
-  GIFT_PEPPER?: string;
   /** Solo locale e prova: provider OIDC finto per i test. In produzione è vietato (il Worker rifiuta l'accesso). */
   OIDC_TEST_ISSUER?: string;
   /** Solo test: soglia di blocco delle foto in byte (default 900 MB). Ignorata in produzione. */
@@ -39,4 +37,4 @@ export interface AiBinding {
   run(model: string, input: Record<string, unknown>): Promise<unknown>;
 }
 
-export const isProduction = (env: Env) => env.ENVIRONMENT === 'production';
+export const isProduction = (env: Pick<Env, 'ENVIRONMENT'>) => env.ENVIRONMENT === 'production';

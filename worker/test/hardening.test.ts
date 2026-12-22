@@ -4,7 +4,7 @@
  *   A = sciassa (owner del ricettario), B = sep, C = giorgio, D = estraneo
  */
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
-import { befriend, bootstrapOwner, createHarness, enter, fakeWebp, setUsername, shareMemory, type Browser, type Harness } from './harness';
+import { befriend, bootstrapOwner, createHarness, enter, fakeWebp, setUsername, shareMemory, type Browser, type Harness, newGift, redeemGift } from './harness';
 import { LIMITS } from '../lib/rate';
 import { MAX_COLLECTION_ROWS } from '../routes/catalog';
 import { FREE_NUMBER, MAX_ENTRIES_PER_USER } from '../routes/diary';
@@ -134,10 +134,10 @@ describe('F3 — cancellare l’account e rientrare con lo stesso Google non dev
   });
 
   it('i limiti (ricerche, tentativi sul codice regalo) non ripartono da zero', async () => {
-    const code = (await A.json<{ code: string }>('/api/admin/gift', { method: 'POST', json: {} })).body.code;
+    const code = await newGift(h, A);
     expect(code).toBeTruthy();
-    const wrong = 'TEST-22222-22222-22222-22222';
-    const redeem = (b: Browser) => b.json('/api/gift/redeem', { method: 'POST', json: { code: wrong } });
+    const wrong = `TEST${'2'.repeat(32)}`;
+    const redeem = (b: Browser) => redeemGift(b, wrong);
     await h.env.DB.prepare(`INSERT INTO rate_counters (scope, kind, day, n) VALUES (?1, 'search', ?2, ?3)`).bind(await uid(D), today(), LIMITS.search).run();
     expect((await D.fetch('/api/people/giorgio')).status).toBe(429);
 
@@ -160,7 +160,7 @@ describe('F3 — cancellare l’account e rientrare con lo stesso Google non dev
     const all = await h.env.DB.prepare(`SELECT n FROM rate_counters WHERE scope = '*' AND kind = 'gift_wrong_all' AND day = ?1`).bind(today()).first<{ n: number }>();
     expect(all!.n).toBeGreaterThanOrEqual(LIMITS.gift_wrong);
     // Chi ha il codice giusto passa comunque (i limiti fermano solo i codici sbagliati di chi ha già sbagliato troppo).
-    expect((await C.json('/api/gift/redeem', { method: 'POST', json: { code } })).status).toBe(200);
+    expect((await redeemGift(C, code)).status).toBe(200);
   });
 
   it('dell’account eliminato non resta né l’email né l’identità Google in chiaro', async () => {

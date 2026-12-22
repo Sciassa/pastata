@@ -1,6 +1,7 @@
-import { afterAll, beforeEach, describe, expect, it } from 'vitest';
-import { bootstrapOwner, createHarness, fakeWebp, joinAs, setUsername, type Browser, type Harness } from './harness';
-import { GIFT_ALPHABET, formatGiftCode, generateGiftCode, giftHmac, normalizeGiftCode } from '../lib/gift';
+import { afterAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { befriend, bootstrapOwner, confirmGift, createHarness, fakeWebp, holdGift, joinAs, newGift, redeemGift, setUsername, type Browser, type Harness } from './harness';
+import { CODE_LEN, GIFT_ALPHABET, generateGiftCode, giftHash, readGiftCode } from '../../src/domain/gift-code';
+import { openGiftContext, sealGiftContext } from '../lib/gift';
 
 let h: Harness;
 let pietro: Browser;
@@ -14,353 +15,350 @@ afterAll(async () => {
   for (const x of all) await x.dispose();
 });
 
-const newCode = async (b: Browser = pietro, body: unknown = {}) => (await b.json<{ code: string }>('/api/admin/gift', { method: 'POST', json: body })).body.code;
-const redeem = (b: Browser, code: string) => b.json<{ ok?: boolean; role?: string; already?: boolean; error?: { code: string; reason?: string; attemptsLeft?: number; retryAfterSec?: number } }>('/api/gift/redeem', { method: 'POST', json: { code } });
+const GIFT_COOKIE = '__Host-pastata_gift';
+const WRONG = `TEST${'A'.repeat(CODE_LEN)}`;
 const role = async (b: Browser) => (await b.json<{ role: string | null }>('/api/me')).body.role;
-const seppia = async () => {
+const count = async (sql: string) => (await h.env.DB.prepare(`SELECT count(*) AS n FROM ${sql}`).first<{ n: number }>())!.n;
+const status = async (b: Browser) => (await b.json<{ available: boolean; redeemed: boolean; mine: boolean; pending: boolean }>('/api/gift/status')).body;
+const seppia = async (account = 'prova-seppia') => {
   const b = h.browser();
-  await b.login('prova-seppia');
+  await b.login(account);
   return b;
 };
-
-/** La Pastata #001 nel diario di Pietro, segnata come parte del regalo: lo fa `npm run import:pastata-001`, non l'app. */
-const giftMemory = async (): Promise<string> => {
-  const e = (await pietro.json<{ id: string }>('/api/diary', { method: 'POST', json: { number: 1, customTitle: 'Crema di peperoni, speck croccante e robiola', datePrecision: 'unknown', participants: [] } })).body;
-  await h.env.DB.prepare('UPDATE diary_entries SET gift_share = 1 WHERE id = ?1').bind(e.id).run();
-  return e.id;
-};
+const memory = async (b: Browser, title: string, number = 1) => (await b.json<{ id: string }>('/api/diary', { method: 'POST', json: { number, customTitle: title, notes: `note di ${title}`, datePrecision: 'unknown', participants: [] } })).body.id;
 
 describe('forma del codice', () => {
-  it('20 caratteri da un alfabeto di 32 senza simboli ambigui: 100 bit', () => {
+  it('32 caratteri da un alfabeto di 32 simboli: 160 bit, mai due uguali', () => {
     expect(GIFT_ALPHABET).toHaveLength(32);
-    expect(GIFT_ALPHABET).not.toMatch(/[01IO]/);
-    const prod = { ...h.env, ENVIRONMENT: 'production' };
+    const prod = { ENVIRONMENT: 'production' };
     const codes = new Set(Array.from({ length: 200 }, () => generateGiftCode(prod)));
     expect(codes.size).toBe(200);
-    for (const c of codes) expect(c).toMatch(/^[2-9A-HJ-NP-Z]{20}$/);
-    expect(formatGiftCode([...codes][0]!)).toMatch(/^(?:[2-9A-HJ-NP-Z]{5}-){3}[2-9A-HJ-NP-Z]{5}$/);
+    for (const c of codes) {
+      expect(c).toMatch(/^[2-9A-HJ-NP-Z]{32}$/);
+      expect(readGiftCode(prod, c)).toBe(c);
+    }
+    for (const bad of ['', 'corto', WRONG.toLowerCase(), `${'A'.repeat(31)}0`, 'A'.repeat(33)]) expect(readGiftCode(prod, bad)).toBeNull();
   });
-  it('si digita come viene: minuscole, spazi e trattini non contano', () => {
-    const prod = { ...h.env, ENVIRONMENT: 'production' };
-    const c = generateGiftCode(prod);
-    expect(normalizeGiftCode(prod, ` ${formatGiftCode(c).toLowerCase().replace(/-/g, ' - ')} `)).toBe(c);
-    expect(normalizeGiftCode(prod, 'troppo-corto')).toBeNull();
-    expect(normalizeGiftCode(prod, `${c.slice(0, 19)}0`)).toBeNull();
-  });
-  it('i codici di prova iniziano con TEST e la produzione li rifiuta sempre', async () => {
+
+  it('i codici di prova iniziano con TEST, la produzione li rifiuta e l’impronta cambia con l’ambiente', async () => {
     const test = generateGiftCode(h.env);
     expect(test).toMatch(/^TEST/);
-    expect(normalizeGiftCode(h.env, formatGiftCode(test))).toBe(test);
-    expect(normalizeGiftCode({ ...h.env, ENVIRONMENT: 'production' }, test)).toBeNull();
-    // Anche a parità di codice, l'impronta dipende dall'ambiente e dal segreto.
-    const body = test.slice(4);
-    expect(await giftHmac(h.env, body)).not.toBe(await giftHmac({ ...h.env, ENVIRONMENT: 'production' }, body));
-    expect(await giftHmac(h.env, body)).not.toBe(await giftHmac({ ...h.env, GIFT_PEPPER: 'q'.repeat(48) }, body));
+    expect(readGiftCode(h.env, test)).toBe(test);
+    expect(readGiftCode({ ENVIRONMENT: 'production' }, test)).toBeNull();
+    expect(await giftHash(h.env, test)).not.toBe(await giftHash({ ENVIRONMENT: 'production' }, test));
   });
 });
 
-describe('creazione del codice', () => {
-  it('solo il proprietario; il codice si vede una volta e nel database non c’è', async () => {
-    const amica = await joinAs(h, pietro, 'prova-amica', 'collaborator');
-    expect((await amica.json('/api/admin/gift', { method: 'POST', json: {} })).status).toBe(403);
-    const code = await newCode();
-    expect(code).toMatch(/^TEST-(?:[2-9A-HJ-NP-Z]{5}-){3}[2-9A-HJ-NP-Z]{5}$/);
-    const dump = JSON.stringify((await h.env.DB.prepare('SELECT * FROM gift_codes').all()).results) + JSON.stringify((await h.env.DB.prepare('SELECT * FROM audit_log').all()).results);
-    expect(dump).not.toContain(code);
-    expect(dump).not.toContain(code.replace(/-/g, ''));
-    const state = (await pietro.json<Record<string, unknown>>('/api/admin/gift')).body;
-    expect(state).toMatchObject({ state: 'active' });
-    expect(JSON.stringify(state)).not.toContain(code.slice(5, 10));
-  });
-  it('lo stato pubblico dice solo se c’è un regalo da scartare', async () => {
-    const anon = h.browser();
-    expect((await anon.json('/api/gift/status')).body).toEqual({ configured: true, available: false, redeemed: false, mine: false, memory: false });
-    await newCode();
-    expect((await anon.json('/api/gift/status')).body).toEqual({ configured: true, available: true, redeemed: false, mine: false, memory: false });
-  });
-  it('rigenerare annulla il codice precedente', async () => {
-    const first = await newCode();
-    const second = await newCode();
-    const s = await seppia();
-    expect((await redeem(s, first)).body.error?.reason).toBe('revoked');
-    expect((await redeem(s, second)).body.ok).toBe(true);
-  });
-});
-
-describe('riscatto', () => {
-  it('serve essere entrati con Google', async () => {
-    const code = await newCode();
-    expect((await redeem(h.browser(), code)).status).toBe(401);
+describe('dalla scansione alla conferma', () => {
+  it('il contesto è cifrato, scade dopo 30 minuti e non si può manomettere', async () => {
+    const code = generateGiftCode(h.env);
+    const now = Date.now();
+    const sealed = await sealGiftContext(h.env, code, now);
+    expect(sealed).not.toContain(code);
+    expect(Buffer.from(sealed.replace('.', ''), 'base64url').toString('latin1')).not.toContain(code);
+    expect(await openGiftContext(h.env, sealed, now + 29 * 60_000)).toBe(code);
+    expect(await openGiftContext(h.env, sealed, now + 31 * 60_000)).toBeNull();
+    expect(await openGiftContext({ ...h.env, SESSION_SECRET: 'y'.repeat(48) }, sealed, now)).toBeNull();
+    expect(await openGiftContext(h.env, `${sealed.slice(0, -2)}AA`, now)).toBeNull();
+    for (const junk of [undefined, '', '.', 'a.b', 'solo-testo']) expect(await openGiftContext(h.env, junk, now)).toBeNull();
   });
 
-  it('codice giusto: Seppia diventa proprietario del ricettario, Pietro collaboratore; il diario di Pietro NON passa di mano', async () => {
-    // Il diario di Pietro: la Pastata #001 (parte del regalo) e un ricordo soltanto suo, con una foto.
-    await setUsername(pietro, 'sciassa');
-    const gift = await giftMemory();
-    const own = (await pietro.json<{ id: string }>('/api/diary', { method: 'POST', json: { number: 2, customTitle: 'Solo di Pietro', notes: 'non fa parte del regalo', datePrecision: 'unknown', participants: [] } })).body;
-    const photo = (await pietro.json<{ photo: { id: string } }>(`/api/diary/${own.id}/photos`, { method: 'POST', body: fakeWebp(800, 600, 1200, 3), headers: { 'content-type': 'image/webp' } })).body.photo;
-    await pietro.json('/api/collections', { method: 'PUT', json: { recipeId: 'preferita-di-pietro', kind: 'favorite', on: true } });
-    await pietro.json('/api/me/state/shopping', { method: 'PUT', json: { value: ['spesa di Pietro'] } });
-    await pietro.json('/api/settings/dedication', { method: 'PUT', json: { value: { text: 'dedica di prova' } } });
-    const code = await newCode();
-    expect((await h.browser().json('/api/gift/status')).body).toMatchObject({ available: true, memory: true });
-    const s = await seppia();
+  it('la consegna del codice mette un cookie HttpOnly, senza dire se il codice è giusto e senza toccare il database', async () => {
+    const code = await newGift(h, pietro);
+    const b = h.browser();
+    const res = await b.fetch('/api/gift/hold', { method: 'POST', json: { code } });
+    const cookie = res.headers.getSetCookie()[0]!;
+    expect(cookie).toMatch(new RegExp(`^${GIFT_COOKIE}=`));
+    for (const attr of ['HttpOnly', 'Secure', 'SameSite=Lax', 'Path=/', 'Max-Age=1800']) expect(cookie).toContain(attr);
+    expect(cookie).not.toContain(code);
+    const other = h.browser();
+    const wrong = await other.fetch('/api/gift/hold', { method: 'POST', json: { code: WRONG } });
+    expect([wrong.status, await wrong.text()]).toEqual([res.status, await res.text()]);
+    expect((await holdGift(h.browser(), 'pippo')).status).toBe(400);
+    expect(await status(b)).toEqual({ available: true, redeemed: false, mine: false, pending: true });
+    expect(await status(h.browser())).toEqual({ available: true, redeemed: false, mine: false, pending: false });
+    expect(await count('gift_codes WHERE redeemed_at IS NOT NULL')).toBe(0);
+    expect(await count('gift_attempts')).toBe(0);
+  });
+
+  it('account nuovo: scansione da fuori, accesso con Google, conferma. Il contesto sopravvive all’accesso', async () => {
+    const code = await newGift(h, pietro);
+    const s = h.browser();
+    expect((await holdGift(s, code)).status).toBe(200);
+    expect((await confirmGift(s)).status).toBe(401);
+    const back = await s.login('prova-seppia', '/regalo');
+    expect(back.headers.get('location')).toBe('/regalo');
+    expect((await status(s)).pending).toBe(true);
     expect(await role(s)).toBeNull();
-    // Prima del riscatto Seppia è una persona qualsiasi: non vede nulla di Pietro.
-    expect((await s.json('/api/diary')).body).toEqual([]);
-    const res = await redeem(s, code.toLowerCase().replace(/-/g, ' '));
+    const res = await confirmGift(s);
     expect(res.status).toBe(200);
-    expect(res.body).toMatchObject({ ok: true, role: 'owner', already: false });
+    expect(res.body).toEqual({ ok: true, already: false });
     expect(await role(s)).toBe('owner');
     expect(await role(pietro)).toBe('collaborator');
-    // Pietro non ha più poteri da proprietario…
+    expect(s.cookies.has(GIFT_COOKIE)).toBe(false);
+    expect(await status(s)).toEqual({ available: false, redeemed: true, mine: true, pending: false });
+    // Il profilo si completa dopo, come per chiunque.
+    expect((await s.json<{ profile: { username: string | null } }>('/api/me')).body.profile.username).toBeNull();
+  });
+
+  it('entrare con Google non basta: senza conferma non cambia niente', async () => {
+    const code = await newGift(h, pietro);
+    const s = h.browser();
+    await holdGift(s, code);
+    await s.login('prova-seppia', '/regalo');
+    for (const path of ['/api/me', '/api/gift/status', '/regalo', '/']) await s.fetch(path);
+    expect(await role(s)).toBeNull();
+    expect(await role(pietro)).toBe('owner');
+    expect(await count('gift_codes WHERE redeemed_at IS NOT NULL')).toBe(0);
+  });
+
+  it('cambiare account prima di confermare: vale l’account scelto alla fine', async () => {
+    const code = await newGift(h, pietro);
+    const b = h.browser();
+    await holdGift(b, code);
+    await b.login('prova-estraneo', '/regalo');
+    await b.login('prova-seppia', '/regalo');
+    expect((await confirmGift(b)).status).toBe(200);
+    expect(await count(`users u JOIN gift_codes g ON g.redeemed_by = u.id WHERE u.google_sub = 'prova-seppia'`)).toBe(1);
+    expect(await role(await seppia('prova-estraneo'))).toBeNull();
+  });
+
+  it('senza QR in attesa la conferma non fa nulla', async () => {
+    await newGift(h, pietro);
+    const s = await seppia();
+    const res = await confirmGift(s);
+    expect(res.status).toBe(400);
+    expect(res.body.error?.reason).toBe('missing');
+    expect(await count('gift_attempts')).toBe(0);
+  });
+
+  it('aprire il link, un’anteprima, un crawler o una richiesta da un altro sito non consumano il codice', async () => {
+    const code = await newGift(h, pietro);
+    const s = await seppia();
+    await holdGift(s, code);
+    for (const b of [h.browser(), s])
+      for (const path of ['/regalo', `/regalo?code=${code}`, '/api/gift/status', '/api/gift/hold', `/api/gift/hold?code=${code}`, '/api/gift/redeem', `/api/gift/redeem?code=${code}`]) {
+        await b.fetch(path);
+        await b.fetch(path, { method: 'HEAD' });
+      }
+    expect((await s.fetch('/api/gift/redeem', { method: 'POST', origin: 'https://altro.example' })).status).toBe(403);
+    expect((await s.fetch('/api/gift/redeem', { method: 'POST', csrf: false })).status).toBe(403);
+    expect((await h.browser().fetch('/api/gift/hold', { method: 'POST', json: { code }, origin: 'https://altro.example' })).status).toBe(403);
+    expect(await count('gift_codes WHERE redeemed_at IS NOT NULL')).toBe(0);
+    expect(await role(s)).toBeNull();
+    expect((await confirmGift(s)).status).toBe(200);
+  });
+
+  it('il codice non finisce mai nel database, nelle risposte o nei registri', async () => {
+    const logs: string[] = [];
+    const spies = (['log', 'info', 'warn', 'error', 'debug'] as const).map((k) => vi.spyOn(console, k).mockImplementation((...a: unknown[]) => void logs.push(a.map(String).join(' '))));
+    try {
+      const code = await newGift(h, pietro);
+      const s = await seppia();
+      const bodies = [JSON.stringify(await holdGift(s, code)), JSON.stringify(await confirmGift(s)), JSON.stringify(await status(s)), JSON.stringify((await s.json('/api/me/export')).body), JSON.stringify((await s.json('/api/admin/audit')).body)];
+      const tables = (await h.env.DB.prepare(`SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' AND name NOT LIKE '_cf_%'`).all<{ name: string }>()).results;
+      for (const t of tables) bodies.push(JSON.stringify((await h.env.DB.prepare(`SELECT * FROM "${t.name}"`).all()).results));
+      const everything = [...bodies, ...logs].join('\n');
+      expect(everything).toContain('gift.redeemed');
+      expect(everything).not.toContain(code);
+      expect(everything).not.toContain(code.slice(4, 20));
+    } finally {
+      for (const x of spies) x.mockRestore();
+    }
+  });
+});
+
+describe('che cosa passa di mano', () => {
+  it('solo il ruolo: nessuna amicizia, richiesta, avviso, ricordo, foto, preferito o lista', async () => {
+    await setUsername(pietro, 'sciassa');
+    const own = await memory(pietro, 'Solo di Pietro');
+    const legacy = await memory(pietro, 'Segnato da una versione precedente', 2);
+    // Una voce contrassegnata dalla versione precedente resta dov'è e non ha più alcun effetto.
+    await h.env.DB.prepare('UPDATE diary_entries SET gift_share = 1 WHERE id = ?1').bind(legacy).run();
+    const photo = (await pietro.json<{ photo: { id: string } }>(`/api/diary/${legacy}/photos`, { method: 'POST', body: fakeWebp(800, 600, 1200, 3), headers: { 'content-type': 'image/webp' } })).body.photo.id;
+    await pietro.json('/api/collections', { method: 'PUT', json: { recipeId: 'preferita-di-pietro', kind: 'favorite', on: true } });
+    await pietro.json('/api/me/state/shopping', { method: 'PUT', json: { value: ['spesa di Pietro'] } });
+    const s = await seppia();
+    expect((await redeemGift(s, await newGift(h, pietro))).status).toBe(200);
+
+    for (const t of ['friendships', 'notifications', 'memory_participants', 'user_blocks']) expect(await count(t), t).toBe(0);
+    for (const b of [s, pietro]) {
+      const f = (await b.json<{ friends: unknown[]; received: unknown[]; sent: unknown[] }>('/api/friends')).body;
+      expect([f.friends, f.received, f.sent]).toEqual([[], [], []]);
+      expect((await b.json('/api/notifications')).body).toEqual([]);
+      expect((await b.json('/api/diary/invites')).body).toEqual([]);
+    }
+    // Seppia parte con un diario vuoto; Pietro ha ancora tutto il suo.
+    expect((await s.json('/api/diary')).body).toEqual([]);
+    expect(await count(`diary_entries e JOIN users u ON u.id = e.owner_id WHERE u.google_sub = 'prova-seppia'`)).toBe(0);
+    expect((await s.fetch(`/api/photos/${photo}`)).status).toBe(404);
+    expect((await s.json(`/api/diary/${own}`, { method: 'DELETE' })).status).toBe(404);
+    expect((await s.json('/api/collections')).body).toEqual([]);
+    expect((await s.json<{ value: unknown }>('/api/me/state/shopping')).body.value).toBeNull();
+    expect((await pietro.json<Array<{ id: string }>>('/api/diary')).body.map((d) => d.id).sort()).toEqual([own, legacy].sort());
+    expect((await pietro.fetch(`/api/photos/${photo}`)).status).toBe(200);
+    const exported = JSON.stringify((await s.json('/api/me/export')).body);
+    for (const secret of ['Solo di Pietro', 'versione precedente', 'spesa di Pietro', 'preferita-di-pietro', 'pietro@example.test', 'sciassa']) expect(exported).not.toContain(secret);
+  });
+
+  it('i ruoli: chi conferma gestisce il ricettario, chi lo gestiva diventa collaboratore', async () => {
+    const s = await seppia();
+    await redeemGift(s, await newGift(h, pietro));
     expect((await pietro.fetch('/api/invites')).status).toBe(403);
-    expect((await pietro.json('/api/admin/gift', { method: 'POST', json: {} })).status).toBe(403);
-    // …ma resta nel progetto, e Seppia può cambiargli il ruolo o toglierlo.
-    const members = (await s.json<Array<{ userId: string; email: string; role: string }>>('/api/members')).body;
+    const members = (await s.json<Array<{ userId: string; role: string }>>('/api/members')).body;
     expect(members.map((m) => m.role).sort()).toEqual(['collaborator', 'owner']);
     const pid = members.find((m) => m.role === 'collaborator')!.userId;
     expect((await s.json(`/api/members/${pid}`, { method: 'PATCH', json: { role: 'member' } })).status).toBe(200);
-    // Del diario di Pietro, Seppia riceve soltanto la Pastata #001, come ricordo condiviso (resta di Pietro).
-    const diary = (await s.json<Array<{ id: string; number: number; mine: boolean; owner: { displayName: string } | null; people: Array<{ status: string }> }>>('/api/diary')).body;
-    expect(diary.map((d) => d.id)).toEqual([gift]);
-    expect(diary[0]).toMatchObject({ number: 1, mine: false, people: [{ status: 'accepted' }] });
-    // Il ricordo privato di Pietro, la sua foto, i suoi preferiti e la sua lista restano soltanto suoi.
-    expect((await s.fetch(`/api/photos/${photo.id}`)).status).toBe(404);
-    expect((await s.json(`/api/diary/${own.id}`, { method: 'DELETE' })).status).toBe(404);
-    expect((await s.json('/api/collections')).body).toEqual([]);
-    expect((await s.json<{ value: unknown }>('/api/me/state/shopping')).body.value).toBeNull();
-    const exported = JSON.stringify((await s.json('/api/me/export')).body);
-    expect(exported).not.toContain('Solo di Pietro');
-    expect(exported).not.toContain('spesa di Pietro');
-    expect(exported).not.toContain('pietro@example.test');
-    expect((await pietro.json<Array<{ id: string }>>('/api/diary')).body.map((d) => d.id).sort()).toEqual([gift, own.id].sort());
-    // I due diventano amici (serve per invitarsi alle prossime pastate) e Pietro riceve un avviso.
-    expect((await s.json<{ friends: Array<{ username: string }> }>('/api/friends')).body.friends.map((f) => f.username)).toEqual(['sciassa']);
-    expect((await pietro.json<Array<{ kind: string }>>('/api/notifications')).body.map((n) => n.kind)).toEqual(['friend_accepted']);
-    expect((await h.env.DB.prepare(`SELECT count(*) AS n FROM friendships WHERE status = 'accepted'`).first<{ n: number }>())!.n).toBe(1);
-    // La dedica e la storia del regalo sono di chi ha un ruolo nel ricettario.
-    expect((await s.json<{ dedication: unknown }>('/api/settings')).body.dedication).toEqual({ text: 'dedica di prova' });
-    expect((await s.json<{ state: string; redeemedAt: string | null }>('/api/admin/gift')).body).toMatchObject({ state: 'redeemed' });
-    expect((await s.json('/api/gift/status')).body).toMatchObject({ available: false, redeemed: true, mine: true });
   });
 
-  it('il ricordo del regalo si comporta come ogni ricordo condiviso: Seppia può uscirne, Pietro può toglierla, un altro account non lo riceve', async () => {
-    const gift = await giftMemory();
-    const code = await newCode();
-    // Un ricordo segnato «regalo» da un account che non ha creato il codice non viene condiviso con nessuno.
-    const other = h.browser();
-    await other.login('prova-estraneo');
-    const fake = (await other.json<{ id: string }>('/api/diary', { method: 'POST', json: { number: 1, customTitle: 'Finto regalo', datePrecision: 'unknown', participants: [] } })).body;
-    await h.env.DB.prepare('UPDATE diary_entries SET gift_share = 1 WHERE id = ?1').bind(fake.id).run();
+  it('chi ha già un account e un suo diario conferma senza perdere né ricevere nulla', async () => {
+    await memory(pietro, 'Di Pietro');
     const s = await seppia();
-    await redeem(s, code);
-    expect((await s.json<Array<{ id: string }>>('/api/diary')).body.map((d) => d.id)).toEqual([gift]);
-    // Riscattare due volte non duplica niente.
-    await redeem(s, code);
-    expect((await h.env.DB.prepare('SELECT count(*) AS n FROM memory_participants').first<{ n: number }>())!.n).toBe(1);
-    expect((await h.env.DB.prepare('SELECT count(*) AS n FROM friendships').first<{ n: number }>())!.n).toBe(1);
-    // Chi non ha riscattato non riceve niente, nemmeno provando il codice ormai usato.
-    expect((await redeem(other, code)).status).toBe(409);
-    expect((await other.json<Array<{ id: string }>>('/api/diary')).body.map((d) => d.id)).toEqual([fake.id]);
-    // Seppia esce: il ricordo torna soltanto di Pietro.
-    expect((await s.json(`/api/diary/${gift}/people/me`, { method: 'DELETE' })).status).toBe(200);
-    expect((await s.json('/api/diary')).body).toEqual([]);
-    expect((await pietro.json<Array<{ id: string }>>('/api/diary')).body.map((d) => d.id)).toEqual([gift]);
-  });
-
-  it('chi ha già un account e un suo diario riscatta senza perdere nulla; chi non l’ha mai avuto lo ottiene entrando', async () => {
-    await giftMemory();
-    const code = await newCode();
-    const s = await seppia();
-    await s.json('/api/me/profile', { method: 'PATCH', json: { username: 'sep.prova' } });
-    const mine = (await s.json<{ id: string }>('/api/diary', { method: 'POST', json: { number: 1, customTitle: 'La mia prima', datePrecision: 'unknown', participants: [] } })).body;
+    await setUsername(s, 'sep.prova');
+    const mine = await memory(s, 'La mia prima');
     await s.json('/api/collections', { method: 'PUT', json: { recipeId: 'preferita-di-seppia', kind: 'favorite', on: true } });
-    expect((await redeem(s, code)).status).toBe(200);
-    const after = (await s.json<Array<{ id: string; mine: boolean }>>('/api/diary')).body;
-    expect(after).toHaveLength(2);
-    expect(after.find((d) => d.id === mine.id)!.mine).toBe(true);
+    expect((await redeemGift(s, await newGift(h, pietro))).status).toBe(200);
+    expect((await s.json<Array<{ id: string; number: number }>>('/api/diary')).body.map((d) => [d.id, d.number])).toEqual([[mine, 1]]);
     expect((await s.json<Array<{ recipeId: string }>>('/api/collections')).body.map((c) => c.recipeId)).toEqual(['preferita-di-seppia']);
     expect((await s.json<{ profile: { username: string } }>('/api/me')).body.profile.username).toBe('sep.prova');
-    // E il ricordo di Seppia non è diventato visibile a Pietro.
-    expect((await pietro.json<Array<{ id: string }>>('/api/diary')).body.map((d) => d.id)).not.toContain(mine.id);
+    expect((await pietro.json<Array<{ id: string }>>('/api/diary')).body.map((d) => d.id)).not.toContain(mine);
   });
 
-  it('aprire la pagina, chiedere lo stato o seguire un link non consuma il regalo', async () => {
-    const code = await newCode();
+  it('un’amicizia che c’era già, nata da una richiesta accettata, resta com’era', async () => {
+    await setUsername(pietro, 'sciassa');
     const s = await seppia();
-    for (const path of ['/api/gift/status', '/api/gift/redeem', `/api/gift/redeem?code=${code}`, `/regalo?code=${code}`, '/regalo']) {
-      await h.browser().fetch(path);
-      await s.fetch(path);
-      await s.fetch(path, { method: 'HEAD' });
-    }
-    expect((await h.env.DB.prepare('SELECT count(*) AS n FROM gift_codes WHERE redeemed_at IS NOT NULL').first<{ n: number }>())!.n).toBe(0);
-    expect(await role(s)).toBeNull();
-    expect((await h.browser().json('/api/gift/status')).body).toMatchObject({ available: true, redeemed: false });
-    // Un POST da un altro sito (senza Origin giusto o senza intestazione) non riscatta.
-    expect((await s.fetch('/api/gift/redeem', { method: 'POST', json: { code }, origin: 'https://altro.example' })).status).toBe(403);
-    expect((await s.fetch('/api/gift/redeem', { method: 'POST', json: { code }, csrf: false })).status).toBe(403);
-    expect(await role(s)).toBeNull();
-    expect((await redeem(s, code)).status).toBe(200);
+    await setUsername(s, 'sep.prova');
+    await befriend(pietro, 'sciassa', s, 'sep.prova');
+    const before = JSON.stringify((await h.env.DB.prepare('SELECT * FROM friendships').all()).results);
+    await redeemGift(s, await newGift(h, pietro));
+    expect(JSON.stringify((await h.env.DB.prepare('SELECT * FROM friendships').all()).results)).toBe(before);
   });
 
-  it('il codice vale una volta sola e non crea un secondo proprietario', async () => {
-    const code = await newCode();
+  it('un collaboratore già presente che conferma diventa proprietario senza doppioni', async () => {
+    const amica = await joinAs(h, pietro, 'prova-amica', 'collaborator');
+    expect((await redeemGift(amica, await newGift(h, pietro))).status).toBe(200);
+    expect(await role(amica)).toBe('owner');
+    expect(await role(pietro)).toBe('collaborator');
+    expect(await count('members')).toBe(2);
+  });
+
+  it('un invito da proprietario non ancora accettato non crea un secondo proprietario', async () => {
+    await pietro.json('/api/invites', { method: 'PUT', json: { email: 'amica@example.test', role: 'owner' } });
     const s = await seppia();
-    expect((await redeem(s, code)).body.ok).toBe(true);
-    const other = h.browser();
-    await other.login('prova-estraneo');
-    const res = await redeem(other, code);
+    await redeemGift(s, await newGift(h, pietro));
+    expect(await role(await seppia('prova-amica'))).toBe('collaborator');
+    expect(await count(`members WHERE role = 'owner'`)).toBe(1);
+  });
+});
+
+describe('una volta sola', () => {
+  it('un codice usato non serve più, e il QR resta senza effetto anche per chi l’ha usato', async () => {
+    const code = await newGift(h, pietro);
+    const s = await seppia();
+    await redeemGift(s, code);
+    const other = await seppia('prova-estraneo');
+    const res = await redeemGift(other, code);
     expect(res.status).toBe(409);
     expect(res.body.error?.reason).toBe('used');
+    expect(other.cookies.has(GIFT_COOKIE)).toBe(false);
     expect(await role(other)).toBeNull();
-    // chi l'ha già scartato e riprova non rompe nulla
-    expect((await redeem(s, code)).body).toMatchObject({ ok: true, already: true });
-    expect((await h.env.DB.prepare(`SELECT count(*) AS n FROM members WHERE role = 'owner'`).first<{ n: number }>())!.n).toBe(1);
-    // e dopo il riscatto non si creano altri codici
-    expect((await s.json('/api/admin/gift', { method: 'POST', json: {} })).status).toBe(409);
+    expect((await redeemGift(s, code)).body).toEqual({ ok: true, already: true });
+    expect(await count(`members WHERE role = 'owner'`)).toBe(1);
   });
 
-  it('due riscatti nello stesso istante: ne passa uno solo', async () => {
-    const code = await newCode();
-    const a = await seppia();
-    const b = h.browser();
-    await b.login('prova-estraneo');
-    const results = await Promise.all([redeem(a, code), redeem(b, code)]);
-    expect(results.filter((r) => r.status === 200)).toHaveLength(1);
-    expect(results.filter((r) => r.status === 409)).toHaveLength(1);
-    const owners = await h.env.DB.prepare(`SELECT count(*) AS n FROM members WHERE role = 'owner'`).first<{ n: number }>();
-    expect(owners!.n).toBe(1);
-    expect((await h.env.DB.prepare('SELECT count(*) AS n FROM gift_codes WHERE redeemed_at IS NOT NULL').first<{ n: number }>())!.n).toBe(1);
+  it('dopo il trasferimento non si registrano altri codici', async () => {
+    await redeemGift(await seppia(), await newGift(h, pietro));
+    const late = await newGift(h, pietro);
+    expect(await count('gift_codes')).toBe(1);
+    expect((await redeemGift(await seppia('prova-estraneo'), late)).body.error?.reason).toBe('wrong');
   });
 
-  it('lo stesso account che invia due volte insieme resta un solo proprietario', async () => {
-    const code = await newCode();
+  it('due conferme nello stesso istante: ne passa una sola', async () => {
+    const code = await newGift(h, pietro);
+    const [a, b] = [await seppia(), await seppia('prova-estraneo')];
+    await holdGift(a, code);
+    await holdGift(b, code);
+    const results = await Promise.all([confirmGift(a), confirmGift(b)]);
+    expect(results.map((r) => r.status).sort()).toEqual([200, 409]);
+    expect(await count(`members WHERE role = 'owner'`)).toBe(1);
+    expect(await count('gift_codes WHERE redeemed_at IS NOT NULL')).toBe(1);
+  });
+
+  it('un doppio tocco dello stesso account va a buon fine una volta', async () => {
     const s = await seppia();
-    const results = await Promise.all([redeem(s, code), redeem(s, code)]);
-    expect(results.every((r) => r.status === 200)).toBe(true);
+    await holdGift(s, await newGift(h, pietro));
+    expect((await Promise.all([confirmGift(s), confirmGift(s)])).every((r) => r.status === 200)).toBe(true);
     expect(await role(s)).toBe('owner');
     expect(await role(pietro)).toBe('collaborator');
   });
 
-  it('codice sbagliato: errore chiaro, tentativi contati, nessun ruolo', async () => {
-    await newCode();
+  it('un QR nuovo annulla il precedente; un QR annullato o scaduto non vale', async () => {
+    const first = await newGift(h, pietro);
+    const second = await newGift(h, pietro);
     const s = await seppia();
-    const res = await redeem(s, 'TEST-AAAAA-BBBBB-CCCCC-DDDDD');
-    expect(res.status).toBe(400);
-    expect(res.body.error).toMatchObject({ code: 'invalid', reason: 'wrong', attemptsLeft: 4 });
-    expect((await redeem(s, 'pippo')).body.error).toMatchObject({ reason: 'wrong', attemptsLeft: 3 });
+    expect((await redeemGift(s, first)).body.error?.reason).toBe('revoked');
+    await h.env.DB.prepare(`UPDATE gift_codes SET expires_at = '2020-01-01T00:00:00.000Z' WHERE revoked_at IS NULL`).run();
+    expect((await status(s)).available).toBe(false);
+    expect((await redeemGift(s, second)).body.error?.reason).toBe('expired');
     expect(await role(s)).toBeNull();
     expect(await role(pietro)).toBe('owner');
+    expect((await redeemGift(s, await newGift(h, pietro))).status).toBe(200);
+  });
+
+  it('chi ha creato il QR, o gestisce già il ricettario, non può consumarlo; cambiando account si prosegue', async () => {
+    for (const by of [pietro, null]) {
+      const res = await redeemGift(pietro, await newGift(h, by));
+      expect(res.status).toBe(409);
+      expect(res.body.error?.reason).toBe('creator');
+    }
+    expect((await status(pietro)).available).toBe(true);
+    // Lo stesso telefono, dopo «Cambia account».
+    await pietro.login('prova-seppia', '/regalo');
+    expect((await confirmGift(pietro)).status).toBe(200);
+  });
+});
+
+describe('tentativi', () => {
+  it('codice sbagliato: errore, tentativo contato, nessun ruolo', async () => {
+    await newGift(h, pietro);
+    const s = await seppia();
+    const res = await redeemGift(s, WRONG);
+    expect(res.status).toBe(400);
+    expect(res.body.error?.reason).toBe('wrong');
+    expect(await count('gift_attempts WHERE ok = 0')).toBe(1);
+    expect(await role(s)).toBeNull();
   });
 
   it('troppi tentativi: blocco temporaneo, anche con il codice giusto', async () => {
-    const code = await newCode();
+    const code = await newGift(h, pietro);
     const s = await seppia();
-    for (let i = 0; i < 5; i++) expect((await redeem(s, 'TEST-AAAAA-BBBBB-CCCCC-DDDDD')).status).toBe(400);
-    const blocked = await redeem(s, code);
+    for (let i = 0; i < 5; i++) expect((await redeemGift(s, WRONG)).status).toBe(400);
+    const blocked = await redeemGift(s, code);
     expect(blocked.status).toBe(429);
     expect(blocked.body.error?.retryAfterSec).toBeGreaterThanOrEqual(60);
     expect(await role(s)).toBeNull();
-    // passato il quarto d'ora si può riprovare
     await h.env.DB.prepare(`UPDATE gift_attempts SET at = '2020-01-01T00:00:00.000Z'`).run();
-    expect((await redeem(s, code)).body.ok).toBe(true);
+    expect((await redeemGift(s, code)).body.ok).toBe(true);
   });
 
-  it('limite globale: ferma chi prova a caso, ma non impedisce a chi ha il codice giusto di scartare il regalo', async () => {
-    const code = await newCode();
+  it('limite globale: ferma chi prova a caso, non chi ha il codice giusto', async () => {
+    const code = await newGift(h, pietro);
     const s = await seppia();
     const pid = (await pietro.json<{ user: { id: string } }>('/api/me')).body.user.id;
-    const now = new Date().toISOString();
-    // altri account hanno riempito il contatore di tutti
-    for (let i = 0; i < 40; i++) await h.env.DB.prepare('INSERT INTO gift_attempts (user_id, at, ok) VALUES (?1, ?2, 0)').bind(pid, now).run();
-    const failures = async () => (await h.env.DB.prepare('SELECT count(*) AS n FROM gift_attempts WHERE ok = 0').first<{ n: number }>())!.n;
-    // un codice sbagliato viene fermato e non allunga il registro
-    const wrong = await redeem(s, 'TEST-AAAAA-BBBBB-CCCCC-DDDDD');
-    expect(wrong.status).toBe(429);
-    expect(wrong.body.error?.retryAfterSec).toBeGreaterThanOrEqual(60);
-    expect(await failures()).toBe(40);
-    // il codice giusto passa comunque
-    const ok = await redeem(s, code);
-    expect(ok.status).toBe(200);
-    expect(await role(s)).toBe('owner');
+    for (let i = 0; i < 40; i++) await h.env.DB.prepare('INSERT INTO gift_attempts (user_id, at, ok) VALUES (?1, ?2, 0)').bind(pid, new Date().toISOString()).run();
+    expect((await redeemGift(s, WRONG)).status).toBe(429);
+    expect(await count('gift_attempts WHERE ok = 0')).toBe(40);
+    expect((await redeemGift(s, code)).status).toBe(200);
   });
 
   it('tanti codici sbagliati nello stesso istante: il limite personale non si supera', async () => {
-    await newCode();
+    await newGift(h, pietro);
     const s = await seppia();
-    const res = await Promise.all(Array.from({ length: 12 }, () => redeem(s, 'TEST-AAAAA-BBBBB-CCCCC-DDDDD')));
-    const n = (await h.env.DB.prepare('SELECT count(*) AS n FROM gift_attempts WHERE ok = 0').first<{ n: number }>())!.n;
+    await holdGift(s, WRONG);
+    const res = await Promise.all(Array.from({ length: 12 }, () => confirmGift(s)));
+    const n = await count('gift_attempts WHERE ok = 0');
     expect(n).toBeLessThanOrEqual(5);
     expect(res.filter((r) => r.status === 400).length).toBe(n);
     expect(res.filter((r) => r.status === 429).length).toBe(12 - n);
-    expect((await redeem(s, 'TEST-AAAAA-BBBBB-CCCCC-DDDDD')).status).toBe(429);
-  });
-
-  it('un invito da proprietario non ancora accettato non crea un secondo proprietario dopo il regalo', async () => {
-    const code = await newCode();
-    await pietro.json('/api/invites', { method: 'PUT', json: { email: 'amica@example.test', role: 'owner' } });
-    const s = await seppia();
-    expect((await redeem(s, code)).status).toBe(200);
-    const invite = await h.env.DB.prepare(`SELECT role FROM invites WHERE email = 'amica@example.test'`).first<{ role: string }>();
-    expect(invite?.role).toBe('collaborator');
-    const amica = h.browser();
-    await amica.login('prova-amica');
-    expect(await role(amica)).toBe('collaborator');
-    const owners = await h.env.DB.prepare(`SELECT count(*) AS n FROM members WHERE role = 'owner'`).first<{ n: number }>();
-    expect(owners?.n).toBe(1);
-    expect(await role(s)).toBe('owner');
-  });
-
-  it('codice scaduto', async () => {
-    const code = await newCode(pietro, { expiresInDays: 7 });
-    await h.env.DB.prepare(`UPDATE gift_codes SET expires_at = '2020-01-01T00:00:00.000Z'`).run();
-    const s = await seppia();
-    const res = await redeem(s, code);
-    expect(res.status).toBe(409);
-    expect(res.body.error?.reason).toBe('expired');
-    expect((await h.browser().json<{ available: boolean }>('/api/gift/status')).body.available).toBe(false);
-    expect((await pietro.json<{ state: string }>('/api/admin/gift')).body.state).toBe('expired');
-  });
-
-  it('codice revocato', async () => {
-    const code = await newCode();
-    expect((await pietro.json<{ revoked: number }>('/api/admin/gift', { method: 'DELETE' })).body.revoked).toBe(1);
-    const s = await seppia();
-    expect((await redeem(s, code)).body.error?.reason).toBe('revoked');
-    expect(await role(pietro)).toBe('owner');
-  });
-
-  it('chi ha creato il codice non può consumarlo per sbaglio', async () => {
-    const code = await newCode();
-    const res = await redeem(pietro, code);
-    expect(res.status).toBe(409);
-    expect(res.body.error?.reason).toBe('creator');
-    expect((await h.browser().json<{ available: boolean }>('/api/gift/status')).body.available).toBe(true);
-  });
-
-  it('un collaboratore già presente che riscatta diventa proprietario senza doppioni', async () => {
-    const amica = await joinAs(h, pietro, 'prova-amica', 'collaborator');
-    const code = await newCode();
-    expect((await redeem(amica, code)).body.ok).toBe(true);
-    expect(await role(amica)).toBe('owner');
-    expect(await role(pietro)).toBe('collaborator');
-    expect((await h.env.DB.prepare('SELECT count(*) AS n FROM members').first<{ n: number }>())!.n).toBe(2);
-  });
-
-  it('un codice di prova non vale in produzione, nemmeno con lo stesso database', async () => {
-    const code = await newCode();
-    const prod = { ...h.env, ENVIRONMENT: 'production' };
-    expect(normalizeGiftCode(prod, code)).toBeNull();
-    const row = await h.env.DB.prepare('SELECT code_hmac FROM gift_codes').first<{ code_hmac: string }>();
-    expect(await giftHmac(prod, code.replace(/-/g, '').slice(4))).not.toBe(row!.code_hmac);
-  });
-
-  it('senza segreto configurato il regalo non è attivo', async () => {
-    const x = await createHarness({ GIFT_PEPPER: undefined });
-    all.push(x);
-    const owner = await bootstrapOwner(x);
-    expect((await owner.json('/api/admin/gift', { method: 'POST', json: {} })).status).toBe(503);
-    expect((await x.browser().json<{ configured: boolean }>('/api/gift/status')).body.configured).toBe(false);
   });
 });

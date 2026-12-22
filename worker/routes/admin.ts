@@ -31,7 +31,6 @@ const health = async (c: Ctx) => {
       database: migrated ? db : db === 'ok' ? 'da migrare' : db,
       photos,
       login: authConfigured(c.env) ? 'configurato' : 'da configurare',
-      gift: c.env.GIFT_PEPPER && c.env.GIFT_PEPPER.length >= 32 ? 'configurato' : 'da configurare',
       catalog: { version: STATIC.version, staticActive: STATIC.activeIds.length, active },
       // Chiunque può creare il proprio account; il diario di ognuno è privato.
       accounts: 'aperti',

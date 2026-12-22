@@ -70,3 +70,21 @@ export function additiveProblems(sql: string): string[] {
   for (const m of code.matchAll(/DROP\s+TRIGGER\s+(?:IF\s+EXISTS\s+)?(\w+)/gi)) if (!new RegExp(`CREATE\\s+TRIGGER\\s+${m[1]}\\b`, 'i').test(code)) out.push(`DROP TRIGGER ${m[1]} senza ricrearlo`);
   return out;
 }
+
+/**
+ * Confini che una versione precedente del Worker non deve riattraversare, anche se lo schema glielo permetterebbe.
+ * Dalla 0005 ogni diario è privato: il codice di prima mostra tutti i ricordi e le foto a chiunque abbia un ruolo nel
+ * ricettario. Lo schema è «additive», ma tornare a quel codice renderebbe leggibili dati nati come privati.
+ */
+export const ROLLBACK_FLOOR = { schema: '0005', why: 'mostrerebbe i diari personali a tutti i membri del ricettario' } as const;
+
+/** Lo schema con cui è stata pubblicata una versione, dalla sua etichetta («pastata abc1234 catalogo=… schema=0005»). */
+export const schemaOfMessage = (message: string | null | undefined): string | null => /\bschema=(\d{4})\b/.exec(message ?? '')?.[1] ?? null;
+
+/** Perché NON si può rimettere online una versione, o null se si può. Uno schema sconosciuto vale come incompatibile. */
+export function rollbackProblem(previousSchema: string | null, databaseSchema: string): string | null {
+  if (databaseSchema < ROLLBACK_FLOOR.schema) return null;
+  if (previousSchema === null) return `non so con quale schema è stata pubblicata la versione precedente: se è anteriore alla ${ROLLBACK_FLOOR.schema}, ${ROLLBACK_FLOOR.why}`;
+  if (previousSchema < ROLLBACK_FLOOR.schema) return `la versione precedente (schema ${previousSchema}) è anteriore agli account personali (${ROLLBACK_FLOOR.schema}): ${ROLLBACK_FLOOR.why}`;
+  return null;
+}

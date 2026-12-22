@@ -9,7 +9,7 @@
  * Ogni «non può» è provato sul server: il browser non decide niente.
  */
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
-import { befriend, bootstrapOwner, createHarness, enter, fakeWebp, joinAs, setUsername, shareMemory, type Browser, type Harness } from './harness';
+import { befriend, bootstrapOwner, createHarness, enter, fakeWebp, joinAs, setUsername, shareMemory, type Browser, type Harness, newGift, redeemGift } from './harness';
 import { LIMITS } from '../lib/rate';
 
 let h: Harness;
@@ -46,7 +46,6 @@ interface Entry {
   people: Array<Person & { status: string }>;
   photos: Array<{ id: string; mine: boolean; by: string | null }>;
   ratings: Array<{ participant: string; score: number; mine?: boolean }>;
-  gift?: boolean;
 }
 interface Me {
   user: { id: string; email: string } | null;
@@ -82,7 +81,7 @@ describe('registrazione libera e profilo', () => {
     expect((await C.json('/api/friends')).status).toBe(200);
     // Quelle del ricettario no.
     expect((await C.json('/api/members')).status).toBe(403);
-    expect((await C.json('/api/admin/gift')).status).toBe(403);
+    expect((await C.json('/api/admin/audit')).status).toBe(403);
     expect((await C.json('/api/admin/audit')).status).toBe(403);
   });
 
@@ -123,17 +122,17 @@ describe('registrazione libera e profilo', () => {
     const patch = (b: Browser, username: string) => b.json<Err>('/api/me/profile', { method: 'PATCH', json: { username } });
     const taken = await patch(D, 'GIORGIO');
     expect(taken.status).toBe(409);
-    expect(taken.body.error.message).toMatch(/già preso/);
+    expect(taken.body.error.message).toMatch(/non disponibile/);
     const two = await Promise.all([patch(C, 'cuoco'), patch(D, 'Cuoco')]);
     expect(two.map((r) => r.status).sort()).toEqual([200, 409]);
     expect((await h.env.DB.prepare(`SELECT count(*) AS n FROM users WHERE username = 'cuoco'`).first<{ n: number }>())?.n).toBe(1);
   });
 
-  it('«seppia» è riservato a chi riceve il regalo', async () => {
+  it('«seppia» è riservato a chi ha riscattato il QR', async () => {
     expect((await C.json('/api/me/profile', { method: 'PATCH', json: { username: 'seppia' } })).status).toBe(400);
     expect((await A.json('/api/me/profile', { method: 'PATCH', json: { username: 'seppia' } })).status).toBe(400);
-    const code = (await A.json<{ code: string }>('/api/admin/gift', { method: 'POST', json: {} })).body.code;
-    expect((await B.json('/api/gift/redeem', { method: 'POST', json: { code } })).status).toBe(200);
+    const code = await newGift(h, A);
+    expect((await redeemGift(B, code)).status).toBe(200);
     expect((await B.json('/api/me/profile', { method: 'PATCH', json: { username: 'seppia' } })).status).toBe(200);
   });
 
@@ -242,10 +241,10 @@ describe('diario personale: privato per costruzione', () => {
 
   it('il proprietario di un ricordo viene dalla sessione: ciò che dice il browser non conta', async () => {
     const idA = (await me(A)).user!.id;
-    const e = (await C.json<Entry>('/api/diary', { method: 'POST', json: { number: 1, participants: [], datePrecision: 'unknown', ownerId: idA, owner_id: idA, createdBy: idA, mine: false, gift: true, giftShare: 1 } })).body;
+    const e = (await C.json<Entry>('/api/diary', { method: 'POST', json: { number: 1, participants: [], datePrecision: 'unknown', ownerId: idA, owner_id: idA, createdBy: idA, mine: false, gift: true, gift_share: 1 } })).body;
     expect(e.mine).toBe(true);
     expect(e.owner?.username).toBe('giorgio');
-    expect(e.gift).toBe(false);
+    expect((await h.env.DB.prepare('SELECT gift_share FROM diary_entries WHERE id = ?1').bind(e.id).first<{ gift_share: number }>())!.gift_share).toBe(0);
     expect(await diary(A)).toEqual([]);
   });
 
@@ -480,7 +479,6 @@ describe('ricordi condivisi', () => {
     await shareMemory(A, e.id, ['sep'], [B]);
     const seen = (await diary(B))[0]!;
     expect(seen).toMatchObject({ id: e.id, customTitle: 'Pastata dai nonni', notes: 'ricordo riservato', mine: false, owner: { username: 'sciassa' } });
-    expect(seen.gift).toBeUndefined();
     expect(seen.photos.map((p) => p.id)).toEqual([photo.id]);
     expect((await B.fetch(`/api/photos/${photo.id}`)).status).toBe(200);
     expect((await h.env.DB.prepare('SELECT count(*) AS n FROM diary_entries').first<{ n: number }>())?.n).toBe(1);

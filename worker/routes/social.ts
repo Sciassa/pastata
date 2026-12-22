@@ -69,7 +69,7 @@ const overview = async (c: Ctx) => {
  * delle ricerche si aggirerebbe chiedendo «esiste?» a un'altra porta. Rifiutare, togliere e sbloccare non dicono
  * niente (rispondono sempre allo stesso modo) e restano sempre possibili.
  */
-const lookup = (c: Ctx, me: string) => hitOrThrow(c.env, me, 'search', 'Hai fatto tantissime ricerche oggi. Riprova domani.');
+const lookup = (c: Ctx, me: string) => hitOrThrow(c.env, me, 'search', 'Limite giornaliero di ricerche raggiunto. Riprova domani.');
 
 /** Scheda minima di una persona, cercata con lo username esatto. Ricerche limitate: niente raccolta di account. */
 const person = async (c: Ctx) => {
@@ -88,9 +88,9 @@ const requestFriend = async (c: Ctx) => {
   const { username } = parse(UsernameBody, await readJson(c.req));
   await lookup(c, u.id);
   const p = await visiblePerson(c.env, u.id, username);
-  if (p.id === u.id) throw new HttpError('invalid', 'Con te stesso sei già in ottimi rapporti.');
+  if (p.id === u.id) throw new HttpError('invalid', 'Questo è il tuo account.');
   const before = await relationWith(c.env, u.id, p.id);
-  if (before === 'blocked') throw new HttpError('conflict', 'Hai bloccato questa persona: sbloccala, se vuoi chiederle l’amicizia.');
+  if (before === 'blocked') throw new HttpError('conflict', 'Hai bloccato questa persona: sbloccala per chiederle l’amicizia.');
   if (before === 'friends' || before === 'sent') return json({ relation: before });
   let counts: { sent: number; friends: number } | null = null;
   if (before === 'none' || before === 'received') {
@@ -103,8 +103,8 @@ const requestFriend = async (c: Ctx) => {
     if ((counts?.friends ?? 0) >= MAX_FRIENDS) throw new HttpError('quota', 'Hai raggiunto il numero massimo di amici.');
   }
   if (before === 'none') {
-    if ((counts?.sent ?? 0) >= MAX_PENDING_SENT) throw new HttpError('quota', 'Hai già molte richieste in attesa: aspetta qualche risposta o annullane qualcuna.');
-    await hitOrThrow(c.env, u.id, 'friend_request', 'Hai mandato tantissime richieste oggi. Riprova domani.');
+    if ((counts?.sent ?? 0) >= MAX_PENDING_SENT) throw new HttpError('quota', 'Troppe richieste in attesa: annullane qualcuna o attendi una risposta.');
+    await hitOrThrow(c.env, u.id, 'friend_request', 'Limite giornaliero di richieste raggiunto. Riprova domani.');
   }
   const [a, b] = pair(u.id, p.id);
   const now = nowIso();
@@ -191,7 +191,7 @@ const removeFriend = async (c: Ctx) => {
 const block = async (c: Ctx) => {
   const u = await requireUser(c.env, c.req);
   // Contato: chi blocca qualcuno ne vede poi il nome nell'elenco dei bloccati, e non deve diventare un modo per cercare account.
-  await hitOrThrow(c.env, u.id, 'block', 'Hai bloccato tantissime persone oggi. Riprova domani.');
+  await hitOrThrow(c.env, u.id, 'block', 'Limite giornaliero raggiunto. Riprova domani.');
   const p = await userByUsername(c.env, c.params.username!);
   // Stessa risposta se lo username non esiste: bloccare non serve a scoprire chi è iscritto (o chi mi ha bloccato).
   if (!p) return json({ ok: true });

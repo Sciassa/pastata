@@ -1,10 +1,9 @@
 /**
  * `npm run cloudflare:secrets -- --preview|--production`
  *
- * Carica nel Worker i quattro segreti. Non li scrive in nessun file e non li mostra mai:
+ * Carica nel Worker i tre segreti. Non li scrive in nessun file e non li mostra mai:
  * - GOOGLE_CLIENT_ID e GOOGLE_CLIENT_SECRET: li incolli tu (Google Cloud Console → Google Auth Platform → Clients);
- * - SESSION_SECRET e GIFT_PEPPER: li genera lo script, casuali, solo se non ci sono già.
- *   GIFT_PEPPER non viene MAI sostituito: cambiarlo renderebbe inutilizzabile il codice regalo già stampato.
+ * - SESSION_SECRET: lo genera lo script, casuale, solo se non c'è già.
  *
  * Il Worker deve esistere: prima `npm run deploy:preview` (o deploy:production).
  */
@@ -36,10 +35,8 @@ main(async () => {
   const have = existing(t);
   console.log(`Segreti dell'ambiente ${t.label}\n`);
 
-  for (const name of ['SESSION_SECRET', 'GIFT_PEPPER']) {
-    if (have.has(name)) console.log(`✔ ${name} c'è già: non lo tocco.`);
-    else put(t, name, randomBytes(32).toString('base64url'));
-  }
+  if (have.has('SESSION_SECRET')) console.log('✔ SESSION_SECRET c’è già: non lo tocco.');
+  else put(t, 'SESSION_SECRET', randomBytes(32).toString('base64url'));
 
   const hasGoogle = have.has('GOOGLE_CLIENT_ID') && have.has('GOOGLE_CLIENT_SECRET');
   if (hasGoogle && !args.flags.has('force')) {

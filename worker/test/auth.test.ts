@@ -56,7 +56,7 @@ describe('accesso con Google (provider di prova)', () => {
     const owner = await bootstrapOwner(h);
     await owner.json('/api/diary', { method: 'POST', json: { number: 1, customTitle: 'Privata di Pietro', participants: [], datePrecision: 'unknown' } });
     await owner.json('/api/collections', { method: 'PUT', json: { recipeId: 'una-ricetta', kind: 'favorite', on: true } });
-    await owner.json('/api/settings/dedication', { method: 'PUT', json: { value: { text: 'dedica riservata' } } });
+    await h.env.DB.prepare(`INSERT INTO site_settings (key, value, updated_at) VALUES ('dedication', '{"text":"dedica riservata"}', ?1) ON CONFLICT (key) DO NOTHING`).bind(new Date().toISOString()).run();
     const b = h.browser();
     await b.login('prova-estraneo');
     // Le sue cose: ci sono, e sono vuote. Niente di ciò che appartiene ad altri.
@@ -66,10 +66,10 @@ describe('accesso con Google (provider di prova)', () => {
       expect(res.body, path).toEqual([]);
     }
     expect((await b.json('/api/storage')).body).toEqual({ level: 'ok', mine: { usedBytes: 0, count: 0, limitBytes: 40_000_000 } });
-    // Dedica e storia del regalo non sono per chi si è solo registrato.
+    // Una dedica rimasta da una versione precedente non esce per nessuno.
     expect(JSON.stringify((await b.json('/api/settings')).body)).not.toContain('dedica riservata');
     // Il ricettario lo gestisce chi ha un ruolo.
-    for (const path of ['/api/members', '/api/invites', '/api/admin/gift', '/api/admin/audit']) expect((await b.fetch(path)).status, path).toBe(403);
+    for (const path of ['/api/members', '/api/invites', '/api/admin/audit']) expect((await b.fetch(path)).status, path).toBe(403);
     expect((await b.json('/api/catalog/recipes/nuova-ricetta', { method: 'PUT', json: { status: 'archived', origin: 'custom', data: null } })).status).toBe(403);
     // (questo file usa un solo database per tutte le prove: si rimette com'era)
     await owner.json('/api/collections', { method: 'PUT', json: { recipeId: 'una-ricetta', kind: 'favorite', on: false } });
@@ -258,7 +258,7 @@ describe('inviti e ruoli', () => {
     expect(inv.body.find((i) => i.email === 'amica@example.test')!.acceptedAt).not.toBeNull();
   });
 
-  it('un membro non gestisce accessi, ricette, impostazioni né regalo', async () => {
+  it('un membro non gestisce accessi, ricette, né impostazioni', async () => {
     const owner = await bootstrapOwner(h);
     const amica = await joinAs(h, owner, 'prova-amica', 'member');
     const tries: Array<[string, string, unknown?]> = [
@@ -268,8 +268,6 @@ describe('inviti e ruoli', () => {
       ['PUT', '/api/settings/profile', { value: {} }],
       ['PUT', '/api/catalog/recipes/nuova-ricetta', { status: 'archived', origin: 'custom', data: null }],
       ['PUT', '/api/catalog/decisions', { candidateId: 'C1', hash: 'abcd1234', decision: 'approve', note: null }],
-      ['POST', '/api/admin/gift', {}],
-      ['DELETE', '/api/admin/gift'],
       ['POST', '/api/admin/storage/cleanup'],
     ];
     for (const [method, path, body] of tries) expect((await amica.fetch(path, { method, json: body })).status, `${method} ${path}`).toBe(403);
@@ -286,7 +284,7 @@ describe('inviti e ruoli', () => {
     await owner.json(`/api/members/${id}`, { method: 'DELETE' });
     expect((await me(amica)).role).toBeNull();
     expect((await amica.fetch('/api/diary')).status).toBe(200);
-    await owner.json('/api/settings/dedication', { method: 'PUT', json: { value: { text: 'dedica riservata' } } });
+    await h.env.DB.prepare(`INSERT INTO site_settings (key, value, updated_at) VALUES ('dedication', '{"text":"dedica riservata"}', ?1) ON CONFLICT (key) DO NOTHING`).bind(new Date().toISOString()).run();
     expect(JSON.stringify((await amica.json('/api/settings')).body)).not.toContain('dedica riservata');
   });
 

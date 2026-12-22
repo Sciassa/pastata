@@ -13,9 +13,10 @@
 #   dall'esterno che sito e API rispondano. Il catalogo non ha un numero massimo di ricette.
 # - Se un passo fallisce PRIMA della pubblicazione, online resta la versione precedente.
 #   Se falliscono i controlli DOPO la pubblicazione, lo script torna da solo alla versione precedente del Worker
-#   quando è sicuro farlo (docs/DISASTER_RECOVERY.md §3) e il workflow risulta comunque fallito. Il database non
+#   quando è sicuro farlo (docs/DISASTER_RECOVERY.md §3) e il workflow risulta comunque fallito. Non torna mai a
+#   versioni con schema anteriore a 0005 (mostrerebbero i diari personali): lì si corregge in avanti. Il database non
 #   viene mai riportato indietro.
-# - I segreti del Worker (Google, sessioni, regalo) non passano da qui: restano su Cloudflare.
+# - I segreti del Worker (Google, sessioni) non passano da qui: restano su Cloudflare.
 name: Versione vera su Cloudflare
 
 on:

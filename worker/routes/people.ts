@@ -5,7 +5,7 @@ import type { Ctx, Route } from '../lib/router';
 import { InviteBody, ProposalBody, ProposalReviewBody, RoleSchema, parse } from '../lib/validate';
 import { z } from 'zod';
 
-const LAST_OWNER = 'Serve almeno un owner: nomina prima un altro owner.';
+const LAST_OWNER = 'Deve restare almeno una persona che gestisce il ricettario.';
 
 /**
  * Chi ha un ruolo nel ricettario. Non è l'elenco degli account (che non esiste): solo le persone a cui chi gestisce

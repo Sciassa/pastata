@@ -36,7 +36,7 @@ const TEXT = /\.(js|mjs|css|html|json|webmanifest|txt|svg|map)$/i;
 for (const f of files) {
   const rel = relative(dir, f);
   if (/\.(jpe?g|heic|heif)$/i.test(f)) fail(`foto JPEG/HEIC nel build: ${rel}`);
-  if (/(^|\/)private(\/|$)|pastata-001\.(jpe?g|webp|png)$|whatsapp/i.test(rel)) fail(`file privato nel build: ${rel}`);
+  if (/(^|\/)private(\/|$)|pastata-001\.(jpe?g|webp|png)$|pastata-qr|whatsapp/i.test(rel)) fail(`file privato nel build: ${rel}`);
   if (/\.map$/i.test(f)) fail(`sourcemap nel build: ${rel}`);
 }
 
@@ -45,7 +45,7 @@ const SECRET_PATTERNS = [
   [/service_role/i, 'riferimento a service_role'],
   [/sb_secret_[A-Za-z0-9_-]{10,}/, 'chiave segreta Supabase'],
   [/GOCSPX-[A-Za-z0-9_-]{10,}/, 'client secret di Google'],
-  [/GOOGLE_CLIENT_SECRET|SESSION_SECRET|GIFT_PEPPER|CLOUDFLARE_API_TOKEN/, 'nome di un segreto del server'],
+  [/GOOGLE_CLIENT_SECRET|SESSION_SECRET|CLOUDFLARE_API_TOKEN/, 'nome di un segreto del server'],
   [/[0-9]{8,}-[a-z0-9]{20,}\.apps\.googleusercontent\.com/, 'client ID di Google (deve stare solo nel server)'],
   [/gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}/, 'token GitHub'],
   [/AKIA[0-9A-Z]{16}/, 'chiave AWS'],

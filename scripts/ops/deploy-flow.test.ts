@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Check } from './health';
+import { rollbackProblem, schemaOfMessage } from '../lib/migrations';
 import { idClashes, runDeploy, versionMessage, type Compat, type DeployIO, type DeployPlan, type Row } from './deploy-flow';
 
 const ok = (what: string): Check => ({ what, ok: true });
@@ -8,10 +9,12 @@ const healthy = () => [ok('Il sito risponde'), ok('L’API risponde'), ok('Datab
 const apiDown = () => [ok('Il sito risponde'), ko('L’API risponde'), ko('Database'), ok('Il catalogo si conta')];
 
 const list = { version: 'cat-2', activeIds: ['a', 'b', 'c'], archivedIds: ['z'] };
-const plan = (over: Partial<DeployPlan> = {}): DeployPlan => ({ list, schema: '0004', commit: 'abc1234', url: 'https://sito.test', autoRollback: true, attempts: 3, waitMs: 1, ...over });
+const plan = (over: Partial<DeployPlan> = {}): DeployPlan => ({ list, schema: '0005', commit: 'abc1234', url: 'https://sito.test', autoRollback: true, attempts: 3, waitMs: 1, ...over });
 
 interface World {
   online: string | null;
+  /** Schema scritto nell'etichetta della versione online. Se manca, è quello degli account personali. */
+  onlineSchema?: string | null;
   pending: { file: string; compat: Compat }[];
   /** Ricette create nell'app (non eliminate) presenti nel database. */
   custom?: { id: string; title: string }[];
@@ -29,7 +32,7 @@ function fake(w: World) {
     log: () => undefined,
     now: () => '2026-12-19T10:00:00.000Z',
     sleep: async () => undefined,
-    currentVersion: () => w.online,
+    currentVersion: () => (w.online ? { id: w.online, schema: w.onlineSchema === undefined ? '0005' : w.onlineSchema } : null),
     pendingMigrations: () => w.pending,
     applyMigrations: () => {
       calls.push('migrate');
@@ -142,12 +145,12 @@ describe('pubblicazione: ordine dei passi e ritorno alla versione precedente', (
     expect(f.calls.some((c) => c.startsWith('rollback'))).toBe(false);
   });
 
-  it('segreti non ancora caricati (Google, regalo) non sono un guasto della versione', async () => {
-    const f = fake({ online: 'v-old', pending: [], health: () => [...healthy(), ko('Accesso con Google configurato'), ko('Codice regalo configurato')] });
+  it('segreti di Google non ancora caricati: non sono un guasto della versione', async () => {
+    const f = fake({ online: 'v-old', pending: [], health: () => [...healthy(), ko('Accesso con Google configurato')] });
     const r = await runDeploy(f.io, plan());
     expect(r.status).toBe('published');
     if (r.status !== 'published') throw new Error();
-    expect(r.missing).toHaveLength(2);
+    expect(r.missing).toHaveLength(1);
   });
 
   it('prima pubblicazione: non c’è nulla a cui tornare', async () => {
@@ -192,8 +195,56 @@ describe('pubblicazione: ordine dei passi e ritorno alla versione precedente', (
     expect(r.status).toBe('rolled_back');
   });
 
+  describe('mai indietro a una versione che non conosce i diari personali (schema 0005)', () => {
+    const broken = (phase: string) => (phase === 'after' ? apiDown() : healthy());
+
+    it('dalla preview attuale (schema 0004) alla versione nuova: la 0005 è «additive», ma il ritorno automatico è bloccato', async () => {
+      const f = fake({ online: 'v-old', onlineSchema: '0004', pending: [{ file: '0005_social.sql', compat: 'additive' }], health: broken });
+      const r = await runDeploy(f.io, plan());
+      expect(r).toMatchObject({ status: 'unhealthy', previous: null });
+      if (r.status !== 'unhealthy') throw new Error();
+      expect(r.unsafe).toMatch(/schema 0004.*diari personali/);
+      expect(f.calls.some((c) => c.startsWith('rollback'))).toBe(false);
+      expect(f.world.online).toBe('v-new');
+    });
+
+    it('vale anche se la 0005 era già stata applicata da un tentativo precedente', async () => {
+      const f = fake({ online: 'v-old', onlineSchema: '0004', pending: [], health: broken });
+      expect((await runDeploy(f.io, plan())).status).toBe('unhealthy');
+      expect(f.world.online).toBe('v-new');
+    });
+
+    it('schema della versione precedente sconosciuto: non si indovina, il ritorno automatico è bloccato', async () => {
+      const f = fake({ online: 'v-old', onlineSchema: null, pending: [], health: broken });
+      const r = await runDeploy(f.io, plan());
+      expect(r).toMatchObject({ status: 'unhealthy', previous: null });
+      if (r.status !== 'unhealthy') throw new Error();
+      expect(r.why).toMatch(/non so con quale schema/);
+      expect(f.world.online).toBe('v-new');
+    });
+
+    it('fra due versioni che conoscono i diari personali il ritorno automatico funziona', async () => {
+      for (const onlineSchema of ['0005', '0006']) {
+        const f = fake({ online: 'v-old', onlineSchema, pending: [], health: broken });
+        expect((await runDeploy(f.io, plan({ schema: '0006' }))).status).toBe('rolled_back');
+        expect(f.world.online).toBe('v-old');
+      }
+    });
+
+    it('se tutto va bene il confine non impedisce di pubblicare', async () => {
+      const f = fake({ online: 'v-old', onlineSchema: '0004', pending: [{ file: '0005_social.sql', compat: 'additive' }], health: healthy });
+      expect((await runDeploy(f.io, plan())).status).toBe('published');
+    });
+
+    it('lo schema si legge dall’etichetta che questo script scrive', () => {
+      expect(schemaOfMessage(versionMessage(plan({ schema: '0007' })))).toBe('0007');
+      for (const m of [null, undefined, '', 'Controlli non superati dopo la pubblicazione', 'schema=5']) expect(schemaOfMessage(m)).toBeNull();
+      expect(rollbackProblem('0003', '0004')).toBeNull();
+    });
+  });
+
   it('l’etichetta della versione dice codice, catalogo e schema, entro 100 caratteri', () => {
-    expect(versionMessage(plan())).toBe('pastata abc1234 catalogo=cat-2 schema=0004');
+    expect(versionMessage(plan())).toBe('pastata abc1234 catalogo=cat-2 schema=0005');
     expect(versionMessage(plan({ commit: 'x'.repeat(200) })).length).toBeLessThanOrEqual(100);
   });
 });

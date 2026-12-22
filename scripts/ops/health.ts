@@ -19,14 +19,14 @@ export async function healthCheck(base: string, expectCatalog?: string): Promise
   out.push({ what: 'Il sito risponde', ok: page?.status === 200 && (page.headers.get('content-type') ?? '').includes('text/html'), note: page ? `HTTP ${page.status}` : 'nessuna risposta' });
   if (page) out.push({ what: 'Protezioni del browser attive (CSP)', ok: (page.headers.get('content-security-policy') ?? '').includes("default-src 'self'") });
   const gift = await get('/regalo');
-  out.push({ what: 'La pagina regalo si apre e non è indicizzabile', ok: gift?.status === 200 && (gift.headers.get('x-robots-tag') ?? '').includes('noindex'), note: gift ? `HTTP ${gift.status}` : undefined });
+  out.push({ what: 'La pagina del QR si apre e non è indicizzabile', ok: gift?.status === 200 && (gift.headers.get('x-robots-tag') ?? '').includes('noindex'), note: gift ? `HTTP ${gift.status}` : undefined });
   const manifest = await get('/manifest.webmanifest');
   out.push({ what: 'L’app è installabile (manifest)', ok: manifest?.status === 200 });
   const sw = await get('/sw.js');
   out.push({ what: 'Funzionamento offline (service worker)', ok: sw?.status === 200 });
 
   const health = await get('/api/health');
-  let body: { ok?: boolean; environment?: string; database?: string; photos?: string; login?: string; gift?: string; accounts?: string; catalog?: { version?: string; active?: number | null; staticActive?: number } } = {};
+  let body: { ok?: boolean; environment?: string; database?: string; photos?: string; login?: string; accounts?: string; catalog?: { version?: string; active?: number | null; staticActive?: number } } = {};
   try {
     body = health ? ((await health.json()) as typeof body) : {};
   } catch {
@@ -36,7 +36,6 @@ export async function healthCheck(base: string, expectCatalog?: string): Promise
   out.push({ what: 'Database', ok: body.database === 'ok', note: body.database });
   out.push({ what: 'Archivio foto', ok: body.photos === 'ok', note: body.photos });
   out.push({ what: 'Accesso con Google configurato', ok: body.login === 'configurato', note: body.login });
-  out.push({ what: 'Codice regalo configurato', ok: body.gift === 'configurato', note: body.gift });
   out.push({ what: 'Il catalogo si conta', ok: typeof body.catalog?.active === 'number', note: body.catalog ? `${body.catalog.active} ricette attive` : undefined });
   if (expectCatalog) out.push({ what: 'È online la versione appena pubblicata', ok: body.catalog?.version === expectCatalog, note: body.catalog?.version ? `catalogo ${body.catalog.version}` : undefined });
   const diary = await get('/api/diary');
@@ -47,8 +46,8 @@ export async function healthCheck(base: string, expectCatalog?: string): Promise
   out.push({ what: 'Account personali attivi (database aggiornato)', ok: body.accounts === 'aperti', note: body.accounts ?? 'versione precedente: pubblica di nuovo per aggiornare' });
   const personal = await Promise.all(['/api/friends', '/api/notifications', '/api/me/export', '/api/diary/invites', '/api/people/pastata'].map(get));
   out.push({ what: 'Amici, avvisi ed esportazione chiedono l’accesso', ok: personal.every((r) => r?.status === 401), note: personal.map((r) => r?.status ?? '—').join(' ') });
-  // Aprire la pagina del regalo o chiederne lo stato non consuma nulla: il riscatto è solo un POST di chi ha fatto l'accesso.
+  // Aprire un link non trasferisce nulla: serve una POST dal sito, con l'accesso fatto.
   const redeem = await get('/api/gift/redeem');
-  out.push({ what: 'Il regalo non si consuma aprendo un link', ok: redeem !== null && redeem.status >= 400, note: redeem ? `HTTP ${redeem.status}` : undefined });
+  out.push({ what: 'Il QR non si consuma aprendo un link', ok: redeem !== null && redeem.status >= 400, note: redeem ? `HTTP ${redeem.status}` : undefined });
   return out;
 }

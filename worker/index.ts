@@ -40,7 +40,7 @@ function guard(req: Request, env: Env, url: URL) {
 function toHttpError(e: unknown): HttpError {
   if (e instanceof HttpError) return e;
   const msg = e instanceof Error ? e.message : String(e);
-  if (/last_owner/.test(msg)) return new HttpError('invalid', 'Serve almeno un owner: nomina prima un altro owner.');
+  if (/last_owner/.test(msg)) return new HttpError('invalid', 'Deve restare almeno una persona che gestisce il ricettario.');
   if (/proposal_immutable/.test(msg)) return new HttpError('forbidden', 'Il testo di una proposta non si modifica.');
   if (/CHECK constraint failed|NOT NULL constraint failed|FOREIGN KEY constraint failed/.test(msg)) return new HttpError('invalid', 'Dati non validi.');
   if (/UNIQUE constraint failed/.test(msg)) return new HttpError('conflict', 'Esiste già.');

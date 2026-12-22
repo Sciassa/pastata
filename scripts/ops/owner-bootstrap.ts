@@ -32,7 +32,7 @@ main(async () => {
   const owners = Number(d1(t, "SELECT count(*) AS n FROM members WHERE role = 'owner'")[0]?.n ?? 0);
   if (owners > 0 && !args.flags.has('force'))
     throw new Fail(
-      'Un proprietario esiste già: il primo avvio è concluso e questo comando è spento.\n  I ruoli ora si gestiscono dal pannello del sito (Persone). Recupero d’emergenza: vedi docs/DISASTER_RECOVERY.md.',
+      'Un proprietario esiste già: il primo avvio è concluso e questo comando è spento.\n  I ruoli ora si gestiscono dal pannello del sito (Ruoli). Recupero d’emergenza: vedi docs/DISASTER_RECOVERY.md.',
     );
   if (owners > 0)
     await confirm(args, `ATTENZIONE: esiste già un proprietario. Con --force ${email} diventerà un SECONDO proprietario al suo prossimo accesso.\nUsalo solo se il proprietario ha perso il suo account Google.`, 'recupero');

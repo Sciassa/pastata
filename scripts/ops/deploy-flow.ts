@@ -11,9 +11,11 @@
  *
  * Il catalogo non ha un numero massimo di ricette (M10): non c'è nulla da prenotare o liberare.
  * Il database non si riporta mai indietro: le migrazioni sono solo aggiunte, i dati restano dove sono.
- * Tornare indietro in automatico è sicuro solo se esiste una versione precedente e nessuna migrazione applicata
- * ora è incompatibile con essa.
+ * Tornare indietro in automatico è sicuro solo se esiste una versione precedente, nessuna migrazione applicata ora è
+ * incompatibile con essa, e quella versione rispetta già i diari personali (schema 0005 o successivo, vedi
+ * ROLLBACK_FLOOR in scripts/lib/migrations.ts). Se non si riesce a sapere di quale schema è, non si torna indietro.
  */
+import { rollbackProblem } from '../lib/migrations';
 import type { Check } from './health';
 
 /** Elenco delle ricette statiche di una versione del catalogo (worker/static-catalog.json). */
@@ -34,8 +36,8 @@ export interface DeployIO {
   log(line: string): void;
   now(): string;
   sleep(ms: number): Promise<void>;
-  /** Id della versione del Worker online, o null se non è mai stato pubblicato. */
-  currentVersion(): string | null;
+  /** Versione del Worker online, o null se non è mai stato pubblicato. `schema`: null se la sua etichetta non lo dice. */
+  currentVersion(): { id: string; schema: string | null } | null;
   /** Migrazioni non ancora applicate, con la compatibilità dichiarata nel file. */
   pendingMigrations(): { file: string; compat: Compat }[];
   /** Applica le migrazioni mancanti; solleva un errore se non riesce (il database resta com'era). */
@@ -66,10 +68,11 @@ export type DeployResult =
   | { status: 'refused'; reason: string }
   | { status: 'not_published'; reason: string }
   | { status: 'rolled_back'; to: string; failed: Check[]; after: Check[] | null }
-  | { status: 'unhealthy'; failed: Check[]; why: string; previous: string | null };
+  /** `previous`: versione a cui si può tornare a mano senza rischi. `unsafe`: perché quella precedente NON va rimessa online. */
+  | { status: 'unhealthy'; failed: Check[]; why: string; previous: string | null; unsafe: string | null };
 
 /** Controlli che dipendono da segreti ancora da caricare: non sono colpa della versione pubblicata. */
-const NON_BLOCKING = /Google|Codice regalo/;
+const NON_BLOCKING = /Google/;
 const blocking = (checks: Check[]) => checks.filter((c) => !c.ok && !NON_BLOCKING.test(c.what));
 const names = (checks: Check[]) => checks.map((c) => `${c.what}${c.note ? ` (${c.note})` : ''}`).join('; ');
 
@@ -93,8 +96,11 @@ export async function runDeploy(io: DeployIO, plan: DeployPlan): Promise<DeployR
   const waitMs = plan.waitMs ?? 8000;
 
   // 1. Punto di ritorno e stato di partenza
-  const previous = io.currentVersion();
-  io.log(previous ? `Versione online prima di pubblicare: ${previous}` : 'Prima pubblicazione: non esiste una versione precedente.');
+  const online = io.currentVersion();
+  const previous = online?.id ?? null;
+  const unsafe = online ? rollbackProblem(online.schema, plan.schema) : null;
+  io.log(previous ? `Versione online prima di pubblicare: ${previous} (schema ${online?.schema ?? 'sconosciuto'})` : 'Prima pubblicazione: non esiste una versione precedente.');
+  if (unsafe) io.log(`Attenzione: se qualcosa va storto NON tornerò indietro da solo: ${unsafe}.`);
   let before: Check[] | null = null;
   if (previous && plan.url) {
     before = await io.health(plan.url);
@@ -155,14 +161,15 @@ export async function runDeploy(io: DeployIO, plan: DeployPlan): Promise<DeployR
   if (!previous) why = 'è la prima pubblicazione: non esiste una versione a cui tornare';
   else if (!plan.autoRollback) why = 'il ritorno automatico è stato disattivato (--no-rollback)';
   else if (breaking.length) why = `la migrazione ${breaking.map((m) => m.file).join(', ')} non è compatibile con la versione precedente`;
+  else if (unsafe) why = unsafe;
   else if (!regressions.length) why = 'gli stessi controlli non passavano già prima di pubblicare: tornare indietro non li sistemerebbe';
-  if (why || !previous) return { status: 'unhealthy', failed, why, previous };
+  if (why || !previous) return { status: 'unhealthy', failed, why, previous: unsafe ? null : previous, unsafe };
 
   io.log(`Controlli non superati (${names(regressions)}): torno alla versione precedente ${previous}.`);
   try {
     io.rollback(previous, `Controlli non superati dopo la pubblicazione: ${regressions.map((c) => c.what).join(', ')}`.slice(0, 100));
   } catch (e) {
-    return { status: 'unhealthy', failed, why: `il ritorno automatico non è riuscito (${(e as Error).message})`, previous };
+    return { status: 'unhealthy', failed, why: `il ritorno automatico non è riuscito (${(e as Error).message})`, previous, unsafe: null };
   }
   let after: Check[] | null = null;
   for (let i = 0; i < 2; i++) {

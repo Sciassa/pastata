@@ -6,7 +6,7 @@
 import { afterAll, describe, expect, it } from 'vitest';
 import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { befriend, bootstrapOwner, createHarness, enter, fakeWebp, setUsername, shareMemory, splitSql, type Browser, type Harness } from './harness';
+import { befriend, bootstrapOwner, createHarness, enter, fakeWebp, setUsername, shareMemory, splitSql, type Browser, type Harness, newGift, redeemGift } from './harness';
 import { MUST_BE_EMPTY, SEED_EXAMPLE, SOCIAL_MIGRATION, SOCIAL_TABLES, TABLES, beforeSocial, countSql, hasNotebook, restoreSql, sha256, type Manifest, type Row, type Table } from '../../scripts/lib/backup';
 import { EXAMPLE_DATE, EXAMPLE_DRAFT, EXAMPLE_ID } from '../../src/domain/personal-example';
 import { PersonalDraftSchema, type PersonalDraft } from '../../src/domain/personal';
@@ -33,10 +33,10 @@ const visible = async (h: Harness) => reconcile([], await rows(h)).recipes.map((
 
 async function gift(h: Harness) {
   const pietro = await bootstrapOwner(h);
-  const code = (await pietro.json<{ code: string }>('/api/admin/gift', { method: 'POST', json: {} })).body.code;
+  const code = await newGift(h, pietro);
   const seppia = h.browser();
   await seppia.login('prova-seppia');
-  expect((await seppia.json('/api/gift/redeem', { method: 'POST', json: { code } })).status).toBe(200);
+  expect((await redeemGift(seppia, code)).status).toBe(200);
   return { pietro, seppia };
 }
 

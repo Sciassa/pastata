@@ -169,7 +169,7 @@ const patchProfile = async (c: Ctx) => {
       .bind(u.id, b.displayName ?? null, username ?? null, b.avatar ?? null)
       .run();
   } catch (e) {
-    if (e instanceof Error && /UNIQUE constraint failed: users\.username/.test(e.message)) throw new HttpError('conflict', 'Questo username è già preso.', { field: 'username', reason: 'taken' });
+    if (e instanceof Error && /UNIQUE constraint failed: users\.username/.test(e.message)) throw new HttpError('conflict', 'Username non disponibile.', { field: 'username', reason: 'taken' });
     throw e;
   }
   return json(profileOut({ ...u, username: username ?? u.username, displayName: b.displayName ?? u.displayName, avatar: b.avatar ?? u.avatar }));

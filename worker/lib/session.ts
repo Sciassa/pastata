@@ -38,6 +38,7 @@ export const isSecure = (req: Request) => new URL(req.url).protocol === 'https:'
 /** Con HTTPS il prefisso __Host- vincola il cookie a questo host, a Path=/ e a Secure. */
 export const sessionCookieName = (req: Request) => (isSecure(req) ? '__Host-pastata_session' : 'pastata_session');
 export const loginCookieName = (req: Request) => (isSecure(req) ? '__Host-pastata_login' : 'pastata_login');
+export const giftCookieName = (req: Request) => (isSecure(req) ? '__Host-pastata_gift' : 'pastata_gift');
 
 export async function createSession(env: Env, req: Request, userId: string): Promise<string> {
   const token = randomToken(32);

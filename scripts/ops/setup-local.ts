@@ -22,7 +22,6 @@ main(async () => {
         'GOOGLE_CLIENT_ID=pastata-locale',
         'GOOGLE_CLIENT_SECRET=pastata-locale',
         `SESSION_SECRET=${secret()}`,
-        `GIFT_PEPPER=${secret()}`,
         '',
       ].join('\n'),
     );

@@ -11,13 +11,13 @@
  *      autenticato   i propri dati; i ricordi altrui solo se partecipante accettato (worker/routes/diary.ts)
  *
  * 2. RICETTARIO (members.role): catalogo, impostazioni, pannello.
- *      anonimo       catalogo, impostazioni pubbliche, stato del regalo
- *      autenticato   + proporre ricette, riscattare il regalo
- *      collaborator  + legge dedica e storia (sono del regalo)
- *      owner         + catalogo, impostazioni, ruoli e inviti, proposte, decisioni, numeri dello spazio, codice regalo
+ *      anonimo       catalogo, impostazioni pubbliche, stato del QR
+ *      autenticato   + proporre ricette, confermare il QR che passa la gestione
+ *      collaborator  come sopra: propone ricette, chi gestisce decide
+ *      owner         + catalogo, impostazioni, ruoli e inviti, proposte, decisioni, numeri dello spazio
  *      Seppia        + le ricette personali: bozze, racconto originale, riscrittura, pubblicazione (worker/routes/seppia.ts)
  *
- * «Seppia» non è un ruolo e non è un indirizzo email: è la persona che ha riscattato il codice regalo
+ * «Seppia» non è un ruolo e non è un indirizzo email: è la persona che ha confermato il QR
  * (`gift_codes.redeemed_by`, scritto una volta sola dal server). Essere proprietario non basta, e nessun dato del
  * browser può farlo credere. Prima del riscatto nessuno è Seppia. Se dopo un recupero dell'accesso Google il profilo
  * viene ricollegato (`npm run account:relink`), l'identificativo del profilo resta lo stesso e Seppia resta Seppia.
@@ -27,7 +27,7 @@ import { HttpError } from './http';
 import { currentUser, type Role, type SessionUser } from './session';
 
 export type Member = SessionUser & { role: Role };
-/** Chi ha completato «Come ti chiamiamo in cucina?»: ha uno username con cui farsi trovare. */
+/** Chi ha completato «Crea il tuo profilo»: ha uno username con cui farsi trovare. */
 export type Onboarded = SessionUser & { username: string };
 
 export async function requireUser(env: Env, req: Request): Promise<SessionUser> {
@@ -39,15 +39,8 @@ export async function requireUser(env: Env, req: Request): Promise<SessionUser> 
 /** Amici e ricordi condivisi passano dallo username: prima va scelto. */
 export async function requireOnboarded(env: Env, req: Request): Promise<Onboarded> {
   const u = await requireUser(env, req);
-  if (!u.username) throw new HttpError('forbidden', 'Prima scegli come farti chiamare in cucina.', { reason: 'onboarding' });
+  if (!u.username) throw new HttpError('forbidden', 'Prima crea il tuo profilo.', { reason: 'onboarding' });
   return u as Onboarded;
-}
-
-/** Chi ha un ruolo nel ricettario (qualsiasi). Serve solo a leggere dedica e storia: mai dati personali. */
-export async function requireStaff(env: Env, req: Request): Promise<Member> {
-  const u = await requireUser(env, req);
-  if (!u.role) throw new HttpError('forbidden', 'Riservato a chi gestisce il ricettario.');
-  return u as Member;
 }
 
 export const isOwner = (u: SessionUser) => u.role === 'owner';
@@ -69,7 +62,7 @@ export const isSeppia = async (env: Env, u: SessionUser | null): Promise<boolean
 /** Unico controllo per tutto ciò che riguarda le ricette personali: vale per ogni rotta sotto /api/seppia. */
 export async function requireSeppia(env: Env, req: Request): Promise<SessionUser> {
   const u = await requireUser(env, req);
-  if (!(await isSeppia(env, u))) throw new HttpError('forbidden', 'Le ricette di Seppia le scrive solo Seppia.');
+  if (!(await isSeppia(env, u))) throw new HttpError('forbidden', 'Solo Seppia può modificare queste ricette.');
   return u;
 }
 

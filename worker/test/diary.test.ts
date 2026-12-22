@@ -310,7 +310,7 @@ describe('API in generale', () => {
   it('stato del servizio', async () => {
     const res = await h.browser().json<Record<string, unknown>>('/api/health');
     expect(res.status).toBe(200);
-    expect(res.body).toMatchObject({ ok: true, environment: 'local', database: 'ok', photos: 'ok', login: 'configurato', gift: 'configurato' });
+    expect(res.body).toMatchObject({ ok: true, environment: 'local', database: 'ok', photos: 'ok', login: 'configurato' });
   });
   it('percorsi sconosciuti, metodi sbagliati, JSON rotto: errori puliti, mai dettagli interni', async () => {
     expect((await h.browser().json('/api/non-esiste')).status).toBe(404);

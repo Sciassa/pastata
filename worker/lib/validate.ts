@@ -43,8 +43,8 @@ export const RecipeBody = z.object({
   data: z.union([z.record(z.string(), z.unknown()), z.null()]),
 });
 
-export const SettingKey = z.enum(['dedication', 'categories', 'featured', 'profile', 'story']);
-export const PRIVATE_SETTINGS = new Set(['dedication', 'story']);
+/** Le chiavi in uso. Altre righe di versioni precedenti (dedica, storia, profilo) restano nel database e non escono mai. */
+export const SettingKey = z.enum(['categories', 'featured']);
 
 export const CollectionBody = z.object({ recipeId: RecipeId, kind: z.enum(['favorite', 'to_try', 'cooked']), on: z.boolean() });
 
@@ -84,8 +84,7 @@ export const PeopleBody = z.object({ usernames: z.array(z.string().trim().min(1)
 // D1 accetta al massimo 100 parametri per interrogazione: l'elenco degli avvisi (50) ci sta largo.
 export const NotificationsReadBody = z.object({ ids: z.array(z.string().regex(/^\d{1,15}$/)).max(50).optional() });
 export const StateKeySchema = z.enum(STATE_KEYS);
-export const GiftRedeemBody = z.object({ code: z.string().max(80) });
-export const GiftCreateBody = z.object({ expiresInDays: z.union([z.number().int().min(1).max(365), z.null()]).optional() });
+export const GiftHoldBody = z.object({ code: z.string().max(80) });
 
 /** Applica lo schema e trasforma gli errori in un 400 leggibile (mai i dettagli interni di Zod per esteso). */
 export function parse<T>(schema: z.ZodType<T>, data: unknown): T {

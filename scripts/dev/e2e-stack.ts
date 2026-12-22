@@ -69,8 +69,6 @@ const children = [
       '--var',
       `SESSION_SECRET:${secret()}`,
       '--var',
-      `GIFT_PEPPER:${secret()}`,
-      '--var',
       `PHOTO_LIMIT_BYTES:${process.env.E2E_PHOTO_LIMIT_BYTES ?? '4000000'}`,
     ],
     { cwd: REPO, env, stdio: 'inherit' },

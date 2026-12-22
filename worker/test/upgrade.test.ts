@@ -4,9 +4,11 @@
  * regalo non ancora usato e una voce il cui autore ha cancellato l'account. Dopo la migrazione ognuno deve ritrovare
  * il suo, e soltanto il suo, senza rifare nulla a mano.
  */
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { hmacHex, sha256Hex } from '../lib/crypto';
-import { type Browser, type Harness, createHarness, fakeWebp, setUsername } from './harness';
+import { type Browser, type Harness, createHarness, fakeWebp, setUsername, newGift, redeemGift } from './harness';
 
 const PIETRO = '00000000-0000-4000-8000-00000000000a';
 const AMICA = '00000000-0000-4000-8000-00000000000b';
@@ -71,6 +73,21 @@ beforeAll(async () => {
 afterAll(() => h.dispose());
 
 describe('aggiornamento di un database già in uso', () => {
+  it('la ricetta di esempio perde solo i testi personali: dosi e procedimento restano, e una già modificata non si tocca', async () => {
+    const read = async () => JSON.parse((await h.env.DB.prepare(`SELECT data FROM recipes WHERE id = 'spaghetti-aglio-olio-e-peperoncino-esempio'`).first<{ data: string }>())!.data) as Record<string, unknown> & { personal: { notes?: string } };
+    const row = await read();
+    expect(JSON.stringify(row)).not.toMatch(/Pietro|il tuo ricettario/);
+    expect(row).toMatchObject({ number: 10001, title: 'Spaghetti aglio, olio e peperoncino', personal: { by: 'seppia', example: true } });
+    expect(row.personal.notes).toBeUndefined();
+    expect(row.ingredients).toHaveLength(6);
+    expect(row.steps).toHaveLength(6);
+    // rieseguita su un testo cambiato da Seppia non fa nulla
+    const sql = readFileSync(join(import.meta.dirname, '..', 'migrations', '0006_example_text.sql'), 'utf8');
+    await h.env.DB.prepare(`UPDATE recipes SET data = json_set(data, '$.description', 'La mia') WHERE id = 'spaghetti-aglio-olio-e-peperoncino-esempio'`).run();
+    await h.env.DB.prepare(sql).run();
+    expect((await read()).description).toBe('La mia');
+  });
+
   it('la migrazione assegna ogni ricordo a chi l’aveva scritto e lascia senza proprietario quello senza autore', async () => {
     const rows = (await h.env.DB.prepare('SELECT number, owner_id, seq, gift_share, servings FROM diary_entries ORDER BY number').all<Record<string, unknown>>()).results;
     expect(rows).toEqual([
@@ -147,11 +164,11 @@ describe('aggiornamento di un database già in uso', () => {
     expect((await diary(pietro)).map((e) => [e.id, e.number])).toContainEqual([E3, 3]);
   });
 
-  it('il codice regalo creato prima dell’aggiornamento vale ancora, e chi lo usa non riceve il diario di Pietro', async () => {
+  it('un codice della versione precedente non vale più: si crea un QR nuovo, e chi lo usa non riceve il diario di Pietro', async () => {
     const seppia = h.browser();
     await seppia.login('prova-seppia');
-    const res = await seppia.json('/api/gift/redeem', { method: 'POST', json: { code: GIFT_CODE } });
-    expect(res.status).toBe(200);
+    expect((await redeemGift(seppia, GIFT_CODE)).status).toBe(400);
+    expect((await redeemGift(seppia, await newGift(h, pietro))).status).toBe(200);
     expect((await seppia.json<Me>('/api/me')).body.role).toBe('owner');
     expect(await diary(seppia)).toEqual([]);
     expect((await seppia.fetch(`/api/photos/${PHOTO}`)).status).toBe(404);

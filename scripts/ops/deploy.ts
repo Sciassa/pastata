@@ -4,7 +4,8 @@
  * In ordine (scripts/ops/deploy-flow.ts): annota la versione online, applica le migrazioni mancanti, controlla che
  * il catalogo nuovo non copra una ricetta creata nell'app (stesso identificativo: in quel caso si ferma senza
  * pubblicare), pubblica il Worker (sito + API), controlla dall'esterno. Se dopo la pubblicazione qualcosa che prima funzionava non funziona più,
- * torna da solo alla versione precedente del Worker, quando è sicuro farlo. I dati non si toccano mai.
+ * torna da solo alla versione precedente del Worker, quando è sicuro farlo: mai a una versione anteriore agli account
+ * personali (schema 0005), che mostrerebbe i diari privati. I dati non si toccano mai.
  * La produzione chiede una conferma scritta.
  *
  * `--dry-run`      compila e controlla il pacchetto senza pubblicare nulla (non serve l'accesso a Cloudflare).
@@ -14,7 +15,7 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { migrationCompat } from '../lib/migrations';
+import { migrationCompat, schemaOfMessage } from '../lib/migrations';
 import { runDeploy, type DeployIO } from './deploy-flow';
 import { healthCheck } from './health';
 import { Fail, REPO, confirm, d1, envConfig, main, parseArgs, requireConfigured, wrangler, wranglerError, type Target } from './lib';
@@ -39,7 +40,19 @@ function realIO(t: Target): DeployIO {
       const at = text.indexOf('{');
       const dep = JSON.parse(at >= 0 ? text.slice(at) : '{}') as { versions?: { version_id: string; percentage: number }[] };
       const top = [...(dep.versions ?? [])].sort((a, b) => b.percentage - a.percentage)[0];
-      return top?.version_id ?? null;
+      if (!top) return null;
+      // L'etichetta messa da questo script (versionMessage) dice con quale schema è stata pubblicata quella versione.
+      const v = wrangler(['versions', 'view', top.version_id, ...env, '--json']);
+      let schema: string | null = null;
+      if (v.status === 0) {
+        try {
+          const vt = v.stdout.toString('utf8');
+          schema = schemaOfMessage((JSON.parse(vt.slice(vt.indexOf('{'))) as { annotations?: Record<string, string> }).annotations?.['workers/message']);
+        } catch {
+          /* etichetta illeggibile: lo schema resta sconosciuto, quindi niente ritorno automatico */
+        }
+      }
+      return { id: top.version_id, schema };
     },
     pendingMigrations: () => {
       const r = wrangler(['d1', 'migrations', 'list', 'DB', ...env, '--remote']);
@@ -95,7 +108,7 @@ main(async () => {
   }
 
   requireConfigured(t);
-  if (t.name === 'production') await confirm(args, 'Sto per PUBBLICARE la versione vera del sito (quella che aprirà Seppia).', 'pubblica');
+  if (t.name === 'production') await confirm(args, 'Sto per PUBBLICARE la versione vera del sito (www.pastata.it).', 'pubblica');
   console.log(`Deploy su: ${t.label}\n`);
 
   process.env.CI = process.env.CI ?? '1';
@@ -106,11 +119,16 @@ main(async () => {
   const origin = (envConfig(t).vars?.APP_ORIGINS ?? '').split(',')[0]!.trim();
 
   const res = await runDeploy(realIO(t), { list: catalog, schema, commit, url: origin || undefined, autoRollback: !args.flags.has('no-rollback') });
-  const manual = (previous: string | null) =>
+  const manual = (previous: string | null, unsafe: string | null = null) =>
     [
       'Cosa puoi fare (i dati non sono stati toccati):',
-      `  1. riprovare fra qualche minuto:  npm run health:check -- ${origin || '<indirizzo del sito>'}`,
-      previous ? `  2. tornare alla versione di prima:  npx wrangler rollback ${previous} --env ${t.name}` : '  2. correggere e ripubblicare: non esiste una versione precedente a cui tornare',
+      `  1. aspettare e ricontrollare:  npm run health:check -- ${origin || '<indirizzo del sito>'}`,
+      '     Se hai appena collegato il dominio è normale: il certificato può richiedere 5–15 minuti. Non tornare indietro.',
+      unsafe
+        ? `  2. correggere e ripubblicare. NON usare «wrangler rollback»: ${unsafe}`
+        : previous
+          ? `  2. tornare alla versione di prima:  npx wrangler rollback ${previous} --env ${t.name}`
+          : '  2. correggere e ripubblicare: non esiste una versione precedente a cui tornare',
       '  3. la procedura completa è in docs/DISASTER_RECOVERY.md (§3, «Una pubblicazione ha rotto qualcosa»).',
     ].join('\n');
 
@@ -129,7 +147,7 @@ main(async () => {
     case 'not_published':
       throw new Fail(`NON ho pubblicato. ${res.reason}`);
     case 'rolled_back': {
-      const still = res.after?.filter((c) => !c.ok && !/Google|Codice regalo/.test(c.what)) ?? [];
+      const still = res.after?.filter((c) => !c.ok && !/Google/.test(c.what)) ?? [];
       throw new Fail(
         `La versione nuova non superava i controlli:\n  - ${list(res.failed)}\n` +
           `Sono TORNATO alla versione precedente (${res.to}). I dati non sono stati toccati.\n` +
@@ -137,6 +155,6 @@ main(async () => {
       );
     }
     case 'unhealthy':
-      throw new Fail(`Pubblicato, ma alcuni controlli non passano:\n  - ${list(res.failed)}\nNon sono tornato indietro da solo: ${res.why}.\n${manual(res.previous)}`);
+      throw new Fail(`Pubblicato, ma alcuni controlli non passano:\n  - ${list(res.failed)}\nNon sono tornato indietro da solo: ${res.why}.\n${manual(res.previous, res.unsafe)}`);
   }
 });

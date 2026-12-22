@@ -58,7 +58,7 @@ function parseDraft(raw: unknown): PersonalDraft {
   const res = PersonalDraftSchema.safeParse(raw);
   if (!res.success) {
     const first = res.error.issues[0];
-    throw new HttpError('invalid', `La bozza ha un dato che non va${first?.path.length ? ` (${first.path.join(' → ')})` : ''}.`);
+    throw new HttpError('invalid', `La bozza contiene un dato non valido${first?.path.length ? ` (${first.path.join(' → ')})` : ''}.`);
   }
   return res.data;
 }
@@ -71,7 +71,7 @@ const idOf = (c: Ctx): string => {
 
 async function load(env: Env, id: string): Promise<WorkRow> {
   const row = await env.DB.prepare(`${SELECT} AND s.id = ?1`).bind(id).first<WorkRow>();
-  if (!row) throw new HttpError('not_found', 'Questa ricetta non c’è più.');
+  if (!row) throw new HttpError('not_found', 'Ricetta non trovata.');
   return row;
 }
 
@@ -105,7 +105,7 @@ function view(row: WorkRow) {
 /** Risposta di conflitto: dice a che punto è la ricetta, senza cambiare nulla. */
 async function conflict(env: Env, id: string): Promise<never> {
   const now = await env.DB.prepare('SELECT rev, updated_at, deleted_at FROM seppia_recipes WHERE id = ?1').bind(id).first<{ rev: number; updated_at: string; deleted_at: string | null }>();
-  if (!now || now.deleted_at) throw new HttpError('not_found', 'Questa ricetta non c’è più.');
+  if (!now || now.deleted_at) throw new HttpError('not_found', 'Ricetta non trovata.');
   throw new HttpError('conflict', 'Questa ricetta è stata modificata da un altro dispositivo. Ricarica per vedere l’ultima versione: qui non è stato sovrascritto nulla.', { rev: now.rev, updatedAt: now.updated_at });
 }
 
@@ -148,7 +148,7 @@ const create = async (c: Ctx) => {
       return json(view(await load(c.env, id)), { status: 201 });
     }
   }
-  throw new HttpError('unavailable', 'Non sono riuscito a creare la bozza: riprova.');
+  throw new HttpError('unavailable', 'Bozza non creata: riprova.');
 };
 
 const save = async (c: Ctx) => {
@@ -282,7 +282,7 @@ const rewrite = async (c: Ctx) => {
   await requireSeppia(c.env, c.req);
   const body = parse(RewriteBody, await readJson(c.req));
   const text = body.text.trim();
-  if (text.length < REWRITE_LIMITS.minInputChars) throw new HttpError('invalid', 'Racconta almeno un paio di passaggi prima di riscrivere.');
+  if (text.length < REWRITE_LIMITS.minInputChars) throw new HttpError('invalid', 'Descrivi almeno due passaggi prima di riscrivere.');
   const row = await load(c.env, body.id);
   // Ciò che il modello riceve viene dalla bozza salvata sul server, non da ciò che il browser dichiara in quel momento.
   const input = rewriteInputOf(view(row).draft, text);
@@ -325,8 +325,8 @@ const rewrite = async (c: Ctx) => {
   if (!gate.meta.changes) {
     const u = await c.env.DB.prepare('SELECT requests, neurons, busy_until FROM ai_usage WHERE day = ?1').bind(day).first<{ requests: number; neurons: number; busy_until: string | null }>();
     if (u && (u.requests >= cfg.dailyRequests || u.neurons >= cfg.dailyNeurons)) return fallback('limit');
-    if (u?.busy_until && u.busy_until > now) throw new HttpError('conflict', 'Sto già riscrivendo: aspetta che finisca.', { reason: 'busy' });
-    throw new HttpError('rate_limited', 'Un attimo: aspetta qualche secondo prima di riprovare.', { retryAfterSec: Math.ceil(AI_DEFAULTS.minIntervalMs / 1000) });
+    if (u?.busy_until && u.busy_until > now) throw new HttpError('conflict', 'Riscrittura già in corso.', { reason: 'busy' });
+    throw new HttpError('rate_limited', 'Attendi qualche secondo prima di riprovare.', { retryAfterSec: Math.ceil(AI_DEFAULTS.minIntervalMs / 1000) });
   }
 
   const call = await callModel(c.env, cfg, input);

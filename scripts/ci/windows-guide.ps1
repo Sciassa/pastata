@@ -78,11 +78,6 @@ Assert-Match 'owner:bootstrap locale' $own 'locale'
 $st = Invoke-Step 'gift:status (locale)' { npm run gift:status }
 Assert-Match 'gift:status locale' $st 'Proprietari del ricettario'
 
-# --- C2: foto della Pastata #001, percorso con barra rovesciata e spazi ---
-$null = Invoke-Step 'Foto di prova' { node scripts\ci\make-test-photo.mjs 'private\foto di prova\pastata-001.jpg' }
-$imp = Invoke-Step 'C2 import:pastata-001 -- <foto> --dry-run' { npm run import:pastata-001 -- 'private\foto di prova\pastata-001.jpg' --dry-run }
-Assert-Match 'import dry-run' $imp '(?i)prova|dry'
-
 # --- C3: backup, verifica, prova di ripristino ---
 $null = Invoke-Step 'C3 backup:export -- <cartella>' { npm run backup:export -- 'private\backup di prova' }
 Assert-File 'private\backup di prova\manifest.json'
@@ -105,11 +100,20 @@ Assert-Match 'clean-preview solo prova' $noprod 'solo per l.ambiente di PROVA'
 $null = Invoke-Step 'npm run deploy:check (build + due prove di deploy)' { npm run deploy:check }
 Assert-File 'dist\index.html'
 
-# --- C5: cartolina con il QR ---
-$null = Invoke-Step 'npx playwright install chromium' { npx playwright install chromium }
-$null = Invoke-Step 'C5 print:postcard -- --url' { npm run print:postcard -- --url https://www.pastata.it/regalo }
-Assert-File 'print\cartolina-fronte.pdf'
-Assert-File 'print\cartolina-retro.pdf'
+# --- QR: creato sui dati locali, in private\, e ricontrollato senza usarlo. Qui serve un proprietario che sia gia' entrato ---
+$early = Invoke-Step 'gift:qr senza proprietario: si ferma e spiega' { npm run gift:qr -- --local --url http://localhost:8788 } 1
+Assert-Match 'gift:qr senza proprietario' $early 'Nessuno gestisce ancora il ricettario'
+$null = Invoke-Step 'Proprietario di prova' { npx wrangler d1 execute DB --local --file scripts\ci\test-owner.sql }
+$qr = Invoke-Step 'gift:qr -- --local' { npm run gift:qr -- --local --url http://localhost:8788 }
+Assert-File 'private\pastata-qr-locale.png'
+Assert-File 'private\pastata-qr-locale.svg'
+if ($qr -match 'TEST[2-9A-Z]{8}') { $script:Failures += 'gift:qr mostra il codice a video' }
+$chk = Invoke-Step 'gift:check -- --local' { npm run gift:check -- --local --url http://localhost:8788 }
+Assert-Match 'gift:check' $chk 'attivo e non'
+$prodqr = Invoke-Step 'gift:qr -- --production senza Cloudflare: si ferma' { npm run gift:qr -- --production } 1
+Assert-Match 'gift:qr ha ricevuto --production' $prodqr 'PRODUZIONE \(pastata\)|PRODUZIONE'
+$ign = Invoke-Step 'Il QR e'' ignorato da git' { git status --porcelain --untracked-files=all }
+if ($ign -match 'pastata-qr') { $script:Failures += 'il QR risulta fra i file da pubblicare' }
 
 if ($script:Failures.Count -gt 0) {
   Write-Host ''

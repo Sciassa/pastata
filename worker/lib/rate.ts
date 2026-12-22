@@ -27,7 +27,7 @@ export const LIMITS = {
   export: 20,
   /** Preferiti e raccolte: aggiunte e rimozioni. */
   collection_put: 600,
-  /** Codici regalo sbagliati, per account e (scope '*') per tutto il sito: si aggiungono ai limiti a finestra di gift.ts. */
+  /** Codici QR sbagliati, per account e (scope '*') per tutto il sito: si aggiungono ai limiti a finestra di gift.ts. */
   gift_wrong: 20,
   gift_wrong_all: 200,
 } as const;

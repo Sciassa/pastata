@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
-import { bootstrapOwner, createHarness, joinAs, type Browser, type Harness } from './harness';
+import { bootstrapOwner, createHarness, joinAs, type Browser, type Harness, newGift, redeemGift } from './harness';
 import { EXAMPLE_DATE, EXAMPLE_DRAFT, EXAMPLE_ID, EXAMPLE_NUMBER, exampleRecipe } from '../../src/domain/personal-example';
 import { PersonalDraftSchema, type PersonalDraft } from '../../src/domain/personal';
 import { RecipeSchema } from '../../src/domain/schema';
@@ -26,10 +26,10 @@ type Err = { error?: { code: string; message: string; issues?: Array<{ where: st
 
 /** Seppia è chi riscatta il codice regalo: entra con Google e scarta il regalo. */
 async function gift(account = 'prova-seppia'): Promise<Browser> {
-  const code = (await pietro.json<{ code: string }>('/api/admin/gift', { method: 'POST', json: {} })).body.code;
+  const code = await newGift(h, pietro);
   const b = h.browser();
   await b.login(account);
-  expect((await b.json('/api/gift/redeem', { method: 'POST', json: { code } })).status).toBe(200);
+  expect((await redeemGift(b, code)).status).toBe(200);
   return b;
 }
 const me = async (b: Browser) => (await b.json<{ role: string | null; seppia: boolean; user: { id: string } | null }>('/api/me')).body;

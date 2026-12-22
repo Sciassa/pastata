@@ -5,7 +5,7 @@ import { API_HEADERS, HttpError, RECIPE_ID_RE, json, nowIso, readJson } from '..
 import { hitOrThrow } from '../lib/rate';
 import type { Ctx, Route } from '../lib/router';
 import { currentUser } from '../lib/session';
-import { CollectionBody, DecisionBody, PRIVATE_SETTINGS, RecipeBody, SettingKey, parse } from '../lib/validate';
+import { CollectionBody, DecisionBody, RecipeBody, SettingKey, parse } from '../lib/validate';
 import { requireUser } from '../lib/authz';
 
 /**
@@ -61,11 +61,9 @@ const putRecipe = async (c: Ctx) => {
 };
 
 const getSettings = async (c: Ctx) => {
-  const u = await currentUser(c.env, c.req);
   const res = await c.env.DB.prepare('SELECT key, value FROM site_settings').all<{ key: string; value: string }>();
   const out: Record<string, unknown> = {};
-  // Dedica e storia sono del regalo: le legge solo chi ha un ruolo nel ricettario (chi lo ha ricevuto e chi lo ha fatto).
-  for (const r of res.results) if (u?.role || !PRIVATE_SETTINGS.has(r.key)) out[r.key] = JSON.parse(r.value) as unknown;
+  for (const r of res.results) if (SettingKey.safeParse(r.key).success) out[r.key] = JSON.parse(r.value) as unknown;
   return json(out);
 };
 
@@ -98,7 +96,7 @@ export const MAX_COLLECTION_ROWS = 3000;
 const putCollection = async (c: Ctx) => {
   const u = await requireUser(c.env, c.req);
   const b = parse(CollectionBody, await readJson(c.req));
-  await hitOrThrow(c.env, u.id, 'collection_put', 'Hai spostato tantissime ricette oggi. Riprendi domani.');
+  await hitOrThrow(c.env, u.id, 'collection_put', 'Limite giornaliero raggiunto. Riprova domani.');
   if (b.on) {
     // Un tetto per account: nessuno riempie il database di preferiti (il catalogo intero ci sta molte volte).
     const res = await c.env.DB.prepare(
@@ -110,7 +108,7 @@ const putCollection = async (c: Ctx) => {
       .run();
     if (!res.meta.changes) {
       const there = await c.env.DB.prepare('SELECT 1 FROM collections WHERE user_id = ?1 AND recipe_id = ?2 AND kind = ?3').bind(u.id, b.recipeId, b.kind).first();
-      if (!there) throw new HttpError('quota', 'Le tue raccolte sono piene: togli qualche ricetta prima di aggiungerne altre.');
+      if (!there) throw new HttpError('quota', 'Raccolte piene: rimuovi qualche ricetta prima di aggiungerne altre.');
     }
   } else {
     await c.env.DB.prepare('DELETE FROM collections WHERE user_id = ?1 AND recipe_id = ?2 AND kind = ?3').bind(u.id, b.recipeId, b.kind).run();

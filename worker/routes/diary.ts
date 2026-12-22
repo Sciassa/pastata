@@ -53,7 +53,6 @@ interface EntryRow {
   notes: string | null;
   changes: string | null;
   would_redo: string | null;
-  gift_share: number;
   created_at: string;
   updated_at: string;
   o_id: string | null;
@@ -124,7 +123,6 @@ function entryOut(e: EntryRow, me: string, ratings: RatingRow[], photos: PhotoRo
     mine,
     // Chi ha scritto il ricordo vede anche chi non ha ancora risposto o ha rifiutato; gli altri solo chi c'è davvero.
     people: people.filter((p) => mine || p.status === 'accepted').map((p) => ({ ...personOut(p), status: p.status })),
-    ...(mine ? { gift: e.gift_share === 1 } : {}),
   };
 }
 
@@ -171,7 +169,7 @@ const entryId = (c: Ctx): string => {
 };
 
 const NOT_FOUND = 'Ricordo non trovato.';
-const NUMBER_TAKEN = 'Hai già una pastata con questo numero.';
+const NUMBER_TAKEN = 'Hai già un ricordo con questo numero.';
 const seqTaken = (e: unknown) => e instanceof Error && /UNIQUE constraint failed: diary_entries\.owner_id, diary_entries\.seq/.test(e.message);
 const diaryFull = (e: unknown) => e instanceof Error && /NOT NULL constraint failed: diary_entries\.number/.test(e.message);
 
@@ -196,7 +194,7 @@ const nextNumber = async (c: Ctx) => {
 const create = async (c: Ctx) => {
   const u = await requireUser(c.env, c.req);
   const b = parse(DiaryEntryBody, await readJson(c.req));
-  await hitOrThrow(c.env, u.id, 'memory_create', 'Hai scritto tantissimi ricordi oggi: riprendi domani.');
+  await hitOrThrow(c.env, u.id, 'memory_create', 'Limite giornaliero di ricordi raggiunto. Riprova domani.');
   const id = crypto.randomUUID();
   const now = nowIso();
   try {
@@ -211,7 +209,7 @@ const create = async (c: Ctx) => {
     if (!res.meta.changes) throw new HttpError('quota', `Il tuo diario è pieno: ${MAX_ENTRIES_PER_USER} ricordi. Per aggiungerne uno, eliminane un altro.`);
   } catch (e) {
     if (seqTaken(e)) throw new HttpError('conflict', NUMBER_TAKEN);
-    if (diaryFull(e)) throw new HttpError('quota', 'Per ora PASTATA?! non può conservare altri ricordi. Riprova più avanti.');
+    if (diaryFull(e)) throw new HttpError('quota', 'Al momento non è possibile salvare altri ricordi. Riprova più avanti.');
     throw e;
   }
   return json((await loadEntries(c.env, u.id, id))[0], { status: 201 });
@@ -326,7 +324,7 @@ const setPeople = async (c: Ctx) => {
     if (!ok) throw new HttpError('invalid', notFriend(p.username ?? ''));
   }
   // Un conteggio per richiesta (non per persona): il piano gratuito di D1 concede 50 interrogazioni a richiesta.
-  if (add.length) await hitOrThrow(c.env, u.id, 'memory_invite', 'Hai mandato tantissimi inviti oggi: riprendi domani.');
+  if (add.length) await hitOrThrow(c.env, u.id, 'memory_invite', 'Limite giornaliero di inviti raggiunto. Riprova domani.');
   const now = nowIso();
   const stmts: D1PreparedStatement[] = [];
   for (const p of add) {
@@ -449,8 +447,8 @@ const upload = async (c: Ctx) => {
     row = prev;
   } else {
     // Limiti del giorno: per account, e per tutto il sito (l'archivio gratuito accetta 1.000 scritture al giorno).
-    await hitOrThrow(c.env, u.id, 'photo_upload', 'Hai caricato tantissime foto oggi: riprendi domani.');
-    if (!(await hit(c.env, GLOBAL, 'photo_upload_all'))) throw new HttpError('unavailable', 'Oggi sono state caricate moltissime foto: i caricamenti riprendono domani. Il resto funziona.', { retryAfterSec: 3600 });
+    await hitOrThrow(c.env, u.id, 'photo_upload', 'Limite giornaliero di foto raggiunto. Riprova domani.');
+    if (!(await hit(c.env, GLOBAL, 'photo_upload_all'))) throw new HttpError('unavailable', 'Caricamenti sospesi fino a domani: limite giornaliero raggiunto.', { retryAfterSec: 3600 });
     const now = nowIso();
     const key = `photo/${crypto.randomUUID()}`;
     const res = await c.env.DB.prepare(
@@ -472,10 +470,10 @@ const upload = async (c: Ctx) => {
         .first<{ e: number; n: number; used: number; mine: number }>();
       if (!s?.e) throw new HttpError('not_found', NOT_FOUND);
       c.waitUntil(dropStalePending(c.env));
-      if (s.n >= MAX_PHOTOS_PER_ENTRY) throw new HttpError('quota', `Una pastata può avere al massimo ${MAX_PHOTOS_PER_ENTRY} foto.`);
+      if (s.n >= MAX_PHOTOS_PER_ENTRY) throw new HttpError('quota', `Un ricordo può avere al massimo ${MAX_PHOTOS_PER_ENTRY} foto.`);
       // Lo spazio di tutti è finito: si fermano solo i nuovi caricamenti. Ricettario, diario e foto già salvate restano.
       if (s.used + bytes.length > limit)
-        throw new HttpError('quota', 'Lo spazio per le foto di PASTATA?! è quasi finito: i nuovi caricamenti sono sospesi. Tutto il resto funziona.', { storage: 'blocked' });
+        throw new HttpError('quota', 'Spazio per le foto quasi esaurito: i nuovi caricamenti sono sospesi.', { storage: 'blocked' });
       throw new HttpError('quota', `Hai riempito il tuo spazio per le foto (${Math.round(mine / 1_000_000)} MB). Per caricarne altre, elimina qualche foto.`, { storage: 'mine' });
     }
     row = { id, entry_id: entry, storage_key: key, mime: info.mime, width: info.width, height: info.height, bytes: bytes.length, sha256: sha, caption: null, status: 'pending', created_by: u.id, created_at: now };
@@ -538,7 +536,7 @@ const getPhoto = async (c: Ctx) => {
   const body = await c.env.PHOTOS.get(row.storage_key, 'arrayBuffer');
   if (!body) {
     // KV propaga le scritture in qualche secondo (al massimo un minuto): la foto esiste, basta riprovare.
-    throw new HttpError('unavailable', 'La foto sta arrivando: riprova tra qualche secondo.', { retryAfterSec: 3 });
+    throw new HttpError('unavailable', 'Foto in caricamento: riprova tra qualche secondo.', { retryAfterSec: 3 });
   }
   headers.set('Content-Length', String(body.byteLength));
   return new Response(body, { status: 200, headers });
