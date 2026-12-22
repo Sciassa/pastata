@@ -5,6 +5,7 @@
  * Nel database vero la inserisce una sola volta la migrazione 0004 (worker/migrations): un test verifica che quel
  * testo sia esattamente questo.
  */
+import { EXAMPLE_DESCRIPTION } from './example-text';
 import { PERSONAL_NUMBER_BASE } from './constants';
 import { PersonalDraftSchema, buildPersonal, type PersonalDraft } from './personal';
 import type { Recipe } from './schema';
@@ -16,7 +17,7 @@ export const EXAMPLE_DATE = '2026-12-19T00:00:00.000Z';
 
 export const EXAMPLE_DRAFT: PersonalDraft = PersonalDraftSchema.parse({
   title: 'Spaghetti aglio, olio e peperoncino',
-  description: 'Il classico di mezzanotte, pronto nel tempo di cottura della pasta.',
+  description: EXAMPLE_DESCRIPTION,
   notes: '',
   shape: 'spaghetti',
   category: 'salvacena',

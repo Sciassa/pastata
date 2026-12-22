@@ -282,7 +282,7 @@ describe('F7 — raccolte: un tetto per account e un limite giornaliero di scrit
     const n = (await h.env.DB.prepare('SELECT count(*) AS n FROM collections WHERE user_id = ?1').bind(await uid(D)).first<{ n: number }>())!.n;
     expect(statuses.has(429)).toBe(true);
     expect(n).toBeLessThanOrEqual(LIMITS.collection_put);
-  });
+  }, 90_000); // 700 scritture vere, una alla volta
 
   it('oltre il tetto di righe per account si può ancora togliere, non aggiungere', async () => {
     const me = await uid(D);

@@ -224,7 +224,9 @@ function Form({ existing }: { existing?: DiaryEntry }) {
       let ok = true;
       for (const q of queue.filter((x) => x.state === 'ready' || x.state === 'error')) if (q.prepared) ok = (await uploadOne(saved.id, q)) && ok;
       if (ok) {
-        toast.show(`${existing ? 'Modifiche salvate.' : 'Ricordo salvato.'}${invited ? (invited === 1 ? ' Invito inviato.' : ` ${invited} inviti inviati.`) : ''}`);
+        // Per un ricordo nuovo la conferma sta già nella pagina che si apre.
+        const done = [existing && 'Modifiche salvate.', invited && (invited === 1 ? 'Invito inviato.' : `${invited} inviti inviati.`)].filter(Boolean).join(' ');
+        if (done) toast.show(done);
         navigate(`/diario/${saved.id}`, { replace: true, state: existing ? undefined : { fresh: true } });
       } else {
         toast.show('Ricordo salvato, ma alcune foto non sono state caricate: riprova da qui.', { tone: 'error' });

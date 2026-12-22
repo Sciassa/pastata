@@ -161,12 +161,12 @@ npm.cmd run gift:check -- --preview --url <prova>
    **Conferma**.
 5. Il secondo account ha il Pannello, tu sei diventato collaboratore. Controlla che **non** siate diventati amici, che
    non sia partito nessun avviso e che il suo Diario sia ancora vuoto.
-6. Inquadra di nuovo lo stesso QR: «Questo QR è già stato usato.»
+6. Inquadra di nuovo lo stesso QR: «Questo QR è già stato usato o non è più attivo.»
 
 **Facoltativo, anche dopo la consegna**
 
-- Amicizia: **Profilo → Amici**, username esatto, **Chiedi l'amicizia**; l'altro accetta. Il diario resta chiuso.
-- Ricordo condiviso: **Diario → Nuova pastata** con una foto, **Invita amici**; l'altro accetta e lo vede. Togli
+- Amicizia: **Profilo → Amici**, username esatto, **Aggiungi amico**; l'altro accetta. Il diario resta chiuso.
+- Ricordo condiviso: **Diario → Nuovo ricordo** con una foto, **Condividi**; l'altro accetta e lo vede. Togli
   l'invitato: il ricordo sparisce dal suo diario.
 - *Le ricette di Seppia* con il secondo account, e la riscrittura con l'AI: `docs/M10_AI_REWRITE.md` §9.
 

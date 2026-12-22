@@ -4,6 +4,7 @@ import { fresh, noHorizontalOverflow, SLUG } from './helpers';
 test('PWA: manifest valido e service worker generato', async ({ request }) => {
   const m = await (await request.get('/manifest.webmanifest')).json();
   expect(m.name).toBe('PASTATA?!');
+  expect(m.description).toBe('Ricette di pasta per ogni occasione.');
   expect(m.display).toBe('standalone');
   const sizes = m.icons.map((i: { sizes: string; purpose: string }) => `${i.sizes}:${i.purpose}`);
   expect(sizes).toEqual(expect.arrayContaining(['192x192:any', '512x512:any', '512x512:maskable']));

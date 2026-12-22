@@ -119,7 +119,10 @@ export function CatalogProvider({ children }: { children: ReactNode }) {
       return;
     }
     const b = await getBackend();
-    if (b.kind === 'none') return;
+    if (b.kind === 'none') {
+      setSync('unavailable');
+      return;
+    }
     setSync('syncing');
     try {
       const [rows, s] = await Promise.all([b.listRecipeRows(), b.getSettings().catch(() => ({}))]);

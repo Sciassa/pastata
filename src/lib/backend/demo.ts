@@ -37,7 +37,7 @@ export interface DemoPersona {
 }
 /** Persone di prova. Indirizzi nel dominio riservato .invalid: non sono e non possono essere email reali. */
 export const DEMO_PERSONAS: readonly DemoPersona[] = [
-  { id: 'seppia', name: 'Seppia', role: 'owner', username: 'seppia', avatar: 'seppia', blurb: 'Chi ha ricevuto il regalo: gestisce il ricettario, scrive le sue ricette, ha il suo diario.' },
+  { id: 'seppia', name: 'Seppia', role: 'owner', username: 'seppia', avatar: 'seppia', blurb: 'Gestisce il ricettario, scrive le sue ricette, ha il suo diario.' },
   { id: 'pietro', name: 'Pietro', role: 'collaborator', username: 'pietro', avatar: 'scimmia', blurb: 'Collaboratore del ricettario e amico di Seppia: possono invitarsi ai ricordi.' },
   { id: 'ospite', name: 'Ospite', role: null, username: 'ospite', avatar: 'pastata', blurb: 'Un account qualsiasi: il suo diario privato, nessun ruolo, ancora nessun amico.' },
 ];

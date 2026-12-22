@@ -39,7 +39,7 @@ test('catalogo: ricerca, filtri combinati, URL condivisibile, reset, risultati v
 
   // nessun risultato → stato vuoto, poi azzera
   await page.locator('#main').getByPlaceholder('Ricetta o ingrediente').fill('zzzzqqq');
-  await expect(page.getByText('Nessuna pastata con questi filtri')).toBeVisible();
+  await expect(page.getByText('Nessuna ricetta con questi filtri')).toBeVisible();
   await page.getByRole('button', { name: 'Azzera filtri' }).first().click();
   await expect(count).toHaveText(`${total} ricette`);
 });

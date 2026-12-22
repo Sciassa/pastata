@@ -186,7 +186,7 @@ test('demo: modifica e archiviazione di una ricetta restano dopo il refresh', as
 
   await go(page, '/admin');
   await page.locator('.admin-row').first().getByRole('button', { name: /^Archivia/ }).click();
-  await expect(page.getByText(/^Archiviata/)).toBeVisible();
+  await expect(page.getByText('Ricetta archiviata.')).toBeVisible();
   await go(page, '/ricette');
   await page.reload();
   await page.locator('#main').getByPlaceholder('Ricetta o ingrediente').fill('Ricetta ritoccata');

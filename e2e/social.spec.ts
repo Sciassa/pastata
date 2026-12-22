@@ -235,7 +235,7 @@ test('ricordo condiviso: invito, accettazione, visibilità ai soli partecipanti,
   await befriend(page, 'A', 'B');
   await as(page, 'A');
   const id = await newMemory(page, 'Pasta del collaudo', ['Giorgio Prova']);
-  await expect(page.getByText(/Ricordo salvato\. Invito inviato\./)).toBeVisible();
+  await expect(page.getByText('Invito inviato.')).toBeVisible();
   await expect(page.locator('.memory__person')).toContainText('invito in attesa');
 
   // Giorgio: l'invito è in evidenza, ma finché non accetta il ricordo non si apre.

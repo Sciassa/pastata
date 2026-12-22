@@ -77,13 +77,13 @@ Si apre da **Profilo → Pannello** dopo aver fatto l'accesso con Google.
 | Correggere una ricetta | apri la ricetta → **Modifica** |
 | Nascondere una ricetta senza perderla | Pannello → Ricette → **Archivia** (si può ripristinare) |
 | Eliminare una ricetta | Pannello → Ricette → **Elimina**. Resta eliminata anche quando il catalogo si aggiorna |
-| Registrare una pastata, con foto e voti | **Diario → Nuova pastata**. È nel tuo diario: la vedi solo tu, finché non inviti qualcuno |
-| Condividere una pastata con chi c'era | apri il ricordo → **Invita amici** (prima ci si aggiunge da **Profilo → Amici**, con lo username esatto). Chi accetta vede quel ricordo e può aggiungere le sue foto e il suo voto; **Persone** per togliere qualcuno |
+| Registrare una pastata, con foto e voti | **Diario → Nuovo ricordo**. È nel tuo diario: la vedi solo tu, finché non inviti qualcuno |
+| Condividere una pastata con chi c'era | apri il ricordo → **Condividi** (prima ci si aggiunge da **Profilo → Amici**, con lo username esatto). Chi accetta vede quel ricordo e può aggiungere le sue foto e il suo voto; **Persone** per togliere qualcuno |
 | Cambiare la ricetta in evidenza e i nomi delle categorie | Pannello → **Contenuti** |
 | Approvare o scartare le ricette nuove trovate dal sistema | Pannello → **Candidate**. Ogni candidata mostra fonte, autore e controlli. *Approva* vale solo per quella versione: se la scheda cambia, va riapprovata |
 | Leggere le ricette proposte da Pietro o dagli amici | Pannello → **Proposte**. *Aggiungi a mano* apre l'editor con il link già compilato; *Scarta* la chiude |
-| Dare a qualcuno un ruolo nel ricettario | Pannello → **Ruoli nel ricettario → Invita**: email Google e ruolo. Per usare il sito **non serve alcun invito**: chiunque entra con Google ha il suo account. Il ruolo serve solo a dare una mano con le ricette; non apre il diario di nessuno. Il catalogo lo modifica solo chi gestisce il ricettario |
-| Togliere un ruolo a qualcuno | Pannello → Ruoli nel ricettario → **Rimuovi**. L'effetto è immediato; la persona tiene il suo account e il suo diario |
+| Dare a qualcuno un ruolo nel ricettario | Pannello → **Ruoli → Invita**: email Google e ruolo. Per usare il sito **non serve alcun invito**: chiunque entra con Google ha il suo account. Il ruolo serve solo a dare una mano con le ricette; non apre il diario di nessuno. Il catalogo lo modifica solo chi gestisce il ricettario |
+| Togliere un ruolo a qualcuno | Pannello → Ruoli → **Rimuovi**. L'effetto è immediato; la persona tiene il suo account e il suo diario |
 | Fare una copia di sicurezza del ricettario | Pannello → **Dati e backup → Scarica backup** (ricette, impostazioni, ruoli, proposte e decisioni: **niente diari, foto o amicizie**, di nessuno). Conviene farlo ogni tanto e tenere il file in un posto privato |
 | Fare una copia dei **tuoi** ricordi e delle **tue** foto | **Profilo → Scarica i miei dati** e **Scarica le foto**. Ognuno scarica solo i propri |
 | Rimettere ricette e impostazioni da un backup | Pannello → Dati e backup → **Ripristina**. Non tocca il diario né le ricette di Seppia: per quelle serve il ripristino completo (`DISASTER_RECOVERY.md` §5) |
@@ -122,7 +122,7 @@ Non c'è fretta e non è obbligatorio: il sito funziona allo stesso modo.
 
 | Cosa | Di chi è dopo il trasferimento | Come si passa a Seppia | Verificato? |
 | --- | --- | --- | --- |
-| **Ruolo nell'app** | Seppia (proprietario) | Fatto con il QR. Per togliere o cambiare Pietro: Pannello → Ruoli nel ricettario | Provato in locale |
+| **Ruolo nell'app** | Seppia (proprietario) | Fatto con il QR. Per togliere o cambiare Pietro: Pannello → Ruoli | Provato in locale |
 | **Le ricette di Seppia** | Solo dell'account che ha confermato il QR | Non si passa a un altro account dall'app: è legato al riscatto. Dopo un trasloco con backup resta dello stesso account Google | Provato in locale |
 | **Codice (GitHub)** | Pietro | Repository → *Settings → General → Transfer ownership* → nome utente GitHub di Seppia, che accetta via email. In alternativa Seppia ne fa un *fork* | Procedura standard di GitHub, non provata |
 | **Sito, dati e foto (Cloudflare)** | Pietro | Strada semplice: Pietro invita Seppia nel proprio account Cloudflare (*Manage Account → Members*) come amministratore; l'account resta lo stesso. Strada pulita: Seppia crea il **suo** account e si trasloca con il backup (sotto) | Non provato. Non ho trovato una procedura ufficiale per spostare un Worker con D1 e KV da un account all'altro |
@@ -148,7 +148,7 @@ account non c'è nulla da configurare.
 
 ## 3. Pulizia finale (se Seppia lo desidera)
 
-- [ ] Pietro rimosso o lasciato collaboratore nell'app (Pannello → Ruoli nel ricettario).
+- [ ] Pietro rimosso o lasciato collaboratore nell'app (Pannello → Ruoli).
 - [ ] Pietro rimosso dall'account Cloudflare e dal progetto Google Cloud, se sono stati passati.
 - [ ] **Rotazione dei segreti** dopo un passaggio di account: nuovo *client secret* su Google Cloud e
       `npm run cloudflare:secrets -- --production --force`. `SESSION_SECRET` non serve cambiarlo.

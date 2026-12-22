@@ -169,7 +169,7 @@ export default defineConfig(({ mode, command }) => {
           id: base,
           name: isDemo ? 'PASTATA?! demo' : 'PASTATA?!',
           short_name: 'PASTATA?!',
-          description: isDemo ? 'Versione di prova di PASTATA?!: i dati restano sul dispositivo.' : 'Il ricettario di pastate di Seppia.',
+          description: isDemo ? 'Versione di prova di PASTATA?!: i dati restano sul dispositivo.' : 'Ricette di pasta per ogni occasione.',
           lang: 'it',
           dir: 'ltr',
           start_url: base,

@@ -39,7 +39,7 @@ Serve l'accesso all'account Cloudflare: è l'unico modo, e non esiste una porta 
 npm run owner:bootstrap -- --production --email NUOVA-EMAIL@gmail.com --force
 ```
 
-Poi quella persona entra nel sito con Google e diventa proprietario. Da Pannello → Ruoli nel ricettario può
+Poi quella persona entra nel sito con Google e diventa proprietario. Da Pannello → Ruoli può
 retrocedere o rimuovere gli altri. *Le ricette di Seppia* restano di chi ha confermato il QR: per spostarle vedi
 `GOOGLE_OAUTH_RECOVERY.md` §6. Per ritirare un invito creato per sbaglio: `npm run owner:bootstrap -- --production --cancel`.
 

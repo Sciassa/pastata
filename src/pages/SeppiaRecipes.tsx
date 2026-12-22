@@ -29,7 +29,7 @@ const STATE_LABEL = { draft: 'Bozza', published: 'Pubblicata', archived: 'Archiv
 /** Le ricette di Seppia: pagina pubblica. Seppia vede in più le bozze e il pulsante per aggiungere una ricetta. */
 export default function SeppiaRecipes() {
   usePageTitle('Le ricette di Seppia');
-  const { recipes, ready } = useCatalog();
+  const { recipes, ready: loaded, sync } = useCatalog();
   const { sets } = useCollections();
   const { can } = useAuth();
   const mine = can('seppia');
@@ -37,6 +37,8 @@ export default function SeppiaRecipes() {
   const [sheet, setSheet] = useState(false);
 
   const all = useMemo(() => recipes.filter((r) => r.personal), [recipes]);
+  // Le ricette di Seppia arrivano dal database, dopo il catalogo: prima di allora «nessuna» non sarebbe vero.
+  const ready = loaded && (all.length > 0 || sync === 'synced' || sync === 'unavailable');
   const recent = params.get('ordine') === null;
   const f = useMemo(() => ({ ...paramsToFilters(params, { categories: CATEGORIES, diets: DIETS }), from: null }), [params]);
   const set = (patch: Partial<Filters>) => setParams(filtersToParams({ ...f, ...patch }), { replace: true });
@@ -54,20 +56,19 @@ export default function SeppiaRecipes() {
   return (
     <div className="page seppia-page">
       <header className="seppia-head wrap">
-        <Mascot name="seppia" size={132} animated priority className="seppia-head__mascot" alt="La seppia, mascotte di Seppia" />
+        <Mascot name="seppia" size={132} animated priority className="seppia-head__mascot" alt="La seppia" />
         <div className="seppia-head__text">
           <h1 className="t-h1">Le ricette di Seppia</h1>
-          
           <p className="t-muted t-small">
             {ready ? (
               <>
-                <span className="t-data">{all.length}</span> {all.length === 1 ? 'ricetta' : 'ricette'} 
+                <span className="t-data">{all.length}</span> {all.length === 1 ? 'ricetta' : 'ricette'}
               </>
             ) : (
               'Caricamento…'
             )}
           </p>
-          {mine && (
+          {mine && all.length > 0 && (
             <Link to="/le-ricette-di-seppia/nuova" className="btn btn--primary seppia-head__new">
               <PenLine size={18} strokeWidth={1.9} aria-hidden="true" /> Aggiungi ricetta
             </Link>

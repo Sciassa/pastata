@@ -331,7 +331,10 @@ test('prima del regalo: nella sezione di Seppia c’è solo l’esempio e nessun
   const guest = await ctx(browser);
   const g = await guest.newPage();
   await g.goto(`/ricette/${EXAMPLE}`);
-  await expect(g.locator('.seppia-origin')).toContainText('Una ricetta di esempio');
+  await expect(g.locator('.seppia-origin')).toContainText('Ricetta di esempio');
+  // il testo del database (migrazione 0004) nomina Pietro: chi legge non lo vede
+  await expect(g.getByText('Il classico di mezzanotte, pronto nel tempo di cottura della pasta.')).toBeVisible();
+  await expect(g.locator('body')).not.toContainText(/Pietro|il tuo ricettario/);
   // aprire l'indirizzo del QR, come farebbe un'anteprima di link o uno scanner, non consuma nulla
   expect((await g.request.get(qrUrl)).status()).toBe(200);
   await g.goto(qrUrl);
