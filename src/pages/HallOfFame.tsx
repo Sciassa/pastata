@@ -6,7 +6,8 @@ import { SignedInOnly } from '@/components/Gate';
 import { BigNumber, pad3 } from '@/components/Brand';
 import { EmptyState, Loading } from '@/components/States';
 import { usePageTitle } from '@/lib/usePageTitle';
-import { entryTitle } from './Diary';
+import { entryTitle } from '@/domain/diary';
+import { counted } from '@/domain/text';
 
 export default function HallOfFame() {
   usePageTitle('Hall of Fame', { noindex: true });
@@ -26,7 +27,7 @@ export default function HallOfFame() {
 const fmt = (n: number) => n.toLocaleString('it-IT', { maximumFractionDigits: 1 });
 
 function Board() {
-  const { status, entries } = useDiary();
+  const { status, entries } = useDiary({ fresh: true });
   const { byId } = useCatalog();
   if (status !== 'ready') return <Loading />;
   if (entries.length === 0)
@@ -88,10 +89,10 @@ function Board() {
       {allScores.length > 0 && (
         <section className="hof__stat">
           <BigNumber
-            text={fmt(allScores.reduce((a, b) => a + b, 0) / allScores.length).replace(',', '.')}
+            text={fmt(allScores.reduce((a, b) => a + b, 0) / allScores.length)}
             size="lg"
           />
-          <p className="t-small t-muted">voto medio su {allScores.length} voti</p>
+          <p className="t-small t-muted">voto medio su {counted(allScores.length, 'voto', 'voti')}</p>
         </section>
       )}
 

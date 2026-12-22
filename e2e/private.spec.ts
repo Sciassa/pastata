@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { expect, test } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 import { fresh, loginAs } from './helpers';
 
 // Backend di test in memoria: verifica l'interfaccia e i controlli di ruolo lato client.
@@ -175,4 +175,104 @@ test('pannello: un backup della demo non si importa nella versione vera', async 
     buffer: Buffer.from(JSON.stringify({ format: 'pastata-backup', origin: 'demo', recipeRows: [{ id: 'x', status: 'deleted', origin: 'catalog', data: null }] })),
   });
   await expect(page.getByText('I backup della demo non si possono importare.')).toBeVisible();
+});
+
+/** Un logo nero su fondo trasparente, come quelli che in modalità scura sparivano. */
+async function blackLogo(page: Page): Promise<Buffer> {
+  const bytes = await page.evaluate(async () => {
+    const c = document.createElement('canvas');
+    c.width = c.height = 400;
+    const x = c.getContext('2d')!;
+    x.fillStyle = '#000';
+    x.fillRect(150, 150, 100, 100);
+    const b: Blob = await new Promise((r) => c.toBlob((v) => r(v!), 'image/png'));
+    return Array.from(new Uint8Array(await b.arrayBuffer()));
+  });
+  return Buffer.from(bytes);
+}
+
+/** Luminosità (0–255) di ciò che si vede davvero: al bordo (dove il logo è trasparente) e al centro (il logo). */
+async function seen(page: Page, img: Locator): Promise<{ edge: number; centre: number }> {
+  await img.scrollIntoViewIfNeeded();
+  const png = (await img.screenshot({ animations: 'disabled' })).toString('base64');
+  return page.evaluate(async (b64) => {
+    const i = new Image();
+    i.src = `data:image/png;base64,${b64}`;
+    await i.decode();
+    const c = document.createElement('canvas');
+    c.width = i.width;
+    c.height = i.height;
+    const x = c.getContext('2d')!;
+    x.drawImage(i, 0, 0);
+    const at = (fx: number, fy: number) => {
+      const [r, g, b] = x.getImageData(Math.round(i.width * fx), Math.round(i.height * fy), 1, 1).data;
+      return Math.round((r! + g! + b!) / 3);
+    };
+    return { edge: at(0.2, 0.5), centre: at(0.5, 0.5) };
+  }, png);
+}
+
+for (const colorScheme of ['dark', 'light'] as const)
+  test(`foto trasparente con logo nero: leggibile in modalità ${colorScheme === 'dark' ? 'scura' : 'chiara'}, senza toccare l'immagine`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme });
+    await fresh(page, '/diario/nuova');
+    await loginAs(page, 'anna@example.com', null, 'Anna');
+    await page.getByRole('radio', { name: 'Altra ricetta' }).click();
+    await page.getByLabel('Nome della ricetta').fill('Con il logo');
+    await page.getByRole('radio', { name: 'Non so' }).click();
+    await page.locator('input[type=file]').first().setInputFiles({ name: 'logo.png', mimeType: 'image/png', buffer: await blackLogo(page) });
+    await expect(page.getByText(/Pronta · \d+ KB/)).toBeVisible();
+    const check = async (img: Locator, where: string) => {
+      await expect(img, where).toBeVisible();
+      await expect.poll(() => img.evaluate((e: HTMLImageElement) => e.complete && e.naturalWidth > 0), where).toBe(true);
+      await expect.poll(async () => (await seen(page, img)).edge, where).toBeGreaterThan(220);
+      expect((await seen(page, img)).centre, where).toBeLessThan(30);
+      expect(await img.evaluate((e) => getComputedStyle(e).filter), where).toBe('none');
+    };
+    await check(page.locator('img.upload__preview'), 'anteprima del caricamento');
+    await page.getByRole('button', { name: 'Salva' }).click();
+    const detail = page.locator('.entry__photo img');
+    await check(detail, 'dettaglio');
+    // il file salvato resta trasparente: il chiaro è solo lo sfondo dietro
+    const alpha = await detail.evaluate(async (e: HTMLImageElement) => {
+      const c = document.createElement('canvas');
+      c.width = e.naturalWidth;
+      c.height = e.naturalHeight;
+      const x = c.getContext('2d')!;
+      x.drawImage(e, 0, 0);
+      return x.getImageData(5, 5, 1, 1).data[3];
+    });
+    expect(alpha).toBe(0);
+    await page.goto('/diario');
+    await check(page.locator('.archive__media img'), 'album');
+    await page.goto('/profilo');
+    await check(page.locator('.profile-diary img'), 'anteprima nel profilo');
+    await page.goto('/diario');
+    await page.locator('.album__item a').click();
+    await page.getByRole('link', { name: 'Modifica' }).click();
+    await check(page.locator('.thumb img'), 'miniatura nella modifica');
+  });
+
+test('foto trasparente dove il browser non scrive WebP: il fondo diventa bianco, non nero', async ({ page }) => {
+  await page.addInitScript(() => {
+    const real = HTMLCanvasElement.prototype.toBlob;
+    HTMLCanvasElement.prototype.toBlob = function (cb, type, q) {
+      return type === 'image/webp' ? cb(null) : real.call(this, cb, type, q);
+    };
+  });
+  await fresh(page, '/diario/nuova');
+  await loginAs(page, 'anna@example.com', null, 'Anna');
+  await page.locator('input[type=file]').first().setInputFiles({ name: 'logo.png', mimeType: 'image/png', buffer: await blackLogo(page) });
+  await expect(page.getByText(/Pronta · \d+ KB/)).toBeVisible();
+  const px = await page.locator('img.upload__preview').evaluate(async (e: HTMLImageElement) => {
+    await e.decode();
+    const c = document.createElement('canvas');
+    c.width = e.naturalWidth;
+    c.height = e.naturalHeight;
+    const x = c.getContext('2d')!;
+    x.drawImage(e, 0, 0);
+    return [x.getImageData(5, 5, 1, 1).data[0], x.getImageData(200, 200, 1, 1).data[0]];
+  });
+  expect(px[0]).toBeGreaterThan(250);
+  expect(px[1]).toBeLessThan(10);
 });

@@ -9,6 +9,7 @@ import { safeNext } from '@/lib/env';
 import { Mascot } from '@/components/Brand';
 import { EmptyState } from '@/components/States';
 import type { DemoPersonaId } from '@/lib/backend/demo';
+import { counted } from '@/domain/text';
 
 const mb = (n: number) => (n / 1024 / 1024).toLocaleString('it-IT', { maximumFractionDigits: 1 });
 
@@ -73,7 +74,7 @@ export default function DemoPage() {
       if (!pending) return;
       const r = await demo.importAll(pending);
       setPending(null);
-      toast.show(`Importate ${r.entries} ricordi e ${r.photos} foto.`);
+      toast.show(`Importati ${counted(r.entries, 'ricordo', 'ricordi')} e ${r.photos} foto.`);
       window.location.reload();
     });
   const doReset = () =>

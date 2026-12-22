@@ -16,6 +16,7 @@ import { numberText } from '@/components/Brand';
 import { useProgressive } from '@/lib/useProgressive';
 import { usePageTitle } from '@/lib/usePageTitle';
 import { ProposalsTab, QueueTab } from './admin/Queue';
+import { counted, plural } from '@/domain/text';
 
 type Tab = 'ricette' | 'coda' | 'proposte' | 'contenuti' | 'accessi' | 'dati';
 
@@ -456,7 +457,7 @@ function DataTab() {
       }
       for (const k of SETTING_KEYS) if (data.settings?.[k] !== undefined) await backend!.setSetting(k, data.settings[k]);
       await reload();
-      toast.show(`Ripristinate ${n} modifiche alle ricette e le impostazioni.${personal ? ' Le ricette di Seppia non sono state modificate.' : ''}`);
+      toast.show(`${plural(n, 'Ripristinata', 'Ripristinate')} ${counted(n, 'modifica', 'modifiche')} alle ricette e le impostazioni.${personal ? ' Le ricette di Seppia non sono state modificate.' : ''}`);
     } catch {
       toast.show('File non valido o importazione non riuscita.', { tone: 'error' });
     } finally {
@@ -481,7 +482,7 @@ function DataTab() {
       <section className="form">
         <h2 className="t-h3">Catalogo attuale</h2>
         <p className="t-small t-muted">
-          Le {recipes.length} ricette in catalogo e le {archived.length} archiviate, nel formato del ricettario.
+          {counted(recipes.length, 'ricetta', 'ricette')} in catalogo e {counted(archived.length, 'archiviata', 'archiviate')}, nel formato del ricettario.
         </p>
         <button type="button" className="btn btn--ghost" onClick={() => download(`pastata-ricette-${stamp()}.json`, { version: 1, generatedAt: new Date().toISOString(), recipes: [...recipes, ...archived] })}>
           <Download size={18} aria-hidden="true" /> Scarica ricette
@@ -525,6 +526,7 @@ function PhotoStorage() {
       })
       .catch(() => toast.show('Pulizia non riuscita.', { tone: 'error' }));
 
+  const residue = (info?.toDelete ?? 0) + (info?.pending ?? 0);
   const pct = info?.usedBytes !== undefined && info.quotaBytes ? Math.min(100, Math.round((info.usedBytes / info.quotaBytes) * 100)) : 0;
   return (
     <section className="form" aria-labelledby="h-storage">
@@ -562,11 +564,10 @@ function PhotoStorage() {
             </div>
           </dl>
           <StorageNotice level={info.level} manager />
-          {(info.toDelete ?? 0) + (info.pending ?? 0) > 0 && (
+          {residue > 0 && (
             <p className="t-small t-muted">
-              Ci sono {(info.toDelete ?? 0) + (info.pending ?? 0)} residui di foto eliminate o caricamenti interrotti
-              {(info.toDeleteBytes ?? 0) + (info.pendingBytes ?? 0) > 0 ? ` (${mb((info.toDeleteBytes ?? 0) + (info.pendingBytes ?? 0))})` : ''}: contano nello spazio usato finché non vengono
-              puliti.{' '}
+              {plural(residue, 'C’è', 'Ci sono')} {counted(residue, 'residuo', 'residui')} di foto eliminate o caricamenti interrotti
+              {(info.toDeleteBytes ?? 0) + (info.pendingBytes ?? 0) > 0 ? ` (${mb((info.toDeleteBytes ?? 0) + (info.pendingBytes ?? 0))})` : ''}: {plural(residue, 'conta', 'contano')} nello spazio usato fino alla pulizia.{' '}
               <button type="button" className="link-btn" onClick={() => void cleanup()}>
                 Pulisci
               </button>

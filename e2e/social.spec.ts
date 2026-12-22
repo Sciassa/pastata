@@ -225,7 +225,76 @@ test("l'amicizia non apre il diario", async ({ page }) => {
   await notFound(page);
   await page.goto('/profilo');
   await expect(page.locator('.profile-stat', { hasText: 'Ricordi' }).locator('.profile-stat__n')).toHaveText('0');
-  await expect(page.locator('.profile-stat', { hasText: 'Amici' }).locator('.profile-stat__n')).toHaveText('1');
+  await expect(page.locator('.profile-stat', { hasText: 'Amico' }).locator('.profile-stat__n')).toHaveText('1');
+});
+
+test('profilo e diario contano gli stessi ricordi: miei e condivisi accettati, non gli inviti; concordanze; revoca', async ({ page }) => {
+  test.setTimeout(90_000);
+  await fresh(page, '/');
+  await befriend(page, 'A', 'C');
+  await as(page, 'A');
+  const id = await newMemory(page, 'Pasta del collaudo', ['Giorgio Prova']);
+  const stats = page.locator('.profile-stats');
+  const preview = page.locator('.profile-diary');
+  const nudge = page.getByText('Il diario è vuoto.');
+  const count = page.locator('.diary__count');
+
+  // invito in attesa: non conta e il diario è davvero vuoto
+  await as(page, 'C');
+  await page.goto('/profilo');
+  await expect(stats.locator('.profile-stat').nth(0)).toHaveText('0Ricordi');
+  await expect(stats.locator('.profile-stat').last()).toHaveText('1Amico');
+  await expect(nudge).toBeVisible();
+  await expect(preview).toHaveCount(0);
+
+  // accettato, nessun ricordo mio: conta uno, si vede nell'anteprima, il diario non è vuoto; le foto mie restano zero
+  await page.goto('/diario');
+  await page.locator('.invite').getByRole('button', { name: 'Accetta' }).click();
+  await expect(count).toHaveText('1 ricordo condiviso con te');
+  await page.goto('/profilo');
+  await expect(stats.locator('.profile-stat').nth(0)).toHaveText('1Ricordo');
+  await expect(stats.locator('.profile-stat').nth(1)).toHaveText('0Foto');
+  await expect(nudge).toHaveCount(0);
+  await expect(preview.getByRole('listitem')).toHaveCount(1);
+  await expect(preview).toContainText('Pasta del collaudo');
+  await expect(preview).toContainText('Condiviso da Pietro Prova');
+
+  // con uno mio diventano due, senza doppioni
+  await newMemory(page, 'Solo di Giorgio');
+  await page.goto('/profilo');
+  await expect(stats.locator('.profile-stat').nth(0)).toHaveText('2Ricordi');
+  await expect(preview.getByRole('listitem')).toHaveCount(2);
+  await page.goto('/diario');
+  await expect(count).toHaveText('2 ricordi, di cui 1 condiviso con te');
+
+  // Pietro toglie l'accesso: resta solo quello di Giorgio
+  await as(page, 'A');
+  await page.goto(`/diario/${id}`);
+  await page.getByRole('button', { name: 'Persone' }).click();
+  await page.getByRole('dialog').locator('.friend-chip', { hasText: 'Giorgio Prova' }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Salva' }).click();
+  await expect(page.locator('.memory__person')).toHaveCount(0);
+  await as(page, 'C');
+  await page.goto('/profilo');
+  await expect(stats.locator('.profile-stat').nth(0)).toHaveText('1Ricordo');
+  await expect(preview).toContainText('Solo di Giorgio');
+  await expect(preview).not.toContainText('Pasta del collaudo');
+  await page.goto('/diario');
+  await expect(count).toHaveText('1 ricordo');
+});
+
+test('preferite: una al singolare, due al plurale', async ({ page }) => {
+  await fresh(page, '/ricette');
+  await as(page, 'A');
+  const tile = page.locator('.profile-stat').nth(2);
+  for (const [already, expected] of [[0, '1Preferita'], [1, '2Preferite']] as const) {
+    await page.goto('/ricette');
+    await expect(page.locator('.card__fav.is-on')).toHaveCount(already);
+    await page.getByRole('button', { name: /^Aggiungi .* ai preferiti$/ }).first().click();
+    await expect(page.locator('.card__fav.is-on')).toHaveCount(already + 1);
+    await page.goto('/profilo');
+    await expect(tile).toHaveText(expected);
+  }
 });
 
 test('ricordo condiviso: invito, accettazione, visibilità ai soli partecipanti, voto, uscita, rifiuto, revoca', async ({ page }) => {

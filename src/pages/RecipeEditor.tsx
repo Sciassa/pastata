@@ -29,6 +29,7 @@ import { IllustrationFields, IngredientRows, RatingChoice, StepRows } from '@/co
 import { RecipeVisual } from '@/components/RecipeVisual';
 import { EmptyState } from '@/components/States';
 import { usePageTitle } from '@/lib/usePageTitle';
+import { counted } from '@/domain/text';
 
 const STEPS = ['Fonte', 'Base', 'Ingredienti', 'Procedimento', 'Valutazioni', 'Controllo'] as const;
 const lines = (s: string) => s.split('\n').map((x) => x.trim()).filter(Boolean);
@@ -316,7 +317,7 @@ function Wizard({ initial, isNew }: { initial: Recipe; isNew: boolean }) {
 
         {step === 2 && (
           <>
-            <p className="t-small t-muted">Dosi per {r.servings} persone. Lascia vuota la quantità per “q.b.”.</p>
+            <p className="t-small t-muted">Dosi per {counted(r.servings, 'persona', 'persone')}. Lascia vuota la quantità per “q.b.”.</p>
             <IngredientRows<Ingredient>
               rows={r.ingredients}
               onChange={(ingredients) => set({ ingredients })}
@@ -401,7 +402,7 @@ function Wizard({ initial, isNew }: { initial: Recipe; isNew: boolean }) {
             </div>
             <h2 className="t-h2">{final.title || 'Senza titolo'}</h2>
             <p className="t-small t-muted">
-              N. {final.number} · {final.ingredients.length} ingredienti · {final.steps.length} passaggi · {final.times.total} min
+              N. {final.number} · {counted(final.ingredients.length, 'ingrediente', 'ingredienti')} · {counted(final.steps.length, 'passaggio', 'passaggi')} · {final.times.total} min
             </p>
             {issues.length ? (
               <div className="callout callout--warn" role="alert">

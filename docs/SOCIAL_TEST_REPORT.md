@@ -14,9 +14,9 @@ solo QR, contenuti personali tolti, testi riscritti, ritorno indietro bloccato p
 | Che cosa | Esito |
 |---|---|
 | Tipi, lint, catalogo | nessun errore; 228 ricette valide (213 attive) |
-| Sito e script (unità) | **220 su 220** |
+| Sito e script (unità) | **221 su 221** |
 | Server: Worker + D1 + KV emulati | **275 su 275** (di cui 26 sul QR) |
-| Browser, sito con backend di prova | **109 superate, 1 saltata di proposito** |
+| Browser, sito con backend di prova | **119 superate, 1 saltata di proposito** |
 | Browser, demo | **22 su 22** |
 | Browser, stack vero in locale | **23 su 23** |
 | Build, build demo, `deploy:check` (prova e produzione) | ok; nulla è stato pubblicato |
@@ -30,6 +30,12 @@ Ritocchi dopo il collaudo della prova (solo interfaccia, schermate `ritocchi-*.w
 originale», «Solo spesa semplice» e «Niente sperimentali», lo «Stato del servizio» dal profilo e la spiegazione nel
 diario vuoto; le attribuzioni stanno in `/crediti`. I filtri tolti si ignorano anche se arrivano da un vecchio indirizzo
 o dalle preferenze salvate sul dispositivo. Un avviso nel profilo compare solo se il server non risponde.
+
+Seconda correzione dopo il collaudo (solo interfaccia, schermate `ricordi-*.webp`): profilo e diario contano gli stessi
+ricordi, miei e condivisi accettati, mai gli inviti in attesa; il profilo mostra gli ultimi tre; se l'accesso viene
+revocato, le pagine già aperte si aggiornano tornando in primo piano. Contatori concordati al singolare e al plurale.
+Le foto trasparenti hanno sempre dietro un fondo chiaro (`--c-photo`): il file non cambia. Dove il browser non sa
+scrivere WebP, la conversione in JPEG mette il bianco al posto della trasparenza, che prima diventava nera.
 
 Difetti trovati dalle prove e corretti durante la revisione:
 

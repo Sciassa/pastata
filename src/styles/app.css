@@ -2996,6 +2996,10 @@ textarea.input {
   height: 100%;
   object-fit: cover;
 }
+/* Solo a foto arrivata: in modalità scura il riquadro non lampeggia di chiaro mentre si carica. */
+.private-photo img.is-loaded {
+  background: var(--c-photo);
+}
 .private-photo__error {
   position: absolute;
   inset: 0;
@@ -3125,6 +3129,9 @@ textarea.input {
   object-fit: cover;
   flex: none;
   display: block;
+}
+img.upload__preview {
+  background: var(--c-photo);
 }
 .upload__info {
   flex: 1;

@@ -9,7 +9,7 @@ import { matchPantry } from './pantry';
 import { normalizeIngredient, dietFlags, shoppingCategory } from './ingredients';
 import { findDuplicates } from './dedup';
 import { countActive, reconcile } from './reconcile';
-import { canonicalUrl, slugify, shortHash } from './text';
+import { canonicalUrl, counted, plural, slugify, shortHash } from './text';
 import { CATEGORIES, DIETS, type Ingredient } from './schema';
 import { classifyAvailability } from './availability';
 
@@ -374,5 +374,12 @@ describe('conteggio delle ricette attive: uno solo per app e database', () => {
       { ...row('n1', 'custom', 'active'), data: { ...makeRecipe({ id: 'n1', slug: 'n1', number: 9 }) }, updated_at: '2026-12-16T11:00:00Z' },
     ];
     expect(reconcile(stat, rows).recipes.length).toBe(countActive(S, rows));
+  });
+});
+
+describe('concordanze dei contatori', () => {
+  it('uno al singolare; zero e gli altri al plurale', () => {
+    expect([0, 1, 2, 21].map((n) => counted(n, 'ricordo', 'ricordi'))).toEqual(['0 ricordi', '1 ricordo', '2 ricordi', '21 ricordi']);
+    expect(plural(1, 'preferita', 'preferite')).toBe('preferita');
   });
 });

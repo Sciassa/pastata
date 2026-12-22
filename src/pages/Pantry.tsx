@@ -12,6 +12,7 @@ import { Minutes } from '@/components/RecipeCard';
 import { TagInput } from '@/components/Filters';
 import { EmptyState, SkeletonCards } from '@/components/States';
 import { usePageTitle } from '@/lib/usePageTitle';
+import { plural } from '@/domain/text';
 
 const STARTERS = ['limone', 'tonno', 'pomodorini', 'zucchine', 'uova', 'pecorino', 'guanciale', 'ceci', 'ricotta', 'acciughe', 'pangrattato', 'burro'];
 
@@ -125,7 +126,7 @@ function MatchRow({ m }: { m: ReturnType<typeof matchPantry>[number] }) {
             <span style={{ width: `${pct}%` }} />
           </span>
           <span className="t-small t-muted">
-            {m.have}/{m.total} ingredienti
+            {m.have}/{m.total} {plural(m.total, 'ingrediente', 'ingredienti')}
             {m.missing.length > 0 && (
               <>
                 {' · manca '}

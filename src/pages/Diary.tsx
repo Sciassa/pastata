@@ -11,12 +11,10 @@ import { Avatar, AvatarStack } from '@/components/Avatar';
 import { PrivatePhoto } from '@/components/PrivatePhoto';
 import { BigNumber, pad3 } from '@/components/Brand';
 import { EmptyState, ErrorState, Loading } from '@/components/States';
+import { entryTitle } from '@/domain/diary';
 import { usePageTitle } from '@/lib/usePageTitle';
 import type { DiaryEntry, MemoryInvite } from '@/lib/backend';
-
-export function entryTitle(e: Pick<DiaryEntry, 'customTitle' | 'recipeId'>, byId: Map<string, { title: string }>): string {
-  return e.customTitle ?? (e.recipeId ? byId.get(e.recipeId)?.title : undefined) ?? 'Senza ricetta';
-}
+import { counted, plural } from '@/domain/text';
 
 export default function Diary() {
   usePageTitle('Diario', { noindex: true });
@@ -110,7 +108,7 @@ function Invites({ onAccepted }: { onAccepted: () => void }) {
 }
 
 function DiaryList() {
-  const { status, entries, error, reload } = useDiary();
+  const { status, entries, error, reload } = useDiary({ fresh: true });
   const { byId } = useCatalog();
   const onAccepted = useCallback(() => void reload(), [reload]);
   if (status === 'loading' || status === 'idle') return <Loading label="Caricamento" />;
@@ -120,7 +118,7 @@ function DiaryList() {
         <p>{error}</p>
       </ErrorState>
     );
-  const mine = entries.filter((e) => e.mine).length;
+  const shared = entries.filter((e) => !e.mine).length;
   return (
     <>
       <Invites onAccepted={onAccepted} />
@@ -136,8 +134,8 @@ function DiaryList() {
             <Users size={18} aria-hidden="true" /> Amici
           </Link>
           <p className="diary__count t-small t-muted">
-            {mine === 1 ? '1 ricordo' : `${mine} ricordi`}
-            {entries.length > mine ? ` · ${entries.length - mine} ${entries.length - mine === 1 ? 'condiviso' : 'condivisi'} con te` : ''}
+            {counted(entries.length, 'ricordo', 'ricordi')}
+            {shared === 0 ? '' : shared === entries.length ? ` ${plural(shared, 'condiviso', 'condivisi')} con te` : `, di cui ${shared} ${plural(shared, 'condiviso', 'condivisi')} con te`}
           </p>
         </div>
       )}

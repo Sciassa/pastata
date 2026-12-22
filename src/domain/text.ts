@@ -63,3 +63,8 @@ export function canonicalUrl(raw: string): string {
     return raw.trim();
   }
 }
+
+/** Sceglie singolare o plurale: `plural(1, 'ricordo', 'ricordi')` → «ricordo». Zero vuole il plurale. */
+export const plural = (n: number, one: string, many: string): string => (n === 1 ? one : many);
+/** Numero e parola concordati: `counted(2, 'ricordo', 'ricordi')` → «2 ricordi». */
+export const counted = (n: number, one: string, many: string): string => `${n} ${plural(n, one, many)}`;

@@ -15,6 +15,7 @@ import { RatingRow } from '@/components/Rating';
 import { FilterFields } from '@/components/Filters';
 import { EmptyState } from '@/components/States';
 import { usePageTitle } from '@/lib/usePageTitle';
+import { counted } from '@/domain/text';
 
 const isStrArr = (v: unknown): v is string[] => Array.isArray(v) && v.every((x) => typeof x === 'string');
 const recentStore = createStore<string[]>('pastata:draw-recent', [], isStrArr);
@@ -132,7 +133,7 @@ export default function Draw() {
             )}
           </button>
           <p className="t-small t-faint draw__note">
-            {useFilters ? `${pool.length} ricette incluse.` : 'Tutte le ricette sono incluse.'} Le ultime estratte sono escluse.
+            {useFilters ? `${counted(pool.length, 'ricetta inclusa', 'ricette incluse')}.` : 'Tutte le ricette sono incluse.'} Le ultime estratte sono escluse.
           </p>
         </section>
 

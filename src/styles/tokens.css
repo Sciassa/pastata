@@ -4,6 +4,8 @@
   --c-bg: #f9f6f1;
   --c-surface: #ffffff;
   --c-well: #f2ede6;
+  /* Dietro le foto, anche in modalità scura: un'immagine trasparente (un logo nero) resta leggibile. */
+  --c-photo: #f2ede6;
   --c-ink: #161616;
   --c-ink-2: #46423e;
   --c-ink-3: #6b665f;

@@ -29,5 +29,9 @@ export function averageScore(e: { ratings: Array<{ score: number }> }): number |
   return e.ratings.reduce((s, r) => s + r.score, 0) / e.ratings.length;
 }
 
+export function entryTitle(e: { customTitle: string | null; recipeId: string | null }, byId: Map<string, { title: string }>): string {
+  return e.customTitle ?? (e.recipeId ? byId.get(e.recipeId)?.title : undefined) ?? 'Senza ricetta';
+}
+
 export const SERVINGS_MIN = 1;
 export const SERVINGS_MAX = 24;

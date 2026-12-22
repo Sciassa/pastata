@@ -14,7 +14,7 @@ import { Confirm, Sheet } from '@/components/Sheet';
 import { EmptyState, Loading } from '@/components/States';
 import { usePageTitle } from '@/lib/usePageTitle';
 import { ACCEPTED, ImageError, prepareImage } from '@/lib/image';
-import { entryTitle } from './Diary';
+import { entryTitle } from '@/domain/diary';
 import { BackendError, type DiaryEntry, type DiaryPhoto, type DiaryRating, type MemoryPerson } from '@/lib/backend';
 
 const REDO = { si: 'Sì, da rifare', no: 'No', forse: 'Forse, con qualche modifica' } as const;
@@ -39,7 +39,7 @@ export function myRatingName(e: Pick<DiaryEntry, 'ratings'>, displayName: string
 
 function Entry() {
   const { id = '' } = useParams();
-  const { status, entries, removeLocal, upsertLocal, reload } = useDiary();
+  const { status, entries, removeLocal, upsertLocal, reload } = useDiary({ fresh: true });
   const { byId } = useCatalog();
   const { backend, profile } = useAuth();
   const toast = useToast();

@@ -281,6 +281,11 @@ test('revoca: Pietro toglie Giorgio; il ricordo e la foto gli spariscono, anche 
   await g.goto(`/diario/${privateEntryId}`);
   await expect(g.getByRole('heading', { name: PRIVATE_TITLE })).toBeVisible();
   expect(await fetchInPage(g, photoUrl)).toBe(200);
+  // seconda scheda di Giorgio, sul profilo: conta il ricordo condiviso e lo mostra
+  const tab = await giorgio.newPage();
+  await tab.goto('/profilo');
+  await expect(tab.locator('.profile-stat').first()).toHaveText('1Ricordo');
+  await expect(tab.locator('.profile-diary')).toContainText(PRIVATE_TITLE);
 
   const p = await pietro.newPage();
   await p.goto(`/diario/${privateEntryId}`);
@@ -295,6 +300,14 @@ test('revoca: Pietro toglie Giorgio; il ricordo e la foto gli spariscono, anche 
   expect(await fetchInPage(g, photoUrl)).toBe(404);
   expect((await g.request.get(photoUrl)).status()).toBe(404);
   expect(await diary(g)).toEqual([]);
+  // e la scheda sul profilo, tornando in primo piano, si aggiorna senza ricaricare la pagina
+  await expect(async () => {
+    await tab.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+    await expect(tab.locator('.profile-stat').first()).toHaveText('0Ricordi', { timeout: 500 });
+  }).toPass({ timeout: 15_000 });
+  await expect(tab.locator('.profile-diary')).toHaveCount(0);
+  await expect(tab.getByText('Il diario è vuoto.')).toBeVisible();
+  await tab.close();
   await g.reload();
   await expect(g.getByRole('heading', { name: PRIVATE_TITLE })).toHaveCount(0);
   await g.goto('/diario');

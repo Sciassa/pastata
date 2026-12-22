@@ -84,6 +84,11 @@ export async function prepareImage(file: File): Promise<PreparedImage> {
       let blob = await toBlob(canvas, 'image/webp', q);
       let ext: 'webp' | 'jpg' = 'webp';
       if (!blob || blob.type !== 'image/webp') {
+        // Il JPEG non ha la trasparenza e il canvas la renderebbe nera: sotto l'immagine si mette il bianco.
+        ctx.globalCompositeOperation = 'destination-over';
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, width, height);
+        ctx.globalCompositeOperation = 'source-over';
         blob = await toBlob(canvas, 'image/jpeg', q);
         ext = 'jpg';
       }

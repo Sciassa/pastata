@@ -14,6 +14,7 @@ import { Sheet } from '@/components/Sheet';
 import { EmptyState, SkeletonCards } from '@/components/States';
 import { usePageTitle } from '@/lib/usePageTitle';
 import { useProgressive } from '@/lib/useProgressive';
+import { plural } from '@/domain/text';
 
 const SAVED = 'pastata:catalog-filters';
 const SORTS: Array<[SortKey, string]> = [
@@ -82,7 +83,7 @@ export default function Catalog() {
       <header className="page-head wrap">
         <h1 className="t-h1">Ricette</h1>
         <p className="t-muted">
-          <span className="t-data">{ready ? recipes.length : '—'}</span> ricette
+          <span className="t-data">{ready ? recipes.length : '—'}</span> {plural(recipes.length, 'ricetta', 'ricette')}
         </p>
         <Link to="/le-ricette-di-seppia" className="seppia-link">
           <Mascot name="seppia-testa" size={26} />

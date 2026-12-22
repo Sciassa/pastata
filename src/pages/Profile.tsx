@@ -2,7 +2,9 @@ import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router';
 import { ArrowRight, Bell, Check, Copy, Download, Images, LogOut, Monitor, Moon, Pencil, Smartphone, Sun, Users } from 'lucide-react';
 import { useAuth, ROLE_LABELS } from '@/state/auth';
-import { useDiary } from '@/state/diary';
+import { formatDiaryDate, useDiary } from '@/state/diary';
+import { entryTitle } from '@/domain/diary';
+import { PrivatePhoto } from '@/components/PrivatePhoto';
 import { useUnread } from '@/state/notifications';
 import { useCatalog } from '@/state/catalog';
 import { useCollections, localCollections } from '@/state/collections';
@@ -13,15 +15,16 @@ import { useStore } from '@/state/storage';
 import { useToast } from '@/state/toast';
 import { useInstall } from '@/lib/install';
 import { SignInButton } from '@/components/Gate';
-import { BackendError, type FriendsOverview, type Proposal, type StorageInfo } from '@/lib/backend';
+import { BackendError, type DiaryEntry, type FriendsOverview, type Proposal, type StorageInfo } from '@/lib/backend';
 import { Confirm, Sheet } from '@/components/Sheet';
 import { Avatar, PersonLine } from '@/components/Avatar';
 import { ProfileForm } from '@/components/ProfileForm';
-import { Mascot } from '@/components/Brand';
+import { Mascot, pad3 } from '@/components/Brand';
 import { usePageTitle } from '@/lib/usePageTitle';
 import { appUrl } from '@/lib/env';
 import { dayStamp, downloadJson } from '@/lib/download';
 import { downloadMyPhotos } from '@/lib/photo-export';
+import { counted, plural } from '@/domain/text';
 
 const PROPOSAL_STATUS: Record<Proposal['status'], string> = {
   pending: 'inviata',
@@ -184,20 +187,20 @@ export function CopyButton({ text, label, done = 'Copiato', className = 'btn btn
 function Identity() {
   const { status, user, profile, role, updateProfile } = useAuth();
   const { sets } = useCollections();
-  const { entries, status: diaryStatus } = useDiary();
+  const { entries, status: diaryStatus } = useDiary({ fresh: true });
   const unread = useUnread();
   const toast = useToast();
   const [editing, setEditing] = useState(false);
   if (!profile || !user) return null;
   const joined = joinedLabel(profile.joinedAt);
-  const mine = entries.filter((e) => e.mine);
   const ready = diaryStatus === 'ready';
-  const stats: Array<[string, number | null, string]> = [
-    ['Ricordi', ready ? entries.length : null, '/diario'],
-    ['Foto', ready ? entries.reduce((n, e) => n + e.photos.filter((p) => p.mine).length, 0) : null, '/diario'],
-    ['Preferite', sets.favorite.size, '/ricette?raccolta=favorite'],
-    ['Da provare', sets.to_try.size, '/ricette?raccolta=to_try'],
-    ['Cucinate', sets.cooked.size, '/ricette?raccolta=cooked'],
+  // Ricordi: i miei e quelli condivisi che ho accettato (gli inviti in attesa non ci sono). Foto: solo le mie.
+  const stats: Array<[one: string, many: string, n: number | null, to: string]> = [
+    ['Ricordo', 'Ricordi', ready ? entries.length : null, '/diario'],
+    ['Foto', 'Foto', ready ? entries.reduce((n, e) => n + e.photos.filter((p) => p.mine).length, 0) : null, '/diario'],
+    ['Preferita', 'Preferite', sets.favorite.size, '/ricette?raccolta=favorite'],
+    ['Da provare', 'Da provare', sets.to_try.size, '/ricette?raccolta=to_try'],
+    ['Cucinata', 'Cucinate', sets.cooked.size, '/ricette?raccolta=cooked'],
   ];
   return (
     <section className="profile-hero" aria-labelledby="h-account">
@@ -251,22 +254,24 @@ function Identity() {
       </div>
       {status === 'user' && (
         <dl className="profile-stats" aria-label="I tuoi numeri">
-          {stats.map(([label, n, to]) => (
-            <div key={label} className="profile-stat">
+          {stats.map(([one, many, n, to]) => (
+            <div key={many} className="profile-stat">
               <dd className="profile-stat__n">{n ?? '–'}</dd>
               <dt className="profile-stat__l">
-                <Link to={to}>{label}</Link>
+                <Link to={to}>{n === null ? many : plural(n, one, many)}</Link>
               </dt>
             </div>
           ))}
           <FriendCountStat />
         </dl>
       )}
-      {mine.length === 0 && ready && status === 'user' && (
+      {ready && status === 'user' && (entries.length === 0 ? (
         <p className="profile-hero__nudge t-small">
           Il diario è vuoto. <Link to="/diario/nuova">Nuovo ricordo</Link>
         </p>
-      )}
+      ) : (
+        <DiaryPreview entries={entries} />
+      ))}
       {editing && profile.username && (
         <Sheet open onClose={() => setEditing(false)} title="Modifica profilo">
           <ProfileForm
@@ -286,6 +291,36 @@ function Identity() {
           <p className="t-small t-muted">Cambiando username, i vecchi link al tuo profilo smettono di funzionare. Le amicizie restano.</p>
         </Sheet>
       )}
+    </section>
+  );
+}
+
+/** Gli ultimi ricordi, miei e condivisi con me: gli stessi che apre il Diario, nello stesso ordine. */
+function DiaryPreview({ entries }: { entries: DiaryEntry[] }) {
+  const { byId } = useCatalog();
+  return (
+    <section className="profile-hero__nudge profile-diary" aria-labelledby="h-last">
+      <div className="profile-diary__head">
+        <h3 id="h-last" className="t-small">
+          Ultimi ricordi
+        </h3>
+        <Link to="/diario" className="t-small">
+          Apri il diario
+        </Link>
+      </div>
+      <ul className="profile-diary__list" role="list">
+        {entries.slice(0, 3).map((e) => (
+          <li key={e.id}>
+            <Link to={`/diario/${e.id}`} className="profile-diary__item">
+              {e.photos[0] ? <PrivatePhoto photo={e.photos[0]} alt="" className="profile-diary__photo" sizes="56px" /> : <span className="profile-diary__photo profile-diary__photo--none t-data">#{pad3(e.number)}</span>}
+              <span className="profile-diary__text">
+                <span className="profile-diary__title">{entryTitle(e, byId)}</span>
+                <span className="t-small t-muted">{e.mine ? formatDiaryDate(e) : e.owner ? `Condiviso da ${e.owner.displayName}` : 'Condiviso con te'}</span>
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
@@ -321,7 +356,7 @@ function FriendCountStat() {
     <div className="profile-stat">
       <dd className="profile-stat__n">{f ? f.friends.length : '–'}</dd>
       <dt className="profile-stat__l">
-        <Link to="/amici">Amici</Link>
+        <Link to="/amici">{f ? plural(f.friends.length, 'Amico', 'Amici') : 'Amici'}</Link>
       </dt>
     </div>
   );
@@ -430,7 +465,7 @@ function PrivacyAndAccount() {
     setBusy('Preparo…');
     try {
       const n = await downloadMyPhotos(backend, setBusy);
-      toast.show(n ? `Scaricate ${n} foto. Conserva l’archivio in un posto privato.` : 'Nessuna foto da scaricare.');
+      toast.show(n ? `${plural(n, 'Scaricata', 'Scaricate')} ${n} foto. Conserva l’archivio in un posto privato.` : 'Nessuna foto da scaricare.');
     } catch {
       toast.show('Download interrotto: controlla la connessione e riprova.', { tone: 'error' });
     } finally {
@@ -553,7 +588,7 @@ function Collections() {
       </p>
       {localPending > 0 && (
         <div className="callout">
-          <p className="t-small">Su questo dispositivo ci sono {localPending} ricette salvate prima dell'accesso.</p>
+          <p className="t-small">Su questo dispositivo {plural(localPending, 'c’è', 'ci sono')} {counted(localPending, 'ricetta salvata', 'ricette salvate')} prima dell'accesso.</p>
           <button type="button" className="btn btn--ink" onClick={() => void migrateLocal()}>
             Aggiungi al mio account
           </button>
