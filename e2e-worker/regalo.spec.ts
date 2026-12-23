@@ -524,6 +524,37 @@ test('Seppia: scrive una ricetta nella sua sezione e la pubblica; tutti la leggo
   await p.close();
 });
 
+test('Seppia: elimina una bozza anche quando il salvataggio non riesce; senza rete la bozza resta', async () => {
+  const page = await seppia.newPage();
+  const drafts = async () => (await page.request.get('/api/seppia/recipes').then((r) => r.json() as Promise<Array<{ state: string; title: string }>>)).filter((i) => i.state === 'draft').map((i) => i.title);
+  await page.goto('/le-ricette-di-seppia/nuova');
+  await page.getByLabel('Titolo').fill('Bozza del collaudo');
+  await expect(page.locator('.save-badge')).toHaveText(/Salvata/, { timeout: 10_000 });
+  expect(await drafts()).toEqual(['Bozza del collaudo']);
+  const confirm = async () => {
+    await page.getByRole('button', { name: /^Elimina la bozza/ }).click();
+    await page.getByRole('dialog', { name: 'Eliminare questa bozza?' }).getByRole('button', { name: 'Elimina', exact: true }).click();
+  };
+
+  // la richiesta di eliminare non arriva: lo dice, e la bozza c'è ancora
+  await page.route('**/api/seppia/recipes/*/status', (r) => r.abort());
+  await confirm();
+  await expect(page.getByText('Eliminazione non riuscita: controlla la connessione e riprova.')).toBeVisible();
+  expect(await drafts()).toEqual(['Bozza del collaudo']);
+  await page.unroute('**/api/seppia/recipes/*/status');
+
+  // il salvataggio non passa, ma si può eliminare lo stesso; la copia sul dispositivo non resta
+  await page.route('**/api/seppia/recipes/*', (r) => (r.request().method() === 'PUT' ? r.abort() : r.continue()));
+  await page.getByLabel('Titolo').fill('Bozza cambiata senza rete');
+  await expect(page.locator('.save-badge')).toHaveText(/Non salvata/, { timeout: 10_000 });
+  await confirm();
+  await expect(page).toHaveURL(/\/le-ricette-di-seppia$/);
+  await expect(page.locator('.seppia-notebook')).toHaveCount(0);
+  expect(await drafts()).toEqual([]);
+  expect(await page.evaluate(() => Object.keys(localStorage).filter((k) => k.includes('seppia-bozza')))).toEqual([]);
+  await page.close();
+});
+
 test('il QR non vale una seconda volta, per nessuno', async ({ browser }) => {
   const c = await ctx(browser);
   const page = await c.newPage();

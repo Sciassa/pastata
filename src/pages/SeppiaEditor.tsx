@@ -17,16 +17,16 @@ import { ChipToggle, TagInput } from '@/components/Filters';
 import { IllustrationFields, IngredientRows, RatingChoice, StepRows } from '@/components/RecipeFields';
 import { RecipeVisual } from '@/components/RecipeVisual';
 import { Mascot } from '@/components/Brand';
+import { SeppiaDeleteSheet } from '@/components/SeppiaDelete';
 import { Sheet } from '@/components/Sheet';
 import { EmptyState, ErrorState, Loading } from '@/components/States';
+import { isGone, seppiaCopyKey } from '@/lib/seppia-copy';
 import { usePageTitle } from '@/lib/usePageTitle';
 
 const STEPS = ['La ricetta', 'Ingredienti', 'Procedimento', 'Tempi e voti', 'Da bere e disegno', 'Anteprima'] as const;
 const WHERE_STEP = { base: 0, ingredienti: 1, procedimento: 2, valutazioni: 3, abbinamenti: 4, illustrazione: 4 } as const;
 const MIN_TEXT = 20;
 
-/** Copia di sicurezza su questo dispositivo delle modifiche non ancora arrivate al server (sparisce uscendo dall'account). */
-const localKey = (id: string) => `pastata:private:seppia-bozza:${id}`;
 interface LocalCopy {
   rev: number;
   draft: PersonalDraft;
@@ -34,7 +34,7 @@ interface LocalCopy {
 }
 function readLocal(id: string): LocalCopy | null {
   try {
-    const v = JSON.parse(localStorage.getItem(localKey(id)) ?? 'null') as LocalCopy | null;
+    const v = JSON.parse(localStorage.getItem(seppiaCopyKey(id)) ?? 'null') as LocalCopy | null;
     return v && typeof v.rev === 'number' && v.draft && typeof v.text === 'string' ? v : null;
   } catch {
     return null;
@@ -42,8 +42,8 @@ function readLocal(id: string): LocalCopy | null {
 }
 function writeLocal(id: string, v: LocalCopy | null) {
   try {
-    if (v) localStorage.setItem(localKey(id), JSON.stringify(v));
-    else localStorage.removeItem(localKey(id));
+    if (v) localStorage.setItem(seppiaCopyKey(id), JSON.stringify(v));
+    else localStorage.removeItem(seppiaCopyKey(id));
   } catch {
     /* spazio esaurito: resta il salvataggio sul server */
   }
@@ -320,17 +320,37 @@ function Editor({ initial, backend }: { initial: SeppiaWork; backend: Backend })
       toast.show(status === 'archived' ? 'Ricetta archiviata.' : 'Ricetta ripristinata.');
     }, 'Operazione non riuscita: riprova.');
 
-  const remove = () =>
-    run(async () => {
+  const isPublished = meta.state !== 'draft';
+  /**
+   * Eliminare non passa da `run`: salvare prima ciò che si sta per buttare non serve, e se il salvataggio non
+   * riuscisse la bozza non si potrebbe più togliere.
+   */
+  const remove = async () => {
+    setBusy(true);
+    blocked.current = true; // nessun salvataggio parte mentre si elimina
+    if (inFlight.current) await inFlight.current;
+    try {
       await api.remove(id, rev.current);
-      writeLocal(id, null);
-      await reload();
-      toast.show('Ricetta eliminata.');
-      navigate('/le-ricette-di-seppia');
-    }, 'Eliminazione non riuscita: riprova.');
+    } catch (e) {
+      if (!isGone(e)) {
+        setBusy(false);
+        if (e instanceof BackendError && e.code === 'conflict') {
+          setSaveState('conflict');
+          return;
+        }
+        blocked.current = false;
+        if (dirty.current) void flush();
+        toast.show('Eliminazione non riuscita: controlla la connessione e riprova.', { tone: 'error' });
+        return;
+      }
+    }
+    writeLocal(id, null);
+    toast.show(isPublished ? 'Ricetta eliminata.' : 'Bozza eliminata.');
+    navigate('/le-ricette-di-seppia');
+    void reload();
+  };
 
   const title = draft.title.trim() || 'Ricetta senza titolo';
-  const isPublished = meta.state !== 'draft';
 
   return (
     <div className="wizard seppia-editor">
@@ -628,26 +648,25 @@ function Editor({ initial, backend }: { initial: SeppiaWork; backend: Backend })
                 </ul>
               </div>
             )}
-            <div className="seppia-editor__more">
-              {isPublished && meta.pending && (
-                <button type="button" className="btn btn--ghost" disabled={busy} onClick={() => void discard()}>
-                  <RotateCcw size={16} aria-hidden="true" /> Annulla le modifiche non pubblicate
-                </button>
-              )}
-              {meta.state === 'published' && (
-                <button type="button" className="btn btn--ghost" disabled={busy} onClick={() => void setStatus('archived')}>
-                  Archivia
-                </button>
-              )}
-              {meta.state === 'archived' && (
-                <button type="button" className="btn btn--ghost" disabled={busy} onClick={() => void setStatus('active')}>
-                  Ripristina nel ricettario
-                </button>
-              )}
-              <button type="button" className="btn btn--ghost btn--danger-text" disabled={busy} onClick={() => setConfirmDelete(true)}>
-                Elimina la ricetta
-              </button>
-            </div>
+            {isPublished && (
+              <div className="seppia-editor__more">
+                {meta.pending && (
+                  <button type="button" className="btn btn--ghost" disabled={busy} onClick={() => void discard()}>
+                    <RotateCcw size={16} aria-hidden="true" /> Annulla le modifiche non pubblicate
+                  </button>
+                )}
+                {meta.state === 'published' && (
+                  <button type="button" className="btn btn--ghost" disabled={busy} onClick={() => void setStatus('archived')}>
+                    Archivia
+                  </button>
+                )}
+                {meta.state === 'archived' && (
+                  <button type="button" className="btn btn--ghost" disabled={busy} onClick={() => void setStatus('active')}>
+                    Ripristina nel ricettario
+                  </button>
+                )}
+              </div>
+            )}
           </div>
         )}
       </div>
@@ -667,35 +686,23 @@ function Editor({ initial, backend }: { initial: SeppiaWork; backend: Backend })
         )}
       </div>
 
-      <Sheet
+      <p className="seppia-editor__delete">
+        <button type="button" className="btn btn--ghost btn--danger-text" disabled={busy || saveState === 'conflict'} onClick={() => setConfirmDelete(true)}>
+          {isPublished ? 'Elimina la ricetta' : 'Elimina la bozza'}
+        </button>
+      </p>
+
+      <SeppiaDeleteSheet
         open={confirmDelete}
+        title={title}
+        state={meta.state}
+        busy={busy}
         onClose={() => setConfirmDelete(false)}
-        title="Eliminare questa ricetta?"
-        size="sm"
-        footer={
-          <>
-            <button type="button" className="btn btn--ghost" onClick={() => setConfirmDelete(false)}>
-              Annulla
-            </button>
-            <button
-              type="button"
-              className="btn btn--primary"
-              disabled={busy}
-              onClick={() => {
-                setConfirmDelete(false);
-                void remove();
-              }}
-            >
-              Elimina
-            </button>
-          </>
-        }
-      >
-        <p>
-          «{title}» verrà eliminata, insieme al testo originale. <strong>Non si può annullare.</strong>
-        </p>
-        <p className="t-small t-muted">Per nasconderla senza eliminarla, archiviala. I ricordi del diario collegati non vengono modificati.</p>
-      </Sheet>
+        onConfirm={() => {
+          setConfirmDelete(false);
+          void remove();
+        }}
+      />
     </div>
   );
 }

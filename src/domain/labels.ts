@@ -42,19 +42,10 @@ export const ALLERGEN_LABEL: Record<string, string> = {
   solfiti: 'Solfiti', lupini: 'Lupini',
 };
 
-export const PLATFORM_LABEL = { website: 'Sito', tiktok: 'TikTok', instagram: 'Instagram', youtube: 'YouTube' } as const;
-
 /** Esito del confronto con la fonte (audit M07). Non è una prova in cucina. */
 export const AUDIT_LABEL = {
   verified: 'Dosi, porzioni, passaggi e tempi confrontati con la fonte',
   corrected_pending_review: 'Confrontata con la fonte; una parte (porzioni o dosi) è una stima dichiarata',
   needs_review: 'Confronto con la fonte da completare',
   blocked: 'Fonte non consultabile: ricetta in revisione',
-} as const;
-
-export const BASIS_LABEL = {
-  page: 'Ricetta letta sulla fonte',
-  snippet: 'Ingredienti e passaggi verificati negli estratti della fonte',
-  title: 'Ricostruzione editoriale: della fonte abbiamo potuto verificare solo il titolo',
-  owner: 'Ricetta aggiunta da chi gestisce il ricettario',
 } as const;

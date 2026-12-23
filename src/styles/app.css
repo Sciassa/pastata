@@ -2346,9 +2346,6 @@ textarea.input {
 .bullets li::marker {
   color: var(--c-ink-3);
 }
-.source {
-  gap: var(--s-2);
-}
 .basis-warn {
   border-left: 4px solid var(--c-pasta);
   padding-left: var(--s-3);
@@ -3924,10 +3921,20 @@ img.upload__preview {
   background: var(--c-surface);
   overflow: hidden;
 }
+.seppia-notebook__list li {
+  display: flex;
+  align-items: center;
+}
+.seppia-notebook__del {
+  margin-right: var(--s-2);
+  color: var(--c-ink-3);
+}
 .seppia-notebook__list li + li {
   border-top: 1px solid var(--c-line);
 }
 .seppia-notebook__row {
+  flex: 1;
+  min-width: 0;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -3980,6 +3987,10 @@ img.upload__preview {
 }
 .seppia-editor__h {
   margin-top: var(--s-4);
+}
+.seppia-editor__delete {
+  display: flex;
+  justify-content: center;
 }
 .seppia-editor__more {
   display: flex;
