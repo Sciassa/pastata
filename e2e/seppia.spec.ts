@@ -30,7 +30,7 @@ async function loginSeppia(page: Page) {
   await page.waitForFunction(() => '__pastataE2E' in window);
   await hooks(page, (h) => h.login('seppia@test.local', 'owner', 'Seppia', { seppia: true }));
 }
-const saved = (page: Page) => expect(page.locator('.save-badge')).toHaveText(/Salvata/, { timeout: 10_000 });
+const saved = (page: Page) => expect(page.locator('.save-badge')).toHaveText(/Salvata$/, { timeout: 10_000 });
 const next = (page: Page) => page.getByRole('button', { name: 'Avanti' }).click();
 
 async function addIngredient(page: Page, i: number, name: string, qty: string | null, unit: string, group: string) {

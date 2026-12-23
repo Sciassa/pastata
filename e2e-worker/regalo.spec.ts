@@ -488,7 +488,7 @@ test('Seppia: scrive una ricetta nella sua sezione e la pubblica; tutti la leggo
   await page.getByRole('button', { name: 'Avanti' }).click();
   await page.getByRole('button', { name: 'Usa la proposta' }).click();
   await page.getByRole('button', { name: 'Avanti' }).click();
-  await expect(page.locator('.save-badge')).toHaveText(/Salvata/, { timeout: 10_000 });
+  await expect(page.locator('.save-badge')).toHaveText(/Salvata$/, { timeout: 10_000 });
   await page.getByRole('button', { name: 'Pubblica la ricetta' }).click();
   await expect(page).toHaveURL(/\/ricette\/fusilli-del-collaudo-/);
   await expect(page.locator('.seppia-origin')).toContainText('Ricetta originale di Seppia');
@@ -529,7 +529,7 @@ test('Seppia: elimina una bozza anche quando il salvataggio non riesce; senza re
   const drafts = async () => (await page.request.get('/api/seppia/recipes').then((r) => r.json() as Promise<Array<{ state: string; title: string }>>)).filter((i) => i.state === 'draft').map((i) => i.title);
   await page.goto('/le-ricette-di-seppia/nuova');
   await page.getByLabel('Titolo').fill('Bozza del collaudo');
-  await expect(page.locator('.save-badge')).toHaveText(/Salvata/, { timeout: 10_000 });
+  await expect(page.locator('.save-badge')).toHaveText(/Salvata$/, { timeout: 10_000 });
   expect(await drafts()).toEqual(['Bozza del collaudo']);
   const confirm = async () => {
     await page.getByRole('button', { name: /^Elimina la bozza/ }).click();
