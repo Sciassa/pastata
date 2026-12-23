@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
-import { PenLine, Search, SlidersHorizontal, Trash2, X } from 'lucide-react';
+import { PenLine, Search, SlidersHorizontal, X } from 'lucide-react';
 import { useCatalog } from '@/state/catalog';
 import { useCollections } from '@/state/collections';
 import { useAuth } from '@/state/auth';
@@ -15,7 +15,7 @@ import { Mascot } from '@/components/Brand';
 import { EmptyState, SkeletonCards } from '@/components/States';
 import { usePageTitle } from '@/lib/usePageTitle';
 import { useProgressive } from '@/lib/useProgressive';
-import { useSeppiaDelete } from '@/components/SeppiaDelete';
+import { SeppiaDeleteButton, useSeppiaDelete } from '@/components/SeppiaDelete';
 
 const SORTS: Array<[SortKey | 'recenti', string]> = [
   ['recenti', 'Più recenti'],
@@ -226,11 +226,7 @@ function Notebook() {
               <span className="t-small t-faint seppia-notebook__date">{new Date(i.updatedAt).toLocaleDateString('it-IT', { day: 'numeric', month: 'short' })}</span>
             </Link>
             {/* Una ricetta pubblicata si elimina dall'editor: qui il cestino sembrerebbe buttare solo le modifiche. */}
-            {i.state !== 'published' && (
-              <button type="button" className="icon-btn seppia-notebook__del" aria-label={`Elimina ${i.state === 'draft' ? 'la bozza' : 'la ricetta'} ${i.title.trim() || 'Senza titolo'}`} onClick={() => del.ask(i)}>
-                <Trash2 size={18} strokeWidth={1.75} aria-hidden="true" />
-              </button>
-            )}
+            {i.state !== 'published' && <SeppiaDeleteButton item={i} onAsk={del.ask} />}
           </li>
         ))}
       </ul>

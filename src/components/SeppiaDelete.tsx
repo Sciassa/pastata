@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Trash2 } from 'lucide-react';
 import { BackendError, type SeppiaListItem, type SeppiaState } from '@/lib/backend/types';
 import { forgetSeppiaCopy, isGone } from '@/lib/seppia-copy';
 import { useAuth } from '@/state/auth';
@@ -31,6 +32,15 @@ export function SeppiaDeleteSheet({ open, title, state, busy, onClose, onConfirm
       {state === 'published' && <p className="t-small t-muted">Per nasconderla senza eliminarla, archiviala. I ricordi del diario collegati non vengono modificati.</p>}
       {state === 'archived' && <p className="t-small t-muted">I ricordi del diario collegati non vengono modificati.</p>}
     </Sheet>
+  );
+}
+
+/** Il cestino accanto a una riga del quaderno. */
+export function SeppiaDeleteButton({ item, onAsk }: { item: SeppiaListItem; onAsk: (item: SeppiaListItem) => void }) {
+  return (
+    <button type="button" className="icon-btn seppia-notebook__del" aria-label={`Elimina ${item.state === 'draft' ? 'la bozza' : 'la ricetta'} ${item.title.trim() || 'Senza titolo'}`} onClick={() => onAsk(item)}>
+      <Trash2 size={18} strokeWidth={1.75} aria-hidden="true" />
+    </button>
   );
 }
 
