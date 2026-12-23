@@ -584,7 +584,7 @@ function Collections() {
         ))}
       </div>
       <p className="t-small">
-        <Link to="/ricette?raccolta=favorite">Filtra il catalogo per preferite</Link>
+        <Link to="/ricette?raccolta=favorite">Mostra solo le preferite</Link>
       </p>
       {localPending > 0 && (
         <div className="callout">
@@ -692,12 +692,12 @@ function LocalData() {
           <Download size={18} aria-hidden="true" /> Esporta
         </button>
         <button type="button" className="link-btn link-btn--danger" onClick={() => setConfirm(true)}>
-          Cancella dati locali
+          Cancella i dati da questo dispositivo
         </button>
       </div>
       <Confirm
         open={confirm}
-        title="Cancellare i dati locali?"
+        title="Cancellare i dati da questo dispositivo?"
         body={<p>Raccolte, lista della spesa e dispensa verranno rimosse da questo dispositivo.</p>}
         confirmLabel="Cancella"
         danger
@@ -707,7 +707,7 @@ function LocalData() {
           shoppingStore.clear();
           pantryStore.clear();
           setConfirm(false);
-          toast.show('Dati locali cancellati.');
+          toast.show('Dati cancellati da questo dispositivo.');
         }}
       />
     </section>

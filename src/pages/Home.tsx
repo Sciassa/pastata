@@ -181,7 +181,7 @@ export default function HomePage() {
       <footer className="site-footer wrap">
         <Mascot name="scimmia" size={48} />
         <div>
-          <p className="t-small t-faint">Ogni ricetta riporta la sua fonte. Testi riscritti, illustrazioni originali.</p>
+          <p className="t-small t-faint">Ogni ricetta riporta la sua fonte.</p>
           <nav className="site-footer__links t-small" aria-label="Altre pagine">
             <Link to="/le-ricette-di-seppia">Le ricette di Seppia</Link>
             <Link to="/hall-of-fame">Hall of Fame</Link>

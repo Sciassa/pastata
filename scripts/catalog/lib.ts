@@ -217,3 +217,34 @@ export function staticCatalogFor(recipes: ReadonlyArray<{ id: string; status: st
   const version = createHash('sha256').update(JSON.stringify([activeIds, archivedIds])).digest('hex').slice(0, 16);
   return { version, activeIds, archivedIds };
 }
+
+interface VisibleTexts {
+  title: string;
+  description: string;
+  ingredients: Array<{ name: string; note?: string }>;
+  steps: Array<{ text: string }>;
+  substitutions: string[];
+  mistakes: string[];
+  foodSafety: string[];
+}
+
+/** Sostituisce i testi di lavorazione con quelli per chi cucina (data/public-texts.json). Un testo vuoto toglie la nota. */
+export function publicTexts<T extends VisibleTexts>(r: T, texts: Record<string, string>): T {
+  const line = (t: string) => texts[t] ?? t;
+  const lines = (list: string[]) => list.map(line).filter(Boolean);
+  return {
+    ...r,
+    ingredients: r.ingredients.map(({ note, ...i }) => (note && line(note) ? { ...i, note: line(note) } : i)),
+    substitutions: lines(r.substitutions),
+    mistakes: lines(r.mistakes),
+    foodSafety: lines(r.foodSafety),
+  };
+}
+
+/** Parole di chi lavora al catalogo (fonte, milestone, revisioni) o misure americane: chi cucina non deve vederle. */
+const INTERNAL = /\bfont[ei]\b|\bM\d{2}\b|\baccorpat[aeio]\b|\bnel procedimento\b|\bvariante dichiarata\b|\baudit\b|\b(cups?|oz|lb|pint)\b/i;
+
+export function internalWording(r: VisibleTexts): string | null {
+  const all = [r.title, r.description, ...r.ingredients.flatMap((i) => [i.name, i.note ?? '']), ...r.steps.map((s) => s.text), ...r.substitutions, ...r.mistakes, ...r.foodSafety];
+  return all.find((t) => INTERNAL.test(t)) ?? null;
+}

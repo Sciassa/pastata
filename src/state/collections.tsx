@@ -146,9 +146,9 @@ export function CollectionsProvider({ children }: { children: ReactNode }) {
       for (const k of kinds) for (const id of local[k]) if (!remote![k].includes(id)) await backend.setCollection(id, k, true);
       setRemote((r) => (r ? { favorite: [...new Set([...r.favorite, ...local.favorite])], to_try: [...new Set([...r.to_try, ...local.to_try])], cooked: [...new Set([...r.cooked, ...local.cooked])] } : r));
       localCollections.clear();
-      toast.show('Raccolte sincronizzate.');
+      toast.show('Raccolte aggiunte al tuo account.');
     } catch {
-      toast.show('Sincronizzazione non riuscita. I dati locali sono al sicuro.', { tone: 'error' });
+      toast.show('Non riuscito: controlla la connessione. Le ricette restano salvate su questo dispositivo.', { tone: 'error' });
     }
   }, [synced, backend, local, remote, toast, setRemote]);
 

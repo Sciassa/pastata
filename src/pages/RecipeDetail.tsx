@@ -245,10 +245,8 @@ function Detail({ recipe: r, all }: { recipe: Recipe; all: Recipe[] }) {
             />
           </label>
           <p className="t-small t-faint">
-            {r.personal ? '' : r.audit?.servingsEstimated
-              ? `Dosi della fonte. Porzioni (${r.servings}) stimate: la fonte non le indica. `
-              : ''}
-            {servings === r.servings ? 'Dosi originali.' : `Ricalcolate dalle dosi originali (per ${r.servings}${r.audit?.servingsEstimated ? ', stimate' : ''}).`}{' '}
+            {!r.personal && r.audit?.servingsEstimated ? 'Porzioni stimate. ' : ''}
+            {servings === r.servings ? 'Dosi originali.' : `Ricalcolate dalle dosi originali, per ${r.servings}.`}{' '}
             Tempi e temperature non cambiano.
           </p>
           {notes.map((n) => (
@@ -376,7 +374,7 @@ function Detail({ recipe: r, all }: { recipe: Recipe; all: Recipe[] }) {
           <h2 className="t-h3">Allergeni indicativi</h2>
           <p>{r.allergens.length ? r.allergens.map((a) => ALLERGEN_LABEL[a] ?? a).join(', ') : 'Nessuno dei principali, salvo tracce.'}</p>
           <p className="t-small t-faint">
-            {r.personal ? (r.personal.manual.includes('allergens') ? 'Indicati da Seppia' : 'Ricavati dagli ingredienti') : 'Indicazione editoriale'}: controlla sempre le etichette dei prodotti che usi.
+            {r.personal ? (r.personal.manual.includes('allergens') ? 'Indicati da Seppia: controlla' : 'Ricavati dagli ingredienti: controlla') : 'Controlla'} sempre le etichette dei prodotti che usi.
           </p>
           {r.foodSafety.length > 0 && (
             <ul className="bullets t-small">
@@ -396,7 +394,7 @@ function Detail({ recipe: r, all }: { recipe: Recipe; all: Recipe[] }) {
               <h2 id="h-seppia" className="t-h3">
                 {r.personal.example ? 'Ricetta di esempio' : 'Ricetta originale di Seppia'}
               </h2>
-              {!r.personal.example && <p className="t-small t-muted">Scritta da Seppia. Non proviene da una fonte esterna.</p>}
+              {!r.personal.example && <p className="t-small t-muted">Scritta da Seppia.</p>}
             </div>
           </div>
           {r.personal.story && <p className="prose seppia-origin__story">{r.personal.story}</p>}

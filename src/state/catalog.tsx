@@ -115,7 +115,7 @@ export function CatalogProvider({ children }: { children: ReactNode }) {
       base = await loadStaticCatalog();
       setError(null);
     } catch {
-      setError('Il catalogo non si è caricato. Controlla la connessione e ricarica la pagina.');
+      setError('Le ricette non si sono caricate. Controlla la connessione e ricarica la pagina.');
       return;
     }
     const b = await getBackend();

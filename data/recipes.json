@@ -1,6 +1,6 @@
 {
- "version": 1106018656,
- "generatedAt": "2026-12-22",
+ "version": 1462192564,
+ "generatedAt": "2026-12-23",
  "recipes": [
   {
    "id": "mezze-maniche-ricotta-limone-ed-erbe-ju5g",
@@ -180,7 +180,7 @@
    "substitutions": [
     "Ricotta vaccina → ricotta di pecora per un gusto più deciso",
     "Mezze maniche → penne rigate o rigatoni",
-    "Variante di Billy Parisi (billyparisi.com, ricetta accorpata in M04): spaghetti, ricotta sgocciolata, parmigiano e pecorino, basilico e pistacchi tritati sopra."
+    "Variante di Billy Parisi: spaghetti, ricotta sgocciolata, parmigiano e pecorino, basilico e pistacchi tritati sopra."
    ],
    "mistakes": [
     "Non scaldare la ricotta sul fuoco: diventa granulosa",
@@ -440,7 +440,7 @@
     }
    ],
    "substitutions": [
-    "Orecchiette secche → 250 g di orecchiette fresche, come nella fonte (cuociono in pochi minuti)",
+    "Orecchiette secche → 250 g di orecchiette fresche (cuociono in pochi minuti)",
     "Sarde → alici fresche",
     "Finocchietto selvatico → barbe di finocchio fresco"
    ],
@@ -940,7 +940,7 @@
    ],
    "substitutions": [
     "Colatura → 3-4 filetti di alici sott'olio sciolti in padella, salando leggermente l'acqua",
-    "Aggiungi peperoni cruschi sbriciolati o pomodori secchi tritati, variante proposta dalla fonte"
+    "Aggiungi peperoni cruschi sbriciolati o pomodori secchi tritati"
    ],
    "mistakes": [
     "Salare l'acqua rende il piatto troppo sapido",
@@ -1629,7 +1629,7 @@
     }
    ],
    "substitutions": [
-    "Provolone del Monaco → caciotta morbida, come suggerisce la fonte, oppure provolone dolce con un po' di parmigiano",
+    "Provolone del Monaco → caciotta morbida, oppure provolone dolce con un po' di parmigiano",
     "Frittura → zucchine saltate in padella con più olio, versione più leggera ma meno fedele"
    ],
    "mistakes": [
@@ -1834,7 +1834,7 @@
      "essential": false,
      "optional": false,
      "pantry": false,
-     "note": "o polpa di pomodoro, come indica la fonte"
+     "note": "o polpa di pomodoro"
     },
     {
      "name": "prezzemolo",
@@ -1897,7 +1897,7 @@
    ],
    "substitutions": [
     "Provola → scamorza o provola affumicata",
-    "Brodo vegetale → acqua calda, come ammette la fonte"
+    "Brodo vegetale → acqua calda"
    ],
    "mistakes": [
     "Brodo freddo blocca la cottura: tienilo sempre caldo",
@@ -2145,7 +2145,7 @@
     }
    ],
    "substitutions": [
-    "Acciughe → omettile per una versione vegana, come propone la fonte",
+    "Acciughe → omettile per una versione vegana",
     "Cime di rapa → broccoli o friarielli"
    ],
    "mistakes": [
@@ -3040,7 +3040,7 @@
     }
    ],
    "substitutions": [
-    "Ditalini → mezze maniche, tortiglioni o spaghetti, come indica la fonte",
+    "Ditalini → mezze maniche, tortiglioni o spaghetti",
     "Pecorino → metà pecorino e metà Parmigiano per un gusto più morbido"
    ],
    "mistakes": [
@@ -3967,8 +3967,8 @@
     }
    ],
    "substitutions": [
-    "Spaghetti → spaghetti integrali, come usa l'autore",
-    "Aggiungi pancetta rosolata o salsiccia sfumata con vino bianco, varianti indicate dalla fonte"
+    "Spaghetti → spaghetti integrali",
+    "Aggiungi pancetta rosolata o salsiccia sfumata con vino bianco"
    ],
    "mistakes": [
     "Carciofi lasciati all'aria anneriscono: usa acqua e limone",
@@ -4573,7 +4573,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "la fonte dice solo «tonno», a tocchetti"
+     "note": "a tocchetti"
     },
     {
      "name": "pomodorini ciliegini",
@@ -4719,7 +4719,7 @@
    "substitutions": [
     "Tonno sott'olio → tonno fresco a cubetti scottato 1-2 minuti",
     "Olive nere → olive verdi",
-    "Variante senza olive (Vincenzo Prosperi, vincenzosplate.com, ricetta accorpata in M04): tonno sott'olio, capperi e pomodorini con peperoncino e prezzemolo, con mezze maniche."
+    "Variante di Vincenzo Prosperi, senza olive: tonno sott'olio, capperi e pomodorini con peperoncino e prezzemolo, con mezze maniche."
    ],
    "mistakes": [
     "Capperi sotto sale non dissalati rendono il piatto troppo sapido",
@@ -5171,7 +5171,7 @@
    ],
    "substitutions": [
     "Pecorino → Parmigiano",
-    "Aggiungi timo o maggiorana in cottura, o prezzemolo alla fine, come suggerisce la fonte"
+    "Aggiungi timo o maggiorana in cottura, o prezzemolo alla fine"
    ],
    "mistakes": [
     "La pasta cotta nella crema si attacca: mescola spesso",
@@ -5288,7 +5288,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "peso da cotti; la fonte li lessa da 100 g secchi"
+     "note": "peso da cotti; circa 100 g da secchi"
     },
     {
      "name": "rosmarino",
@@ -5379,7 +5379,7 @@
     }
    ],
    "substitutions": [
-    "Ceci già cotti → ceci secchi ammollati e lessati, come prevede anche la fonte, con tempi molto più lunghi",
+    "Ceci già cotti → ceci secchi ammollati e lessati, con tempi molto più lunghi",
     "Aggiungi un cucchiaino di concentrato di pomodoro per una versione rossa"
    ],
    "mistakes": [
@@ -5835,7 +5835,7 @@
    "substitutions": [
     "Fiordilatte → mozzarella di bufala ben scolata",
     "Casarecce → fusilli o penne",
-    "Variante alla checca (Pasta Grammar, ricetta accorpata in M04): pomodoro crudo con caciotta a cubetti (o mozzarella ben scolata), origano secco e olio, con spaghetti caldi."
+    "Variante alla checca, di Pasta Grammar: pomodoro crudo con caciotta a cubetti (o mozzarella ben scolata), origano secco e olio, con spaghetti caldi."
    ],
    "mistakes": [
     "Il fiordilatte non scolato rilascia acqua e annacqua il condimento",
@@ -6199,8 +6199,7 @@
      "group": "condimento",
      "essential": true,
      "optional": false,
-     "pantry": false,
-     "note": "la fonte non specifica se filetti sott'olio"
+     "pantry": false
     },
     {
      "name": "aglio",
@@ -6542,7 +6541,7 @@
     }
    ],
    "substitutions": [
-    "Noci → mandorle o pinoli leggermente tostati, come suggerisce la fonte",
+    "Noci → mandorle o pinoli leggermente tostati",
     "Acciughe → omesse, con qualche cappero tritato, per una versione vegetariana"
    ],
    "mistakes": [
@@ -7137,8 +7136,7 @@
      "group": "dispensa",
      "essential": false,
      "optional": false,
-     "pantry": false,
-     "note": "1/4 di cup (1 cup = 240 ml)"
+     "pantry": false
     },
     {
      "name": "peperoncino in fiocchi",
@@ -7186,7 +7184,7 @@
      "essential": false,
      "optional": false,
      "pantry": false,
-     "note": "1/4 di cup tritato, più altro per servire"
+     "note": "più altro per servire"
     },
     {
      "name": "sale",
@@ -7900,8 +7898,7 @@
      "group": "dispensa",
      "essential": false,
      "optional": false,
-     "pantry": true,
-     "note": "1/3 di cup"
+     "pantry": true
     },
     {
      "name": "sale",
@@ -8374,7 +8371,7 @@
      "essential": true,
      "optional": false,
      "pantry": true,
-     "note": "8 oz; la fonte usa campanelle o altra pasta corta"
+     "note": "o campanelle, o altra pasta corta"
     },
     {
      "name": "cavolfiore",
@@ -8414,7 +8411,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "4 oz, a pezzetti, per il pangrattato"
+     "note": "a pezzetti, per il pangrattato"
     },
     {
      "name": "olio extravergine d'oliva per il pangrattato",
@@ -8432,8 +8429,7 @@
      "group": "guarnizione",
      "essential": false,
      "optional": false,
-     "pantry": false,
-     "note": "1/4 di cup"
+     "pantry": false
     },
     {
      "name": "scorza di limone per il pangrattato",
@@ -8452,7 +8448,7 @@
      "essential": false,
      "optional": false,
      "pantry": true,
-     "note": "«Italian seasoning»: origano, basilico, timo"
+     "note": "origano, basilico, timo"
     },
     {
      "name": "olio extravergine d'oliva",
@@ -8509,8 +8505,7 @@
      "group": "condimento",
      "essential": false,
      "optional": false,
-     "pantry": false,
-     "note": "1/3 di cup"
+     "pantry": false
     },
     {
      "name": "prezzemolo tritato",
@@ -8627,7 +8622,7 @@
    ],
    "substitutions": [
     "Cavolfiore → broccolo romanesco",
-    "Pecorino → «parmigiano» vegano, come propone la fonte",
+    "Pecorino → «parmigiano» vegano",
     "Pane raffermo → pangrattato già pronto: è più fine, usane meno (indicazione dell'autrice)"
    ],
    "mistakes": [
@@ -8999,8 +8994,7 @@
      "group": "pasta",
      "essential": true,
      "optional": false,
-     "pantry": false,
-     "note": "9 oz"
+     "pantry": false
     },
     {
      "name": "ceci in scatola",
@@ -9010,7 +9004,7 @@
      "essential": true,
      "optional": false,
      "pantry": true,
-     "note": "una scatola da 15½ oz, scolati; liquido tenuto da parte"
+     "note": "una scatola, scolati; tieni da parte il liquido"
     },
     {
      "name": "liquido dei ceci",
@@ -9020,7 +9014,7 @@
      "essential": false,
      "optional": false,
      "pantry": true,
-     "note": "3/4 di cup; integra con acqua se non basta"
+     "note": "integra con acqua se non basta"
     },
     {
      "name": "acqua",
@@ -9029,8 +9023,7 @@
      "group": "dispensa",
      "essential": false,
      "optional": false,
-     "pantry": true,
-     "note": "2 cup e 1/4"
+     "pantry": true
     },
     {
      "name": "olio extravergine d'oliva",
@@ -9039,8 +9032,7 @@
      "group": "dispensa",
      "essential": false,
      "optional": false,
-     "pantry": true,
-     "note": "1/4 di cup"
+     "pantry": true
     },
     {
      "name": "alloro",
@@ -9077,7 +9069,7 @@
      "essential": false,
      "optional": false,
      "pantry": false,
-     "note": "1/2 cup di foglie poco pressate, tritate"
+     "note": "foglie tritate"
     },
     {
      "name": "sale",
@@ -9086,8 +9078,7 @@
      "group": "dispensa",
      "essential": false,
      "optional": false,
-     "pantry": true,
-     "note": "kosher nella fonte"
+     "pantry": true
     },
     {
      "name": "pepe nero",
@@ -9148,7 +9139,7 @@
     }
    ],
    "substitutions": [
-    "Fettuccine fresche → pappardelle secche all'uovo in nidi, come suggerisce la fonte (si tostano in circa 8 minuti)",
+    "Fettuccine fresche → pappardelle secche all'uovo in nidi (si tostano in circa 8 minuti)",
     "Alloro → rosmarino"
    ],
    "mistakes": [
@@ -9511,8 +9502,7 @@
      "group": "dispensa",
      "essential": false,
      "optional": false,
-     "pantry": true,
-     "note": "1/4 di cup"
+     "pantry": true
     },
     {
      "name": "olio extravergine d'oliva",
@@ -9550,7 +9540,7 @@
      "essential": false,
      "optional": false,
      "pantry": false,
-     "note": "1 cup tritato, più altro per servire"
+     "note": "tritato, più altro per servire"
     },
     {
      "name": "erba cipollina tritata",
@@ -9569,7 +9559,7 @@
      "essential": false,
      "optional": false,
      "pantry": false,
-     "note": "1/2 cup tritate"
+     "note": "tritate"
     },
     {
      "name": "aglio",
@@ -9597,8 +9587,7 @@
      "group": "dispensa",
      "essential": false,
      "optional": false,
-     "pantry": false,
-     "note": "1/4 di cup"
+     "pantry": false
     },
     {
      "name": "parmigiano grattugiato",
@@ -9608,7 +9597,7 @@
      "essential": false,
      "optional": false,
      "pantry": false,
-     "note": "3/4 di cup, più altro per servire"
+     "note": "più altro per servire"
     },
     {
      "name": "sale",
@@ -9953,7 +9942,7 @@
    ],
    "substitutions": [
     "Pangrattato → mollica di pane raffermo sbriciolata",
-    "Parmigiano o pecorino facoltativi, come nella fonte"
+    "Parmigiano o pecorino facoltativi"
    ],
    "mistakes": [
     "Olio troppo caldo con le acciughe: friggono e diventano amare invece di sciogliersi",
@@ -10949,7 +10938,7 @@
      "essential": false,
      "optional": false,
      "pantry": false,
-     "note": "1/4 di tazza, più altro per servire"
+     "note": "più altro per servire"
     },
     {
      "name": "olio extravergine d'oliva",
@@ -11129,7 +11118,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "la fonte usa casarecce o altra pasta corta"
+     "note": "o casarecce, o altra pasta corta"
     },
     {
      "name": "cipolle",
@@ -11230,8 +11219,7 @@
      "group": "condimento",
      "essential": false,
      "optional": false,
-     "pantry": false,
-     "note": "12 fl oz"
+     "pantry": false
     },
     {
      "name": "brodo di manzo",
@@ -11241,7 +11229,7 @@
      "essential": false,
      "optional": false,
      "pantry": false,
-     "note": "12 fl oz; o tutto brodo di pollo"
+     "note": "o tutto brodo di pollo"
     },
     {
      "name": "panna fresca",
@@ -11260,7 +11248,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "grattugiato, 1 cup"
+     "note": "grattugiato"
     },
     {
      "name": "Parmigiano Reggiano grattugiato",
@@ -11270,7 +11258,7 @@
      "essential": false,
      "optional": false,
      "pantry": false,
-     "note": "1/2 cup, più altro per servire"
+     "note": "più altro per servire"
     },
     {
      "name": "porri",
@@ -11524,7 +11512,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "la fonte usa spaghetti"
+     "note": "o spaghetti"
     },
     {
      "name": "pomodorini",
@@ -11534,7 +11522,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "interi; 1 pint"
+     "note": "interi"
     },
     {
      "name": "cipolla",
@@ -11608,8 +11596,7 @@
      "group": "dispensa",
      "essential": false,
      "optional": false,
-     "pantry": true,
-     "note": "4 cup"
+     "pantry": true
     },
     {
      "name": "spinaci baby",
@@ -11679,7 +11666,7 @@
     }
    ],
    "substitutions": [
-    "Linguine → spaghetti, come nella fonte",
+    "Linguine → spaghetti",
     "Parmigiano → omettilo per una versione vegana"
    ],
    "mistakes": [
@@ -11783,8 +11770,7 @@
      "group": "pasta",
      "essential": true,
      "optional": false,
-     "pantry": false,
-     "note": "una confezione Giadzy da 500 g"
+     "pantry": false
     },
     {
      "name": "olio extravergine d'oliva",
@@ -11794,7 +11780,7 @@
      "essential": false,
      "optional": false,
      "pantry": true,
-     "note": "1/4 di cup, più un filo per servire"
+     "note": "più un filo per servire"
     },
     {
      "name": "olio extravergine d'oliva per il pangrattato",
@@ -11822,7 +11808,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "1 cup grattugiato fine"
+     "note": "grattugiato fine"
     },
     {
      "name": "limone non trattato",
@@ -11841,8 +11827,7 @@
      "group": "guarnizione",
      "essential": true,
      "optional": false,
-     "pantry": true,
-     "note": "3/4 di cup"
+     "pantry": true
     },
     {
      "name": "sale",
@@ -11852,7 +11837,7 @@
      "essential": false,
      "optional": false,
      "pantry": true,
-     "note": "kosher nella fonte: mezzo per il pangrattato, il resto per la pasta; più quello per l'acqua"
+     "note": "mezzo per il pangrattato, il resto per la pasta; più quello per l'acqua"
     }
    ],
    "times": {
@@ -11905,7 +11890,7 @@
     }
    ],
    "substitutions": [
-    "Spaghetti → caserecce, il formato della fonte",
+    "Spaghetti → caserecce",
     "Crema di peperoncino calabrese → nduja sciolta nell'olio",
     "Parmigiano → omettilo per una versione senza lattosio, aumentando il pangrattato"
    ],
@@ -12011,7 +11996,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "mezza libbra; vanno bene campanelle, penne, fusilli"
+     "note": "o campanelle, penne, fusilli"
     },
     {
      "name": "zucchina",
@@ -12040,8 +12025,7 @@
      "group": "condimento",
      "essential": false,
      "optional": false,
-     "pantry": false,
-     "note": "quantità non indicata dalla fonte"
+     "pantry": false
     },
     {
      "name": "cipolla dolce",
@@ -12051,7 +12035,7 @@
      "essential": false,
      "optional": false,
      "pantry": false,
-     "note": "tipo Vidalia; quantità non indicata"
+     "note": "tipo Vidalia"
     },
     {
      "name": "jalapeño o peperoncino verde fresco",
@@ -12090,7 +12074,7 @@
      "essential": false,
      "optional": false,
      "pantry": false,
-     "note": "1/4 di cup, più altro per servire"
+     "note": "più altro per servire"
     },
     {
      "name": "olio extravergine d'oliva",
@@ -12100,7 +12084,7 @@
      "essential": false,
      "optional": false,
      "pantry": true,
-     "note": "circa 1/3 di cup, più un filo per servire"
+     "note": "più un filo per servire"
     },
     {
      "name": "sale",
@@ -12177,7 +12161,7 @@
    ],
    "substitutions": [
     "Mais surgelato → mais fresco sgranato in estate",
-    "Verdure → solo pomodoro e basilico in piena estate, come suggerisce la fonte"
+    "Verdure → solo pomodoro e basilico in piena estate"
    ],
    "mistakes": [
     "Scaldare troppo a lungo le verdure: la zucchina deve restare un po' croccante",
@@ -12643,7 +12627,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "1 cup di foglie"
+     "note": "foglie"
     },
     {
      "name": "salsa d'ostrica",
@@ -12966,8 +12950,7 @@
      "group": "condimento",
      "essential": true,
      "optional": false,
-     "pantry": false,
-     "note": "2 cup di tomato sauce"
+     "pantry": false
     },
     {
      "name": "concentrato di pomodoro",
@@ -12976,8 +12959,7 @@
      "group": "dispensa",
      "essential": false,
      "optional": false,
-     "pantry": true,
-     "note": "1/2 cup"
+     "pantry": true
     },
     {
      "name": "ketchup di banana",
@@ -12987,7 +12969,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "1 cup, meglio dolce-piccante; nei negozi asiatici"
+     "note": "meglio dolce-piccante; nei negozi asiatici"
     },
     {
      "name": "brodo di manzo",
@@ -13014,8 +12996,7 @@
      "group": "guarnizione",
      "essential": false,
      "optional": false,
-     "pantry": false,
-     "note": "1/2 cup"
+     "pantry": false
     },
     {
      "name": "olio di semi",
@@ -15321,7 +15302,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "o spaghetti; con noodles freschi o pasta fresca la fonte ne usa il doppio"
+     "note": "o spaghetti; con noodles freschi o pasta fresca, il doppio"
     },
     {
      "name": "zucchero di canna chiaro",
@@ -15831,7 +15812,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "la fonte usa fettuccine o altra pasta"
+     "note": "o fettuccine, o altra pasta"
     },
     {
      "name": "asparagi",
@@ -16079,7 +16060,7 @@
     }
    ],
    "substitutions": [
-    "Fusilli → fettuccine di semola, il formato della fonte",
+    "Fusilli → fettuccine di semola",
     "Asparagi → zucchine o piselli fuori stagione",
     "Tofu setoso → tofu classico con più bevanda vegetale",
     "Senape → omettila (salsa meno vivace)"
@@ -17423,7 +17404,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "2 cup di burro fuso; la fonte lo imbrunisce tutto ma ne usa un mestolo o più: il resto avanza",
+     "note": "si imbrunisce tutto, ma ne serve un mestolo o poco più: il resto avanza",
      "scale": "asNeeded"
     },
     {
@@ -18205,7 +18186,7 @@
      "essential": false,
      "optional": false,
      "pantry": true,
-     "note": "sale grosso kosher, più un pizzico per la cipolla"
+     "note": "grosso, più un pizzico per la cipolla"
     },
     {
      "name": "pepe nero",
@@ -18466,8 +18447,7 @@
      "group": "condimento",
      "essential": false,
      "optional": false,
-     "pantry": true,
-     "note": "1 cup"
+     "pantry": true
     },
     {
      "name": "aglio",
@@ -18720,7 +18700,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "2 cup; o eliche"
+     "note": "o eliche"
     },
     {
      "name": "sale per l'acqua",
@@ -19264,7 +19244,7 @@
     "Foglie di curry → omettibili, oppure una foglia di alloro per una nota aromatica diversa",
     "Curry malese per carne → curry in polvere delicato con un pizzico di peperoncino",
     "Burro → olio di semi",
-    "Macinato di maiale → pollo o manzo, come nelle varianti della fonte"
+    "Macinato di maiale → pollo o manzo"
    ],
    "mistakes": [
     "Curry non fritto nel burro: il sugo sa di spezia cruda",
@@ -19544,7 +19524,7 @@
    ],
    "substitutions": [
     "Chorizo → salsiccia calabrese o 'nduja in piccola quantità",
-    "Manchego → mozzarella a bassa umidità, come suggerisce la fonte, o pecorino",
+    "Manchego → mozzarella a bassa umidità, o pecorino",
     "Passata → tomate frito spagnolo (più dolce)",
     "Senza forno → servi la pasta saltata in padella con il manchego grattugiato sopra"
    ],
@@ -20158,9 +20138,9 @@
    ],
    "substitutions": [
     "Orzo → ditalini o conchigliette",
-    "Basilico → prezzemolo, come nella versione del sito della fonte",
+    "Basilico → prezzemolo",
     "Uovo → pastella densa di farina e acqua, per una panatura senza uova",
-    "Olio di semi di girasole → olio di avocado, come nella fonte"
+    "Olio di semi di girasole → olio di avocado"
    ],
    "mistakes": [
     "Feta umida: la panatura non aderisce, asciugala bene",
@@ -20299,8 +20279,7 @@
      "group": "condimento",
      "essential": true,
      "optional": false,
-     "pantry": false,
-     "note": "4 cup"
+     "pantry": false
     },
     {
      "name": "panna fresca",
@@ -20999,7 +20978,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "solo foglie, 3 cup"
+     "note": "solo foglie"
     },
     {
      "name": "latte evaporato non zuccherato",
@@ -21787,7 +21766,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "la fonte usa spring greens; a listarelle sottili"
+     "note": "a listarelle sottili"
     },
     {
      "name": "limone",
@@ -22508,8 +22487,7 @@
      "group": "condimento",
      "essential": true,
      "optional": false,
-     "pantry": false,
-     "note": "il procedimento della fonte ne nomina 50 g: vale l'elenco"
+     "pantry": false
     },
     {
      "name": "parmigiano reggiano grattugiato",
@@ -22829,8 +22807,7 @@
      "group": "guarnizione",
      "essential": false,
      "optional": false,
-     "pantry": false,
-     "note": "1 cup"
+     "pantry": false
     },
     {
      "name": "scorza di limone",
@@ -25163,7 +25140,7 @@
      "essential": false,
      "optional": false,
      "pantry": false,
-     "note": "2 cup, tritato grossolanamente"
+     "note": "tritato grossolanamente"
     },
     {
      "name": "pomodorini",
@@ -25173,7 +25150,7 @@
      "essential": false,
      "optional": false,
      "pantry": false,
-     "note": "1 pint, a metà o in quarti"
+     "note": "a metà o in quarti"
     },
     {
      "name": "zucchine piccole",
@@ -25249,7 +25226,7 @@
     "Versare tutta la salsa: è abbondante, aggiungila poco alla volta"
    ],
    "foodSafety": [
-    "Conserva in frigorifero in un contenitore chiuso: la fonte indica fino a una settimana."
+    "Conserva in frigorifero in un contenitore chiuso, al massimo per una settimana."
    ],
    "allergens": [
     "glutine",
@@ -26267,7 +26244,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "1½ cup, in pezzi di 2,5 cm"
+     "note": "in pezzi di 2,5 cm"
     },
     {
      "name": "aglio",
@@ -26297,7 +26274,7 @@
      "essential": false,
      "optional": false,
      "pantry": false,
-     "note": "2 cup, più un po' per guarnire"
+     "note": "più un po' per guarnire"
     },
     {
      "name": "pane arabo o pita",
@@ -26354,8 +26331,7 @@
      "group": "guarnizione",
      "essential": false,
      "optional": false,
-     "pantry": false,
-     "note": "1/2 cup"
+     "pantry": false
     },
     {
      "name": "melassa di melograno",
@@ -26773,7 +26749,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "la fonte indica 'pasta'"
+     "note": "o altra pasta"
     },
     {
      "name": "speck",
@@ -26901,7 +26877,7 @@
     }
    ],
    "substitutions": [
-    "Robiola → philadelphia o ricotta, come suggerisce la fonte",
+    "Robiola → philadelphia o ricotta",
     "Speck → guanciale o pancetta a listarelle"
    ],
    "mistakes": [
@@ -27191,7 +27167,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "maccheroni nella fonte"
+     "note": "o maccheroni"
     },
     {
      "name": "radicchio",
@@ -27796,7 +27772,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "nella fonte fusilli bucati corti o altro formato"
+     "note": "o fusilli bucati corti, o altro formato"
     },
     {
      "name": "zucchine",
@@ -28026,7 +28002,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "secche; la fonte indica 500 g di pasta fresca o 300 g di secca"
+     "note": "secche; o 500 g di pasta fresca"
     },
     {
      "name": "salmone affumicato",
@@ -28245,7 +28221,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "nella fonte pasta senza formato indicato"
+     "note": "o altra pasta"
     },
     {
      "name": "rucola",
@@ -28732,7 +28708,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "o spaghetti, come indica la fonte"
+     "note": "o spaghetti"
     },
     {
      "name": "guanciale",
@@ -30002,7 +29978,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "nella fonte pasta senza formato indicato"
+     "note": "o altra pasta"
     },
     {
      "name": "melanzane",
@@ -30212,7 +30188,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "nella fonte pasta corta senza formato indicato"
+     "note": "o altra pasta corta"
     },
     {
      "name": "finocchi",
@@ -30437,7 +30413,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "nella fonte calamarata o paccheri"
+     "note": "o calamarata"
     },
     {
      "name": "pesce spada",
@@ -30679,7 +30655,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "coccioli nella fonte"
+     "note": "o coccioli"
     },
     {
      "name": "piselli surgelati",
@@ -31085,7 +31061,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "gomiti (elbow), 8 oz"
+     "note": "gomiti"
     },
     {
      "name": "latte intero",
@@ -31094,8 +31070,7 @@
      "group": "condimento",
      "essential": true,
      "optional": false,
-     "pantry": false,
-     "note": "1 cup e mezza"
+     "pantry": false
     },
     {
      "name": "cheddar",
@@ -31105,7 +31080,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "stagionato, grattugiato (4 oz)"
+     "note": "stagionato, grattugiato"
     },
     {
      "name": "formaggio americano a fette",
@@ -31115,7 +31090,7 @@
      "essential": false,
      "optional": false,
      "pantry": false,
-     "note": "a dadini (3 oz)"
+     "note": "a dadini"
     },
     {
      "name": "formaggio fresco spalmabile",
@@ -31125,7 +31100,7 @@
      "essential": false,
      "optional": false,
      "pantry": false,
-     "note": "cream cheese a pezzetti (2 oz)"
+     "note": "a pezzetti"
     },
     {
      "name": "burro",
@@ -31327,7 +31302,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "nella fonte pasta senza formato indicato"
+     "note": "o altra pasta"
     },
     {
      "name": "mandorle",
@@ -31534,7 +31509,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "nella fonte formato a scelta"
+     "note": "o altra pasta"
     },
     {
      "name": "ceci precotti",
@@ -31747,7 +31722,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "bigoli nella fonte"
+     "note": "o bigoli"
     },
     {
      "name": "cipolla dorata",
@@ -31952,7 +31927,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "nella fonte spaghetti, fusilli o pasta all'uovo"
+     "note": "o spaghetti, fusilli o pasta all'uovo"
     },
     {
      "name": "salsiccia fresca",
@@ -32161,7 +32136,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "nella fonte pasta a scelta"
+     "note": "o altra pasta"
     },
     {
      "name": "funghi misti",
@@ -32396,8 +32371,7 @@
      "group": "pasta",
      "essential": true,
      "optional": false,
-     "pantry": false,
-     "note": "9 oz"
+     "pantry": false
     },
     {
      "name": "avocado maturo",
@@ -32417,7 +32391,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "foglie, 1/4 di cup come nella fonte; più qualche foglia per servire"
+     "note": "foglie, più qualcuna per servire"
     },
     {
      "name": "succo di limone",
@@ -32618,7 +32592,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "pennoni rigati nella fonte"
+     "note": "o pennoni rigati"
     },
     {
      "name": "salsiccia",
@@ -32822,7 +32796,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "nella fonte pasta senza formato indicato"
+     "note": "o altra pasta"
     },
     {
      "name": "asparagi",
@@ -33253,7 +33227,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "rigatoni nella fonte"
+     "note": "o rigatoni"
     },
     {
      "name": "piselli surgelati",
@@ -33300,7 +33274,7 @@
      "essential": false,
      "optional": false,
      "pantry": true,
-     "note": "un filo, citato nel procedimento"
+     "note": "un filo"
     },
     {
      "name": "sale",
@@ -33687,7 +33661,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "nella fonte pasta senza formato indicato"
+     "note": "o altra pasta"
     },
     {
      "name": "zucca pulita",
@@ -33897,7 +33871,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "nella fonte pasta corta a scelta"
+     "note": "o altra pasta corta"
     },
     {
      "name": "fagiolini",
@@ -34105,7 +34079,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "nella fonte strascinati o pasta a scelta"
+     "note": "o strascinati, o altra pasta"
     },
     {
      "name": "'nduja",
@@ -34302,7 +34276,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "nella fonte pasta senza formato indicato"
+     "note": "o altra pasta"
     },
     {
      "name": "fiori di zucca",
@@ -34418,7 +34392,7 @@
     }
    ],
    "substitutions": [
-    "Fuori stagione, zucchina tagliata a nastri: variante dichiarata."
+    "Fuori stagione: zucchina tagliata a nastri."
    ],
    "mistakes": [
     "Non cuocere i fiori finché sfatti."
@@ -34790,7 +34764,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "1 cup; anche già pronto"
+     "note": "anche già pronto"
     },
     {
      "name": "panna fresca",
@@ -34800,7 +34774,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "panna da montare (heavy cream)"
+     "note": "da montare"
     },
     {
      "name": "olio extravergine d'oliva",
@@ -35012,8 +34986,7 @@
      "group": "condimento",
      "essential": true,
      "optional": false,
-     "pantry": false,
-     "note": "half and half / single cream"
+     "pantry": false
     },
     {
      "name": "cipolla",
@@ -35212,7 +35185,7 @@
     }
    ],
    "substitutions": [
-    "Pasta corta qualsiasi; panna da cucina leggera al posto della half and half."
+    "Pasta corta qualsiasi."
    ],
    "mistakes": [
     "Non tostare le spezie a secco troppo a lungo e non lasciare pollo crudo."
@@ -35335,7 +35308,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "da 411 g (14,5 oz)"
+     "note": "da 411 g"
     },
     {
      "name": "brodo vegetale o di pollo",
@@ -35401,7 +35374,7 @@
      "essential": false,
      "optional": false,
      "pantry": true,
-     "note": "kosher, poi a gusto"
+     "note": "poi a gusto"
     }
    ],
    "times": {
@@ -35834,7 +35807,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "intero, da 14 oz (circa 400 ml)"
+     "note": "intero, da 400 ml"
     },
     {
      "name": "brodo di pollo",
@@ -36501,8 +36474,7 @@
      "group": "condimento",
      "essential": true,
      "optional": true,
-     "pantry": false,
-     "note": "1/4 cup"
+     "pantry": false
     },
     {
      "name": "maionese",
@@ -36512,7 +36484,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "2 e 1/2 cup, maionese classica"
+     "note": "classica"
     },
     {
      "name": "latte",
@@ -37288,7 +37260,7 @@
     }
    ],
    "substitutions": [
-    "Patata e sedano comune per una variante non equivalente; cerca sedano rapa in stagione."
+    "Patata e sedano comune, con un risultato diverso; cerca il sedano rapa in stagione."
    ],
    "mistakes": [
     "Non frullare il sedano rapa ancora duro."
@@ -38032,8 +38004,7 @@
      "group": "condimento",
      "essential": false,
      "optional": false,
-     "pantry": false,
-     "note": "citata nel procedimento senza dose"
+     "pantry": false
     },
     {
      "name": "sale",
@@ -38438,8 +38409,7 @@
      "group": "dispensa",
      "essential": false,
      "optional": false,
-     "pantry": true,
-     "note": "70 g, come nella fonte"
+     "pantry": true
     },
     {
      "name": "sale",
@@ -38631,8 +38601,7 @@
      "group": "condimento",
      "essential": true,
      "optional": false,
-     "pantry": false,
-     "note": "200 g, come nella fonte"
+     "pantry": false
     },
     {
      "name": "salvia fresca",
@@ -38912,7 +38881,7 @@
     }
    ],
    "substitutions": [
-    "Ricotta salata al posto del cacioricotta; per la variante della fonte, ripassa pasta e fagiolini in un soffritto di aglio e pomodorini."
+    "Ricotta salata al posto del cacioricotta. Per una variante, ripassa pasta e fagiolini in un soffritto di aglio e pomodorini."
    ],
    "mistakes": [
     "Non buttare la pasta troppo presto: i fagiolini devono essere già a metà cottura."
@@ -39263,8 +39232,7 @@
      "group": "condimento",
      "essential": true,
      "optional": false,
-     "pantry": false,
-     "note": "50 g, come nella fonte"
+     "pantry": false
     },
     {
      "name": "basilico",
@@ -39495,7 +39463,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "solo la scorza grattugiata; citato nel procedimento senza dose"
+     "note": "solo la scorza grattugiata"
     },
     {
      "name": "aglio liofilizzato",
@@ -39522,8 +39490,7 @@
      "group": "guarnizione",
      "essential": true,
      "optional": false,
-     "pantry": false,
-     "note": "citato nel procedimento senza dose"
+     "pantry": false
     },
     {
      "name": "timo",
@@ -39532,8 +39499,7 @@
      "group": "guarnizione",
      "essential": true,
      "optional": false,
-     "pantry": false,
-     "note": "citato nel procedimento senza dose"
+     "pantry": false
     },
     {
      "name": "olio extravergine d'oliva",
@@ -40943,7 +40909,7 @@
     }
    ],
    "substitutions": [
-    "Come nella fonte, si possono servire al naturale o con il tradizionale sugo d'arrosto."
+    "Si possono servire al naturale o con il tradizionale sugo d'arrosto."
    ],
    "mistakes": [
     "Non distanziare troppo poco i mucchietti di ripieno: servono circa 2 cm per il pizzicotto."
@@ -41203,7 +41169,7 @@
     }
    ],
    "substitutions": [
-    "Con noodles acquistati la ricetta diventa una variante di livello 2, non la stessa preparazione."
+    "Con noodles già pronti la ricetta è più semplice, ma il risultato cambia."
    ],
    "mistakes": [
     "Non tirare un impasto che si ritrae: lascialo riposare ancora. Non versare acqua nell’olio caldo."
@@ -42177,7 +42143,7 @@
     }
    ],
    "substitutions": [
-    "Sfoglia e besciamella fatte in casa, come suggerisce la fonte: tempi e difficoltà aumentano."
+    "Sfoglia e besciamella fatte in casa: tempi e difficoltà aumentano."
    ],
    "mistakes": [
     "Non lasciare umida la farcia e non avere fretta nel versare il latte."
@@ -42281,8 +42247,7 @@
      "group": "pasta",
      "essential": true,
      "optional": false,
-     "pantry": false,
-     "note": "12 oz"
+     "pantry": false
     },
     {
      "name": "funghi cremini",
@@ -42292,7 +42257,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "o champignon bruni, a fette spesse (2 lb)"
+     "note": "o champignon bruni, a fette spesse"
     },
     {
      "name": "olio extravergine d’oliva",
@@ -42510,7 +42475,7 @@
     }
    ],
    "substitutions": [
-    "Tagliatelle larghe al posto delle pappardelle, come suggerisce la fonte; funghi misti coltivati."
+    "Tagliatelle larghe al posto delle pappardelle; funghi misti coltivati."
    ],
    "mistakes": [
     "Non affollare le teglie: i funghi devono arrostire, non lessarsi.",
@@ -42627,8 +42592,7 @@
      "group": "pasta",
      "essential": true,
      "optional": false,
-     "pantry": false,
-     "note": "8 oz"
+     "pantry": false
     },
     {
      "name": "petto di pollo",
@@ -42658,8 +42622,7 @@
      "group": "condimento",
      "essential": false,
      "optional": false,
-     "pantry": false,
-     "note": "2/3 di cup, a dadini"
+     "pantry": false
     },
     {
      "name": "panna fresca",
@@ -42668,8 +42631,7 @@
      "group": "condimento",
      "essential": true,
      "optional": false,
-     "pantry": false,
-     "note": "1 cup e mezza (1 cup = 240 ml)"
+     "pantry": false
     },
     {
      "name": "Parmigiano Reggiano",
@@ -42679,7 +42641,7 @@
      "essential": false,
      "optional": false,
      "pantry": false,
-     "note": "grattugiato, 1/2 cup"
+     "note": "grattugiato"
     },
     {
      "name": "burro",
@@ -42886,7 +42848,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "la fonte indica una confezione da 450 g di pasta a scelta"
+     "note": "o altra pasta"
     },
     {
      "name": "olio d'oliva",
@@ -43127,7 +43089,7 @@
     }
    ],
    "substitutions": [
-    "Altra pasta corta al posto delle conchiglie, come consente la fonte.",
+    "Altra pasta corta al posto delle conchiglie.",
     "Solo feta oppure solo mozzarella."
    ],
    "mistakes": [
@@ -43234,7 +43196,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "la fonte indica pasta senza formato"
+     "note": "o altra pasta"
     },
     {
      "name": "salsicce",
@@ -43290,7 +43252,7 @@
      "essential": false,
      "optional": true,
      "pantry": false,
-     "note": "la fonte ne indica una tazza da tè"
+     "note": "circa una tazza da tè"
     },
     {
      "name": "olio",
@@ -43647,7 +43609,7 @@
     }
    ],
    "substitutions": [
-    "Spaghetti sottili al posto dei noodles; noodles freschi da cuocere direttamente nella zuppa, come suggerisce la fonte."
+    "Spaghetti sottili al posto dei noodles; noodles freschi da cuocere direttamente nella zuppa."
    ],
    "mistakes": [
     "Versa le uova solo quando la zuppa bolle forte, così si rapprendono a fili.",
@@ -44743,7 +44705,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "crude (1/2 lb)"
+     "note": "crude"
     },
     {
      "name": "olio d'oliva",
@@ -44781,8 +44743,7 @@
      "group": "condimento",
      "essential": true,
      "optional": false,
-     "pantry": false,
-     "note": "1/2 lb"
+     "pantry": false
     },
     {
      "name": "spezie per taco",
@@ -44792,7 +44753,7 @@
      "essential": false,
      "optional": false,
      "pantry": true,
-     "note": "una bustina, circa 1 oz"
+     "note": "una bustina"
     },
     {
      "name": "pomodori a cubetti in scatola",
@@ -44802,7 +44763,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "15 oz, con il loro liquido"
+     "note": "con il loro liquido"
     },
     {
      "name": "peperoncini verdi in scatola",
@@ -44812,7 +44773,7 @@
      "essential": false,
      "optional": false,
      "pantry": false,
-     "note": "green chiles a cubetti, 4 oz, con il liquido"
+     "note": "a cubetti, con il liquido"
     },
     {
      "name": "brodo di manzo",
@@ -45034,7 +44995,7 @@
      "essential": false,
      "optional": false,
      "pantry": true,
-     "note": "la fonte indica 10 g per litro d'acqua"
+     "note": "10 g per litro d'acqua"
     },
     {
      "name": "burro",
@@ -45044,7 +45005,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "d'alpeggio nella fonte"
+     "note": "d'alpeggio, se lo trovi"
     },
     {
      "name": "cipolla bianca",
@@ -45063,7 +45024,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "la fonte usa 'u strattu' siciliano fatto a mano"
+     "note": "o 'u strattu' siciliano"
     },
     {
      "name": "Parmigiano Reggiano",
@@ -45224,7 +45185,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "o rigatoni, come nella fonte"
+     "note": "o rigatoni"
     },
     {
      "name": "funghi misti",
@@ -45423,7 +45384,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "nella fonte pasta senza formato indicato"
+     "note": "o altra pasta"
     },
     {
      "name": "cozze",
@@ -46107,7 +46068,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "12 oz; la fonte indica gli spaghetti come sostituto, lessati prima"
+     "note": "o spaghetti, lessati prima"
     },
     {
      "name": "filetto di maiale",
@@ -46117,7 +46078,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "8 oz, a fettine di 3 mm",
+     "note": "a fettine di 3 mm",
      "component": "carne"
     },
     {
@@ -46243,8 +46204,7 @@
      "group": "condimento",
      "essential": false,
      "optional": false,
-     "pantry": false,
-     "note": "1 cup"
+     "pantry": false
     },
     {
      "name": "cipollotti",
@@ -46324,7 +46284,7 @@
     }
    ],
    "substitutions": [
-    "Spaghetti lessati al posto dei noodles freschi, come indica la fonte",
+    "Spaghetti lessati al posto dei noodles freschi",
     "Worcestershire, salsa di ostriche e dashi contengono pesce o molluschi: controlla le etichette"
    ],
    "mistakes": [
@@ -46444,7 +46404,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "10 oz; nella fonte orecchiette integrali o altra pasta corta"
+     "note": "o orecchiette integrali, o altra pasta corta"
     },
     {
      "name": "salsiccia",
@@ -46454,7 +46414,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "6 oz, dolce, a pezzi"
+     "note": "dolce, a pezzi"
     },
     {
      "name": "uva rossa senza semi",
@@ -46463,8 +46423,7 @@
      "group": "condimento",
      "essential": true,
      "optional": false,
-     "pantry": false,
-     "note": "2 cup"
+     "pantry": false
     },
     {
      "name": "cipolla rossa",
@@ -46484,7 +46443,7 @@
      "essential": false,
      "optional": false,
      "pantry": false,
-     "note": "poco salato; 1 cup"
+     "note": "poco salato"
     },
     {
      "name": "Parmigiano Reggiano",
@@ -46504,7 +46463,7 @@
      "essential": false,
      "optional": false,
      "pantry": false,
-     "note": "1/4 di cup; o il doppio di basilico"
+     "note": "o il doppio di basilico"
     },
     {
      "name": "aglio",
@@ -46586,7 +46545,7 @@
     }
    ],
    "substitutions": [
-    "Orecchiette integrali, farfalle o penne al posto dei rigatoni, come nella fonte",
+    "Orecchiette integrali, farfalle o penne al posto dei rigatoni",
     "Basilico al posto del prezzemolo, in dose doppia"
    ],
    "mistakes": [
@@ -47310,7 +47269,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "la fonte indica anche spaghetti, linguine o mezze maniche"
+     "note": "o spaghetti, linguine o mezze maniche"
     },
     {
      "name": "zucchine medie",
@@ -48007,7 +47966,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "nella fonte pasta senza formato indicato"
+     "note": "o altra pasta"
     },
     {
      "name": "passata di pomodoro",
@@ -48289,7 +48248,7 @@
      "essential": false,
      "optional": false,
      "pantry": false,
-     "note": "una spolverata, citata nel procedimento della fonte"
+     "note": "una spolverata"
     }
    ],
    "times": {
@@ -48349,7 +48308,7 @@
     }
    ],
    "substitutions": [
-    "Salame piccante tritato con un cucchiaino di concentrato, variante non equivalente."
+    "Salame piccante tritato con un cucchiaino di concentrato: il gusto cambia."
    ],
    "mistakes": [
     "Non usare troppo olio né far bruciare la 'nduja."
@@ -48445,7 +48404,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "nella fonte lumaconi, pipe rigate o conchiglie"
+     "note": "o lumaconi, pipe rigate o conchiglie"
     },
     {
      "name": "patate",
@@ -48839,7 +48798,7 @@
     }
    ],
    "substitutions": [
-    "Pecorino al posto del parmigiano a tavola, come suggerisce la fonte",
+    "Pecorino al posto del parmigiano a tavola",
     "Passata di pomodoro al posto dei filetti"
    ],
    "mistakes": [
@@ -48946,7 +48905,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "nella fonte pasta lunga"
+     "note": "o altra pasta lunga"
     },
     {
      "name": "seppie",
@@ -49454,7 +49413,7 @@
    ],
    "substitutions": [
     "Melone a dadini se non hai lo scavino",
-    "Un cipollotto fresco tritato rosolato con il prosciutto, come suggerisce la fonte"
+    "Un cipollotto fresco tritato rosolato con il prosciutto"
    ],
    "mistakes": [
     "Unire il melone alla pasta ancora calda: si scalda e perde freschezza",
@@ -49943,7 +49902,7 @@
     }
    ],
    "substitutions": [
-    "Borlotti o cannellini, come indica la fonte",
+    "Borlotti o cannellini",
     "Pecorino al posto del grana"
    ],
    "mistakes": [
@@ -50046,7 +50005,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "nella fonte pasta corta a scelta"
+     "note": "o altra pasta corta"
     },
     {
      "name": "zucca pulita",
@@ -50413,7 +50372,7 @@
     }
    ],
    "substitutions": [
-    "Tahina da supermercato ben fornito; crema di sesamo pura equivalente."
+    "Tahina da supermercato ben fornito, o crema di sesamo pura."
    ],
    "mistakes": [
     "Non versare tahina densa direttamente nella padella bollente."
@@ -50519,7 +50478,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "piatti, larghezza linguine; 8 oz"
+     "note": "piatti, larghi come linguine"
     },
     {
      "name": "gamberi sgusciati",
@@ -50529,7 +50488,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "grandi, puliti, scongelati se surgelati; 3/4 lb"
+     "note": "grandi, puliti, scongelati se surgelati"
     },
     {
      "name": "uova",
@@ -50549,7 +50508,6 @@
      "essential": false,
      "optional": false,
      "pantry": true,
-     "note": "1/4 cup + 2 cucchiai",
      "component": "salsa"
     },
     {
@@ -50600,7 +50558,7 @@
      "essential": false,
      "optional": false,
      "pantry": true,
-     "note": "1/4 cup pressato",
+     "note": "pressato",
      "component": "salsa"
     },
     {
@@ -50651,7 +50609,7 @@
      "essential": false,
      "optional": false,
      "pantry": false,
-     "note": "1/4 cup, tritate grossolanamente"
+     "note": "tritate grossolanamente"
     },
     {
      "name": "germogli di soia",
@@ -50660,8 +50618,7 @@
      "group": "guarnizione",
      "essential": false,
      "optional": false,
-     "pantry": false,
-     "note": "1 cup"
+     "pantry": false
     },
     {
      "name": "coriandolo fresco tritato",
@@ -50670,8 +50627,7 @@
      "group": "guarnizione",
      "essential": false,
      "optional": true,
-     "pantry": false,
-     "note": "1/4 cup"
+     "pantry": false
     },
     {
      "name": "lime",
@@ -50874,8 +50830,7 @@
      "group": "pasta",
      "essential": true,
      "optional": false,
-     "pantry": false,
-     "note": "7 oz"
+     "pantry": false
     },
     {
      "name": "manzo magro",
@@ -50885,7 +50840,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "4 oz, a striscioline; o lonza di maiale"
+     "note": "a striscioline; o lonza di maiale"
     },
     {
      "name": "funghi shiitake freschi",
@@ -50895,7 +50850,7 @@
      "essential": false,
      "optional": false,
      "pantry": false,
-     "note": "3-4 oz; o 4-5 secchi reidratati",
+     "note": "o 4-5 secchi reidratati",
      "qtyMax": 113.4
     },
     {
@@ -50905,8 +50860,7 @@
      "group": "condimento",
      "essential": true,
      "optional": false,
-     "pantry": false,
-     "note": "6 oz"
+     "pantry": false
     },
     {
      "name": "carota",
@@ -51197,8 +51151,7 @@
      "group": "pasta",
      "essential": true,
      "optional": false,
-     "pantry": false,
-     "note": "8 oz"
+     "pantry": false
     },
     {
      "name": "char siu",
@@ -51208,7 +51161,7 @@
      "essential": false,
      "optional": false,
      "pantry": false,
-     "note": "maiale arrosto alla cantonese, a listarelle (3 oz); oppure prosciutto cotto o salsiccia cinese"
+     "note": "maiale arrosto alla cantonese, a listarelle; oppure prosciutto cotto o salsiccia cinese"
     },
     {
      "name": "uova",
@@ -51227,7 +51180,7 @@
      "essential": false,
      "optional": false,
      "pantry": false,
-     "note": "a listarelle (3 oz)"
+     "note": "a listarelle"
     },
     {
      "name": "gamberi",
@@ -51274,8 +51227,7 @@
      "group": "condimento",
      "essential": false,
      "optional": false,
-     "pantry": false,
-     "note": "2 oz"
+     "pantry": false
     },
     {
      "name": "germogli di soia",
@@ -51284,8 +51236,7 @@
      "group": "condimento",
      "essential": false,
      "optional": false,
-     "pantry": false,
-     "note": "3 oz"
+     "pantry": false
     },
     {
      "name": "cipollotti",
@@ -51452,7 +51403,7 @@
     }
    ],
    "substitutions": [
-    "Prosciutto cotto o salsiccia cinese al posto del char siu, oppure senza, come indica la fonte.",
+    "Prosciutto cotto o salsiccia cinese al posto del char siu, oppure senza.",
     "Olio di semi neutro al posto dell'olio di mais."
    ],
    "mistakes": [
@@ -51578,7 +51529,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "1 lb; va bene un altro formato"
+     "note": "o un altro formato"
     },
     {
      "name": "ají amarillo fresco",
@@ -51588,7 +51539,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "oppure mezza cup (120 ml) di pasta di ají amarillo"
+     "note": "oppure 120 ml di pasta di ají amarillo"
     },
     {
      "name": "olio di semi",
@@ -51597,8 +51548,7 @@
      "group": "dispensa",
      "essential": false,
      "optional": false,
-     "pantry": true,
-     "note": "1/3 di cup"
+     "pantry": true
     },
     {
      "name": "cipolla rossa",
@@ -51625,8 +51575,7 @@
      "group": "condimento",
      "essential": true,
      "optional": false,
-     "pantry": false,
-     "note": "mezza cup"
+     "pantry": false
     },
     {
      "name": "queso fresco",
@@ -51636,7 +51585,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "formaggio fresco bianco a cubetti; 1 cup"
+     "note": "formaggio fresco bianco a cubetti"
     },
     {
      "name": "cracker salati",
@@ -51656,7 +51605,7 @@
      "essential": false,
      "optional": false,
      "pantry": false,
-     "note": "1 cup e mezza, per scaldare la salsa"
+     "note": "per scaldare la salsa"
     },
     {
      "name": "parmigiano grattugiato",
@@ -51736,7 +51685,7 @@
     }
    ],
    "substitutions": [
-    "Pasta di ají amarillo al posto degli ají freschi, come indica la fonte",
+    "Pasta di ají amarillo al posto degli ají freschi",
     "Feta poco salata al posto del queso fresco, con un gusto più deciso"
    ],
    "mistakes": [
@@ -51848,7 +51797,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "senza budello (1 lb)"
+     "note": "senza budello"
     },
     {
      "name": "manzo macinato magro",
@@ -51857,8 +51806,7 @@
      "group": "condimento",
      "essential": true,
      "optional": false,
-     "pantry": false,
-     "note": "1/2 lb"
+     "pantry": false
     },
     {
      "name": "cipolla",
@@ -51897,7 +51845,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "28 oz, con il loro succo"
+     "note": "con il loro succo"
     },
     {
      "name": "brodo di pollo",
@@ -51916,7 +51864,7 @@
      "essential": false,
      "optional": false,
      "pantry": true,
-     "note": "miscela tipo Italian seasoning"
+     "note": "miscela di erbe italiane secche"
     },
     {
      "name": "sale",
@@ -52188,8 +52136,7 @@
      "group": "dispensa",
      "essential": false,
      "optional": false,
-     "pantry": true,
-     "note": "in elenco due volte da 3 cucchiai"
+     "pantry": true
     },
     {
      "name": "sale",
@@ -52429,8 +52376,7 @@
      "group": "pasta",
      "essential": true,
      "optional": false,
-     "pantry": false,
-     "note": "12 oz di egg noodles nella fonte"
+     "pantry": false
     },
     {
      "name": "cosce di pollo con osso e pelle",
@@ -52440,7 +52386,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "4 lb, circa 8 pezzi grandi"
+     "note": "circa 8 pezzi grandi"
     },
     {
      "name": "sale",
@@ -52533,7 +52479,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "1 lattina da 14 oz"
+     "note": "1 lattina"
     },
     {
      "name": "brodo di pollo",
@@ -52552,8 +52498,7 @@
      "group": "condimento",
      "essential": true,
      "optional": false,
-     "pantry": false,
-     "note": "3/4 di cup"
+     "pantry": false
     }
    ],
    "times": {
@@ -52812,8 +52757,7 @@
      "group": "guarnizione",
      "essential": false,
      "optional": false,
-     "pantry": false,
-     "note": "citata nel procedimento senza dose"
+     "pantry": false
     }
    ],
    "times": {
@@ -52967,7 +52911,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "freschi, sciacquati e sgocciolati; 1 lb"
+     "note": "freschi, sciacquati e sgocciolati"
     },
     {
      "name": "calamari",
@@ -53017,7 +52961,7 @@
      "essential": false,
      "optional": false,
      "pantry": false,
-     "note": "1 cup, sciacquati e sgocciolati"
+     "note": "sciacquati e sgocciolati"
     },
     {
      "name": "aglio",
@@ -53179,7 +53123,7 @@
     }
    ],
    "substitutions": [
-    "Kecap manis al posto della soia scura, come indica la fonte",
+    "Kecap manis al posto della soia scura",
     "Tofu compatto fritto al posto del tofu già fritto"
    ],
    "mistakes": [
@@ -53188,7 +53132,7 @@
    ],
    "foodSafety": [
     "Calamari cotti finché sono bianchi e opachi; uova strapazzate ben rapprese.",
-    "La fonte salta i germogli un minuto: per bambini, anziani, donne in gravidanza e persone fragili cuocili più a lungo."
+    "Per bambini, anziani, donne in gravidanza e persone fragili cuoci i germogli più a lungo."
    ],
    "allergens": [
     "glutine",
@@ -53516,7 +53460,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "egg noodles secchi, 3 cup (circa 6 oz)"
+     "note": "secchi"
     },
     {
      "name": "burro",
@@ -53555,7 +53499,7 @@
      "essential": false,
      "optional": false,
      "pantry": false,
-     "note": "scongelati; 2/3 di cup"
+     "note": "scongelati"
     },
     {
      "name": "tonno in scatola",
@@ -53565,7 +53509,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "1 scatoletta da 5 oz, sgocciolato"
+     "note": "1 scatoletta, sgocciolato"
     },
     {
      "name": "zuppa condensata di funghi",
@@ -53575,7 +53519,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "cream of mushroom, 1 lattina da 10,5 oz"
+     "note": "1 lattina"
     },
     {
      "name": "latte",
@@ -53584,8 +53528,7 @@
      "group": "condimento",
      "essential": false,
      "optional": false,
-     "pantry": false,
-     "note": "1/3 di cup"
+     "pantry": false
     },
     {
      "name": "cheddar grattugiato",
@@ -53594,8 +53537,7 @@
      "group": "condimento",
      "essential": true,
      "optional": false,
-     "pantry": false,
-     "note": "1 cup"
+     "pantry": false
     },
     {
      "name": "prezzemolo fresco tritato",
@@ -53615,7 +53557,6 @@
      "essential": false,
      "optional": false,
      "pantry": false,
-     "note": "1/2 cup",
      "component": "copertura"
     },
     {
@@ -53636,7 +53577,6 @@
      "essential": false,
      "optional": false,
      "pantry": false,
-     "note": "1/2 cup",
      "component": "copertura"
     },
     {
@@ -53712,7 +53652,7 @@
    ],
    "substitutions": [
     "Fettuccine all'uovo spezzate al posto degli egg noodles",
-    "Se non trovi la zuppa condensata, una besciamella densa con funghi trifolati: risultato diverso dalla fonte"
+    "Se non trovi la zuppa condensata, una besciamella densa con funghi trifolati: il risultato è diverso"
    ],
    "mistakes": [
     "Noodles cotti del tutto: in forno si scuociono, scolali al dente",
@@ -53831,7 +53771,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "1 confezione da 16 oz; anche gomiti",
+     "note": "o gomiti",
      "component": "pasta"
     },
     {
@@ -53852,7 +53792,6 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "2 cup e mezza",
      "component": "riso"
     },
     {
@@ -53863,7 +53802,6 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "2 cup",
      "component": "lenticchie"
     },
     {
@@ -53895,7 +53833,7 @@
      "essential": false,
      "optional": false,
      "pantry": false,
-     "note": "1 lattina da 16 oz di tomato sauce",
+     "note": "1 lattina",
      "component": "lenticchie"
     },
     {
@@ -53916,7 +53854,6 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "metà di una confezione da 15,87 oz",
      "component": "vermicelli"
     },
     {
@@ -53947,7 +53884,6 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "1 cup",
      "component": "ceci"
     },
     {
@@ -54008,7 +53944,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "2 lattine da 16 oz di tomato sauce",
+     "note": "2 lattine",
      "component": "salsa di pomodoro"
     },
     {
@@ -54592,8 +54528,7 @@
      "group": "dispensa",
      "essential": false,
      "optional": false,
-     "pantry": true,
-     "note": "mezza tazza"
+     "pantry": true
     },
     {
      "name": "sale",
@@ -54657,11 +54592,11 @@
     }
    ],
    "substitutions": [
-    "Asparagi selvatici, se li trovi, come suggerisce la fonte",
+    "Asparagi selvatici, se li trovi",
     "Mandorle a granella al posto dei pistacchi"
    ],
    "mistakes": [
-    "Olio messo all'inizio: nella fonte va con lo zafferano a fine cottura",
+    "Olio messo all'inizio: va aggiunto con lo zafferano a fine cottura",
     "Sughetto ristretto troppo: deve restare cremoso ma ancora liquido"
    ],
    "foodSafety": [],
@@ -54882,7 +54817,7 @@
     }
    ],
    "substitutions": [
-    "Ceci in scatola sciacquati, come suggerisce la fonte",
+    "Ceci in scatola sciacquati",
     "Merluzzo fresco per una variante meno sapida"
    ],
    "mistakes": [
@@ -55677,8 +55612,7 @@
      "group": "pasta",
      "essential": true,
      "optional": false,
-     "pantry": false,
-     "note": "la fonte usa spaghetti senza glutine"
+     "pantry": false
     },
     {
      "name": "sardine sott'olio",
@@ -55717,7 +55651,7 @@
      "essential": false,
      "optional": false,
      "pantry": true,
-     "note": "1 per il pangrattato e 2 per il condimento, come nel procedimento"
+     "note": "1 per il pangrattato e 2 per il condimento"
     },
     {
      "name": "peperoncino",
@@ -55909,7 +55843,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "la fonte indica pasta generica"
+     "note": "o altra pasta"
     },
     {
      "name": "pomodori pelati",
@@ -56130,7 +56064,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "la fonte indica pasta generica"
+     "note": "o altra pasta"
     },
     {
      "name": "cipolle",
@@ -56320,7 +56254,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "o troccoli, come indica la fonte"
+     "note": "o troccoli"
     },
     {
      "name": "baccalà dissalato già ammollato",
@@ -56566,7 +56500,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "la fonte indica pasta generica"
+     "note": "o altra pasta"
     },
     {
      "name": "peperone giallo",
@@ -57351,7 +57285,7 @@
      "essential": true,
      "optional": false,
      "pantry": false,
-     "note": "peso da lessati e strizzati, come indica la fonte",
+     "note": "peso da lessati e strizzati",
      "component": "sfoglia verde"
     },
     {
@@ -57600,7 +57534,7 @@
     }
    ],
    "substitutions": [
-    "Se usi ragù, besciamella o sfoglia pronti, ricalcola la complessità: non è questa variante da zero."
+    "Con ragù, besciamella o sfoglia pronti la ricetta è molto più semplice."
    ],
    "mistakes": [
     "Spinaci acquosi rendono la sfoglia collosa; troppo condimento liquido compromette gli strati."

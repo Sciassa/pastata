@@ -29,7 +29,7 @@ export default function Guide() {
       <section className="guide__block" aria-labelledby="g-2">
         <h2 id="g-2" className="t-h2">2. Persone e spesa</h2>
         <p>
-          Ogni ricetta conserva le dosi originali della sua fonte; lo slider <em>Persone</em> (da 1 a 8, parte da 2) le ricalcola in proporzione.
+          Le dosi sono quelle della ricetta originale: lo slider <em>Persone</em> (da 1 a 8, parte da 2) le ricalcola in proporzione.
           Sale, pepe e «q.b.» si regolano a gusto; tempi e temperature non cambiano. Per più di quattro persone conviene una pentola più
           grande e, se serve, saltare la pasta in due volte.
         </p>
