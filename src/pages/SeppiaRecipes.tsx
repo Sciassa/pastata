@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
-import { PenLine, Search, SlidersHorizontal, X } from 'lucide-react';
+import { PenLine, SlidersHorizontal } from 'lucide-react';
 import { useCatalog } from '@/state/catalog';
 import { useCollections } from '@/state/collections';
 import { useAuth } from '@/state/auth';
@@ -10,6 +10,7 @@ import { ingredientVocabulary } from '@/domain/pantry';
 import type { SeppiaListItem } from '@/lib/backend/types';
 import { RecipeCard } from '@/components/RecipeCard';
 import { FilterFields } from '@/components/Filters';
+import { SearchField } from '@/components/SearchField';
 import { Sheet } from '@/components/Sheet';
 import { Mascot } from '@/components/Brand';
 import { EmptyState, SkeletonCards } from '@/components/States';
@@ -81,16 +82,7 @@ export default function SeppiaRecipes() {
       <div className="wrap seppia-page__main">
         {all.length > 1 && (
           <div className="toolbar">
-            <label className="search">
-              <Search size={18} strokeWidth={1.75} aria-hidden="true" />
-              <span className="sr-only">Cerca tra le ricette di Seppia</span>
-              <input type="search" value={f.q} placeholder="Ricetta o ingrediente" enterKeyHint="search" onChange={(e) => set({ q: e.target.value })} />
-              {f.q && (
-                <button type="button" className="icon-btn icon-btn--sm" aria-label="Cancella ricerca" onClick={() => set({ q: '' })}>
-                  <X size={16} aria-hidden="true" />
-                </button>
-              )}
-            </label>
+            <SearchField label="Cerca tra le ricette di Seppia" value={f.q} onChange={(q) => set({ q })} />
             <button type="button" className="btn btn--ghost toolbar__filters toolbar__filters--always" onClick={() => setSheet(true)} aria-haspopup="dialog">
               <SlidersHorizontal size={18} strokeWidth={1.75} aria-hidden="true" /> Filtri{n ? <span className="badge">{n}</span> : null}
             </button>

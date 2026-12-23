@@ -1,15 +1,23 @@
 import type { Category, Diet, Recipe } from './schema';
+import type { RatingKind } from './ratings';
 import { fold } from './text';
 import { normalizeIngredient } from './ingredients';
 
 export type SortKey = 'numero' | 'tempo' | 'costo' | 'complessita' | 'alfabetico';
 
+/** Lunghezza massima della ricerca. */
+export const QUERY_MAX = 80;
+
+/** Le stelle si scelgono una per una: `[1, 5]` = una stella oppure cinque. Nessuna scelta = qualsiasi valutazione. */
+export type Stars = number[];
+export const STAR_KINDS = ['cost', 'speed', 'complexity'] as const satisfies readonly RatingKind[];
+
 export interface Filters {
   q: string;
   ingredients: string[];
-  costMax: number | null;
-  speedMin: number | null;
-  complexityMax: number | null;
+  cost: Stars;
+  speed: Stars;
+  complexity: Stars;
   timeMax: number | null;
   /** Solo le ricette di Seppia (null = tutte). */
   from: 'seppia' | null;
@@ -22,9 +30,9 @@ export interface Filters {
 export const EMPTY_FILTERS: Filters = {
   q: '',
   ingredients: [],
-  costMax: null,
-  speedMin: null,
-  complexityMax: null,
+  cost: [],
+  speed: [],
+  complexity: [],
   timeMax: null,
   from: null,
   categories: [],
@@ -33,17 +41,44 @@ export const EMPTY_FILTERS: Filters = {
   sort: 'numero',
 };
 
+const ALL_STARS: Stars = [1, 2, 3, 4, 5];
+/** Solo valori da 1 a 5, senza doppioni, in ordine. */
+const cleanStars = (v: unknown): Stars => (Array.isArray(v) ? ALL_STARS.filter((n) => v.includes(n)) : []);
+export const toggleStar = (stars: Stars, n: number): Stars => cleanStars(stars.includes(n) ? stars.filter((x) => x !== n) : [...stars, n]);
+
 /**
- * Filtri salvati sul dispositivo da una versione precedente: restano solo quelli che l'interfaccia mostra ancora.
- * Un filtro tolto non deve continuare a nascondere ricette senza che si possa vedere né spegnere.
+ * Fino a dicembre 2026 le stelle erano soglie: costo e complessità «fino a», velocità «almeno». Una soglia salvata o in
+ * un vecchio collegamento diventa le stelle che faceva passare. Quella che le faceva passare tutte non filtrava: resta vuota.
  */
-export function currentFilters(saved: Filters): Filters {
-  const kept = Object.fromEntries((Object.keys(EMPTY_FILTERS) as Array<keyof Filters>).map((k) => [k, saved[k] ?? EMPTY_FILTERS[k]])) as unknown as Filters;
-  return { ...kept, from: kept.from === 'seppia' ? 'seppia' : null };
+const LEGACY_STARS = {
+  cost: { saved: 'costMax', param: 'costo', passes: (n: number, limit: number) => n <= limit },
+  speed: { saved: 'speedMin', param: 'velocita', passes: (n: number, limit: number) => n >= limit },
+  complexity: { saved: 'complexityMax', param: 'complessita', passes: (n: number, limit: number) => n <= limit },
+} as const;
+function fromThreshold(kind: RatingKind, limit: unknown): Stars {
+  if (typeof limit !== 'number' || !ALL_STARS.includes(limit)) return [];
+  const stars = ALL_STARS.filter((n) => LEGACY_STARS[kind].passes(n, limit));
+  return stars.length === ALL_STARS.length ? [] : stars;
 }
 
-/** Parametri di indirizzi e filtri salvati che non esistono più. */
-export const hasRetiredParams = (p: URLSearchParams): boolean => p.has('spesa') || (p.has('da') && p.get('da') !== 'seppia');
+/** Nomi nuovi nell'indirizzo: `costo=3` in un vecchio collegamento vuol dire «fino a 3» e non deve cambiare senso. */
+const STAR_PARAM: Record<RatingKind, string> = { cost: 'stelle_costo', speed: 'stelle_velocita', complexity: 'stelle_complessita' };
+
+/**
+ * Filtri salvati sul dispositivo da una versione precedente: restano solo quelli che l'interfaccia mostra ancora, e le
+ * vecchie soglie diventano stelle scelte. Un filtro tolto non deve continuare a nascondere ricette senza che si possa
+ * vedere né spegnere.
+ */
+export function currentFilters(saved: Filters): Filters {
+  const old = saved as unknown as Record<string, unknown>;
+  const stars = (k: RatingKind) => (k in old ? cleanStars(old[k]) : fromThreshold(k, old[LEGACY_STARS[k].saved]));
+  const kept = Object.fromEntries((Object.keys(EMPTY_FILTERS) as Array<keyof Filters>).map((k) => [k, saved[k] ?? EMPTY_FILTERS[k]])) as unknown as Filters;
+  return { ...kept, cost: stars('cost'), speed: stars('speed'), complexity: stars('complexity'), from: kept.from === 'seppia' ? 'seppia' : null };
+}
+
+/** Parametri di indirizzi e filtri salvati che non esistono più, o che oggi si scrivono in un altro modo. */
+export const hasRetiredParams = (p: URLSearchParams): boolean =>
+  p.has('spesa') || (p.has('da') && p.get('da') !== 'seppia') || STAR_KINDS.some((k) => p.has(LEGACY_STARS[k].param));
 
 export interface CollectionState {
   favorite: Set<string>;
@@ -55,9 +90,9 @@ export function activeFilterCount(f: Filters): number {
   return (
     (f.q.trim() ? 1 : 0) +
     f.ingredients.length +
-    (f.costMax ? 1 : 0) +
-    (f.speedMin ? 1 : 0) +
-    (f.complexityMax ? 1 : 0) +
+    f.cost.length +
+    f.speed.length +
+    f.complexity.length +
     (f.timeMax ? 1 : 0) +
     (f.from ? 1 : 0) +
     f.categories.length +
@@ -104,9 +139,8 @@ export function hasIngredient(r: Recipe, wanted: string): boolean {
 }
 
 export function matches(r: Recipe, f: Filters, col?: CollectionState): boolean {
-  if (f.costMax && r.ratings.cost > f.costMax) return false;
-  if (f.speedMin && r.ratings.speed < f.speedMin) return false;
-  if (f.complexityMax && r.ratings.complexity > f.complexityMax) return false;
+  // Una delle stelle scelte, per ciascuna scala.
+  if (STAR_KINDS.some((k) => f[k].length > 0 && !f[k].includes(r.ratings[k]))) return false;
   if (f.timeMax && r.times.total > f.timeMax) return false;
   if (f.from === 'seppia' && !r.personal) return false;
   if (f.categories.length && !f.categories.includes(r.category)) return false;
@@ -142,9 +176,7 @@ export function filtersToParams(f: Filters): URLSearchParams {
   const p = new URLSearchParams();
   if (f.q.trim()) p.set('q', f.q.trim());
   if (f.ingredients.length) p.set('ing', f.ingredients.join(','));
-  if (f.costMax) p.set('costo', String(f.costMax));
-  if (f.speedMin) p.set('velocita', String(f.speedMin));
-  if (f.complexityMax) p.set('complessita', String(f.complexityMax));
+  for (const k of STAR_KINDS) if (f[k].length) p.set(STAR_PARAM[k], f[k].join(','));
   if (f.timeMax) p.set('minuti', String(f.timeMax));
   if (f.from) p.set('da', f.from);
   if (f.categories.length) p.set('cat', f.categories.join(','));
@@ -164,12 +196,16 @@ export function paramsToFilters(p: URLSearchParams, valid: { categories: readonl
   const list = (k: string) => (p.get(k) ?? '').split(',').map((s) => s.trim()).filter(Boolean).slice(0, 12);
   const sort = p.get('ordine') as SortKey | null;
   const col = p.get('raccolta');
+  const stars = (k: RatingKind): Stars => {
+    const now = p.get(STAR_PARAM[k]);
+    return now === null ? fromThreshold(k, int(p.get(LEGACY_STARS[k].param), 1, 5)) : cleanStars(now.split(',').map(Number));
+  };
   return {
-    q: (p.get('q') ?? '').slice(0, 80),
+    q: (p.get('q') ?? '').slice(0, QUERY_MAX),
     ingredients: list('ing').map((s) => s.slice(0, 40)),
-    costMax: int(p.get('costo'), 1, 5),
-    speedMin: int(p.get('velocita'), 1, 5),
-    complexityMax: int(p.get('complessita'), 1, 5),
+    cost: stars('cost'),
+    speed: stars('speed'),
+    complexity: stars('complexity'),
     timeMax: int(p.get('minuti'), 5, 120),
     from: p.get('da') === 'seppia' ? 'seppia' : null,
     categories: list('cat').filter((c) => valid.categories.includes(c)) as Category[],

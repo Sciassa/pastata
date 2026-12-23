@@ -1,8 +1,16 @@
 # Stato del lavoro
 
-Aggiornato: 22.12.2026. `main` contiene le milestone 01–10. Gli account personali e la revisione finale sono sul branch
-`feature/pastata-social-personal-accounts`, nella pull request 5 verso `main`. Il sito di prova gira ancora con la
-versione precedente; quello vero non è ancora online.
+Aggiornato: 23.12.2026. Il sito è online su `www.pastata.it`. `main` contiene le milestone 01–10, gli account personali e
+la revisione finale. La correzione della ricerca e i filtri a stelle sono sul branch `fix/ricerca-e-filtri-stelle`.
+
+## Ricerca con gli spazi, filtri a stelle a scelta multipla (23.12.2026)
+
+- **Ricerca**: la casella rileggeva il testo dall'indirizzo, già ripulito, e perdeva lo spazio appena digitato. Ora il
+  testo resta in `SearchField` e nell'indirizzo va la versione ripulita. Vale per Ricette e Le ricette di Seppia.
+- **Costo, velocità, complessità**: cinque pulsanti indipendenti al posto delle soglie; una qualsiasi delle stelle scelte
+  nello stesso filtro, tutte le condizioni tra filtri diversi. Catalogo, estrazione e Le ricette di Seppia.
+- **Vecchi collegamenti e preferenze**: le soglie diventano le stelle equivalenti, visibili (`filters.ts`, `LEGACY_STARS`).
+- Solo interfaccia: ricette, database e Worker non cambiano. Schermate prima/dopo: `docs/qa/filtri-stelle/`.
 
 ## Revisione finale prima della pubblicazione (22.12.2026)
 
