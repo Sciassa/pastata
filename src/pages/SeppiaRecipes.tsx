@@ -16,6 +16,7 @@ import { Mascot } from '@/components/Brand';
 import { EmptyState, SkeletonCards } from '@/components/States';
 import { usePageTitle } from '@/lib/usePageTitle';
 import { useProgressive } from '@/lib/useProgressive';
+import { SeppiaDeleteButton, useSeppiaDelete } from '@/components/SeppiaDelete';
 
 const SORTS: Array<[SortKey | 'recenti', string]> = [
   ['recenti', 'Più recenti'],
@@ -186,6 +187,7 @@ function Notebook() {
     backend.seppia.list().then(setItems, () => setFailed(true));
   }, [backend]);
   useEffect(load, [load]);
+  const del = useSeppiaDelete(load);
 
   if (failed)
     return (
@@ -215,9 +217,12 @@ function Notebook() {
               <span className={`pill ${i.state === 'draft' ? '' : 'pill--quiet'}`}>{i.state === 'published' ? 'Modifiche da pubblicare' : i.pending && i.state === 'archived' ? 'Archiviata, con modifiche' : STATE_LABEL[i.state]}</span>
               <span className="t-small t-faint seppia-notebook__date">{new Date(i.updatedAt).toLocaleDateString('it-IT', { day: 'numeric', month: 'short' })}</span>
             </Link>
+            {/* Una ricetta pubblicata si elimina dall'editor: qui il cestino sembrerebbe buttare solo le modifiche. */}
+            {i.state !== 'published' && <SeppiaDeleteButton item={i} onAsk={del.ask} />}
           </li>
         ))}
       </ul>
+      {del.sheet}
     </section>
   );
 }

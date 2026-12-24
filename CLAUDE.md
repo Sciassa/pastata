@@ -20,7 +20,7 @@ Web app di ricette di pasta, PWA, aperta a chiunque: account personali, diario p
 - Backend in locale: `npm run setup:local`, poi `npm run dev:stack` (Worker + D1 + KV + accesso finto su `localhost:8788`). Comandi operativi (`cloudflare:*`, `deploy:*`, `owner:bootstrap`, `gift:qr`, `gift:check`, `gift:status`, `gift:revoke`, `backup:*`, `storage:*`, `account:relink`): tabella in `docs/OPERAZIONI_PIETRO.md`.
 - Demo nel browser (GitHub Pages, IndexedDB): `npm run dev:demo` · `npm run build:demo` · `npm run preview:demo` · `npm run test:e2e:demo`.
   `__DEMO__` è sostituito al build: nel build live il codice demo non c'è. La demo non parla mai con l'API (`check-build` lo verifica).
-- `npm run catalog:build` rigenera `data/recipes.json` da `data/raw/*.json`; `npm run catalog:report` il report qualità.
+- `npm run catalog:build` rigenera `data/recipes.json` da `data/raw/*.json`; `npm run catalog:report` il report qualità. I testi di lavorazione («la fonte usa…», «8 oz», sigle di milestone) non arrivano a chi cucina: la versione da pubblicare sta in `data/public-texts.json` e `catalog:check` si ferma se ne resta uno.
 
 ## Dove sta cosa
 - Brief e decisioni: `docs/PROJECT_BRIEF.md`, `docs/DECISIONS.md`, stato: `docs/PROGRESS.md`

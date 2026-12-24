@@ -326,7 +326,7 @@ test('demo: le ricette di Seppia. Esempio per tutti; Seppia scrive, riordina sen
   await page.getByRole('button', { name: 'Avanti' }).click();
   await page.getByRole('button', { name: 'Usa la proposta' }).click();
   await page.getByRole('button', { name: 'Avanti' }).click();
-  await expect(page.locator('.save-badge')).toHaveText(/Salvata/, { timeout: 10_000 });
+  await expect(page.locator('.save-badge')).toHaveText(/Salvata$/, { timeout: 10_000 });
   await page.getByRole('button', { name: 'Pubblica la ricetta' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Pennette della demo/);
   await expect(page.locator('.seppia-origin')).toContainText('Ricetta originale di Seppia');

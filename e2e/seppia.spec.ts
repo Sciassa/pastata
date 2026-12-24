@@ -30,7 +30,7 @@ async function loginSeppia(page: Page) {
   await page.waitForFunction(() => '__pastataE2E' in window);
   await hooks(page, (h) => h.login('seppia@test.local', 'owner', 'Seppia', { seppia: true }));
 }
-const saved = (page: Page) => expect(page.locator('.save-badge')).toHaveText(/Salvata/, { timeout: 10_000 });
+const saved = (page: Page) => expect(page.locator('.save-badge')).toHaveText(/Salvata$/, { timeout: 10_000 });
 const next = (page: Page) => page.getByRole('button', { name: 'Avanti' }).click();
 
 async function addIngredient(page: Page, i: number, name: string, qty: string | null, unit: string, group: string) {
@@ -370,4 +370,54 @@ test('backup dal pannello: Seppia scarica anche il suo quaderno; «Ripristina» 
   await expect(page.getByText('Le ricette di Seppia non sono state modificate.')).toBeVisible();
   await page.goto(`/ricette/${EXAMPLE}`);
   await expect(page.getByRole('heading', { level: 1, name: /Spaghetti aglio, olio e peperoncino/ })).toBeVisible();
+});
+
+test('bozze: si eliminano dall’elenco e dall’editor, da qualunque passaggio', async ({ page }) => {
+  await fresh(page, '/le-ricette-di-seppia');
+  await loginSeppia(page);
+  const rows = page.locator('.seppia-notebook__list li');
+  const draft = async (title: string) => {
+    await page.goto('/le-ricette-di-seppia/nuova');
+    await expect(page).toHaveURL(/\/modifica$/);
+    await page.getByLabel('Titolo').fill(title);
+    await saved(page);
+  };
+  await draft('Bozza da tenere');
+  await draft('Bozza da buttare');
+  await page.goto('/le-ricette-di-seppia');
+  await expect(rows).toHaveCount(2);
+
+  // dall'elenco: prima chiede, «Annulla» non tocca nulla
+  await page.getByRole('button', { name: 'Elimina la bozza Bozza da buttare' }).click();
+  const ask = page.getByRole('dialog', { name: 'Eliminare questa bozza?' });
+  await expect(ask).toContainText('«Bozza da buttare»');
+  await expect(ask).not.toContainText('archiviala');
+  await ask.getByRole('button', { name: 'Annulla' }).click();
+  await expect(rows).toHaveCount(2);
+  await noHorizontalOverflow(page);
+  await page.getByRole('button', { name: 'Elimina la bozza Bozza da buttare' }).click();
+  await ask.getByRole('button', { name: 'Elimina', exact: true }).click();
+  await expect(page.getByText('Bozza eliminata.')).toBeVisible();
+  await expect(rows).toHaveCount(1);
+  await page.reload();
+  await expect(rows).toHaveCount(1);
+  await expect(rows).toContainText('Bozza da tenere');
+
+  // dall'editor, già al primo passaggio
+  await rows.getByRole('link').click();
+  await expect(page.getByLabel('Titolo')).toHaveValue('Bozza da tenere');
+  await page.getByRole('button', { name: 'Elimina la bozza' }).click();
+  await ask.getByRole('button', { name: 'Elimina', exact: true }).click();
+  await expect(page).toHaveURL(/\/le-ricette-di-seppia$/);
+  await expect(page.locator('.card')).toHaveCount(1);
+  await expect(page.locator('.seppia-notebook')).toHaveCount(0);
+});
+
+test('scheda di una ricetta: la fonte è una riga con il solo collegamento', async ({ page }) => {
+  await fresh(page, '/ricette');
+  await page.locator('.card a').first().click();
+  const source = page.getByRole('region', { name: 'Fonte' });
+  await expect(source).toHaveText(/^Fonte: [a-z0-9.-]+\s+\(si apre in un’altra scheda\)$/);
+  await expect(source.getByRole('link')).toHaveAttribute('href', /^https:\/\//);
+  await noHorizontalOverflow(page);
 });

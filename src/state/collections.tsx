@@ -1,7 +1,8 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { CollectionKind } from '@/lib/backend';
 import { useAuth } from './auth';
 import { createStore, useStore } from './storage';
+import { onPersonalDataClear } from './privacy';
 import { useToast } from './toast';
 import { resolveRecipeId } from '@/domain/aliases';
 
@@ -12,6 +13,17 @@ const isLocal = (v: unknown): v is LocalCollections =>
 
 /** Raccolte di chi non ha fatto l'accesso: restano su questo dispositivo. Con l'accesso valgono quelle dell'account. */
 export const localCollections = createStore<LocalCollections>('pastata:collections', EMPTY, isLocal);
+
+interface Change {
+  kind: CollectionKind;
+  id: string;
+  on: boolean;
+}
+const applyChange = (c: LocalCollections, { kind, id, on }: Change): LocalCollections => ({
+  ...c,
+  // Togliendo si tolgono anche i vecchi id accorpati in questa ricetta.
+  [kind]: on ? [...c[kind].filter((x) => x !== id), id] : c[kind].filter((x) => resolveRecipeId(x) !== id),
+});
 
 interface CollectionsValue {
   sets: Record<CollectionKind, Set<string>>;
@@ -34,13 +46,25 @@ export function CollectionsProvider({ children }: { children: ReactNode }) {
   const remote = loaded && loaded.uid === uid ? loaded.lists : null;
   const setRemote = useCallback((f: (r: LocalCollections | null) => LocalCollections | null) => setLoaded((cur) => (cur ? { uid: cur.uid, lists: f(cur.lists) ?? cur.lists } : cur)), []);
   const synced = uid !== null && remote !== null;
+  /**
+   * Dove va un tocco sul cuore. `waiting`: non si sa ancora se c'è un account, o le sue raccolte non sono arrivate.
+   * È un ref, non uno stato: deve valere dal momento esatto in cui cambia, non dal disegno successivo.
+   */
+  const phase = useRef<'waiting' | 'account' | 'device'>('waiting');
+  /** I tocchi fatti durante l'attesa: intanto stanno sul dispositivo, poi passano all'account. */
+  const early = useRef(new Map<string, Change>());
+  useEffect(() => onPersonalDataClear(() => early.current.clear()), []);
 
   useEffect(() => {
     if (!uid || !backend) {
       setLoaded(null);
+      phase.current = status === 'loading' ? 'waiting' : 'device';
+      // Nessun account: ciò che è sul dispositivo resta lì, com'è sempre stato.
+      if (phase.current === 'device') early.current.clear();
       return;
     }
     let alive = true;
+    phase.current = 'waiting';
     setLoaded((cur) => (cur?.uid === uid ? cur : null));
     backend
       .listCollections()
@@ -48,13 +72,34 @@ export function CollectionsProvider({ children }: { children: ReactNode }) {
         if (!alive) return;
         const next: LocalCollections = { favorite: [], to_try: [], cooked: [] };
         for (const r of rows) next[r.kind].push(r.recipeId);
-        setLoaded({ uid, lists: next });
+        const changes = [...early.current.values()];
+        early.current.clear();
+        phase.current = 'account';
+        setLoaded({ uid, lists: changes.reduce(applyChange, next) });
+        for (const change of changes) {
+          backend.setCollection(change.id, change.kind, change.on).then(
+            // Ora è nell'account: la copia sul dispositivo non serve più.
+            () => change.on && alive && localCollections.set((c) => applyChange(c, { ...change, on: false })),
+            () => {
+              if (!alive) return;
+              // Non salvato: il cuore torna com'era, la copia resta e dal profilo si può aggiungere all'account.
+              const before = next[change.kind].some((x) => resolveRecipeId(x) === change.id);
+              setLoaded((cur) => (cur?.uid === uid ? { uid, lists: applyChange(cur.lists, { ...change, on: before }) } : cur));
+              toast.show('Non salvato: controlla la connessione.', { tone: 'error' });
+            },
+          );
+        }
       })
-      .catch(() => alive && setLoaded(null));
+      .catch(() => {
+        if (!alive) return;
+        phase.current = 'device';
+        early.current.clear();
+        setLoaded(null);
+      });
     return () => {
       alive = false;
     };
-  }, [uid, backend]);
+  }, [uid, backend, status, toast]);
 
   const source = synced ? remote! : local;
   const sets = useMemo(
@@ -69,12 +114,8 @@ export function CollectionsProvider({ children }: { children: ReactNode }) {
   const toggle = useCallback(
     async (kind: CollectionKind, id: string) => {
       const on = !sets[kind].has(id);
-      const apply = (c: LocalCollections): LocalCollections => ({
-        ...c,
-        // Togliendo si tolgono anche i vecchi id accorpati in questa ricetta.
-        [kind]: on ? [...c[kind].filter((x) => x !== id), id] : c[kind].filter((x) => resolveRecipeId(x) !== id),
-      });
-      if (synced && backend) {
+      const apply = (c: LocalCollections) => applyChange(c, { kind, id, on });
+      if (phase.current === 'account' && backend) {
         const stale = on ? [] : (remote?.[kind] ?? []).filter((x) => x !== id && resolveRecipeId(x) === id);
         setRemote((r) => (r ? apply(r) : r)); // ottimistico
         try {
@@ -86,9 +127,14 @@ export function CollectionsProvider({ children }: { children: ReactNode }) {
         }
       } else {
         localCollections.set(apply);
+        if (phase.current === 'waiting') {
+          // Due tocchi sulla stessa ricetta si annullano: resta ciò che c'è nell'account.
+          const key = `${kind}:${id}`;
+          if (!early.current.delete(key)) early.current.set(key, { kind, id, on });
+        }
       }
     },
-    [sets, synced, backend, toast, remote, setRemote],
+    [sets, backend, toast, remote, setRemote],
   );
 
   const localPending = synced ? local.favorite.length + local.to_try.length + local.cooked.length : 0;
@@ -100,9 +146,9 @@ export function CollectionsProvider({ children }: { children: ReactNode }) {
       for (const k of kinds) for (const id of local[k]) if (!remote![k].includes(id)) await backend.setCollection(id, k, true);
       setRemote((r) => (r ? { favorite: [...new Set([...r.favorite, ...local.favorite])], to_try: [...new Set([...r.to_try, ...local.to_try])], cooked: [...new Set([...r.cooked, ...local.cooked])] } : r));
       localCollections.clear();
-      toast.show('Raccolte sincronizzate.');
+      toast.show('Raccolte aggiunte al tuo account.');
     } catch {
-      toast.show('Sincronizzazione non riuscita. I dati locali sono al sicuro.', { tone: 'error' });
+      toast.show('Non riuscito: controlla la connessione. Le ricette restano salvate su questo dispositivo.', { tone: 'error' });
     }
   }, [synced, backend, local, remote, toast, setRemote]);
 

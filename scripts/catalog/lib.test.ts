@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { candidateVersionHash, isPastaTitle, mergeDiscovered, parseFeed, selectApprovals, stagedOutcome, type RemoteDecision } from './lib';
-import { activeRecipeProblem, servingsEstimated } from './lib';
+import { activeRecipeProblem, internalWording, publicTexts, servingsEstimated } from './lib';
 
 describe('catalogo vivo: scoperta', () => {
   const rss = `<?xml version="1.0"?><rss><channel>
@@ -146,5 +146,34 @@ describe('catalogo generato: porzioni stimate dichiarate (M08)', () => {
     for (const r of est) expect(r.editorial.adapted).toMatch(/non dichiara le porzioni/);
     for (const r of cat.recipes.filter((x) => x.status === 'active' && !x.audit?.servingsEstimated))
       expect(r.editorial.adapted).not.toMatch(/stima di PASTATA/);
+  });
+});
+
+describe('testi per chi cucina', () => {
+  const r = {
+    title: 'Fusilli al limone',
+    description: 'Cremosi e veloci.',
+    ingredients: [{ name: 'fusilli', qty: 227, note: '8 oz; la fonte usa fettuccine' }, { name: 'sale', qty: 1, note: 'kosher nella fonte' }, { name: 'limone', qty: 1, note: 'solo la scorza' }],
+    steps: [{ text: 'Cuoci i fusilli e tieni da parte una tazza di acqua di cottura.' }],
+    substitutions: ['Basilico → menta, come suggerisce la fonte'],
+    mistakes: [],
+    foodSafety: [],
+  };
+  const texts = { '8 oz; la fonte usa fettuccine': 'o fettuccine', 'kosher nella fonte': '', 'Basilico → menta, come suggerisce la fonte': 'Basilico → menta' };
+  it('sostituisce le note di lavorazione, toglie quelle vuote e non tocca le dosi', () => {
+    const out = publicTexts(r, texts);
+    expect(out.ingredients).toEqual([{ name: 'fusilli', qty: 227, note: 'o fettuccine' }, { name: 'sale', qty: 1 }, { name: 'limone', qty: 1, note: 'solo la scorza' }]);
+    expect(out.substitutions).toEqual(['Basilico → menta']);
+    expect(out.steps).toEqual(r.steps);
+    expect(internalWording(out)).toBeNull();
+  });
+  it('riconosce i testi di lavorazione', () => {
+    expect(internalWording(r)).toBe('8 oz; la fonte usa fettuccine');
+    for (const t of ['Variante (ricetta accorpata in M04)', 'citato nel procedimento senza dose', '1/4 di cup']) expect(internalWording({ ...r, ingredients: [], substitutions: [t] })).toBe(t);
+  });
+  it('nel catalogo pubblicato non ne resta nessuno', async () => {
+    const { readFileSync } = await import('node:fs');
+    const cat = JSON.parse(readFileSync('data/recipes.json', 'utf8')) as { recipes: Array<typeof r & { id: string }> };
+    expect(cat.recipes.filter((x) => internalWording(x)).map((x) => x.id)).toEqual([]);
   });
 });

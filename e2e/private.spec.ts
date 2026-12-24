@@ -163,7 +163,7 @@ test('pannello: nuova ricetta guidata dal link della fonte', async ({ page }) =>
   await expect(page.getByText('Per salvare completa:')).toHaveCount(0);
   await page.getByRole('button', { name: 'Salva ricetta' }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Spaghetti di collaudo' })).toBeVisible();
-  await expect(page.getByText('Ricetta aggiunta da chi gestisce il ricettario.')).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Fonte' }).getByRole('link', { name: /example\.com/ })).toHaveAttribute('href', 'https://example.com/ricetta-prova');
 });
 
 test('pannello: un backup della demo non si importa nella versione vera', async ({ page }) => {

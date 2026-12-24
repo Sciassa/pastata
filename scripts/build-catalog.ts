@@ -6,7 +6,7 @@
  * `--check`: verifica soltanto che data/recipes.json rispetti lo schema e le regole (usato da `npm run build`).
  */
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
-import { activeRecipeProblem, candidateVersionHash, servingsEstimated, stagedOutcome, staticCatalogFor, stepQuantities } from './catalog/lib';
+import { activeRecipeProblem, candidateVersionHash, internalWording, publicTexts, servingsEstimated, stagedOutcome, staticCatalogFor, stepQuantities } from './catalog/lib';
 import { join } from 'node:path';
 import { z } from 'zod';
 import {
@@ -405,6 +405,8 @@ function check(): void {
     // M08: nel catalogo definitivo ogni ricetta attiva ha un audit verificato sulla fonte e scala con lo slider.
     const problem = activeRecipeProblem(r);
     if (problem) throw new Error(problem);
+    const internal = internalWording(r);
+    if (internal) throw new Error(`${r.id}: testo di lavorazione visibile a chi cucina («${internal}»): aggiungi la versione da pubblicare in data/public-texts.json`);
   }
   const active = catalog.recipes.filter((r) => r.status === 'active').length;
   // M09: l'elenco delle ricette di base dentro il Worker deve corrispondere a questo catalogo, altrimenti il deploy si ferma.
@@ -658,16 +660,17 @@ function build(): void {
   // Numerazione editoriale stabile: i numeri già assegnati non cambiano mai.
   let next = Math.max(0, ...Object.values(numbering)) + 1;
   const recipes: Recipe[] = [];
+  const { texts } = readJson<{ texts: Record<string, string> }>(join(DATA, 'public-texts.json'), { texts: {} });
   for (const a of accepted) {
     if (drop.has(a.id)) continue;
     if (!numbering[a.id]) numbering[a.id] = next++;
-    const recipe = parseEditorial({ ...a.rec, id: a.id, slug: a.id, number: numbering[a.id] });
+    const recipe = parseEditorial({ ...publicTexts(a.rec, texts), id: a.id, slug: a.id, number: numbering[a.id] });
     recipes.push(recipe);
   }
   const active = recipes.length;
   for (const a of archivedOut) {
     if (!numbering[a.id]) numbering[a.id] = next++;
-    recipes.push(parseEditorial({ ...a.rec, id: a.id, slug: a.id, number: numbering[a.id] }));
+    recipes.push(parseEditorial({ ...publicTexts(a.rec, texts), id: a.id, slug: a.id, number: numbering[a.id] }));
   }
   recipes.sort((x, y) => x.number - y.number);
 
