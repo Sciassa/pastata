@@ -1,20 +1,22 @@
 import { useEffect, useMemo, useState, useDeferredValue } from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router';
-import { ArrowRight, Search, SlidersHorizontal, X } from 'lucide-react';
+import { ArrowRight, SlidersHorizontal, X } from 'lucide-react';
 import { useCatalog } from '@/state/catalog';
 import { useCollections } from '@/state/collections';
 import { CATEGORIES, DIETS, CATEGORY_LABELS } from '@/domain/constants';
-import { activeFilterCount, applyFilters, EMPTY_FILTERS, filtersToParams, hasRetiredParams, paramsToFilters, type Filters, type SortKey } from '@/domain/filters';
+import { activeFilterCount, applyFilters, EMPTY_FILTERS, filtersToParams, hasRetiredParams, paramsToFilters, STAR_KINDS, toggleStar, type Filters, type SortKey } from '@/domain/filters';
 import { ingredientVocabulary } from '@/domain/pantry';
 import { DIET_LABEL } from '@/domain/labels';
+import { RATING_NAMES } from '@/domain/ratings';
 import { RecipeCard } from '@/components/RecipeCard';
 import { Mascot } from '@/components/Brand';
 import { FilterFields } from '@/components/Filters';
+import { SearchField } from '@/components/SearchField';
 import { Sheet } from '@/components/Sheet';
 import { EmptyState, SkeletonCards } from '@/components/States';
 import { usePageTitle } from '@/lib/usePageTitle';
 import { useProgressive } from '@/lib/useProgressive';
-import { plural } from '@/domain/text';
+import { counted, plural } from '@/domain/text';
 
 const SAVED = 'pastata:catalog-filters';
 const SORTS: Array<[SortKey, string]> = [
@@ -34,7 +36,7 @@ export default function Catalog() {
   const focusSearch = Boolean((useLocation().state as { focusSearch?: boolean } | null)?.focusSearch);
 
   // Ripristina gli ultimi filtri se si arriva senza parametri (navigazione dal menu). I filtri che non esistono più
-  // si tolgono anche dall'indirizzo e dalla copia salvata.
+  // si tolgono anche dall'indirizzo e dalla copia salvata; le vecchie soglie diventano stelle scelte.
   useEffect(() => {
     const arrived = [...params.keys()].length > 0;
     const from = arrived ? params : new URLSearchParams(sessionStorage.getItem(SAVED) ?? '');
@@ -66,13 +68,11 @@ export default function Catalog() {
   const nSeppia = useMemo(() => recipes.filter((r) => r.personal).length, [recipes]);
   const n = activeFilterCount(f) - (f.q.trim() ? 1 : 0);
 
-  const activeChips: Array<{ label: string; clear: () => void }> = [
+  const activeChips: Array<{ label: string; say?: string; clear: () => void }> = [
     ...f.ingredients.map((i) => ({ label: i, clear: () => set({ ingredients: f.ingredients.filter((x) => x !== i) }) })),
     ...(f.timeMax ? [{ label: `≤ ${f.timeMax} min`, clear: () => set({ timeMax: null }) }] : []),
     ...(f.from ? [{ label: 'Le ricette di Seppia', clear: () => set({ from: null }) }] : []),
-    ...(f.costMax ? [{ label: `Costo ≤ ${f.costMax}`, clear: () => set({ costMax: null }) }] : []),
-    ...(f.speedMin ? [{ label: `Velocità ≥ ${f.speedMin}`, clear: () => set({ speedMin: null }) }] : []),
-    ...(f.complexityMax ? [{ label: `Complessità ≤ ${f.complexityMax}`, clear: () => set({ complexityMax: null }) }] : []),
+    ...STAR_KINDS.flatMap((k) => f[k].map((n) => ({ label: `${RATING_NAMES[k]} ${n} ★`, say: `${RATING_NAMES[k]}, ${counted(n, 'stella', 'stelle')}`, clear: () => set({ [k]: toggleStar(f[k], n) }) }))),
     ...f.diets.map((d) => ({ label: DIET_LABEL[d], clear: () => set({ diets: f.diets.filter((x) => x !== d) }) })),
     ...f.categories.map((c) => ({ label: CATEGORY_LABELS[c], clear: () => set({ categories: f.categories.filter((x) => x !== c) }) })),
     ...(f.collection ? [{ label: { favorite: 'Preferite', to_try: 'Da provare', not_cooked: 'Mai cucinate' }[f.collection], clear: () => set({ collection: null }) }] : []),
@@ -106,23 +106,7 @@ export default function Catalog() {
 
         <div className="catalog__main">
           <div className="toolbar">
-            <label className="search">
-              <Search size={18} strokeWidth={1.75} aria-hidden="true" />
-              <span className="sr-only">Cerca per nome o ingrediente</span>
-              <input
-                type="search"
-                value={f.q}
-                placeholder="Ricetta o ingrediente"
-                autoFocus={focusSearch}
-                enterKeyHint="search"
-                onChange={(e) => set({ q: e.target.value })}
-              />
-              {f.q && (
-                <button type="button" className="icon-btn icon-btn--sm" aria-label="Cancella ricerca" onClick={() => set({ q: '' })}>
-                  <X size={16} aria-hidden="true" />
-                </button>
-              )}
-            </label>
+            <SearchField label="Cerca per nome o ingrediente" value={f.q} autoFocus={focusSearch} onChange={(q) => set({ q })} />
             <button type="button" className="btn btn--ghost toolbar__filters" onClick={() => setSheet(true)} aria-haspopup="dialog">
               <SlidersHorizontal size={18} strokeWidth={1.75} aria-hidden="true" /> Filtri{n ? <span className="badge">{n}</span> : null}
             </button>
@@ -141,7 +125,7 @@ export default function Catalog() {
           {activeChips.length > 0 && (
             <div className="chip-row active-chips" aria-label="Filtri attivi">
               {activeChips.map((c) => (
-                <button key={c.label} type="button" className="chip is-on chip--removable" onClick={c.clear} aria-label={`Rimuovi filtro ${c.label}`}>
+                <button key={c.label} type="button" className="chip is-on chip--removable" onClick={c.clear} aria-label={`Rimuovi filtro ${c.say ?? c.label}`}>
                   {c.label} <X size={14} aria-hidden="true" />
                 </button>
               ))}

@@ -2,41 +2,26 @@ import { useState } from 'react';
 import { X } from 'lucide-react';
 import { CATEGORIES, CATEGORY_LABELS, DIETS, type Category, type Diet } from '@/domain/constants';
 import { DIET_LABEL } from '@/domain/labels';
-import { RATING_LABELS } from '@/domain/ratings';
-import type { Filters } from '@/domain/filters';
+import { RATING_LABELS, RATING_NAMES } from '@/domain/ratings';
+import { STAR_KINDS, toggleStar, type Filters, type Stars } from '@/domain/filters';
+import { counted } from '@/domain/text';
 
-export function ScalePicker({
-  legend,
-  hint,
-  value,
-  onChange,
-  labels,
-  mode,
-}: {
-  legend: string;
-  hint: string;
-  value: number | null;
-  onChange: (v: number | null) => void;
-  labels: Record<number, string>;
-  mode: 'max' | 'min';
-}) {
+/** Cinque pulsanti indipendenti: si accendono solo le stelle scelte, mai quelle in mezzo. */
+export function StarPicker({ legend, value, onChange, labels }: { legend: string; value: Stars; onChange: (v: Stars) => void; labels: Record<number, string> }) {
   return (
     <fieldset className="scale">
-      <legend className="scale__legend">
-        {legend} <span className="t-small t-faint">{hint}</span>
-      </legend>
+      <legend className="scale__legend">{legend}</legend>
       <div className="scale__opts">
         {[1, 2, 3, 4, 5].map((n) => {
-          const on = value === n;
-          const inRange = value !== null && (mode === 'max' ? n < value : n > value);
+          const on = value.includes(n);
           return (
             <button
               key={n}
               type="button"
-              className={`scale__opt ${on ? 'is-on' : ''} ${inRange ? 'is-range' : ''}`}
+              className={`scale__opt ${on ? 'is-on' : ''}`}
               aria-pressed={on}
-              aria-label={`${mode === 'max' ? 'Fino a' : 'Almeno'} ${n} su 5: ${labels[n]}`}
-              onClick={() => onChange(on ? null : n)}
+              aria-label={`${counted(n, 'stella', 'stelle')}: ${labels[n]}`}
+              onClick={() => onChange(toggleStar(value, n))}
               title={labels[n]}
             >
               <span className="scale__num" aria-hidden="true">
@@ -50,7 +35,7 @@ export function ScalePicker({
         })}
       </div>
       <p className="scale__current t-small t-muted" aria-live="polite">
-        {value ? `${mode === 'max' ? 'Fino a' : 'Almeno'}: ${labels[value]!.toLowerCase()}` : 'Qualsiasi'}
+        {value.length ? value.map((n, i) => (i ? labels[n]!.toLowerCase() : labels[n])).join(', ') : 'Qualsiasi'}
       </p>
     </fieldset>
   );
@@ -115,7 +100,8 @@ export function TagInput({
     if (t && !values.includes(t)) onChange([...values, t].slice(0, 12));
     setText('');
   };
-  const matches = text.length >= 2 ? suggestions.filter((s) => s.includes(text.toLowerCase()) && !values.includes(s)).slice(0, 6) : [];
+  const typed = text.trim().toLowerCase();
+  const matches = typed.length >= 2 ? suggestions.filter((s) => s.includes(typed) && !values.includes(s)).slice(0, 6) : [];
   return (
     <div className="taginput">
       <label htmlFor={id} className="scale__legend">
@@ -210,9 +196,9 @@ export function FilterFields({
           ))}
         </div>
       </fieldset>
-      <ScalePicker legend="Costo" hint="massimo" value={f.costMax} onChange={(costMax) => set({ costMax })} labels={RATING_LABELS.cost} mode="max" />
-      <ScalePicker legend="Velocità" hint="minima" value={f.speedMin} onChange={(speedMin) => set({ speedMin })} labels={RATING_LABELS.speed} mode="min" />
-      <ScalePicker legend="Complessità" hint="massima" value={f.complexityMax} onChange={(complexityMax) => set({ complexityMax })} labels={RATING_LABELS.complexity} mode="max" />
+      {STAR_KINDS.map((k) => (
+        <StarPicker key={k} legend={RATING_NAMES[k]} value={f[k]} onChange={(v) => set({ [k]: v })} labels={RATING_LABELS[k]} />
+      ))}
       <ChipToggle<Diet> legend="Preferenze" options={DIETS} labels={DIET_LABEL} selected={f.diets} onChange={(diets) => set({ diets })} />
       <ChipToggle<Category> legend="Tipo" options={CATEGORIES} labels={CATEGORY_LABELS} selected={f.categories} onChange={(categories) => set({ categories })} />
       {showCollections && (

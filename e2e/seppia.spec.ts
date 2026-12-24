@@ -239,6 +239,15 @@ test('Seppia scrive una ricetta: bozza, ripresa, riscrittura, pubblicazione, mod
   await expect(count).toContainText('· 2');
   await page.goto('/le-ricette-di-seppia');
   await expect(page.locator('.card')).toHaveCount(2);
+  // la ricerca della sezione accetta gli spazi, come quella del catalogo
+  const find = page.getByRole('searchbox', { name: 'Cerca tra le ricette di Seppia' });
+  await find.pressSequentially('aglio, olio e ');
+  await expect(find).toHaveValue('aglio, olio e ');
+  await find.pressSequentially('peperoncino');
+  await expect(find).toHaveValue('aglio, olio e peperoncino');
+  await expect(page.locator('.card').first()).toContainText('aglio, olio e peperoncino');
+  await page.getByRole('button', { name: 'Cancella ricerca' }).click();
+  await expect(page.locator('.card')).toHaveCount(2);
   await expect(page.locator('.card').first()).toContainText('Rigatoni di mezzanotte'); // le ultime scritte per prime
   await expect(page.locator('.seppia-notebook')).toHaveCount(0);
   await page.locator('#main').getByPlaceholder('Ricetta o ingrediente').fill('rigatoni');

@@ -111,7 +111,7 @@ describe.each(SIZES)('catalogo con %i ricette dinamiche in più', (n) => {
     const [found, tFirstSearch] = await ms(() => applyFilters(active, { ...EMPTY_FILTERS, q: 'limone' }, sets));
     expect(found.length).toBeGreaterThanOrEqual(Math.floor(n / EXTRA.length));
     const [, tSearch] = await ms(() => applyFilters(active, { ...EMPTY_FILTERS, q: 'pasta zucchine' }, sets));
-    const [quick, tFilter] = await ms(() => applyFilters(active, { ...EMPTY_FILTERS, from: 'seppia', timeMax: 20, costMax: 2 }, sets));
+    const [quick, tFilter] = await ms(() => applyFilters(active, { ...EMPTY_FILTERS, from: 'seppia', timeMax: 20, cost: [1, 2] }, sets));
     expect(quick.every((r) => r.personal && r.times.total <= 20 && r.ratings.cost <= 2)).toBe(true);
     const [sorted, tSort] = await ms(() => applyFilters(active, { ...EMPTY_FILTERS, sort: 'tempo' }, sets));
     expect(sorted).toHaveLength(active.length);

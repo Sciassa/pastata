@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { makeRecipe } from '@/test/fixtures';
 import { scaleIngredients, formatQuantity, formatNumber, scalingNotes, servingsFromParam } from './scaling';
 import { speedFromMinutes, ratingLabel } from './ratings';
-import { activeFilterCount, applyFilters, currentFilters, EMPTY_FILTERS, filtersToParams, hasRetiredParams, paramsToFilters, searchScore, type Filters } from './filters';
+import { activeFilterCount, applyFilters, currentFilters, EMPTY_FILTERS, filtersToParams, hasRetiredParams, paramsToFilters, searchScore, toggleStar, type Filters } from './filters';
 import { drawRecipe, seeded } from './draw';
 import { aggregate, shoppingText } from './shopping';
 import { matchPantry } from './pantry';
@@ -110,8 +110,8 @@ describe('filtri e ricerca', () => {
     expect(searchScore(a, 'zzz')).toBe(0);
   });
   it('filtri combinabili', () => {
-    expect(applyFilters(list, { ...EMPTY_FILTERS, costMax: 2 })).toEqual([a]);
-    expect(applyFilters(list, { ...EMPTY_FILTERS, speedMin: 4, complexityMax: 1 })).toEqual([a]);
+    expect(applyFilters(list, { ...EMPTY_FILTERS, cost: [1, 2] })).toEqual([a]);
+    expect(applyFilters(list, { ...EMPTY_FILTERS, speed: [4, 5], complexity: [1] })).toEqual([a]);
     expect(applyFilters(list, { ...EMPTY_FILTERS, timeMax: 20, categories: ['carne-salumi'] })).toEqual([]);
     expect(applyFilters(list, { ...EMPTY_FILTERS, diets: ['vegetariana'] })).toEqual([a]);
     expect(applyFilters(list, { ...EMPTY_FILTERS, ingredients: ['salsiccia'] })).toEqual([b]);
@@ -125,11 +125,11 @@ describe('filtri e ricerca', () => {
     expect(applyFilters([b, a], { ...EMPTY_FILTERS, sort: 'tempo' })).toEqual([a, b]);
   });
   it('URL condivisibili: andata e ritorno, valori invalidi scartati', () => {
-    const f = { ...EMPTY_FILTERS, q: 'pesto', costMax: 2, categories: ['mare' as const], diets: ['vegana' as const], sort: 'tempo' as const };
+    const f = { ...EMPTY_FILTERS, q: 'pesto', cost: [1, 2], categories: ['mare' as const], diets: ['vegana' as const], sort: 'tempo' as const };
     const back = paramsToFilters(filtersToParams(f), { categories: CATEGORIES, diets: DIETS });
     expect(back).toEqual(f);
-    const bad = paramsToFilters(new URLSearchParams('costo=9&cat=boh&ordine=x'), { categories: CATEGORIES, diets: DIETS });
-    expect(bad.costMax).toBeNull();
+    const bad = paramsToFilters(new URLSearchParams('stelle_costo=9,x&costo=9&cat=boh&ordine=x'), { categories: CATEGORIES, diets: DIETS });
+    expect(bad.cost).toEqual([]);
     expect(bad.categories).toEqual([]);
     expect(bad.sort).toBe('numero');
   });
@@ -381,5 +381,64 @@ describe('concordanze dei contatori', () => {
   it('uno al singolare; zero e gli altri al plurale', () => {
     expect([0, 1, 2, 21].map((n) => counted(n, 'ricordo', 'ricordi'))).toEqual(['0 ricordi', '1 ricordo', '2 ricordi', '21 ricordi']);
     expect(plural(1, 'preferita', 'preferite')).toBe('preferita');
+  });
+});
+
+describe('filtri a stelle: scelte puntuali, anche multiple', () => {
+  const valid = { categories: CATEGORIES, diets: DIETS };
+  // tutte le 125 combinazioni di stelle
+  const all = [1, 2, 3, 4, 5].flatMap((cost) => [1, 2, 3, 4, 5].flatMap((speed) => [1, 2, 3, 4, 5].map((complexity) => makeRecipe({ id: `r-${cost}${speed}${complexity}`, ratings: { cost, speed, complexity } } as never))));
+  const got = (f: Partial<Filters>) => applyFilters(all, { ...EMPTY_FILTERS, ...f }).map((r) => r.id.slice(2)).sort();
+  const where = (test: (c: number, s: number, x: number) => boolean) => all.map((r) => r.id.slice(2)).filter((id) => test(+id[0]!, +id[1]!, +id[2]!)).sort();
+
+  it('una stella, più stelle, stelle non consecutive, nessuna', () => {
+    expect(got({})).toHaveLength(125);
+    expect(got({ cost: [3] })).toEqual(where((c) => c === 3));
+    expect(got({ speed: [3, 4, 5] })).toEqual(where((_, s) => s >= 3));
+    expect(got({ complexity: [1, 5] })).toEqual(where((_, __, x) => x === 1 || x === 5));
+  });
+  it('una qualsiasi nello stesso filtro, tutte le condizioni tra filtri diversi', () => {
+    const r = got({ cost: [1, 2], speed: [4, 5], complexity: [3] });
+    expect(r).toEqual(['143', '153', '243', '253']);
+    expect(got({ cost: [1], timeMax: 1 })).toEqual([]);
+  });
+  it('si accende e si spegne un valore alla volta, senza riempire quelli in mezzo', () => {
+    expect(toggleStar([], 5)).toEqual([5]);
+    expect(toggleStar([5], 1)).toEqual([1, 5]);
+    expect(toggleStar([1, 5], 5)).toEqual([1]);
+    expect(activeFilterCount({ ...EMPTY_FILTERS, cost: [1, 5], speed: [4] })).toBe(3);
+  });
+  it('indirizzo: andata e ritorno', () => {
+    const f = { ...EMPTY_FILTERS, cost: [1, 5], speed: [4], complexity: [2, 3] };
+    const p = filtersToParams(f);
+    expect(decodeURIComponent(p.toString())).toBe('stelle_costo=1,5&stelle_velocita=4&stelle_complessita=2,3');
+    expect(hasRetiredParams(p)).toBe(false);
+    expect(paramsToFilters(p, valid)).toEqual(f);
+    expect(paramsToFilters(new URLSearchParams('stelle_costo=5,1,1,7,x,'), valid).cost).toEqual([1, 5]);
+  });
+
+  // la regola di prima, per confronto: costo e complessità «fino a», velocità «almeno»
+  for (const n of [1, 2, 3, 4, 5]) {
+    it(`vecchia soglia ${n}: stesse ricette di prima, da un collegamento e dalla copia salvata`, () => {
+      const old = { costMax: where((c) => c <= n), speedMin: where((_, s) => s >= n), complexityMax: where((_, __, x) => x <= n) };
+      const param = { costMax: 'costo', speedMin: 'velocita', complexityMax: 'complessita' };
+      for (const k of ['costMax', 'speedMin', 'complexityMax'] as const) {
+        const url = new URLSearchParams(`${param[k]}=${n}`);
+        expect(hasRetiredParams(url)).toBe(true);
+        expect(got(paramsToFilters(url, valid)), k).toEqual(old[k]);
+        const saved = { q: '', ingredients: ['limone'], costMax: null, speedMin: null, complexityMax: null, timeMax: 20, from: null, categories: [], diets: [], collection: null, sort: 'numero', [k]: n };
+        const f = currentFilters(saved as unknown as Filters);
+        expect(Object.keys(f).sort()).toEqual(Object.keys(EMPTY_FILTERS).sort());
+        expect([f.timeMax, f.ingredients]).toEqual([20, ['limone']]);
+        expect(got({ ...f, timeMax: null, ingredients: [] }), k).toEqual(old[k]);
+        expect(currentFilters(f)).toEqual(f);
+      }
+    });
+  }
+  it('una soglia che faceva passare tutto non lascia filtri accesi', () => {
+    expect(activeFilterCount(paramsToFilters(new URLSearchParams('costo=5&velocita=1&complessita=5'), valid))).toBe(0);
+  });
+  it('se ci sono i nomi nuovi, quelli vecchi non contano', () => {
+    expect(paramsToFilters(new URLSearchParams('costo=2&stelle_costo=4'), valid).cost).toEqual([4]);
   });
 });

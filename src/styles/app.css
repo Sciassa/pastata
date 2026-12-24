@@ -1868,9 +1868,6 @@ textarea.input {
 .scale__star {
   fill: currentColor;
 }
-.scale__opt.is-range {
-  background: var(--c-well);
-}
 .scale__opt.is-on {
   background: var(--c-red);
   color: #fff;
